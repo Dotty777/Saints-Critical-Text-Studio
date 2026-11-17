@@ -11,6 +11,8 @@ Every available verse of every available chapter of every canonical book across 
 | **Latin** | 70 / 70 | 1,290 | 34,446 | `Psalms 151` (absent from Clementine USFX and Saints Latin column) |
 | **Total** | **178 book-streams** | **3,509 chapters** | **91,856 verses** | **54 chapter entries** (explicitly reported via `coverage_gap_detail`, never synthesized) |
 
+> **Later correction (17 Nov 2026, evening).** Greek Proverbs 30 is no longer unavailable. Its text was never lost: the Brenton e-text, the numbering anchor, runs Proverbs 30:1–31:9 on as 24:22–62. The Greek edition now numbers Proverbs as Saints.Bible does (24:1–34, 30:1–33, 31:1–31), so it has 1,291 Greek chapters, and Proverbs has 889 verses, not 875. No words were added or lost. See `README.md` (Proverbs) and `studio/source_repairs.py`.
+
 ### Corpus-Wide Invariant Audit (All 91,856 Verses)
 - **Unhandled exceptions**: `0`
 - **Empty critical verses**: `0`

@@ -16,6 +16,7 @@ _OCR_COPIES = {
     "grk-swete-lxx": "swete_clean",
 }
 _SWETE_COPIES = dict(_OCR_COPIES, **{"grk-swete-csv": "swete_csv"})
+_ANCHOR_COPIES = {"grk-brenton-sixtine": "brenton_usfm"}  # the numbering anchor: numbering repairs only
 _CSV = ("grk-swete-csv",)
 _OCR = tuple(_OCR_COPIES)
 _ALL = _CSV + _OCR
@@ -122,6 +123,27 @@ _DIVISION_WHY = {
 # new chapter, new first)]. Made only when every verse of every run is there and every new number free.
 _RENUMBER = {
     ("grk-swete-csv", "numbers"): [(17, 1, 13, 17, 16), (16, 36, 50, 17, 1)],
+    ("grk-brenton-sixtine", "proverbs"): [(24, 35, 53, 30, 15), (24, 54, 62, 31, 1)],
+}
+_RENUMBER_WHY = {
+    ("grk-brenton-sixtine", "proverbs"): (
+        "Saints.Bible numbering: the site numbers Proverbs as Rahlfs does, with Hebrew chapter and verse numbers in "
+        "the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31); the Brenton e-text runs "
+        "30:1–33 and 31:1–9 on as 24:22–62 and leaves chapter 30 empty"),
+}
+
+# Saints.Bible numbering for the versification anchor (Brenton). The Brenton e-text runs 30:1–14 into one
+# 283-word verse 24:22 without verse marks. It is cut where each verse of 30:1–14 begins (Brenton's own
+# words, matching the verse divisions of the site's English and of Swete's 24:24–37); the text before
+# the first cut stays 24:22 (with 22a–e). Made only when every opening occurs once, in this order.
+_SPLITS = {
+    ("grk-brenton-sixtine", "proverbs"): ((24, 22), 30, (
+        "τοὺς ἐμοὺς λόγους υἱὲ φοβήθητι,", "Ἀφρονέστατος γάρ εἰμι", "Θεὸς δεδίδαχέ με σοφίαν,",
+        "Τίς ἀνέβη εἰς τὸν οὐρανὸν", "Πάντες γὰρ λόγοι Θεοῦ", "Μὴ προσθῇς τοῖς λόγοις αὐτοῦ,",
+        "Δύο αἰτοῦμαι παρὰ σοῦ,", "Μάταιον λόγον καὶ ψευδῆ", "Ἵνα μὴ πλησθεὶς ψευδὴς",
+        "Μὴ παραδῷς οἰκέτην", "Ἔκγονον κακὸν πατέρα", "Ἔκγονον κακὸν δίκαιον",
+        "Ἔκγονον κακὸν ὑψηλοὺς", "Ἔκγονον κακὸν μαχαίρας",
+    )),
 }
 
 
@@ -156,8 +178,32 @@ def _apply_slips(wid, book_slug, chapters, original, notes):
     return result
 
 
+def _apply_split(wid, book_slug, chapters, original, notes):
+    spec = _SPLITS.get((wid, book_slug))
+    if not spec:
+        return chapters
+    (ch, v), nch, openings = spec
+    text = chapters.get(ch, {}).get(v, "")
+    cuts, pos = [], 0
+    for opening in openings:
+        if text.count(opening) != 1 or text.find(opening) < pos:
+            return chapters  # the copy no longer reads as recorded (or the split was already made)
+        pos = text.find(opening)
+        cuts.append(pos)
+    if not cuts or any(chapters.get(nch, {}).get(n) for n in range(1, len(cuts) + 1)):
+        return chapters
+    result = _copy_chapter(_copy_chapter(chapters, original, ch), original, nch)
+    result[ch][v] = text[: cuts[0]].strip()
+    for n, (a, b) in enumerate(zip(cuts, cuts[1:] + [len(text)]), start=1):
+        result[nch][n] = text[a:b].strip()
+    notes.setdefault(nch, []).append(
+        f"Source division repair: {ch}:{v} cut into {ch}:{v} and {nch}:1–{len(cuts)} where each verse opens "
+        f"({_RENUMBER_WHY.get((wid, book_slug), '')}). No word added or dropped. Original file unchanged.")
+    return result
+
+
 def _apply_divisions(wid, book_slug, chapters, original, notes):
-    result = chapters
+    result = _apply_split(wid, book_slug, chapters, original, notes)
     runs = _RENUMBER.get((wid, book_slug), [])
     if runs:
         trial = {c: set(vs) for c, vs in result.items()}
@@ -180,7 +226,8 @@ def _apply_divisions(wid, book_slug, chapters, original, notes):
                     result[nc][na + v - a] = t
                 notes.setdefault(nc, []).append(
                     f"Source division repair: verses {c}:{a}–{b} renumbered {nc}:{na}–{na + b - a} "
-                    f"(Brenton's numbering; {_DIVISION_WHY.get(book_slug, '')}). Original file unchanged.")
+                    f"({_RENUMBER_WHY.get((wid, book_slug)) or 'Brenton' + chr(39) + 's numbering; ' + _DIVISION_WHY.get(book_slug, '')}). "
+                    "Original file unchanged.")
     if wid in _ALL and book_slug == "daniel":
         a, b = result.get(3, {}).get(77, ""), result.get(3, {}).get(78, "")
         if "πηγαί" in a and "θάλασσαι" in b and "πηγαί" not in b and "θάλασσαι" not in a:
@@ -227,7 +274,7 @@ Content-based alignment still handles the erroneous source number 88:84.
 Each repair checks the exact recorded text first, so applying it twice changes nothing.
 """
     wid = str(witness["id"])
-    if _SWETE_COPIES.get(wid) != witness["parser_kind"]:
+    if dict(_SWETE_COPIES, **_ANCHOR_COPIES).get(wid) != witness["parser_kind"]:
         return chapters, {}
     notes: Dict[int, List[str]] = {}
     result = chapters
@@ -257,11 +304,6 @@ Each repair checks the exact recorded text first, so applying it twice changes n
 
 def coverage_gap_detail(language, book_slug, chapter):
     """Explain known local gaps only after all admitted witnesses were checked."""
-    if language == "greek" and book_slug == "proverbs" and chapter == 30:
-        return ("The bundled Brenton USFM has an empty chapter-30 marker. "
-                "Material numbered Proverbs 30 in other traditions occurs elsewhere "
-                "in this Greek ordering, including 24:22. No chapter is synthesized "
-                "without a verified verse crosswalk.")
     if language == "hebrew" and book_slug == "sirach":
         return ("No admitted local Hebrew Sirach transcription is loaded. This is "
                 "a source-coverage gap, not evidence that Hebrew Sirach never existed; "

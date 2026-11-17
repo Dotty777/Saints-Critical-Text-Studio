@@ -302,6 +302,23 @@ class TestDocumentedSourceRepairs(unittest.TestCase):
         partial = {16: {v: "x" for v in range(1, 40)}, 17: {1: "y"}}
         self.assertIs(repair_documented_imports(csv, "numbers", partial)[0], partial)
 
+    def test_brenton_proverbs_takes_saints_numbering(self) -> None:
+        # Saints.Bible numbers Proverbs 30 and 31:1-9 apart; the Brenton e-text runs them on as 24:22-62.
+        from studio.source_repairs import repair_documented_imports, _SPLITS
+        w = {"id": "grk-brenton-sixtine", "parser_kind": "brenton_usfm"}
+        openings = _SPLITS[("grk-brenton-sixtine", "proverbs")][2]
+        verse_22 = "Ἐξαίφνης γὰρ τίσονται. " + " ".join(f"{o} λόγος {n}." for n, o in enumerate(openings, 1))
+        raw = {24: {22: verse_22, **{v: f"24:{v}" for v in range(23, 63)}}, 31: {v: f"31:{v}" for v in range(10, 32)}}
+        fixed, notes = repair_documented_imports(w, "proverbs", raw)
+        self.assertEqual(fixed[24][22], "Ἐξαίφνης γὰρ τίσονται.")
+        self.assertEqual(sorted(fixed[30]), list(range(1, 34)))
+        self.assertTrue(fixed[30][1].startswith("τοὺς ἐμοὺς λόγους") and fixed[30][14].endswith("λόγος 14."))
+        self.assertEqual((fixed[30][15], fixed[30][33], fixed[31][1], fixed[31][9]), ("24:35", "24:53", "24:54", "24:62"))
+        self.assertEqual(max(fixed[24]), 34)
+        self.assertEqual(" ".join(raw[24][22].split()), raw[24][22], "the parser output is untouched")
+        self.assertEqual(repair_documented_imports(w, "proverbs", fixed), (fixed, {}))
+        self.assertIs(repair_documented_imports(w, "psalms", raw)[0], raw)
+
     def test_independent_digitisations(self) -> None:
         from studio.catalog import independent_digitisations
         self.assertEqual(independent_digitisations(["1st1K-LXX", "Swete (B/A/א)"]), 1, "one OCR, two copies")
@@ -894,14 +911,13 @@ class TestRealCorpus(unittest.TestCase):
 
     def test_coverage_messages_and_available_neighbours(self) -> None:
         for lang, book, ch, explanation in (
-            ("greek", "proverbs", 30, "empty chapter-30 marker"),
             ("hebrew", "sirach", 1, "source-coverage gap"),
             ("hebrew", "psalms", 151, "no chapter 151"),
             ("latin", "psalms", 151, "no chapter 151"),
         ):
             with self.assertRaisesRegex(LookupError, explanation):
                 self.engine.build_collation(lang, book, ch)
-        for lang, book, ch in (("greek", "psalms", 151), ("greek", "proverbs", 31),
+        for lang, book, ch in (("greek", "psalms", 151), ("greek", "proverbs", 30), ("greek", "proverbs", 31),
                                ("hebrew", "psalms", 150), ("latin", "psalms", 150)):
             self.assertTrue(self.engine.build_collation(lang, book, ch)["collated"])
 
@@ -1097,6 +1113,14 @@ class TestRealCorpus(unittest.TestCase):
         # only seems to agree with the skip. The OCR copies' words stay.
         jos = self.engine.collate_and_adjudicate("greek", "joshua", 18)
         self.assertIn("πόλεις τρεῖς καὶ δέκα", self.verse(jos, 28)["critical_text"])
+
+    def test_proverbs_is_numbered_as_saints_bible_numbers_it(self) -> None:
+        # 24:1-34, 30:1-33 and 31:1-31, like the site; Swete's 24:24-77 and 29:28-49 are aligned by content.
+        res = {ch: self.engine.collate_and_adjudicate("greek", "proverbs", ch)["verses"] for ch in (24, 30, 31)}
+        self.assertEqual([len(res[24]), len(res[30]), len(res[31])], [34, 33, 31])
+        self.assertTrue(self.verse({"verses": res[30]}, 1)["critical_text"].startswith("Τοὺς ἐμοὺς λόγους"))
+        self.assertNotIn("Τοὺς ἐμοὺς λόγους", self.verse({"verses": res[24]}, 22)["critical_text"])
+        self.assertEqual(self.verse({"verses": res[31]}, 1)["witness_refs"].get("Swete-Amicarelli"), "24:69")
 
     def test_rahlfs_check_repairs_reach_the_text(self) -> None:
         # docs/RAHLFS-CHECK-2026-11-17.md: keying slips of the transcription, Rahlfs-patched OCR words and

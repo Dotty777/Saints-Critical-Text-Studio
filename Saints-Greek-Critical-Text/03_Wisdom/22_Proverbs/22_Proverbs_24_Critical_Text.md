@@ -1,8 +1,8 @@
 # Proverbs 24 — Saints Greek Critical Text
 
-**Division:** `03_Wisdom` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T19:13:45Z`
+**Division:** `03_Wisdom` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T22:16:12Z`
 
-**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
+**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -174,6 +174,7 @@
 - Swete-Amicarelli: 23:33 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 23:34 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 23:35 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 24:77 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 25:1 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 25:2 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 25:3 kept in its own chapter (stronger match to its own reference verse)
@@ -312,21 +313,18 @@
 - Swete-Amicarelli: 29:26 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 29:27 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 31:27 kept in its own chapter (stronger match to its own reference verse)
-- Swete-Amicarelli: 24:24 folded into verse 22 (the reference prints these words there)
-- Swete-Amicarelli: 24:25 folded into verse 22 (the reference prints these words there)
-- Swete-Amicarelli: 24:26 folded into verse 22 (the reference prints these words there)
-- Swete-Amicarelli: 24:27 folded into verse 22 (the reference prints these words there)
-- Swete-Amicarelli: 24:28 folded into verse 22 (the reference prints these words there)
-- Swete-Amicarelli: 24:29 folded into verse 22 (the reference prints these words there)
-- Swete-Amicarelli: 24:30 folded into verse 22 (the reference prints these words there)
-- Swete-Amicarelli: 24:31 folded into verse 22 (the reference prints these words there)
-- Swete-Amicarelli: 24:32 folded into verse 22 (the reference prints these words there)
-- Swete-Amicarelli: 24:33 folded into verse 22 (the reference prints these words there)
-- Swete-Amicarelli: 24:34 folded into verse 22 (the reference prints these words there)
-- Swete-Amicarelli: 24:35 folded into verse 22 (the reference prints these words there)
-- Swete-Amicarelli: 24:36 folded into verse 22 (the reference prints these words there)
-- Swete-Amicarelli: 24:37 folded into verse 22 (the reference prints these words there)
-- Swete-Amicarelli: 41 verse(s) re-aligned by content (22←24:24, 23←24:38, 24←24:39, 25←24:40, 26←24:41, 27←24:42…)
+- Swete-Amicarelli: 24:24 not collated (no verse of the reference matches its wording)
+- Swete-Amicarelli: 24:25 not collated (no verse of the reference matches its wording)
+- Swete-Amicarelli: 24:26 not collated (no verse of the reference matches its wording)
+- Swete-Amicarelli: 24:27 not collated (no verse of the reference matches its wording)
+- Swete-Amicarelli: 24:28 not collated (no verse of the reference matches its wording)
+- Swete-Amicarelli: 24:29 not collated (no verse of the reference matches its wording)
+- Swete-Amicarelli: 24:30 not collated (no verse of the reference matches its wording)
+- Swete-Amicarelli: 24:31 not collated (no verse of the reference matches its wording)
+- Swete-Amicarelli: 24:32 not collated (no verse of the reference matches its wording)
+- Swete-Amicarelli: 24:33 not collated (no verse of the reference matches its wording)
+- Swete-Amicarelli: 24:34 not collated (no verse of the reference matches its wording)
+- Swete-Amicarelli: 12 verse(s) re-aligned by content (23←24:38, 24←24:39, 25←24:40, 26←24:41, 27←24:42, 28←24:43…)
 - 1st1K-LXX: verse 23:3 runs into its neighbour across the anchor's division between 23:2 and 23:3; re-divided there
 - 1st1K-LXX: verse 23:31 runs into its neighbour across the anchor's division between 23:30 and 23:31; re-divided there
 - 1st1K-LXX: 17:1 kept in its own chapter (stronger match to its own reference verse)
@@ -473,6 +471,7 @@
 - 1st1K-LXX: 23:33 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 23:34 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 23:35 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 24:77 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 25:1 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 25:2 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 25:3 kept in its own chapter (stronger match to its own reference verse)
@@ -610,21 +609,18 @@
 - 1st1K-LXX: 29:26 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 29:27 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 31:27 kept in its own chapter (stronger match to its own reference verse)
-- 1st1K-LXX: 24:24 folded into verse 22 (the reference prints these words there)
-- 1st1K-LXX: 24:25 folded into verse 22 (the reference prints these words there)
-- 1st1K-LXX: 24:26 folded into verse 22 (the reference prints these words there)
-- 1st1K-LXX: 24:27 folded into verse 22 (the reference prints these words there)
-- 1st1K-LXX: 24:28 folded into verse 22 (the reference prints these words there)
-- 1st1K-LXX: 24:29 folded into verse 22 (the reference prints these words there)
-- 1st1K-LXX: 24:30 folded into verse 22 (the reference prints these words there)
-- 1st1K-LXX: 24:31 folded into verse 22 (the reference prints these words there)
-- 1st1K-LXX: 24:32 folded into verse 22 (the reference prints these words there)
-- 1st1K-LXX: 24:33 folded into verse 22 (the reference prints these words there)
-- 1st1K-LXX: 24:34 folded into verse 22 (the reference prints these words there)
-- 1st1K-LXX: 24:35 folded into verse 22 (the reference prints these words there)
-- 1st1K-LXX: 24:36 folded into verse 22 (the reference prints these words there)
-- 1st1K-LXX: 24:37 folded into verse 22 (the reference prints these words there)
-- 1st1K-LXX: 41 verse(s) re-aligned by content (22←24:24, 23←24:38, 24←24:39, 25←24:40, 26←24:41, 27←24:42…)
+- 1st1K-LXX: 24:24 not collated (no verse of the reference matches its wording)
+- 1st1K-LXX: 24:25 not collated (no verse of the reference matches its wording)
+- 1st1K-LXX: 24:26 not collated (no verse of the reference matches its wording)
+- 1st1K-LXX: 24:27 not collated (no verse of the reference matches its wording)
+- 1st1K-LXX: 24:28 not collated (no verse of the reference matches its wording)
+- 1st1K-LXX: 24:29 not collated (no verse of the reference matches its wording)
+- 1st1K-LXX: 24:30 not collated (no verse of the reference matches its wording)
+- 1st1K-LXX: 24:31 not collated (no verse of the reference matches its wording)
+- 1st1K-LXX: 24:32 not collated (no verse of the reference matches its wording)
+- 1st1K-LXX: 24:33 not collated (no verse of the reference matches its wording)
+- 1st1K-LXX: 24:34 not collated (no verse of the reference matches its wording)
+- 1st1K-LXX: 12 verse(s) re-aligned by content (23←24:38, 24←24:39, 25←24:40, 26←24:41, 27←24:42, 28←24:43…)
 - Swete (B/A/א): verse 23:3 runs into its neighbour across the anchor's division between 23:2 and 23:3; re-divided there
 - Swete (B/A/א): verse 23:31 runs into its neighbour across the anchor's division between 23:30 and 23:31; re-divided there
 - Swete (B/A/א): 17:1 kept in its own chapter (stronger match to its own reference verse)
@@ -771,6 +767,7 @@
 - Swete (B/A/א): 23:33 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 23:34 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 23:35 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 24:77 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 25:1 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 25:2 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 25:3 kept in its own chapter (stronger match to its own reference verse)
@@ -908,21 +905,48 @@
 - Swete (B/A/א): 29:26 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 29:27 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 31:27 kept in its own chapter (stronger match to its own reference verse)
-- Swete (B/A/א): 24:24 folded into verse 22 (the reference prints these words there)
-- Swete (B/A/א): 24:25 folded into verse 22 (the reference prints these words there)
-- Swete (B/A/א): 24:26 folded into verse 22 (the reference prints these words there)
-- Swete (B/A/א): 24:27 folded into verse 22 (the reference prints these words there)
-- Swete (B/A/א): 24:28 folded into verse 22 (the reference prints these words there)
-- Swete (B/A/א): 24:29 folded into verse 22 (the reference prints these words there)
-- Swete (B/A/א): 24:30 folded into verse 22 (the reference prints these words there)
-- Swete (B/A/א): 24:31 folded into verse 22 (the reference prints these words there)
-- Swete (B/A/א): 24:32 folded into verse 22 (the reference prints these words there)
-- Swete (B/A/א): 24:33 folded into verse 22 (the reference prints these words there)
-- Swete (B/A/א): 24:34 folded into verse 22 (the reference prints these words there)
-- Swete (B/A/א): 24:35 folded into verse 22 (the reference prints these words there)
-- Swete (B/A/א): 24:36 folded into verse 22 (the reference prints these words there)
-- Swete (B/A/א): 24:37 folded into verse 22 (the reference prints these words there)
-- Swete (B/A/א): 41 verse(s) re-aligned by content (22←24:24, 23←24:38, 24←24:39, 25←24:40, 26←24:41, 27←24:42…)
+- Swete (B/A/א): 24:24 not collated (no verse of the reference matches its wording)
+- Swete (B/A/א): 24:25 not collated (no verse of the reference matches its wording)
+- Swete (B/A/א): 24:26 not collated (no verse of the reference matches its wording)
+- Swete (B/A/א): 24:27 not collated (no verse of the reference matches its wording)
+- Swete (B/A/א): 24:28 not collated (no verse of the reference matches its wording)
+- Swete (B/A/א): 24:29 not collated (no verse of the reference matches its wording)
+- Swete (B/A/א): 24:30 not collated (no verse of the reference matches its wording)
+- Swete (B/A/א): 24:31 not collated (no verse of the reference matches its wording)
+- Swete (B/A/א): 24:32 not collated (no verse of the reference matches its wording)
+- Swete (B/A/א): 24:33 not collated (no verse of the reference matches its wording)
+- Swete (B/A/א): 24:34 not collated (no verse of the reference matches its wording)
+- Swete (B/A/א): 12 verse(s) re-aligned by content (23←24:38, 24←24:39, 25←24:40, 26←24:41, 27←24:42, 28←24:43…)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 35 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:12)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 36 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:13)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 37 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:14)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 50 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:15)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 51 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:16)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 52 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:17)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 53 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:18)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 54 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:19)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 55 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:20)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 56 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:21)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 57 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:22)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 58 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:23)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 59 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:24)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 60 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:25)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 61 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:26)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 62 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:27)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 63 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:28)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 64 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:29)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 65 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:30)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 66 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:31)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 67 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:32)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 68 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 30:33)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 69 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 31:1)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 70 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 31:2)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 71 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 31:3)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 72 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 31:4)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 73 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 31:5)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 74 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 31:6)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 75 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 31:7)
+- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 76 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 31:8)
 
 ---
 
@@ -949,7 +973,7 @@
 **19** μὴ χαῖρε ἐπὶ κακοποιοῖς, μηδὲ ζήλου ἁμαρτωλούς·
 **20** οὐ γὰρ μὴ γένηται ἔκγονα πονηρῷ, λαμπτὴρ δὲ ἀσεβῶν σβεσθήσεται.
 **21** φοβοῦ τὸν θεόν, υἱέ, καὶ βασιλέα, καὶ μηθετέρῳ αὐτῶν ἀπειθήσῃς·
-**22** ἐξαίφνης γὰρ τίσονται τοὺς ἀσεβεῖς, τὰς δὲ τιμωρίας ἀμφοτέρων τίς γνώσεται; λόγον φυλασσόμενος υἱὸς ἀπωλείας ἐκτὸς ἔσται, δεχόμενος δὲ ἐδέξατο αὐτόν. μηδὲν ψεῦδος ἀπὸ γλώσσης βασιλεῖ λεγέσθω, καὶ οὐδὲν ψεῦδος αὐτοῦ ἀπὸ γλώσσης μὴ ἐξέλθῃ. μάχαιρα γλῶσσα βασιλέως καὶ οὐ σαρκίνη· ὃς δ᾽ ἂν παραδοθῇ, συντριβήσεται. ἐὰν γὰρ ὀξυνθῇ ὁ θυμὸς αὐτοῦ, σὺν νεύροις ἀνθρώπους ἀναλίσκει, καὶ ὀστᾶ ἀνθρώπων κατατρώγει, καὶ συνκαίει ὥσπερ φλόξ, ὥστε ἄβρωτα εἶναι νεοσσοῖς ἀετῶν. Τοὺς ἐμοὺς λόγους, υἱέ, φοβήθητι, καὶ δεξάμενος αὐτοὺς μετανόει. τάδε λέγει ὁ ἀνὴρ τοῖς πιστεύουσιν θεῷ, καὶ παύομαι. ἀφρονέστατος γάρ εἰμι πάντων ἀνθρώπων, καὶ φρόνησις ἀνθρώπων οὐκ ἔστιν ἐν ἐμοί. θεὸς δεδίδαχέν με σοφίαν, καὶ γνῶσιν ἁγίων ἔγνωκα. τίς ἀνέβη εἰς τὸν οὐρανὸν καὶ κατέβη; τίς συνήγαγεν ἀνέμους ἐν κόλπῳ; τίς συνέστρεψεν ὕδωρ ἐν ἱματίῳ; τίς ἐκράτησεν τῶν ἄκρων τῆς γῆς, τί ὄνομα αὐτῷ; ἢ τί ὄνομα τοῖς τέκνοις αὐτοῦ; πάντες γὰρ λόγοι θεοῦ πεπυρωμένοι, ὑπερασπίζει δὲ αὐτὸς τῶν εὐλαβουμένων αὐτόν. μὴ προσθῇς τοῖς λόγοις αὐτοῦ, ἵνα μὴ ἐλέγξῃ σε καὶ ψευδὴς γένῃ. δύο αἰτοῦμαι παρὰ σοῦ, μὴ ἀφέλῃς μου χάριν πρὸ τοῦ ἀποθανεῖν με· μάταιον λόγον καὶ ψευδῆ μακράν μου ποίησον, πλοῦτον δὲ καὶ πενίαν μή μοι δῷς, σύνταξον δέ μοι τὰ δέοντα καὶ τὰ αὐτάρκη· ἵνα μὴ πλησθεὶς ψευδὴς γένωμαι καὶ εἴπω Τίς με ὁρᾷ; ἢ πενηθεὶς κλέψω καὶ ὀμόσω τὸ ὄνομα τοῦ θεοῦ. μὴ παραδῷς οἰκέτην εἰς χεῖρας δεσπότου, μή ποτε καταράσηταί σε καὶ ἀφανισθῇς. ἔκγονον κακὸν πατέρα καταρᾶται, τὴν δὲ μητέρα οὐκ εὐλογεῖ. ἔκγονον κακὸν δίκαιον ἑαυτὸν κρίνει, τὴν δὲ ἔξοδον αὐτοῦ οὐκ ἀπένιψεν. ἔκγονον κακὸν ὑψηλοὺς ὀφθαλμοὺς ἔχει, τοῖς δὲ βλεφάροις αὐτοῦ ἐπαίρεται. ἔκγονον κακὸν μαχαίρας τοὺς ὀδόντας ἔχει καὶ τὰς μύλας τομίδας, ὥστε ἀναλίσκειν καὶ κατεσθίειν τοὺς ταπεινοὺς ἀπὸ τῆς γῆς καὶ τοὺς πένητας αὐτῶν ἐξ ἀνθρώπων.
+**22** ἐξαίφνης γὰρ τίσονται τοὺς ἀσεβεῖς, τὰς δὲ τιμωρίας ἀμφοτέρων τίς γνώσεται; λόγον φυλασσόμενος υἱὸς ἀπωλείας ἐκτὸς ἔσται, δεχόμενος δὲ ἐδέξατο αὐτόν. μηδὲν ψεῦδος ἀπὸ γλώσσης βασιλεῖ λεγέσθω, καὶ οὐδὲν ψεῦδος αὐτοῦ ἀπὸ γλώσσης μὴ ἐξέλθῃ. μάχαιρα γλῶσσα βασιλέως καὶ οὐ σαρκίνη· ὃς δ᾽ ἂν παραδοθῇ, συντριβήσεται. ἐὰν γὰρ ὀξυνθῇ ὁ θυμὸς αὐτοῦ, σὺν νεύροις ἀνθρώπους ἀναλίσκει, καὶ ὀστᾶ ἀνθρώπων κατατρώγει, καὶ συνκαίει ὥσπερ φλόξ, ὥστε ἄβρωτα εἶναι νεοσσοῖς ἀετῶν.
 **23** Ταῦτα δὲ λέγω ὑμῖν τοῖς σοφοῖς ἐπιγινώσκειν· αἰδεῖσθαι πρόσωπον ἐν κρίσει οὐ καλόν.
 **24** ὁ εἰπὼν τὸν ἀσεβῆ Δίκαιός ἐστιν, ἐπικατάρατος λαοῖς ἔσται καὶ μισητὸς εἰς ἔθνη·
 **25** οἱ δὲ ἐλέγχοντες βελτίους φανοῦνται, ἐπ᾽ αὐτοὺς δὲ ἥξει εὐλογία.
@@ -962,34 +986,6 @@
 **32** ὕστερον ἐγὼ μετενόησα, ἀπέβλεψα τοῦ ἐκλέξασθαι παιδείαν.
 **33** ὀλίγον νυστάζω, ὀλίγον δὲ καθυπνῶ, ὀλίγον δὲ ἐναγκαλίζομαι χερσὶν στήθη·
 **34** ἐὰν δὲ τοῦτο ποιῇς, ἥξει προπορευομένη ἡ πενία σου, καὶ ἡ ἔνδειά σου ὥσπερ ἀγαθὸς δρομεύς.
-**35** Τῇ βδέλλῃ τρεῖς θυγατέρες ἦσαν ἀγαπήσει ἀγαπώμεναι, καὶ αἱ τρεῖς αὗται οὐκ ἐνεπίμπλασαν αὐτήν. καὶ ἡ τετάρτη οὐκ ἠρκέσθη εἰπεῖν Ἱκανόν·
-**36** ᾅδης καὶ ἔρως γυναικὸς καὶ τάρταρος καὶ γῆ οὐκ ἐμπιπλαμένη ὕδατος καὶ ὕδωρ καὶ πῦρ οὐ μὴ εἴπωσιν Ἀρκεῖ.
-**37** ὀφθαλμὸν καταγελῶντα πατρὸς καὶ ἀτιμάζοντα γῆρας μητρός, ἐκκόψαισαν αὐτὸν κόρακες ἐκ τῶν φαράγγων, καὶ καταφάγοισαν αὐτὸν νεοσσοὶ ἀετῶν.
-**38** τρία δέ ἐστιν ἀδύνατά μοι νοῆσαι, καὶ τὸ τέταρτον οὐκ ἐπιγινώσκω·
-**39** ἴχνη ἀετοῦ πετομένου, καὶ ὁδοὺς ὄφεως ἐπὶ πέτρας, καὶ τρίβους νηὸς ποντοπορούσης, καὶ ὁδοὺς ἀνδρὸς ἐν νεότητι.
-**40** τοιαύτη ὁδὸς γυναικὸς μοιχαλίδος, ἣ ὅταν πράξῃ, ἀπονιψαμένη οὐδέν φησιν πεπραχέναι ἄτοπον.
-**41** διὰ τριῶν σείεται ἡ γῆ, τὸ δὲ τέταρτον οὐ δύναται φέρειν·
-**42** ἐὰν οἰκέτης βασιλεύσῃ, καὶ ἄφρων πλησθῇ σιτίων,
-**43** καὶ οἰκέτις ἐὰν ἐκβάλῃ τὴν ἑαυτῆς κυρίαν, καὶ μισητὴ γυνὴ ἐὰν τύχῃ ἀνδρὸς ἀγαθοῦ.
-**44** τέσσαρα δὲ ἐλάχιστα ἐπὶ τῆς γῆς, ταῦτα δέ ἐστιν σοφώτερα τῶν σοφῶν·
-**45** οἱ μύρμηκες οἷς μὴ ἔστιν ἰσχύς, καὶ ἑτοιμάζονται θέρους τὴν τροφήν·
-**46** καὶ οἱ χοιρογρύλλιοι, ἔθνος οὐκ ἰσχυρόν, οἳ ἐποιήσαντο ἐν πέτραις τοὺς ἑαυτῶν οἴκους·
-**47** ἀβασίλευτόν ἐστιν ἡ ἀκρίς, καὶ στρατεύει ἀφ᾽ ἑνὸς κελεύσματος εὐτάκτως·
-**48** καὶ καλαβώτης χερσὶν ἐρειδόμενος καὶ εὐάλωτος ὤν, κατοικεῖ ἐν ὀχυρώμασιν βασιλέων.
-**49** τρία δέ ἐστιν ἃ εὐόδως πορεύεται, καὶ τέταρτον ὃ καλῶς διαβαίνει·
-**50** σκύμνος λέοντος ἰσχυρότερος κτηνῶν, ὃς οὐκ ἀποστρέφεται οὐδὲ καταπτήσσει κτῆνος,
-**51** καὶ ἀλέκτωρ ἐνπεριπατῶν θηλείαις εὔψυχος, καὶ τράγος ἡγούμενος αἰπολίου. καὶ βασιλεὺς δημηγορῶν ἐν ἔθνει.
-**52** ἐὰν πρόῃ σεαυτὸν ἐν εὐφροσύνῃ, καὶ ἐκτείνῃς τὴν χεῖρά σου μετὰ μάχης, ἀτιμασθήσῃ.
-**53** ἄμελγε γάλα, καὶ ἔσται βούτυρον· ἐὰν δὲ ἐκπιέζῃς μυκτῆρας, ἐξελεύσεται αἷμα· ἐὰν δὲ ἐξέλκῃς λόγους, ἐξελεύσονται κρίσεις καὶ μάχαι.
-**54** Οἱ ἐμοὶ λόγοι εἴρηνται ὑπὸ θεοῦ· βασιλέως χρηματισμὸς ὃν ἐπαίδευσεν ἡ μήτηρ αὐτοῦ.
-**55** τί, τέκνον, τηρήσεις; τί; ῥήσεις θεοῦ· πρωτογενές, σοὶ λέγω, υἱέ· τί, τέκνον ἐμῆς κοιλίας; τί, τέκνον ἐμῶν εὐχῶν;
-**56** μὴ δῷς γυναιξὶ σὸν πλοῦτον, καὶ τὸν σὸν νοῦν καὶ βίον εἰς ὑστεροβουλίαν.
-**57** μετὰ βουλῆς πάντα ποίει, μετὰ βουλῆς οἰνοπότει. οἱ δυνάσται θυμώδεις εἰσίν, οἶνον δὲ μὴ πινέτωσαν·
-**58** ἵνα μὴ πιόντες ἐπιλάθωνται τῆς σοφίας, καὶ ὀρθὰ κρῖναι οὐ μὴ δύνωνται τοὺς ἀσθενεῖς.
-**59** δίδοτε μέθην τοῖς ἐν λύπαις, καὶ οἶνον πίνειν τοῖς ἐν ὀδύναις,
-**60** ἵνα ἐπιλάθωνται τῆς πενίας, καὶ τῶν πόνων μὴ μνησθῶσιν ἔτι.
-**61** ἄνοιγε σὸν στόμα λόγῳ θεοῦ, καὶ κρῖνε πάντας ὑγιῶς·
-**62** ἄνοιγε σὸν στόμα καὶ κρῖνε δικαίως, διάκρινε δὲ πένητα καὶ ἀσθενῆ.
 
 ---
 
@@ -1099,15 +1095,6 @@
 - **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **αὐτοῦ οὐ** Sixtine/Brenton *(omission / addition)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `πάντων` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἁπάντων** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
-  - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `ἐκράτησεν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἐκράτησε πάντων** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
-  - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `τὴν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τὴς** Sixtine/Brenton *(inflection or spelling (same stem))*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
-  - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `ἐξαίφνης` over `Ἐξαίφνης` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `λόγον` over `Λόγον` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `αὐτόν.` over `αὐτόν·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
@@ -1120,42 +1107,6 @@
 - *Disregarded Surface Variant:* kept `συνκαίει` over `συγκαίει` (Sixtine/Brenton) — *Prefix assimilation spelling (συνπ-/συμπ-, ἐνκ-/ἐγκ- type)*
 - *Disregarded Surface Variant:* kept `φλόξ,` over `φλὸξ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἀετῶν.` over `ἀετῶν·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `Τοὺς` over `τοὺς` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `λόγους,` over `λόγους` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `υἱέ,` over `υἱὲ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `φοβήθητι,` over `φοβήθητι.` (1st1K-LXX, Swete (B/A/א)) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `τάδε` over `Τάδε` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `πιστεύουσιν` over `πιστεύουσι` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
-- *Disregarded Surface Variant:* kept `θεῷ,` over `Θεῷ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ἀφρονέστατος` over `Ἀφρονέστατος` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `θεὸς` over `Θεὸς` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `δεδίδαχέν` over `δεδίδαχέ` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
-- *Disregarded Surface Variant:* kept `τίς` over `Τίς` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `γῆς,` over `γῆς;` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `πάντες` over `Πάντες` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `θεοῦ` over `Θεοῦ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `μὴ` over `Μὴ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `σε` over `σε,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `δύο` over `Δύο` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `με·` over `με.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `μάταιον` over `Μάταιον` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ἵνα` over `Ἵνα` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `γένωμαι` over `γένωμαι,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `εἴπω` over `εἴπω,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `Τίς` over `τίς` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ὁρᾷ` over `ὁρᾶ` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
-- *Disregarded Surface Variant:* kept `κλέψω` over `κλέψω,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `θεοῦ.` over `Θεοῦ.` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `μὴ` over `Μὴ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `μή ποτε` over `μήποτε` (Sixtine/Brenton) — *Word division differs (same letters written as one word or two)*
-- *Disregarded Surface Variant:* kept `ἔκγονον` over `Ἔκγονον` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ἔκγονον` over `Ἔκγονον` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `δὲ` over `δʼ` (Sixtine/Brenton) — *Elision (κατὰ / κατ’ type)*
-- *Disregarded Surface Variant:* kept `ἔκγονον` over `Ἔκγονον` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ἔκγονον` over `Ἔκγονον` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ἔχει` over `ἔχει,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `μύλας` over `μύλας,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `γῆς` over `γῆς,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### Proverbs 24:24
 - *Disregarded Surface Variant:* kept `ὁ` over `Ὁ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
@@ -1207,132 +1158,6 @@
 
 ### Proverbs 24:34
 - *Disregarded Surface Variant:* kept `ἐὰν` over `Ἐὰν` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-
-### Proverbs 24:35
-- *Disregarded Surface Variant:* kept `ἀγαπώμεναι,` over `ἀγαπώμεναι.` (1st1K-LXX, Swete (B/A/א)) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `αὐτήν.` over `αὐτὴν,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `εἰπεῖν` over `εἰπεῖν,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `Ἱκανόν·` over `ἱκανόν.` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-
-### Proverbs 24:36
-- **Apparatus:** `ᾅδης` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἄδης** Sixtine/Brenton *(inflection or spelling (same stem))*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
-  - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `καὶ τάρταρος` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **om.** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
-  - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- *Disregarded Surface Variant:* kept `γυναικὸς` over `γυναικὸς,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `ὕδατος` over `ὕδατος,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `εἴπωσιν` over `εἴπωσιν,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `Ἀρκεῖ.` over `ἀρκεῖ.` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-
-### Proverbs 24:37
-- *Disregarded Surface Variant:* kept `ὀφθαλμὸν` over `Ὀφθαλμὸν` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `πατρὸς` over `πατρὸς,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `μητρός,` over `μητρὸς,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `καταφάγοισαν` over `καταφἅγοισαν` (Swete-Amicarelli) — *Accent or breathing differs between accented editions (editorial interpretation)*
-
-### Proverbs 24:38
-- *Disregarded Surface Variant:* kept `τρία` over `Τρία` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-
-### Proverbs 24:39
-- *Disregarded Surface Variant:* kept `ἴχνη` over `Ἴχνη` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-
-### Proverbs 24:40
-- *Disregarded Surface Variant:* kept `τοιαύτη` over `Τοιαύτη` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ἣ` over `ἢ` (1st1K-LXX, Swete (B/A/א)) — *Accent or breathing differs between accented editions (editorial interpretation)*
-- *Disregarded Surface Variant:* kept `ὅταν` over `ὅτʼ ἂν` (Sixtine/Brenton) — *Word division differs (same letters written as one word or two)*
-- *Disregarded Surface Variant:* kept `πράξῃ,` over `πράξῃ` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `ἀπονιψαμένη` over `ἀπονιψαμένη,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `φησιν` over `φησι` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
-
-### Proverbs 24:41
-- *Disregarded Surface Variant:* kept `διὰ` over `Διὰ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-
-### Proverbs 24:42
-- *Disregarded Surface Variant:* kept `ἐὰν` over `Ἐὰν` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-
-### Proverbs 24:44
-- *Disregarded Surface Variant:* kept `τέσσαρα` over `τέσσερα`, `Τέσσαρα` (Sixtine/Brenton, Swete-Amicarelli) — *Number-word spelling convention (τεσσαρ- / τεσσερ-)*
-- *Disregarded Surface Variant:* kept `ἐστιν` over `ἐστι` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
-
-### Proverbs 24:45
-- *Disregarded Surface Variant:* kept `οἱ` over `Οἱ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `μὴ` over `μή` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ἔστιν` over `ἐστιν` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
-- *Disregarded Surface Variant:* kept `ἰσχύς,` over `ἰσχὺς,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-
-### Proverbs 24:46
-- *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `χοιρογρύλλιοι,` over `χοιρογρύλλιοι` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `ἰσχυρόν,` over `ἰσχυρὸν,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-
-### Proverbs 24:47
-- *Disregarded Surface Variant:* kept `ἀβασίλευτόν` over `Ἀβασίλευτόν` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ἀκρίς,` over `ἀκρὶς,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ἀφ᾽` over `ἀφʼ` (1st1K-LXX, Sixtine/Brenton, Swete (B/A/א)) — *Punctuation / spacing difference only*
-
-### Proverbs 24:48
-- *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ἐρειδόμενος` over `ἐρειδόμενος,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `ὤν,` over `ὢν,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ὀχυρώμασιν` over `ὀχυρώμασι` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
-
-### Proverbs 24:49
-- *Disregarded Surface Variant:* kept `τρία` over `Τρία` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-
-### Proverbs 24:50
-- *Disregarded Surface Variant:* kept `σκύμνος` over `Σκύμνος` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ἀποστρέφεται` over `ἀποστρέφεται,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `κτῆνος,` over `κτῆνος·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-
-### Proverbs 24:51
-- *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ἐνπεριπατῶν` over `ἐμπεριπατῶν` (Sixtine/Brenton) — *Prefix assimilation spelling (συνπ-/συμπ-, ἐνκ-/ἐγκ- type)*
-- *Disregarded Surface Variant:* kept `αἰπολίου.` over `αἰπολίου,` (1st1K-LXX, Sixtine/Brenton, Swete (B/A/א)) — *Punctuation / spacing difference only*
-
-### Proverbs 24:52
-- *Disregarded Surface Variant:* kept `ἐὰν` over `Ἐὰν` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-
-### Proverbs 24:53
-- *Disregarded Surface Variant:* kept `ἄμελγε` over `Ἄμελγε` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `μυκτῆρας,` over `μυκτῆρας` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `αἷμα·` over `αἷμα,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-
-### Proverbs 24:54
-- *Disregarded Surface Variant:* kept `θεοῦ· βασιλέως` over `θεοῦβασιλέως`, `Θεοῦ, βασιλέως` (1st1K-LXX, Sixtine/Brenton, Swete (B/A/א)) — *Word division differs (same letters written as one word or two)*
-- *Disregarded Surface Variant:* kept `χρηματισμὸς` over `χρηματισμὸς,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-
-### Proverbs 24:55
-- *Disregarded Surface Variant:* kept `τί,` over `Τί` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `τέκνον,` over `τέκνον` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `θεοῦ·` over `Θεοῦ·` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `πρωτογενές,` over `πρωτογενὲς` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `λέγω,` over `λέγω` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `τί,` over `τί` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `τί,` over `τί` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-
-### Proverbs 24:56
-- *Disregarded Surface Variant:* kept `μὴ` over `Μὴ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ὑστεροβουλίαν.` over `ὑστεροβουλίαν·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-
-### Proverbs 24:57
-- *Disregarded Surface Variant:* kept `οἱ` over `Οἱ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `εἰσίν,` over `εἰσὶν,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `πινέτωσαν·` over `πινέτωσαν,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-
-### Proverbs 24:59
-- *Disregarded Surface Variant:* kept `δίδοτε` over `Δίδοτε` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-
-### Proverbs 24:61
-- *Disregarded Surface Variant:* kept `ἄνοιγε` over `Ἄνοιγε` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `θεοῦ,` over `Θεοῦ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `κρῖνε` over `κρίνε` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
-- *Disregarded Surface Variant:* kept `ὑγιῶς·` over `ὑγιῶς.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-
-### Proverbs 24:62
-- *Disregarded Surface Variant:* kept `ἄνοιγε` over `Ἄνοιγε` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `κρῖνε` over `κρίνε` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ---
 
@@ -1511,14 +1336,14 @@
   - `Sixtine/Brenton`: Φοβοῦ τὸν Θεὸν υἱὲ, καὶ βασιλέα, καὶ μηθʼ ἑτέρῳ αὐτῶν ἀπειθήσῃς.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 5 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only; Word division differs (same letters written as one word or two)).
 
-### Verse 22 (Confidence: `4.1%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** ἐξαίφνης γὰρ τίσονται τοὺς ἀσεβεῖς, τὰς δὲ τιμωρίας ἀμφοτέρων τίς γνώσεται; λόγον φυλασσόμενος υἱὸς ἀπωλείας ἐκτὸς ἔσται, δεχόμενος δὲ ἐδέξατο αὐτόν. μηδὲν ψεῦδος ἀπὸ γλώσσης βασιλεῖ λεγέσθω, καὶ οὐδὲν ψεῦδος αὐτοῦ ἀπὸ γλώσσης μὴ ἐξέλθῃ. μάχαιρα γλῶσσα βασιλέως καὶ οὐ σαρκίνη· ὃς δ᾽ ἂν παραδοθῇ, συντριβήσεται. ἐὰν γὰρ ὀξυνθῇ ὁ θυμὸς αὐτοῦ, σὺν νεύροις ἀνθρώπους ἀναλίσκει, καὶ ὀστᾶ ἀνθρώπων κατατρώγει, καὶ συνκαίει ὥσπερ φλόξ, ὥστε ἄβρωτα εἶναι νεοσσοῖς ἀετῶν. Τοὺς ἐμοὺς λόγους, υἱέ, φοβήθητι, καὶ δεξάμενος αὐτοὺς μετανόει. τάδε λέγει ὁ ἀνὴρ τοῖς πιστεύουσιν θεῷ, καὶ παύομαι. ἀφρονέστατος γάρ εἰμι πάντων ἀνθρώπων, καὶ φρόνησις ἀνθρώπων οὐκ ἔστιν ἐν ἐμοί. θεὸς δεδίδαχέν με σοφίαν, καὶ γνῶσιν ἁγίων ἔγνωκα. τίς ἀνέβη εἰς τὸν οὐρανὸν καὶ κατέβη; τίς συνήγαγεν ἀνέμους ἐν κόλπῳ; τίς συνέστρεψεν ὕδωρ ἐν ἱματίῳ; τίς ἐκράτησεν τῶν ἄκρων τῆς γῆς, τί ὄνομα αὐτῷ; ἢ τί ὄνομα τοῖς τέκνοις αὐτοῦ; πάντες γὰρ λόγοι θεοῦ πεπυρωμένοι, ὑπερασπίζει δὲ αὐτὸς τῶν εὐλαβουμένων αὐτόν. μὴ προσθῇς τοῖς λόγοις αὐτοῦ, ἵνα μὴ ἐλέγξῃ σε καὶ ψευδὴς γένῃ. δύο αἰτοῦμαι παρὰ σοῦ, μὴ ἀφέλῃς μου χάριν πρὸ τοῦ ἀποθανεῖν με· μάταιον λόγον καὶ ψευδῆ μακράν μου ποίησον, πλοῦτον δὲ καὶ πενίαν μή μοι δῷς, σύνταξον δέ μοι τὰ δέοντα καὶ τὰ αὐτάρκη· ἵνα μὴ πλησθεὶς ψευδὴς γένωμαι καὶ εἴπω Τίς με ὁρᾷ; ἢ πενηθεὶς κλέψω καὶ ὀμόσω τὸ ὄνομα τοῦ θεοῦ. μὴ παραδῷς οἰκέτην εἰς χεῖρας δεσπότου, μή ποτε καταράσηταί σε καὶ ἀφανισθῇς. ἔκγονον κακὸν πατέρα καταρᾶται, τὴν δὲ μητέρα οὐκ εὐλογεῖ. ἔκγονον κακὸν δίκαιον ἑαυτὸν κρίνει, τὴν δὲ ἔξοδον αὐτοῦ οὐκ ἀπένιψεν. ἔκγονον κακὸν ὑψηλοὺς ὀφθαλμοὺς ἔχει, τοῖς δὲ βλεφάροις αὐτοῦ ἐπαίρεται. ἔκγονον κακὸν μαχαίρας τοὺς ὀδόντας ἔχει καὶ τὰς μύλας τομίδας, ὥστε ἀναλίσκειν καὶ κατεσθίειν τοὺς ταπεινοὺς ἀπὸ τῆς γῆς καὶ τοὺς πένητας αὐτῶν ἐξ ἀνθρώπων.
-  - `Swete-Amicarelli` *(numbered 24:24 in this witness)*: ἐξαίφνης γὰρ τίσονται τοὺς ἀσεβεῖς, τὰς δὲ τιμωρίας ἀμφοτέρων τίς γνώσεται; λόγον φυλασσόμενος υἱὸς ἀπωλείας ἐκτὸς ἔσται, δεχόμενος δὲ ἐδέξατο αὐτόν. μηδὲν ψεῦδος ἀπὸ γλώσσης βασιλεῖ λεγέσθω, καὶ οὐδὲν ψεῦδος αὐτοῦ ἀπὸ γλώσσης μὴ ἐξέλθῃ. μάχαιρα γλῶσσα βασιλέως καὶ οὐ σαρκίνη· ὃς δ᾽ ἂν παραδοθῇ, συντριβήσεται. ἐὰν γὰρ ὀξυνθῇ ὁ θυμὸς αὐτοῦ, σὺν νεύροις ἀνθρώπους ἀναλίσκει, καὶ ὀστᾶ ἀνθρώπων κατατρώγει, καὶ συνκαίει ὥσπερ φλόξ, ὥστε ἄβρωτα εἶναι νεοσσοῖς ἀετῶν. Τοὺς ἐμοὺς λόγους, υἱέ, φοβήθητι, καὶ δεξάμενος αὐτοὺς μετανόει. τάδε λέγει ὁ ἀνὴρ τοῖς πιστεύουσιν θεῷ, καὶ παύομαι. ἀφρονέστατος γάρ εἰμι πάντων ἀνθρώπων, καὶ φρόνησις ἀνθρώπων οὐκ ἔστιν ἐν ἐμοί. θεὸς δεδίδαχέν με σοφίαν, καὶ γνῶσιν ἁγίων ἔγνωκα. τίς ἀνέβη εἰς τὸν οὐρανὸν καὶ κατέβη; τίς συνήγαγεν ἀνέμους ἐν κόλπῳ; τίς συνέστρεψεν ὕδωρ ἐν ἱματίῳ; τίς ἐκράτησεν τῶν ἄκρων τῆς γῆς, τί ὄνομα αὐτῷ; ἢ τί ὄνομα τοῖς τέκνοις αὐτοῦ; πάντες γὰρ λόγοι θεοῦ πεπυρωμένοι, ὑπερασπίζει δὲ αὐτὸς τῶν εὐλαβουμένων αὐτόν. μὴ προσθῇς τοῖς λόγοις αὐτοῦ, ἵνα μὴ ἐλέγξῃ σε καὶ ψευδὴς γένῃ. δύο αἰτοῦμαι παρὰ σοῦ, μὴ ἀφέλῃς μου χάριν πρὸ τοῦ ἀποθανεῖν με· μάταιον λόγον καὶ ψευδῆ μακράν μου ποίησον, πλοῦτον δὲ καὶ πενίαν μή μοι δῷς, σύνταξον δέ μοι τὰ δέοντα καὶ τὰ αὐτάρκη· ἵνα μὴ πλησθεὶς ψευδὴς γένωμαι καὶ εἴπω Τίς με ὁρᾷ; ἢ πενηθεὶς κλέψω καὶ ὀμόσω τὸ ὄνομα τοῦ θεοῦ. μὴ παραδῷς οἰκέτην εἰς χεῖρας δεσπότου, μή ποτε καταράσηταί σε καὶ ἀφανισθῇς. ἔκγονον κακὸν πατέρα καταρᾶται, τὴν δὲ μητέρα οὐκ εὐλογεῖ. ἔκγονον κακὸν δίκαιον ἑαυτὸν κρίνει, τὴν δὲ ἔξοδον αὐτοῦ οὐκ ἀπένιψεν. ἔκγονον κακὸν ὑψηλοὺς ὀφθαλμοὺς ἔχει, τοῖς δὲ βλεφάροις αὐτοῦ ἐπαίρεται. ἔκγονον κακὸν μαχαίρας τοὺς ὀδόντας ἔχει καὶ τὰς μύλας τομίδας, ὥστε ἀναλίσκειν καὶ κατεσθίειν τοὺς ταπεινοὺς ἀπὸ τῆς γῆς καὶ τοὺς πένητας αὐτῶν ἐξ ἀνθρώπων.
-  - `1st1K-LXX` *(numbered 24:24 in this witness)*: ἐξαίφνης γὰρ τίσονται τοὺς ἀσεβεῖς, τὰς δὲ τιμωρίας ἀμφοτέρων τίς γνώσεται; λόγον φυλασσόμενος υἱὸς ἀπωλείας ἐκτὸς ἔσται, δεχόμενος δὲ ἐδέξατο αὐτόν. μηδὲν ψεῦδος ἀπὸ γλώσσης βασιλεῖ λεγέσθω, καὶ οὐδὲν ψεῦδος αὐτοῦ ἀπὸ γλώσσης μὴ ἐξέλθῃ. μάχαιρα γλῶσσα βασιλέως καὶ οὐ σαρκίνη· ὃς δʼ ἂν παραδοθῇ, συντριβήσεται. ἐὰν γὰρ ὀξυνθῇ ὁ θυμὸς αὐτοῦ, σὺν νεύροις ἀνθρώπους ἀναλίσκει, καὶ ὀστᾶ ἀνθρώπων κατατρώγει, καὶ συνκαίει ὥσπερ φλόξ, ὥστε ἄβρωτα εἶναι νεοσσοῖς ἀετῶν. Τοὺς ἐμοὺς λόγους, υἱέ, φοβήθητι. καὶ δεξάμενος αὐτοὺς μετανόει. τάδε λέγει ὁ ἀνὴρ τοῖς πιστεύουσιν θεῷ, καὶ παύομαι. ἀφρονέστατος γάρ εἰμι πάντων ἀνθρώπων, καὶ φρόνησις ἀνθρώπων οὐκ ἔστιν ἐν ἐμοί. θεὸς δεδίδαχέν με σοφίαν, καὶ γνῶσιν ἁγίων ἔγνωκα. τίς ἀνέβη εἰς τὸν οὐρανὸν καὶ κατέβη; τίς συνήγαγεν ἀνέμους ἐν κόλπῳ; τίς συνέστρεψεν ὕδωρ ἐν ἱματίῳ; τίς ἐκράτησεν τῶν ἄκρων τῆς γῆς, τί ὄνομα αὐτῷ; ἢ τί ὄνομα τοῖς τέκνοις αὐτοῦ; πάντες γὰρ λόγοι θεοῦ πεπυρωμένοι, ὑπερασπίζει δὲ αὐτὸς τῶν εὐλαβουμένων αὐτόν. μὴ προσθῇς τοῖς λόγοις αὐτοῦ, ἵνα μὴ ἐλέγξῃ σε καὶ ψευδὴς γένῃ. δύο αἰτοῦμαι παρὰ σοῦ, μὴ ἀφέλῃς μου χάριν πρὸ τοῦ ἀποθανεῖν με· μάταιον λόγον καὶ ψευδῆ μακράν μου ποίησον, πλοῦτον δὲ καὶ πενίαν μή μοι δῷς, σύνταξον δέ μοι τὰ δέοντα καὶ τὰ αὐτάρκη· ἵνα μὴ πλησθεὶς ψευδὴς γένωμαι καὶ εἴπω Τίς με ὁρᾶ ἢ πενηθεὶς κλέψω καὶ ὀμόσω τὸ ὄνομα τοῦ θεοῦ. μὴ παραδῷς οἰκέτην εἰς χεῖρας δεσπότου, μή ποτε καταράσηταί σε καὶ ἀφανισθῇς. ἔκγονον κακὸν πατέρα καταρᾶται, τὴν δὲ μητέρα οὐκ εὐλογεῖ. ἔκγονον κακὸν δίκαιον ἑαυτὸν κρίνει, τὴν δὲ ἔξοδον αὐτοῦ οὐκ ἀπένιψεν. ἔκγονον κακὸν ὑψηλοὺς ὀφθαλμοὺς ἔχει, τοῖς δὲ βλεφάροις αὐτοῦ ἐπαίρεται. ἔκγονον κακὸν μαχαίρας τοὺς ὀδόντας ἔχει καὶ τὰς μύλας τομίδας, ὥστε ἀναλίσκειν καὶ κατεσθίειν τοὺς ταπεινοὺς ἀπὸ τῆς γῆς καὶ τοὺς πένητας αὐτῶν ἐξ ἀνθρώπων.
-  - `Swete (B/A/א)` *(numbered 24:24 in this witness)*: ἐξαίφνης γὰρ τίσονται τοὺς ἀσεβεῖς, τὰς δὲ τιμωρίας ἀμφοτέρων τίς γνώσεται; λόγον φυλασσόμενος υἱὸς ἀπωλείας ἐκτὸς ἔσται, δεχόμενος δὲ ἐδέξατο αὐτόν. μηδὲν ψεῦδος ἀπὸ γλώσσης βασιλεῖ λεγέσθω, καὶ οὐδὲν ψεῦδος αὐτοῦ ἀπὸ γλώσσης μὴ ἐξέλθῃ. μάχαιρα γλῶσσα βασιλέως καὶ οὐ σαρκίνη· ὃς δʼ ἂν παραδοθῇ, συντριβήσεται. ἐὰν γὰρ ὀξυνθῇ ὁ θυμὸς αὐτοῦ, σὺν νεύροις ἀνθρώπους ἀναλίσκει, καὶ ὀστᾶ ἀνθρώπων κατατρώγει, καὶ συνκαίει ὥσπερ φλόξ, ὥστε ἄβρωτα εἶναι νεοσσοῖς ἀετῶν. Τοὺς ἐμοὺς λόγους, υἱέ, φοβήθητι. καὶ δεξάμενος αὐτοὺς μετανόει. τάδε λέγει ὁ ἀνὴρ τοῖς πιστεύουσιν θεῷ, καὶ παύομαι. ἀφρονέστατος γάρ εἰμι πάντων ἀνθρώπων, καὶ φρόνησις ἀνθρώπων οὐκ ἔστιν ἐν ἐμοί. θεὸς δεδίδαχέν με σοφίαν, καὶ γνῶσιν ἁγίων ἔγνωκα. τίς ἀνέβη εἰς τὸν οὐρανὸν καὶ κατέβη; τίς συνήγαγεν ἀνέμους ἐν κόλπῳ; τίς συνέστρεψεν ὕδωρ ἐν ἱματίῳ; τίς ἐκράτησεν τῶν ἄκρων τῆς γῆς, τί ὄνομα αὐτῷ; ἢ τί ὄνομα τοῖς τέκνοις αὐτοῦ; πάντες γὰρ λόγοι θεοῦ πεπυρωμένοι, ὑπερασπίζει δὲ αὐτὸς τῶν εὐλαβουμένων αὐτόν. μὴ προσθῇς τοῖς λόγοις αὐτοῦ, ἵνα μὴ ἐλέγξῃ σε καὶ ψευδὴς γένῃ. δύο αἰτοῦμαι παρὰ σοῦ, μὴ ἀφέλῃς μου χάριν πρὸ τοῦ ἀποθανεῖν με· μάταιον λόγον καὶ ψευδῆ μακράν μου ποίησον, πλοῦτον δὲ καὶ πενίαν μή μοι δῷς, σύνταξον δέ μοι τὰ δέοντα καὶ τὰ αὐτάρκη· ἵνα μὴ πλησθεὶς ψευδὴς γένωμαι καὶ εἴπω Τίς με ὁρᾶ ἢ πενηθεὶς κλέψω καὶ ὀμόσω τὸ ὄνομα τοῦ θεοῦ. μὴ παραδῷς οἰκέτην εἰς χεῖρας δεσπότου, μή ποτε καταράσηταί σε καὶ ἀφανισθῇς. ἔκγονον κακὸν πατέρα καταρᾶται, τὴν δὲ μητέρα οὐκ εὐλογεῖ. ἔκγονον κακὸν δίκαιον ἑαυτὸν κρίνει, τὴν δὲ ἔξοδον αὐτοῦ οὐκ ἀπένιψεν. ἔκγονον κακὸν ὑψηλοὺς ὀφθαλμοὺς ἔχει, τοῖς δὲ βλεφάροις αὐτοῦ ἐπαίρεται. ἔκγονον κακὸν μαχαίρας τοὺς ὀδόντας ἔχει καὶ τὰς μύλας τομίδας, ὥστε ἀναλίσκειν καὶ κατεσθίειν τοὺς ταπεινοὺς ἀπὸ τῆς γῆς καὶ τοὺς πένητας αὐτῶν ἐξ ἀνθρώπων.
-  - `Sixtine/Brenton`: Ἐξαίφνης γὰρ τίσονται τοὺς ἀσεβεῖς, τὰς δὲ τιμωρίας ἀμφοτέρων τίς γνώσεται; Λόγον φυλασσόμενος υἱὸς ἀπωλείας ἐκτὸς ἔσται, δεχόμενος δὲ ἐδέξατο αὐτόν· μηδὲν ψεῦδος ἀπὸ γλώσσης βασιλεῖ λεγέσθω, καὶ οὐδὲν ψεῦδος ἀπὸ γλώσσης αὐτοῦ οὐ μή ἐξέλθῃ· μάχαιρα γλῶσσα βασιλέως καὶ οὐ σαρκίνη, ὃς δʼ ἂν παραδοθῇ συντριβήσεται· ἐὰν γὰρ ὀξυνθῇ ὁ θυμὸς αὐτοῦ, σὺν νεύροις ἀνθρώπους ἀναλίσκει, καὶ ὀστᾶ ἀνθρώπων κατατρώγει, καὶ συγκαίει ὥσπερ φλὸξ, ὥστε ἄβρωτα εἶναι νεοσσοῖς ἀετῶν· τοὺς ἐμοὺς λόγους υἱὲ φοβήθητι, καὶ δεξάμενος αὐτοὺς μετανόει. Τάδε λέγει ὁ ἀνὴρ τοῖς πιστεύουσι Θεῷ, καὶ παύομαι. Ἀφρονέστατος γάρ εἰμι ἁπάντων ἀνθρώπων, καὶ φρόνησις ἀνθρώπων οὐκ ἔστιν ἐν ἐμοί. Θεὸς δεδίδαχέ με σοφίαν, καὶ γνῶσιν ἁγίων ἔγνωκα. Τίς ἀνέβη εἰς τὸν οὐρανὸν καὶ κατέβη; τίς συνήγαγεν ἀνέμους ἐν κόλπῳ; τίς συνέστρεψεν ὕδωρ ἐν ἱματίῳ; τίς ἐκράτησε πάντων τῶν ἄκρων τῆς γῆς; τί ὄνομα αὐτῷ; ἢ τί ὄνομα τοῖς τέκνοις αὐτοῦ; Πάντες γὰρ λόγοι Θεοῦ πεπυρωμένοι, ὑπερασπίζει δὲ αὐτὸς τῶν εὐλαβουμένων αὐτόν. Μὴ προσθῇς τοῖς λόγοις αὐτοῦ, ἵνα μὴ ἐλέγξῃ σε, καὶ ψευδὴς γένῃ. Δύο αἰτοῦμαι παρὰ σοῦ, μὴ ἀφέλῃς μου χάριν πρὸ τοῦ ἀποθανεῖν με. Μάταιον λόγον καὶ ψευδῆ μακράν μου ποίησον, πλοῦτον δὲ καὶ πενίαν μή μοι δῷς, σύνταξον δέ μοι τὰ δέοντα καὶ τὰ αὐτάρκη· Ἵνα μὴ πλησθεὶς ψευδὴς γένωμαι, καὶ εἴπω, τίς με ὁρᾷ; ἢ πενηθεὶς κλέψω, καὶ ὀμόσω τὸ ὄνομα τοῦ Θεοῦ. Μὴ παραδῷς οἰκέτην εἰς χεῖρας δεσπότου, μήποτε καταράσηταί σε καὶ ἀφανισθῇς. Ἔκγονον κακὸν πατέρα καταρᾶται, τὴς δὲ μητέρα οὐκ εὐλογεῖ. Ἔκγονον κακὸν δίκαιον ἑαυτὸν κρίνει, τὴν δʼ ἔξοδον αὐτοῦ οὐκ ἀπένιψεν. Ἔκγονον κακὸν ὑψηλοὺς ὀφθαλμοὺς ἔχει, τοῖς δὲ βλεφάροις αὐτοῦ ἐπαίρεται. Ἔκγονον κακὸν μαχαίρας τοὺς ὀδόντας ἔχει, καὶ τὰς μύλας, τομίδας, ὥστε ἀναλίσκειν καὶ κατεσθίειν τοὺς ταπεινοὺς ἀπὸ τῆς γῆς, καὶ τοὺς πένητας αὐτῶν ἐξ ἀνθρώπων.
-- **Philological Rationale:** [Omission in some witnesses] Adopted 'αὐτοῦ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over αὐτοῦ οὐ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'πάντων' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἁπάντων (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'ἐκράτησεν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἐκράτησε πάντων (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'τὴν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over τὴς (Sixtine/Brenton). Versification: 1st1K-LXX numbers this verse 24:24; Swete (B/A/א) numbers this verse 24:24; Swete-Amicarelli numbers this verse 24:24 (re-aligned by content). Also normalised 48 orthographic/surface variation(s).
-- *confidence:* Verse confidence 4% = product of 5 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
+### Verse 22 (Confidence: `28.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** ἐξαίφνης γὰρ τίσονται τοὺς ἀσεβεῖς, τὰς δὲ τιμωρίας ἀμφοτέρων τίς γνώσεται; λόγον φυλασσόμενος υἱὸς ἀπωλείας ἐκτὸς ἔσται, δεχόμενος δὲ ἐδέξατο αὐτόν. μηδὲν ψεῦδος ἀπὸ γλώσσης βασιλεῖ λεγέσθω, καὶ οὐδὲν ψεῦδος αὐτοῦ ἀπὸ γλώσσης μὴ ἐξέλθῃ. μάχαιρα γλῶσσα βασιλέως καὶ οὐ σαρκίνη· ὃς δ᾽ ἂν παραδοθῇ, συντριβήσεται. ἐὰν γὰρ ὀξυνθῇ ὁ θυμὸς αὐτοῦ, σὺν νεύροις ἀνθρώπους ἀναλίσκει, καὶ ὀστᾶ ἀνθρώπων κατατρώγει, καὶ συνκαίει ὥσπερ φλόξ, ὥστε ἄβρωτα εἶναι νεοσσοῖς ἀετῶν.
+  - `Swete-Amicarelli`: ἐξαίφνης γὰρ τίσονται τοὺς ἀσεβεῖς, τὰς δὲ τιμωρίας ἀμφοτέρων τίς γνώσεται; λόγον φυλασσόμενος υἱὸς ἀπωλείας ἐκτὸς ἔσται, δεχόμενος δὲ ἐδέξατο αὐτόν. μηδὲν ψεῦδος ἀπὸ γλώσσης βασιλεῖ λεγέσθω, καὶ οὐδὲν ψεῦδος αὐτοῦ ἀπὸ γλώσσης μὴ ἐξέλθῃ. μάχαιρα γλῶσσα βασιλέως καὶ οὐ σαρκίνη· ὃς δ᾽ ἂν παραδοθῇ, συντριβήσεται. ἐὰν γὰρ ὀξυνθῇ ὁ θυμὸς αὐτοῦ, σὺν νεύροις ἀνθρώπους ἀναλίσκει, καὶ ὀστᾶ ἀνθρώπων κατατρώγει, καὶ συνκαίει ὥσπερ φλόξ, ὥστε ἄβρωτα εἶναι νεοσσοῖς ἀετῶν.
+  - `1st1K-LXX`: ἐξαίφνης γὰρ τίσονται τοὺς ἀσεβεῖς, τὰς δὲ τιμωρίας ἀμφοτέρων τίς γνώσεται; λόγον φυλασσόμενος υἱὸς ἀπωλείας ἐκτὸς ἔσται, δεχόμενος δὲ ἐδέξατο αὐτόν. μηδὲν ψεῦδος ἀπὸ γλώσσης βασιλεῖ λεγέσθω, καὶ οὐδὲν ψεῦδος αὐτοῦ ἀπὸ γλώσσης μὴ ἐξέλθῃ. μάχαιρα γλῶσσα βασιλέως καὶ οὐ σαρκίνη· ὃς δʼ ἂν παραδοθῇ, συντριβήσεται. ἐὰν γὰρ ὀξυνθῇ ὁ θυμὸς αὐτοῦ, σὺν νεύροις ἀνθρώπους ἀναλίσκει, καὶ ὀστᾶ ἀνθρώπων κατατρώγει, καὶ συνκαίει ὥσπερ φλόξ, ὥστε ἄβρωτα εἶναι νεοσσοῖς ἀετῶν.
+  - `Swete (B/A/א)`: ἐξαίφνης γὰρ τίσονται τοὺς ἀσεβεῖς, τὰς δὲ τιμωρίας ἀμφοτέρων τίς γνώσεται; λόγον φυλασσόμενος υἱὸς ἀπωλείας ἐκτὸς ἔσται, δεχόμενος δὲ ἐδέξατο αὐτόν. μηδὲν ψεῦδος ἀπὸ γλώσσης βασιλεῖ λεγέσθω, καὶ οὐδὲν ψεῦδος αὐτοῦ ἀπὸ γλώσσης μὴ ἐξέλθῃ. μάχαιρα γλῶσσα βασιλέως καὶ οὐ σαρκίνη· ὃς δʼ ἂν παραδοθῇ, συντριβήσεται. ἐὰν γὰρ ὀξυνθῇ ὁ θυμὸς αὐτοῦ, σὺν νεύροις ἀνθρώπους ἀναλίσκει, καὶ ὀστᾶ ἀνθρώπων κατατρώγει, καὶ συνκαίει ὥσπερ φλόξ, ὥστε ἄβρωτα εἶναι νεοσσοῖς ἀετῶν.
+  - `Sixtine/Brenton`: Ἐξαίφνης γὰρ τίσονται τοὺς ἀσεβεῖς, τὰς δὲ τιμωρίας ἀμφοτέρων τίς γνώσεται; Λόγον φυλασσόμενος υἱὸς ἀπωλείας ἐκτὸς ἔσται, δεχόμενος δὲ ἐδέξατο αὐτόν· μηδὲν ψεῦδος ἀπὸ γλώσσης βασιλεῖ λεγέσθω, καὶ οὐδὲν ψεῦδος ἀπὸ γλώσσης αὐτοῦ οὐ μή ἐξέλθῃ· μάχαιρα γλῶσσα βασιλέως καὶ οὐ σαρκίνη, ὃς δʼ ἂν παραδοθῇ συντριβήσεται· ἐὰν γὰρ ὀξυνθῇ ὁ θυμὸς αὐτοῦ, σὺν νεύροις ἀνθρώπους ἀναλίσκει, καὶ ὀστᾶ ἀνθρώπων κατατρώγει, καὶ συγκαίει ὥσπερ φλὸξ, ὥστε ἄβρωτα εἶναι νεοσσοῖς ἀετῶν·
+- **Philological Rationale:** [Omission in some witnesses] Adopted 'αὐτοῦ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over αὐτοῦ οὐ (Sixtine/Brenton). Also normalised 12 orthographic/surface variation(s).
+- *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
 ### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ταῦτα δὲ λέγω ὑμῖν τοῖς σοφοῖς ἐπιγινώσκειν· αἰδεῖσθαι πρόσωπον ἐν κρίσει οὐ καλόν.
@@ -1616,228 +1441,3 @@
   - `Swete (B/A/א)` *(numbered 24:49 in this witness)*: ἐὰν δὲ τοῦτο ποιῇς, ἥξει προπορευομένη ἡ πενία σου, καὶ ἡ ἔνδειά σου ὥσπερ ἀγαθὸς δρομεύς.
   - `Sixtine/Brenton`: Ἐὰν δὲ τοῦτο ποιῇς, ἥξει προπορευομένη ἡ πενία σου, καὶ ἡ ἔνδειά σου ὥσπερ ἀγαθὸς δρομεύς.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 1 surface variation(s) (Accentuation / capitalisation / breathing convention). Versification: 1st1K-LXX numbers this verse 24:49; Swete (B/A/א) numbers this verse 24:49; Swete-Amicarelli numbers this verse 24:49 (re-aligned by content).
-
-### Verse 35 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** Τῇ βδέλλῃ τρεῖς θυγατέρες ἦσαν ἀγαπήσει ἀγαπώμεναι, καὶ αἱ τρεῖς αὗται οὐκ ἐνεπίμπλασαν αὐτήν. καὶ ἡ τετάρτη οὐκ ἠρκέσθη εἰπεῖν Ἱκανόν·
-  - `Swete-Amicarelli` *(numbered 24:50 in this witness)*: Τῇ βδέλλῃ τρεῖς θυγατέρες ἦσαν ἀγαπήσει ἀγαπώμεναι, καὶ αἱ τρεῖς αὗται οὐκ ἐνεπίμπλασαν αὐτήν. καὶ ἡ τετάρτη οὐκ ἠρκέσθη εἰπεῖν Ἱκανόν·
-  - `1st1K-LXX` *(numbered 24:50 in this witness)*: Τῇ βδέλλῃ τρεῖς θυγατέρες ἦσαν ἀγαπήσει ἀγαπώμεναι. καὶ αἱ τρεῖς αὗται οὐκ ἐνεπίμπλασαν αὐτήν. καὶ ἡ τετάρτη οὐκ ἠρκέσθη εἰπεῖν Ἱκανόν·
-  - `Swete (B/A/א)` *(numbered 24:50 in this witness)*: Τῇ βδέλλῃ τρεῖς θυγατέρες ἦσαν ἀγαπήσει ἀγαπώμεναι. καὶ αἱ τρεῖς αὗται οὐκ ἐνεπίμπλασαν αὐτήν. καὶ ἡ τετάρτη οὐκ ἠρκέσθη εἰπεῖν Ἱκανόν·
-  - `Sixtine/Brenton`: Τῇ βδέλλῃ τρεῖς θυγατέρες ἦσαν ἀγαπήσει ἀγαπώμεναι, καὶ αἱ τρεῖς αὗται οὐκ ἐνεπίμπλασαν αὐτὴν, καὶ ἡ τετάρτη οὐκ ἠρκέσθη εἰπεῖν, ἱκανόν.
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 4 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 24:50; Swete (B/A/א) numbers this verse 24:50; Swete-Amicarelli numbers this verse 24:50 (re-aligned by content).
-
-### Verse 36 (Confidence: `28.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** ᾅδης καὶ ἔρως γυναικὸς καὶ τάρταρος καὶ γῆ οὐκ ἐμπιπλαμένη ὕδατος καὶ ὕδωρ καὶ πῦρ οὐ μὴ εἴπωσιν Ἀρκεῖ.
-  - `Swete-Amicarelli` *(numbered 24:51 in this witness)*: ᾅδης καὶ ἔρως γυναικὸς καὶ τάρταρος καὶ γῆ οὐκ ἐμπιπλαμένη ὕδατος καὶ ὕδωρ καὶ πῦρ οὐ μὴ εἴπωσιν Ἀρκεῖ.
-  - `1st1K-LXX` *(numbered 24:51 in this witness)*: ᾅδης καὶ ἔρως γυναικὸς καὶ τάρταρος καὶ γῆ οὐκ ἐμπιπλαμένη ὕδατος καὶ ὕδωρ καὶ πῦρ οὐ μὴ εἴπωσιν Ἀρκεῖ.
-  - `Swete (B/A/א)` *(numbered 24:51 in this witness)*: ᾅδης καὶ ἔρως γυναικὸς καὶ τάρταρος καὶ γῆ οὐκ ἐμπιπλαμένη ὕδατος καὶ ὕδωρ καὶ πῦρ οὐ μὴ εἴπωσιν Ἀρκεῖ.
-  - `Sixtine/Brenton`: Ἄδης καὶ ἔρως γυναικὸς, καὶ γῆ οὐκ ἐμπιπλαμένη ὕδατος, καὶ ὕδωρ καὶ πῦρ οὐ μὴ εἴπωσιν, ἀρκεῖ.
-- **Philological Rationale:** [Iota subscript differs (a case difference such as γῆ / γῇ, not an accent convention)] Adopted 'ᾅδης' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἄδης (Sixtine/Brenton). [Variation unit spanning several words] Adopted 'καὶ τάρταρος' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). Versification: 1st1K-LXX numbers this verse 24:51; Swete (B/A/א) numbers this verse 24:51; Swete-Amicarelli numbers this verse 24:51 (re-aligned by content). Also normalised 4 orthographic/surface variation(s).
-- *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
-
-### Verse 37 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** ὀφθαλμὸν καταγελῶντα πατρὸς καὶ ἀτιμάζοντα γῆρας μητρός, ἐκκόψαισαν αὐτὸν κόρακες ἐκ τῶν φαράγγων, καὶ καταφάγοισαν αὐτὸν νεοσσοὶ ἀετῶν.
-  - `Swete-Amicarelli` *(numbered 24:52 in this witness)*: ὀφθαλμὸν καταγελῶντα πατρὸς καὶ ἀτιμάζοντα γῆρας μητρός, ἐκκόψαισαν αὐτὸν κόρακες ἐκ τῶν φαράγγων, καὶ καταφἅγοισαν αὐτὸν νεοσσοὶ ἀετῶν.
-  - `1st1K-LXX` *(numbered 24:52 in this witness)*: ὀφθαλμὸν καταγελῶντα πατρὸς καὶ ἀτιμάζοντα γῆρας μητρός, ἐκκόψαισαν αὐτὸν κόρακες ἐκ τῶν φαράγγων, καὶ καταφάγοισαν αὐτὸν νεοσσοὶ ἀετῶν.
-  - `Swete (B/A/א)` *(numbered 24:52 in this witness)*: ὀφθαλμὸν καταγελῶντα πατρὸς καὶ ἀτιμάζοντα γῆρας μητρός, ἐκκόψαισαν αὐτὸν κόρακες ἐκ τῶν φαράγγων, καὶ καταφάγοισαν αὐτὸν νεοσσοὶ ἀετῶν.
-  - `Sixtine/Brenton`: Ὀφθαλμὸν καταγελῶντα πατρὸς, καὶ ἀτιμάζοντα γῆρας μητρὸς, ἐκκόψαισαν αὐτὸν κόρακες ἐκ τῶν φαράγγων, καὶ καταφάγοισαν αὐτὸν νεοσσοὶ ἀετῶν.
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 4 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 24:52; Swete (B/A/א) numbers this verse 24:52; Swete-Amicarelli numbers this verse 24:52 (re-aligned by content).
-
-### Verse 38 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** τρία δέ ἐστιν ἀδύνατά μοι νοῆσαι, καὶ τὸ τέταρτον οὐκ ἐπιγινώσκω·
-  - `Swete-Amicarelli` *(numbered 24:53 in this witness)*: τρία δέ ἐστιν ἀδύνατά μοι νοῆσαι, καὶ τὸ τέταρτον οὐκ ἐπιγινώσκω·
-  - `1st1K-LXX` *(numbered 24:53 in this witness)*: τρία δέ ἐστιν ἀδύνατά μοι νοῆσαι, καὶ τὸ τέταρτον οὐκ ἐπιγινώσκω·
-  - `Swete (B/A/א)` *(numbered 24:53 in this witness)*: τρία δέ ἐστιν ἀδύνατά μοι νοῆσαι, καὶ τὸ τέταρτον οὐκ ἐπιγινώσκω·
-  - `Sixtine/Brenton`: Τρία δέ ἐστιν ἀδύνατά μοι νοῆσαι, καὶ τὸ τέταρτον οὐκ ἐπιγινώσκω·
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 1 surface variation(s) (Accentuation / capitalisation / breathing convention). Versification: 1st1K-LXX numbers this verse 24:53; Swete (B/A/א) numbers this verse 24:53; Swete-Amicarelli numbers this verse 24:53 (re-aligned by content).
-
-### Verse 39 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** ἴχνη ἀετοῦ πετομένου, καὶ ὁδοὺς ὄφεως ἐπὶ πέτρας, καὶ τρίβους νηὸς ποντοπορούσης, καὶ ὁδοὺς ἀνδρὸς ἐν νεότητι.
-  - `Swete-Amicarelli` *(numbered 24:54 in this witness)*: ἴχνη ἀετοῦ πετομένου, καὶ ὁδοὺς ὄφεως ἐπὶ πέτρας, καὶ τρίβους νηὸς ποντοπορούσης, καὶ ὁδοὺς ἀνδρὸς ἐν νεότητι.
-  - `1st1K-LXX` *(numbered 24:54 in this witness)*: ἴχνη ἀετοῦ πετομένου, καὶ ὁδοὺς ὄφεως ἐπὶ πέτρας, καὶ τρίβους νηὸς ποντοπορούσης, καὶ ὁδοὺς ἀνδρὸς ἐν νεότητι.
-  - `Swete (B/A/א)` *(numbered 24:54 in this witness)*: ἴχνη ἀετοῦ πετομένου, καὶ ὁδοὺς ὄφεως ἐπὶ πέτρας, καὶ τρίβους νηὸς ποντοπορούσης, καὶ ὁδοὺς ἀνδρὸς ἐν νεότητι.
-  - `Sixtine/Brenton`: Ἴχνη ἀετοῦ πετομένου, καὶ ὁδοὺς ὄφεως ἐπὶ πέτρας, καὶ τρίβους νηὸς ποντοπορούσης, καὶ ὁδοὺς ἀνδρὸς ἐν νεότητι.
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 1 surface variation(s) (Accentuation / capitalisation / breathing convention). Versification: 1st1K-LXX numbers this verse 24:54; Swete (B/A/א) numbers this verse 24:54; Swete-Amicarelli numbers this verse 24:54 (re-aligned by content).
-
-### Verse 40 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** τοιαύτη ὁδὸς γυναικὸς μοιχαλίδος, ἣ ὅταν πράξῃ, ἀπονιψαμένη οὐδέν φησιν πεπραχέναι ἄτοπον.
-  - `Swete-Amicarelli` *(numbered 24:55 in this witness)*: τοιαύτη ὁδὸς γυναικὸς μοιχαλίδος, ἣ ὅταν πράξῃ, ἀπονιψαμένη οὐδέν φησιν πεπραχέναι ἄτοπον.
-  - `1st1K-LXX` *(numbered 24:55 in this witness)*: τοιαύτη ὁδὸς γυναικὸς μοιχαλίδος, ἢ ὅταν πράξῃ, ἀπονιψαμένη οὐδέν φησιν πεπραχέναι ἄτοπον.
-  - `Swete (B/A/א)` *(numbered 24:55 in this witness)*: τοιαύτη ὁδὸς γυναικὸς μοιχαλίδος, ἢ ὅταν πράξῃ, ἀπονιψαμένη οὐδέν φησιν πεπραχέναι ἄτοπον.
-  - `Sixtine/Brenton`: Τοιαύτη ὁδὸς γυναικὸς μοιχαλίδος, ἣ ὅτʼ ἂν πράξῃ ἀπονιψαμένη, οὐδέν φησι πεπραχέναι ἄτοπον.
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 6 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only; Word division differs (same letters written as one word or two)). Versification: 1st1K-LXX numbers this verse 24:55; Swete (B/A/א) numbers this verse 24:55; Swete-Amicarelli numbers this verse 24:55 (re-aligned by content).
-
-### Verse 41 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** διὰ τριῶν σείεται ἡ γῆ, τὸ δὲ τέταρτον οὐ δύναται φέρειν·
-  - `Swete-Amicarelli` *(numbered 24:56 in this witness)*: διὰ τριῶν σείεται ἡ γῆ, τὸ δὲ τέταρτον οὐ δύναται φέρειν·
-  - `1st1K-LXX` *(numbered 24:56 in this witness)*: διὰ τριῶν σείεται ἡ γῆ, τὸ δὲ τέταρτον οὐ δύναται φέρειν·
-  - `Swete (B/A/א)` *(numbered 24:56 in this witness)*: διὰ τριῶν σείεται ἡ γῆ, τὸ δὲ τέταρτον οὐ δύναται φέρειν·
-  - `Sixtine/Brenton`: Διὰ τριῶν σείεται ἡ γῆ, τὸ δὲ τέταρτον οὐ δύναται φέρειν·
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 1 surface variation(s) (Accentuation / capitalisation / breathing convention). Versification: 1st1K-LXX numbers this verse 24:56; Swete (B/A/א) numbers this verse 24:56; Swete-Amicarelli numbers this verse 24:56 (re-aligned by content).
-
-### Verse 42 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** ἐὰν οἰκέτης βασιλεύσῃ, καὶ ἄφρων πλησθῇ σιτίων,
-  - `Swete-Amicarelli` *(numbered 24:57 in this witness)*: ἐὰν οἰκέτης βασιλεύσῃ, καὶ ἄφρων πλησθῇ σιτίων,
-  - `1st1K-LXX` *(numbered 24:57 in this witness)*: ἐὰν οἰκέτης βασιλεύσῃ, καὶ ἄφρων πλησθῇ σιτίων,
-  - `Swete (B/A/א)` *(numbered 24:57 in this witness)*: ἐὰν οἰκέτης βασιλεύσῃ, καὶ ἄφρων πλησθῇ σιτίων,
-  - `Sixtine/Brenton`: Ἐὰν οἰκέτης βασιλεύσῃ, καὶ ἄφρων πλησθῇ σιτίων,
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 1 surface variation(s) (Accentuation / capitalisation / breathing convention). Versification: 1st1K-LXX numbers this verse 24:57; Swete (B/A/א) numbers this verse 24:57; Swete-Amicarelli numbers this verse 24:57 (re-aligned by content).
-
-### Verse 43 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** καὶ οἰκέτις ἐὰν ἐκβάλῃ τὴν ἑαυτῆς κυρίαν, καὶ μισητὴ γυνὴ ἐὰν τύχῃ ἀνδρὸς ἀγαθοῦ.
-  - `Swete-Amicarelli` *(numbered 24:58 in this witness)*: καὶ οἰκέτις ἐὰν ἐκβάλῃ τὴν ἑαυτῆς κυρίαν, καὶ μισητὴ γυνὴ ἐὰν τύχῃ ἀνδρὸς ἀγαθοῦ.
-  - `1st1K-LXX` *(numbered 24:58 in this witness)*: καὶ οἰκέτις ἐὰν ἐκβάλῃ τὴν ἑαυτῆς κυρίαν, καὶ μισητὴ γυνὴ ἐὰν τύχῃ ἀνδρὸς ἀγαθοῦ.
-  - `Swete (B/A/א)` *(numbered 24:58 in this witness)*: καὶ οἰκέτις ἐὰν ἐκβάλῃ τὴν ἑαυτῆς κυρίαν, καὶ μισητὴ γυνὴ ἐὰν τύχῃ ἀνδρὸς ἀγαθοῦ.
-  - `Sixtine/Brenton`: καὶ οἰκέτις ἐὰν ἐκβάλῃ τὴν ἑαυτῆς κυρίαν, καὶ μισητὴ γυνὴ ἐὰν τύχῃ ἀνδρὸς ἀγαθοῦ.
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Versification: 1st1K-LXX numbers this verse 24:58; Swete (B/A/א) numbers this verse 24:58; Swete-Amicarelli numbers this verse 24:58 (re-aligned by content).
-
-### Verse 44 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** τέσσαρα δὲ ἐλάχιστα ἐπὶ τῆς γῆς, ταῦτα δέ ἐστιν σοφώτερα τῶν σοφῶν·
-  - `Swete-Amicarelli` *(numbered 24:59 in this witness)*: τέσσερα δὲ ἐλάχιστα ἐπὶ τῆς γῆς, ταῦτα δέ ἐστιν σοφώτερα τῶν σοφῶν·
-  - `1st1K-LXX` *(numbered 24:59 in this witness)*: τέσσαρα δὲ ἐλάχιστα ἐπὶ τῆς γῆς, ταῦτα δέ ἐστιν σοφώτερα τῶν σοφῶν·
-  - `Swete (B/A/א)` *(numbered 24:59 in this witness)*: τέσσαρα δὲ ἐλάχιστα ἐπὶ τῆς γῆς, ταῦτα δέ ἐστιν σοφώτερα τῶν σοφῶν·
-  - `Sixtine/Brenton`: Τέσσαρα δὲ ἐλάχιστα ἐπὶ τῆς γῆς, ταῦτα δέ ἐστι σοφώτερα τῶν σοφῶν·
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 2 surface variation(s) (Euphonic movable-nu (-ν) variation; Number-word spelling convention (τεσσαρ- / τεσσερ-)). Versification: 1st1K-LXX numbers this verse 24:59; Swete (B/A/א) numbers this verse 24:59; Swete-Amicarelli numbers this verse 24:59 (re-aligned by content).
-
-### Verse 45 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** οἱ μύρμηκες οἷς μὴ ἔστιν ἰσχύς, καὶ ἑτοιμάζονται θέρους τὴν τροφήν·
-  - `Swete-Amicarelli` *(numbered 24:60 in this witness)*: οἱ μύρμηκες οἷς μὴ ἔστιν ἰσχύς, καὶ ἑτοιμάζονται θέρους τὴν τροφήν·
-  - `1st1K-LXX` *(numbered 24:60 in this witness)*: οἱ μύρμηκες οἷς μὴ ἔστιν ἰσχύς, καὶ ἑτοιμάζονται θέρους τὴν τροφήν·
-  - `Swete (B/A/א)` *(numbered 24:60 in this witness)*: οἱ μύρμηκες οἷς μὴ ἔστιν ἰσχύς, καὶ ἑτοιμάζονται θέρους τὴν τροφήν·
-  - `Sixtine/Brenton`: Οἱ μύρμηκες οἷς μή ἐστιν ἰσχὺς, καὶ ἑτοιμάζονται θέρους τὴν τροφήν·
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 4 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention). Versification: 1st1K-LXX numbers this verse 24:60; Swete (B/A/א) numbers this verse 24:60; Swete-Amicarelli numbers this verse 24:60 (re-aligned by content).
-
-### Verse 46 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** καὶ οἱ χοιρογρύλλιοι, ἔθνος οὐκ ἰσχυρόν, οἳ ἐποιήσαντο ἐν πέτραις τοὺς ἑαυτῶν οἴκους·
-  - `Swete-Amicarelli` *(numbered 24:61 in this witness)*: καὶ οἱ χοιρογρύλλιοι, ἔθνος οὐκ ἰσχυρόν, οἳ ἐποιήσαντο ἐν πέτραις τοὺς ἑαυτῶν οἴκους·
-  - `1st1K-LXX` *(numbered 24:61 in this witness)*: καὶ οἱ χοιρογρύλλιοι, ἔθνος οὐκ ἰσχυρόν, οἳ ἐποιήσαντο ἐν πέτραις τοὺς ἑαυτῶν οἴκους·
-  - `Swete (B/A/א)` *(numbered 24:61 in this witness)*: καὶ οἱ χοιρογρύλλιοι, ἔθνος οὐκ ἰσχυρόν, οἳ ἐποιήσαντο ἐν πέτραις τοὺς ἑαυτῶν οἴκους·
-  - `Sixtine/Brenton`: Καὶ οἱ χοιρογρύλλιοι ἔθνος οὐκ ἰσχυρὸν, οἳ ἐποιήσαντο ἐν πέτραις τοὺς ἑαυτῶν οἴκους·
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 24:61; Swete (B/A/א) numbers this verse 24:61; Swete-Amicarelli numbers this verse 24:61 (re-aligned by content).
-
-### Verse 47 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** ἀβασίλευτόν ἐστιν ἡ ἀκρίς, καὶ στρατεύει ἀφ᾽ ἑνὸς κελεύσματος εὐτάκτως·
-  - `Swete-Amicarelli` *(numbered 24:62 in this witness)*: ἀβασίλευτόν ἐστιν ἡ ἀκρίς, καὶ στρατεύει ἀφ᾽ ἑνὸς κελεύσματος εὐτάκτως·
-  - `1st1K-LXX` *(numbered 24:62 in this witness)*: ἀβασίλευτόν ἐστιν ἡ ἀκρίς, καὶ στρατεύει ἀφʼ ἑνὸς κελεύσματος εὐτάκτως·
-  - `Swete (B/A/א)` *(numbered 24:62 in this witness)*: ἀβασίλευτόν ἐστιν ἡ ἀκρίς, καὶ στρατεύει ἀφʼ ἑνὸς κελεύσματος εὐτάκτως·
-  - `Sixtine/Brenton`: Ἀβασίλευτόν ἐστιν ἡ ἀκρὶς, καὶ στρατεύει ἀφʼ ἑνὸς κελεύσματος εὐτάκτως·
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 24:62; Swete (B/A/א) numbers this verse 24:62; Swete-Amicarelli numbers this verse 24:62 (re-aligned by content).
-
-### Verse 48 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** καὶ καλαβώτης χερσὶν ἐρειδόμενος καὶ εὐάλωτος ὤν, κατοικεῖ ἐν ὀχυρώμασιν βασιλέων.
-  - `Swete-Amicarelli` *(numbered 24:63 in this witness)*: καὶ καλαβώτης χερσὶν ἐρειδόμενος καὶ εὐάλωτος ὤν, κατοικεῖ ἐν ὀχυρώμασιν βασιλέων.
-  - `1st1K-LXX` *(numbered 24:63 in this witness)*: καὶ καλαβώτης χερσὶν ἐρειδόμενος καὶ εὐάλωτος ὤν, κατοικεῖ ἐν ὀχυρώμασιν βασιλέων.
-  - `Swete (B/A/א)` *(numbered 24:63 in this witness)*: καὶ καλαβώτης χερσὶν ἐρειδόμενος καὶ εὐάλωτος ὤν, κατοικεῖ ἐν ὀχυρώμασιν βασιλέων.
-  - `Sixtine/Brenton`: Καὶ καλαβώτης χερσὶν ἐρειδόμενος, καὶ εὐάλωτος ὢν, κατοικεῖ ἐν ὀχυρώμασι βασιλέων.
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 4 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 24:63; Swete (B/A/א) numbers this verse 24:63; Swete-Amicarelli numbers this verse 24:63 (re-aligned by content).
-
-### Verse 49 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** τρία δέ ἐστιν ἃ εὐόδως πορεύεται, καὶ τέταρτον ὃ καλῶς διαβαίνει·
-  - `Swete-Amicarelli` *(numbered 24:64 in this witness)*: τρία δέ ἐστιν ἃ εὐόδως πορεύεται, καὶ τέταρτον ὃ καλῶς διαβαίνει·
-  - `1st1K-LXX` *(numbered 24:64 in this witness)*: τρία δέ ἐστιν ἃ εὐόδως πορεύεται, καὶ τέταρτον ὃ καλῶς διαβαίνει·
-  - `Swete (B/A/א)` *(numbered 24:64 in this witness)*: τρία δέ ἐστιν ἃ εὐόδως πορεύεται, καὶ τέταρτον ὃ καλῶς διαβαίνει·
-  - `Sixtine/Brenton`: Τρία δέ ἐστιν ἃ εὐόδως πορεύεται, καὶ τέταρτον ὃ καλῶς διαβαίνει·
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 1 surface variation(s) (Accentuation / capitalisation / breathing convention). Versification: 1st1K-LXX numbers this verse 24:64; Swete (B/A/א) numbers this verse 24:64; Swete-Amicarelli numbers this verse 24:64 (re-aligned by content).
-
-### Verse 50 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** σκύμνος λέοντος ἰσχυρότερος κτηνῶν, ὃς οὐκ ἀποστρέφεται οὐδὲ καταπτήσσει κτῆνος,
-  - `Swete-Amicarelli` *(numbered 24:65 in this witness)*: σκύμνος λέοντος ἰσχυρότερος κτηνῶν, ὃς οὐκ ἀποστρέφεται οὐδὲ καταπτήσσει κτῆνος,
-  - `1st1K-LXX` *(numbered 24:65 in this witness)*: σκύμνος λέοντος ἰσχυρότερος κτηνῶν, ὃς οὐκ ἀποστρέφεται οὐδὲ καταπτήσσει κτῆνος,
-  - `Swete (B/A/א)` *(numbered 24:65 in this witness)*: σκύμνος λέοντος ἰσχυρότερος κτηνῶν, ὃς οὐκ ἀποστρέφεται οὐδὲ καταπτήσσει κτῆνος,
-  - `Sixtine/Brenton`: Σκύμνος λέοντος ἰσχυρότερος κτηνῶν, ὃς οὐκ ἀποστρέφεται, οὐδὲ καταπτήσσει κτῆνος·
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 24:65; Swete (B/A/א) numbers this verse 24:65; Swete-Amicarelli numbers this verse 24:65 (re-aligned by content).
-
-### Verse 51 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** καὶ ἀλέκτωρ ἐνπεριπατῶν θηλείαις εὔψυχος, καὶ τράγος ἡγούμενος αἰπολίου. καὶ βασιλεὺς δημηγορῶν ἐν ἔθνει.
-  - `Swete-Amicarelli` *(numbered 24:66 in this witness)*: καὶ ἀλέκτωρ ἐνπεριπατῶν θηλείαις εὔψυχος, καὶ τράγος ἡγούμενος αἰπολίου. καὶ βασιλεὺς δημηγορῶν ἐν ἔθνει.
-  - `1st1K-LXX` *(numbered 24:66 in this witness)*: καὶ ἀλέκτωρ ἐνπεριπατῶν θηλείαις εὔψυχος, καὶ τράγος ἡγούμενος αἰπολίου, καὶ βασιλεὺς δημηγορῶν ἐν ἔθνει.
-  - `Swete (B/A/א)` *(numbered 24:66 in this witness)*: καὶ ἀλέκτωρ ἐνπεριπατῶν θηλείαις εὔψυχος, καὶ τράγος ἡγούμενος αἰπολίου, καὶ βασιλεὺς δημηγορῶν ἐν ἔθνει.
-  - `Sixtine/Brenton`: Καὶ ἀλέκτωρ ἐμπεριπατῶν θηλείαις εὔψυχος, καὶ τράγος ἡγούμενος αἰπολίου, καὶ βασιλεὺς δημηγορῶν ἐν ἔθνει.
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Prefix assimilation spelling (συνπ-/συμπ-, ἐνκ-/ἐγκ- type); Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 24:66; Swete (B/A/א) numbers this verse 24:66; Swete-Amicarelli numbers this verse 24:66 (re-aligned by content).
-
-### Verse 52 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** ἐὰν πρόῃ σεαυτὸν ἐν εὐφροσύνῃ, καὶ ἐκτείνῃς τὴν χεῖρά σου μετὰ μάχης, ἀτιμασθήσῃ.
-  - `Swete-Amicarelli` *(numbered 24:67 in this witness)*: ἐὰν πρόῃ σεαυτὸν ἐν εὐφροσύνῃ, καὶ ἐκτείνῃς τὴν χεῖρά σου μετὰ μάχης, ἀτιμασθήσῃ.
-  - `1st1K-LXX` *(numbered 24:67 in this witness)*: ἐὰν πρόῃ σεαυτὸν ἐν εὐφροσύνῃ, καὶ ἐκτείνῃς τὴν χεῖρά σου μετὰ μάχης, ἀτιμασθήσῃ.
-  - `Swete (B/A/א)` *(numbered 24:67 in this witness)*: ἐὰν πρόῃ σεαυτὸν ἐν εὐφροσύνῃ, καὶ ἐκτείνῃς τὴν χεῖρά σου μετὰ μάχης, ἀτιμασθήσῃ.
-  - `Sixtine/Brenton`: Ἐὰν πρόῃ σεαυτὸν ἐν εὐφροσύνῃ, καὶ ἐκτείνῃς τὴν χεῖρά σου μετὰ μάχης, ἀτιμασθήσῃ.
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 1 surface variation(s) (Accentuation / capitalisation / breathing convention). Versification: 1st1K-LXX numbers this verse 24:67; Swete (B/A/א) numbers this verse 24:67; Swete-Amicarelli numbers this verse 24:67 (re-aligned by content).
-
-### Verse 53 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** ἄμελγε γάλα, καὶ ἔσται βούτυρον· ἐὰν δὲ ἐκπιέζῃς μυκτῆρας, ἐξελεύσεται αἷμα· ἐὰν δὲ ἐξέλκῃς λόγους, ἐξελεύσονται κρίσεις καὶ μάχαι.
-  - `Swete-Amicarelli` *(numbered 24:68 in this witness)*: ἄμελγε γάλα, καὶ ἔσται βούτυρον· ἐὰν δὲ ἐκπιέζῃς μυκτῆρας, ἐξελεύσεται αἷμα· ἐὰν δὲ ἐξέλκῃς λόγους, ἐξελεύσονται κρίσεις καὶ μάχαι.
-  - `1st1K-LXX` *(numbered 24:68 in this witness)*: ἄμελγε γάλα, καὶ ἔσται βούτυρον· ἐὰν δὲ ἐκπιέζῃς μυκτῆρας, ἐξελεύσεται αἷμα· ἐὰν δὲ ἐξέλκῃς λόγους, ἐξελεύσονται κρίσεις καὶ μάχαι.
-  - `Swete (B/A/א)` *(numbered 24:68 in this witness)*: ἄμελγε γάλα, καὶ ἔσται βούτυρον· ἐὰν δὲ ἐκπιέζῃς μυκτῆρας, ἐξελεύσεται αἷμα· ἐὰν δὲ ἐξέλκῃς λόγους, ἐξελεύσονται κρίσεις καὶ μάχαι.
-  - `Sixtine/Brenton`: Ἄμελγε γάλα, καὶ ἔσται βούτυρον· ἐὰν δὲ ἐκπιέζῃς μυκτῆρας ἐξελεύσεται αἷμα, ἐὰν δὲ ἐξέλκῃς λόγους, ἐξελεύσονται κρίσεις καὶ μάχαι.
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 24:68; Swete (B/A/א) numbers this verse 24:68; Swete-Amicarelli numbers this verse 24:68 (re-aligned by content).
-
-### Verse 54 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** Οἱ ἐμοὶ λόγοι εἴρηνται ὑπὸ θεοῦ· βασιλέως χρηματισμὸς ὃν ἐπαίδευσεν ἡ μήτηρ αὐτοῦ.
-  - `Swete-Amicarelli` *(numbered 24:69 in this witness)*: Οἱ ἐμοὶ λόγοι εἴρηνται ὑπὸ θεοῦ· βασιλέως χρηματισμὸς ὃν ἐπαίδευσεν ἡ μήτηρ αὐτοῦ.
-  - `1st1K-LXX` *(numbered 24:69 in this witness)*: Οἱ ἐμοὶ λόγοι εἴρηνται ὑπὸ θεοῦβασιλέως χρηματισμὸς ὃν ἐπαίδευσεν ἡ μήτηρ αὐτοῦ.
-  - `Swete (B/A/א)` *(numbered 24:69 in this witness)*: Οἱ ἐμοὶ λόγοι εἴρηνται ὑπὸ θεοῦβασιλέως χρηματισμὸς ὃν ἐπαίδευσεν ἡ μήτηρ αὐτοῦ.
-  - `Sixtine/Brenton`: Οἱ ἐμοὶ λόγοι εἴρηνται ὑπὸ Θεοῦ, βασιλέως χρηματισμὸς, ὃν ἐπαίδευσεν ἡ μήτηρ αὐτοῦ.
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 2 surface variation(s) (Punctuation / spacing difference only; Word division differs (same letters written as one word or two)). Versification: 1st1K-LXX numbers this verse 24:69; Swete (B/A/א) numbers this verse 24:69; Swete-Amicarelli numbers this verse 24:69 (re-aligned by content).
-
-### Verse 55 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** τί, τέκνον, τηρήσεις; τί; ῥήσεις θεοῦ· πρωτογενές, σοὶ λέγω, υἱέ· τί, τέκνον ἐμῆς κοιλίας; τί, τέκνον ἐμῶν εὐχῶν;
-  - `Swete-Amicarelli` *(numbered 24:70 in this witness)*: τί, τέκνον, τηρήσεις; τί; ῥήσεις θεοῦ· πρωτογενές, σοὶ λέγω, υἱέ· τί, τέκνον ἐμῆς κοιλίας; τί, τέκνον ἐμῶν εὐχῶν;
-  - `1st1K-LXX` *(numbered 24:70 in this witness)*: τί, τέκνον, τηρήσεις; τί; ῥήσεις θεοῦ· πρωτογενές, σοὶ λέγω, υἱέ· τί, τέκνον ἐμῆς κοιλίας; τί, τέκνον ἐμῶν εὐχῶν;
-  - `Swete (B/A/א)` *(numbered 24:70 in this witness)*: τί, τέκνον, τηρήσεις; τί; ῥήσεις θεοῦ· πρωτογενές, σοὶ λέγω, υἱέ· τί, τέκνον ἐμῆς κοιλίας; τί, τέκνον ἐμῶν εὐχῶν;
-  - `Sixtine/Brenton`: Τί τέκνον τηρήσεις; τί; ῥήσεις Θεοῦ· πρωτογενὲς σοὶ λέγω υἱέ· τί τέκνον ἐμῆς κοιλίας; τί τέκνον ἐμῶν εὐχῶν;
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 7 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 24:70; Swete (B/A/א) numbers this verse 24:70; Swete-Amicarelli numbers this verse 24:70 (re-aligned by content).
-
-### Verse 56 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** μὴ δῷς γυναιξὶ σὸν πλοῦτον, καὶ τὸν σὸν νοῦν καὶ βίον εἰς ὑστεροβουλίαν.
-  - `Swete-Amicarelli` *(numbered 24:71 in this witness)*: μὴ δῷς γυναιξὶ σὸν πλοῦτον, καὶ τὸν σὸν νοῦν καὶ βίον εἰς ὑστεροβουλίαν.
-  - `1st1K-LXX` *(numbered 24:71 in this witness)*: μὴ δῷς γυναιξὶ σὸν πλοῦτον, καὶ τὸν σὸν νοῦν καὶ βίον εἰς ὑστεροβουλίαν.
-  - `Swete (B/A/א)` *(numbered 24:71 in this witness)*: μὴ δῷς γυναιξὶ σὸν πλοῦτον, καὶ τὸν σὸν νοῦν καὶ βίον εἰς ὑστεροβουλίαν.
-  - `Sixtine/Brenton`: Μὴ δῷς γυναιξὶ σὸν πλοῦτον, καὶ τὸν σὸν νοῦν καὶ βίον εἰς ὑστεροβουλίαν·
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 2 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 24:71; Swete (B/A/א) numbers this verse 24:71; Swete-Amicarelli numbers this verse 24:71 (re-aligned by content).
-
-### Verse 57 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** μετὰ βουλῆς πάντα ποίει, μετὰ βουλῆς οἰνοπότει. οἱ δυνάσται θυμώδεις εἰσίν, οἶνον δὲ μὴ πινέτωσαν·
-  - `Swete-Amicarelli` *(numbered 24:72 in this witness)*: μετὰ βουλῆς πάντα ποίει, μετὰ βουλῆς οἰνοπότει. οἱ δυνάσται θυμώδεις εἰσίν, οἶνον δὲ μὴ πινέτωσαν·
-  - `1st1K-LXX` *(numbered 24:72 in this witness)*: μετὰ βουλῆς πάντα ποίει, μετὰ βουλῆς οἰνοπότει. οἱ δυνάσται θυμώδεις εἰσίν, οἶνον δὲ μὴ πινέτωσαν·
-  - `Swete (B/A/א)` *(numbered 24:72 in this witness)*: μετὰ βουλῆς πάντα ποίει, μετὰ βουλῆς οἰνοπότει. οἱ δυνάσται θυμώδεις εἰσίν, οἶνον δὲ μὴ πινέτωσαν·
-  - `Sixtine/Brenton`: μετὰ βουλῆς πάντα ποίει, μετὰ βουλῆς οἰνοπότει. Οἱ δυνάσται θυμώδεις εἰσὶν, οἶνον δὲ μὴ πινέτωσαν,
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 24:72; Swete (B/A/א) numbers this verse 24:72; Swete-Amicarelli numbers this verse 24:72 (re-aligned by content).
-
-### Verse 58 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** ἵνα μὴ πιόντες ἐπιλάθωνται τῆς σοφίας, καὶ ὀρθὰ κρῖναι οὐ μὴ δύνωνται τοὺς ἀσθενεῖς.
-  - `Swete-Amicarelli` *(numbered 24:73 in this witness)*: ἵνα μὴ πιόντες ἐπιλάθωνται τῆς σοφίας, καὶ ὀρθὰ κρῖναι οὐ μὴ δύνωνται τοὺς ἀσθενεῖς.
-  - `1st1K-LXX` *(numbered 24:73 in this witness)*: ἵνα μὴ πιόντες ἐπιλάθωνται τῆς σοφίας, καὶ ὀρθὰ κρῖναι οὐ μὴ δύνωνται τοὺς ἀσθενεῖς.
-  - `Swete (B/A/א)` *(numbered 24:73 in this witness)*: ἵνα μὴ πιόντες ἐπιλάθωνται τῆς σοφίας, καὶ ὀρθὰ κρῖναι οὐ μὴ δύνωνται τοὺς ἀσθενεῖς.
-  - `Sixtine/Brenton`: ἵνα μὴ πιόντες ἐπιλάθωνται τῆς σοφίας, καὶ ὀρθὰ κρῖναι οὐ μὴ δύνωνται τοὺς ἀσθενεῖς.
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Versification: 1st1K-LXX numbers this verse 24:73; Swete (B/A/א) numbers this verse 24:73; Swete-Amicarelli numbers this verse 24:73 (re-aligned by content).
-
-### Verse 59 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** δίδοτε μέθην τοῖς ἐν λύπαις, καὶ οἶνον πίνειν τοῖς ἐν ὀδύναις,
-  - `Swete-Amicarelli` *(numbered 24:74 in this witness)*: δίδοτε μέθην τοῖς ἐν λύπαις, καὶ οἶνον πίνειν τοῖς ἐν ὀδύναις,
-  - `1st1K-LXX` *(numbered 24:74 in this witness)*: δίδοτε μέθην τοῖς ἐν λύπαις, καὶ οἶνον πίνειν τοῖς ἐν ὀδύναις,
-  - `Swete (B/A/א)` *(numbered 24:74 in this witness)*: δίδοτε μέθην τοῖς ἐν λύπαις, καὶ οἶνον πίνειν τοῖς ἐν ὀδύναις,
-  - `Sixtine/Brenton`: Δίδοτε μέθην τοῖς ἐν λύπαις, καὶ οἶνον πίνειν τοῖς ἐν ὀδύναις,
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 1 surface variation(s) (Accentuation / capitalisation / breathing convention). Versification: 1st1K-LXX numbers this verse 24:74; Swete (B/A/א) numbers this verse 24:74; Swete-Amicarelli numbers this verse 24:74 (re-aligned by content).
-
-### Verse 60 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** ἵνα ἐπιλάθωνται τῆς πενίας, καὶ τῶν πόνων μὴ μνησθῶσιν ἔτι.
-  - `Swete-Amicarelli` *(numbered 24:75 in this witness)*: ἵνα ἐπιλάθωνται τῆς πενίας, καὶ τῶν πόνων μὴ μνησθῶσιν ἔτι.
-  - `1st1K-LXX` *(numbered 24:75 in this witness)*: ἵνα ἐπιλάθωνται τῆς πενίας, καὶ τῶν πόνων μὴ μνησθῶσιν ἔτι.
-  - `Swete (B/A/א)` *(numbered 24:75 in this witness)*: ἵνα ἐπιλάθωνται τῆς πενίας, καὶ τῶν πόνων μὴ μνησθῶσιν ἔτι.
-  - `Sixtine/Brenton`: ἵνα ἐπιλάθωνται τῆς πενίας, καὶ τῶν πόνων μὴ μνησθῶσιν ἔτι.
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Versification: 1st1K-LXX numbers this verse 24:75; Swete (B/A/א) numbers this verse 24:75; Swete-Amicarelli numbers this verse 24:75 (re-aligned by content).
-
-### Verse 61 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** ἄνοιγε σὸν στόμα λόγῳ θεοῦ, καὶ κρῖνε πάντας ὑγιῶς·
-  - `Swete-Amicarelli` *(numbered 24:76 in this witness)*: ἄνοιγε σὸν στόμα λόγῳ θεοῦ, καὶ κρῖνε πάντας ὑγιῶς·
-  - `1st1K-LXX` *(numbered 24:76 in this witness)*: ἄνοιγε σὸν στόμα λόγῳ θεοῦ, καὶ κρῖνε πάντας ὑγιῶς·
-  - `Swete (B/A/א)` *(numbered 24:76 in this witness)*: ἄνοιγε σὸν στόμα λόγῳ θεοῦ, καὶ κρῖνε πάντας ὑγιῶς·
-  - `Sixtine/Brenton`: Ἄνοιγε σὸν στόμα λόγῳ Θεοῦ, καὶ κρίνε πάντας ὑγιῶς.
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 4 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 24:76; Swete (B/A/א) numbers this verse 24:76; Swete-Amicarelli numbers this verse 24:76 (re-aligned by content).
-
-### Verse 62 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
-- **Critical Text:** ἄνοιγε σὸν στόμα καὶ κρῖνε δικαίως, διάκρινε δὲ πένητα καὶ ἀσθενῆ.
-  - `Swete-Amicarelli` *(numbered 24:77 in this witness)*: ἄνοιγε σὸν στόμα καὶ κρῖνε δικαίως, διάκρινε δὲ πένητα καὶ ἀσθενῆ.
-  - `1st1K-LXX` *(numbered 24:77 in this witness)*: ἄνοιγε σὸν στόμα καὶ κρῖνε δικαίως, διάκρινε δὲ πένητα καὶ ἀσθενῆ.
-  - `Swete (B/A/א)` *(numbered 24:77 in this witness)*: ἄνοιγε σὸν στόμα καὶ κρῖνε δικαίως, διάκρινε δὲ πένητα καὶ ἀσθενῆ.
-  - `Sixtine/Brenton`: Ἄνοιγε σὸν στόμα καὶ κρίνε δικαίως, διάκρινε δὲ πένητα καὶ ἀσθενῆ.
-- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 2 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention). Versification: 1st1K-LXX numbers this verse 24:77; Swete (B/A/א) numbers this verse 24:77; Swete-Amicarelli numbers this verse 24:77 (re-aligned by content).
