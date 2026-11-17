@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gemini-critical-text-studio"
+version = "1.0.0"
+description = "Offline-first native desktop app & AI witness gatekeeper for reconstructing open-source Greek, Hebrew, and Latin Biblical Critical Texts."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pymupdf>=1.24.0"]
+xml = ["lxml>=5.0.0"]
+cloud-gemini = ["google-genai>=3.2.0"]
+
+[project.scripts]
+critical-text-cli = "cli:main"
+
+[project.gui-scripts]
+critical-text-studio = "app:main"
