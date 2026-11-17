@@ -859,7 +859,13 @@ def _wlc_index(path_str: str, _mtime: int) -> Dict[str, BookText]:
     for line in read_text(fp).splitlines():
         cols = line.split("\t", 3)
         if len(cols) == 4 and cols[1].isdigit() and cols[2].isdigit():
-            raw_txt = re.sub(r'l s="H[^"]*"|seg type="x-[a-z]+"|</?seg>?|\bseg\b|/l\b', " ", cols[3])  # leaked markup
+            # Inline Masoretic large/small/suspended letter tags ('l s="H..."'...'seg type="x-large"'ע'seg''/l')
+            # wrap single letters inside a word: unwrap without spaces so the word is not split.
+            raw_txt = re.sub(
+                r"'?(?:l s=\"H[^\"]*\"|seg type=\"x-[a-z\-]+\"|</?seg[^>]*>|/l\b|\bseg\b)'?",
+                "",
+                cols[3],
+            )
             txt = norm_ws(_strip_hebrew_layout(raw_txt))
             if txt:
                 out.setdefault(cols[0], {}).setdefault(int(cols[1]), {})[int(cols[2])] = txt
@@ -910,6 +916,7 @@ def _usfx_index(path_str: str, _mtime: int) -> Dict[str, BookText]:
     raw = read_text(fp)
     out: Dict[str, BookText] = {}
     for b in re.finditer(r'<book id="([0-9A-Z]{3})"(.*?)</book>', raw, flags=re.DOTALL):
+        book_id = b.group(1)
         book_chunk = b.group(2)
         chapters: BookText = {}
         for c in re.finditer(r'<c id="(\d+)"\s*/>(.*?)(?=<c id="\d+"\s*/>|\Z)', book_chunk, flags=re.DOTALL):
@@ -920,12 +927,19 @@ def _usfx_index(path_str: str, _mtime: int) -> Dict[str, BookText]:
                 inner = re.sub(r"<[^>]+>", "", inner)
                 inner = re.sub(r"\s+([:;?!])", r"\1", inner)  # French-style spacing before punctuation
                 inner = re.sub(r"^\s*Prologus\s+", "", inner)  # heading word inlined into Lamentations 1:1
+                if book_id == "SNG":
+                    # VulSearch speaker rubrics inlined into Song of Songs (never in Exodus 4:26 or Lamentations)
+                    inner = re.sub(
+                        r"(?:^\s*|(?<=[.?!:;])\s+)(?:Sponsa|Sponsus|Chorus(?:\s+(?:Adolescentularum|Fratrum))?)\s+(?=[A-ZÆŒ])",
+                        lambda r: " " if r.start() > 0 else "",
+                        inner,
+                    )
                 txt = norm_ws(inner)
                 if txt:
                     verses[int(m.group(1))] = txt
             if verses:
                 chapters[int(c.group(1))] = verses
-        out[b.group(1)] = chapters
+        out[book_id] = chapters
     return out
 
 
@@ -934,7 +948,7 @@ def _parse_latin_saints_json(fp: Path) -> BookText:
         return {}
     data = json.loads(read_text(fp))
     out: BookText = {}
-    entries = []
+    raw_entries: List[Tuple[int, int, str, str]] = []
     for ch_obj in data.get("chapters", []):
         try:
             ch = int(ch_obj.get("chapter", 0))
@@ -946,8 +960,27 @@ def _parse_latin_saints_json(fp: Path) -> BookText:
             # 244 verses (Sirach, 1–2 Maccabees) carry an English "· Translation note. …" for the site
             # inside the Latin field: it is not part of the Latin text.
             lat = re.split(r"\s*·?\s*Translation note\b", lat)[0].strip()
+            # Strip VulSearch editorial speaker/acrostic tags (<Sponsus>, <Aleph>) and poetry block brackets ([ ]).
+            lat = norm_ws(re.sub(r"<[^>]+>|[\[\]]", " ", lat))
             if m and lat:
-                entries.append((ch, int(m.group(1)), str(v.get("card_id") or ""), lat))
+                raw_entries.append((ch, int(m.group(1)), str(v.get("card_id") or ""), lat))
+    # Where two entries share one reference string while the second entry's own canonical card slot is
+    # empty (e.g. matthew-11-3 labelled Matthew 11:2 with 11:3 empty, or revelation-20-8 labelled 20:9
+    # with 20:8 absent), restore the entry to its own verse number instead of overwriting its neighbour.
+    slot_counts: Dict[Tuple[int, int], int] = {}
+    for ch, vn, _card, _lat in raw_entries:
+        slot_counts[(ch, vn)] = slot_counts.get((ch, vn), 0) + 1
+    occupied = set(slot_counts)
+    entries: List[Tuple[int, int, str, str]] = []
+    for ch, vn, card, lat in raw_entries:
+        if slot_counts.get((ch, vn), 0) > 1 and card and not card.startswith(("vg-", "vl-")):
+            cm = re.search(r"-(\d+)-(\d+)$", card)
+            if cm and int(cm.group(1)) == ch:
+                v_card = int(cm.group(2))
+                if v_card != vn and (ch, v_card) not in occupied:
+                    vn = v_card
+                    occupied.add((ch, v_card))
+        entries.append((ch, vn, card, lat))
     # The Saints column pads a few places with a copy of another verse (Gen 5:32 repeats 5:31, 49:32
     # repeats 49:30, 50:23 repeats 50:22); both entries carry the same card_id. Keep the entry whose
     # own reference is the card's and drop the filler copy, so the edition's real verse can take
@@ -966,9 +999,27 @@ def _parse_latin_saints_json(fp: Path) -> BookText:
         keep = own if own in refs else refs[0]
         # only a verbatim copy is a filler; a verse the Saints numbering split off keeps its own text
         fillers.update(r for r in refs if r != keep and norm_ws(text_of[r]) == norm_ws(text_of[keep]))
-    for ch, vn, _card, lat in entries:
-        if (ch, vn) not in fillers:
-            out.setdefault(ch, {})[vn] = norm_ws(re.sub(r"\s+([:;?!])", r"\1", lat))
+    card_of: Dict[Tuple[int, int], str] = {}
+    for ch, vn, card, lat in entries:
+        if (ch, vn) in fillers:
+            continue
+        clean = norm_ws(re.sub(r"\s+([:;?!])", r"\1", lat))
+        prev = out.get(ch, {}).get(vn)
+        if prev:
+            prev_card = card_of.get((ch, vn), "")
+            c1 = re.search(r"-(\d+)-(\d+)$", prev_card)
+            c2 = re.search(r"-(\d+)-(\d+)$", card)
+            # Two Vulgate verses of the same chapter combined into one Saints verse (John 6:51 = 6:51+52,
+            # Luke 9:42 = 9:42+43, Numbers 6:23 = 6:23+27): concatenate rather than overwrite, provided
+            # they are nearby in the chapter (not an unmapped Exodus 39:20 stub beside 39:34).
+            unique_cards = len(by_card.get(prev_card, [])) <= 1 and len(by_card.get(card, [])) <= 1
+            if (c1 and c2 and c1.group(1) == c2.group(1) and abs(int(c1.group(2)) - int(c2.group(2))) <= 5
+                    and clean != prev and unique_cards):
+                out[ch][vn] = f"{prev} {clean}"
+                card_of[(ch, vn)] = card
+                continue
+        out.setdefault(ch, {})[vn] = clean
+        card_of[(ch, vn)] = card
     return out
 
 
@@ -981,7 +1032,8 @@ def _render_amiatinus_fragment(xml_frag: str) -> str:
     prints otherwise, so it is dropped. Editorial corrections (``<corr>``, ``<reg>``), editor-supplied
     text (``<supplied>``), erasures (``<del>``) and abbreviation marks (``<am>``) are not manuscript
     text; ``<sic>``/``<orig>`` (what the scribe wrote), ``<add>`` and ``<surplus>`` are."""
-    s = re.sub(r'<p\b[^>]*rend="rubric"[^>]*>.*?</p>', " ", xml_frag, flags=re.DOTALL)  # titles / colophons
+    s = re.sub(r"<!--.*?-->", "", xml_frag, flags=re.DOTALL)
+    s = re.sub(r'<p\b[^>]*rend="rubric"[^>]*>.*?</p>', " ", s, flags=re.DOTALL)  # titles / colophons
     s = re.sub(r"<label\b[^>/]*>.*?</label>", " ", s, flags=re.DOTALL)  # capitulum numbers (layout)
     # Words the scribe left out and the transcription supplies (from the Stuttgart edition): the
     # manuscript has a gap there, which must not count as an omission vote. One gap per supplied word;
@@ -996,6 +1048,9 @@ def _render_amiatinus_fragment(xml_frag: str) -> str:
         s = re.sub(rf"<{tag}\b.*?</{tag}>", "", s, flags=re.DOTALL)
     s = re.sub(r'\s*<lb\b[^>]*break="no"[^>]*/\s*>\s*', "", s)  # word-internal line break
     s = re.sub(r"<(?:lb|pb|cb|gb|space|label|supplied)\b[^>]*/\s*>", " ", s)
+    # <name> wraps whole proper nouns (Gen 25:3 "</name>fuerunt"): keep a word boundary outside it.
+    s = re.sub(r"(?<=\w)<name\b[^>]*>", " ", s)
+    s = re.sub(r"</name>(?=\w)", " ", s)
     s = re.sub(r"<[^>]+>", "", s)
     out: List[str] = []
     for tok in norm_ws(s).split():
@@ -1004,6 +1059,12 @@ def _render_amiatinus_fragment(xml_frag: str) -> str:
             out.extend([GAP_WORD] * int(m.group(1)))
         elif "§GAP" in tok:
             out.append(GAP_WORD)  # truncated word
+        elif re.match(r"^[,.;:!?]+$", tok):
+            # Amiatinus XML encodes scribal cola/line-division dots as '<orig>,</orig>' against '<reg><lb/></reg>':
+            # do not inject modern commas into an unpunctuated manuscript transcription.
+            pass
+        elif re.match(r"^[,.;:!?]+[A-Za-z]", tok):
+            out.append(tok.lstrip(",.;:!?"))
         else:
             out.append(tok)
     return " ".join(out)

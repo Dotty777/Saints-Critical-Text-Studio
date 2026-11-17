@@ -1,0 +1,957 @@
+{
+  "edition": "Saints Latin Critical Text",
+  "language": "latin",
+  "division": "03_Wisdom",
+  "book_slug": "psalms",
+  "book_title": "Psalms",
+  "usfm_code": "PSA",
+  "chapter": 105,
+  "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+  "updated_at": "2026-11-17T15:10:55Z",
+  "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
+  "versification_anchor": "Clem-Saints",
+  "orthographic_base": "Clem1598-USFX",
+  "versification_notes": [],
+  "admitted_witnesses": [
+    {
+      "siglum": "Clem1598-USFX",
+      "title": "Sixto-Clementine Vulgate (1598 Official Edition, USFX)",
+      "tier": 1,
+      "weight": 0.88,
+      "license": "Public Domain"
+    },
+    {
+      "siglum": "Clem-Saints",
+      "title": "Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering)",
+      "tier": 1,
+      "weight": 0.86,
+      "license": "Public Domain"
+    }
+  ],
+  "verses": [
+    {
+      "id": 78607,
+      "verse": 1,
+      "critical_text": "Alleluja. Confitemini Domino, quoniam bonus, quoniam in sæculum misericordia ejus.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Alleluja. Confitemini Domino, quoniam bonus, quoniam in sæculum misericordia ejus.",
+        "Clem-Saints": "Alleluja . Confitemini Domino, quoniam bonus, quoniam in sæculum misericordia ejus."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [
+        {
+          "slot_index": 0,
+          "kept_form": "Alleluja.",
+          "disregarded_forms": [
+            "Alleluja"
+          ],
+          "witnesses": [
+            "Clem-Saints"
+          ],
+          "reason": "Punctuation / spacing difference only"
+        }
+      ],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Punctuation / spacing difference only).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78608,
+      "verse": 2,
+      "critical_text": "Quis loquetur potentias Domini; auditas faciet omnes laudes ejus?",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Quis loquetur potentias Domini; auditas faciet omnes laudes ejus?",
+        "Clem-Saints": "Quis loquetur potentias Domini; auditas faciet omnes laudes ejus?"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78609,
+      "verse": 3,
+      "critical_text": "Beati qui custodiunt judicium, et faciunt justitiam in omni tempore.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Beati qui custodiunt judicium, et faciunt justitiam in omni tempore.",
+        "Clem-Saints": "Beati qui custodiunt judicium, et faciunt justitiam in omni tempore."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78610,
+      "verse": 4,
+      "critical_text": "Memento nostri, Domine, in beneplacito populi tui; visita nos in salutari tuo:",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Memento nostri, Domine, in beneplacito populi tui; visita nos in salutari tuo:",
+        "Clem-Saints": "Memento nostri, Domine, in beneplacito populi tui; visita nos in salutari tuo:"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78611,
+      "verse": 5,
+      "critical_text": "ad videndum in bonitate electorum tuorum; ad lætandum in lætitia gentis tuæ: ut lauderis cum hæreditate tua.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "ad videndum in bonitate electorum tuorum; ad lætandum in lætitia gentis tuæ: ut lauderis cum hæreditate tua.",
+        "Clem-Saints": "ad videndum in bonitate electorum tuorum; ad lætandum in lætitia gentis tuæ: ut lauderis cum hæreditate tua."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78612,
+      "verse": 6,
+      "critical_text": "Peccavimus cum patribus nostris: injuste egimus; iniquitatem fecimus.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Peccavimus cum patribus nostris: injuste egimus; iniquitatem fecimus.",
+        "Clem-Saints": "Peccavimus cum patribus nostris: injuste egimus; iniquitatem fecimus."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78613,
+      "verse": 7,
+      "critical_text": "Patres nostri in Ægypto non intellexerunt mirabilia tua; non fuerunt memores multitudinis misericordiæ tuæ. Et irritaverunt ascendentes in mare, mare Rubrum;",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Patres nostri in Ægypto non intellexerunt mirabilia tua; non fuerunt memores multitudinis misericordiæ tuæ. Et irritaverunt ascendentes in mare, mare Rubrum;",
+        "Clem-Saints": "Patres nostri in Ægypto non intellexerunt mirabilia tua; non fuerunt memores multitudinis misericordiæ tuæ. Et irritaverunt ascendentes in mare, mare Rubrum;"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78614,
+      "verse": 8,
+      "critical_text": "et salvavit eos propter nomen suum, ut notam faceret potentiam suam.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "et salvavit eos propter nomen suum, ut notam faceret potentiam suam.",
+        "Clem-Saints": "et salvavit eos propter nomen suum, ut notam faceret potentiam suam."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78615,
+      "verse": 9,
+      "critical_text": "Et increpuit mare Rubrum et exsiccatum est, et deduxit eos in abyssis sicut in deserto.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et increpuit mare Rubrum et exsiccatum est, et deduxit eos in abyssis sicut in deserto.",
+        "Clem-Saints": "Et increpuit mare Rubrum et exsiccatum est, et deduxit eos in abyssis sicut in deserto."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78616,
+      "verse": 10,
+      "critical_text": "Et salvavit eos de manu odientium, et redemit eos de manu inimici.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et salvavit eos de manu odientium, et redemit eos de manu inimici.",
+        "Clem-Saints": "Et salvavit eos de manu odientium, et redemit eos de manu inimici."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78617,
+      "verse": 11,
+      "critical_text": "Et operuit aqua tribulantes eos; unus ex eis non remansit.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et operuit aqua tribulantes eos; unus ex eis non remansit.",
+        "Clem-Saints": "Et operuit aqua tribulantes eos; unus ex eis non remansit."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78618,
+      "verse": 12,
+      "critical_text": "Et crediderunt verbis ejus, et laudaverunt laudem ejus.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et crediderunt verbis ejus, et laudaverunt laudem ejus.",
+        "Clem-Saints": "Et crediderunt verbis ejus, et laudaverunt laudem ejus."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78619,
+      "verse": 13,
+      "critical_text": "Cito fecerunt; obliti sunt operum ejus: et non sustinuerunt consilium ejus.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Cito fecerunt; obliti sunt operum ejus: et non sustinuerunt consilium ejus.",
+        "Clem-Saints": "Cito fecerunt; obliti sunt operum ejus: et non sustinuerunt consilium ejus."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78620,
+      "verse": 14,
+      "critical_text": "Et concupierunt concupiscentiam in deserto, et tentaverunt Deum in inaquoso.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et concupierunt concupiscentiam in deserto, et tentaverunt Deum in inaquoso.",
+        "Clem-Saints": "Et concupierunt concupiscentiam in deserto, et tentaverunt Deum in inaquoso."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78621,
+      "verse": 15,
+      "critical_text": "Et dedit eis petitionem ipsorum, et misit saturitatem in animas eorum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et dedit eis petitionem ipsorum, et misit saturitatem in animas eorum.",
+        "Clem-Saints": "Et dedit eis petitionem ipsorum, et misit saturitatem in animas eorum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78622,
+      "verse": 16,
+      "critical_text": "Et irritaverunt Moysen in castris; Aaron, sanctum Domini.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et irritaverunt Moysen in castris; Aaron, sanctum Domini.",
+        "Clem-Saints": "Et irritaverunt Moysen in castris; Aaron, sanctum Domini."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78623,
+      "verse": 17,
+      "critical_text": "Aperta est terra, et deglutivit Dathan, et operuit super congregationem Abiron.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Aperta est terra, et deglutivit Dathan, et operuit super congregationem Abiron.",
+        "Clem-Saints": "Aperta est terra, et deglutivit Dathan, et operuit super congregationem Abiron."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78624,
+      "verse": 18,
+      "critical_text": "Et exarsit ignis in synagoga eorum: flamma combussit peccatores.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et exarsit ignis in synagoga eorum: flamma combussit peccatores.",
+        "Clem-Saints": "Et exarsit ignis in synagoga eorum: flamma combussit peccatores."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78625,
+      "verse": 19,
+      "critical_text": "Et fecerunt vitulum in Horeb, et adoraverunt sculptile.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et fecerunt vitulum in Horeb, et adoraverunt sculptile.",
+        "Clem-Saints": "Et fecerunt vitulum in Horeb, et adoraverunt sculptile."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78626,
+      "verse": 20,
+      "critical_text": "Et mutaverunt gloriam suam in similitudinem vituli comedentis fœnum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et mutaverunt gloriam suam in similitudinem vituli comedentis fœnum.",
+        "Clem-Saints": "Et mutaverunt gloriam suam in similitudinem vituli comedentis fœnum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78627,
+      "verse": 21,
+      "critical_text": "Obliti sunt Deum qui salvavit eos; qui fecit magnalia in Ægypto,",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Obliti sunt Deum qui salvavit eos; qui fecit magnalia in Ægypto,",
+        "Clem-Saints": "Obliti sunt Deum qui salvavit eos; qui fecit magnalia in Ægypto,"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78628,
+      "verse": 22,
+      "critical_text": "mirabilia in terra Cham, terribilia in mari Rubro.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "mirabilia in terra Cham, terribilia in mari Rubro.",
+        "Clem-Saints": "mirabilia in terra Cham, terribilia in mari Rubro."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78629,
+      "verse": 23,
+      "critical_text": "Et dixit ut disperderet eos, si non Moyses, electus ejus, stetisset in confractione in conspectu ejus, ut averteret iram ejus, ne disperderet eos.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et dixit ut disperderet eos, si non Moyses, electus ejus, stetisset in confractione in conspectu ejus, ut averteret iram ejus, ne disperderet eos.",
+        "Clem-Saints": "Et dixit ut disperderet eos, si non Moyses, electus ejus, stetisset in confractione in conspectu ejus, ut averteret iram ejus, ne disperderet eos."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78630,
+      "verse": 24,
+      "critical_text": "Et pro nihilo habuerunt terram desiderabilem; non crediderunt verbo ejus.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et pro nihilo habuerunt terram desiderabilem; non crediderunt verbo ejus.",
+        "Clem-Saints": "Et pro nihilo habuerunt terram desiderabilem; non crediderunt verbo ejus."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78631,
+      "verse": 25,
+      "critical_text": "Et murmuraverunt in tabernaculis suis; non exaudierunt vocem Domini.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et murmuraverunt in tabernaculis suis; non exaudierunt vocem Domini.",
+        "Clem-Saints": "Et murmuraverunt in tabernaculis suis; non exaudierunt vocem Domini."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78632,
+      "verse": 26,
+      "critical_text": "Et elevavit manum suam super eos ut prosterneret eos in deserto:",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et elevavit manum suam super eos ut prosterneret eos in deserto:",
+        "Clem-Saints": "Et elevavit manum suam super eos ut prosterneret eos in deserto:"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78633,
+      "verse": 27,
+      "critical_text": "et ut dejiceret semen eorum in nationibus, et dispergeret eos in regionibus.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "et ut dejiceret semen eorum in nationibus, et dispergeret eos in regionibus.",
+        "Clem-Saints": "et ut dejiceret semen eorum in nationibus, et dispergeret eos in regionibus."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78634,
+      "verse": 28,
+      "critical_text": "Et initiati sunt Beelphegor, et comederunt sacrificia mortuorum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et initiati sunt Beelphegor, et comederunt sacrificia mortuorum.",
+        "Clem-Saints": "Et initiati sunt Beelphegor, et comederunt sacrificia mortuorum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78635,
+      "verse": 29,
+      "critical_text": "Et irritaverunt eum in adinventionibus suis, et multiplicata est in eis ruina.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et irritaverunt eum in adinventionibus suis, et multiplicata est in eis ruina.",
+        "Clem-Saints": "Et irritaverunt eum in adinventionibus suis, et multiplicata est in eis ruina."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78636,
+      "verse": 30,
+      "critical_text": "Et stetit Phinees, et placavit, et cessavit quassatio.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et stetit Phinees, et placavit, et cessavit quassatio.",
+        "Clem-Saints": "Et stetit Phinees, et placavit, et cessavit quassatio."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78637,
+      "verse": 31,
+      "critical_text": "Et reputatum est ei in justitiam, in generationem et generationem usque in sempiternum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et reputatum est ei in justitiam, in generationem et generationem usque in sempiternum.",
+        "Clem-Saints": "Et reputatum est ei in justitiam, in generationem et generationem usque in sempiternum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78638,
+      "verse": 32,
+      "critical_text": "Et irritaverunt eum ad aquas contradictionis, et vexatus est Moyses propter eos:",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et irritaverunt eum ad aquas contradictionis, et vexatus est Moyses propter eos:",
+        "Clem-Saints": "Et irritaverunt eum ad aquas contradictionis, et vexatus est Moyses propter eos:"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78639,
+      "verse": 33,
+      "critical_text": "quia exacerbaverunt spiritum ejus, et distinxit in labiis suis.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "quia exacerbaverunt spiritum ejus, et distinxit in labiis suis.",
+        "Clem-Saints": "quia exacerbaverunt spiritum ejus, et distinxit in labiis suis."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78640,
+      "verse": 34,
+      "critical_text": "Non disperdiderunt gentes quas dixit Dominus illis:",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Non disperdiderunt gentes quas dixit Dominus illis:",
+        "Clem-Saints": "Non disperdiderunt gentes quas dixit Dominus illis:"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78641,
+      "verse": 35,
+      "critical_text": "et commisti sunt inter gentes, et didicerunt opera eorum;",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "et commisti sunt inter gentes, et didicerunt opera eorum;",
+        "Clem-Saints": "et commisti sunt inter gentes, et didicerunt opera eorum;"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78642,
+      "verse": 36,
+      "critical_text": "et servierunt sculptilibus eorum, et factum est illis in scandalum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "et servierunt sculptilibus eorum, et factum est illis in scandalum.",
+        "Clem-Saints": "et servierunt sculptilibus eorum, et factum est illis in scandalum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78643,
+      "verse": 37,
+      "critical_text": "Et immolaverunt filios suos et filias suas dæmoniis.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et immolaverunt filios suos et filias suas dæmoniis.",
+        "Clem-Saints": "Et immolaverunt filios suos et filias suas dæmoniis."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78644,
+      "verse": 38,
+      "critical_text": "Et effuderunt sanguinem innocentem, sanguinem filiorum suorum et filiarum suarum, quas sacrificaverunt sculptilibus Chanaan. Et infecta est terra in sanguinibus,",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et effuderunt sanguinem innocentem, sanguinem filiorum suorum et filiarum suarum, quas sacrificaverunt sculptilibus Chanaan. Et infecta est terra in sanguinibus,",
+        "Clem-Saints": "Et effuderunt sanguinem innocentem, sanguinem filiorum suorum et filiarum suarum, quas sacrificaverunt sculptilibus Chanaan. Et infecta est terra in sanguinibus,"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78645,
+      "verse": 39,
+      "critical_text": "et contaminata est in operibus eorum: et fornicati sunt in adinventionibus suis.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "et contaminata est in operibus eorum: et fornicati sunt in adinventionibus suis.",
+        "Clem-Saints": "et contaminata est in operibus eorum: et fornicati sunt in adinventionibus suis."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78646,
+      "verse": 40,
+      "critical_text": "Et iratus est furore Dominus in populum suum, et abominatus est hæreditatem suam.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et iratus est furore Dominus in populum suum, et abominatus est hæreditatem suam.",
+        "Clem-Saints": "Et iratus est furore Dominus in populum suum, et abominatus est hæreditatem suam."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78647,
+      "verse": 41,
+      "critical_text": "Et tradidit eos in manus gentium; et dominati sunt eorum qui oderunt eos.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et tradidit eos in manus gentium; et dominati sunt eorum qui oderunt eos.",
+        "Clem-Saints": "Et tradidit eos in manus gentium; et dominati sunt eorum qui oderunt eos."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78648,
+      "verse": 42,
+      "critical_text": "Et tribulaverunt eos inimici eorum, et humiliati sunt sub manibus eorum;",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et tribulaverunt eos inimici eorum, et humiliati sunt sub manibus eorum;",
+        "Clem-Saints": "Et tribulaverunt eos inimici eorum, et humiliati sunt sub manibus eorum;"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78649,
+      "verse": 43,
+      "critical_text": "sæpe liberavit eos. Ipsi autem exacerbaverunt eum in consilio suo, et humiliati sunt in iniquitatibus suis.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "sæpe liberavit eos. Ipsi autem exacerbaverunt eum in consilio suo, et humiliati sunt in iniquitatibus suis.",
+        "Clem-Saints": "sæpe liberavit eos. Ipsi autem exacerbaverunt eum in consilio suo, et humiliati sunt in iniquitatibus suis."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78650,
+      "verse": 44,
+      "critical_text": "Et vidit cum tribularentur, et audivit orationem eorum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et vidit cum tribularentur, et audivit orationem eorum.",
+        "Clem-Saints": "Et vidit cum tribularentur, et audivit orationem eorum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78651,
+      "verse": 45,
+      "critical_text": "Et memor fuit testamenti sui, et pœnituit eum secundum multitudinem misericordiæ suæ:",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et memor fuit testamenti sui, et pœnituit eum secundum multitudinem misericordiæ suæ:",
+        "Clem-Saints": "Et memor fuit testamenti sui, et pœnituit eum secundum multitudinem misericordiæ suæ:"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78652,
+      "verse": 46,
+      "critical_text": "et dedit eos in misericordias, in conspectu omnium qui ceperant eos.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "et dedit eos in misericordias, in conspectu omnium qui ceperant eos.",
+        "Clem-Saints": "et dedit eos in misericordias, in conspectu omnium qui ceperant eos."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78653,
+      "verse": 47,
+      "critical_text": "Salvos nos fac, Domine Deus noster, et congrega nos de nationibus: ut confiteamur nomini sancto tuo, et gloriemur in laude tua.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Salvos nos fac, Domine Deus noster, et congrega nos de nationibus: ut confiteamur nomini sancto tuo, et gloriemur in laude tua.",
+        "Clem-Saints": "Salvos nos fac, Domine Deus noster, et congrega nos de nationibus: ut confiteamur nomini sancto tuo, et gloriemur in laude tua."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 78654,
+      "verse": 48,
+      "critical_text": "Benedictus Dominus Deus Israël, a sæculo et usque in sæculum; et dicet omnis populus: Fiat, fiat.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Benedictus Dominus Deus Israël, a sæculo et usque in sæculum; et dicet omnis populus: Fiat, fiat.",
+        "Clem-Saints": "Benedictus Dominus Deus Israël, a sæculo et usque in sæculum; et dicet omnis populus: Fiat, fiat."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    }
+  ]
+}

@@ -1,0 +1,658 @@
+{
+  "edition": "Saints Latin Critical Text",
+  "language": "latin",
+  "division": "03_Wisdom",
+  "book_slug": "sirach",
+  "book_title": "Sirach",
+  "usfm_code": "SIR",
+  "chapter": 23,
+  "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+  "updated_at": "2026-11-17T15:11:06Z",
+  "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
+  "versification_anchor": "Clem-Saints",
+  "orthographic_base": "Clem1598-USFX",
+  "versification_notes": [
+    "Clem1598-USFX: 23:10 not collated (no verse of the reference matches its wording)",
+    "Clem1598-USFX: 23:13 not collated (no verse of the reference matches its wording)",
+    "Clem1598-USFX: 23:14 not collated (no verse of the reference matches its wording)",
+    "Clem1598-USFX: 23:16 not collated (no verse of the reference matches its wording)",
+    "Clem1598-USFX: 23:19 not collated (no verse of the reference matches its wording)",
+    "Clem1598-USFX: 23:23 not collated (no verse of the reference matches its wording)",
+    "Clem1598-USFX: 23:24 not collated (no verse of the reference matches its wording)",
+    "Clem1598-USFX: 23:26 not collated (no verse of the reference matches its wording)",
+    "Clem1598-USFX: 18 verse(s) re-aligned by content (10←23:11, 11←23:12, 12←23:15, 13←23:17, 14←23:18, 15←23:20…)"
+  ],
+  "admitted_witnesses": [
+    {
+      "siglum": "Clem1598-USFX",
+      "title": "Sixto-Clementine Vulgate (1598 Official Edition, USFX)",
+      "tier": 1,
+      "weight": 0.88,
+      "license": "Public Domain"
+    },
+    {
+      "siglum": "Clem-Saints",
+      "title": "Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering)",
+      "tier": 1,
+      "weight": 0.86,
+      "license": "Public Domain"
+    }
+  ],
+  "verses": [
+    {
+      "id": 81790,
+      "verse": 1,
+      "critical_text": "Domine, pater et dominator vitæ meæ, ne derelinquas me in consilio eorum, nec sinas me cadere in illis.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Domine, pater et dominator vitæ meæ, ne derelinquas me in consilio eorum, nec sinas me cadere in illis.",
+        "Clem-Saints": "Domine , pater et dominator vitæ meæ, ne derelinquas me in consilio eorum, nec sinas me cadere in illis."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [
+        {
+          "slot_index": 0,
+          "kept_form": "Domine,",
+          "disregarded_forms": [
+            "Domine"
+          ],
+          "witnesses": [
+            "Clem-Saints"
+          ],
+          "reason": "Punctuation / spacing difference only"
+        }
+      ],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Punctuation / spacing difference only).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81791,
+      "verse": 2,
+      "critical_text": "Quis superponet in cogitatu meo flagella, et in corde meo doctrinam sapientiæ, ut ignorationibus eorum non parcant mihi, et non appareant delicta eorum,",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Quis superponet in cogitatu meo flagella, et in corde meo doctrinam sapientiæ, ut ignorationibus eorum non parcant mihi, et non appareant delicta eorum,",
+        "Clem-Saints": "Quis superponet in cogitatu meo flagella, et in corde meo doctrinam sapientiæ, ut ignorationibus eorum non parcant mihi, et non appareant delicta eorum,"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81792,
+      "verse": 3,
+      "critical_text": "et ne adincrescant ignorantiæ meæ, et multiplicentur delicta mea, et peccata mea abundent, et incidam in conspectu adversariorum meorum, et gaudeat super me inimicus meus?",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "et ne adincrescant ignorantiæ meæ, et multiplicentur delicta mea, et peccata mea abundent, et incidam in conspectu adversariorum meorum, et gaudeat super me inimicus meus?",
+        "Clem-Saints": "et ne adincrescant ignorantiæ meæ, et multiplicentur delicta mea, et peccata mea abundent, et incidam in conspectu adversariorum meorum, et gaudeat super me inimicus meus?"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81793,
+      "verse": 4,
+      "critical_text": "Domine, pater et Deus vitæ meæ, ne derelinquas me in cogitatu illorum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Domine, pater et Deus vitæ meæ, ne derelinquas me in cogitatu illorum.",
+        "Clem-Saints": "Domine, pater et Deus vitæ meæ, ne derelinquas me in cogitatu illorum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81794,
+      "verse": 5,
+      "critical_text": "Extollentiam oculorum meorum ne dederis mihi, et omne desiderium averte a me.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Extollentiam oculorum meorum ne dederis mihi, et omne desiderium averte a me.",
+        "Clem-Saints": "Extollentiam oculorum meorum ne dederis mihi, et omne desiderium averte a me."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81795,
+      "verse": 6,
+      "critical_text": "Aufer a me ventris concupiscentias, et concubitus concupiscentiæ ne apprehendant me, et animæ irreverenti et infrunitæ ne tradas me.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Aufer a me ventris concupiscentias, et concubitus concupiscentiæ ne apprehendant me, et animæ irreverenti et infrunitæ ne tradas me.",
+        "Clem-Saints": "Aufer a me ventris concupiscentias, et concubitus concupiscentiæ ne apprehendant me, et animæ irreverenti et infrunitæ ne tradas me."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81796,
+      "verse": 7,
+      "critical_text": "Doctrinam oris audite, filii: et qui custodierit illam non periet labiis, nec scandalizabitur in operibus nequissimis.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Doctrinam oris audite, filii: et qui custodierit illam non periet labiis, nec scandalizabitur in operibus nequissimis.",
+        "Clem-Saints": "Doctrinam oris audite, filii: et qui custodierit illam non periet labiis, nec scandalizabitur in operibus nequissimis."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81797,
+      "verse": 8,
+      "critical_text": "In vanitate sua apprehenditur peccator: et superbus et maledicus scandalizabitur in illis.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "In vanitate sua apprehenditur peccator: et superbus et maledicus scandalizabitur in illis.",
+        "Clem-Saints": "In vanitate sua apprehenditur peccator: et superbus et maledicus scandalizabitur in illis."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81798,
+      "verse": 9,
+      "critical_text": "Jurationi non assuescat os tuum: multi enim casus in illa.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Jurationi non assuescat os tuum: multi enim casus in illa.",
+        "Clem-Saints": "Jurationi non assuescat os tuum: multi enim casus in illa."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81799,
+      "verse": 10,
+      "critical_text": "Sicut enim servus interrogatus assidue a livore non minuitur, sic omnis jurans et nominans in toto a peccato non purgabitur.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Sicut enim servus interrogatus assidue a livore non minuitur, sic omnis jurans et nominans in toto a peccato non purgabitur.",
+        "Clem-Saints": "Sicut enim servus interrogatus assidue a livore non minuitur, sic omnis jurans et nominans in toto a peccato non purgabitur."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:11"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:11 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81800,
+      "verse": 11,
+      "critical_text": "Vir multum jurans implebitur iniquitate, et non discedet a domo illius plaga.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Vir multum jurans implebitur iniquitate, et non discedet a domo illius plaga.",
+        "Clem-Saints": "Vir multum jurans implebitur iniquitate, et non discedet a domo illius plaga."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:12"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:12 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81801,
+      "verse": 12,
+      "critical_text": "Est et alia loquela contraria morti: non inveniatur in hæreditate Jacob.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Est et alia loquela contraria morti: non inveniatur in hæreditate Jacob.",
+        "Clem-Saints": "Est et alia loquela contraria morti: non inveniatur in hæreditate Jacob."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:15"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:15 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81802,
+      "verse": 13,
+      "critical_text": "Indisciplinatæ loquelæ non assuescat os tuum: est enim in illa verbum peccati.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Indisciplinatæ loquelæ non assuescat os tuum: est enim in illa verbum peccati.",
+        "Clem-Saints": "Indisciplinatæ loquelæ non assuescat os tuum: est enim in illa verbum peccati."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:17"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:17 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81803,
+      "verse": 14,
+      "critical_text": "Memento patris et matris tuæ: in medio enim magnatorum consistis:",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Memento patris et matris tuæ: in medio enim magnatorum consistis:",
+        "Clem-Saints": "Memento patris et matris tuæ: in medio enim magnatorum consistis:"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:18"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:18 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81804,
+      "verse": 15,
+      "critical_text": "Homo assuetus in verbis improperii in omnibus diebus suis non erudietur.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Homo assuetus in verbis improperii in omnibus diebus suis non erudietur.",
+        "Clem-Saints": "Homo assuetus in verbis improperii in omnibus diebus suis non erudietur."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:20"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:20 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81805,
+      "verse": 16,
+      "critical_text": "Duo genera abundant in peccatis, et tertium adducit iram et perditionem.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Duo genera abundant in peccatis, et tertium adducit iram et perditionem.",
+        "Clem-Saints": "Duo genera abundant in peccatis, et tertium adducit iram et perditionem."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:21"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:21 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81806,
+      "verse": 17,
+      "critical_text": "Anima calida quasi ignis ardens, non extinguetur donec aliquid glutiat:",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Anima calida quasi ignis ardens, non extinguetur donec aliquid glutiat:",
+        "Clem-Saints": "Anima calida quasi ignis ardens, non extinguetur donec aliquid glutiat:"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:22"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:22 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81807,
+      "verse": 18,
+      "critical_text": "Omnis homo qui transgreditur lectum suum, contemnens in animam suam, et dicens: Quis me videt?",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Omnis homo qui transgreditur lectum suum, contemnens in animam suam, et dicens: Quis me videt?",
+        "Clem-Saints": "Omnis homo qui transgreditur lectum suum, contemnens in animam suam, et dicens: Quis me videt?"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:25"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:25 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81808,
+      "verse": 19,
+      "critical_text": "Et non intelligit quoniam omnia videt oculus illius, quoniam expellit a se timorem Dei hujusmodi hominis timor, et oculi hominum timentes illum:",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et non intelligit quoniam omnia videt oculus illius, quoniam expellit a se timorem Dei hujusmodi hominis timor, et oculi hominum timentes illum:",
+        "Clem-Saints": "Et non intelligit quoniam omnia videt oculus illius, quoniam expellit a se timorem Dei hujusmodi hominis timor, et oculi hominum timentes illum:"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:27"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:27 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81809,
+      "verse": 20,
+      "critical_text": "Domino enim Deo antequam crearentur omnia sunt agnita: sic et post perfectum respicit omnia.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Domino enim Deo antequam crearentur omnia sunt agnita: sic et post perfectum respicit omnia.",
+        "Clem-Saints": "Domino enim Deo antequam crearentur omnia sunt agnita: sic et post perfectum respicit omnia."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:29"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:29 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81810,
+      "verse": 21,
+      "critical_text": "Hic in plateis civitatis vindicabitur, et quasi pullus equinus fugabitur, et ubi non speravit apprehendetur.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Hic in plateis civitatis vindicabitur, et quasi pullus equinus fugabitur, et ubi non speravit apprehendetur.",
+        "Clem-Saints": "Hic in plateis civitatis vindicabitur, et quasi pullus equinus fugabitur, et ubi non speravit apprehendetur."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:30"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:30 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81811,
+      "verse": 22,
+      "critical_text": "Sic et mulier omnis relinquens virum suum, et statuens hæreditatem ex alieno matrimonio:",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Sic et mulier omnis relinquens virum suum, et statuens hæreditatem ex alieno matrimonio:",
+        "Clem-Saints": "Sic et mulier omnis relinquens virum suum, et statuens hæreditatem ex alieno matrimonio:"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:32"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:32 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81812,
+      "verse": 23,
+      "critical_text": "primo enim in lege Altissimi incredibilis fuit: secundo in virum suum deliquit: tertio in adulterio fornicata est, et ex alio viro filios statuit sibi.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "primo enim in lege Altissimi incredibilis fuit: secundo in virum suum deliquit: tertio in adulterio fornicata est, et ex alio viro filios statuit sibi.",
+        "Clem-Saints": "primo enim in lege Altissimi incredibilis fuit: secundo in virum suum deliquit: tertio in adulterio fornicata est, et ex alio viro filios statuit sibi."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:33"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:33 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81813,
+      "verse": 24,
+      "critical_text": "Hæc in ecclesiam adducetur, et in filios ejus respicietur:",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Hæc in ecclesiam adducetur, et in filios ejus respicietur:",
+        "Clem-Saints": "Hæc in ecclesiam adducetur, et in filios ejus respicietur:"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:34"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:34 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81814,
+      "verse": 25,
+      "critical_text": "non tradent filii ejus radices, et rami ejus non dabunt fructum:",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "non tradent filii ejus radices, et rami ejus non dabunt fructum:",
+        "Clem-Saints": "non tradent filii ejus radices, et rami ejus non dabunt fructum:"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:35"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:35 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81815,
+      "verse": 26,
+      "critical_text": "derelinquet in maledictum memoriam ejus, et dedecus illius non delebitur.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "derelinquet in maledictum memoriam ejus, et dedecus illius non delebitur.",
+        "Clem-Saints": "derelinquet in maledictum memoriam ejus, et dedecus illius non delebitur."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:36"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:36 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81816,
+      "verse": 27,
+      "critical_text": "Et agnoscent qui derelicti sunt, quoniam nihil melius est quam timor Dei, et nihil dulcius quam respicere in mandatis Domini.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et agnoscent qui derelicti sunt, quoniam nihil melius est quam timor Dei, et nihil dulcius quam respicere in mandatis Domini.",
+        "Clem-Saints": "Et agnoscent qui derelicti sunt, quoniam nihil melius est quam timor Dei, et nihil dulcius quam respicere in mandatis Domini."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "23:37"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 23:37 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81817,
+      "verse": 28,
+      "critical_text": "et non cognovit quoniam oculi Domini multo plus lucidiores sunt super solem, circumspicientes omnes vias hominum, et profundum abyssi, et hominum corda, intuentes in absconditas partes.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "et non cognovit quoniam oculi Domini multo plus lucidiores sunt super solem, circumspicientes omnes vias hominum, et profundum abyssi, et hominum corda, intuentes in absconditas partes."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81818,
+      "verse": 31,
+      "critical_text": "Et erit dedecus omnibus, eo quod non intellexerit timorem Domini.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et erit dedecus omnibus, eo quod non intellexerit timorem Domini."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81819,
+      "verse": 38,
+      "critical_text": "Gloria magna est sequi Dominum: longitudo enim dierum assumetur ab eo.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Gloria magna est sequi Dominum: longitudo enim dierum assumetur ab eo."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    }
+  ]
+}

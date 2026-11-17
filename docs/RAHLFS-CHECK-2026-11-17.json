@@ -1,0 +1,1625 @@
+{
+ "note": "Verses whose word agreement with Rahlfs 1935 fell between commit 26c5f93 and 99ab008, judged against the Swete copies, Brenton, Larger Cambridge and Swete's apparatus. Rahlfs used only as a check; its text is not reproduced.",
+ "verses": {
+  "1-chronicles 24:24": {
+   "verdict": "swete_reading",
+   "reason": "CSV, the OCR (glued to the end of its 24:23) and the Larger Cambridge B text all read Ὀζειὴλ Μειχά· υἱοὶ Μειχὰ Σαμήρ· with no initial υἱοί; the drop is B's text and itacisms.",
+   "agreement_before": 0.7692,
+   "agreement_now": 0.3636
+  },
+  "1-chronicles 27:33": {
+   "verdict": "swete_reading",
+   "reason": "Ἀχειτόφελ: CSV and OCR agree; Χουσεὶ is the CSV's reading and Swete's spelling of Hushai at all 24 other places (CSV and OCR); the OCR's lone Κουσεὶ is a misread in a noisy line (πρῶιος).",
+   "agreement_before": 0.8182,
+   "agreement_now": 0.7273
+  },
+  "1-chronicles 28:14": {
+   "verdict": "boundary_ok",
+   "reason": "'λυχνιῶν τὴν ὁλκὴν ἔδωκεν αὐτῷ' moved from 28:15 (Swete's division) into 28:14 as in Brenton; 28:15 is now just 'καὶ τῶν λύχνων.'; nothing lost or doubled.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8148
+  },
+  "1-chronicles 28:15": {
+   "verdict": "boundary_ok",
+   "reason": "λυχνιῶν τὴν ὁλκὴν ἔδωκεν αὐτῷ now ends 28:14 as in Brenton (Swete/B print it in v15); nothing lost or doubled; OCR garble λύχναων → λύχνων (CSV, Larger Cambridge).",
+   "agreement_before": 0.875,
+   "agreement_now": 0.5455
+  },
+  "1-chronicles 2:3": {
+   "verdict": "swete_reading",
+   "reason": "Αὔας: CSV and both OCR copies (Aὔας, Latin A) agree; B's haplography after θυγατρὸς where Rahlfs.",
+   "agreement_before": 0.9615,
+   "agreement_now": 0.9231
+  },
+  "1-chronicles 5:13": {
+   "verdict": "error_new",
+   "reason": "Lost 'καὶ' before Ζοῦε (CSV typo; the same CSV verse also has 'ΣέΒεε'); Swete (F1K text, no apparatus note) reads 'Χιμὰ καὶ Ζοῦε'. κατ᾽ apostrophe change is harmless.",
+   "agreement_before": 0.8571,
+   "agreement_now": 0.8293
+  },
+  "1-chronicles 5:27": {
+   "verdict": "swete_reading",
+   "reason": "Λευεί: B's ει spelling, CSV and OCR (Λευεἰ) agree.",
+   "agreement_before": 0.8333,
+   "agreement_now": 0.6667
+  },
+  "1-chronicles 6:1": {
+   "verdict": "swete_reading",
+   "reason": "Λευεί: B's ει spelling, CSV and OCR (Λευεἰ) agree.",
+   "agreement_before": 0.8333,
+   "agreement_now": 0.6667
+  },
+  "1-chronicles 6:66": {
+   "verdict": "swete_reading",
+   "reason": "Γαζὲρ: CSV and OCR (Swete's 6:81, Γαζέρ) agree where Rahlfs; rough Ἑσεβών is Swete's usual breathing (34x CSV, 31x OCR).",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9286
+  },
+  "1-chronicles 7:7": {
+   "verdict": "swete_reading",
+   "reason": "Ὀζεὶ, Ὀζειὴλ: CSV and OCR agree; NEW rightly kept δυνάμει and did not take the CSV typo δυνάει.",
+   "agreement_before": 0.8772,
+   "agreement_now": 0.807
+  },
+  "1-kings 16:15": {
+   "verdict": "error_new",
+   "reason": "τὴν dropped after Γαβαὼν on the CSV alone; Swete OCR and the Larger Cambridge B text read ἐπὶ Γαβαὼν τὴν τῶν ἀλλοφύλων.",
+   "agreement_before": 0.8125,
+   "agreement_now": 0.7742
+  },
+  "1-kings 18:3": {
+   "verdict": "swete_reading",
+   "reason": "Ἀβδειοὺ (twice): B's ει spelling, CSV and OCR agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8571
+  },
+  "1-kings 1:51": {
+   "verdict": "error_new",
+   "reason": "Dropped 'ὁ βασιλεὺς' before Σαλωμὼν; Swete (intact OCR text) has 'σήμερον ὁ βασιλεὺς Σαλωμὼν'. The CSV omission matches Brenton (a reading kept from the CSV's Brenton-like base), not Swete. Nothing moved to a neighbour.",
+   "agreement_before": 0.9688,
+   "agreement_now": 0.9355
+  },
+  "1-kings 21:25": {
+   "verdict": "both_wrong",
+   "reason": "Change right: τῆς φωνῆς αὐτοῦ (CSV, Brenton, Larger Cambridge B; the OCR in 3 Kgdms 21 is Rahlfs-tinged). Still not Swete: κατὰ τὴν ἵππον should be κατὰ τὸν ἵππον (CSV + Larger Cambridge).",
+   "agreement_before": 0.9737,
+   "agreement_now": 0.9474
+  },
+  "1-kings 21:31": {
+   "verdict": "swete_reading",
+   "reason": "Adds ἔτι from CSV (a deliberate change from its Brenton-like base). The F1K/Clean text of this verse is a Rahlfs, so it is not Swete evidence.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9863
+  },
+  "1-kings 21:32": {
+   "verdict": "both_wrong",
+   "reason": "Change right: ψυχὴ ἡμῶν and ὁ ἀδελφός μού ἐστιν (CSV, confirmed by the Larger Cambridge B text). Still not Swete: σάκκους ἐπὶ τὰς ὀσφύας should be περὶ (CSV + Larger Cambridge), and Ἁδὲρ has the CSV's rough breathing (B text ᾿Αδὲρ).",
+   "agreement_before": 1.0,
+   "agreement_now": 0.96
+  },
+  "1-kings 21:33": {
+   "verdict": "swete_reading",
+   "reason": "ἐσπείσαντο is B/Swete (Sixtine-based Brenton agrees). OCR's ἔσπευσαν sits in a Rahlfs. Leftover worth checking: NEW keeps the patch's 'ἐκ τοῦ στόματος' where CSV has 'ἀπὸ'.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.975
+  },
+  "1-kings 2:3": {
+   "verdict": "both_wrong",
+   "reason": "Change right: τὴν dropped and ἵνα συνήσεις (CSV = Larger Cambridge B). Still not Swete: NEW keeps κυρίου τοῦ from the Rahlfs-copied OCR; Swete/B read καὶ φυλάξεις φυλακὴν θεοῦ σου.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.961
+  },
+  "1-kings 2:4": {
+   "verdict": "error_new",
+   "reason": "ἐξολοθρευθήσεταί is the CSV/Brenton spelling; Swete (both OCR copies, normal text) prints ἐξολεθρευθήσεταί, as Rahlfs does.",
+   "agreement_before": 0.9315,
+   "agreement_now": 0.9041
+  },
+  "1-kings 2:6": {
+   "verdict": "swete_reading",
+   "reason": "καὶ σὺ κατάξεις is B's reading (CSV, Brenton, Larger Cambridge B text); the OCR in 3 Kgdms 2 copies Rahlfs.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9375
+  },
+  "1-kings 6:1": {
+   "verdict": "swete_reading",
+   "reason": "τεσσερακοστῷ is B's spelling (Swete prints τεσσεράκοντα, as in 6:2). The OCR has lost the opening words. The ὄγδοος breathing fix is correct.",
+   "agreement_before": 0.9412,
+   "agreement_now": 0.9305
+  },
+  "1-kings 8:9": {
+   "verdict": "swete_reading",
+   "reason": "Restores ἃ before ἔθηκεν, lost in the garbled OCR line (π0λάκες); Larger Cambridge B: πλάκες τῆς διαθήκης ἃ ἔθηκεν; ἕθηκεν → ἔθηκεν fixes OCR breathing.",
+   "agreement_before": 0.9677,
+   "agreement_now": 0.9524
+  },
+  "1-maccabees 10:16": {
+   "verdict": "swete_reading",
+   "reason": "ποιήσωμεν (hortatory subjunctive) per CSV, a change from Brenton's ποιήσομεν. The OCR's 'ποιήσαωμεν' is a garbled form of the same ω reading.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9333
+  },
+  "1-maccabees 12:25": {
+   "verdict": "swete_reading",
+   "reason": "Ἁμαθεῖτιν: CSV and OCR agree (Swete's 1 Maccabees text is A, not B).",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9545
+  },
+  "1-maccabees 12:40": {
+   "verdict": "swete_reading",
+   "reason": "Swete's word division μή ποτε (CSV; the OCR also has two words) and the OCR typo συλλαββεῖν → συλλαβεῖν.",
+   "agreement_before": 0.7347,
+   "agreement_now": 0.72
+  },
+  "1-maccabees 14:35": {
+   "verdict": "error_new",
+   "reason": "συνετήρησε (Brenton's form, no movable ν) printed against every Swete copy; Swete has συνετήρησεν (OCR). The CSV's 'συνετὴρησεν' has only a wrong accent.",
+   "agreement_before": 0.9592,
+   "agreement_now": 0.9388
+  },
+  "1-maccabees 16:10": {
+   "verdict": "error_new",
+   "reason": "εἰς τὴς Ἰουδαίαν takes a CSV typo (non-word); Swete OCR has τὴν. The other changes (ἔπεσαν, ἐν πυρί·) are fine.",
+   "agreement_before": 0.8276,
+   "agreement_now": 0.7931
+  },
+  "1-maccabees 4:45": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9302
+  },
+  "1-samuel 14:51": {
+   "verdict": "swete_reading",
+   "reason": "Κεὶς, Ἰαμεὶν, Ἀβειήρ: CSV and the Clean OCR (its 14:51, merged with v.52) agree; B has Ἀβειήρ where Rahlfs.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.75
+  },
+  "1-samuel 1:14": {
+   "verdict": "swete_reading",
+   "reason": "Ἠλεί: CSV and OCR agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9444
+  },
+  "1-samuel 1:21": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (ἐν Σηλὼμ → ἐνσηλὼμ)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9455
+  },
+  "1-samuel 1:3": {
+   "verdict": "swete_reading",
+   "reason": "Ὁφνεὶ and Ἠλεὶ: B's ει spellings, CSV and OCR agree.",
+   "agreement_before": 0.9444,
+   "agreement_now": 0.9167
+  },
+  "1-samuel 20:42": {
+   "verdict": "error_new",
+   "reason": "σηέρματός is a typo (the Brenton e-text has the same typo); Swete reads σπέρματός.",
+   "agreement_before": 0.9118,
+   "agreement_now": 0.8824
+  },
+  "1-samuel 22:11": {
+   "verdict": "swete_reading",
+   "reason": "Restores Ἀβειμέλεχ lost by the OCR; CSV and Larger Cambridge B: καλέσαι τὸν Ἀβειμέλεχ υἱὸν Ἀχιτώβ; the drop is B's spelling against Rahlfs.",
+   "agreement_before": 0.9434,
+   "agreement_now": 0.9259
+  },
+  "1-samuel 22:20": {
+   "verdict": "swete_reading",
+   "reason": "Restores Ἀχειτώβ, which the OCR dropped; Swete's apparatus ('Αχιτωβ A') confirms B's Ἀχειτώβ.",
+   "agreement_before": 0.9032,
+   "agreement_now": 0.875
+  },
+  "1-samuel 25:16": {
+   "verdict": "error_new",
+   "reason": "Minor. Restored initial καὶ is right (CSV, Larger Cambridge B), but ἥμεθα → ἤμεθα follows the CSV: Swete OCR (here and at Bar 1:19) and Larger Cambridge print ἥμεθα.",
+   "agreement_before": 0.875,
+   "agreement_now": 0.8571
+  },
+  "1-samuel 25:43": {
+   "verdict": "swete_reading",
+   "reason": "Swete reads 'Ἀχεινάαν ἔλαβεν … ἐξ Ἰσραήλ' (the Clean OCR has it, joined to 25:44; the CSV agrees). Rahlfs's.",
+   "agreement_before": 0.9167,
+   "agreement_now": 0.8333
+  },
+  "1-samuel 27:3": {
+   "verdict": "swete_reading",
+   "reason": "Ἀβειγαία: CSV and OCR agree (the Δαυὶδ for Swete's Δαυεὶδ was already in OLD and was not changed here).",
+   "agreement_before": 0.9091,
+   "agreement_now": 0.8788
+  },
+  "1-samuel 30:18": {
+   "verdict": "swete_reading",
+   "reason": "Ἀμαληκεῖται: CSV and OCR agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9286
+  },
+  "1-samuel 30:30": {
+   "verdict": "swete_reading",
+   "reason": "Ἰερειμοὺθ: CSV and OCR agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9167
+  },
+  "1-samuel 30:7": {
+   "verdict": "swete_reading",
+   "reason": "Ἀχειμέλεχ: CSV and OCR agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9167
+  },
+  "1-samuel 3:20": {
+   "verdict": "error_new",
+   "reason": "Σαμονὴλ is a CSV keying typo (ν for υ; the only such spelling among 148 CSV occurrences); both OCR copies read Σαμουὴλ, which is Swete's text; the digital Brenton has the same typo, so it is not independent support.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9375
+  },
+  "1-samuel 4:12": {
+   "verdict": "swete_reading",
+   "reason": "B's spelling Ἰεμειναῖος (CSV, OCR, Larger Cambridge) and the OCR junk Ἴ’ removed.",
+   "agreement_before": 0.9811,
+   "agreement_now": 0.9615
+  },
+  "1-samuel 4:15": {
+   "verdict": "swete_reading",
+   "reason": "Ἠλεὶ (twice): CSV and OCR agree.",
+   "agreement_before": 0.963,
+   "agreement_now": 0.9259
+  },
+  "1-samuel 9:16": {
+   "verdict": "swete_reading",
+   "reason": "Swete prints 'ἐκ τῆς Βενιαμείν' (apparatus: 'τῆς Βενιαμειν] γῆς Βενιαμειν A'). The OCR lost τῆς at a line break.",
+   "agreement_before": 0.9647,
+   "agreement_now": 0.9535
+  },
+  "1-samuel 9:25": {
+   "verdict": "boundary_ok",
+   "reason": "καὶ ἐκοιμήθη moved from 9:26 into 9:25, as in Brenton, the CSV and Larger Cambridge; NEW 9:26 no longer has it; Βαμὰ fixes OCR βᾶμά.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9375
+  },
+  "2-chronicles 1:8": {
+   "verdict": "swete_reading",
+   "reason": "The OCR lost the capitalised first word of the speech (it prints lower-case ἐποίησας). The CSV's 'Ὃ' replaces its base's σὺ on purpose. This verse's apparatus is lost, so confidence is moderate.",
+   "agreement_before": 0.9744,
+   "agreement_now": 0.95
+  },
+  "2-chronicles 21:17": {
+   "verdict": "swete_reading",
+   "reason": "Ὀχοζείας: CSV and OCR agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9737
+  },
+  "2-chronicles 22:1": {
+   "verdict": "swete_reading",
+   "reason": "B's spellings Ὀχοζείαν/Ὀχοζείας and Ἀλειμαζονεῖς (CSV + OCR + Larger Cambridge).",
+   "agreement_before": 0.973,
+   "agreement_now": 0.8919
+  },
+  "2-chronicles 22:6": {
+   "verdict": "swete_reading",
+   "reason": "Ὀχοζείας: CSV and OCR agree.",
+   "agreement_before": 0.9268,
+   "agreement_now": 0.9024
+  },
+  "2-chronicles 22:8": {
+   "verdict": "swete_reading",
+   "reason": "Ὀχοζείᾳ (and genitive Ὀχοζεία): CSV and OCR agree.",
+   "agreement_before": 0.8696,
+   "agreement_now": 0.8261
+  },
+  "2-chronicles 24:26": {
+   "verdict": "swete_reading",
+   "reason": "B's names (Ζαβὲλ, Σαμὰ, Ἀμμανείτης, Ζωζαβὲδ, Σομαιὼθ, Μωαβείτης) are confirmed by the raw Clean OCR, which joins this verse to 24:25.",
+   "agreement_before": 0.8889,
+   "agreement_now": 0.6667
+  },
+  "2-chronicles 29:14": {
+   "verdict": "swete_reading",
+   "reason": "Ὀζειήλ: CSV and OCR agree.",
+   "agreement_before": 0.7586,
+   "agreement_now": 0.6897
+  },
+  "2-chronicles 2:3": {
+   "verdict": "error_new",
+   "reason": "θυμιᾷν and the first διὰ παντός are right, but the second phrase became Brenton's joined διαπαντὸς τοπρωῒ καὶ τοδείλης; CSV, OCR and Larger Cambridge read διὰ παντὸς τὸ πρωὶ καὶ τὸ δείλης.",
+   "agreement_before": 0.9573,
+   "agreement_now": 0.9217
+  },
+  "2-chronicles 30:17": {
+   "verdict": "swete_reading",
+   "reason": "Restores Λευεῖται (B's spelling, as in 30:16), which the OCR dropped.",
+   "agreement_before": 0.9756,
+   "agreement_now": 0.9524
+  },
+  "2-kings 10:15": {
+   "verdict": "swete_reading",
+   "reason": "Restores ἀπαντὴν (lost by the OCR) and Εἰού (OCR ἰού); matches CSV and Larger Cambridge B; Rahlfs differs.",
+   "agreement_before": 0.9375,
+   "agreement_now": 0.9302
+  },
+  "2-kings 10:17": {
+   "verdict": "swete_reading",
+   "reason": "Restores the final word Ἠλειού, which the OCR dropped.",
+   "agreement_before": 0.9796,
+   "agreement_now": 0.96
+  },
+  "2-kings 19:1": {
+   "verdict": "swete_reading",
+   "reason": "ὡς ἤκουσεν βασιλεὺς Ἑζεκίας without ὁ (CSV; Larger Cambridge B the same); the OCR lost the opening words under the chapter number and OLD's ὁ came from Brenton.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9744
+  },
+  "2-kings 1:2": {
+   "verdict": "swete_reading",
+   "reason": "Ὀχοζείας: CSV and OCR agree.",
+   "agreement_before": 0.9773,
+   "agreement_now": 0.9545
+  },
+  "2-kings 22:12": {
+   "verdict": "swete_reading",
+   "reason": "Restores Χελκείᾳ, Μειχαίου and βασιλέως, which the OCR dropped (B's spellings).",
+   "agreement_before": 0.9123,
+   "agreement_now": 0.9
+  },
+  "2-kings 25:22": {
+   "verdict": "both_wrong",
+   "reason": "OLD lacked the verb (OCR loss); NEW has the CSV typo κατέιλπεν; Swete/Larger Cambridge: οὓς κατέλιπεν.",
+   "agreement_before": 0.8696,
+   "agreement_now": 0.8511
+  },
+  "2-kings 25:27": {
+   "verdict": "swete_reading",
+   "reason": "Here the F1K/Clean text is a Rahlfs. Swete's apparatus lemmas (…κίας, Ευειαλμαρωδεκ, του β[ασιλέως]) confirm the CSV's ἀποικίας, Εὐειαλμαρωδέκ, τοῦ βασιλέως.",
+   "agreement_before": 0.9888,
+   "agreement_now": 0.9011
+  },
+  "2-kings 2:13": {
+   "verdict": "swete_reading",
+   "reason": "Ἠλειοὺ is Swete's spelling all through Kingdoms (86x CSV, about 80x OCR); the OCR's unbreathed Ηλιου here looks like a Rahlfs-style patch; B's omission of the second Ἐλεισαῖε clause is in both CSV and OCR.",
+   "agreement_before": 0.8571,
+   "agreement_now": 0.8
+  },
+  "2-kings 5:7": {
+   "verdict": "swete_reading",
+   "reason": "εἶπεν Ὁ θεὸς ἐγὼ (CSV, Larger Cambridge B); the OCR lost the capital Ὁ (its lowercase θεὸς after εἶπεν shows a word fell out); Rahlfs.",
+   "agreement_before": 0.9639,
+   "agreement_now": 0.9524
+  },
+  "2-kings 5:9": {
+   "verdict": "swete_reading",
+   "reason": "Ἐλεισαῖε: CSV and OCR agree (Swete's form 92x).",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9231
+  },
+  "2-kings 9:20": {
+   "verdict": "swete_reading",
+   "reason": "Εἰοὺ: CSV and OCR agree (B's spelling of Jehu, 50+ times).",
+   "agreement_before": 0.9565,
+   "agreement_now": 0.913
+  },
+  "2-kings 9:9": {
+   "verdict": "swete_reading",
+   "reason": "Ἀχειά: CSV and OCR agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9444
+  },
+  "2-maccabees 11:5": {
+   "verdict": "error_new",
+   "reason": "χερίῳ is a CSV typo; Swete has χωρίῳ (OCR; apparatus 'χωριων (sic) A'). NEW also changed Ἰεροσολύμων to Brenton's Ἱεροσολύμων against both Swete copies.",
+   "agreement_before": 0.9,
+   "agreement_now": 0.85
+  },
+  "2-maccabees 14:22": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 0.9474,
+   "agreement_now": 0.8718
+  },
+  "2-samuel 11:26": {
+   "verdict": "swete_reading",
+   "reason": "Οὐρείας (and Οὐρείου): CSV and OCR agree.",
+   "agreement_before": 0.9375,
+   "agreement_now": 0.875
+  },
+  "2-samuel 17:1": {
+   "verdict": "swete_reading",
+   "reason": "Ἀχειτόφελ: CSV; Swete's form everywhere (20x CSV, 18x OCR); the OCR line is cut off at the start.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9474
+  },
+  "2-samuel 19:25": {
+   "verdict": "swete_reading",
+   "reason": "ἀπέπλυνεν is B's reading (CSV; Larger Cambridge apparatus: απεπλυνεν B, επλυνεν AMN rell); the OCR's ἔπλυνεν comes from a Rahlfs-tinged stretch of 2 Kgdms 19 (unaccented names there).",
+   "agreement_before": 0.9888,
+   "agreement_now": 0.9663
+  },
+  "2-samuel 19:28": {
+   "verdict": "error_new",
+   "reason": "Hybrid: NEW keeps the OCR's 'ἐν τῷ δούλῳ σου' but adds the CSV's 'πρὸς' ('…κύριόν μου, πρὸς τὸν βασιλέα·'). Swete (OCR, Swete's 19:27) reads 'πρὸς τὸν κύριόν μου τὸν βασιλέα,'. The CSV's own wording ('ὁ δοῦλός σου … πρὸς τὸν βασιλέα') matches no other witness.",
+   "agreement_before": 0.9355,
+   "agreement_now": 0.9206
+  },
+  "2-samuel 19:32": {
+   "verdict": "swete_reading",
+   "reason": "Βερζελλεὶ, Ῥωγελλεὶμ: CSV and Swete's spelling elsewhere (OCR agrees at 17:27); the OCR's unbreathed Βερζελλι/Ρωγελλιμ/Ιορδάνην in Swete's 19:31-34 is a Rahlfs-style patch; Γαλααδίτης for Swete's Γαλααδείτης was already in OLD.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8889
+  },
+  "2-samuel 19:33": {
+   "verdict": "swete_reading",
+   "reason": "Βερζελλεὶ, Μανάειμ: CSV, and the OCR has Μανάειμ at 2:12 and 17:24; the OCR's Μαναϊμ here is in the Rahlfs-style patch.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9167
+  },
+  "2-samuel 19:34": {
+   "verdict": "swete_reading",
+   "reason": "Βερζελλεί: CSV, Swete's spelling (the OCR's Βερζελλι is in the Rahlfs-style patch).",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9474
+  },
+  "2-samuel 19:35": {
+   "verdict": "swete_reading",
+   "reason": "Βερζελλεὶ: Swete's spelling; separately, the CSV reads ἡμέραι ἡμερῶν where NEW, OLD and Brenton have ἐτῶν (not checkable: the OCR here is patched; not a regression).",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9444
+  },
+  "2-samuel 1:25": {
+   "verdict": "swete_reading",
+   "reason": "Restores τραυματίαι lost at the end of the OCR line (CSV, Larger Cambridge B); Rahlfs.",
+   "agreement_before": 0.96,
+   "agreement_now": 0.9231
+  },
+  "2-samuel 22:2": {
+   "verdict": "swete_reading",
+   "reason": "ᾨδή is in Swete's text (apparatus: 'om ωδη A'); the OCR lost it at the page break.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.96
+  },
+  "2-samuel 23:37": {
+   "verdict": "boundary_ok",
+   "reason": "Ἁδαοὶ ἀπὸ χειμάρρων, Γαδαβιὴλ υἱὸς τοῦ Ἀραβωθαίου (Swete/B print it after v39 as vv30-31; OLD had it at the end of 23:39) now sits in 23:37, Brenton's verse (37a-b); not doubled; within the verse it precedes Ἐλειὲ, whereas Brenton puts it after.",
+   "agreement_before": 0.5833,
+   "agreement_now": 0.4516
+  },
+  "2-samuel 2:31": {
+   "verdict": "swete_reading",
+   "reason": "Restores Ἀσαὴλ (the OCR has 'καὶ καὶ'). It stands where Brenton's 2:31 has it and is not also printed in 2:30.",
+   "agreement_before": 0.9091,
+   "agreement_now": 0.8824
+  },
+  "amos 1:1": {
+   "verdict": "swete_reading",
+   "reason": "Ὀζείου: CSV and OCR agree.",
+   "agreement_before": 0.9333,
+   "agreement_now": 0.9
+  },
+  "daniel 11:10": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (ἀναμέσον → ἀνὰ μέσον)",
+   "agreement_before": 0.913,
+   "agreement_now": 0.8936
+  },
+  "daniel 12:5": {
+   "verdict": "swete_reading",
+   "reason": "ἱστήκεισαν (θ'): CSV, and B often leaves this form unaugmented (CSV and OCR agree at Jos 4:10, Eze 1:21 and others); there is no OCR check because the OCR θ' stops at 12:4; NEW still has εἶδον where the CSV θ' has ἴδον (also in OLD).",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9545
+  },
+  "daniel 1:10": {
+   "verdict": "error_new",
+   "reason": "Minor. μή ποτε and πρόσωπα are right, but Swete's speech capital Φοβοῦμαι (OCR) became the CSV's lowercase φοβοῦμαι.",
+   "agreement_before": 0.9756,
+   "agreement_now": 0.9639
+  },
+  "daniel 3:1": {
+   "verdict": "swete_reading",
+   "reason": "Δεειρὰ (θ'): CSV, matching Brenton, is B's ει spelling of Rahlfs's; the OCR's Δειρὰ probably dropped an ε (CSV alone against the OCR: moderate confidence).",
+   "agreement_before": 1.0,
+   "agreement_now": 0.96
+  },
+  "daniel 3:77": {
+   "verdict": "error_new",
+   "reason": "Order is now right: Swete/B prints the seas-and-rivers line before the springs, which puts it at Brenton's 3:77. But NEW prints Brenton's singular θάλασσα; Swete (CSV and Clean OCR) has θάλασσαι. The neighbouring 3:78 also carries the CSV typo ὑμερυψοῦτε.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8
+  },
+  "daniel 3:78": {
+   "verdict": "error_new",
+   "reason": "Verse now holds αἱ πηγαί, matching Brenton's 3:78 (Swete prints it as 3:77), but it adopts ὑμερυψοῦτε, a typo shared by the CSV and the Brenton e-text; Swete OCR ὑπερυψοῦτε. Neighbour 3:77 also took Brenton's θάλασσα for Swete's θάλασσαι.",
+   "agreement_before": 0.9231,
+   "agreement_now": 0.72
+  },
+  "deuteronomy 16:14": {
+   "verdict": "swete_reading",
+   "reason": "Λευείτης: CSV and OCR agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.975
+  },
+  "deuteronomy 29:1": {
+   "verdict": "swete_reading",
+   "reason": "Restores Μωσῇ, which the OCR dropped; Swete's apparatus lemma 'Μωσῃ' confirms the short spelling.",
+   "agreement_before": 0.9787,
+   "agreement_now": 0.9583
+  },
+  "deuteronomy 29:16": {
+   "verdict": "swete_reading",
+   "reason": "Restores ὡς παρήλθαμεν lost by the OCR; -αμεν is B's first-hand form (Larger Cambridge apparatus).",
+   "agreement_before": 0.7333,
+   "agreement_now": 0.6875
+  },
+  "deuteronomy 2:10": {
+   "verdict": "swete_reading",
+   "reason": "Ὀμμεὶν: CSV and OCR agree.",
+   "agreement_before": 0.9333,
+   "agreement_now": 0.8667
+  },
+  "deuteronomy 32:20": {
+   "verdict": "swete_reading",
+   "reason": "ἡμερῶν is in Swete's text (apparatus 'om ἡμερῶν AF'); the OCR dropped it, and Rahlfs follows A and F.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9811
+  },
+  "deuteronomy 3:14": {
+   "verdict": "swete_reading",
+   "reason": "Restores Ἀρβὸκ (B spelling, lost by the OCR; Larger Cambridge has it); Rahlfs.",
+   "agreement_before": 0.7857,
+   "agreement_now": 0.7719
+  },
+  "deuteronomy 7:25": {
+   "verdict": "swete_reading",
+   "reason": "Restores καύσετε, which the OCR dropped (the OCR clause has no verb). Rahlfs reads. The CSV's 'ὃτι' accent slip is correctly not taken.",
+   "agreement_before": 0.9123,
+   "agreement_now": 0.8966
+  },
+  "ecclesiastes 10:1": {
+   "verdict": "swete_reading",
+   "reason": "CSV only (no OCR); ἔλαιον, ὁ λόγος, μεγάλης were confirmed against the Swete scan in an earlier round; the first hand of Sinaiticus also has ἔλαιον.",
+   "agreement_before": 0.8462,
+   "agreement_now": 0.8148
+  },
+  "ecclesiastes 10:13": {
+   "verdict": "swete_reading",
+   "reason": "The CSV, the only Swete copy here (no OCR for Ecclesiastes), omits the second στόματος; OLD was Brenton's text. Grammatical, but this cannot be cross-checked.",
+   "agreement_before": 0.9091,
+   "agreement_now": 0.8571
+  },
+  "ecclesiastes 10:17": {
+   "verdict": "unclear",
+   "reason": "σύ dropped on the CSV alone (no OCR); Sixtine/Brenton, Sinaiticus and Rahlfs read. Needs the scan.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9756
+  },
+  "ecclesiastes 10:18": {
+   "verdict": "swete_reading",
+   "reason": "ἀργείᾳ: CSV only (there is no OCR of Ecclesiastes); it is B's ει spelling (the OCR has ἀργείαν at Isa 1:13); Brenton/Rahlfs.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9167
+  },
+  "ecclesiastes 10:20": {
+   "verdict": "swete_reading",
+   "reason": "CSV only: ταμείοις, 'ἀποίσει σου τὴν φωνήν', and 'ὁ τὰς πτέρυγας' without ἔχων replace Brenton's text. These are B-type readings, but they cannot be cross-checked.",
+   "agreement_before": 0.9524,
+   "agreement_now": 0.9032
+  },
+  "ecclesiastes 11:9": {
+   "verdict": "unclear",
+   "reason": "καρδίας σου dropped on the CSV alone (no OCR); Sixtine/Brenton and Sinaiticus (both with the B-type ἄμωμος … μή) and Rahlfs. Needs the scan.",
+   "agreement_before": 0.9744,
+   "agreement_now": 0.9474
+  },
+  "ecclesiastes 12:6": {
+   "verdict": "swete_reading",
+   "reason": "ὑδρεία: CSV only (there is no OCR of Ecclesiastes); B spells it ὑδρεία at Judg 7:16, 19, 20 (CSV and OCR).",
+   "agreement_before": 0.8462,
+   "agreement_now": 0.8077
+  },
+  "ecclesiastes 1:16": {
+   "verdict": "boundary_wrong",
+   "reason": "Brenton's 1:16 ends '…καὶ ἔδωκα καρδίαν μου τοῦ γνῶναι σοφίαν καὶ γνῶσιν'. NEW follows Swete's division and puts that clause, with Swete's extra 'καὶ καρδία μου εἶδεν πολλά, σοφίαν καὶ γνῶσιν', in 1:17. Nothing lost or doubled. ἐν τῇ καρδίᾳ and Ἐγὼ ἰδοὺ are Swete readings.",
+   "agreement_before": 0.8475,
+   "agreement_now": 0.8235
+  },
+  "ecclesiastes 2:6": {
+   "verdict": "unclear",
+   "reason": "ξύλα dropped on the CSV alone (no OCR); Sixtine/Brenton, Sinaiticus and Rahlfs have. Needs the scan.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9524
+  },
+  "ecclesiastes 2:8": {
+   "verdict": "swete_reading",
+   "reason": "CSV only: no καὶ before ἐντρυφήματα, against Brenton and Rahlfs; cannot be cross-checked.",
+   "agreement_before": 0.9231,
+   "agreement_now": 0.902
+  },
+  "ecclesiastes 3:1": {
+   "verdict": "swete_reading",
+   "reason": "CSV-only word order παντὶ πράγματι τῷ ὑπὸ τὸν οὐρανόν (no OCR); a deliberate variant, not a keying slip; moderate confidence (Sinaiticus, Rahlfs.",
+   "agreement_before": 0.9565,
+   "agreement_now": 0.8696
+  },
+  "ecclesiastes 4:12": {
+   "verdict": "swete_reading",
+   "reason": "CSV only: ταχὺ for ταχέως; cannot be cross-checked.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9444
+  },
+  "ecclesiastes 4:17": {
+   "verdict": "swete_reading",
+   "reason": "CSV-only τοῦ ποιεῖν (no OCR); a real variant form, not a slip; moderate confidence (Rahlfs.",
+   "agreement_before": 0.9825,
+   "agreement_now": 0.9474
+  },
+  "ecclesiastes 4:4": {
+   "verdict": "swete_reading",
+   "reason": "CSV only: ἀνδρείαν and 'ὅτι τὸ ζῆλος ἀνδρὶ'. Note: NEW still prints εἶδον where the CSV has B's ἴδον (also in 9:11), apparently a Studio normalisation.",
+   "agreement_before": 0.8519,
+   "agreement_now": 0.8148
+  },
+  "ecclesiastes 4:9": {
+   "verdict": "unclear",
+   "reason": "οἱ dropped before δύο on the CSV alone (no OCR); Sinaiticus, Rahlfs and Brenton. Needs the scan.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.963
+  },
+  "ecclesiastes 5:10": {
+   "verdict": "swete_reading",
+   "reason": "CSV only: ὀφθαλμὸν for ὀφθαλμοῖς; cannot be cross-checked.",
+   "agreement_before": 0.8947,
+   "agreement_now": 0.8421
+  },
+  "ecclesiastes 5:19": {
+   "verdict": "unclear",
+   "reason": "οὐκ ἄλλα for οὐ πολλά rests on the CSV alone (no OCR); not a mechanical slip, but Sinaiticus, Sixtine/Brenton and Rahlfs. Needs the scan.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8889
+  },
+  "ecclesiastes 5:5": {
+   "verdict": "swete_reading",
+   "reason": "CSV only: 'χειρῶν σῶν' for σου; cannot be cross-checked.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9706
+  },
+  "ecclesiastes 7:22": {
+   "verdict": "error_new",
+   "reason": "Probable CSV slip: κακώσει καρδία σου (dropped ν) on the CSV alone (no OCR); Rahlfs.",
+   "agreement_before": 0.9091,
+   "agreement_now": 0.8485
+  },
+  "ecclesiastes 7:3": {
+   "verdict": "swete_reading",
+   "reason": "CSV only: the verse ends 'ἀγαθυνθήσεται·' without καρδία, and the next verse begins 'καρδία σοφῶν' (a B-type haplography). Nothing moved or doubled.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9474
+  },
+  "ecclesiastes 8:15": {
+   "verdict": "unclear",
+   "reason": "Restored τοῦ φαγεῖν is fine (Rahlfs, Sinaiticus), but ὡς δ᾽ οὐκ ἔστιν for ὅτι οὐκ ἔστιν rests on the CSV alone (no OCR) and reads oddly. Needs the scan.",
+   "agreement_before": 0.9885,
+   "agreement_now": 0.9663
+  },
+  "ecclesiastes 8:3": {
+   "verdict": "boundary_wrong",
+   "reason": "'Μὴ σπουδάσῃς' moved to the end of 8:2 (Swete/Rahlfs division); Brenton starts 8:3 with it. Nothing lost or doubled. θελήσει is B's spelling.",
+   "agreement_before": 0.9375,
+   "agreement_now": 0.9333
+  },
+  "ecclesiastes 9:1": {
+   "verdict": "boundary_wrong",
+   "reason": "ματαιότης ἐν τοῖς πᾶσιν now ends 9:1 (Swete/CSV division); Brenton begins 9:2 with it. Nothing lost or doubled. Dropping αἱ before ἐργασίαι is fine (Rahlfs, Sinaiticus agree).",
+   "agreement_before": 0.7838,
+   "agreement_now": 0.7532
+  },
+  "ecclesiastes 9:11": {
+   "verdict": "swete_reading",
+   "reason": "CSV only: δρόμος and πόλεμος without ὁ, 'καὶ οὐ τοῖς συνετοῖς' without γε, and γινώσκουσιν; cannot be cross-checked.",
+   "agreement_before": 0.8736,
+   "agreement_now": 0.8571
+  },
+  "ecclesiastes 9:12": {
+   "verdict": "error_new",
+   "reason": "Probable CSV slip: ἀμφιβλήστρῳ καλῷ for κακῷ on the CSV alone (no OCR); Rahlfs.",
+   "agreement_before": 0.9877,
+   "agreement_now": 0.963
+  },
+  "ecclesiastes 9:2": {
+   "verdict": "boundary_wrong",
+   "reason": "'Ματαιότης ἐν τοῖς πᾶσιν' moved to the end of 9:1 (Swete's division); Brenton and Rahlfs both start 9:2 with it. Not lost or doubled.",
+   "agreement_before": 0.9767,
+   "agreement_now": 0.9512
+  },
+  "ecclesiastes 9:9": {
+   "verdict": "error_new",
+   "reason": "The added clause πᾶσαι ἡμέραι … ἀτμοῦ σου (CSV only) is probably B's own reading, but ἡμέραι is printed twice (ἡμέραι ἡμέραι), a probable CSV dittography.",
+   "agreement_before": 0.9231,
+   "agreement_now": 0.9024
+  },
+  "exodus 13:17": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (Μήποτε → Μή ποτε)",
+   "agreement_before": 0.9677,
+   "agreement_now": 0.9206
+  },
+  "exodus 19:22": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8966
+  },
+  "exodus 24:13": {
+   "verdict": "swete_reading",
+   "reason": "Μωσῆς: CSV and OCR (inside its merged 24:12) agree; this is B's occasional spelling.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9286
+  },
+  "exodus 28:29": {
+   "verdict": "error_new",
+   "reason": "μνημόσυνου is a typo (the Brenton e-text has the same typo); Swete reads μνημόσυνον (OCR). The other two changes are right: the OCR's λήιον/ληίου is a dictionary misreading of λόγιον/λογίου.",
+   "agreement_before": 0.9273,
+   "agreement_now": 0.9091
+  },
+  "exodus 2:1": {
+   "verdict": "swete_reading",
+   "reason": "Restores the closing Λευεί lost by the OCR (CSV, Larger Cambridge B).",
+   "agreement_before": 0.7692,
+   "agreement_now": 0.7407
+  },
+  "exodus 30:31": {
+   "verdict": "swete_reading",
+   "reason": "Restores ἄλιμμα (B's itacistic spelling of ἄλειμμα), which the OCR dropped; the CSV deliberately differs from Brenton's ἄλειμμα.",
+   "agreement_before": 0.9697,
+   "agreement_now": 0.9412
+  },
+  "exodus 33:19": {
+   "verdict": "swete_reading",
+   "reason": "Restores οἰκτειρήσω (lost by the OCR) and Κύριος; matches Larger Cambridge B; Rahlfs differs.",
+   "agreement_before": 0.9091,
+   "agreement_now": 0.8929
+  },
+  "exodus 33:8": {
+   "verdict": "swete_reading",
+   "reason": "Restores Μωσῆς, which the OCR dropped; the apparatus ('8 Μωυσης AF') confirms Swete's text has Μωσῆς.",
+   "agreement_before": 0.9254,
+   "agreement_now": 0.9118
+  },
+  "exodus 34:32": {
+   "verdict": "swete_reading",
+   "reason": "Restores Σεινά and fixes ἐνετίλατο; Larger Cambridge B: ἐν τῷ ὄρει Σεινά; Rahlfs reads.",
+   "agreement_before": 0.9333,
+   "agreement_now": 0.913
+  },
+  "exodus 37:5": {
+   "verdict": "swete_reading",
+   "reason": "The OCR breaks off at 'τοῦ χερου-'; χερουβείμ is restored (apparatus 'του χ.] Χερουβειν A').",
+   "agreement_before": 0.913,
+   "agreement_now": 0.8936
+  },
+  "exodus 4:27": {
+   "verdict": "swete_reading",
+   "reason": "Restores Μωσεῖ (lost by the OCR) and Swete's capitals; Larger Cambridge B: εἰς συνάντησιν Μωσεῖ.",
+   "agreement_before": 0.9796,
+   "agreement_now": 0.96
+  },
+  "exodus 9:17": {
+   "verdict": "swete_reading",
+   "reason": "Restores the verb ἐνποιῇ (the OCR clause has no verb). Unassimilated ἐν- is Swete's B spelling (compare ἐνκαθήμενος, ἐνκατέλιπον); Rahlfs reads.",
+   "agreement_before": 0.9524,
+   "agreement_now": 0.9091
+  },
+  "ezekiel 10:22": {
+   "verdict": "error_new",
+   "reason": "τοῦ dropped before Χοβάρ on the CSV (shared with the Brenton e-text); Swete OCR and the Sixtine read ἐπὶ τοῦ ποταμοῦ τοῦ Χοβάρ, as the CSV itself does in all seven other Chebar verses.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9818
+  },
+  "ezekiel 3:12": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (καὶἤκουσα → καὶ ἤκουσα)",
+   "agreement_before": 0.9744,
+   "agreement_now": 0.95
+  },
+  "ezra 10:42": {
+   "verdict": "error_new",
+   "reason": "Σελλοὺμ is Brenton's form, imported against both Swete copies: the OCR reads Σαλούμ (as OLD had) and the CSV Σαλοὑμ, a mis-breathed Σαλούμ; Μαριά is right (CSV; B has Μαριά at Neh 12:2 in CSV and OCR, and the OCR's Μαρμά is a misread).",
+   "agreement_before": 0.75,
+   "agreement_now": 0.5
+  },
+  "ezra 2:57": {
+   "verdict": "swete_reading",
+   "reason": "Restores 'υἱοὶ Φασράθ', which the OCR dropped; Ἠμεί replaces the OCR misreading Τμεί. Minor: NEW takes the CSV's rough breathing (Ἁτειά, Ἁσεβωείν) where the OCR has smooth.",
+   "agreement_before": 0.5,
+   "agreement_now": 0.4444
+  },
+  "ezra 8:22": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (ἐνκαταλείποντας → ἐν καταλείποντας)",
+   "agreement_before": 0.9639,
+   "agreement_now": 0.9524
+  },
+  "genesis 15:19": {
+   "verdict": "swete_reading",
+   "reason": "Κελμωναίους: A's reading (Λ for Δ), printed by Swete; CSV and OCR (merged into its 15:18) agree.",
+   "agreement_before": 0.875,
+   "agreement_now": 0.75
+  },
+  "genesis 17:19": {
+   "verdict": "swete_reading",
+   "reason": "Restores πρὸς before Ἀβραάμ (lost by the OCR); Larger Cambridge (A text): εἶπεν δὲ ὁ θεὸς πρὸς Ἀβραάμ; Rahlfs.",
+   "agreement_before": 0.9863,
+   "agreement_now": 0.973
+  },
+  "genesis 36:20": {
+   "verdict": "swete_reading",
+   "reason": "Restores Σηεὶρ (A's text, Swete's base here), which the OCR dropped; compare 36:21 'υἱοῦ Σηεὶρ'.",
+   "agreement_before": 0.963,
+   "agreement_now": 0.9286
+  },
+  "genesis 36:27": {
+   "verdict": "swete_reading",
+   "reason": "Restores Σάαρ· (lost by the OCR); Larger Cambridge: υἱοὶ Σάαρ· Βαλαάν.",
+   "agreement_before": 0.9524,
+   "agreement_now": 0.9091
+  },
+  "genesis 36:41": {
+   "verdict": "swete_reading",
+   "reason": "Restores Φινές, which the OCR dropped; the apparatus lemma 'Φινες] … Φινων E' confirms it.",
+   "agreement_before": 0.9091,
+   "agreement_now": 0.8333
+  },
+  "genesis 37:4": {
+   "verdict": "swete_reading",
+   "reason": "Restores αὐτοῦ after ὁ πατὴρ (lost by the OCR); Larger Cambridge A text: ἐφίλει ὁ πατὴρ αὐτοῦ.",
+   "agreement_before": 0.9583,
+   "agreement_now": 0.9388
+  },
+  "genesis 49:17": {
+   "verdict": "swete_reading",
+   "reason": "ἐνκαθήμενος: the unassimilated spelling is in both the CSV and the OCR (ένκαθήμενος).",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9474
+  },
+  "genesis 7:17": {
+   "verdict": "swete_reading",
+   "reason": "Restores τεσσεράκοντα before ἡμέρας (lost by the OCR); Larger Cambridge has it.",
+   "agreement_before": 0.8846,
+   "agreement_now": 0.8679
+  },
+  "hosea 6:1": {
+   "verdict": "error_new",
+   "reason": "'ἥρπακε,' (Brenton's form: no movable ν, extra comma) printed against every Swete copy; Swete has ἥρπακεν (OCR). The CSV's 'ἣρπακεν' has only a wrong accent.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9444
+  },
+  "isaiah 13:10": {
+   "verdict": "swete_reading",
+   "reason": "Restores οὐρανοῦ (lost by the OCR) and B's spelling Ὠρείων (CSV + OCR).",
+   "agreement_before": 0.9836,
+   "agreement_now": 0.9677
+  },
+  "isaiah 19:23": {
+   "verdict": "swete_reading",
+   "reason": "'ἔσται ἡ ὁδὸς' per CSV, which removed Brenton's ἀπὸ but kept ἡ. The OCR's 'ὀδὸς' (wrong breathing) has lost the article. Moderate confidence.",
+   "agreement_before": 0.9787,
+   "agreement_now": 0.9583
+  },
+  "isaiah 32:14": {
+   "verdict": "boundary_ok",
+   "reason": "πόλις πλουσία moved from the end of 32:13 (Swete: CSV + OCR) to the start of 32:14, as in Brenton; not doubled (NEW 32:13 lacks it).",
+   "agreement_before": 0.8293,
+   "agreement_now": 0.7907
+  },
+  "isaiah 38:12": {
+   "verdict": "swete_reading",
+   "reason": "ἐπίλοιπον as one word: the OCR split it ('ἐπί λοιπον') but kept the single-word accent. Rahlfs reads.",
+   "agreement_before": 0.7826,
+   "agreement_now": 0.7647
+  },
+  "isaiah 6:1": {
+   "verdict": "swete_reading",
+   "reason": "Ὀζείας: CSV and F1K agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.96
+  },
+  "jeremiah 14:13": {
+   "verdict": "swete_reading",
+   "reason": "Ὁ ὤν (CSV, Brenton, Sinaiticus ὁ ὤν); the OCR lost the capital Ὁ; Rahlfs.",
+   "agreement_before": 0.9688,
+   "agreement_now": 0.9538
+  },
+  "jeremiah 23:32": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (Διατοῦτο → διὰ τοῦτο)",
+   "agreement_before": 0.9767,
+   "agreement_now": 0.9655
+  },
+  "jeremiah 5:7": {
+   "verdict": "swete_reading",
+   "reason": "ἐνκατέλιπόν: B's unassimilated spelling, in both the CSV and the OCR.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.963
+  },
+  "job 16:7": {
+   "verdict": "boundary_ok",
+   "reason": "καὶ ἐπελάβου μου moved from 16:8 into 16:7, as in Brenton (and the CSV's matching verse); NEW 16:8 no longer has it.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8235
+  },
+  "job 16:8": {
+   "verdict": "boundary_ok",
+   "reason": "'καὶ ἐπελάβου μου·' now ends 16:7, as in Brenton (whose 16:8 starts 'Εἰς μαρτύριον'); it appears once.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9032
+  },
+  "job 24:13": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (διατί → διὰ τί)",
+   "agreement_before": 0.7692,
+   "agreement_now": 0.75
+  },
+  "job 31:16": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: numeral (ποτʼ → ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9286
+  },
+  "job 33:30": {
+   "verdict": "swete_reading",
+   "reason": "B's single-ρ ἐρύσατο (CSV; OCR ἐρὔσατο) replaces OLD's Brenton form ἐῤῥύσατο.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9333
+  },
+  "job 33:32": {
+   "verdict": "swete_reading",
+   "reason": "'εἰ ἔστιν λόγος' is Swete's text (apparatus: 'εστιν λογος] εισι σοι λογοι Bᵇ'); Brenton and Rahlfs follow the corrector.",
+   "agreement_before": 0.8571,
+   "agreement_now": 0.8
+  },
+  "joshua 13:28": {
+   "verdict": "swete_reading",
+   "reason": "Restores αὐχένα (lost by the OCR); Larger Cambridge B: αὐχένα ἐπιστρέψουσιν.",
+   "agreement_before": 0.75,
+   "agreement_now": 0.7317
+  },
+  "joshua 14:11": {
+   "verdict": "swete_reading",
+   "reason": "'εἰσελθεῖν καὶ ἐξελθεῖν' is B* as Swete prints it (the apparatus notes that Bab and A reverse the order); the OCR dropped εἰσελθεῖν.",
+   "agreement_before": 0.9143,
+   "agreement_now": 0.8889
+  },
+  "joshua 18:15": {
+   "verdict": "swete_reading",
+   "reason": "Γασείν: CSV and OCR agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9412
+  },
+  "joshua 21:36": {
+   "verdict": "swete_reading",
+   "reason": "Restores Ἰερειχὼν (lost by the OCR); Larger Cambridge B: τοῦ κατὰ Ἰερειχών.",
+   "agreement_before": 0.9275,
+   "agreement_now": 0.9143
+  },
+  "joshua 2:12": {
+   "verdict": "swete_reading",
+   "reason": "'ποιήσατε καὶ ὑμεῖς' is confirmed by the apparatus ('ποιησατε] pr καὶ Bab'); the OCR dropped ποιήσατε and garbled οἴκῳ.",
+   "agreement_before": 0.9524,
+   "agreement_now": 0.9302
+  },
+  "joshua 4:5": {
+   "verdict": "error_new",
+   "reason": "Ἰροδάνου is a CSV keying typo (letters swapped); both OCR copies read Ἰορδάνου (Swete), as does the CSV 43 times elsewhere; the digital Brenton shares the typo.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9667
+  },
+  "joshua 6:17": {
+   "verdict": "error_new",
+   "reason": "ἐστὶν printed twice (ὅσα ἐστὶν ἐστὶν), a CSV dittography; OCR and Larger Cambridge: ὅσα ἐστὶν ἐν τῷ οἴκῳ αὐτῆς.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9818
+  },
+  "joshua 6:18": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9434
+  },
+  "judges 11:19": {
+   "verdict": "error_new",
+   "reason": "Lost clause: Swete reads 'καὶ ἀπέστειλεν Ἰσραὴλ ἀγγέλους πρὸς Σηὼν βασιλέα τοῦ Ἀμορραίου βασιλέα Ἐσεβών, καὶ εἶπεν…' (OCR plus apparatus lemmas), but the CSV skipped 'Ἰσραὴλ ἀγγέλους … Ἐσεβών,'. The additions 'καὶ εἶπεν' and 'ἡμῶν' are right.",
+   "agreement_before": 0.8696,
+   "agreement_now": 0.7805
+  },
+  "judges 20:13": {
+   "verdict": "swete_reading",
+   "reason": "Restores Βενιαμείν (lost by the OCR); B spelling.",
+   "agreement_before": 0.9841,
+   "agreement_now": 0.9688
+  },
+  "judges 20:25": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: numeral (ὀκτωκαίδεκα → η᾽)",
+   "agreement_before": 0.871,
+   "agreement_now": 0.8387
+  },
+  "judges 20:31": {
+   "verdict": "swete_reading",
+   "reason": "Restores Βενιαμεὶν, which the OCR dropped.",
+   "agreement_before": 0.9885,
+   "agreement_now": 0.9773
+  },
+  "judges 20:46": {
+   "verdict": "swete_reading",
+   "reason": "Βενιαμεὶν: CSV and OCR (garbled Bενιομεὶν) agree on ει.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9545
+  },
+  "judges 21:14": {
+   "verdict": "error_new",
+   "reason": "Minor: Ἰαβεὶς is Swete's, but NEW took the CSV's lower-case βενιαμεὶν (its only lower-case instance among 178); Swete, the OCR and OLD have Βενιαμεὶν.",
+   "agreement_before": 0.9667,
+   "agreement_now": 0.9333
+  },
+  "judges 2:14": {
+   "verdict": "boundary_wrong",
+   "reason": "NEW splits the clause: ἐν πᾶσιν οἷς ends 2:14 but ἐξεπορεύοντο. opens 2:15. Brenton has the whole clause in 2:14; Swete (CSV, OCR, Larger Cambridge) has all of it in 2:15. Nothing lost or doubled.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9589
+  },
+  "judges 3:24": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (Μήποτε → Μή ποτε)",
+   "agreement_before": 0.931,
+   "agreement_now": 0.8814
+  },
+  "judges 9:22": {
+   "verdict": "swete_reading",
+   "reason": "Ἀβειμέλεχ: CSV and OCR agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8571
+  },
+  "judges 9:31": {
+   "verdict": "swete_reading",
+   "reason": "Ἀβειμέλεχ: CSV and OCR agree.",
+   "agreement_before": 0.963,
+   "agreement_now": 0.9259
+  },
+  "judges 9:55": {
+   "verdict": "swete_reading",
+   "reason": "Ἀβειμέλεχ: CSV and OCR agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9286
+  },
+  "lamentations 1:1": {
+   "verdict": "error_new",
+   "reason": "Stray 'Καὶ' before Ἄλεφ: the first word of Swete's prologue (a title, 'Καὶ ἐγένετο … καὶ εἶπεν', present in the CSV and F1K) without the rest. Print the whole prologue or none; OLD had none, like Brenton's 1:1.",
+   "agreement_before": 0.9756,
+   "agreement_now": 0.9524
+  },
+  "leviticus 11:17": {
+   "verdict": "swete_reading",
+   "reason": "εἶβιν: CSV and OCR (εἰβιν) agree on ει; Deut 14:15 is the same.",
+   "agreement_before": 0.8333,
+   "agreement_now": 0.6667
+  },
+  "leviticus 25:39": {
+   "verdict": "swete_reading",
+   "reason": "Restores δουλίαν (B spelling) lost by the OCR.",
+   "agreement_before": 0.9677,
+   "agreement_now": 0.9375
+  },
+  "leviticus 7:37": {
+   "verdict": "swete_reading",
+   "reason": "πλημμελίας: CSV and OCR (Swete's 7:27) agree; B has ι where Rahlfs.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9524
+  },
+  "leviticus 8:15": {
+   "verdict": "swete_reading",
+   "reason": "Restores Μωσῆς, which the OCR dropped; the apparatus ('15 Μωυσης AF') confirms Swete's short form.",
+   "agreement_before": 0.987,
+   "agreement_now": 0.9744
+  },
+  "nehemiah 4:4": {
+   "verdict": "swete_reading",
+   "reason": "ὄχλος πολύς is Swete's reading (CSV; Swete OCR at 2 Esdr 14:10 the same); Brenton and Rahlfs.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9231
+  },
+  "nehemiah 7:41": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: numeral (Φασεοὺρ, χίλιοι διακόσιοι τεσσαρακονταεπτά. → Φασεδούρ, ας᾽ τεσσεράκοντα ἑπτά·)",
+   "agreement_before": 0.5455,
+   "agreement_now": 0.3636
+  },
+  "numbers 15:1": {
+   "verdict": "boundary_ok",
+   "reason": "'Λάλησον τοῖς υἱοῖς Ἰσραὴλ' moved from 15:2 (Swete's division) into 15:1 as in Brenton; Ἰσραὴλ is restored (the OCR dropped it). It appears once.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.75
+  },
+  "numbers 15:12": {
+   "verdict": "error_new",
+   "reason": "ἐὰν ποιήσετε adopts a CSV slip; Swete OCR and Larger Cambridge B read ὧν ἐὰν ποιήσητε.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9286
+  },
+  "numbers 15:2": {
+   "verdict": "boundary_ok",
+   "reason": "Counterpart of 15:1: 15:2 now begins 'καὶ ἐρεῖς', as in Brenton. κατοικήσεως is restored (apparatus 'κατοικησεως] κατασχεσεως A').",
+   "agreement_before": 0.9474,
+   "agreement_now": 0.8889
+  },
+  "numbers 15:6": {
+   "verdict": "swete_reading",
+   "reason": "Restores εἵν· lost at the end of the OCR line; Larger Cambridge B has τὸ τρίτον τοῦ εἵν.",
+   "agreement_before": 0.9787,
+   "agreement_now": 0.9583
+  },
+  "numbers 16:29": {
+   "verdict": "error_new",
+   "reason": "ἀπέσταλκέ (Brenton's form, no movable ν) printed against every Swete copy; Swete has ἀπέσταλκέν (OCR). The CSV's 'ἀπέσταλκὲν' has only a wrong accent.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.95
+  },
+  "numbers 17:1": {
+   "verdict": "error_new",
+   "reason": "λέγων taken from the wrong CSV verse (CSV 17:1 = Brenton 17:16 ἐλάλησεν … λέγων); Swete 16:36 (CSV, OCR, Larger Cambridge) reads Καὶ εἶπεν Κύριος πρὸς Μωυσῆν, no λέγων.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9091
+  },
+  "numbers 25:8": {
+   "verdict": "swete_reading",
+   "reason": "Ἰσραηλείτου, Ἰσραηλείτην: CSV and OCR agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9355
+  },
+  "numbers 26:12": {
+   "verdict": "swete_reading",
+   "reason": "Restores 'Συμεών· τῷ' and 'Ἰαχείν,', which the OCR dropped; the -είν/-εί endings are B's spelling. No words were taken from a neighbouring verse.",
+   "agreement_before": 0.8444,
+   "agreement_now": 0.7917
+  },
+  "numbers 26:17": {
+   "verdict": "swete_reading",
+   "reason": "Ἁσρωνεί, Ἰαμουνεί: CSV and OCR agree.",
+   "agreement_before": 0.9286,
+   "agreement_now": 0.7857
+  },
+  "numbers 26:24": {
+   "verdict": "swete_reading",
+   "reason": "Ἁγγεί (twice): CSV and OCR agree.",
+   "agreement_before": 0.85,
+   "agreement_now": 0.75
+  },
+  "numbers 26:25": {
+   "verdict": "swete_reading",
+   "reason": "Ἀζενεί (twice), Ἀδδεί (twice): CSV and OCR agree; the OCR's second Αζεβεί is a misread (its first instance is Ἀζενεί).",
+   "agreement_before": 0.9,
+   "agreement_now": 0.6
+  },
+  "numbers 26:26": {
+   "verdict": "error_new",
+   "reason": "Minor: Ἀροδεί and Ἀριηλεί are Swete's, but NEW took the CSV's stray comma after the article (τῷ, Ἀροδεί,); Swete/OCR have τῷ Ἀροδεί,.",
+   "agreement_before": 0.8,
+   "agreement_now": 0.7
+  },
+  "numbers 26:28": {
+   "verdict": "swete_reading",
+   "reason": "Ἰαμείν, Ἰαμεινεί, Ἰεσουεί: CSV and OCR agree.",
+   "agreement_before": 0.95,
+   "agreement_now": 0.8
+  },
+  "numbers 26:29": {
+   "verdict": "swete_reading",
+   "reason": "Restores Χοβερεί· (lost by the OCR); Larger Cambridge: δῆμος ὁ Χοβερεί.",
+   "agreement_before": 0.7368,
+   "agreement_now": 0.7
+  },
+  "numbers 26:3": {
+   "verdict": "swete_reading",
+   "reason": "Ἰερειχὼ: CSV and OCR agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9375
+  },
+  "numbers 26:36": {
+   "verdict": "swete_reading",
+   "reason": "Restores δῆμος, which the OCR dropped; Ὁφερεί agrees with both the OCR and the CSV.",
+   "agreement_before": 0.8,
+   "agreement_now": 0.7619
+  },
+  "numbers 26:42": {
+   "verdict": "swete_reading",
+   "reason": "Ἀσυβηρεί, Ἰαχειράν, Ἰαχειρανεί: CSV and OCR agree (NEW also fixed OLD's lower-case βάλε/βαλέει).",
+   "agreement_before": 0.9,
+   "agreement_now": 0.75
+  },
+  "numbers 26:45": {
+   "verdict": "swete_reading",
+   "reason": "Restores Βενιαμείν (lost by the OCR); Larger Cambridge B the same.",
+   "agreement_before": 0.8276,
+   "agreement_now": 0.8
+  },
+  "numbers 26:47": {
+   "verdict": "swete_reading",
+   "reason": "Swete prints the numeral 'χ΄' (both copies). NEW uses ᾽ (koronis) for the numeral sign; that is typographic only.",
+   "agreement_before": 0.9231,
+   "agreement_now": 0.8462
+  },
+  "numbers 26:49": {
+   "verdict": "swete_reading",
+   "reason": "Ἰεσερεί: CSV and OCR agree.",
+   "agreement_before": 0.8,
+   "agreement_now": 0.7
+  },
+  "numbers 26:63": {
+   "verdict": "swete_reading",
+   "reason": "Ἰερειχώ: CSV and OCR agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9545
+  },
+  "numbers 29:21": {
+   "verdict": "swete_reading",
+   "reason": "B's unassimilated σύνκρισιν (CSV + OCR).",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9545
+  },
+  "numbers 29:33": {
+   "verdict": "swete_reading",
+   "reason": "σύνκρισιν: B's unassimilated spelling, in both the CSV and the OCR.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9545
+  },
+  "numbers 29:36": {
+   "verdict": "both_wrong",
+   "reason": "OLD lost the words (OCR); NEW has the CSV's καρπώματα Κυρίου·, but the Larger Cambridge B text reads καρπώματα τῷ Κυρίῳ (Brenton the same); probable CSV error.",
+   "agreement_before": 0.9677,
+   "agreement_now": 0.9375
+  },
+  "numbers 31:12": {
+   "verdict": "swete_reading",
+   "reason": "Restores Ἀραβὼθ, which the OCR dropped; Ἰερειχώ is B's spelling (both copies).",
+   "agreement_before": 0.9855,
+   "agreement_now": 0.9714
+  },
+  "numbers 33:34": {
+   "verdict": "swete_reading",
+   "reason": "B's names: ἐκ Σετεβάθα … εἰς Σεβρωνά (CSV, Larger Cambridge B; NEW neighbours consistent); no OCR for this verse.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.625
+  },
+  "numbers 6:1": {
+   "verdict": "swete_reading",
+   "reason": "Restores Ἰσραὴλ, which the OCR dropped at the end of the verse.",
+   "agreement_before": 0.8,
+   "agreement_now": 0.75
+  },
+  "numbers 7:6": {
+   "verdict": "swete_reading",
+   "reason": "Λευείταις: CSV (the OCR word is garbled); Swete's form 50x in CSV and OCR.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9167
+  },
+  "numbers 8:6": {
+   "verdict": "swete_reading",
+   "reason": "Restores Λευείτας lost by the OCR; Larger Cambridge: Λάβε τοὺς Λευείτας.",
+   "agreement_before": 0.9474,
+   "agreement_now": 0.9
+  },
+  "proverbs 22:25": {
+   "verdict": "swete_reading",
+   "reason": "μή ποτε as two words (both Swete copies); ψυχῇ restored (the OCR dropped it).",
+   "agreement_before": 0.9524,
+   "agreement_now": 0.8696
+  },
+  "proverbs 23:9": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8696
+  },
+  "proverbs 24:22": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: numeral; word division (δʼ → δ᾽; μήποτε → μή ποτε)",
+   "agreement_before": 0.2524,
+   "agreement_now": 0.2519
+  },
+  "proverbs 27:25": {
+   "verdict": "swete_reading",
+   "reason": "Restores ὀρινόν (B spelling) lost at the end of the OCR line.",
+   "agreement_before": 0.96,
+   "agreement_now": 0.9231
+  },
+  "proverbs 31:26": {
+   "verdict": "boundary_wrong",
+   "reason": "'τὸ στόμα δὲ ἀνοίγει … ἡ δὲ ἐλεημοσύνη αὐτῆς' belongs to Brenton's 31:27, and NEW's 31:27 prints it again in Brenton's wording ('σοφῶς καὶ νομοθέσμως. Ἡ δὲ ἐλεημοσύνη αὐτῆς'), so it appears twice. OLD already printed the first half twice.",
+   "agreement_before": 0.75,
+   "agreement_now": 0.6429
+  },
+  "proverbs 31:28": {
+   "verdict": "error_new",
+   "reason": "ἀνέστησε is Brenton's form; CSV and both OCR copies read ἀνέστησεν. Moving ἡ δὲ ἐλεημοσύνη αὐτῆς to 31:27 matches Brenton and is fine.",
+   "agreement_before": 0.8205,
+   "agreement_now": 0.6286
+  },
+  "psalms 111:2": {
+   "verdict": "error_new",
+   "reason": "εὐθέων is the CSV/Brenton form; Swete's printed text (both OCR copies) has εὐθείων, as Rahlfs does. Moderate confidence: Swete's note 'ευθιων אT (ευθειων A)' is ambiguous.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9091
+  },
+  "psalms 118:34": {
+   "verdict": "swete_reading",
+   "reason": "CSV-only ἐκζητήσω (the OCR lost this verse) is a real reading: the first hand of Sinaiticus has ἐκζητήσω; Rahlfs.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9286
+  },
+  "psalms 118:35": {
+   "verdict": "swete_reading",
+   "reason": "CSV only (the OCR lacks the verse): 'ἐν τρίβῳ' and 'αὐτὸν ἠθέλησα', both deliberate changes from the CSV's Brenton-like base; cannot be cross-checked.",
+   "agreement_before": 0.9524,
+   "agreement_now": 0.9
+  },
+  "psalms 27:1": {
+   "verdict": "error_new",
+   "reason": "μή ποτε is right, but ἐπ᾽ ἐμοί became ἐπ᾽ ἑμοί, a rough-breathing typo shared by the CSV and the Brenton e-text; Swete OCR ἐμοί.",
+   "agreement_before": 0.8261,
+   "agreement_now": 0.766
+  },
+  "psalms 37:17": {
+   "verdict": "swete_reading",
+   "reason": "ἐμεγαλορημόνησαν with a single ρ (the OCR has the same, unaccented). The grave on ἐμὲ before the next word is correct.",
+   "agreement_before": 0.9143,
+   "agreement_now": 0.8571
+  },
+  "psalms 44:13": {
+   "verdict": "swete_reading",
+   "reason": "Restores γῆς lost at the end of the OCR line (the OCR has τοῦ λαοῦ τῆς); Rahlfs.",
+   "agreement_before": 0.9677,
+   "agreement_now": 0.9375
+  },
+  "psalms 49:22": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8966
+  },
+  "psalms 58:12": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 0.9048,
+   "agreement_now": 0.8372
+  },
+  "psalms 73:18": {
+   "verdict": "swete_reading",
+   "reason": "'τῆς κτίσεώς σου' is in Swete's text (apparatus: 'om της κτισεως σου אR¹T'); the OCR dropped σου.",
+   "agreement_before": 0.8571,
+   "agreement_now": 0.8276
+  },
+  "psalms 77:34": {
+   "verdict": "boundary_ok",
+   "reason": "ὤρθριζον πρὸς τὸν θεόν moved to 77:35, where Brenton has it; not doubled.",
+   "agreement_before": 0.9167,
+   "agreement_now": 0.7
+  },
+  "psalms 77:35": {
+   "verdict": "boundary_ok",
+   "reason": "'ὤρθριζον πρὸς τὸν θεόν·' moved from 77:34 (Swete's division) to 77:35, as in Brenton; 77:34 now ends 'καὶ ἐπέστρεφον καὶ'. It appears once.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8889
+  },
+  "psalms 77:60": {
+   "verdict": "boundary_ok",
+   "reason": "οὗ κατεσκήνωσεν ἐν ἀνθρώποις moved to 77:61 as in Brenton; not doubled; OCR garble σκήναωμα → σκήνωμα.",
+   "agreement_before": 0.9091,
+   "agreement_now": 0.7778
+  },
+  "psalms 77:61": {
+   "verdict": "boundary_ok",
+   "reason": "'οὗ κατεσκήνωσεν ἐν ἀνθρώποις·' moved from 77:60 to 77:61, as in Brenton, and appears once. αὐτοῦ is Swete's reading (apparatus 'αυτου] αυτων אRT').",
+   "agreement_before": 0.9286,
+   "agreement_now": 0.8125
+  },
+  "ruth 4:19": {
+   "verdict": "error_new",
+   "reason": "Minor: Ἀμειναδάβ is Swete's, but NEW took two CSV breathing slips: Ἐσρὼν should be Ἑσρὼν (OCR; the CSV has Ἑσρών at 4:18) and the second Ἁρρὰν should be Ἀρρὰν (OCR, the verse's first Ἀρράν, 1 Chr 2:9-10); OLD had both right.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9
+  },
+  "ruth 4:20": {
+   "verdict": "swete_reading",
+   "reason": "Ἀμειναδὰβ: CSV and OCR agree.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9
+  },
+  "ruth 4:4": {
+   "verdict": "error_new",
+   "reason": "Inserts ἀγχιστεῦσαι, κἀγώ εἰμι from the CSV's dittography (the Brenton e-text has a similar one); Swete OCR and Larger Cambridge B: ὁ δὲ εἶπεν Ἐγώ εἰμι ἀγχιστεύσω.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9684
+  },
+  "sirach 11:33": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8889
+  },
+  "sirach 12:12": {
+   "verdict": "swete_reading",
+   "reason": "μή ποτε is printed as two words in both Swete copies.",
+   "agreement_before": 0.9459,
+   "agreement_now": 0.9067
+  },
+  "sirach 16:30": {
+   "verdict": "swete_reading",
+   "reason": "Restores the opening ψυχὴν (the OCR glued it to the end of 16:29); CSV and Brenton have it at 16:30.",
+   "agreement_before": 0.96,
+   "agreement_now": 0.9231
+  },
+  "sirach 19:13": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε; μήποτε → μή ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.75
+  },
+  "sirach 19:14": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 0.9167,
+   "agreement_now": 0.8
+  },
+  "sirach 1:8": {
+   "verdict": "boundary_wrong",
+   "reason": "'Κύριος' added at the end of 1:8 (the CSV's verse split) while 1:9 still begins 'Κύριος αὐτὸς ἔκτισεν', so Κύριος is printed twice. Brenton (and Swete per F1K) has it only in 1:9.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9524
+  },
+  "sirach 23:7": {
+   "verdict": "boundary_ok",
+   "reason": "The heading Παιδεία στόματος moved from the end of 23:6 to the head of 23:7, where Brenton prints its heading (before v7); not doubled.",
+   "agreement_before": 0.8333,
+   "agreement_now": 0.7692
+  },
+  "sirach 30:12": {
+   "verdict": "swete_reading",
+   "reason": "θλάσον is right (the OCR's 'ἡλάσον' misreads θ); μή ποτε is two words, as in Swete.",
+   "agreement_before": 0.9091,
+   "agreement_now": 0.8696
+  },
+  "sirach 30:25": {
+   "verdict": "boundary_ok",
+   "reason": "καὶ ὡς τρυγῶν ἐπλήρωσα ληνόν moved to 30:26, as in Brenton; not doubled.",
+   "agreement_before": 0.8182,
+   "agreement_now": 0.4706
+  },
+  "sirach 30:26": {
+   "verdict": "boundary_ok",
+   "reason": "'καὶ ὡς τρυγῶν ἐπλήρωσα ληνόν.' moved from 30:25 (Swete's division) to 30:26, as in Brenton; it appears once.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8148
+  },
+  "sirach 32:14": {
+   "verdict": "swete_reading",
+   "reason": "ἱκετίαν: CSV and OCR agree; B has ι where Rahlfs.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9
+  },
+  "sirach 34:17": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8421
+  },
+  "sirach 37:8": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9333
+  },
+  "sirach 42:10": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε; μήποτε → μή ποτε; μήποτε → μή ποτε)",
+   "agreement_before": 0.9,
+   "agreement_now": 0.6977
+  },
+  "sirach 42:11": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 0.9545,
+   "agreement_now": 0.8889
+  },
+  "sirach 42:9": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε; μήποτε → μή ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.85
+  },
+  "sirach 45:12": {
+   "verdict": "boundary_ok",
+   "reason": "ὡραῖα moved from the head of 45:13 (Swete OCR, Sinaiticus) to the end of 45:12 as in Brenton; not doubled; minor: it now follows the full stop (κοσμούμενα. ὡραῖα).",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9655
+  },
+  "sirach 7:6": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 0.95,
+   "agreement_now": 0.878
+  },
+  "sirach 8:1": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8696
+  },
+  "sirach 8:2": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9231
+  },
+  "sirach 9:3": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8571
+  },
+  "sirach 9:4": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8571
+  },
+  "sirach 9:5": {
+   "verdict": "swete_reading",
+   "reason": "checked mechanically: word division (μήποτε → μή ποτε)",
+   "agreement_before": 1.0,
+   "agreement_now": 0.8421
+  },
+  "sirach 9:9": {
+   "verdict": "swete_reading",
+   "reason": "μή ποτε as two words and the corrected accent on ψυχή σου; both Swete copies agree.",
+   "agreement_before": 0.9643,
+   "agreement_now": 0.9123
+  },
+  "song-of-songs 1:7": {
+   "verdict": "swete_reading",
+   "reason": "Swete's word division μή ποτε (CSV + OCR) and comma.",
+   "agreement_before": 0.9524,
+   "agreement_now": 0.8837
+  },
+  "song-of-songs 7:1": {
+   "verdict": "boundary_wrong",
+   "reason": "'Τί ὄψεσθε ἐν τῇ Σουμανείτιδι; … παρεμβολῶν.' moved to 7:2 (Swete's 7:1 starts there); Brenton keeps it in 7:1. Not lost or doubled. Σουμανεῖτις is Swete's. Separately, ὀφόμεθα in both OLD and NEW is a typo: Swete has ὀψόμεθα.",
+   "agreement_before": 0.8571,
+   "agreement_now": 0.5161
+  },
+  "wisdom-of-solomon 12:5": {
+   "verdict": "swete_reading",
+   "reason": "Moderate confidence: σπλαγχνοφάγων is read by the CSV, the first hand of Sinaiticus and the Sixtine (B-based); Swete OCR σπλαγχνοφάγον may be a misread; θοίναν → θοῖναν fixes an OCR accent.",
+   "agreement_before": 0.9333,
+   "agreement_now": 0.8667
+  },
+  "wisdom-of-solomon 15:16": {
+   "verdict": "swete_reading",
+   "reason": "δεδανισμένος: CSV and both OCR copies agree; B has ι where Rahlfs.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9444
+  },
+  "wisdom-of-solomon 3:15": {
+   "verdict": "swete_reading",
+   "reason": "CSV only (the OCR lacks the verse): 'ὁ καρπὸς', a deliberate change from the CSV's Brenton-like base; cannot be cross-checked.",
+   "agreement_before": 1.0,
+   "agreement_now": 0.9565
+  },
+  "wisdom-of-solomon 4:14": {
+   "verdict": "boundary_ok",
+   "reason": "OCR garbles fixed (Κυρίῳ, ἔσπευσεν, πονηρίας) and οἱ δὲ λαοὶ ἰδόντες … τὸ τοιοῦτο moved to 4:15 as in Brenton; not doubled.",
+   "agreement_before": 0.7308,
+   "agreement_now": 0.6667
+  },
+  "wisdom-of-solomon 4:15": {
+   "verdict": "boundary_ok",
+   "reason": "'οἱ δὲ λαοὶ ἰδόντες … τὸ τοιοῦτο,' moved from 4:14 (Swete's division) to 4:15, as in Brenton, and appears once. The OCR garbles (ταῖς, αὐταῶ, αὐποῦ) are corrected.",
+   "agreement_before": 0.7857,
+   "agreement_now": 0.6829
+  }
+ }
+}

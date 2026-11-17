@@ -117,6 +117,7 @@ WITNESS_BOOK_EXCLUSIONS = {
 ALIGNMENT_WINDOW = {
     "sirach": 6,
     "proverbs": 7,               # Swete 24:22–37 = Brenton 30:1–14, Swete 29:28–49 = Brenton 31:10–31
+    ("latin", "exodus"): 3,      # Saints/LXX Exodus 36:8–38 = Vulgate Exodus 39:1–31
     ("latin", "jeremiah"): 26,   # the Saints column follows the Septuagint order of Jeremiah 25–51
 }
 
@@ -139,6 +140,21 @@ STREAM_OF_SIGLUM = [
     ("Amiatinus", "early Vulgate manuscript (Amiatinus)"),
     ("Clem", "Clementine Vulgate"),
 ]
+
+
+# Copies of one edition that were digitised independently of each other (keyed by siglum like the
+# streams above). A spelling that two independent digitisations share is the edition's own printing,
+# not a digitisation slip, so it is never "corrected" from another edition. The two OCR copies of
+# Swete share one OCR and count once.
+DIGITISATION_OF_SIGLUM = {
+    "Swete-Amicarelli": "Swete keyed transcription",
+    "1st1K-LXX": "Swete OCR",
+    "Swete (B/A/א)": "Swete OCR",
+}
+
+
+def independent_digitisations(sigla) -> int:
+    return len({DIGITISATION_OF_SIGLUM[s] for s in sigla if s in DIGITISATION_OF_SIGLUM})
 
 
 def stream_of(siglum: str) -> str:

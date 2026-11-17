@@ -1,0 +1,351 @@
+# 1 Chronicles 11 — Saints Latin Critical Text
+
+**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T15:10:34Z`
+
+**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+
+**Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
+
+---
+
+## Section I — Admitted Witnesses & Gatekeeper Quarantine Declaration
+
+### Admitted Collation Witnesses (Open-Source Tiers 1–4)
+| Siglum | Witness Title | Tier | Weight | License | Text-Type |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Vulgate |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
+
+### Versification & Alignment Notes
+- Clem1598-USFX: 11:35 not collated (no verse of the reference matches its wording)
+- Clem1598-USFX: 2 verse(s) re-aligned by content (34←11:33, 35←11:34)
+
+---
+
+## Section II — Continuous Latin Critical Text
+
+**1** Congregatus est igitur omnis Israël ad David in Hebron, dicens: Os tuum sumus, et caro tua.
+**2** Heri quoque et nudiustertius cum adhuc regnaret Saul, tu eras qui educebas et introducebas Israël: tibi enim dixit Dominus Deus tuus: Tu pasces populum meum Israël, et tu eris princeps super eum.
+**3** Venerunt ergo omnes majores natu Israël ad regem in Hebron, et iniit David cum eis fœdus coram Domino: unxeruntque eum regem super Israël, juxta sermonem Domini quem locutus est in manu Samuel.
+**4** Abiit quoque David et omnis Israël in Jerusalem: hæc est Jebus, ubi erant Jebusæi habitatores terræ.
+**5** Dixeruntque qui habitabant in Jebus ad David: Non ingredieris huc. Porro David cepit arcem Sion, quæ est civitas David,
+**6** dixitque: Omnis qui percusserit Jebusæum in primis, erit princeps et dux. Ascendit igitur primus Joab filius Sarviæ, et factus est princeps.
+**7** Habitavit autem David in arce, et idcirco appellata est civitas David.
+**8** Ædificavitque urbem in circuitu a Mello usque ad gyrum; Joab autem reliqua urbis exstruxit.
+**9** Proficiebatque David vadens et crescens, et Dominus exercituum erat cum eo.
+**10** Hi principes virorum fortium David, qui adjuverunt eum ut rex fieret super omnem Israël, juxta verbum Domini quod locutus est ad Israël.
+**11** Et iste numerus robustorum David: Jesbaam filius Hachamoni princeps inter triginta: iste levavit hastam suam super trecentos vulneratos una vice.
+**12** Et post eum Eleazar filius patrui ejus Ahohites, qui erat inter tres potentes.
+**13** Iste fuit cum David in Phesdomim, quando Philisthiim congregati sunt ad locum illum in prælium: et erat ager regionis illius plenus hordeo, fugeratque populus a facie Philisthinorum.
+**14** Hi steterunt in medio agri, et defenderunt eum: cumque percussissent Philisthæos, dedit Dominus salutem magnam populo suo.
+**15** Descenderunt autem tres de triginta principibus ad petram, in qua erat David, ad speluncam Odollam, quando Philisthiim fuerant castrametati in valle Raphaim.
+**16** Porro David erat in præsidio, et statio Philisthinorum in Bethlehem.
+**17** Desideravit igitur David, et dixit: O si quis daret mihi aquam de cisterna Bethlehem, quæ est in porta!
+**18** Tres ergo isti per media castra Philisthinorum perrexerunt, et hauserunt aquam de cisterna Bethlehem quæ erat in porta, et attulerunt ad David ut biberet. Qui noluit, sed magis libavit illam Domino,
+**19** dicens: Absit ut in conspectu Dei mei hoc faciam, et sanguinem istorum virorum bibam: quia in periculo animarum suarum attulerunt mihi aquam. Et ob hanc causam noluit bibere: hæc fecerunt tres robustissimi.
+**20** Abisai quoque frater Joab ipse erat princeps trium, et ipse levavit hastam suam contra trecentos vulneratos, et ipse erat inter tres nominatissimus,
+**21** et inter tres secundos inclytus, et princeps eorum: verumtamen usque ad tres primos non pervenerat.
+**22** Banaias filius Jojadæ viri robustissimi, qui multa opera perpetrarat, de Cabseel: ipse percussit duos ariel Moab, et ipse descendit et interfecit leonem in media cisterna tempore nivis.
+**23** Et ipse percussit virum ægyptium, cujus statura erat quinque cubitorum, et habebat lanceam ut liciatorium texentium: descendit igitur ad eum cum virga, et rapuit hastam quam tenebat manu, et interfecit eum hasta sua.
+**24** Hæc fecit Banaias filius Jojadæ, qui erat inter tres robustos nominatissimus,
+**25** inter triginta primus, verumtamen ad tres usque non pervenerat: posuit autem eum David ad auriculam suam.
+**26** Porro fortissimi viri in exercitu, Asahel frater Joab, et Elchanan filius patrui ejus de Bethlehem,
+**27** Sammoth Arorites, Helles Pharonites,
+**28** Ira filius Acces Thecuites, Abiezer Anathothites,
+**29** Sobbochai Husathites, Ilai Ahohites,
+**30** Maharai Netophathites, Heled filius Baana Netophathites,
+**31** Ethai filius Ribai de Gabaath filiorum Benjamin, Banaia Pharatonites,
+**32** Hurai de torrente Gaas, Abiel Arbathites, Azmoth Bauramites, Eliaba Salabonites.
+**34** Filii Assem Gezonites, Jonathan filius Sage Ararites,
+**35** Ahiam filius Sachar Ararites,
+**36** Hepher Mecherathites, Ahia Phelonites,
+**37** Hesro Carmelites, Naarai filius Asbai,
+**38** Joël frater Nathan, Mibahar filius Agarai,
+**39** Selec Ammonites, Naharai Berothites armiger Joab filii Sarviæ,
+**40** Ira Jethræus, Gareb Jethræus,
+**41** Urias Hethæus, Zabad filius Oholi,
+**42** Adina filius Siza Rubenites princeps Rubenitarum, et cum eo triginta:
+**43** Hanan filius Maacha, et Josaphat Mathanites,
+**44** Ozia Astarothites, Samma, et Jehiel filii Hotham Arorites,
+**45** Jedihel filius Samri, et Joha frater ejus Thosaites,
+**46** Eliel Mahumites, et Jeribai, et Josaia filii Elnaëm, et Jethma Moabites, Eliel, et Obed, et Jasiel de Masobia.
+
+---
+
+## Section III — Critical Apparatus & Disregarded Surface Noise
+
+*No substantive or orthographic variants detected across admitted witnesses in this chapter.*
+
+---
+
+## Section IV — Verse-by-Verse Text-Critical Rationale & Witness Matrix
+
+### Verse 1 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Congregatus est igitur omnis Israël ad David in Hebron, dicens: Os tuum sumus, et caro tua.
+  - `Clem1598-USFX`: Congregatus est igitur omnis Israël ad David in Hebron, dicens: Os tuum sumus, et caro tua.
+  - `Clem-Saints`: Congregatus est igitur omnis Israël ad David in Hebron, dicens: Os tuum sumus, et caro tua.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Heri quoque et nudiustertius cum adhuc regnaret Saul, tu eras qui educebas et introducebas Israël: tibi enim dixit Dominus Deus tuus: Tu pasces populum meum Israël, et tu eris princeps super eum.
+  - `Clem1598-USFX`: Heri quoque et nudiustertius cum adhuc regnaret Saul, tu eras qui educebas et introducebas Israël: tibi enim dixit Dominus Deus tuus: Tu pasces populum meum Israël, et tu eris princeps super eum.
+  - `Clem-Saints`: Heri quoque et nudiustertius cum adhuc regnaret Saul, tu eras qui educebas et introducebas Israël: tibi enim dixit Dominus Deus tuus: Tu pasces populum meum Israël, et tu eris princeps super eum.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Venerunt ergo omnes majores natu Israël ad regem in Hebron, et iniit David cum eis fœdus coram Domino: unxeruntque eum regem super Israël, juxta sermonem Domini quem locutus est in manu Samuel.
+  - `Clem1598-USFX`: Venerunt ergo omnes majores natu Israël ad regem in Hebron, et iniit David cum eis fœdus coram Domino: unxeruntque eum regem super Israël, juxta sermonem Domini quem locutus est in manu Samuel.
+  - `Clem-Saints`: Venerunt ergo omnes majores natu Israël ad regem in Hebron, et iniit David cum eis fœdus coram Domino: unxeruntque eum regem super Israël, juxta sermonem Domini quem locutus est in manu Samuel.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Abiit quoque David et omnis Israël in Jerusalem: hæc est Jebus, ubi erant Jebusæi habitatores terræ.
+  - `Clem1598-USFX`: Abiit quoque David et omnis Israël in Jerusalem: hæc est Jebus, ubi erant Jebusæi habitatores terræ.
+  - `Clem-Saints`: Abiit quoque David et omnis Israël in Jerusalem: hæc est Jebus, ubi erant Jebusæi habitatores terræ.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Dixeruntque qui habitabant in Jebus ad David: Non ingredieris huc. Porro David cepit arcem Sion, quæ est civitas David,
+  - `Clem1598-USFX`: Dixeruntque qui habitabant in Jebus ad David: Non ingredieris huc. Porro David cepit arcem Sion, quæ est civitas David,
+  - `Clem-Saints`: Dixeruntque qui habitabant in Jebus ad David: Non ingredieris huc. Porro David cepit arcem Sion, quæ est civitas David,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** dixitque: Omnis qui percusserit Jebusæum in primis, erit princeps et dux. Ascendit igitur primus Joab filius Sarviæ, et factus est princeps.
+  - `Clem1598-USFX`: dixitque: Omnis qui percusserit Jebusæum in primis, erit princeps et dux. Ascendit igitur primus Joab filius Sarviæ, et factus est princeps.
+  - `Clem-Saints`: dixitque: Omnis qui percusserit Jebusæum in primis, erit princeps et dux. Ascendit igitur primus Joab filius Sarviæ, et factus est princeps.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Habitavit autem David in arce, et idcirco appellata est civitas David.
+  - `Clem1598-USFX`: Habitavit autem David in arce, et idcirco appellata est civitas David.
+  - `Clem-Saints`: Habitavit autem David in arce, et idcirco appellata est civitas David.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Ædificavitque urbem in circuitu a Mello usque ad gyrum; Joab autem reliqua urbis exstruxit.
+  - `Clem1598-USFX`: Ædificavitque urbem in circuitu a Mello usque ad gyrum; Joab autem reliqua urbis exstruxit.
+  - `Clem-Saints`: Ædificavitque urbem in circuitu a Mello usque ad gyrum; Joab autem reliqua urbis exstruxit.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Proficiebatque David vadens et crescens, et Dominus exercituum erat cum eo.
+  - `Clem1598-USFX`: Proficiebatque David vadens et crescens, et Dominus exercituum erat cum eo.
+  - `Clem-Saints`: Proficiebatque David vadens et crescens, et Dominus exercituum erat cum eo.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Hi principes virorum fortium David, qui adjuverunt eum ut rex fieret super omnem Israël, juxta verbum Domini quod locutus est ad Israël.
+  - `Clem1598-USFX`: Hi principes virorum fortium David, qui adjuverunt eum ut rex fieret super omnem Israël, juxta verbum Domini quod locutus est ad Israël.
+  - `Clem-Saints`: Hi principes virorum fortium David, qui adjuverunt eum ut rex fieret super omnem Israël, juxta verbum Domini quod locutus est ad Israël.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et iste numerus robustorum David: Jesbaam filius Hachamoni princeps inter triginta: iste levavit hastam suam super trecentos vulneratos una vice.
+  - `Clem1598-USFX`: Et iste numerus robustorum David: Jesbaam filius Hachamoni princeps inter triginta: iste levavit hastam suam super trecentos vulneratos una vice.
+  - `Clem-Saints`: Et iste numerus robustorum David: Jesbaam filius Hachamoni princeps inter triginta: iste levavit hastam suam super trecentos vulneratos una vice.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et post eum Eleazar filius patrui ejus Ahohites, qui erat inter tres potentes.
+  - `Clem1598-USFX`: Et post eum Eleazar filius patrui ejus Ahohites, qui erat inter tres potentes.
+  - `Clem-Saints`: Et post eum Eleazar filius patrui ejus Ahohites, qui erat inter tres potentes.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Iste fuit cum David in Phesdomim, quando Philisthiim congregati sunt ad locum illum in prælium: et erat ager regionis illius plenus hordeo, fugeratque populus a facie Philisthinorum.
+  - `Clem1598-USFX`: Iste fuit cum David in Phesdomim, quando Philisthiim congregati sunt ad locum illum in prælium: et erat ager regionis illius plenus hordeo, fugeratque populus a facie Philisthinorum.
+  - `Clem-Saints`: Iste fuit cum David in Phesdomim, quando Philisthiim congregati sunt ad locum illum in prælium: et erat ager regionis illius plenus hordeo, fugeratque populus a facie Philisthinorum.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Hi steterunt in medio agri, et defenderunt eum: cumque percussissent Philisthæos, dedit Dominus salutem magnam populo suo.
+  - `Clem1598-USFX`: Hi steterunt in medio agri, et defenderunt eum: cumque percussissent Philisthæos, dedit Dominus salutem magnam populo suo.
+  - `Clem-Saints`: Hi steterunt in medio agri, et defenderunt eum: cumque percussissent Philisthæos, dedit Dominus salutem magnam populo suo.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Descenderunt autem tres de triginta principibus ad petram, in qua erat David, ad speluncam Odollam, quando Philisthiim fuerant castrametati in valle Raphaim.
+  - `Clem1598-USFX`: Descenderunt autem tres de triginta principibus ad petram, in qua erat David, ad speluncam Odollam, quando Philisthiim fuerant castrametati in valle Raphaim.
+  - `Clem-Saints`: Descenderunt autem tres de triginta principibus ad petram, in qua erat David, ad speluncam Odollam, quando Philisthiim fuerant castrametati in valle Raphaim.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Porro David erat in præsidio, et statio Philisthinorum in Bethlehem.
+  - `Clem1598-USFX`: Porro David erat in præsidio, et statio Philisthinorum in Bethlehem.
+  - `Clem-Saints`: Porro David erat in præsidio, et statio Philisthinorum in Bethlehem.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Desideravit igitur David, et dixit: O si quis daret mihi aquam de cisterna Bethlehem, quæ est in porta!
+  - `Clem1598-USFX`: Desideravit igitur David, et dixit: O si quis daret mihi aquam de cisterna Bethlehem, quæ est in porta!
+  - `Clem-Saints`: Desideravit igitur David, et dixit: O si quis daret mihi aquam de cisterna Bethlehem, quæ est in porta!
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Tres ergo isti per media castra Philisthinorum perrexerunt, et hauserunt aquam de cisterna Bethlehem quæ erat in porta, et attulerunt ad David ut biberet. Qui noluit, sed magis libavit illam Domino,
+  - `Clem1598-USFX`: Tres ergo isti per media castra Philisthinorum perrexerunt, et hauserunt aquam de cisterna Bethlehem quæ erat in porta, et attulerunt ad David ut biberet. Qui noluit, sed magis libavit illam Domino,
+  - `Clem-Saints`: Tres ergo isti per media castra Philisthinorum perrexerunt, et hauserunt aquam de cisterna Bethlehem quæ erat in porta, et attulerunt ad David ut biberet. Qui noluit, sed magis libavit illam Domino,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** dicens: Absit ut in conspectu Dei mei hoc faciam, et sanguinem istorum virorum bibam: quia in periculo animarum suarum attulerunt mihi aquam. Et ob hanc causam noluit bibere: hæc fecerunt tres robustissimi.
+  - `Clem1598-USFX`: dicens: Absit ut in conspectu Dei mei hoc faciam, et sanguinem istorum virorum bibam: quia in periculo animarum suarum attulerunt mihi aquam. Et ob hanc causam noluit bibere: hæc fecerunt tres robustissimi.
+  - `Clem-Saints`: dicens: Absit ut in conspectu Dei mei hoc faciam, et sanguinem istorum virorum bibam: quia in periculo animarum suarum attulerunt mihi aquam. Et ob hanc causam noluit bibere: hæc fecerunt tres robustissimi.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Abisai quoque frater Joab ipse erat princeps trium, et ipse levavit hastam suam contra trecentos vulneratos, et ipse erat inter tres nominatissimus,
+  - `Clem1598-USFX`: Abisai quoque frater Joab ipse erat princeps trium, et ipse levavit hastam suam contra trecentos vulneratos, et ipse erat inter tres nominatissimus,
+  - `Clem-Saints`: Abisai quoque frater Joab ipse erat princeps trium, et ipse levavit hastam suam contra trecentos vulneratos, et ipse erat inter tres nominatissimus,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** et inter tres secundos inclytus, et princeps eorum: verumtamen usque ad tres primos non pervenerat.
+  - `Clem1598-USFX`: et inter tres secundos inclytus, et princeps eorum: verumtamen usque ad tres primos non pervenerat.
+  - `Clem-Saints`: et inter tres secundos inclytus, et princeps eorum: verumtamen usque ad tres primos non pervenerat.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Banaias filius Jojadæ viri robustissimi, qui multa opera perpetrarat, de Cabseel: ipse percussit duos ariel Moab, et ipse descendit et interfecit leonem in media cisterna tempore nivis.
+  - `Clem1598-USFX`: Banaias filius Jojadæ viri robustissimi, qui multa opera perpetrarat, de Cabseel: ipse percussit duos ariel Moab, et ipse descendit et interfecit leonem in media cisterna tempore nivis.
+  - `Clem-Saints`: Banaias filius Jojadæ viri robustissimi, qui multa opera perpetrarat, de Cabseel: ipse percussit duos ariel Moab, et ipse descendit et interfecit leonem in media cisterna tempore nivis.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et ipse percussit virum ægyptium, cujus statura erat quinque cubitorum, et habebat lanceam ut liciatorium texentium: descendit igitur ad eum cum virga, et rapuit hastam quam tenebat manu, et interfecit eum hasta sua.
+  - `Clem1598-USFX`: Et ipse percussit virum ægyptium, cujus statura erat quinque cubitorum, et habebat lanceam ut liciatorium texentium: descendit igitur ad eum cum virga, et rapuit hastam quam tenebat manu, et interfecit eum hasta sua.
+  - `Clem-Saints`: Et ipse percussit virum ægyptium, cujus statura erat quinque cubitorum, et habebat lanceam ut liciatorium texentium: descendit igitur ad eum cum virga, et rapuit hastam quam tenebat manu, et interfecit eum hasta sua.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 24 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Hæc fecit Banaias filius Jojadæ, qui erat inter tres robustos nominatissimus,
+  - `Clem1598-USFX`: Hæc fecit Banaias filius Jojadæ, qui erat inter tres robustos nominatissimus,
+  - `Clem-Saints`: Hæc fecit Banaias filius Jojadæ, qui erat inter tres robustos nominatissimus,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 25 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** inter triginta primus, verumtamen ad tres usque non pervenerat: posuit autem eum David ad auriculam suam.
+  - `Clem1598-USFX`: inter triginta primus, verumtamen ad tres usque non pervenerat: posuit autem eum David ad auriculam suam.
+  - `Clem-Saints`: inter triginta primus, verumtamen ad tres usque non pervenerat: posuit autem eum David ad auriculam suam.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 26 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Porro fortissimi viri in exercitu, Asahel frater Joab, et Elchanan filius patrui ejus de Bethlehem,
+  - `Clem1598-USFX`: Porro fortissimi viri in exercitu, Asahel frater Joab, et Elchanan filius patrui ejus de Bethlehem,
+  - `Clem-Saints`: Porro fortissimi viri in exercitu, Asahel frater Joab, et Elchanan filius patrui ejus de Bethlehem,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 27 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Sammoth Arorites, Helles Pharonites,
+  - `Clem1598-USFX`: Sammoth Arorites, Helles Pharonites,
+  - `Clem-Saints`: Sammoth Arorites, Helles Pharonites,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 28 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Ira filius Acces Thecuites, Abiezer Anathothites,
+  - `Clem1598-USFX`: Ira filius Acces Thecuites, Abiezer Anathothites,
+  - `Clem-Saints`: Ira filius Acces Thecuites, Abiezer Anathothites,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 29 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Sobbochai Husathites, Ilai Ahohites,
+  - `Clem1598-USFX`: Sobbochai Husathites, Ilai Ahohites,
+  - `Clem-Saints`: Sobbochai Husathites, Ilai Ahohites,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 30 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Maharai Netophathites, Heled filius Baana Netophathites,
+  - `Clem1598-USFX`: Maharai Netophathites, Heled filius Baana Netophathites,
+  - `Clem-Saints`: Maharai Netophathites, Heled filius Baana Netophathites,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 31 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Ethai filius Ribai de Gabaath filiorum Benjamin, Banaia Pharatonites,
+  - `Clem1598-USFX`: Ethai filius Ribai de Gabaath filiorum Benjamin, Banaia Pharatonites,
+  - `Clem-Saints`: Ethai filius Ribai de Gabaath filiorum Benjamin, Banaia Pharatonites,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 32 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Hurai de torrente Gaas, Abiel Arbathites, Azmoth Bauramites, Eliaba Salabonites.
+  - `Clem1598-USFX`: Hurai de torrente Gaas, Abiel Arbathites, Azmoth Bauramites, Eliaba Salabonites.
+  - `Clem-Saints`: Hurai de torrente Gaas, Abiel Arbathites, Azmoth Bauramites, Eliaba Salabonites.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 34 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Filii Assem Gezonites, Jonathan filius Sage Ararites,
+  - `Clem1598-USFX` *(numbered 11:33 in this witness)*: Filii Assem Gezonites, Jonathan filius Sage Ararites,
+  - `Clem-Saints`: Filii Assem Gezonites, Jonathan filius Sage Ararites,
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 11:33 (re-aligned by content).
+
+### Verse 35 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Ahiam filius Sachar Ararites,
+  - `Clem1598-USFX` *(numbered 11:34 in this witness)*: Ahiam filius Sachar Ararites,
+  - `Clem-Saints`: Ahiam filius Sachar Ararites,
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 11:34 (re-aligned by content).
+
+### Verse 36 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Hepher Mecherathites, Ahia Phelonites,
+  - `Clem1598-USFX`: Hepher Mecherathites, Ahia Phelonites,
+  - `Clem-Saints`: Hepher Mecherathites, Ahia Phelonites,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 37 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Hesro Carmelites, Naarai filius Asbai,
+  - `Clem1598-USFX`: Hesro Carmelites, Naarai filius Asbai,
+  - `Clem-Saints`: Hesro Carmelites, Naarai filius Asbai,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 38 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Joël frater Nathan, Mibahar filius Agarai,
+  - `Clem1598-USFX`: Joël frater Nathan, Mibahar filius Agarai,
+  - `Clem-Saints`: Joël frater Nathan, Mibahar filius Agarai,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 39 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Selec Ammonites, Naharai Berothites armiger Joab filii Sarviæ,
+  - `Clem1598-USFX`: Selec Ammonites, Naharai Berothites armiger Joab filii Sarviæ,
+  - `Clem-Saints`: Selec Ammonites, Naharai Berothites armiger Joab filii Sarviæ,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 40 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Ira Jethræus, Gareb Jethræus,
+  - `Clem1598-USFX`: Ira Jethræus, Gareb Jethræus,
+  - `Clem-Saints`: Ira Jethræus, Gareb Jethræus,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 41 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Urias Hethæus, Zabad filius Oholi,
+  - `Clem1598-USFX`: Urias Hethæus, Zabad filius Oholi,
+  - `Clem-Saints`: Urias Hethæus, Zabad filius Oholi,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 42 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Adina filius Siza Rubenites princeps Rubenitarum, et cum eo triginta:
+  - `Clem1598-USFX`: Adina filius Siza Rubenites princeps Rubenitarum, et cum eo triginta:
+  - `Clem-Saints`: Adina filius Siza Rubenites princeps Rubenitarum, et cum eo triginta:
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 43 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Hanan filius Maacha, et Josaphat Mathanites,
+  - `Clem1598-USFX`: Hanan filius Maacha, et Josaphat Mathanites,
+  - `Clem-Saints`: Hanan filius Maacha, et Josaphat Mathanites,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 44 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Ozia Astarothites, Samma, et Jehiel filii Hotham Arorites,
+  - `Clem1598-USFX`: Ozia Astarothites, Samma, et Jehiel filii Hotham Arorites,
+  - `Clem-Saints`: Ozia Astarothites, Samma, et Jehiel filii Hotham Arorites,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 45 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Jedihel filius Samri, et Joha frater ejus Thosaites,
+  - `Clem1598-USFX`: Jedihel filius Samri, et Joha frater ejus Thosaites,
+  - `Clem-Saints`: Jedihel filius Samri, et Joha frater ejus Thosaites,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 46 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Eliel Mahumites, et Jeribai, et Josaia filii Elnaëm, et Jethma Moabites, Eliel, et Obed, et Jasiel de Masobia.
+  - `Clem1598-USFX`: Eliel Mahumites, et Jeribai, et Josaia filii Elnaëm, et Jethma Moabites, Eliel, et Obed, et Jasiel de Masobia.
+  - `Clem-Saints`: Eliel Mahumites, et Jeribai, et Josaia filii Elnaëm, et Jethma Moabites, Eliel, et Obed, et Jasiel de Masobia.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).

@@ -44,6 +44,7 @@ from .collator import (
 from .db import get_conn, init_db, utc_now
 from .exporter import ensure_repository_scaffold, export_chapter_files, sync_chapter_to_gdrive
 from .lexicon import get_lexicon
+from .source_repairs import coverage_gap_detail, repair_documented_imports
 from .parsers import (
     DOUBTFUL_CLOSE,
     DOUBTFUL_OPEN,
@@ -217,6 +218,25 @@ def _split_merged_verses(
 
     for i in range(len(seq) - 1):
         (ci, vi), (cj, vj) = seq[i], seq[i + 1]
+        if ci != cj:
+            xi_b, xj_b = out.get(ci, {}).get(vi, ""), out.get(cj, {}).get(vj, "")
+            if vi not in out.get(ci, {}) and xj_b and sim(anchor_book[ci][vi], xj_b) >= 0.85 and sim(anchor_book[cj][vj], xj_b) < 0.4:
+                if out is wit_book:
+                    out = dict(wit_book)
+                out[ci] = dict(out.get(ci, {}))
+                out[cj] = dict(out.get(cj, {}))
+                out[ci][vi] = out[cj].pop(vj)
+                notes.append(f"verse {cj}:{vj} moved to {ci}:{vi} across chapter break before re-division")
+            elif vj not in out.get(cj, {}) and xi_b and sim(anchor_book[cj][vj], xi_b) >= 0.85 and sim(anchor_book[ci][vi], xi_b) < 0.4:
+                if out is wit_book:
+                    out = dict(wit_book)
+                out[ci] = dict(out.get(ci, {}))
+                out[cj] = dict(out.get(cj, {}))
+                out[cj][vj] = out[ci].pop(vi)
+                notes.append(f"verse {ci}:{vi} moved to {cj}:{vj} across chapter break before re-division")
+
+    for i in range(len(seq) - 1):
+        (ci, vi), (cj, vj) = seq[i], seq[i + 1]
         a_txt, b_txt = anchor_book[ci][vi], anchor_book[cj][vj]
         ka, kb = keys(a_txt), keys(b_txt)
         if len(ka) < 3 or len(kb) < 3:
@@ -318,7 +338,7 @@ def _trim_overlong(
                 ok = _keyset(_strip_doubtful(t), lang) if t else frozenset()
                 if ok and len(restk & ok) / len(restk) >= 0.8 and 2 * len(restk & ok) / (len(restk) + len(ok)) >= 0.6:
                     hit = (c, v)
-        if hit is None:
+        if hit is None or (len(xt[i:j]) < 3 and rn >= 5):
             continue
         mapped[u] = " ".join(xt[i:j])
         notes.append(f"verse {u} also carried the anchor's {hit[0]}:{hit[1]} (a different chapter); trimmed to its own part")
@@ -655,6 +675,11 @@ class CriticalTextEngine:
         admitted = [w for w in admitted if (str(w["id"]), book.slug) not in WITNESS_BOOK_EXCLUSIONS]
 
         book_texts = {str(w["siglum"]): load_book_from_witness(w, book) for w in admitted}
+        source_notes = []
+        for w in admitted:
+            sig = str(w["siglum"])
+            book_texts[sig], repairs = repair_documented_imports(w, book.slug, book_texts[sig])
+            source_notes.extend(f"{sig}: {note}" for note in repairs.get(chapter, []))
         has_chapter = lambda w: bool(book_texts[str(w["siglum"])].get(chapter))  # noqa: E731
 
         key = (lang, book.testament)
@@ -663,7 +688,9 @@ class CriticalTextEngine:
             with_ch = [w for w in admitted if has_chapter(w)]
             anchor = max(with_ch, key=lambda w: float(w["weight"])) if with_ch else None
         if anchor is None:
-            raise LookupError(f"No admitted {lang.title()} witness contains {book.title} {chapter}.")
+            detail = coverage_gap_detail(lang, book.slug, chapter)
+            raise LookupError(f"No admitted {lang.title()} witness contains {book.title} {chapter}."
+                              + (f" {detail}" if detail else ""))
         anchor_sig = str(anchor["siglum"])
         reference = {v: _strip_doubtful(t) for v, t in book_texts[anchor_sig][chapter].items()}
         base = self._pick_by_kind(admitted, ORTHOGRAPHIC_BASE.get(key, []), has_chapter)
@@ -671,7 +698,7 @@ class CriticalTextEngine:
 
         mapped_by_sig: Dict[str, Dict[int, str]] = {}
         moved_by_sig: Dict[str, Dict[int, str]] = {}
-        versification_notes: List[str] = list(exclusion_notes)
+        versification_notes: List[str] = list(exclusion_notes) + source_notes
         active_meta: List[Dict[str, Any]] = []
         for w in admitted:
             sig = str(w["siglum"])
@@ -718,6 +745,13 @@ class CriticalTextEngine:
                 mapped_by_sig[sig] = mapped
                 moved_by_sig[sig] = moved
                 active_meta.append(w)
+
+        base = self._pick_by_kind(
+            active_meta,
+            ORTHOGRAPHIC_BASE.get(key, []),
+            lambda w: bool(mapped_by_sig.get(str(w["siglum"]))),
+        )
+        base_sig = str(base["siglum"]) if base else ""
 
         lexicon = get_lexicon(lang, [w for w in self.list_witnesses(lang) if w["status"] == "ADMITTED"])
         weights = {str(w["siglum"]): float(w["weight"]) for w in active_meta}
@@ -819,7 +853,20 @@ class CriticalTextEngine:
                 continue
             text = _strip_doubtful(mapped_by_sig[having[0]][v])
             keys = _keyset(text, lang)
-            if len(keys) < 3:
+            fam_members = [s for s in mapped_by_sig if families.get(s) in fams and s not in having]
+            anchor_last = max((u for u, t in mapped_by_sig.get(anchor_sig, {}).items() if t), default=0)
+            stale_copy = (
+                # Only Swete Clean, a stale converted copy of First1KGreek, leaves such phantoms; in the
+                # Latin a verse the Saints column skips is still a real Clementine verse (Matt 18:11).
+                bool(fam_members) and lang == "greek" and book.testament == "OT"
+                and all(
+                    any(mapped_by_sig[s].get(u) for u in (v - 1, v - 2))
+                    # a trailing phantom (Swete Clean's misplaced psalm title after the last verse)
+                    and (any(mapped_by_sig[s].get(u) for u in (v + 1, v + 2)) or v > anchor_last)
+                    for s in fam_members
+                )
+            )
+            if len(keys) < 3 and not (stale_copy and len(fam_members) >= 2):
                 continue
             best: Optional[Tuple[float, int, str, str]] = None
             for o in others:
@@ -849,19 +896,6 @@ class CriticalTextEngine:
                 same_family_has_it = families.get(best[1]) in fams
                 if repeats:
                     best = None
-            fam_members = [s for s in mapped_by_sig if families.get(s) in fams and s not in having]
-            anchor_last = max((u for u, t in mapped_by_sig.get(anchor_sig, {}).items() if t), default=0)
-            stale_copy = (
-                # Only Swete Clean, a stale converted copy of First1KGreek, leaves such phantoms; in the
-                # Latin a verse the Saints column skips is still a real Clementine verse (Matt 18:11).
-                bool(fam_members) and lang == "greek" and book.testament == "OT"
-                and all(
-                    any(mapped_by_sig[s].get(u) for u in (v - 1, v - 2))
-                    # a trailing phantom (Swete Clean's misplaced psalm title after the last verse)
-                    and (any(mapped_by_sig[s].get(u) for u in (v + 1, v + 2)) or v > anchor_last)
-                    for s in fam_members
-                )
-            )
             if ((best and (same_family_has_it or not nt)) or stale_copy) and anchor_sig in having:
                 if best:
                     notes.append(f"{anchor_sig}: the words of verse {v} are also printed by {best[1]} at {best[2]} (numbering differs; kept at the anchor's number)")

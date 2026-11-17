@@ -1,0 +1,375 @@
+# Ezekiel 23 — Saints Latin Critical Text
+
+**Division:** `04_Providence` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T15:11:24Z`
+
+**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+
+**Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
+
+---
+
+## Section I — Admitted Witnesses & Gatekeeper Quarantine Declaration
+
+### Admitted Collation Witnesses (Open-Source Tiers 1–4)
+| Siglum | Witness Title | Tier | Weight | License | Text-Type |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Vulgate |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
+
+---
+
+## Section II — Continuous Latin Critical Text
+
+**1** Et factus est sermo Domini ad me, dicens:
+**2** Fili hominis, duæ mulieres filiæ matris unius fuerunt:
+**3** et fornicatæ sunt in Ægypto, in adolescentia sua fornicatæ sunt: ibi subacta sunt ubera earum, et fractæ sunt mammæ pubertatis earum.
+**4** Nomina autem earum, Oolla major, et Ooliba soror ejus minor: et habui eas, et pepererunt filios et filias. Porro earum nomina, Samaria Oolla, et Jerusalem Ooliba.
+**5** Fornicata est igitur super me Oolla, et insanivit in amatores suos, in Assyrios propinquantes,
+**6** vestitos hyacintho, principes et magistratus, juvenes cupidinis, universos equites, ascensores equorum.
+**7** Et dedit fornicationes suas super eos electos, filios Assyriorum universos: et in omnibus in quos insanivit, in immunditiis eorum polluta est.
+**8** Insuper et fornicationes suas, quas habuerat in Ægypto, non reliquit: nam et illi dormierunt cum ea in adolescentia ejus, et illi confregerunt ubera pubertatis ejus, et effuderunt fornicationem suam super eam.
+**9** Propterea tradidi eam in manus amatorum suorum, in manus filiorum Assur, super quorum insanivit libidine.
+**10** Ipsi discooperuerunt ignominiam ejus, filios et filias ejus tulerunt, et ipsam occiderunt gladio: et factæ sunt famosæ mulieres, et judicia perpetraverunt in ea.
+**11** Quod cum vidisset soror ejus Ooliba, plus quam illa insanivit libidine, et fornicationem suam super fornicationem sororis suæ:
+**12** ad filios Assyriorum præbuit impudenter, ducibus et magistratibus ad se venientibus, indutis veste varia, equitibus qui vectabantur equis, et adolescentibus forma cunctis egregia.
+**13** Et vidi quod polluta esset via una ambarum.
+**14** Et auxit fornicationes suas: cumque vidisset viros depictos in pariete, imagines Chaldæorum expressas coloribus,
+**15** et accinctos balteis renes, et tiaras tinctas in capitibus eorum, formam ducum omnium, similitudinem filiorum Babylonis, terræque Chaldæorum, in qua orti sunt,
+**16** insanivit super eos concupiscentia oculorum suorum, et misit nuntios ad eos in Chaldæam.
+**17** Cumque venissent ad eam filii Babylonis ad cubile mammarum, polluerunt eam stupris suis: et polluta est ab eis, et saturata est anima ejus ab illis.
+**18** Denudavit quoque fornicationes suas, et discooperuit ignominiam suam: et recessit anima mea ab ea, sicut recesserat anima mea a sorore ejus:
+**19** multiplicavit enim fornicationes suas, recordans dies adolescentiæ suæ, quibus fornicata est in terra Ægypti.
+**20** Et insanivit libidine super concubitum eorum, quorum carnes sunt ut carnes asinorum, et sicut fluxus equorum fluxus eorum.
+**21** Et visitasti scelus adolescentiæ tuæ, quando subacta sunt in Ægypto ubera tua, et confractæ sunt mammæ pubertatis tuæ.
+**22** Propterea, Ooliba, hæc dicit Dominus Deus: Ecce ego suscitabo omnes amatores tuos contra te, de quibus satiata est anima tua, et congregabo eos adversum te in circuitu:
+**23** filios Babylonis, et universos Chaldæos, nobiles, tyrannosque, et principes, omnes filios Assyriorum, juvenes forma egregia, duces et magistratus universos, principes principum, et nominatos ascensores equorum:
+**24** et venient super te instructi curru et rota, multitudo populorum: lorica, et clypeo, et galea armabuntur contra te undique: et dabo coram eis judicium, et judicabunt te judiciis suis.
+**25** Et ponam zelum meum in te, quem exercent tecum in furore: nasum tuum et aures tuas præcident, et quæ remanserint, gladio concident. Ipsi filios tuos et filias tuas capient, et novissimum tuum devorabitur igni:
+**26** et denudabunt te vestimentis tuis, et tollent vasa gloriæ tuæ.
+**27** Et requiescere faciam scelus tuum de te, et fornicationem tuam de terra Ægypti: nec levabis oculos tuos ad eos, et Ægypti non recordaberis amplius.
+**28** Quia hæc dicit Dominus Deus: Ecce ego tradam te in manus eorum quos odisti, in manus de quibus satiata est anima tua.
+**29** Et agent tecum in odio, et tollent omnes labores tuos, et dimittent te nudam et ignominia plenam: et revelabitur ignominia fornicationum tuarum, scelus tuum, et fornicationes tuæ.
+**30** Fecerunt hæc tibi, quia fornicata es post gentes inter quas polluta es in idolis earum.
+**31** In via sororis tuæ ambulasti, et dabo calicem ejus in manu tua.
+**32** Hæc dicit Dominus Deus: Calicem sororis tuæ bibes profundum et latum: eris in derisum et in subsannationem quæ est capacissima.
+**33** Ebrietate et dolore repleberis: calice mœroris et tristitiæ, calice sororis tuæ Samariæ.
+**34** Et bibes illum, et epotabis usque ad fæces: et fragmenta ejus devorabis, et ubera tua lacerabis, quia ego locutus sum, ait Dominus Deus.
+**35** Propterea hæc dicit Dominus Deus: Quia oblita es mei, et projecisti me post corpus tuum, tu quoque porta scelus tuum et fornicationes tuas.
+**36** Et ait Dominus ad me, dicens: Fili hominis, numquid judicas Oollam et Oolibam, et annuntias eis scelera earum?
+**37** Quia adulteratæ sunt, et sanguis in manibus earum, et cum idolis suis fornicatæ sunt: insuper et filios suos quos genuerunt mihi, obtulerunt eis ad devorandum.
+**38** Sed et hoc fecerunt mihi: polluerunt sanctuarium meum in die illa, et sabbata mea profanaverunt.
+**39** Cumque immolarent filios suos idolis suis, et ingrederentur sanctuarium meum in die illa ut polluerent illud, etiam hæc fecerunt in medio domus meæ.
+**40** Miserunt ad viros venientes de longe, ad quos nuntium miserant: itaque ecce venerunt quibus te lavisti, et circumlinisti stibio oculos tuos, et ornata es mundo muliebri.
+**41** Sedisti in lecto pulcherrimo, et mensa ornata est ante te: thymiama meum et unguentum meum posuisti super eam.
+**42** Et vox multitudinis exsultantis erat in ea: et in viris, qui de multitudine hominum adducebantur, et veniebant de deserto, posuerunt armillas in manibus eorum, et coronas speciosas in capitibus eorum.
+**43** Et dixi ei, quæ attrita est in adulteriis: Nunc fornicabitur in fornicatione sua etiam hæc.
+**44** Et ingressi sunt ad eam quasi ad mulierem meretricem: sic ingrediebantur ad Oollam et Oolibam, mulieres nefarias.
+**45** Viri ergo justi sunt: hi judicabunt eas judicio adulterarum, et judicio effundentium sanguinem: quia adulteræ sunt, et sanguis in manibus earum.
+**46** Hæc enim dicit Dominus Deus: Adduc ad eas multitudinem, et trade eas in tumultum et in rapinam.
+**47** Et lapidentur lapidibus populorum, et confodiantur gladiis eorum: filios et filias earum interficient, et domos earum igne succendent.
+**48** Et auferam scelus de terra, et discent omnes mulieres ne faciant secundum scelus earum.
+**49** Et dabunt scelus vestrum super vos, et peccata idolorum vestrorum portabitis: et scietis quia ego Dominus Deus.
+
+---
+
+## Section III — Critical Apparatus & Disregarded Surface Noise
+
+*No substantive or orthographic variants detected across admitted witnesses in this chapter.*
+
+---
+
+## Section IV — Verse-by-Verse Text-Critical Rationale & Witness Matrix
+
+### Verse 1 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et factus est sermo Domini ad me, dicens:
+  - `Clem1598-USFX`: Et factus est sermo Domini ad me, dicens:
+  - `Clem-Saints`: Et factus est sermo Domini ad me, dicens:
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Fili hominis, duæ mulieres filiæ matris unius fuerunt:
+  - `Clem1598-USFX`: Fili hominis, duæ mulieres filiæ matris unius fuerunt:
+  - `Clem-Saints`: Fili hominis, duæ mulieres filiæ matris unius fuerunt:
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** et fornicatæ sunt in Ægypto, in adolescentia sua fornicatæ sunt: ibi subacta sunt ubera earum, et fractæ sunt mammæ pubertatis earum.
+  - `Clem1598-USFX`: et fornicatæ sunt in Ægypto, in adolescentia sua fornicatæ sunt: ibi subacta sunt ubera earum, et fractæ sunt mammæ pubertatis earum.
+  - `Clem-Saints`: et fornicatæ sunt in Ægypto, in adolescentia sua fornicatæ sunt: ibi subacta sunt ubera earum, et fractæ sunt mammæ pubertatis earum.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Nomina autem earum, Oolla major, et Ooliba soror ejus minor: et habui eas, et pepererunt filios et filias. Porro earum nomina, Samaria Oolla, et Jerusalem Ooliba.
+  - `Clem1598-USFX`: Nomina autem earum, Oolla major, et Ooliba soror ejus minor: et habui eas, et pepererunt filios et filias. Porro earum nomina, Samaria Oolla, et Jerusalem Ooliba.
+  - `Clem-Saints`: Nomina autem earum, Oolla major, et Ooliba soror ejus minor: et habui eas, et pepererunt filios et filias. Porro earum nomina, Samaria Oolla, et Jerusalem Ooliba.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Fornicata est igitur super me Oolla, et insanivit in amatores suos, in Assyrios propinquantes,
+  - `Clem1598-USFX`: Fornicata est igitur super me Oolla, et insanivit in amatores suos, in Assyrios propinquantes,
+  - `Clem-Saints`: Fornicata est igitur super me Oolla, et insanivit in amatores suos, in Assyrios propinquantes,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** vestitos hyacintho, principes et magistratus, juvenes cupidinis, universos equites, ascensores equorum.
+  - `Clem1598-USFX`: vestitos hyacintho, principes et magistratus, juvenes cupidinis, universos equites, ascensores equorum.
+  - `Clem-Saints`: vestitos hyacintho, principes et magistratus, juvenes cupidinis, universos equites, ascensores equorum.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et dedit fornicationes suas super eos electos, filios Assyriorum universos: et in omnibus in quos insanivit, in immunditiis eorum polluta est.
+  - `Clem1598-USFX`: Et dedit fornicationes suas super eos electos, filios Assyriorum universos: et in omnibus in quos insanivit, in immunditiis eorum polluta est.
+  - `Clem-Saints`: Et dedit fornicationes suas super eos electos, filios Assyriorum universos: et in omnibus in quos insanivit, in immunditiis eorum polluta est.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Insuper et fornicationes suas, quas habuerat in Ægypto, non reliquit: nam et illi dormierunt cum ea in adolescentia ejus, et illi confregerunt ubera pubertatis ejus, et effuderunt fornicationem suam super eam.
+  - `Clem1598-USFX`: Insuper et fornicationes suas, quas habuerat in Ægypto, non reliquit: nam et illi dormierunt cum ea in adolescentia ejus, et illi confregerunt ubera pubertatis ejus, et effuderunt fornicationem suam super eam.
+  - `Clem-Saints`: Insuper et fornicationes suas, quas habuerat in Ægypto, non reliquit: nam et illi dormierunt cum ea in adolescentia ejus, et illi confregerunt ubera pubertatis ejus, et effuderunt fornicationem suam super eam.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Propterea tradidi eam in manus amatorum suorum, in manus filiorum Assur, super quorum insanivit libidine.
+  - `Clem1598-USFX`: Propterea tradidi eam in manus amatorum suorum, in manus filiorum Assur, super quorum insanivit libidine.
+  - `Clem-Saints`: Propterea tradidi eam in manus amatorum suorum, in manus filiorum Assur, super quorum insanivit libidine.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Ipsi discooperuerunt ignominiam ejus, filios et filias ejus tulerunt, et ipsam occiderunt gladio: et factæ sunt famosæ mulieres, et judicia perpetraverunt in ea.
+  - `Clem1598-USFX`: Ipsi discooperuerunt ignominiam ejus, filios et filias ejus tulerunt, et ipsam occiderunt gladio: et factæ sunt famosæ mulieres, et judicia perpetraverunt in ea.
+  - `Clem-Saints`: Ipsi discooperuerunt ignominiam ejus, filios et filias ejus tulerunt, et ipsam occiderunt gladio: et factæ sunt famosæ mulieres, et judicia perpetraverunt in ea.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Quod cum vidisset soror ejus Ooliba, plus quam illa insanivit libidine, et fornicationem suam super fornicationem sororis suæ:
+  - `Clem1598-USFX`: Quod cum vidisset soror ejus Ooliba, plus quam illa insanivit libidine, et fornicationem suam super fornicationem sororis suæ:
+  - `Clem-Saints`: Quod cum vidisset soror ejus Ooliba, plus quam illa insanivit libidine, et fornicationem suam super fornicationem sororis suæ:
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** ad filios Assyriorum præbuit impudenter, ducibus et magistratibus ad se venientibus, indutis veste varia, equitibus qui vectabantur equis, et adolescentibus forma cunctis egregia.
+  - `Clem1598-USFX`: ad filios Assyriorum præbuit impudenter, ducibus et magistratibus ad se venientibus, indutis veste varia, equitibus qui vectabantur equis, et adolescentibus forma cunctis egregia.
+  - `Clem-Saints`: ad filios Assyriorum præbuit impudenter, ducibus et magistratibus ad se venientibus, indutis veste varia, equitibus qui vectabantur equis, et adolescentibus forma cunctis egregia.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et vidi quod polluta esset via una ambarum.
+  - `Clem1598-USFX`: Et vidi quod polluta esset via una ambarum.
+  - `Clem-Saints`: Et vidi quod polluta esset via una ambarum.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et auxit fornicationes suas: cumque vidisset viros depictos in pariete, imagines Chaldæorum expressas coloribus,
+  - `Clem1598-USFX`: Et auxit fornicationes suas: cumque vidisset viros depictos in pariete, imagines Chaldæorum expressas coloribus,
+  - `Clem-Saints`: Et auxit fornicationes suas: cumque vidisset viros depictos in pariete, imagines Chaldæorum expressas coloribus,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** et accinctos balteis renes, et tiaras tinctas in capitibus eorum, formam ducum omnium, similitudinem filiorum Babylonis, terræque Chaldæorum, in qua orti sunt,
+  - `Clem1598-USFX`: et accinctos balteis renes, et tiaras tinctas in capitibus eorum, formam ducum omnium, similitudinem filiorum Babylonis, terræque Chaldæorum, in qua orti sunt,
+  - `Clem-Saints`: et accinctos balteis renes, et tiaras tinctas in capitibus eorum, formam ducum omnium, similitudinem filiorum Babylonis, terræque Chaldæorum, in qua orti sunt,
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** insanivit super eos concupiscentia oculorum suorum, et misit nuntios ad eos in Chaldæam.
+  - `Clem1598-USFX`: insanivit super eos concupiscentia oculorum suorum, et misit nuntios ad eos in Chaldæam.
+  - `Clem-Saints`: insanivit super eos concupiscentia oculorum suorum, et misit nuntios ad eos in Chaldæam.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Cumque venissent ad eam filii Babylonis ad cubile mammarum, polluerunt eam stupris suis: et polluta est ab eis, et saturata est anima ejus ab illis.
+  - `Clem1598-USFX`: Cumque venissent ad eam filii Babylonis ad cubile mammarum, polluerunt eam stupris suis: et polluta est ab eis, et saturata est anima ejus ab illis.
+  - `Clem-Saints`: Cumque venissent ad eam filii Babylonis ad cubile mammarum, polluerunt eam stupris suis: et polluta est ab eis, et saturata est anima ejus ab illis.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Denudavit quoque fornicationes suas, et discooperuit ignominiam suam: et recessit anima mea ab ea, sicut recesserat anima mea a sorore ejus:
+  - `Clem1598-USFX`: Denudavit quoque fornicationes suas, et discooperuit ignominiam suam: et recessit anima mea ab ea, sicut recesserat anima mea a sorore ejus:
+  - `Clem-Saints`: Denudavit quoque fornicationes suas, et discooperuit ignominiam suam: et recessit anima mea ab ea, sicut recesserat anima mea a sorore ejus:
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** multiplicavit enim fornicationes suas, recordans dies adolescentiæ suæ, quibus fornicata est in terra Ægypti.
+  - `Clem1598-USFX`: multiplicavit enim fornicationes suas, recordans dies adolescentiæ suæ, quibus fornicata est in terra Ægypti.
+  - `Clem-Saints`: multiplicavit enim fornicationes suas, recordans dies adolescentiæ suæ, quibus fornicata est in terra Ægypti.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et insanivit libidine super concubitum eorum, quorum carnes sunt ut carnes asinorum, et sicut fluxus equorum fluxus eorum.
+  - `Clem1598-USFX`: Et insanivit libidine super concubitum eorum, quorum carnes sunt ut carnes asinorum, et sicut fluxus equorum fluxus eorum.
+  - `Clem-Saints`: Et insanivit libidine super concubitum eorum, quorum carnes sunt ut carnes asinorum, et sicut fluxus equorum fluxus eorum.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et visitasti scelus adolescentiæ tuæ, quando subacta sunt in Ægypto ubera tua, et confractæ sunt mammæ pubertatis tuæ.
+  - `Clem1598-USFX`: Et visitasti scelus adolescentiæ tuæ, quando subacta sunt in Ægypto ubera tua, et confractæ sunt mammæ pubertatis tuæ.
+  - `Clem-Saints`: Et visitasti scelus adolescentiæ tuæ, quando subacta sunt in Ægypto ubera tua, et confractæ sunt mammæ pubertatis tuæ.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Propterea, Ooliba, hæc dicit Dominus Deus: Ecce ego suscitabo omnes amatores tuos contra te, de quibus satiata est anima tua, et congregabo eos adversum te in circuitu:
+  - `Clem1598-USFX`: Propterea, Ooliba, hæc dicit Dominus Deus: Ecce ego suscitabo omnes amatores tuos contra te, de quibus satiata est anima tua, et congregabo eos adversum te in circuitu:
+  - `Clem-Saints`: Propterea, Ooliba, hæc dicit Dominus Deus: Ecce ego suscitabo omnes amatores tuos contra te, de quibus satiata est anima tua, et congregabo eos adversum te in circuitu:
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** filios Babylonis, et universos Chaldæos, nobiles, tyrannosque, et principes, omnes filios Assyriorum, juvenes forma egregia, duces et magistratus universos, principes principum, et nominatos ascensores equorum:
+  - `Clem1598-USFX`: filios Babylonis, et universos Chaldæos, nobiles, tyrannosque, et principes, omnes filios Assyriorum, juvenes forma egregia, duces et magistratus universos, principes principum, et nominatos ascensores equorum:
+  - `Clem-Saints`: filios Babylonis, et universos Chaldæos, nobiles, tyrannosque, et principes, omnes filios Assyriorum, juvenes forma egregia, duces et magistratus universos, principes principum, et nominatos ascensores equorum:
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 24 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** et venient super te instructi curru et rota, multitudo populorum: lorica, et clypeo, et galea armabuntur contra te undique: et dabo coram eis judicium, et judicabunt te judiciis suis.
+  - `Clem1598-USFX`: et venient super te instructi curru et rota, multitudo populorum: lorica, et clypeo, et galea armabuntur contra te undique: et dabo coram eis judicium, et judicabunt te judiciis suis.
+  - `Clem-Saints`: et venient super te instructi curru et rota, multitudo populorum: lorica, et clypeo, et galea armabuntur contra te undique: et dabo coram eis judicium, et judicabunt te judiciis suis.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 25 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et ponam zelum meum in te, quem exercent tecum in furore: nasum tuum et aures tuas præcident, et quæ remanserint, gladio concident. Ipsi filios tuos et filias tuas capient, et novissimum tuum devorabitur igni:
+  - `Clem1598-USFX`: Et ponam zelum meum in te, quem exercent tecum in furore: nasum tuum et aures tuas præcident, et quæ remanserint, gladio concident. Ipsi filios tuos et filias tuas capient, et novissimum tuum devorabitur igni:
+  - `Clem-Saints`: Et ponam zelum meum in te, quem exercent tecum in furore: nasum tuum et aures tuas præcident, et quæ remanserint, gladio concident. Ipsi filios tuos et filias tuas capient, et novissimum tuum devorabitur igni:
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 26 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** et denudabunt te vestimentis tuis, et tollent vasa gloriæ tuæ.
+  - `Clem1598-USFX`: et denudabunt te vestimentis tuis, et tollent vasa gloriæ tuæ.
+  - `Clem-Saints`: et denudabunt te vestimentis tuis, et tollent vasa gloriæ tuæ.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 27 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et requiescere faciam scelus tuum de te, et fornicationem tuam de terra Ægypti: nec levabis oculos tuos ad eos, et Ægypti non recordaberis amplius.
+  - `Clem1598-USFX`: Et requiescere faciam scelus tuum de te, et fornicationem tuam de terra Ægypti: nec levabis oculos tuos ad eos, et Ægypti non recordaberis amplius.
+  - `Clem-Saints`: Et requiescere faciam scelus tuum de te, et fornicationem tuam de terra Ægypti: nec levabis oculos tuos ad eos, et Ægypti non recordaberis amplius.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 28 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Quia hæc dicit Dominus Deus: Ecce ego tradam te in manus eorum quos odisti, in manus de quibus satiata est anima tua.
+  - `Clem1598-USFX`: Quia hæc dicit Dominus Deus: Ecce ego tradam te in manus eorum quos odisti, in manus de quibus satiata est anima tua.
+  - `Clem-Saints`: Quia hæc dicit Dominus Deus: Ecce ego tradam te in manus eorum quos odisti, in manus de quibus satiata est anima tua.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 29 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et agent tecum in odio, et tollent omnes labores tuos, et dimittent te nudam et ignominia plenam: et revelabitur ignominia fornicationum tuarum, scelus tuum, et fornicationes tuæ.
+  - `Clem1598-USFX`: Et agent tecum in odio, et tollent omnes labores tuos, et dimittent te nudam et ignominia plenam: et revelabitur ignominia fornicationum tuarum, scelus tuum, et fornicationes tuæ.
+  - `Clem-Saints`: Et agent tecum in odio, et tollent omnes labores tuos, et dimittent te nudam et ignominia plenam: et revelabitur ignominia fornicationum tuarum, scelus tuum, et fornicationes tuæ.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 30 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Fecerunt hæc tibi, quia fornicata es post gentes inter quas polluta es in idolis earum.
+  - `Clem1598-USFX`: Fecerunt hæc tibi, quia fornicata es post gentes inter quas polluta es in idolis earum.
+  - `Clem-Saints`: Fecerunt hæc tibi, quia fornicata es post gentes inter quas polluta es in idolis earum.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 31 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** In via sororis tuæ ambulasti, et dabo calicem ejus in manu tua.
+  - `Clem1598-USFX`: In via sororis tuæ ambulasti, et dabo calicem ejus in manu tua.
+  - `Clem-Saints`: In via sororis tuæ ambulasti, et dabo calicem ejus in manu tua.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 32 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Hæc dicit Dominus Deus: Calicem sororis tuæ bibes profundum et latum: eris in derisum et in subsannationem quæ est capacissima.
+  - `Clem1598-USFX`: Hæc dicit Dominus Deus: Calicem sororis tuæ bibes profundum et latum: eris in derisum et in subsannationem quæ est capacissima.
+  - `Clem-Saints`: Hæc dicit Dominus Deus: Calicem sororis tuæ bibes profundum et latum: eris in derisum et in subsannationem quæ est capacissima.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 33 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Ebrietate et dolore repleberis: calice mœroris et tristitiæ, calice sororis tuæ Samariæ.
+  - `Clem1598-USFX`: Ebrietate et dolore repleberis: calice mœroris et tristitiæ, calice sororis tuæ Samariæ.
+  - `Clem-Saints`: Ebrietate et dolore repleberis: calice mœroris et tristitiæ, calice sororis tuæ Samariæ.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 34 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et bibes illum, et epotabis usque ad fæces: et fragmenta ejus devorabis, et ubera tua lacerabis, quia ego locutus sum, ait Dominus Deus.
+  - `Clem1598-USFX`: Et bibes illum, et epotabis usque ad fæces: et fragmenta ejus devorabis, et ubera tua lacerabis, quia ego locutus sum, ait Dominus Deus.
+  - `Clem-Saints`: Et bibes illum, et epotabis usque ad fæces: et fragmenta ejus devorabis, et ubera tua lacerabis, quia ego locutus sum, ait Dominus Deus.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 35 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Propterea hæc dicit Dominus Deus: Quia oblita es mei, et projecisti me post corpus tuum, tu quoque porta scelus tuum et fornicationes tuas.
+  - `Clem1598-USFX`: Propterea hæc dicit Dominus Deus: Quia oblita es mei, et projecisti me post corpus tuum, tu quoque porta scelus tuum et fornicationes tuas.
+  - `Clem-Saints`: Propterea hæc dicit Dominus Deus: Quia oblita es mei, et projecisti me post corpus tuum, tu quoque porta scelus tuum et fornicationes tuas.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 36 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et ait Dominus ad me, dicens: Fili hominis, numquid judicas Oollam et Oolibam, et annuntias eis scelera earum?
+  - `Clem1598-USFX`: Et ait Dominus ad me, dicens: Fili hominis, numquid judicas Oollam et Oolibam, et annuntias eis scelera earum?
+  - `Clem-Saints`: Et ait Dominus ad me, dicens: Fili hominis, numquid judicas Oollam et Oolibam, et annuntias eis scelera earum?
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 37 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Quia adulteratæ sunt, et sanguis in manibus earum, et cum idolis suis fornicatæ sunt: insuper et filios suos quos genuerunt mihi, obtulerunt eis ad devorandum.
+  - `Clem1598-USFX`: Quia adulteratæ sunt, et sanguis in manibus earum, et cum idolis suis fornicatæ sunt: insuper et filios suos quos genuerunt mihi, obtulerunt eis ad devorandum.
+  - `Clem-Saints`: Quia adulteratæ sunt, et sanguis in manibus earum, et cum idolis suis fornicatæ sunt: insuper et filios suos quos genuerunt mihi, obtulerunt eis ad devorandum.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 38 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Sed et hoc fecerunt mihi: polluerunt sanctuarium meum in die illa, et sabbata mea profanaverunt.
+  - `Clem1598-USFX`: Sed et hoc fecerunt mihi: polluerunt sanctuarium meum in die illa, et sabbata mea profanaverunt.
+  - `Clem-Saints`: Sed et hoc fecerunt mihi: polluerunt sanctuarium meum in die illa, et sabbata mea profanaverunt.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 39 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Cumque immolarent filios suos idolis suis, et ingrederentur sanctuarium meum in die illa ut polluerent illud, etiam hæc fecerunt in medio domus meæ.
+  - `Clem1598-USFX`: Cumque immolarent filios suos idolis suis, et ingrederentur sanctuarium meum in die illa ut polluerent illud, etiam hæc fecerunt in medio domus meæ.
+  - `Clem-Saints`: Cumque immolarent filios suos idolis suis, et ingrederentur sanctuarium meum in die illa ut polluerent illud, etiam hæc fecerunt in medio domus meæ.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 40 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Miserunt ad viros venientes de longe, ad quos nuntium miserant: itaque ecce venerunt quibus te lavisti, et circumlinisti stibio oculos tuos, et ornata es mundo muliebri.
+  - `Clem1598-USFX`: Miserunt ad viros venientes de longe, ad quos nuntium miserant: itaque ecce venerunt quibus te lavisti, et circumlinisti stibio oculos tuos, et ornata es mundo muliebri.
+  - `Clem-Saints`: Miserunt ad viros venientes de longe, ad quos nuntium miserant: itaque ecce venerunt quibus te lavisti, et circumlinisti stibio oculos tuos, et ornata es mundo muliebri.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 41 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Sedisti in lecto pulcherrimo, et mensa ornata est ante te: thymiama meum et unguentum meum posuisti super eam.
+  - `Clem1598-USFX`: Sedisti in lecto pulcherrimo, et mensa ornata est ante te: thymiama meum et unguentum meum posuisti super eam.
+  - `Clem-Saints`: Sedisti in lecto pulcherrimo, et mensa ornata est ante te: thymiama meum et unguentum meum posuisti super eam.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 42 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et vox multitudinis exsultantis erat in ea: et in viris, qui de multitudine hominum adducebantur, et veniebant de deserto, posuerunt armillas in manibus eorum, et coronas speciosas in capitibus eorum.
+  - `Clem1598-USFX`: Et vox multitudinis exsultantis erat in ea: et in viris, qui de multitudine hominum adducebantur, et veniebant de deserto, posuerunt armillas in manibus eorum, et coronas speciosas in capitibus eorum.
+  - `Clem-Saints`: Et vox multitudinis exsultantis erat in ea: et in viris, qui de multitudine hominum adducebantur, et veniebant de deserto, posuerunt armillas in manibus eorum, et coronas speciosas in capitibus eorum.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 43 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et dixi ei, quæ attrita est in adulteriis: Nunc fornicabitur in fornicatione sua etiam hæc.
+  - `Clem1598-USFX`: Et dixi ei, quæ attrita est in adulteriis: Nunc fornicabitur in fornicatione sua etiam hæc.
+  - `Clem-Saints`: Et dixi ei, quæ attrita est in adulteriis: Nunc fornicabitur in fornicatione sua etiam hæc.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 44 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et ingressi sunt ad eam quasi ad mulierem meretricem: sic ingrediebantur ad Oollam et Oolibam, mulieres nefarias.
+  - `Clem1598-USFX`: Et ingressi sunt ad eam quasi ad mulierem meretricem: sic ingrediebantur ad Oollam et Oolibam, mulieres nefarias.
+  - `Clem-Saints`: Et ingressi sunt ad eam quasi ad mulierem meretricem: sic ingrediebantur ad Oollam et Oolibam, mulieres nefarias.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 45 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Viri ergo justi sunt: hi judicabunt eas judicio adulterarum, et judicio effundentium sanguinem: quia adulteræ sunt, et sanguis in manibus earum.
+  - `Clem1598-USFX`: Viri ergo justi sunt: hi judicabunt eas judicio adulterarum, et judicio effundentium sanguinem: quia adulteræ sunt, et sanguis in manibus earum.
+  - `Clem-Saints`: Viri ergo justi sunt: hi judicabunt eas judicio adulterarum, et judicio effundentium sanguinem: quia adulteræ sunt, et sanguis in manibus earum.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 46 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Hæc enim dicit Dominus Deus: Adduc ad eas multitudinem, et trade eas in tumultum et in rapinam.
+  - `Clem1598-USFX`: Hæc enim dicit Dominus Deus: Adduc ad eas multitudinem, et trade eas in tumultum et in rapinam.
+  - `Clem-Saints`: Hæc enim dicit Dominus Deus: Adduc ad eas multitudinem, et trade eas in tumultum et in rapinam.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 47 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et lapidentur lapidibus populorum, et confodiantur gladiis eorum: filios et filias earum interficient, et domos earum igne succendent.
+  - `Clem1598-USFX`: Et lapidentur lapidibus populorum, et confodiantur gladiis eorum: filios et filias earum interficient, et domos earum igne succendent.
+  - `Clem-Saints`: Et lapidentur lapidibus populorum, et confodiantur gladiis eorum: filios et filias earum interficient, et domos earum igne succendent.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 48 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et auferam scelus de terra, et discent omnes mulieres ne faciant secundum scelus earum.
+  - `Clem1598-USFX`: Et auferam scelus de terra, et discent omnes mulieres ne faciant secundum scelus earum.
+  - `Clem-Saints`: Et auferam scelus de terra, et discent omnes mulieres ne faciant secundum scelus earum.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 49 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Et dabunt scelus vestrum super vos, et peccata idolorum vestrorum portabitis: et scietis quia ego Dominus Deus.
+  - `Clem1598-USFX`: Et dabunt scelus vestrum super vos, et peccata idolorum vestrorum portabitis: et scietis quia ego Dominus Deus.
+  - `Clem-Saints`: Et dabunt scelus vestrum super vos, et peccata idolorum vestrorum portabitis: et scietis quia ego Dominus Deus.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).

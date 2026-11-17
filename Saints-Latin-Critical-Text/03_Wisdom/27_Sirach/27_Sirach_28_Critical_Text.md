@@ -1,0 +1,221 @@
+# Sirach 28 — Saints Latin Critical Text
+
+**Division:** `03_Wisdom` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T15:11:06Z`
+
+**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+
+**Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
+
+---
+
+## Section I — Admitted Witnesses & Gatekeeper Quarantine Declaration
+
+### Admitted Collation Witnesses (Open-Source Tiers 1–4)
+| Siglum | Witness Title | Tier | Weight | License | Text-Type |
+| :--- | :--- | :---: | :---: | :--- | :--- |
+| **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Vulgate |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
+
+### Versification & Alignment Notes
+- Clem1598-USFX: 28:7 not collated (no verse of the reference matches its wording)
+- Clem1598-USFX: 28:9 not collated (no verse of the reference matches its wording)
+- Clem1598-USFX: 28:17 not collated (no verse of the reference matches its wording)
+- Clem1598-USFX: 28:18 not collated (no verse of the reference matches its wording)
+- Clem1598-USFX: 20 verse(s) re-aligned by content (7←28:8, 8←28:10, 9←28:11, 10←28:12, 11←28:13, 12←28:14…)
+
+---
+
+## Section II — Continuous Latin Critical Text
+
+**1** Qui vindicari vult, a Domino inveniet vindictam, et peccata illius servans servabit.
+**2** Relinque proximo tuo nocenti te, et tunc deprecanti tibi peccata solventur.
+**3** Homo homini reservat iram, et a Deo quærit medelam:
+**4** in hominem similem sibi non habet misericordiam, et de peccatis suis deprecatur.
+**5** Ipse cum caro sit reservat iram, et propitiationem petit a Deo: quis exorabit pro delictis illius?
+**6** Memento novissimorum, et desine inimicari:
+**7** Memorare timorem Dei, et non irascaris proximo.
+**8** Abstine te a lite, et minues peccata.
+**9** Homo enim iracundus incendit litem, et vir peccator turbabit amicos, et in medio pacem habentium immittet inimicitiam.
+**10** Secundum enim ligna silvæ sic ignis exardescit: et secundum virtutem hominis sic iracundia illius erit, et secundum substantiam suam exaltabit iram suam.
+**11** Certamen festinatum incendit ignem, et lis festinans effundit sanguinem: et lingua testificans adducit mortem.
+**12** Si sufflaveris in scintillam, quasi ignis exardebit: et si exspueris super illam, extinguetur: utraque ex ore proficiscuntur.
+**13** Susurro et bilinguis maledictus, multos enim turbabit pacem habentes.
+**14** Lingua tertia multos commovit, et dispersit illos de gente in gentem.
+**15** Lingua tertia mulieres viratas ejecit, et privavit illas laboribus suis.
+**16** Qui respicit illam non habebit requiem, nec habebit amicum in quo requiescat.
+**17** Flagelli plaga livorem facit: plaga autem linguæ comminuet ossa.
+**18** Multi ceciderunt in ore gladii: sed non sic quasi qui interierunt per linguam suam.
+**19** Beatus qui tectus est a lingua nequam, qui in iracundiam illius non transivit, et qui non attraxit jugum illius, et in vinculis ejus non est ligatus:
+**20** jugum enim illius jugum ferreum est, et vinculum illius vinculum æreum est;
+**21** mors illius mors nequissima: et utilis potius infernus quam illa.
+**22** Perseverantia illius non permanebit, sed obtinebit vias injustorum, et in flamma sua non comburet justos.
+**23** Qui relinquunt Deum incident in illam, et exardebit in illis, et non extinguetur, et immittetur in illos quasi leo, et quasi pardus lædet illos.
+**24** Sepi aures tuas spinis: linguam nequam noli audire: et ori tuo facito ostia et seras.
+**25** Aurum tuum et argentum tuum confla, et verbis tuis facito stateram, et frenos ori tuo rectos:
+**26** et attende ne forte labaris in lingua, et cadas in conspectu inimicorum insidiantium tibi, et sit casus tuus insanabilis in mortem.
+
+---
+
+## Section III — Critical Apparatus & Disregarded Surface Noise
+
+*No substantive or orthographic variants detected across admitted witnesses in this chapter.*
+
+---
+
+## Section IV — Verse-by-Verse Text-Critical Rationale & Witness Matrix
+
+### Verse 1 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Qui vindicari vult, a Domino inveniet vindictam, et peccata illius servans servabit.
+  - `Clem1598-USFX`: Qui vindicari vult, a Domino inveniet vindictam, et peccata illius servans servabit.
+  - `Clem-Saints`: Qui vindicari vult, a Domino inveniet vindictam, et peccata illius servans servabit.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Relinque proximo tuo nocenti te, et tunc deprecanti tibi peccata solventur.
+  - `Clem1598-USFX`: Relinque proximo tuo nocenti te, et tunc deprecanti tibi peccata solventur.
+  - `Clem-Saints`: Relinque proximo tuo nocenti te, et tunc deprecanti tibi peccata solventur.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Homo homini reservat iram, et a Deo quærit medelam:
+  - `Clem1598-USFX`: Homo homini reservat iram, et a Deo quærit medelam:
+  - `Clem-Saints`: Homo homini reservat iram, et a Deo quærit medelam:
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** in hominem similem sibi non habet misericordiam, et de peccatis suis deprecatur.
+  - `Clem1598-USFX`: in hominem similem sibi non habet misericordiam, et de peccatis suis deprecatur.
+  - `Clem-Saints`: in hominem similem sibi non habet misericordiam, et de peccatis suis deprecatur.
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Ipse cum caro sit reservat iram, et propitiationem petit a Deo: quis exorabit pro delictis illius?
+  - `Clem1598-USFX`: Ipse cum caro sit reservat iram, et propitiationem petit a Deo: quis exorabit pro delictis illius?
+  - `Clem-Saints`: Ipse cum caro sit reservat iram, et propitiationem petit a Deo: quis exorabit pro delictis illius?
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Memento novissimorum, et desine inimicari:
+  - `Clem1598-USFX`: Memento novissimorum, et desine inimicari:
+  - `Clem-Saints`: Memento novissimorum, et desine inimicari:
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+
+### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Memorare timorem Dei, et non irascaris proximo.
+  - `Clem1598-USFX` *(numbered 28:8 in this witness)*: Memorare timorem Dei, et non irascaris proximo.
+  - `Clem-Saints`: Memorare timorem Dei, et non irascaris proximo.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:8 (re-aligned by content).
+
+### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Abstine te a lite, et minues peccata.
+  - `Clem1598-USFX` *(numbered 28:10 in this witness)*: Abstine te a lite, et minues peccata.
+  - `Clem-Saints`: Abstine te a lite, et minues peccata.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:10 (re-aligned by content).
+
+### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Homo enim iracundus incendit litem, et vir peccator turbabit amicos, et in medio pacem habentium immittet inimicitiam.
+  - `Clem1598-USFX` *(numbered 28:11 in this witness)*: Homo enim iracundus incendit litem, et vir peccator turbabit amicos, et in medio pacem habentium immittet inimicitiam.
+  - `Clem-Saints`: Homo enim iracundus incendit litem, et vir peccator turbabit amicos, et in medio pacem habentium immittet inimicitiam.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:11 (re-aligned by content).
+
+### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Secundum enim ligna silvæ sic ignis exardescit: et secundum virtutem hominis sic iracundia illius erit, et secundum substantiam suam exaltabit iram suam.
+  - `Clem1598-USFX` *(numbered 28:12 in this witness)*: Secundum enim ligna silvæ sic ignis exardescit: et secundum virtutem hominis sic iracundia illius erit, et secundum substantiam suam exaltabit iram suam.
+  - `Clem-Saints`: Secundum enim ligna silvæ sic ignis exardescit: et secundum virtutem hominis sic iracundia illius erit, et secundum substantiam suam exaltabit iram suam.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:12 (re-aligned by content).
+
+### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Certamen festinatum incendit ignem, et lis festinans effundit sanguinem: et lingua testificans adducit mortem.
+  - `Clem1598-USFX` *(numbered 28:13 in this witness)*: Certamen festinatum incendit ignem, et lis festinans effundit sanguinem: et lingua testificans adducit mortem.
+  - `Clem-Saints`: Certamen festinatum incendit ignem, et lis festinans effundit sanguinem: et lingua testificans adducit mortem.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:13 (re-aligned by content).
+
+### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Si sufflaveris in scintillam, quasi ignis exardebit: et si exspueris super illam, extinguetur: utraque ex ore proficiscuntur.
+  - `Clem1598-USFX` *(numbered 28:14 in this witness)*: Si sufflaveris in scintillam, quasi ignis exardebit: et si exspueris super illam, extinguetur: utraque ex ore proficiscuntur.
+  - `Clem-Saints`: Si sufflaveris in scintillam, quasi ignis exardebit: et si exspueris super illam, extinguetur: utraque ex ore proficiscuntur.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:14 (re-aligned by content).
+
+### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Susurro et bilinguis maledictus, multos enim turbabit pacem habentes.
+  - `Clem1598-USFX` *(numbered 28:15 in this witness)*: Susurro et bilinguis maledictus, multos enim turbabit pacem habentes.
+  - `Clem-Saints`: Susurro et bilinguis maledictus, multos enim turbabit pacem habentes.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:15 (re-aligned by content).
+
+### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Lingua tertia multos commovit, et dispersit illos de gente in gentem.
+  - `Clem1598-USFX` *(numbered 28:16 in this witness)*: Lingua tertia multos commovit, et dispersit illos de gente in gentem.
+  - `Clem-Saints`: Lingua tertia multos commovit, et dispersit illos de gente in gentem.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:16 (re-aligned by content).
+
+### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Lingua tertia mulieres viratas ejecit, et privavit illas laboribus suis.
+  - `Clem1598-USFX` *(numbered 28:19 in this witness)*: Lingua tertia mulieres viratas ejecit, et privavit illas laboribus suis.
+  - `Clem-Saints`: Lingua tertia mulieres viratas ejecit, et privavit illas laboribus suis.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:19 (re-aligned by content).
+
+### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Qui respicit illam non habebit requiem, nec habebit amicum in quo requiescat.
+  - `Clem1598-USFX` *(numbered 28:20 in this witness)*: Qui respicit illam non habebit requiem, nec habebit amicum in quo requiescat.
+  - `Clem-Saints`: Qui respicit illam non habebit requiem, nec habebit amicum in quo requiescat.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:20 (re-aligned by content).
+
+### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Flagelli plaga livorem facit: plaga autem linguæ comminuet ossa.
+  - `Clem1598-USFX` *(numbered 28:21 in this witness)*: Flagelli plaga livorem facit: plaga autem linguæ comminuet ossa.
+  - `Clem-Saints`: Flagelli plaga livorem facit: plaga autem linguæ comminuet ossa.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:21 (re-aligned by content).
+
+### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Multi ceciderunt in ore gladii: sed non sic quasi qui interierunt per linguam suam.
+  - `Clem1598-USFX` *(numbered 28:22 in this witness)*: Multi ceciderunt in ore gladii: sed non sic quasi qui interierunt per linguam suam.
+  - `Clem-Saints`: Multi ceciderunt in ore gladii: sed non sic quasi qui interierunt per linguam suam.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:22 (re-aligned by content).
+
+### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Beatus qui tectus est a lingua nequam, qui in iracundiam illius non transivit, et qui non attraxit jugum illius, et in vinculis ejus non est ligatus:
+  - `Clem1598-USFX` *(numbered 28:23 in this witness)*: Beatus qui tectus est a lingua nequam, qui in iracundiam illius non transivit, et qui non attraxit jugum illius, et in vinculis ejus non est ligatus:
+  - `Clem-Saints`: Beatus qui tectus est a lingua nequam, qui in iracundiam illius non transivit, et qui non attraxit jugum illius, et in vinculis ejus non est ligatus:
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:23 (re-aligned by content).
+
+### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** jugum enim illius jugum ferreum est, et vinculum illius vinculum æreum est;
+  - `Clem1598-USFX` *(numbered 28:24 in this witness)*: jugum enim illius jugum ferreum est, et vinculum illius vinculum æreum est;
+  - `Clem-Saints`: jugum enim illius jugum ferreum est, et vinculum illius vinculum æreum est;
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:24 (re-aligned by content).
+
+### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** mors illius mors nequissima: et utilis potius infernus quam illa.
+  - `Clem1598-USFX` *(numbered 28:25 in this witness)*: mors illius mors nequissima: et utilis potius infernus quam illa.
+  - `Clem-Saints`: mors illius mors nequissima: et utilis potius infernus quam illa.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:25 (re-aligned by content).
+
+### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Perseverantia illius non permanebit, sed obtinebit vias injustorum, et in flamma sua non comburet justos.
+  - `Clem1598-USFX` *(numbered 28:26 in this witness)*: Perseverantia illius non permanebit, sed obtinebit vias injustorum, et in flamma sua non comburet justos.
+  - `Clem-Saints`: Perseverantia illius non permanebit, sed obtinebit vias injustorum, et in flamma sua non comburet justos.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:26 (re-aligned by content).
+
+### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Qui relinquunt Deum incident in illam, et exardebit in illis, et non extinguetur, et immittetur in illos quasi leo, et quasi pardus lædet illos.
+  - `Clem1598-USFX` *(numbered 28:27 in this witness)*: Qui relinquunt Deum incident in illam, et exardebit in illis, et non extinguetur, et immittetur in illos quasi leo, et quasi pardus lædet illos.
+  - `Clem-Saints`: Qui relinquunt Deum incident in illam, et exardebit in illis, et non extinguetur, et immittetur in illos quasi leo, et quasi pardus lædet illos.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:27 (re-aligned by content).
+
+### Verse 24 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Sepi aures tuas spinis: linguam nequam noli audire: et ori tuo facito ostia et seras.
+  - `Clem1598-USFX` *(numbered 28:28 in this witness)*: Sepi aures tuas spinis: linguam nequam noli audire: et ori tuo facito ostia et seras.
+  - `Clem-Saints`: Sepi aures tuas spinis: linguam nequam noli audire: et ori tuo facito ostia et seras.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:28 (re-aligned by content).
+
+### Verse 25 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** Aurum tuum et argentum tuum confla, et verbis tuis facito stateram, et frenos ori tuo rectos:
+  - `Clem1598-USFX` *(numbered 28:29 in this witness)*: Aurum tuum et argentum tuum confla, et verbis tuis facito stateram, et frenos ori tuo rectos:
+  - `Clem-Saints`: Aurum tuum et argentum tuum confla, et verbis tuis facito stateram, et frenos ori tuo rectos:
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:29 (re-aligned by content).
+
+### Verse 26 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+- **Critical Text:** et attende ne forte labaris in lingua, et cadas in conspectu inimicorum insidiantium tibi, et sit casus tuus insanabilis in mortem.
+  - `Clem1598-USFX` *(numbered 28:30 in this witness)*: et attende ne forte labaris in lingua, et cadas in conspectu inimicorum insidiantium tibi, et sit casus tuus insanabilis in mortem.
+  - `Clem-Saints`: et attende ne forte labaris in lingua, et cadas in conspectu inimicorum insidiantium tibi, et sit casus tuus insanabilis in mortem.
+- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 28:30 (re-aligned by content).

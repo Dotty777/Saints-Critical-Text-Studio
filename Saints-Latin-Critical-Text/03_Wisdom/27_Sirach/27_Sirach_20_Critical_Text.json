@@ -1,0 +1,664 @@
+{
+  "edition": "Saints Latin Critical Text",
+  "language": "latin",
+  "division": "03_Wisdom",
+  "book_slug": "sirach",
+  "book_title": "Sirach",
+  "usfm_code": "SIR",
+  "chapter": 20,
+  "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+  "updated_at": "2026-11-17T15:11:06Z",
+  "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
+  "versification_anchor": "Clem-Saints",
+  "orthographic_base": "Clem1598-USFX",
+  "versification_notes": [
+    "Clem1598-USFX: 20:4 not collated (no verse of the reference matches its wording)",
+    "Clem1598-USFX: 20:16 not collated (no verse of the reference matches its wording)",
+    "Clem1598-USFX: 20:19 not collated (no verse of the reference matches its wording)",
+    "Clem1598-USFX: 19 verse(s) re-aligned by content (1←19:28, 2←20:1, 4←20:2, 16←20:17, 17←20:18, 18←20:20…)"
+  ],
+  "admitted_witnesses": [
+    {
+      "siglum": "Clem1598-USFX",
+      "title": "Sixto-Clementine Vulgate (1598 Official Edition, USFX)",
+      "tier": 1,
+      "weight": 0.88,
+      "license": "Public Domain"
+    },
+    {
+      "siglum": "Clem-Saints",
+      "title": "Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering)",
+      "tier": 1,
+      "weight": 0.86,
+      "license": "Public Domain"
+    }
+  ],
+  "verses": [
+    {
+      "id": 81704,
+      "verse": 1,
+      "critical_text": "Est correptio mendax in ira contumeliosi, et est judicium quod non probatur esse bonum: et est tacens, et ipse est prudens.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Est correptio mendax in ira contumeliosi, et est judicium quod non probatur esse bonum: et est tacens, et ipse est prudens.",
+        "Clem-Saints": "Est correptio mendax in ira contumeliosi, et est judicium quod non probatur esse bonum: et est tacens, et ipse est prudens."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "19:28"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 19:28 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81705,
+      "verse": 2,
+      "critical_text": "Quam bonum est arguere, quam irasci, et confitentem in oratione non prohibere!",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Quam bonum est arguere, quam irasci, et confitentem in oratione non prohibere!",
+        "Clem-Saints": "Quam bonum est arguere, quam irasci, et confitentem in oratione non prohibere!"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:1"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:1 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81706,
+      "verse": 3,
+      "critical_text": "sic qui facit per vim judicium iniquum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "sic qui facit per vim judicium iniquum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81707,
+      "verse": 4,
+      "critical_text": "Concupiscentia spadonis devirginabit juvenculam:",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Concupiscentia spadonis devirginabit juvenculam:",
+        "Clem-Saints": "Concupiscentia spadonis devirginabit juvenculam:"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:2"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:2 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81708,
+      "verse": 5,
+      "critical_text": "Est tacens qui invenitur sapiens: et est odibilis qui procax est ad loquendum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Est tacens qui invenitur sapiens: et est odibilis qui procax est ad loquendum.",
+        "Clem-Saints": "Est tacens qui invenitur sapiens: et est odibilis qui procax est ad loquendum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81709,
+      "verse": 6,
+      "critical_text": "Est tacens non habens sensum loquelæ: et est tacens sciens tempus aptum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Est tacens non habens sensum loquelæ: et est tacens sciens tempus aptum.",
+        "Clem-Saints": "Est tacens non habens sensum loquelæ: et est tacens sciens tempus aptum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81710,
+      "verse": 7,
+      "critical_text": "Homo sapiens tacebit usque ad tempus: lascivus autem et imprudens non servabunt tempus.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Homo sapiens tacebit usque ad tempus: lascivus autem et imprudens non servabunt tempus.",
+        "Clem-Saints": "Homo sapiens tacebit usque ad tempus: lascivus autem et imprudens non servabunt tempus."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81711,
+      "verse": 8,
+      "critical_text": "Qui multis utitur verbis lædet animam suam: et qui potestatem sibi sumit injuste, odietur.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Qui multis utitur verbis lædet animam suam: et qui potestatem sibi sumit injuste, odietur.",
+        "Clem-Saints": "Qui multis utitur verbis lædet animam suam: et qui potestatem sibi sumit injuste, odietur."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81712,
+      "verse": 9,
+      "critical_text": "Est processio in malis viro indisciplinato, et est inventio in detrimentum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Est processio in malis viro indisciplinato, et est inventio in detrimentum.",
+        "Clem-Saints": "Est processio in malis viro indisciplinato, et est inventio in detrimentum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81713,
+      "verse": 10,
+      "critical_text": "Est datum quod non est utile, et est datum cujus retributio duplex.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Est datum quod non est utile, et est datum cujus retributio duplex.",
+        "Clem-Saints": "Est datum quod non est utile, et est datum cujus retributio duplex."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81714,
+      "verse": 11,
+      "critical_text": "Est propter gloriam minoratio, et est qui ab humilitate levabit caput.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Est propter gloriam minoratio, et est qui ab humilitate levabit caput.",
+        "Clem-Saints": "Est propter gloriam minoratio, et est qui ab humilitate levabit caput."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81715,
+      "verse": 12,
+      "critical_text": "Est qui multa redimat modico pretio, et restituens ea in septuplum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Est qui multa redimat modico pretio, et restituens ea in septuplum.",
+        "Clem-Saints": "Est qui multa redimat modico pretio, et restituens ea in septuplum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81716,
+      "verse": 13,
+      "critical_text": "Sapiens in verbis seipsum amabilem facit: gratiæ autem fatuorum effundentur.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Sapiens in verbis seipsum amabilem facit: gratiæ autem fatuorum effundentur.",
+        "Clem-Saints": "Sapiens in verbis seipsum amabilem facit: gratiæ autem fatuorum effundentur."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81717,
+      "verse": 14,
+      "critical_text": "Datus insipientis non erit utilis tibi: oculi enim illius septemplices sunt.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Datus insipientis non erit utilis tibi: oculi enim illius septemplices sunt.",
+        "Clem-Saints": "Datus insipientis non erit utilis tibi: oculi enim illius septemplices sunt."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81718,
+      "verse": 15,
+      "critical_text": "Exigua dabit, et multa improperabit: et apertio oris illius inflammatio est.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Exigua dabit, et multa improperabit: et apertio oris illius inflammatio est.",
+        "Clem-Saints": "Exigua dabit, et multa improperabit: et apertio oris illius inflammatio est."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81719,
+      "verse": 16,
+      "critical_text": "Fatuo non erit amicus, et non erit gratia bonis illius:",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Fatuo non erit amicus, et non erit gratia bonis illius:",
+        "Clem-Saints": "Fatuo non erit amicus, et non erit gratia bonis illius:"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:17"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:17 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81720,
+      "verse": 17,
+      "critical_text": "qui enim edunt panem illius, falsæ linguæ sunt. Quoties et quanti irridebunt eum!",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "qui enim edunt panem illius, falsæ linguæ sunt. Quoties et quanti irridebunt eum!",
+        "Clem-Saints": "qui enim edunt panem illius, falsæ linguæ sunt. Quoties et quanti irridebunt eum!"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:18"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:18 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81721,
+      "verse": 18,
+      "critical_text": "Lapsus falsæ linguæ quasi qui in pavimento cadens: sic casus malorum festinanter veniet.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Lapsus falsæ linguæ quasi qui in pavimento cadens: sic casus malorum festinanter veniet.",
+        "Clem-Saints": "Lapsus falsæ linguæ quasi qui in pavimento cadens: sic casus malorum festinanter veniet."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:20"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:20 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81722,
+      "verse": 19,
+      "critical_text": "Homo acharis quasi fabula vana, in ore indisciplinatorum assidua erit.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Homo acharis quasi fabula vana, in ore indisciplinatorum assidua erit.",
+        "Clem-Saints": "Homo acharis quasi fabula vana, in ore indisciplinatorum assidua erit."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:21"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:21 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81723,
+      "verse": 20,
+      "critical_text": "Ex ore fatui reprobabitur parabola: non enim dicit illam in tempore suo.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Ex ore fatui reprobabitur parabola: non enim dicit illam in tempore suo.",
+        "Clem-Saints": "Ex ore fatui reprobabitur parabola: non enim dicit illam in tempore suo."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:22"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:22 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81724,
+      "verse": 21,
+      "critical_text": "Est qui vetatur peccare præ inopia, et in requie sua stimulabitur.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Est qui vetatur peccare præ inopia, et in requie sua stimulabitur.",
+        "Clem-Saints": "Est qui vetatur peccare præ inopia, et in requie sua stimulabitur."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:23"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:23 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81725,
+      "verse": 22,
+      "critical_text": "Est qui perdet animam suam præ confusione, et ab imprudenti persona perdet eam: personæ autem acceptione perdet se.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Est qui perdet animam suam præ confusione, et ab imprudenti persona perdet eam: personæ autem acceptione perdet se.",
+        "Clem-Saints": "Est qui perdet animam suam præ confusione, et ab imprudenti persona perdet eam: personæ autem acceptione perdet se."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:24"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:24 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81726,
+      "verse": 23,
+      "critical_text": "Est qui præ confusione promittit amico, et lucratus est eum inimicum gratis.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Est qui præ confusione promittit amico, et lucratus est eum inimicum gratis.",
+        "Clem-Saints": "Est qui præ confusione promittit amico, et lucratus est eum inimicum gratis."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:25"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:25 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81727,
+      "verse": 24,
+      "critical_text": "Opprobrium nequam in homine mendacium: et in ore indisciplinatorum assidue erit.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Opprobrium nequam in homine mendacium: et in ore indisciplinatorum assidue erit.",
+        "Clem-Saints": "Opprobrium nequam in homine mendacium: et in ore indisciplinatorum assidue erit."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:26"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:26 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81728,
+      "verse": 25,
+      "critical_text": "Potior fur quam assiduitas viri mendacis: perditionem autem ambo hæreditabunt.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Potior fur quam assiduitas viri mendacis: perditionem autem ambo hæreditabunt.",
+        "Clem-Saints": "Potior fur quam assiduitas viri mendacis: perditionem autem ambo hæreditabunt."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:27"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:27 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81729,
+      "verse": 26,
+      "critical_text": "Mores hominum mendacium sine honore, et confusio illorum cum ipsis sine intermissione.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Mores hominum mendacium sine honore, et confusio illorum cum ipsis sine intermissione.",
+        "Clem-Saints": "Mores hominum mendacium sine honore, et confusio illorum cum ipsis sine intermissione."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:28"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:28 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81730,
+      "verse": 27,
+      "critical_text": "Sapiens in verbis producet seipsum, et homo prudens placebit magnatis.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Sapiens in verbis producet seipsum, et homo prudens placebit magnatis.",
+        "Clem-Saints": "Sapiens in verbis producet seipsum, et homo prudens placebit magnatis."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:29"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:29 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81731,
+      "verse": 28,
+      "critical_text": "Qui operatur terram suam inaltabit acervum frugum, et qui operatur justitiam, ipse exaltabitur: qui vero placet magnatis effugiet iniquitatem.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Qui operatur terram suam inaltabit acervum frugum, et qui operatur justitiam, ipse exaltabitur: qui vero placet magnatis effugiet iniquitatem.",
+        "Clem-Saints": "Qui operatur terram suam inaltabit acervum frugum, et qui operatur justitiam, ipse exaltabitur: qui vero placet magnatis effugiet iniquitatem."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:30"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:30 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81732,
+      "verse": 29,
+      "critical_text": "Xenia et dona excæcant oculos judicum, et quasi mutus, in ore avertit correptiones eorum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Xenia et dona excæcant oculos judicum, et quasi mutus, in ore avertit correptiones eorum.",
+        "Clem-Saints": "Xenia et dona excæcant oculos judicum, et quasi mutus, in ore avertit correptiones eorum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:31"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:31 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81733,
+      "verse": 30,
+      "critical_text": "Sapientia absconsa, et thesaurus invisus, quæ utilitas in utrisque?",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Sapientia absconsa, et thesaurus invisus, quæ utilitas in utrisque?",
+        "Clem-Saints": "Sapientia absconsa, et thesaurus invisus, quæ utilitas in utrisque?"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:32"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:32 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81734,
+      "verse": 31,
+      "critical_text": "Melior est qui celat insipientiam suam, quam homo qui abscondit sapientiam suam.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Melior est qui celat insipientiam suam, quam homo qui abscondit sapientiam suam.",
+        "Clem-Saints": "Melior est qui celat insipientiam suam, quam homo qui abscondit sapientiam suam."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem1598-USFX": "20:33"
+      },
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 20:33 (re-aligned by content).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    }
+  ]
+}

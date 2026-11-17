@@ -165,6 +165,41 @@ class TestParsers(unittest.TestCase):
         self.assertEqual(book[3][1], "Ψαλμὸς τῷ Δαυίδ Κύριε τί ἐπληθύνθησαν")
         self.assertEqual(book[3][2], "πολλοὶ")
 
+    def test_wlc_inline_special_letters_do_not_split_words(self) -> None:
+        from studio.parsers import _wlc_index
+        tmp = Path(_SANDBOX) / "wlc_shema.tsv"
+        tmp.write_text(
+            "DEU\t6\t4\t'l s=\"H8085\"'שְׁמַ֖'seg type=\"x-large\"'ע'seg''/l' יִשְׂרָאֵ֑ל "
+            "'l s=\"H259\"'אֶחָֽ'seg type=\"x-large\"'ד'seg''/l'׃\n",
+            encoding="utf-8",
+        )
+        parsed = _wlc_index(str(tmp), tmp.stat().st_mtime)
+        self.assertEqual(parsed["DEU"][6][4], nfc("שְׁמַ֖ע יִשְׂרָאֵ֑ל אֶחָֽד׃"))
+        self.assertNotIn("'", parsed["DEU"][6][4])
+
+    def test_amiatinus_name_boundaries_and_cola_marks(self) -> None:
+        frag = (
+            'filii <name>d<choice><sic>o</sic><corr source="#s">a</corr></choice>dan</name>fuerunt '
+            '<choice><orig>,<!-- MS dot --></orig><reg><lb/></reg></choice><name>amdan</name>'
+        )
+        self.assertEqual(_render_amiatinus_fragment(frag), "filii dodan fuerunt amdan")
+
+    def test_latin_saints_json_duplicate_refs_and_editorial_tags(self) -> None:
+        import json
+        from studio.parsers import _parse_latin_saints_json
+        tmp = Path(_SANDBOX) / "saints_lat_sample.json"
+        tmp.write_text(json.dumps({"chapters": [{"chapter": 11, "verses": [
+            {"card_id": "matthew-11-2", "reference": "Matthew 11:2", "latin": "[Joannes autem cum audisset,"},
+            {"card_id": "matthew-11-3", "reference": "Matthew 11:2", "latin": "ait illi: Tu es?]"},
+            {"card_id": "", "reference": "Matthew 11:3", "latin": ""},
+            {"card_id": "john-6-51", "reference": "Matthew 11:5", "latin": "<Sponsus> Ego sum panis vivus."},
+            {"card_id": "john-6-52", "reference": "Matthew 11:5", "latin": "Si quis manducaverit."},
+        ]}]}), encoding="utf-8")
+        out = _parse_latin_saints_json(tmp)
+        self.assertEqual(out[11][2], "Joannes autem cum audisset,")
+        self.assertEqual(out[11][3], "ait illi: Tu es?")
+        self.assertEqual(out[11][5], "Ego sum panis vivus. Si quis manducaverit.")
+
     def test_swete_csv_transcription(self) -> None:
         from studio.catalog import BOOKS_BY_SLUG
         from studio.parsers import SWETE_CSV_VERSES, SWETE_CSV_WORDS, load_book_from_witness
@@ -201,6 +236,77 @@ class TestParsers(unittest.TestCase):
         self.assertEqual(rows["grk-swete-csv"]["license"], "GPL-3.0")
         self.assertTrue(rows["grk-swete-csv"]["siglum"].startswith("Swete"), "the stream map keys on the siglum")
         self.assertEqual(ORTHOGRAPHIC_BASE[("greek", "OT")][0], "swete_csv")
+
+
+class TestDocumentedSourceRepairs(unittest.TestCase):
+    def test_repairs_are_scoped_logged_and_leave_raw_copy_unchanged(self) -> None:
+        from studio.source_repairs import repair_documented_imports, _KINGS_PREFIX, _KINGS_TAIL
+        raw = {23: {31: _KINGS_PREFIX + _KINGS_TAIL}}
+        for wid, kind in (("grk-1st1k-lxx", "first1k_tei"), ("grk-swete-lxx", "swete_clean")):
+            w = {"id": wid, "parser_kind": kind}
+            fixed, notes = repair_documented_imports(w, "2-kings", raw)
+            self.assertEqual(fixed[23][31], "… " + _KINGS_TAIL)
+            self.assertIn(_KINGS_PREFIX.strip(), notes[23][0])
+            self.assertIn("p. 797", notes[23][0])
+            self.assertEqual(raw[23][31], _KINGS_PREFIX + _KINGS_TAIL)
+            self.assertEqual(repair_documented_imports(w, "2-kings", fixed), (fixed, {}))
+            self.assertIs(repair_documented_imports(w, "1-kings", raw)[0], raw)
+            changed = {23: {31: _KINGS_PREFIX + _KINGS_TAIL + " added"}}
+            self.assertIs(repair_documented_imports(w, "2-kings", changed)[0], changed)
+        self.assertIs(repair_documented_imports(
+            {"id": "custom", "parser_kind": "first1k_tei"}, "2-kings", raw)[0], raw)
+
+    def test_misplaced_psalm_marker_requires_both_source_passages(self) -> None:
+        from studio.source_repairs import repair_documented_imports, _PSALM_46, _PSALM_84
+        w = {"id": "grk-1st1k-lxx", "parser_kind": "first1k_tei"}
+        raw = {88: {46: _PSALM_46, 84: _PSALM_84, 49: "other διάψαλμα."}}
+        fixed, notes = repair_documented_imports(w, "psalms", raw)
+        self.assertEqual(fixed[88][46], _PSALM_46 + " διάψαλμα.")
+        self.assertNotIn("διάψαλμα", fixed[88][84])
+        self.assertEqual(fixed[88][49], raw[88][49])
+        self.assertIn("88:46/84", notes[88][0])
+        self.assertEqual(raw[88][84], _PSALM_84)
+        incomplete = {88: {84: _PSALM_84}}
+        self.assertIs(repair_documented_imports(w, "psalms", incomplete)[0], incomplete)
+
+    def test_swete_slips_and_divisions_are_exact_scoped_and_idempotent(self) -> None:
+        from studio.source_repairs import repair_documented_imports
+        csv = {"id": "grk-swete-csv", "parser_kind": "swete_csv"}
+        ocr = {"id": "grk-1st1k-lxx", "parser_kind": "first1k_tei"}
+        raw = {4: {5: "εἰς μέσον τοῦ Ἰροδάνου, καὶ ἀνελόμενος"},
+               12: {20: "βασιλέα Συμοών, βασιλέα Μαμρώθ, βασιλέα Ἀζείφ,",
+                    21: "βασιλέα Κάδης, βασιλέα Ζακάχ, βασιλέα Μαρεδὼθ καὶ βασιλέα Ἰεκὸμ τοῦ Χερμέλ,"}}
+        fixed, notes = repair_documented_imports(csv, "joshua", raw)
+        self.assertEqual(fixed[4][5], "εἰς μέσον τοῦ […] καὶ ἀνελόμενος", "a misspelt word casts no vote")
+        self.assertEqual(fixed[12][21], "βασιλέα Κάδης, βασιλέα Ζακάχ,")
+        self.assertEqual(fixed[12][22], "βασιλέα Μαρεδὼθ καὶ βασιλέα Ἰεκὸμ τοῦ Χερμέλ,", "Brenton's division")
+        self.assertIn("Ἰορδάνου", notes[4][0])
+        self.assertEqual(raw[4][5], "εἰς μέσον τοῦ Ἰροδάνου, καὶ ἀνελόμενος", "the parser output is untouched")
+        self.assertNotIn(22, raw[12])
+        self.assertEqual(repair_documented_imports(csv, "joshua", fixed), (fixed, {}))
+        self.assertIs(repair_documented_imports(ocr, "joshua", {4: {5: raw[4][5]}})[0].get(4, {}).get(5), raw[4][5],
+                      "a transcription slip is not repaired in the OCR copy")
+        reread = {4: {5: "εἰς μέσον τοῦ Ἰορδάνου, καὶ ἀνελόμενος"}}
+        self.assertIs(repair_documented_imports(csv, "joshua", reread)[0], reread, "a copy that no longer reads so")
+        # Daniel 3:77/78 are exchanged once, recognised by their content.
+        dan = {3: {77: "εὐλογεῖτε, αἱ πηγαί, τὸν κύριον·", 78: "εὐλογεῖτε, θάλασσαι καὶ ποταμοί, τὸν κύριον·"}}
+        swapped, _ = repair_documented_imports(ocr, "daniel", dan)
+        self.assertIn("θάλασσαι", swapped[3][77])
+        self.assertEqual(repair_documented_imports(ocr, "daniel", swapped), (swapped, {}))
+        # Numbers 16:36–17:13 renumbered as Brenton numbers them, only when the whole run is there.
+        num = {16: {v: f"16:{v}" for v in range(1, 51)}, 17: {v: f"17:{v}" for v in range(1, 14)}}
+        renum, notes = repair_documented_imports(csv, "numbers", num)
+        self.assertEqual((renum[17][1], renum[17][16], renum[17][28]), ("16:36", "17:1", "17:13"))
+        self.assertEqual(max(renum[16]), 35)
+        self.assertEqual(repair_documented_imports(csv, "numbers", renum), (renum, {}))
+        partial = {16: {v: "x" for v in range(1, 40)}, 17: {1: "y"}}
+        self.assertIs(repair_documented_imports(csv, "numbers", partial)[0], partial)
+
+    def test_independent_digitisations(self) -> None:
+        from studio.catalog import independent_digitisations
+        self.assertEqual(independent_digitisations(["1st1K-LXX", "Swete (B/A/א)"]), 1, "one OCR, two copies")
+        self.assertEqual(independent_digitisations(["Swete-Amicarelli", "Swete (B/A/א)"]), 2)
+        self.assertEqual(independent_digitisations(["Sixtine/Brenton", "Swete-Amicarelli"]), 1)
 
 
 class TestCollatorRules(unittest.TestCase):
@@ -771,6 +877,57 @@ class TestTextualAnalysisOnCorpus(unittest.TestCase):
 
 @unittest.skipUnless(HAVE_CORPORA, "research corpora not present")
 class TestRealCorpus(unittest.TestCase):
+    def test_source_repairs_reach_collation_and_export(self) -> None:
+        result = self.engine.collate_and_adjudicate("greek", "2-kings", 23)
+        verse = self.verse(result, 31)
+        for sig in ("1st1K-LXX", "Swete (B/A/א)"):
+            self.assertTrue(verse["witness_readings"][sig].startswith("… καὶ τρίμηνον"))
+            self.assertNotIn("om τους", verse["witness_readings"][sig])
+        import json
+        exported = json.loads(Path(result["local_json_path"]).read_text(encoding="utf-8"))
+        self.assertIn("Source import repair, 23:31", str(exported))
+        result = self.engine.collate_and_adjudicate("greek", "psalms", 88)
+        for sig in ("1st1K-LXX", "Swete (B/A/א)"):
+            self.assertIn("διάψαλμα", self.verse(result, 46)["witness_readings"][sig])
+            self.assertNotIn("διάψαλμα", self.verse(result, 48)["witness_readings"][sig])
+            self.assertEqual(self.verse(result, 48)["witness_refs"][sig], "88:84")
+
+    def test_coverage_messages_and_available_neighbours(self) -> None:
+        for lang, book, ch, explanation in (
+            ("greek", "proverbs", 30, "empty chapter-30 marker"),
+            ("hebrew", "sirach", 1, "source-coverage gap"),
+            ("hebrew", "psalms", 151, "no chapter 151"),
+            ("latin", "psalms", 151, "no chapter 151"),
+        ):
+            with self.assertRaisesRegex(LookupError, explanation):
+                self.engine.build_collation(lang, book, ch)
+        for lang, book, ch in (("greek", "psalms", 151), ("greek", "proverbs", 31),
+                               ("hebrew", "psalms", 150), ("latin", "psalms", 150)):
+            self.assertTrue(self.engine.build_collation(lang, book, ch)["collated"])
+
+    def test_new_coverage_is_not_blocked_by_known_gap_explanation(self) -> None:
+        from unittest.mock import patch
+        with patch("studio.engine.load_book_from_witness", return_value={151: {1: "test source"}}):
+            result = self.engine.build_collation("latin", "psalms", 151)
+        self.assertEqual(result["collated"][0].verse, 1)
+
+    def test_1_kings_8_does_not_repeat_the_end_of_chapter_7(self) -> None:
+        verse = self.verse(self.engine.collate_and_adjudicate("greek", "1-kings", 8), 1)
+        self.assertTrue(verse["critical_text"].startswith("Καὶ ἐγένετο"))
+        self.assertFalse(any("ὅλον τὸν οἶκον αὐτοῦ" in t for t in verse["witness_readings"].values()))
+        previous = self.verse(self.engine.collate_and_adjudicate("greek", "1-kings", 7), 50)
+        self.assertIn("ὅλον τὸν οἶκον αὐτοῦ", previous["critical_text"])
+
+    def test_2_kings_14_does_not_borrow_joash_from_previous_chapter(self) -> None:
+        verse = self.verse(self.engine.collate_and_adjudicate("greek", "2-kings", 14), 29)
+        self.assertNotIn("13:13", verse["witness_refs"].values())
+        self.assertFalse(any("Ἰωὰς" in text for text in verse["witness_readings"].values()))
+        # Keep the actual disagreement between the two editions visible;
+        # the missing OCR verse is not an omission vote against the CSV.
+        self.assertIn("Ἀμεσσείου", verse["critical_text"])
+        self.assertTrue(any("Ζαχαρίας" in v["reading"]
+                            for a in verse["apparatus"] for v in a["variants"]))
+
     def test_normal_base_word_is_not_a_suffix_echo(self) -> None:
         verse = self.verse(self.engine.collate_and_adjudicate("greek", "genesis", 10), 32)
         self.assertIn("κατὰ τὰ ἔθνη", verse["critical_text"])
@@ -941,6 +1098,27 @@ class TestRealCorpus(unittest.TestCase):
         jos = self.engine.collate_and_adjudicate("greek", "joshua", 18)
         self.assertIn("πόλεις τρεῖς καὶ δέκα", self.verse(jos, 28)["critical_text"])
 
+    def test_rahlfs_check_repairs_reach_the_text(self) -> None:
+        # docs/RAHLFS-CHECK-2026-11-17.md: keying slips of the transcription, Rahlfs-patched OCR words and
+        # Swete's different verse divisions no longer reach the text.
+        text = lambda book, ch, v: self.verse(self.engine.collate_and_adjudicate("greek", book, ch), v)["critical_text"]  # noqa: E731
+        self.assertIn("Σαμουὴλ", text("1-samuel", 3, 20))
+        self.assertIn("φυλάξεις φυλακὴν θεοῦ σου", text("1-kings", 2, 3))
+        self.assertIn("τὸν βασιλέα", text("1-kings", 1, 51))
+        prov26, prov27 = text("proverbs", 31, 26), text("proverbs", 31, 27)
+        self.assertNotIn("στόμα", prov26, "Brenton's 31:27 is not printed twice")
+        self.assertIn("σοφοῖς νομοθέσμως", prov27, "and 31:27 is Swete's wording")
+        self.assertTrue(text("judges", 2, 14).rstrip(".").endswith("ἐξεπορεύοντο"))
+        self.assertIn("Τί ὄψεσθε", text("song-of-songs", 7, 1))
+        self.assertNotIn("Κύριος", text("sirach", 1, 8))
+        self.assertNotIn("λέγων", text("numbers", 17, 1))
+        dan = self.engine.collate_and_adjudicate("greek", "daniel", 3)
+        self.assertIn("θάλασσαι", self.verse(dan, 77)["critical_text"])
+        self.assertIn("πηγαί", self.verse(dan, 78)["critical_text"])
+        self.assertIn("Ἰεροσολύμων", text("2-maccabees", 11, 5), "two digitisations of Swete agree on the breathing")
+        self.assertIn("Ἰσραὴλ ἀγγέλους", text("judges", 11, 19))
+        self.assertTrue(text("lamentations", 1, 1).startswith("Καὶ ἐγένετο"), "the whole prologue or none")
+
     def test_first1k_reads_swetes_sirach_and_joins_line_breaks(self) -> None:
         from studio.catalog import BOOKS_BY_SLUG
         from studio.parsers import _parse_first1k_tei, _swete_tei_file
@@ -986,6 +1164,83 @@ class TestRealCorpus(unittest.TestCase):
         home = self.engine.get_edition_home_summary("greek")
         self.assertEqual(home["edition_title"], "Saints Greek Critical Text")
         self.assertGreaterEqual(home["saved_chapter_count"], 1)
+
+    def test_hebrew_special_letters_deuteronomy_6_4_and_leviticus_11_42(self) -> None:
+        deu6 = self.engine.collate_and_adjudicate("hebrew", "deuteronomy", 6)
+        v4 = self.verse(deu6, 4)
+        self.assertNotIn("'", v4["witness_readings"]["WLC (L)"])
+        self.assertIn(nfc("שְׁמַ֖ע"), v4["witness_readings"]["WLC (L)"])
+        self.assertEqual(v4["apparatus"], [])
+        lev11 = self.engine.collate_and_adjudicate("hebrew", "leviticus", 11)
+        v42 = self.verse(lev11, 42)
+        self.assertNotIn("'", v42["witness_readings"]["WLC (L)"])
+        self.assertEqual(v42["apparatus"], [])
+
+    def test_latin_restored_verses_and_editorial_cleanup(self) -> None:
+        jhn6 = self.engine.collate_and_adjudicate("latin", "john", 6)
+        v51 = self.verse(jhn6, 51)
+        self.assertIn("Ego sum panis vivus", v51["critical_text"])
+        self.assertIn("Si quis manducaverit", v51["critical_text"])
+
+        mat11 = self.engine.collate_and_adjudicate("latin", "matthew", 11)
+        self.assertIn("Joannes autem", self.verse(mat11, 2)["critical_text"])
+        self.assertIn("Tu es, qui venturus es", self.verse(mat11, 3)["critical_text"])
+
+        num6 = self.engine.collate_and_adjudicate("latin", "numbers", 6)
+        v23 = self.verse(num6, 23)["critical_text"]
+        self.assertTrue(v23.startswith("Loquere Aaron"), v23)
+        self.assertIn("Invocabuntque nomen meum", v23)
+
+        exo36 = self.engine.collate_and_adjudicate("latin", "exodus", 36)
+        v10 = self.verse(exo36, 10)
+        self.assertIn("Clem1598-USFX", v10["witness_readings"])
+        self.assertEqual(v10["witness_refs"].get("Clem1598-USFX"), "39:3")
+
+        sng1 = self.engine.collate_and_adjudicate("latin", "song-of-songs", 1)
+        self.assertTrue(self.verse(sng1, 2)["critical_text"].startswith("Osculetur me"))
+
+        jol4_col = self.engine.build_collation("latin", "joel", 4)
+        self.assertEqual(jol4_col["base_siglum"], "Clem1598-USFX")
+        jol4 = self.engine.collate_and_adjudicate("latin", "joel", 4)
+        self.assertFalse(self.verse(jol4, 21)["critical_text"].endswith("]"))
+
+        gen25 = self.engine.collate_and_adjudicate("latin", "genesis", 25)
+        self.assertIn("filii Dodan fuerunt", self.verse(gen25, 3)["critical_text"])
+        gen44 = self.engine.collate_and_adjudicate("latin", "genesis", 44)
+        self.assertIn("(necdum enim de loco abierant)", self.verse(gen44, 14)["critical_text"])
+
+    def test_greek_zephaniah_3_psalms_phantoms_and_orthographic_repairs(self) -> None:
+        zep3 = self.engine.collate_and_adjudicate("greek", "zephaniah", 3)
+        self.assertIn("ἐπιφανὴς", self.verse(zep3, 1)["critical_text"])
+        self.assertNotIn("ἐπιφανὴς", self.verse(zep3, 2)["critical_text"])
+
+        ps137 = self.engine.build_collation("greek", "psalms", 137)
+        self.assertNotIn(9, [cv.verse for cv in ps137["collated"]])
+        ps112 = self.engine.build_collation("greek", "psalms", 112)
+        self.assertNotIn(10, [cv.verse for cv in ps112["collated"]])
+
+        jos6 = self.engine.collate_and_adjudicate("greek", "joshua", 6)
+        self.assertNotIn("ἐστὶν ἐστὶν", self.verse(jos6, 17)["critical_text"])
+
+        sam14 = self.engine.collate_and_adjudicate("greek", "1-samuel", 14)
+        self.assertIn("ἐπάταξεν τὸν Ἀμαλήκ", self.verse(sam14, 48)["critical_text"])
+
+        kgs9 = self.engine.collate_and_adjudicate("greek", "2-kings", 9)
+        self.assertNotIn("ἐκει ", self.verse(kgs9, 2)["critical_text"])
+
+        mac16 = self.engine.collate_and_adjudicate("greek", "1-maccabees", 16)
+        self.assertIn("εἰς τὴν Ἰουδαίαν", self.verse(mac16, 10)["critical_text"])
+
+        mrk7 = self.engine.collate_and_adjudicate("greek", "mark", 7)
+        self.assertIn("Τύρου καὶ Σιδῶνος.", self.verse(mrk7, 24)["critical_text"])
+        mrk8 = self.engine.collate_and_adjudicate("greek", "mark", 8)
+        self.assertIn("Πῶς οὔπω συνίετε;", self.verse(mrk8, 21)["critical_text"])
+        luk24 = self.engine.collate_and_adjudicate("greek", "luke", 24)
+        self.assertEqual(self.verse(luk24, 3)["critical_text"], "εἰσελθοῦσαι δὲ οὐχ εὗρον τὸ σῶμα τοῦ Κυρίου Ἰησοῦ.")
+        self.assertIn("τὰς γραφάς, καὶ εἶπεν", self.verse(luk24, 45)["critical_text"])
+        luk2 = self.engine.collate_and_adjudicate("greek", "luke", 2)
+        self.assertIn("(αὕτη", self.verse(luk2, 36)["critical_text"])
+        self.assertIn("τεσσάρων,)", self.verse(luk2, 37)["critical_text"])
 
 
 class TestOpenAIReview(unittest.TestCase):

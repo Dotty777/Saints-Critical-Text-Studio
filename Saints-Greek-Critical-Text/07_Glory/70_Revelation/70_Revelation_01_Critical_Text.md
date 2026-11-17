@@ -1,6 +1,6 @@
 # Revelation 01 — Saints Greek Critical Text
 
-**Division:** `07_Glory` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T11:48:03Z`
+**Division:** `07_Glory` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T15:08:36Z`
 
 **Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Numbering anchor for this chapter: `SBLGNT`. Spelling and punctuation follow `SBLGNT` where it attests the adopted reading.
 
@@ -318,7 +318,7 @@
 - *Disregarded Surface Variant:* kept `ἀδελφὸς` over `αδελφοσ` (א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ὑμῶν` over `υμων` (א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `καὶ` over `και` (א (01)) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `συνκοινωνὸς` over `συγκοινωνὸς` (SBLGNT, SRGNT) — *Spelling variant pooled before the vote with the reading 'συνκοινωνὸς' (same word, different spelling); whether that reading was adopted is shown in the apparatus*
+- *Disregarded Surface Variant:* kept `συνκοινωνὸς` over `συνκοινωνοσ`, `συγκοινωνὸς` (SBLGNT, SRGNT, א (01)) — *Spelling variant pooled before the vote with the reading 'συνκοινωνὸς' (same word, different spelling); whether that reading was adopted is shown in the apparatus*
 - *Disregarded Surface Variant:* kept `ἐν` over `εν` (א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `τῇ` over `τη` (א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `θλίψει` over `θλιψι` (א (01)) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
@@ -553,7 +553,7 @@
 - *Disregarded Surface Variant:* kept `αὐτοῦ` over `αυτου` (א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `νεκρός·` over `νεκροσ` (א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `καὶ` over `και`, `Καὶ` (SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `ἐπέθηκε` over `ἐπέθηκε` (TR (KJTR)) — *Spelling variant pooled before the vote with the reading 'ἐπέθηκε' (same word, different spelling); whether that reading was adopted is shown in the apparatus*
+- *Disregarded Surface Variant:* kept `ἐπέθηκε` over `επεθηκεν` (א (01)) — *Spelling variant pooled before the vote with the reading 'ἐπέθηκε' (same word, different spelling); whether that reading was adopted is shown in the apparatus*
 - *Disregarded Surface Variant:* kept `τὴν` over `την` (א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `δεξιὰν` over `δεξιαν` (א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `αὐτοῦ` over `αυτου` (א (01)) — *Accentuation / capitalisation / breathing convention*

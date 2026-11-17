@@ -1,0 +1,330 @@
+{
+  "edition": "Saints Latin Critical Text",
+  "language": "latin",
+  "division": "04_Providence",
+  "book_slug": "isaiah",
+  "book_title": "Isaiah",
+  "usfm_code": "ISA",
+  "chapter": 52,
+  "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+  "updated_at": "2026-11-17T15:11:13Z",
+  "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
+  "versification_anchor": "Clem-Saints",
+  "orthographic_base": "Clem1598-USFX",
+  "versification_notes": [],
+  "admitted_witnesses": [
+    {
+      "siglum": "Clem1598-USFX",
+      "title": "Sixto-Clementine Vulgate (1598 Official Edition, USFX)",
+      "tier": 1,
+      "weight": 0.88,
+      "license": "Public Domain"
+    },
+    {
+      "siglum": "Clem-Saints",
+      "title": "Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering)",
+      "tier": 1,
+      "weight": 0.86,
+      "license": "Public Domain"
+    }
+  ],
+  "verses": [
+    {
+      "id": 83633,
+      "verse": 1,
+      "critical_text": "Consurge, consurge, induere fortitudine tua, Sion! induere vestimentis gloriæ tuæ, Jerusalem, civitas Sancti, quia non adjiciet ultra ut pertranseat per te incircumcisus et immundus.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Consurge, consurge, induere fortitudine tua, Sion! induere vestimentis gloriæ tuæ, Jerusalem, civitas Sancti, quia non adjiciet ultra ut pertranseat per te incircumcisus et immundus.",
+        "Clem-Saints": "Consurge , consurge, induere fortitudine tua, Sion! induere vestimentis gloriæ tuæ, Jerusalem, civitas Sancti, quia non adjiciet ultra ut pertranseat per te incircumcisus et immundus."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [
+        {
+          "slot_index": 0,
+          "kept_form": "Consurge,",
+          "disregarded_forms": [
+            "Consurge"
+          ],
+          "witnesses": [
+            "Clem-Saints"
+          ],
+          "reason": "Punctuation / spacing difference only"
+        }
+      ],
+      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Punctuation / spacing difference only).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 83634,
+      "verse": 2,
+      "critical_text": "Excutere de pulvere, consurge; sede, Jerusalem! solve vincula colli tui, captiva filia Sion.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Excutere de pulvere, consurge; sede, Jerusalem! solve vincula colli tui, captiva filia Sion.",
+        "Clem-Saints": "Excutere de pulvere, consurge; sede, Jerusalem! solve vincula colli tui, captiva filia Sion."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 83635,
+      "verse": 3,
+      "critical_text": "Quia hæc dicit Dominus: Gratis venundati estis, et sine argento redimemini.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Quia hæc dicit Dominus: Gratis venundati estis, et sine argento redimemini.",
+        "Clem-Saints": "Quia hæc dicit Dominus: Gratis venundati estis, et sine argento redimemini."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 83636,
+      "verse": 4,
+      "critical_text": "Quia hæc dicit Dominus Deus: In Ægyptum descendit populus meus in principio, ut colonus esset ibi, et Assur absque ulla causa calumniatus est eum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Quia hæc dicit Dominus Deus: In Ægyptum descendit populus meus in principio, ut colonus esset ibi, et Assur absque ulla causa calumniatus est eum.",
+        "Clem-Saints": "Quia hæc dicit Dominus Deus: In Ægyptum descendit populus meus in principio, ut colonus esset ibi, et Assur absque ulla causa calumniatus est eum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 83637,
+      "verse": 5,
+      "critical_text": "Et nunc quid mihi est hic, dicit Dominus, quoniam ablatus est populus meus gratis? Dominatores ejus inique agunt, dicit Dominus, et jugiter tota die nomen meum blasphematur.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et nunc quid mihi est hic, dicit Dominus, quoniam ablatus est populus meus gratis? Dominatores ejus inique agunt, dicit Dominus, et jugiter tota die nomen meum blasphematur.",
+        "Clem-Saints": "Et nunc quid mihi est hic, dicit Dominus, quoniam ablatus est populus meus gratis? Dominatores ejus inique agunt, dicit Dominus, et jugiter tota die nomen meum blasphematur."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 83638,
+      "verse": 6,
+      "critical_text": "Propter hoc sciet populus meus nomen meum in die illa: quia ego ipse qui loquebar, ecce adsum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Propter hoc sciet populus meus nomen meum in die illa: quia ego ipse qui loquebar, ecce adsum.",
+        "Clem-Saints": "Propter hoc sciet populus meus nomen meum in die illa: quia ego ipse qui loquebar, ecce adsum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 83639,
+      "verse": 7,
+      "critical_text": "Quam pulchri super montes pedes annuntiantis et prædicantis pacem; annuntiantis bonum, prædicantis salutem, dicentis Sion: Regnabit Deus tuus!",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Quam pulchri super montes pedes annuntiantis et prædicantis pacem; annuntiantis bonum, prædicantis salutem, dicentis Sion: Regnabit Deus tuus!",
+        "Clem-Saints": "Quam pulchri super montes pedes annuntiantis et prædicantis pacem; annuntiantis bonum, prædicantis salutem, dicentis Sion: Regnabit Deus tuus!"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 83640,
+      "verse": 8,
+      "critical_text": "Vox speculatorum tuorum: levaverunt vocem, simul laudabunt, quia oculo ad oculum videbunt cum converterit Dominus Sion.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Vox speculatorum tuorum: levaverunt vocem, simul laudabunt, quia oculo ad oculum videbunt cum converterit Dominus Sion.",
+        "Clem-Saints": "Vox speculatorum tuorum: levaverunt vocem, simul laudabunt, quia oculo ad oculum videbunt cum converterit Dominus Sion."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 83641,
+      "verse": 9,
+      "critical_text": "Gaudete, et laudate simul, deserta Jerusalem, quia consolatus est Dominus populum suum; redemit Jerusalem.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Gaudete, et laudate simul, deserta Jerusalem, quia consolatus est Dominus populum suum; redemit Jerusalem.",
+        "Clem-Saints": "Gaudete, et laudate simul, deserta Jerusalem, quia consolatus est Dominus populum suum; redemit Jerusalem."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 83642,
+      "verse": 10,
+      "critical_text": "Paravit Dominus brachium sanctum suum in oculis omnium gentium; et videbunt omnes fines terræ salutare Dei nostri.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Paravit Dominus brachium sanctum suum in oculis omnium gentium; et videbunt omnes fines terræ salutare Dei nostri.",
+        "Clem-Saints": "Paravit Dominus brachium sanctum suum in oculis omnium gentium; et videbunt omnes fines terræ salutare Dei nostri."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 83643,
+      "verse": 11,
+      "critical_text": "Recedite, recedite; exite inde, pollutum nolite tangere; exite de medio ejus; mundamini, qui fertis vasa Domini.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Recedite, recedite; exite inde, pollutum nolite tangere; exite de medio ejus; mundamini, qui fertis vasa Domini.",
+        "Clem-Saints": "Recedite, recedite; exite inde, pollutum nolite tangere; exite de medio ejus; mundamini, qui fertis vasa Domini."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 83644,
+      "verse": 12,
+      "critical_text": "Quoniam non in tumultu exibitis, nec in fuga properabitis; præcedet enim vos Dominus, et congregabit vos Deus Israël.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Quoniam non in tumultu exibitis, nec in fuga properabitis; præcedet enim vos Dominus, et congregabit vos Deus Israël.",
+        "Clem-Saints": "Quoniam non in tumultu exibitis, nec in fuga properabitis; præcedet enim vos Dominus, et congregabit vos Deus Israël."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 83645,
+      "verse": 13,
+      "critical_text": "Ecce intelliget servus meus, exaltabitur et elevabitur, et sublimis erit valde.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Ecce intelliget servus meus, exaltabitur et elevabitur, et sublimis erit valde.",
+        "Clem-Saints": "Ecce intelliget servus meus, exaltabitur et elevabitur, et sublimis erit valde."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 83646,
+      "verse": 14,
+      "critical_text": "Sicut obstupuerunt super te multi, sic inglorius erit inter viros aspectus ejus, et forma ejus inter filios hominum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Sicut obstupuerunt super te multi, sic inglorius erit inter viros aspectus ejus, et forma ejus inter filios hominum.",
+        "Clem-Saints": "Sicut obstupuerunt super te multi, sic inglorius erit inter viros aspectus ejus, et forma ejus inter filios hominum."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 83647,
+      "verse": 15,
+      "critical_text": "Iste asperget gentes multas; super ipsum continebunt reges os suum: quia quibus non est narratum de eo viderunt, et qui non audierunt contemplati sunt.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Iste asperget gentes multas; super ipsum continebunt reges os suum: quia quibus non est narratum de eo viderunt, et qui non audierunt contemplati sunt.",
+        "Clem-Saints": "Iste asperget gentes multas; super ipsum continebunt reges os suum: quia quibus non est narratum de eo viderunt, et qui non audierunt contemplati sunt."
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    }
+  ]
+}

@@ -533,6 +533,13 @@ def classify_forms(raw_forms: Iterable[str], keys: Dict[str, str], language: str
         if len(joined) == 1:
             # Same letters, different word division (Greek OCR "αὖ. τοὺς" for αὐτοὺς; Hebrew פַּת בַּג / פַּתְבַּג)
             return True, "Word division differs (same letters written as one word or two)"
+        if language == "greek" and words_per_form == {1, 2}:
+            one_w = {k for k in form_keys if " " not in k}
+            two_w = [k.split() for k in form_keys if len(k.split()) == 2]
+            if two_w and all(_movable_nu_stem(re.sub(r"ν$", "", a)) for a, _b in two_w):
+                expanded = {re.sub(r"ν$", "", a) + mid + b for a, b in two_w for mid in ("", "ν")}
+                if one_w <= expanded and len({(re.sub(r"ν$", "", a), b) for a, b in two_w}) == 1:
+                    return True, "Word division differs with movable ν (e.g. ἐπάταξεντὸν / ἐπάταξε τὸν)"
         return False, ""
     if language == "greek":
         reason = _greek_ortho_variant(form_keys)
@@ -981,10 +988,22 @@ def align_versification(
     notes: List[str] = []
     used: Set[Tuple[int, int]] = set()
     # Formulaic verses can resemble a different chapter more than a damaged
-    # same-numbered transcription does. A near-exact match to the neighbour's
+    # same-numbered transcription does. A strong, better match to the neighbour's
     # own anchor verse protects it from being borrowed here (Josh 19:16/18:28).
+    # Editions can differ even at the correct location: 2 Kgs 13:13 has 0.8
+    # overlap with its anchor, versus 0.615 with 14:29. Requiring 0.9 steals it.
     own_scores = {ck: verse_similarity(txt, (neighbour_reference or {}).get(ck, ""), language)
                   for ck, txt in candidates.items() if ck[0] != chapter}
+    cross_nb_scores: Dict[Tuple[int, int], float] = {}
+    if neighbour_reference:
+        same_ch_v = [v for c, v in candidates if c == chapter and candidates[(c, v)]]
+        edge_v = ({min(same_ch_v), max(same_ch_v)} if same_ch_v else set())
+        for v_edge in edge_v:
+            txt_edge = candidates[(chapter, v_edge)]
+            cross_nb_scores[(chapter, v_edge)] = max(
+                (verse_similarity(txt_edge, nb_txt, language) for nb_txt in neighbour_reference.values() if nb_txt),
+                default=0.0,
+            )
     protected: Set[Tuple[int, int]] = set()
 
     pairs: List[Tuple[float, int, int, Tuple[int, int]]] = []
@@ -996,7 +1015,10 @@ def align_versification(
                 continue
             same = ck == (chapter, v)
             s = verse_similarity(ref_txt, txt, language)
-            if own_scores.get(ck, 0.0) >= 0.9 and own_scores[ck] > s + SAME_NUMBER_BONUS:
+            if own_scores.get(ck, 0.0) >= 0.8 and own_scores[ck] > s + SAME_NUMBER_BONUS:
+                protected.add(ck)
+                continue
+            if cross_nb_scores.get(ck, 0.0) >= 0.85 and s < 0.5 and cross_nb_scores[ck] > s + SAME_NUMBER_BONUS:
                 protected.add(ck)
                 continue
             if (same and s >= same_number_floor) or s >= REMAP_MIN:
@@ -1012,7 +1034,7 @@ def align_versification(
             moved[v] = f"{ck[0]}:{ck[1]}"
     # Protected neighbours must not re-enter through leftover/folding repairs.
     candidates = {ck: txt for ck, txt in candidates.items() if ck not in protected or ck in used}
-    notes.extend(f"{c}:{v} kept in its own chapter (near-exact match to its own reference verse)"
+    notes.extend(f"{c}:{v} kept in its own chapter (stronger match to its own reference verse)"
                  for c, v in sorted(protected - used))
 
     # A witness verse left without a partner whose words the reference prints inside the verse its
@@ -1074,9 +1096,12 @@ def align_versification(
                     best_u = (gain, u)
         if best_u:
             u = best_u[1]
-            before = verse_similarity(reference[u], f"{txt} {mapped[u]}", language)
-            after = verse_similarity(reference[u], f"{mapped[u]} {txt}", language)
-            mapped[u] = f"{txt} {mapped[u]}" if before >= after else f"{mapped[u]} {txt}"
+            rk_seq = [k for k in (canonical_compare_key(w, language) for w in reference[u].split()) if k]
+            b_seq = [k for k in (canonical_compare_key(w, language) for w in f"{txt} {mapped[u]}".split()) if k]
+            a_seq = [k for k in (canonical_compare_key(w, language) for w in f"{mapped[u]} {txt}".split()) if k]
+            before = difflib.SequenceMatcher(a=rk_seq, b=b_seq, autojunk=False).ratio()
+            after = difflib.SequenceMatcher(a=rk_seq, b=a_seq, autojunk=False).ratio()
+            mapped[u] = f"{txt} {mapped[u]}" if before > after else f"{mapped[u]} {txt}"
             used.add(ck)
             target_of[ck] = u
             notes.append(f"{ck[0]}:{ck[1]} folded into verse {u} (the reference prints these words there)")

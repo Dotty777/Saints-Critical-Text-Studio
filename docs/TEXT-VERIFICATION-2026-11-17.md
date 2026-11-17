@@ -26,7 +26,9 @@ The existing Greek Matthew 1 chapter was regenerated locally with the Textual An
 
 The Studio has a saved OpenAI API key, and the focused request used it. The request returned HTTP 429 (rate limit or API quota reached), so no API model judgment was received. [The request record](OPENAI-FOCUSED-REVIEWS-2026-11-17.json) explicitly marks the Matthew 1:18 units as not reviewed. It must not be counted as an independent model endorsement.
 
-## Broader audit remains unfinished
+## Broader audit continuation
+
+**Later continuation:** the user authorized direct local review of the remaining corpus without the API. See [Direct local corpus review](DIRECT-CORPUS-REVIEW-2026-11-17.md) for the completed corpus pass, confirmed corrections, saved review notes, and unresolved source questions. The following notes describe the earlier stopping point and are retained as history.
 
 The user narrowed this task to finishing Matthew while Claude continues working in the shared repository. No further corpus-wide verification is being claimed. Broader edits already made remain in the shared working tree for continued review; they were not rolled back over Claude’s concurrent work.
 

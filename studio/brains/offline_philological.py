@@ -26,6 +26,7 @@ from typing import Any, Dict, List, Optional, Tuple
 
 from ..collator import (
     IOTA_SUBSCRIPT_NOTE,
+    NOMINA_SACRA_STEMS,
     CollatedVerse,
     VariationSlot,
     canonical_compare_key,
@@ -39,7 +40,7 @@ from ..collator import (
     strip_punct,
     tokenize_for_alignment,
 )
-from ..catalog import stream_of
+from ..catalog import independent_digitisations, stream_of
 from ..lexicon import edit_distance
 from ..parsers import DOUBTFUL_CLOSE, DOUBTFUL_OPEN
 from .base import (
@@ -70,9 +71,15 @@ def _inner_capital(raw: str) -> bool:
 
 def _shape_key(raw: str) -> str:
     """A form's letters, accents and breathings, ignoring capitalisation, punctuation and the
-    positional grave/acute alternation."""
-    s = unicodedata.normalize("NFD", strip_punct(raw).lower()).replace("\u0300", "\u0301")
-    return unicodedata.normalize("NFC", s).replace("ς", "σ")
+    positional grave/acute alternation on a single-accented oxytonic word's final vowel."""
+    parts: List[str] = []
+    for tok in raw.split():
+        nfd = unicodedata.normalize("NFD", strip_punct(tok).lower())
+        acc_pos = [i for i, c in enumerate(nfd) if c in ("\u0300", "\u0301", "\u0342")]
+        if len(acc_pos) == 1 and nfd[acc_pos[0]] == "\u0300" and not any(c in "αεηιουω" for c in nfd[acc_pos[0] + 1:]):
+            nfd = nfd[:acc_pos[0]] + "\u0301" + nfd[acc_pos[0] + 1:]
+        parts.append(unicodedata.normalize("NFC", nfd).replace("ς", "σ"))
+    return " ".join(parts)
 
 # Explicit restrictive licences: always quarantine.
 RESTRICTED_LICENSE_PATTERNS = [
@@ -161,7 +168,7 @@ _ENCLITIC_PRONOUNS = {"σου", "μου", "σοι", "μοι", "με", "σε", "�
 _CLAUSE_INITIAL = {
     "και", "η", "ο", "οι", "αι", "το", "τα", "τον", "την", "του", "τησ", "τω", "τη", "των", "τοισ", "ταισ",
     "τουσ", "τασ", "αλλα", "αλλ", "ουτε", "μητε", "ινα", "οτι", "ωσ", "ει", "εαν", "ουδε", "μηδε", "πωσ", "τισ",
-    "τι", "ιδου", "ιδε", "ουχι", "ουκ", "ου", "μη", "ποτε", "που", "οταν", "καθωσ", "ωστε", "διο", "διοτι",
+    "τι", "ιδου", "ιδε", "ουχι", "ουκ", "ου", "μη", "ποτε", "που", "οταν", "καθωσ", "ωστε", "διο", "διοτι", "αμην",
     "et", "sed", "aut", "vel", "ut", "quia", "si", "nec", "neque", "atque", "ac", "quod", "cum", "ecce", "quomodo",
 }
 
@@ -307,6 +314,14 @@ def _greek_accent_defect(clean: str) -> str:
             return "Grave accent not on the final syllable (OCR defect)"
     if accented[0] < n_syll - 3:
         return "Accent before the antepenult (OCR defect)"
+    if n_syll >= 2 and accented[0] == n_syll - 2:
+        pa, pb = nuclei[-2]
+        ua, ub = nuclei[-1]
+        if _CIRC in (set(segs[pa][1]) | set(segs[pb][1])):
+            u_str = letters[ua] if ua == ub else letters[ua] + letters[ub]
+            u_marks = set(segs[ua][1]) | set(segs[ub][1])
+            if u_str in ("η", "ω", "ου", "ει", "υι", "ηυ", "ωυ") or _YPOG in u_marks:
+                return "Circumflex on penult before a naturally long ultima (OCR defect)"
     return ""
 
 
@@ -863,7 +878,7 @@ def _latin_u_to_v(word: str) -> str:
     return "".join(out)
 
 
-def _latin_base_spelling(chosen: str, cv: CollatedVerse) -> str:
+def _latin_base_spelling(chosen: str, cv: CollatedVerse, base_raw: str = "") -> str:
     """Re-spell an adopted non-base (Amiatinus) reading in the base edition's orthography, word by
     word: the base's own spelling of the same word in this verse (with its capitalisation when it
     is a name, i.e. capitalised away from a sentence start), else consonantal u as v. The reading
@@ -876,17 +891,25 @@ def _latin_base_spelling(chosen: str, cv: CollatedVerse) -> str:
         return [k, "o:" + ortho, "b:" + ortho.replace("b", "u")]  # exact, spelling, spelling with b/u
 
     base_words: Dict[str, Tuple[str, bool]] = {}
+    name_stems: List[str] = []
     toks = cv.witness_texts.get(cv.base_siglum, "").split()
     for i, t in enumerate(toks):
         w = strip_punct(t)
         if not w:
             continue
         sentence_start = i == 0 or bool(re.search(r"[.;:?!]$", toks[i - 1]))
+        is_nm = w[:1].isupper() and not sentence_start
+        if is_nm:
+            nk = _latin_ortho_key(canonical_compare_key(w, "latin"))
+            if len(nk) >= 3:
+                name_stems.append(nk)
         for key in lookup_keys(w):
-            if key not in base_words or (w[:1].isupper() and not sentence_start):
-                base_words[key] = (w, w[:1].isupper() and not sentence_start)
+            if key not in base_words or is_nm:
+                base_words[key] = (w, is_nm)
+    chosen_toks = chosen.split()
+    base_slot_toks = base_raw.split() if base_raw else []
     out = []
-    for tok in chosen.split():
+    for idx_w, tok in enumerate(chosen_toks):
         m = re.match(r"^(\W*)(\w+)(\W*)$", tok)
         if not m:
             out.append(tok)
@@ -901,6 +924,23 @@ def _latin_base_spelling(chosen: str, cv: CollatedVerse) -> str:
                 word = capitalize_first(word)
         else:
             word = _latin_u_to_v(core)
+            if core[:1].islower():
+                ck = _latin_ortho_key(canonical_compare_key(core, "latin"))
+                near_name = len(ck) >= 3 and any(
+                    nk[0] == ck[0] and (
+                        edit_distance(ck, nk, limit=3) <= (1 if min(len(ck), len(nk)) <= 4 else 2)
+                        or (min(len(ck), len(nk)) >= 5 and ck[:5] == nk[:5])
+                    )
+                    for nk in name_stems
+                )
+                if not near_name and len(base_slot_toks) == len(chosen_toks) and idx_w < len(base_slot_toks):
+                    bw = strip_punct(base_slot_toks[idx_w])
+                    bk = _latin_ortho_key(canonical_compare_key(bw, "latin")) if bw else ""
+                    if bw[:1].isupper() and bk and ck and bk[0] == ck[0] and edit_distance(ck, bk, limit=3) <= 2:
+                        if any(base_words.get(k, ("", False))[1] for k in lookup_keys(bw)):
+                            near_name = True
+                if near_name:
+                    word = capitalize_first(word)
         out.append(lead + word + trail)
     return " ".join(out)
 
@@ -1243,7 +1283,9 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
                 score -= max((_greek_token_defect_penalty(w)[0] for w in sample.split()), default=0.0)
                 lex_ = cv.lexicon
                 base_divides = (getattr(cv, "testament", "") != "NT"
-                                and any(cv.base_siglum in slot.raw_forms[f] for f in forms))
+                                and any(cv.base_siglum in slot.raw_forms[f]
+                                        and all(_greek_token_defect_penalty(w)[0] == 0 for w in f.split())
+                                        for f in forms))
                 if lex_ is not None and len(sample.split()) > 1 and not base_divides:
                     joined = canonical_compare_key(sample.replace(" ", ""), language)
                     parts = [canonical_compare_key(w, language) for w in sample.split()]
@@ -1257,6 +1299,10 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
 
         best_shape = max(support, key=lambda sh: (shape_score(sh), sh))
         forms = raw_by_shape[best_shape]
+        if language == "greek":
+            defect_free = [f for f in forms if all(_greek_token_defect_penalty(w)[0] == 0 for w in f.split())]
+            if defect_free:
+                forms = defect_free
         sane = [f for f in forms if not _inner_capital(f)]  # ἸάΦεθ: OCR capital inside a word
         if sane:
             forms = sane
@@ -1271,6 +1317,16 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
                 # Same letters, the base only had wrong accents/breathings: move the corrected marks
                 # onto the base token, keeping its capitalisation and punctuation.
                 chosen = _transplant_marks(_fix_inner_caps(base_raw), chosen)
+                if (language == "greek" and getattr(cv, "testament", "") == "OT"
+                        and base_raw.endswith(",") and chosen.endswith(".")
+                        and edit_distance(canonical_compare_key(base_raw, "greek"), canonical_compare_key(chosen, "greek"), limit=3) <= 2):
+                    chosen = chosen[:-1] + ","
+            elif (language == "greek" and base_raw and len(base_raw.split()) == 1 and len(chosen.split()) == 2
+                    and _greek_token_defect_penalty(base_raw)[0] > 0):
+                w1, w2 = chosen.split()
+                k1, k2 = canonical_compare_key(w1, "greek"), canonical_compare_key(w2, "greek")
+                if not k1.endswith("ν") and k1 + "ν" + k2 == canonical_compare_key(base_raw, "greek"):
+                    chosen = f"{w1}ν {w2}"  # preserve base edition's movable ν when ungluing (1 Sam 14:48 ἐπάταξεν τὸν)
             # Keep the base edition's capitalisation convention (Swete capitalises direct speech, the
             # Clementine names) even when its spelling lost; for a multi-word reading only at the start
             # of the verse, since the base's capital may belong to a name the reading does not contain.
@@ -1278,6 +1334,8 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
                     and (len(chosen.split()) == 1 or is_start)):
                 chosen = capitalize_first(chosen)
 
+        if language == "greek":
+            chosen = self._transliterate_token(chosen, cv)
         lex = cv.lexicon
         if language == "greek" and lex is not None and _has_marks(chosen) and not chosen.isupper() and " " not in chosen:
             # A rare accent/breathing form beside a common one with the same letters is an OCR slip
@@ -1296,7 +1354,18 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
                 # editions (an enclitic accent the editions agree on is context, not OCR).
                 ch_support = support.get(_shape_key(chosen), 0.0)
                 bt_support = support.get(_shape_key(better), self._fam(slot.raw_forms.get(better, []), cv))
-                if ch_support <= bt_support + ORTHOGRAPHIC_BASE_TIEBREAK or defective:
+                # A breathing that two independent digitisations of the edition print with exactly the same
+                # marks (the keyed Swete transcription and the Swete OCR: Ἰεροσολύμων in Maccabees, αὐτὴ ἡ
+                # ὁλοκαύτωσις) is the edition's own, not an OCR slip. Accents and iota subscripts are not
+                # protected: the two share some misaccents (Κύριου, Amos 8:11).
+                exact = unicodedata.normalize("NFC", strip_punct(chosen)).lower()
+                same_marks = [s for f, sigs in slot.raw_forms.items() if f != "om."
+                              and unicodedata.normalize("NFC", strip_punct(f)).lower() == exact for s in sigs]
+                breathing = lambda f: tuple(m for m in _breathing_and_subscript(f) if m[1] != _YPOG)  # noqa: E731
+                subscript = lambda f: tuple(m for m in _breathing_and_subscript(f) if m[1] == _YPOG)  # noqa: E731
+                printed = (breathing(chosen) != breathing(better) and subscript(chosen) == subscript(better)
+                           and independent_digitisations(same_marks) >= 2)
+                if (ch_support <= bt_support + ORTHOGRAPHIC_BASE_TIEBREAK and not printed) or defective:
                     n_better = lex.form_count(better)
                     accent_only = _breathing_and_subscript(chosen) == _breathing_and_subscript(better)
                     ratio = 20 if accent_only else 5
@@ -1345,15 +1414,43 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
                         w = (capitalize_first(form) if i == 0 else form) + (trail.group(0) if trail else "")
                 words.append(w)
             chosen = " ".join(words)
+        if language == "greek" and any(_greek_token_defect_penalty(w)[0] > 0 for w in chosen.split()):
+            # Repair an accent/breathing defect in any word of a single- or multi-word unit (e.g. 2 Kgs 9:2
+            # 'ὄψῃ ἐκει' where the verse itself attests 'ἐκεῖ', or a proper name attested cleanly in the lexicon).
+            verse_pool: Dict[str, List[str]] = {}
+            for txt_src in list(slot.raw_forms) + list(cv.witness_texts.values()):
+                if txt_src == "om.":
+                    continue
+                for pw in txt_src.split():
+                    pclean = strip_punct(pw)
+                    if pclean and _has_marks(pclean) and not pclean.isupper() and _greek_token_defect_penalty(pw)[0] == 0:
+                        verse_pool.setdefault(canonical_compare_key(pclean, language), []).append(pclean)
+            repaired_words = []
+            for w in chosen.split():
+                if _greek_token_defect_penalty(w)[0] > 0 and not re.search(r"[’ʼ᾽']$", w):
+                    wk = canonical_compare_key(w, language)
+                    cands_w = verse_pool.get(wk, [])
+                    donor = max(cands_w, key=lambda x: lex.form_count(x) if lex is not None else 1, default="")
+                    if not donor and lex is not None:
+                        bf = lex.best_form.get(wk, "")
+                        if bf and _greek_token_defect_penalty(bf)[0] == 0 and lex.form_count(bf) >= 2:
+                            donor = _final_sigma(bf)
+                    if donor:
+                        w = _transplant_marks(w, donor)
+                repaired_words.append(w)
+            chosen = " ".join(repaired_words)
         if not base_forms and cv.base_siglum:
             if language == "latin":
-                chosen = _latin_base_spelling(chosen, cv)
-            # The base edition's clause punctuation belongs after the adopted words too
-            # (Gen 1:16 Amiatinus "nocti" for the Clementine "nocti:").
-            trail = re.search(r"[.,;:·;!?]+[”’»]*$", base_raw)
-            if trail and not re.search(r"[.,;:·;!?][”’»]*$", chosen):
+                chosen = _latin_base_spelling(chosen, cv, base_raw=base_raw)
+            # The base edition's clause punctuation and closing parenthesis belong after the adopted words too
+            # (Gen 1:16 Amiatinus "nocti" for the Clementine "nocti:"; Gen 44:14 "abierant" for "abierat)").
+            trail = re.search(r"\)+[.,;:·;!?]*$|[.,;:·;!?]+[”’»]*$", base_raw)
+            if trail and not re.search(r"[\).,;:·;!?][”’»]*$", chosen):
                 chosen += re.sub(r"[”’»]+$", "", trail.group(0))
-        return normalize_critical_token(chosen, is_start, language)
+        return " ".join(
+            normalize_critical_token(t, is_start and i == 0, language)
+            for i, t in enumerate(chosen.split())
+        ) if " " in chosen else normalize_critical_token(chosen, is_start, language)
 
     def _display_and_adopt_forms(self, rep: str, ckey: str, cv: CollatedVerse) -> Tuple[str, str]:
         """Show a manuscript reading as the manuscript writes it, with nomina sacra and letter-numerals
@@ -1460,6 +1557,10 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
                 else:
                     return ""
             return f"Probable OCR slip in {', '.join(a_sigla)}: iota subscript lost: " + ", ".join(lost)
+        if independent_digitisations(a_sigla) >= 2:
+            # The keyed transcription and the OCR spell the word alike (Dan 3:77 θάλασσαι, Hos 14:2
+            # ἠσθένησας): the edition prints it. A lost iota subscript (above) is still repaired.
+            return ""
         aligned = len(a_raw_words) == len(a_words) and len(b_raw_words) == len(b_words)
         raw_keys = lambda words: [canonical_compare_key(strip_punct(w), "greek") for w in words]
         if aligned and raw_keys(a_raw_words) == raw_keys(b_raw_words):
@@ -1542,12 +1643,31 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
     @staticmethod
     def _transliterate_token(token: str, cv: CollatedVerse) -> str:
         """Last pass over a printed token (any path, agreed words included): the OCR's slashes and
-        '(??)' marks are removed from words ('/ὠσὶν', 'ὑμῶν./'), and Latin look-alike letters that read
-        as an attested Greek word, or are only a first letter, are written in Greek. Word counts never
-        change here, so apparatus positions stay valid."""
-        if token and ("/" in token or "(??)" in token):
+        '(??)' marks are removed from words ('/ὠσὶν', 'ὑμῶν./'), spacing breathings before bare Greek
+        capital vowels ('ʼΩὰ' → 'Ὠὰ') and non-final diaeresis+grave ('Ἀσαῒας' → 'Ἀσαΐας') are normalised,
+        and Latin look-alike letters that read as an attested Greek word, or are only a first letter,
+        are written in Greek. Word counts never change here, so apparatus positions stay valid."""
+        if not token:
+            return token
+        if "/" in token or "(??)" in token:
             token = " ".join((re.sub(r"/|\(\?\?\)", "", w) if _GREEK_CHAR.search(w) else w) for w in token.split())
-        if not token or not any(_latin_damaged(t) for t in token.split()):
+        norm_words = []
+        for w in token.split():
+            # Spacing apostrophe/koronis before a bare Greek capital vowel ('ʼΩὰ', 'ʼΙεθρὰ', 'ʼΑμαλήκ')
+            m_br = re.match(r"^([(\[⟦]*)([’'ʼ᾿‘῾`])([ΑΕΗΙΟΥΩ].*)$", unicodedata.normalize("NFD", w))
+            if m_br and _lacks_initial_breathing(m_br.group(3)):
+                br = "\u0314" if m_br.group(2) in "‘῾`" else "\u0313"
+                rest = m_br.group(3)
+                w = unicodedata.normalize("NFC", m_br.group(1) + rest[0] + br + rest[1:])
+            # Non-final diaeresis + grave ('Ἀσαῒας', 'Σαραῒα'): grave cannot stand before a later vowel
+            nfd_w = unicodedata.normalize("NFD", w)
+            if "\u0308\u0300" in nfd_w or "\u0300\u0308" in nfd_w:
+                nfd_w = re.sub("\u0308\u0300(?=.*[αεηιουωΑΕΗΙΟΥΩ])", "\u0308\u0301", nfd_w)
+                nfd_w = re.sub("\u0300\u0308(?=.*[αεηιουωΑΕΗΙΟΥΩ])", "\u0308\u0301", nfd_w)
+                w = unicodedata.normalize("NFC", nfd_w)
+            norm_words.append(w)
+        token = " ".join(norm_words)
+        if not any(_latin_damaged(t) for t in token.split()):
             return token
         out = []
         for w in token.split():
@@ -2251,6 +2371,10 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
             if len(slot_families) == 1 and len(slot_sigla) > 1:
                 base_forms = [f for f, sigs in slot.raw_forms.items() if cv.base_siglum in sigs]
                 keep_raw = base_forms[0] if base_forms else max(slot.raw_forms, key=lambda f: self._fam(slot.raw_forms[f], cv))
+                if (keep_raw != "om." and "om." in slot.raw_forms and cv.base_siglum in slot.raw_forms.get(keep_raw, [])
+                        and " " not in keep_raw
+                        and self._base_adjacent_dup(cv, cv.base_siglum, key_of(slot, keep_raw), slot_sigla, language)):
+                    keep_raw = "om."
                 kept = "" if keep_raw == "om." else self._choose_best_surface_form(slot, slot.raw_forms[keep_raw], cv, is_start, language)
                 chosen_keys[idx] = key_of(slot, keep_raw)
                 if kept:
@@ -2504,6 +2628,7 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
                 # it — after the previous word if it prints one there (Josh 18:28 'Γαβαωθιαρείμ, πόλεις'), else after
                 # the restored words (Josh 10:35 'ἐφόνευσεν αὐτὴν … ἐφόνευσαν, ὃν τρόπον').
                 sister_supplied = False
+                witnesses_continue = False
                 if chosen_tokens and chosen_tokens[-1].split() and surface.split():
                     prev_k = canonical_compare_key(strip_punct(chosen_tokens[-1].split()[-1]), language)
                     first_k = canonical_compare_key(strip_punct(surface.split()[0]), language)
@@ -2515,8 +2640,47 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
                             canonical_compare_key(strip_punct(a), language) == prev_k
                             and canonical_compare_key(strip_punct(b), language) == first_k and a != strip_punct(a)
                             for a, b in zip(toks, toks[1:]))
+                    if clause_initial and chosen_tokens[-1].endswith(".") and cv.base_siglum in slot.raw_forms.get("om.", []):
+                        # If the base edition ends a sentence here only because it omits the following modifier
+                        # (Luke 24:3 'τὸ σῶμα. [τοῦ Κυρίου Ἰησοῦ]'), check whether the punctuated editions that
+                        # print these words continue without any stop after prev_k.
+                        punct_sigs = [s for s in win_sigla if s not in DIPLOMATIC_MSS and s != cv.base_siglum]
+                        cont_hits = 0
+                        stop_hits = 0
+                        for s in punct_sigs:
+                            toks = (cv.witness_texts.get(s) or "").split()
+                            for a, b in zip(toks, toks[1:]):
+                                if (canonical_compare_key(strip_punct(a), language) == prev_k
+                                        and canonical_compare_key(strip_punct(b), language) == first_k):
+                                    if re.search(r"[.;··;:!?]$", a):
+                                        stop_hits += 1
+                                    else:
+                                        cont_hits += 1
+                        witnesses_continue = cont_hits > 0 and stop_hits == 0
+                    if (len(chosen_tokens) >= 2 and chosen_tokens[-2].endswith(".")
+                            and cv.base_siglum in slot.raw_forms.get("om.", [])
+                            and canonical_compare_key(strip_punct(chosen_tokens[-1]), language) in ("και", "η", "ουδε", "μηδε", "τε")):
+                        # Mark 7:24: SBLGNT's 'Τύρου. καὶ [εἰσελθὼν]' aligned its 'καὶ' with 'Τύρου καὶ Σιδῶνος. Καὶ',
+                        # leaving a premature period on 'Τύρου.' before 'καὶ Σιδῶνος.'.
+                        prev2_k = canonical_compare_key(strip_punct(chosen_tokens[-2].split()[-1]), language)
+                        conj_k = canonical_compare_key(strip_punct(chosen_tokens[-1]), language)
+                        punct_sigs = [s for s in win_sigla if s not in DIPLOMATIC_MSS and s != cv.base_siglum]
+                        no_stop_3 = 0
+                        has_stop_3 = 0
+                        for s in punct_sigs:
+                            toks = (cv.witness_texts.get(s) or "").split()
+                            for a, b, c in zip(toks, toks[1:], toks[2:]):
+                                if (canonical_compare_key(strip_punct(a), language) == prev2_k
+                                        and canonical_compare_key(strip_punct(b), language) == conj_k
+                                        and canonical_compare_key(strip_punct(c), language) == first_k):
+                                    if re.search(r"[.,;··;:!?]$", a):
+                                        has_stop_3 += 1
+                                    else:
+                                        no_stop_3 += 1
+                        if no_stop_3 > 0 and has_stop_3 == 0:
+                            chosen_tokens[-2] = chosen_tokens[-2][:-1]
                 if (chosen_tokens and cv.base_siglum and cv.base_siglum in slot.raw_forms.get("om.", [])
-                        and language != "hebrew" and not clause_initial and not sister_supplied):
+                        and language != "hebrew" and (not clause_initial or witnesses_continue) and not sister_supplied):
                     # The base edition lacks these words, so its clause-final punctuation on the previous
                     # word belongs after them ("Ἰησοῦ χριστοῦ. Υἱοῦ θεοῦ" → "Ἰησοῦ χριστοῦ Υἱοῦ θεοῦ.").
                     # Not when the added words open a clause (καί, ἤ, an article, πῶς…): then the
@@ -2527,6 +2691,33 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
                     if m:
                         chosen_tokens[-1] = chosen_tokens[-1][: m.start()]
                         surface = re.sub(r"[.··;;:,!?]+$", "", surface) + m.group(0)
+                if language == "greek" and chosen_tokens and surface:
+                    prev_tok = chosen_tokens[-1]
+                    w0 = strip_punct(surface.split()[0]) if surface.split() else ""
+                    if (w0 and w0[:1].isupper() and not w0.isupper()
+                            and not re.search(r"[.··;;:!?][”’»]*$", prev_tok)
+                            and not first_key.startswith(NOMINA_SACRA_STEMS)
+                            and first_key not in _REVERENTIAL_CAPITALS):
+                        # Lowercase a non-name speech/sentence capital when an earlier word was inserted
+                        # after the stop (Mark 8:21 'αὐτοῖς· Πῶς Οὔπω' → 'Πῶς οὔπω') or when the base
+                        # edition ended with a comma instead of a full stop (Luke 24:45 'γραφάς, Καὶ' → 'γραφάς, καὶ').
+                        base_omits_here = bool(cv.base_siglum and cv.base_siglum in slot.raw_forms.get("om.", []))
+                        base_had_stop_before = False
+                        if cv.base_siglum and not base_omits_here:
+                            btoks = (cv.witness_texts.get(cv.base_siglum) or "").split()
+                            for bi, bt in enumerate(btoks):
+                                if canonical_compare_key(strip_punct(bt), language) == first_key and strip_punct(bt)[:1].isupper():
+                                    if bi == 0 or re.search(r"[.··;;:!?][”’»]*$", btoks[bi - 1]):
+                                        base_had_stop_before = True
+                                        break
+                        no_punct_prev = not re.search(r"[,.;··;:!?][”’»]*$", prev_tok)
+                        comma_kai = prev_tok.endswith(",") and base_omits_here and first_key == "και"
+                        if ((no_punct_prev and base_had_stop_before) or comma_kai) and any(
+                            strip_punct(wt)[:1].islower() and canonical_compare_key(strip_punct(wt), language) == first_key
+                            for s, wtxt in cv.witness_texts.items() if s not in DIPLOMATIC_MSS
+                            for wt in wtxt.split()
+                        ):
+                            surface = surface[:1].lower() + surface[1:]
                 chosen_tokens.append(surface)
                 lemma_display = strip_punct(surface) or surface
             else:
@@ -2607,6 +2798,24 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
         }
 
     @staticmethod
+    def _base_adjacent_dup(cv: CollatedVerse, base: str, word_key: str, sisters: List[str], language: str = "greek") -> bool:
+        """True if ``base`` writes ``word_key`` twice in a row while a sister copy of the same edition writes
+        it without that adjacent repetition (a keying dittography such as Josh 6:17 'ἐστὶν ἐστὶν')."""
+        if not word_key or " " in word_key:
+            return False
+        b_keys = [canonical_compare_key(t, language) for t in (cv.witness_texts.get(base) or "").split()]
+        if not any(a == word_key and b == word_key for a, b in zip(b_keys, b_keys[1:])):
+            return False
+        b_count = b_keys.count(word_key)
+        for s in sisters:
+            if s == base or s not in cv.witness_texts:
+                continue
+            s_keys = [canonical_compare_key(t, language) for t in (cv.witness_texts.get(s) or "").split()]
+            if s_keys.count(word_key) < b_count and not any(a == word_key and b == word_key for a, b in zip(s_keys, s_keys[1:])):
+                return True
+        return False
+
+    @staticmethod
     def _base_echoes(cv: CollatedVerse, base: str, word_key: str) -> bool:
         """The base copy writes the word right after a word ending in the same letters ('ἄνομος μος', Isa 48:8):
         a keying echo, not a word the other copies lost. A common word is never an echo ('κατὰ τὰ', Gen 10:32)."""
@@ -2652,11 +2861,26 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
                             and sum(len(k) >= 5 for k in supported) >= 2):
                         return next(iter(worded)), ("the sister copy's extra phrase is corroborated by another "
                                                     "edition elsewhere in the aligned verse")
+        if ("om." in keys and base and key_of_sig[base] != "om." and " " not in key_of_sig[base]
+                and self._base_adjacent_dup(cv, base, key_of_sig[base], sigs)):
+            bk = key_of_sig[base]
+            sister_min = min(
+                [canonical_compare_key(t, "greek") for t in (cv.witness_texts.get(s) or "").split()].count(bk)
+                for s in sigs if s != base and s in cv.witness_texts
+            )
+            outside_max = max(
+                ([canonical_compare_key(t, "greek") for t in (cv.witness_texts.get(s) or "").split()].count(bk)
+                 for s in key_of_sig if s not in sigs and s in cv.witness_texts),
+                default=0,
+            )
+            if outside_max <= sister_min:
+                return "om.", f"the base copy repeats '{strip_punct(form_of_sig[base])}' where its sister copies and outside witnesses have it once"
         agree = {key_of_sig[s] for s in sigs if key_of_sig[s] in outside}
         if len(agree) == 1:
             k = next(iter(agree))
             if (k == "om." and base and key_of_sig[base] != "om." and " " not in key_of_sig[base]
-                    and not self._base_echoes(cv, base, key_of_sig[base])):
+                    and not self._base_echoes(cv, base, key_of_sig[base])
+                    and not self._base_adjacent_dup(cv, base, key_of_sig[base], sigs)):
                 # one word only: Brenton's joined ἀναμέσον / διαπαντὸς leaves Swete's μέσον / παντὸς without a partner;
                 # a longer run is more likely the base copy's own verse division (Gen 24:18/19)
                 return key_of_sig[base], "the base copy has the word; an omission is no evidence against it"
@@ -2689,16 +2913,30 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
                 return next(iter(worded)), "a gap in one copy where the other copies and another edition have the words"
         lex = cv.lexicon
         if base and lex is not None and key_of_sig[base] != "om.":
-            b_form = strip_punct(form_of_sig[base])
+            b_words = [strip_punct(w) for w in form_of_sig[base].split() if strip_punct(w)]
             others = {key_of_sig[s] for s in sigs if s != base}
-            if " " not in b_form and len(others) == 1 and "om." not in others and lex.form_count(b_form) <= 1:
+            if b_words and len(others) == 1 and "om." not in others:
                 o_sig = next(s for s in sigs if s != base)
-                o_form = strip_punct(form_of_sig[o_sig])
-                if (" " not in o_form and lex.form_count(o_form) >= 20
-                        and b_form[:1].isupper() == o_form[:1].isupper()  # a name is not a common word (1 Chr 4:37 Ἰδιὰ / διὰ)
-                        and edit_distance(key_of_sig[base], key_of_sig[o_sig], limit=3) <= 2):
-                    return key_of_sig[o_sig], (f"the base copy's '{b_form}' occurs nowhere else in the corpus; the sister "
-                                               f"copies' '{o_form}' is common (a keying slip)")
+                o_words = [strip_punct(w) for w in form_of_sig[o_sig].split() if strip_punct(w)]
+                if len(b_words) == len(o_words):
+                    slips = []
+                    ok_all = True
+                    for bw, ow in zip(b_words, o_words):
+                        bk_w = canonical_compare_key(bw, "greek")
+                        ok_w = canonical_compare_key(ow, "greek")
+                        if bk_w == ok_w:
+                            continue
+                        b_cnt, o_cnt = lex.form_count(bw), lex.form_count(ow)
+                        corrupt_shape = lex.key_count(bk_w) >= 500 and b_cnt * 200 <= lex.key_count(bk_w)
+                        if (o_cnt >= 20 and (b_cnt <= 1 or corrupt_shape or (b_cnt <= 25 and o_cnt >= 500 * b_cnt))
+                                and bw[:1].isupper() == ow[:1].isupper()
+                                and edit_distance(bk_w, ok_w, limit=3) <= 2):
+                            slips.append(f"'{bw}' ({b_cnt}×) for '{ow}' ({o_cnt}×)")
+                        else:
+                            ok_all = False
+                            break
+                    if ok_all and slips:
+                        return key_of_sig[o_sig], "the base copy has a rare keying slip: " + ", ".join(slips)
         keep = base or max(sigs, key=lambda s: cv.witness_weights.get(s, 0.0))
         return key_of_sig[keep], "the base copy is kept"
 
