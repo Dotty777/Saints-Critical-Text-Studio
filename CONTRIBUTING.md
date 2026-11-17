@@ -1,4 +1,4 @@
-# Contributing to Gemini Critical Text Studio
+# Contributing to Saints Critical Text Studio
 
 Contributions from textual critics, philologists, open-source developers, and AI agents are welcome under the [MIT License](LICENSE).
 

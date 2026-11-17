@@ -6,26 +6,61 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional
 
-# Paths are derived from this file's location so the Studio works wherever the
-# repository folder lives. Environment overrides (the test suite uses them so it
-# never writes into the real critical-text folders or database):
-#   CTS_REPO_ROOT    – folder holding the Saints-*-Research-Texts corpora
-#   CTS_OUTPUT_ROOT  – folder that receives Gemini-{Greek,Hebrew,Latin}-Critical-Text
+# Paths are derived from this file's location so the Studio is 100% self-contained
+# wherever the Saints-Critical-Text-Studio folder lives. Environment overrides (the
+# test suite uses them so it never writes into the real critical-text folders or database):
+#   CTS_REPO_ROOT    – folder holding the Saints-{Greek,Hebrew,Latin}-Critical-Text corpora
+#   CTS_OUTPUT_ROOT  – folder that receives Saints-{Greek,Hebrew,Latin}-Critical-Text
 #   CTS_DATA_DIR     – folder for studio.db, settings.json and user witnesses
 STUDIO_ROOT = Path(__file__).resolve().parents[1]
-REPO_ROOT = Path(os.environ.get("CTS_REPO_ROOT") or STUDIO_ROOT.parent)
-OUTPUT_ROOT = Path(os.environ.get("CTS_OUTPUT_ROOT") or REPO_ROOT)
+REPO_ROOT = Path(os.environ.get("CTS_REPO_ROOT") or STUDIO_ROOT)
+OUTPUT_ROOT = Path(os.environ.get("CTS_OUTPUT_ROOT") or STUDIO_ROOT)
 DATA_DIR = Path(os.environ.get("CTS_DATA_DIR") or (STUDIO_ROOT / "data"))
 
-GREEK_RESEARCH_ROOT = REPO_ROOT / "Saints-Greek-Research-Texts"
-HEBREW_RESEARCH_ROOT = REPO_ROOT / "Saints-Hebrew-Research-Texts"
-LATIN_RESEARCH_ROOT = REPO_ROOT / "Saints-Latin-Research-Texts"
-LATIN_TRANSLATION_ROOT = REPO_ROOT / "Latin-Translation"
+# A folder that only the research corpus has, for each language.
+_RESEARCH_MARKERS = {"Greek": "01_Tier1_Modern_Critical_Open", "Hebrew": "hebrew-base", "Latin": "latin-base"}
+
+
+def research_root(language: str) -> Path:
+    """Where a language's research corpus lives. All corpora live inside Saints-Critical-Text-Studio
+    under Saints-<Language>-Critical-Text beside the chapter files; legacy external layouts remain
+    supported as fallbacks when CTS_REPO_ROOT points elsewhere."""
+    title = language.title()
+    marker = _RESEARCH_MARKERS[title]
+    candidates = [
+        REPO_ROOT / f"Saints-{title}-Critical-Text",
+        STUDIO_ROOT / f"Saints-{title}-Critical-Text",
+        STUDIO_ROOT.parent / f"Saints-{title}-Critical-Text",
+        REPO_ROOT / f"Saints-{title}-Research-Texts",
+        STUDIO_ROOT.parent / f"Saints-{title}-Research-Texts",
+    ]
+    for cand in candidates:
+        if (cand / marker).exists():
+            return cand
+    return candidates[0]
+
+
+GREEK_RESEARCH_ROOT = research_root("greek")
+HEBREW_RESEARCH_ROOT = research_root("hebrew")
+LATIN_RESEARCH_ROOT = research_root("latin")
+
+
+def _resolve_latin_column_root() -> Path:
+    in_studio = LATIN_RESEARCH_ROOT / "saints-latin-column"
+    if in_studio.exists():
+        return in_studio
+    for fallback in (REPO_ROOT / "Latin-Translation", STUDIO_ROOT.parent / "Latin-Translation"):
+        if fallback.exists():
+            return fallback
+    return in_studio
+
+
+LATIN_TRANSLATION_ROOT = _resolve_latin_column_root()
 
 CRITICAL_OUTPUT_ROOTS = {
-    "greek": OUTPUT_ROOT / "Gemini-Greek-Critical-Text",
-    "hebrew": OUTPUT_ROOT / "Gemini-Hebrew-Critical-Text",
-    "latin": OUTPUT_ROOT / "Gemini-Latin-Critical-Text",
+    "greek": OUTPUT_ROOT / "Saints-Greek-Critical-Text",
+    "hebrew": OUTPUT_ROOT / "Saints-Hebrew-Critical-Text",
+    "latin": OUTPUT_ROOT / "Saints-Latin-Critical-Text",
 }
 
 # Which witness (by parser kind, first one present wins) defines verse numbering
@@ -36,7 +71,7 @@ CRITICAL_OUTPUT_ROOTS = {
 # Hebrew: WLC (MT numbering); Latin: the Saints Clementine JSON, which follows
 # Saints.Bible numbering and records the Vulgate reference where it differs.
 VERSIFICATION_ANCHORS = {
-    ("greek", "OT"): ["brenton_usfm", "swete_clean", "first1k_tei"],
+    ("greek", "OT"): ["brenton_usfm", "swete_csv", "swete_clean", "first1k_tei"],
     ("greek", "NT"): ["sblgnt_txt", "nestle_csv", "cntr_edition"],
     ("hebrew", "OT"): ["wlc_tsv", "mam_osis"],
     ("latin", "OT"): ["latin_saints_json", "usfx_xml"],
@@ -47,7 +82,8 @@ VERSIFICATION_ANCHORS = {
 # whenever it attests the adopted reading, so the critical text keeps one
 # consistent orthography instead of mixing conventions word by word.
 ORTHOGRAPHIC_BASE = {
-    ("greek", "OT"): ["first1k_tei", "swete_clean", "brenton_usfm"],
+    # The Swete CSV is a transcription, not OCR: where it has the chapter its spelling leads.
+    ("greek", "OT"): ["swete_csv", "first1k_tei", "swete_clean", "brenton_usfm"],
     ("greek", "NT"): ["sblgnt_txt", "cntr_edition"],
     ("hebrew", "OT"): ["mam_osis", "wlc_tsv"],
     ("latin", "OT"): ["usfx_xml", "latin_saints_json"],
@@ -58,6 +94,7 @@ ORTHOGRAPHIC_BASE = {
 EDITION_FAMILIES = {
     "grk-swete-lxx": "swete_edition",          # Swete Clean is derived from First1KGreek tlg0527
     "grk-1st1k-lxx": "swete_edition",
+    "grk-swete-csv": "swete_edition",          # independent transcription of the same edition (not OCR)
     "lat-clementine-usfx": "clementine_edition",
     "lat-saints-staging": "clementine_edition",  # Saints Latin column = Clementine, renumbered
     "heb-wlc-tsv": "leningrad_codex",
@@ -96,7 +133,7 @@ STREAM_OF_SIGLUM = [
     ("SRGNT", "modern critical editions"), ("BHP", "modern critical editions"),
     ("SBLGNT", "modern critical editions"), ("Nestle1904", "modern critical editions"),
     ("RP2018", "Byzantine / ecclesiastical"), ("TR (KJTR)", "Byzantine / ecclesiastical"),
-    ("Swete", "Vaticanus-based LXX (Swete)"), ("1st1K", "Vaticanus-based LXX (Swete)"),
+    ("Swete", "Vaticanus-based LXX (Swete)"), ("1st1K", "Vaticanus-based LXX (Swete)"),  # all three Swete copies
     ("Sixtine/Brenton", "Sixtine LXX (Brenton)"),
     ("MAM", "Aleppo tradition (MAM)"), ("WLC", "Leningrad Codex (WLC)"),
     ("Amiatinus", "early Vulgate manuscript (Amiatinus)"),

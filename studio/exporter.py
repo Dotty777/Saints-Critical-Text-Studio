@@ -20,31 +20,30 @@ LANGUAGE_PRIORITIES = {
 
 
 def ensure_repository_scaffold() -> Dict[str, Path]:
-    """Create the 7-division local directory hierarchy and Edition READMEs for Greek, Hebrew, and Latin."""
+    """Create the 7-division in-Studio directory hierarchy and Edition READMEs for Greek, Hebrew, and Latin."""
     for lang, root in CRITICAL_OUTPUT_ROOTS.items():
         root.mkdir(parents=True, exist_ok=True)
         for div in DIVISIONS:
             (root / div["id"]).mkdir(parents=True, exist_ok=True)
         readme = root / "README.md"
+        prio, desc = LANGUAGE_PRIORITIES[lang]
+        fresh_readme = (
+            f"# Saints {lang.title()} Critical Text\n\n"
+            f"- **Priority Tier:** {prio}\n"
+            f"- **Editorial Scope:** {desc}\n"
+            f"- **Method:** Reasoned Eclecticism over open-license Tiers 1–4 witnesses (Tier 5 NonCommercial/copyrighted editions strictly quarantined).\n"
+            f"- **Home Location:** Self-contained inside [Saints Critical Text Studio](../README.md) (`Saints-{lang.title()}-Critical-Text/`).\n\n"
+            f"## File Formats per Chapter\n"
+            f"- `*_Critical_Text.md` — Scholarly four-section critical edition (Witness Declaration, Continuous Critical Text, Apparatus & Disregarded Noise Log, Verse-by-Verse Rationale).\n"
+            f"- `*_Critical_Text.json` — Full structured collation, apparatus, confidence scores, and provenance.\n"
+            + _TSV_README_LINE
+        )
         if readme.exists():
-            # READMEs written by older versions list a TSV column that never existed: fix that line only.
             old = readme.read_text(encoding="utf-8")
-            if _OLD_TSV_LINE in old:
-                readme.write_text(old.replace(_OLD_TSV_LINE, _TSV_README_LINE), encoding="utf-8")
+            if old.startswith("# Gemini ") or "Gemini Critical Text Studio" in old or _OLD_TSV_LINE in old:
+                readme.write_text(fresh_readme, encoding="utf-8")
         else:
-            prio, desc = LANGUAGE_PRIORITIES[lang]
-            readme.write_text(
-                f"# Gemini {lang.title()} Critical Text\n\n"
-                f"- **Priority Tier:** {prio}\n"
-                f"- **Editorial Scope:** {desc}\n"
-                f"- **Method:** Reasoned Eclecticism over open-license Tiers 1–4 witnesses (Tier 5 NonCommercial/copyrighted editions strictly quarantined).\n"
-                f"- **Generated & Managed By:** [Gemini Critical Text Studio](../Gemini-Critical-Text-Studio/README.md) (100% Offline-Capable Open-Source Native Desktop App).\n\n"
-                f"## File Formats per Chapter\n"
-                f"- `*_Critical_Text.md` — Scholarly four-section critical edition (Witness Declaration, Continuous Critical Text, Apparatus & Disregarded Noise Log, Verse-by-Verse Rationale).\n"
-                f"- `*_Critical_Text.json` — Full structured collation, apparatus, confidence scores, and provenance.\n"
-                + _TSV_README_LINE,
-                encoding="utf-8",
-            )
+            readme.write_text(fresh_readme, encoding="utf-8")
     return CRITICAL_OUTPUT_ROOTS
 
 
@@ -90,7 +89,7 @@ def export_chapter_files(
 
     # 1. Build Markdown Critical Edition
     lines: List[str] = [
-        f"# {book.title} {chapter:02d} — Gemini {language.title()} Critical Text",
+        f"# {book.title} {chapter:02d} — Saints {language.title()} Critical Text",
         "",
         f"**Division:** `{book.division}` · **Language:** `{language.title()}` · **Engine:** `{model_used}` · **Updated:** `{now}`",
         "",
@@ -203,7 +202,7 @@ def export_chapter_files(
 
     # 2. Build JSON
     json_payload = {
-        "edition": f"Gemini {language.title()} Critical Text",
+        "edition": f"Saints {language.title()} Critical Text",
         "language": language,
         "division": book.division,
         "book_slug": book.slug,
@@ -317,7 +316,7 @@ def sync_chapter_to_gdrive(
             "Strict Offline Mode is LOCKED. Unlock Offline Mode before syncing to Google Drive."
         )
     lang_parent = GDRIVE_LANGUAGE_PARENTS[language.lower()]
-    root_folder_name = f"Gemini_{language.title()}_Critical_Text"
+    root_folder_name = f"Saints_{language.title()}_Critical_Text"
     crit_root_id = _ensure_gdrive_subfolder(lang_parent, root_folder_name)
     div_id = _ensure_gdrive_subfolder(crit_root_id, book.division)
     book_id = _ensure_gdrive_subfolder(div_id, book.folder_name)

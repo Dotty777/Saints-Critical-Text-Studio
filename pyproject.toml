@@ -3,9 +3,9 @@ requires = ["setuptools>=68.0"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "gemini-critical-text-studio"
-version = "1.0.0"
-description = "Offline-first native desktop app & AI witness gatekeeper for reconstructing open-source Greek, Hebrew, and Latin Biblical Critical Texts."
+name = "saints-critical-text-studio"
+version = "1.1.0"
+description = "Self-contained, offline-first native desktop app & AI witness gatekeeper for reconstructing the open-source Saints Greek, Hebrew, and Latin Biblical Critical Texts."
 readme = "README.md"
 license = { file = "LICENSE" }
 requires-python = ">=3.11"
@@ -18,7 +18,9 @@ cloud-gemini = ["google-genai>=3.2.0"]
 claude-review = ["anthropic"]
 
 [project.scripts]
+saints-critical-text-cli = "cli:main"
 critical-text-cli = "cli:main"
 
 [project.gui-scripts]
+saints-critical-text-studio = "app:main"
 critical-text-studio = "app:main"

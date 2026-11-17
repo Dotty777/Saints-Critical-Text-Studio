@@ -1,26 +1,28 @@
-"""SQLite Persistence & Initial Corpus Discovery for Gemini Critical Text Studio."""
+"""SQLite Persistence & Initial Corpus Discovery for Saints Critical Text Studio."""
 
 from __future__ import annotations
 from contextlib import contextmanager
 from datetime import datetime, timezone
 import json
 from pathlib import Path
+import re
 import sqlite3
 from typing import Any, Dict, Iterator, List, Optional
 
 from .catalog import (
+    CRITICAL_OUTPUT_ROOTS,
     DATA_DIR,
     GREEK_RESEARCH_ROOT,
     HEBREW_RESEARCH_ROOT,
     LATIN_RESEARCH_ROOT,
     LATIN_TRANSLATION_ROOT,
 )
+from .parsers import resolve_corpus_path
 
 DB_PATH = DATA_DIR / "studio.db"
 
-# Bump when the built-in witness descriptions below change. On start-up, rows that no human has
-# overridden are refreshed to the new descriptions; overridden rows are left exactly as they are.
-SEED_VERSION = 3
+# Bump when the built-in witness descriptions or self-contained Studio paths below change.
+SEED_VERSION = 5
 
 
 def utc_now() -> str:
@@ -129,6 +131,45 @@ def init_db() -> None:
         if "needs_review" not in verse_cols:
             conn.execute("ALTER TABLE verses ADD COLUMN needs_review INTEGER NOT NULL DEFAULT 0")
         seed_default_witnesses(conn)
+        _migrate_in_studio_paths(conn)
+
+
+def _migrate_single_edition_path(raw_path: str, language: str) -> str:
+    if not raw_path:
+        return raw_path
+    p = Path(raw_path)
+    if p.exists():
+        return str(p)
+    out_root = CRITICAL_OUTPUT_ROOTS.get(language.lower())
+    if out_root:
+        parts = p.parts
+        for i, part in enumerate(parts):
+            if re.fullmatch(r"(?:Gemini|Saints)-(Greek|Hebrew|Latin)-Critical-Text", part):
+                cand = out_root.joinpath(*parts[i + 1:])
+                return str(cand)
+    return raw_path
+
+
+def _migrate_in_studio_paths(conn: sqlite3.Connection) -> None:
+    """Keep witness and saved-chapter file_paths pointed inside Saints-Critical-Text-Studio."""
+    for row in conn.execute("SELECT id, file_path, gatekeeper_summary FROM witnesses").fetchall():
+        resolved = resolve_corpus_path(Path(str(row["file_path"])))
+        new_summary = str(row["gatekeeper_summary"]).replace("Gemini Critical Text", "Saints Critical Text")
+        if str(resolved) != str(row["file_path"]) or new_summary != str(row["gatekeeper_summary"]):
+            conn.execute(
+                "UPDATE witnesses SET file_path = ?, gatekeeper_summary = ? WHERE id = ?",
+                (str(resolved), new_summary, row["id"]),
+            )
+    for ch in conn.execute("SELECT id, language, local_md_path, local_json_path, local_tsv_path FROM chapters").fetchall():
+        lang = str(ch["language"])
+        md_p = _migrate_single_edition_path(str(ch["local_md_path"] or ""), lang)
+        js_p = _migrate_single_edition_path(str(ch["local_json_path"] or ""), lang)
+        ts_p = _migrate_single_edition_path(str(ch["local_tsv_path"] or ""), lang)
+        if (md_p, js_p, ts_p) != (ch["local_md_path"], ch["local_json_path"], ch["local_tsv_path"]):
+            conn.execute(
+                "UPDATE chapters SET local_md_path = ?, local_json_path = ?, local_tsv_path = ? WHERE id = ?",
+                (md_p, js_p, ts_p, ch["id"]),
+            )
 
 
 def _seed_row(
@@ -234,7 +275,7 @@ def seed_default_witnesses(conn: sqlite3.Connection) -> None:
             0.90,
             "swete_clean",
             GREEK_RESEARCH_ROOT / "01_Tier1_Modern_Critical_Open" / "OT_LXX_Swete_Clean" / "data",
-            "ADMITTED (Tier 1, weighted just below First1KGreek): a converted copy of the First1KGreek Swete files, so the two count as one edition. Swete prints Codex Vaticanus (B), with Alexandrinus (A) where B is lost. Its conversion adds a few slips of its own (Τυρίου for Κυρίου, split words, stray psalm-title verses), so First1KGreek supplies the spelling. In Isaiah its file is Ottley's Codex A, so it is left out of Isaiah.",
+            "ADMITTED (Tier 1, weighted just below First1KGreek): a converted copy of the First1KGreek Swete files, so the two count as one edition. Swete prints Codex Vaticanus (B), with Alexandrinus (A) where B is lost. Its conversion adds a few slips of its own (Τυρίου for Κυρίου, split words, stray psalm-title verses), so the Amicarelli transcription (Swete-Amicarelli), then First1KGreek, supplies the spelling. In Isaiah its file is Ottley's Codex A, so it is left out of Isaiah.",
             {"license_safe": 1.0, "independence": 0.96, "quality": 0.98, "confidence": 0.98},
         ),
         (
@@ -253,6 +294,23 @@ def seed_default_witnesses(conn: sqlite3.Connection) -> None:
             GREEK_RESEARCH_ROOT / "01_Tier1_Modern_Critical_Open" / "OT_LXX_First1KGreek_tlg0527" / "data" / "tlg0527",
             "ADMITTED (Tier 1 XML Witness): Open-license EpiDoc TEI-XML of Swete's edition — the source from which Swete Clean is derived, so the two count as one edition and never double-vote.",
             {"license_safe": 0.98, "independence": 0.85, "quality": 0.97, "confidence": 0.96},
+        ),
+        (
+            "grk-swete-csv",
+            "greek",
+            "OT",
+            "Swete-Amicarelli",
+            "Swete Septuagint — Amicarelli transcription (BibleWorks text; LXX-Swete-1930 CSV)",
+            1,
+            "ADMITTED",
+            "GPL-3.0",
+            "4th–5th c. CE Uncials (ed. 1909–1930; digital transcription by P. Amicarelli)",
+            "Diplomatic Uncial (Codex Vaticanus B; Alexandrinus A in Gen 1:1–46:28a) — keyed transcription, not OCR",
+            0.93,
+            "swete_csv",
+            GREEK_RESEARCH_ROOT / "01_Tier1_Modern_Critical_Open" / "OT_LXX_Swete_CSV",
+            "ADMITTED (Tier 1, highest weight of the Swete edition; GPL-3.0 accepted by the owner on 17 Nov 2026): an independent transcription of Swete's edition, keyed rather than OCR'd, so it does not share the misreadings of First1KGreek and Swete Clean. The three are one edition and vote once; this copy supplies the spelling where it has the chapter, and where the copies disagree the one another edition supports is kept (else this one). Its Isaiah is Swete's own (Codex B), so it votes in Isaiah. Not used: books outside the catalogue, the Old Greek Daniel, Sirach's prologue, and verses it leaves empty.",
+            {"license_safe": 0.95, "independence": 0.97, "quality": 0.99, "confidence": 0.97},
         ),
         (
             "grk-brenton-sixtine",
@@ -424,7 +482,7 @@ def seed_default_witnesses(conn: sqlite3.Connection) -> None:
             0.0,
             "quarantined",
             GREEK_RESEARCH_ROOT / "05_Tier5_Quarantined_Study_Only" / "OT_LXX_Rahlfs_1935_Suite",
-            "DISREGARDED FROM OPEN CRITICAL TEXT (Tier 5 Quarantine): Protected editorial edition (Deutsche Bibelgesellschaft). Blocked from direct ingestion to guarantee 100% clean open-source copyright status for the Gemini Critical Text.",
+            "DISREGARDED FROM OPEN CRITICAL TEXT (Tier 5 Quarantine): Protected editorial edition (Deutsche Bibelgesellschaft). Blocked from direct ingestion to guarantee 100% clean open-source copyright status for the Saints Critical Text.",
             {"license_safe": 0.05, "independence": 0.90, "quality": 0.95, "confidence": 0.99},
         ),
         (
@@ -587,7 +645,8 @@ def seed_default_witnesses(conn: sqlite3.Connection) -> None:
                 utc_now(),
                 f"Built-in witness descriptions refreshed to catalogue v{SEED_VERSION} "
                 "(Amiatinus source sigla corrected; Clementine/Saints Latin marked as one edition; "
-                "Swete Clean weighted 0.90, below First1KGreek, and left out of Isaiah). "
+                "Swete Clean weighted 0.90, below First1KGreek, and left out of Isaiah; v4: the Amicarelli "
+                "transcription of Swete (GPL-3.0) added as the third copy of Swete's edition, weight 0.93). "
                 "Witnesses with a human override were left unchanged.",
             ),
         )

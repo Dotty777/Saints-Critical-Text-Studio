@@ -1,0 +1,20 @@
+Order,Tier,Testament,Corpus_Name,Local_Subfolder,License,Primary_Use_For_Saints_Bible
+1,Tier 1,NT,Statistical Restoration GNT (SRGNT 2022),01_Tier1_Modern_Critical_Open\NT_SRGNT_CNTR,CC BY 4.0,Primary open-source critical NT base text
+2,Tier 1,NT + LXX Lexicon,STEPBible TAGNT & Lexica (THGNT-based),01_Tier1_Modern_Critical_Open\NT_OT_STEPBible_Data,CC BY 4.0 (exclude TTESV),Amalgamated NT apparatus + LXX/Apocrypha Strong's & morphology
+3,Tier 1,NT,OpenGNT v3,01_Tier1_Modern_Critical_Open\NT_OpenGNT,CC BY-SA 4.0,Discourse & syntactic cross-check
+4,Tier 1,NT,Bunning Heuristic Prototype (BHP),01_Tier1_Modern_Critical_Open\NT_BHP_CNTR,CC BY 4.0,Secondary algorithmic NT check
+5,Tier 1,OT (43 Books + Apoc),Swete LXX Clean Unicode,01_Tier1_Modern_Critical_Open\OT_LXX_Swete_Clean,CC BY-SA 4.0 / PD text,Primary open-source diplomatic Vaticanus/Alexandrinus/Sinaiticus OT text
+6,Tier 1,OT (43 Books + Apoc),Swete LXX Word-Level CSV,01_Tier1_Modern_Critical_Open\OT_LXX_Swete_CSV,GPL-3.0 / PD text,Word-by-word CSV parsing for LXX + 1-2 Maccabees + Wisdom + Sirach
+7,Tier 1,OT (43 Books + Apoc),First1KGreek Septuagint (tlg0527),01_Tier1_Modern_Critical_Open\OT_LXX_First1KGreek_tlg0527,CC BY-SA 4.0,Upstream EpiDoc TEI-XML with page/line milestones
+8,Tier 2,NT,Westcott-Hort (1881),02_Tier2_Historic_Critical_PD\NT_Westcott_Hort_1881,Public Domain,Classic Alexandrian critical witness
+9,Tier 2,NT,Tischendorf 8th Edition,02_Tier2_Historic_Critical_PD\NT_Tischendorf_8th,Public Domain,Sinaiticus-weighted critical witness
+10,Tier 2,NT,Nestle 1904 GNT,02_Tier2_Historic_Critical_PD\NT_Nestle_1904,Public Domain base,Early 20th-c. consensus critical text
+11,Tier 2,OT (LXX),Brenton Septuagint USFM (1851),02_Tier2_Historic_Critical_PD\OT_Brenton_LXX_USFM,Public Domain,Sixtine/Vaticanus printed comparison (note: lacks Maccabees)
+12,Tier 2,OT (Octateuch-Tobit),Larger Cambridge Septuagint OCR,02_Tier2_Historic_Critical_PD\OT_Larger_Cambridge_Vaticanus_OCR.txt,Public Domain,Exhaustive uncial/minuscule/patristic apparatus lookup
+13,Tier 3,NT,Robinson-Pierpont Byzantine (2018),03_Tier3_Byzantine_TR_PD\NT_Robinson_Pierpont_2018,Public Domain / Unlicense,Standard Byzantine Majority text
+14,Tier 3,NT,1904 Patriarchal Text (Antoniades),03_Tier3_Byzantine_TR_PD\NT_Patriarchal_1904,Public Domain,Greek Orthodox ecclesiastical/lectionary text
+15,Tier 3,NT,King James Textus Receptus (KJTR),03_Tier3_Byzantine_TR_PD\NT_KJTR_CNTR,CC BY 4.0,Exact KJV Greek retro-collation
+16,Tier 3,NT,Stephanus 1550 / Scrivener 1894 / Elzevir 1624,03_Tier3_Byzantine_TR_PD\NT_TR_Combined_Suite,Public Domain,Historic Reformation printed TR editions
+17,Tier 4,NT Early MSS,CNTR Early Manuscript Transcriptions,04_Tier4_Ancient_Manuscripts\NT_CNTR_Early_MSS,CC BY-SA 4.0,Direct Papyri & Uncial transcriptions up to 400 CE
+18,Tier 4,NT MSS,INTF NTVMR XML Transcriptions,04_Tier4_Ancient_Manuscripts\NT_INTF_NTVMR_XMLs,CC BY 4.0,Individual Gregory-Aland witness XMLs (P46 P66 P75 01 03 05)
+19,Tier 4,OT & NT,Codex Sinaiticus Full TEI-XML,04_Tier4_Ancient_Manuscripts\OT_NT_Codex_Sinaiticus,Open Academic,Direct 4th-c. scribal hands & corrector layers (incl. 1 Macc / Wisdom / Sirach)

@@ -97,9 +97,94 @@ def is_nomen_sacrum(token: str) -> bool:
 
 
 def is_letter_numeral(token: str) -> bool:
-    # NFC turns the Greek numeral sign U+0374 into U+02B9, so accept both (and the lower sign U+0375).
-    # Swete also writes the keraia as U+0384 or U+00B4 (κ΄ στύλους, ζ΄ ἡμέρας).
-    return any(m in token for m in (NUMERAL_MARK, "ʹ", "͵", "΄", "´"))
+    if _greek_letter_value(token) is None:
+        return False
+    # A plain apostrophe can also mark elision (δ᾽ = δέ, not necessarily four).
+    # Explicit keraia/thousands marks are unambiguous; tolerate Swete's koronis
+    # only when this is not an ordinary elided word.
+    return (any(m in token for m in (NUMERAL_MARK, "ʹ", "͵", "΄", "´"))
+            or canonical_compare_key(token, "greek") not in _ELIDED)
+
+
+_GREEK_DIGITS = dict(zip("αβγδεϛζηθικλμνξοπϟρστυφχψωϡ", (1, 2, 3, 4, 5, 6, 7, 8, 9,
+                       10, 20, 30, 40, 50, 60, 70, 80, 90, 100, 200, 300, 400, 500, 600, 700, 800, 900)))
+_GREEK_DIGITS.update({"ς": 6, "ϝ": 6, "ϙ": 90})
+
+
+def _greek_letter_value(token: str) -> Optional[int]:
+    """Read a strictly formed alphabetic numeral; never guess from an accent alone."""
+    raw = token.strip(".,;··;:!?\"«»“”()[]⟦⟧").lower()
+    match = re.fullmatch(r"(͵?[α-ωϛϝϟϙϡ]+)[ʹʹ΄´᾽’']", raw)
+    if match:
+        digits = match[1]
+    elif re.fullmatch(r"͵[α-θϛϝ][α-ωϛϝϟϙϡ]*", raw):
+        digits = raw
+    else:
+        return None
+    thousands = digits.startswith("͵")
+    if thousands:
+        digits = digits[1:]
+    values = [_GREEK_DIGITS.get(c, 0) for c in digits]
+    if not values or 0 in values:
+        return None
+    if thousands:
+        if values[0] > 9:
+            return None
+        values[0] *= 1000
+    # One digit per place, in descending order: ιβ = 12, not βι or ας = 201.
+    places = [len(str(v)) for v in values]
+    if any(a <= b for a, b in zip(places, places[1:])):
+        return None
+    return sum(values)
+
+
+_GREEK_NUMBER_WORDS = {
+    "δυο": 2, "δυσι": 2, "δυσιν": 2, "δυοιν": 2,
+    "τρεισ": 3, "τρια": 3, "τριων": 3, "τρισι": 3, "τρισιν": 3,
+    "τεσσαρεσ": 4, "τεσσερεσ": 4, "τεσσαρα": 4, "τεσσερα": 4, "τεσσαρων": 4, "τεσσερων": 4,
+    "τεσσαρασ": 4, "τεσσερασ": 4,
+    "πεντε": 5, "εξ": 6, "επτα": 7, "οκτω": 8, "εννεα": 9, "δεκα": 10,
+    "ενδεκα": 11, "δωδεκα": 12, "δεκαδυο": 12, "δεκατρεισ": 13, "δεκατρια": 13,
+    "δεκατεσσαρεσ": 14, "δεκατεσσαρα": 14, "δεκατεσσερεσ": 14, "δεκατεσσερα": 14,
+    "δεκατεσσαρασ": 14, "δεκατεσσερασ": 14, "δεκατεσσαρων": 14, "δεκατεσσερων": 14,
+    "δεκαπεντε": 15, "δεκαεξ": 16, "δεκαεπτα": 17, "δεκαοκτω": 18, "οκτωκαιδεκα": 18,
+    "δεκαεννεα": 19, "εννεακαιδεκα": 19,
+    "εικοσι": 20, "εικοσιν": 20, "τριακοντα": 30, "τεσσαρακοντα": 40, "τεσσερακοντα": 40,
+    "πεντηκοντα": 50, "εξηκοντα": 60, "εβδομηκοντα": 70, "ογδοηκοντα": 80, "ενενηκοντα": 90,
+    "εκατον": 100,
+}
+
+
+def _greek_number_word_value(token: str) -> Optional[int]:
+    """Recognised single-word number forms only; unknowns remain textual variants."""
+    k = canonical_compare_key(token, "greek")
+    if k in _GREEK_NUMBER_WORDS:
+        # ἐξ is the preposition; only accented ἕξ (or an unaccented transcription)
+        # may provide the written-out counterpart of a numeral six.
+        if k == "εξ" and "ἐ" in token.lower():
+            return None
+        return _GREEK_NUMBER_WORDS[k]
+    for stem, value in (("διακοσ", 200), ("τριακοσ", 300), ("τετρακοσ", 400),
+                        ("πεντακοσ", 500), ("εξακοσ", 600), ("επτακοσ", 700),
+                        ("οκτακοσ", 800), ("εννακοσ", 900), ("εννεακοσ", 900),
+                        ("χιλ", 1000), ("δισχιλ", 2000)):
+        if k.startswith(stem) and k[len(stem):] in {"ιοι", "ιαι", "ια", "ιουσ", "ιασ", "ιων", "ιοισ", "ιαισ"}:
+            return value
+    # Fused cardinals: πεντηκονταεπτά = 57, εἰκοσιεννέα = 29.
+    for prefix, value in _GREEK_NUMBER_WORDS.items():
+        if 20 <= value <= 90 and k.startswith(prefix):
+            rest = k[len(prefix):].removeprefix("και")
+            tail = _GREEK_NUMBER_WORDS.get(rest)
+            if tail is not None and 2 <= tail <= 9:
+                return value + tail
+    # A numeral can abbreviate an ordinal; keep differing written-out forms
+    # separate in classify_forms, even when their numeric values agree.
+    for stem, value in (("πρωτ", 1), ("δευτερ", 2), ("τριτ", 3), ("τεταρτ", 4),
+                        ("πεμπτ", 5), ("εκτ", 6), ("εβδομ", 7), ("ογδο", 8),
+                        ("ενατ", 9), ("δεκατ", 10), ("ενδεκατ", 11), ("δωδεκατ", 12)):
+        if k.startswith(stem) and k[len(stem):] in {"οσ", "ον", "η", "α", "ου", "ησ", "ασ", "ω", "ην", "αν"}:
+            return value
+    return None
 
 
 def _hebrew_key(clean: str) -> str:
@@ -306,6 +391,9 @@ def _greek_ortho_variant(keys: Set[str]) -> str:
     """Return a reason if the differing Greek keys are a recognised spelling variant."""
     if len(keys) < 2:
         return ""
+    if (all(_greek_number_word_value(k) is not None for k in keys)
+            and len({k.replace("τεσσερ", "τεσσαρ") for k in keys}) == 1):
+        return "Number-word spelling convention (τεσσαρ- / τεσσερ-)"
     stems = {re.sub(r"ν$", "", k) for k in keys}
     if len(stems) == 1 and _movable_nu_stem(next(iter(stems))):
         return "Euphonic movable-nu (-ν) variation"
@@ -328,6 +416,16 @@ def _greek_ortho_variant(keys: Set[str]) -> str:
         return "Single / double consonant spelling (Ἰωάνης / Ἰωάννης type)"
     if len({_greek_ν_names(k) for k in keys}) == 1 and any("νν" in k for k in keys):
         return "Single / double consonant spelling (Ἰωάνης / Ἰωάννης type)"
+    # A witness can combine both conventions in one word: Sinaiticus's first hand
+    # has μνησστευθισησ in Matt 1:18 (σσ + ι for ει). Compose only the existing
+    # restricted ρ/π/κ/σ doubling rule with ει/ι; λλ/νν and other vowels can
+    # distinguish tenses or words and must not be collapsed by this rule.
+    # χειμάρρων (torrents) / χιμάρων (young goats), Mic 6:7, is a lexical
+    # contrast despite matching after both substitutions.
+    if (min(len(k) for k in keys) >= 5
+            and not any(k.startswith(("χειμαρ", "χιμαρ")) for k in keys)
+            and len({_DOUBLE_SPELLING.sub(r"\1", k).replace("ει", "ι") for k in keys}) == 1):
+        return "Combined single / double consonant and itacistic spelling (ει / ι)"
     full = {_ELIDED.get(k, k) for k in keys}
     if len(full) == 1:
         return "Elision (κατὰ / κατ’ type)"
@@ -384,9 +482,29 @@ def classify_forms(raw_forms: Iterable[str], keys: Dict[str, str], language: str
 
     ``raw_forms`` excludes omissions; ``keys`` maps each raw form to its canonical key."""
     forms = list(raw_forms)
+    form_keys = {keys.get(f, canonical_compare_key(f, language)) for f in forms}
+    if language == "greek" and any(is_letter_numeral(t) for f in forms for t in f.split()):
+        # Check numbers before punctuation/diacritic equivalence: η᾽ (eight)
+        # and ἢ (or) otherwise share a key. Elided δ᾽ is not a numeral four.
+        words = [f.split() for f in forms]
+        if len({len(w) for w in words}) == 1:
+            equivalent = True
+            for column in zip(*words):
+                if not any(is_letter_numeral(t) for t in column):
+                    continue
+                values = [_greek_letter_value(t) if is_letter_numeral(t)
+                          else _greek_number_word_value(t) for t in column]
+                written = {canonical_compare_key(t, language) for t in column if not is_letter_numeral(t)}
+                if (None in values or len(set(values)) != 1
+                        or (len(written) > 1 and not _greek_ortho_variant(written))):
+                    equivalent = False
+                    break
+            # Phrases must also have identical aligned wording and order.
+            if equivalent and (len(words[0]) == 1 or len(form_keys) == 1):
+                return True, "Letter-numeral abbreviation matched to an attested number of the same value"
+        return False, "Numeral readings differ in value, wording, or cannot be verified as equivalent"
     if len({strip_punct(f) for f in forms}) <= 1:
         return True, "Punctuation / spacing difference only"
-    form_keys = {keys.get(f, canonical_compare_key(f, language)) for f in forms}
     if len(form_keys) == 1:
         if language == "greek":
             if any(f.isupper() and len(strip_punct(f)) > 1 for f in forms):
@@ -417,8 +535,6 @@ def classify_forms(raw_forms: Iterable[str], keys: Dict[str, str], language: str
             return True, "Word division differs (same letters written as one word or two)"
         return False, ""
     if language == "greek":
-        if any(is_letter_numeral(f) for f in forms):
-            return True, "Letter-numeral abbreviation for a number written out in full"
         reason = _greek_ortho_variant(form_keys)
         if reason and all(len(f.split()) == 1 for f in forms):
             return True, reason
@@ -522,6 +638,32 @@ def _resolve_nomina_sacra(tokens_by_sig: Dict[str, List[str]], keys_by_sig: Dict
                 keys_by_sig[sig][i] = max(matches, key=lambda w: (vocab[w], -len(w)))
 
 
+def _resolve_letter_numerals(tokens_by_sig: Dict[str, List[str]], keys_by_sig: Dict[str, List[str]]) -> None:
+    """Align an abbreviation to its attested expansion, never to a different value.
+
+    Distinct grammatical forms of the same number are ambiguous: leave the
+    abbreviation unresolved instead of guessing its grammatical role. Known
+    spelling equivalents such as τεσσαράκοντα / τεσσεράκοντα can share a key.
+    """
+    vocab: Dict[int, Set[str]] = {}
+    for sig, tokens in tokens_by_sig.items():
+        for token, key in zip(tokens, keys_by_sig[sig]):
+            if not is_letter_numeral(token):
+                value = _greek_number_word_value(token)
+                if value is not None:
+                    vocab.setdefault(value, set()).add(key)
+    for sig, tokens in tokens_by_sig.items():
+        for i, token in enumerate(tokens):
+            if is_letter_numeral(token):
+                matches = vocab.get(_greek_letter_value(token), set())
+                if len(matches) == 1 or (matches and _greek_ortho_variant(matches)):
+                    keys_by_sig[sig][i] = min(matches)
+                else:
+                    # Keep an unresolved numeral distinct from ordinary letters
+                    # (η᾽ / ἢ) and from a different value (ςʹ = 6 / σʹ = 200).
+                    keys_by_sig[sig][i] = f"num:{_greek_letter_value(token)}"
+
+
 def align_witnesses_for_verse(
     verse_num: int,
     witness_texts: Dict[str, str],
@@ -544,6 +686,7 @@ def align_witnesses_for_verse(
     keys_by_sig = {sig: [canonical_compare_key(t, language) for t in toks] for sig, toks in tokens_by_sig.items()}
     if language == "greek":
         _resolve_nomina_sacra(tokens_by_sig, keys_by_sig)
+        _resolve_letter_numerals(tokens_by_sig, keys_by_sig)
     # "…" = lost text of unknown extent (the witness's omissions in this verse are not evidence);
     # "[…]" = one known lost/illegible word, handled per slot below.
     fragmentary = {sig for sig, txt in witness_texts.items() if LACUNA_MARK in txt.replace(GAP_WORD, "")}
@@ -823,6 +966,7 @@ def align_versification(
     candidates: Dict[Tuple[int, int], str],
     language: str,
     same_number_floor: float = SAME_NUMBER_FLOOR,
+    neighbour_reference: Optional[Dict[Tuple[int, int], str]] = None,
 ) -> Tuple[Dict[int, str], Dict[int, str], List[str]]:
     """Map one witness's verses onto the reference chapter's verse numbers by content.
 
@@ -836,6 +980,12 @@ def align_versification(
     moved: Dict[int, str] = {}
     notes: List[str] = []
     used: Set[Tuple[int, int]] = set()
+    # Formulaic verses can resemble a different chapter more than a damaged
+    # same-numbered transcription does. A near-exact match to the neighbour's
+    # own anchor verse protects it from being borrowed here (Josh 19:16/18:28).
+    own_scores = {ck: verse_similarity(txt, (neighbour_reference or {}).get(ck, ""), language)
+                  for ck, txt in candidates.items() if ck[0] != chapter}
+    protected: Set[Tuple[int, int]] = set()
 
     pairs: List[Tuple[float, int, int, Tuple[int, int]]] = []
     for v, ref_txt in reference.items():
@@ -846,6 +996,9 @@ def align_versification(
                 continue
             same = ck == (chapter, v)
             s = verse_similarity(ref_txt, txt, language)
+            if own_scores.get(ck, 0.0) >= 0.9 and own_scores[ck] > s + SAME_NUMBER_BONUS:
+                protected.add(ck)
+                continue
             if (same and s >= same_number_floor) or s >= REMAP_MIN:
                 pairs.append((s + (SAME_NUMBER_BONUS if same else 0.0), 1 if same else 0, v, ck))
     target_of: Dict[Tuple[int, int], int] = {}
@@ -857,6 +1010,10 @@ def align_versification(
         target_of[ck] = v
         if ck != (chapter, v):
             moved[v] = f"{ck[0]}:{ck[1]}"
+    # Protected neighbours must not re-enter through leftover/folding repairs.
+    candidates = {ck: txt for ck, txt in candidates.items() if ck not in protected or ck in used}
+    notes.extend(f"{c}:{v} kept in its own chapter (near-exact match to its own reference verse)"
+                 for c, v in sorted(protected - used))
 
     # A witness verse left without a partner whose words the reference prints inside the verse its
     # neighbour was matched to (the witness divides the text more finely: Swete's Joshua 9:3-8 are

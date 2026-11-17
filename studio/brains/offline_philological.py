@@ -1242,7 +1242,9 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
                     score -= 0.20
                 score -= max((_greek_token_defect_penalty(w)[0] for w in sample.split()), default=0.0)
                 lex_ = cv.lexicon
-                if lex_ is not None and len(sample.split()) > 1:
+                base_divides = (getattr(cv, "testament", "") != "NT"
+                                and any(cv.base_siglum in slot.raw_forms[f] for f in forms))
+                if lex_ is not None and len(sample.split()) > 1 and not base_divides:
                     joined = canonical_compare_key(sample.replace(" ", ""), language)
                     parts = [canonical_compare_key(w, language) for w in sample.split()]
                     # "αὖ. τοὺς" is the common word αὐτοὺς split by OCR; "κατάρασά. μένον" a rare one
@@ -2397,7 +2399,21 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
             same_word = bool(win_raw) and not both_common
             other_raw = (next((f for f, sigs in slot.raw_forms.items() if set(sigs) & set(scored[1][2]) and f != "om."), "")
                          if len(scored) == 2 else "")
+            # The other edition repeats its own neighbouring word there too, spelt its own way (Gen 11:27
+            # 'Θάρα· Θάρα' against Brenton's 'Θάῤῥα· Θάῤῥα'): a genuine repetition, not a dittography.
+            other_repeats = False
+            if len(scored) == 2 and win_key in (prev_key, next_key) and scored[1][1] != "om.":
+                step = -1 if win_key == prev_key else 1
+                other_sigs = set(scored[1][2])
+                j = idx + step
+                while 0 <= j < len(cv.slots):
+                    nb_form = next((f for f, sigs in cv.slots[j].raw_forms.items() if f != "om." and set(sigs) & other_sigs), None)
+                    if nb_form is not None:
+                        other_repeats = key_of(cv.slots[j], nb_form) == scored[1][1]
+                        break
+                    j += step
             if (language == "greek" and len(scored) == 2 and idx not in forced and not noise_reason and same_word
+                    and not other_repeats
                     and getattr(cv, "testament", "") != "NT" and win_key in (prev_key, next_key) and " " not in win_key
                     and win_key != "om." and scored[1][1] not in ("om.", prev_key, next_key) and " " not in scored[1][1]
                     and _no_subscript_key(other_raw) != _no_subscript_key(win_raw)
@@ -2483,8 +2499,24 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
                 first_word = unicodedata.normalize("NFD", strip_punct(surface.split()[0]).lower()) if surface.split() else ""
                 clause_initial = first_key in _CLAUSE_INITIAL and not (
                     first_key == "η" and ("\u0342" in first_word or "\u0345" in first_word))  # ᾖ / ἦ are verbs, not ἤ / ἡ
+                fams_ = cv.witness_families or {}
+                # Words the base copy skipped but its own sister copies print: the mark goes where the sister copy has
+                # it — after the previous word if it prints one there (Josh 18:28 'Γαβαωθιαρείμ, πόλεις'), else after
+                # the restored words (Josh 10:35 'ἐφόνευσεν αὐτὴν … ἐφόνευσαν, ὃν τρόπον').
+                sister_supplied = False
+                if chosen_tokens and chosen_tokens[-1].split() and surface.split():
+                    prev_k = canonical_compare_key(strip_punct(chosen_tokens[-1].split()[-1]), language)
+                    first_k = canonical_compare_key(strip_punct(surface.split()[0]), language)
+                    for s in win_sigla:
+                        if s == cv.base_siglum or not fams_.get(s) or fams_.get(s) != fams_.get(cv.base_siglum):
+                            continue
+                        toks = (cv.witness_texts.get(s) or "").split()
+                        sister_supplied = sister_supplied or any(
+                            canonical_compare_key(strip_punct(a), language) == prev_k
+                            and canonical_compare_key(strip_punct(b), language) == first_k and a != strip_punct(a)
+                            for a, b in zip(toks, toks[1:]))
                 if (chosen_tokens and cv.base_siglum and cv.base_siglum in slot.raw_forms.get("om.", [])
-                        and language != "hebrew" and not clause_initial):
+                        and language != "hebrew" and not clause_initial and not sister_supplied):
                     # The base edition lacks these words, so its clause-final punctuation on the previous
                     # word belongs after them ("Ἰησοῦ χριστοῦ. Υἱοῦ θεοῦ" → "Ἰησοῦ χριστοῦ Υἱοῦ θεοῦ.").
                     # Not when the added words open a clause (καί, ἤ, an article, πῶς…): then the
@@ -2574,6 +2606,102 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
             "rule_repairs": rule_repairs,
         }
 
+    @staticmethod
+    def _base_echoes(cv: CollatedVerse, base: str, word_key: str) -> bool:
+        """The base copy writes the word right after a word ending in the same letters ('ἄνομος μος', Isa 48:8):
+        a keying echo, not a word the other copies lost. A common word is never an echo ('κατὰ τὰ', Gen 10:32)."""
+        if cv.lexicon is not None and cv.lexicon.key_count(word_key) >= 20:
+            return False
+        # Ordinary words can repeat the preceding ending: κατὰ τὰ is not an
+        # accidental echo (Gen 10:32). Require a rare fragment, not just shape.
+        if len(word_key) < 3 or cv.lexicon is None or cv.lexicon.key_count(word_key) > 1:
+            return False
+        keys = [canonical_compare_key(t, "greek") for t in (cv.witness_texts.get(base) or "").split()]
+        return any(a.endswith(word_key) and b == word_key for a, b in zip(keys, keys[1:]) if a and b)
+
+    def _sister_keep(self, sigs: List[str], key_of_sig: Dict[str, str], form_of_sig: Dict[str, str],
+                     outside: set, cv: CollatedVerse) -> Tuple[str, str]:
+        """Which reading of one edition's disagreeing digital copies stands for the edition, and why.
+
+        1. the reading another edition shares (an omission shared with another edition does not outweigh one
+           word of the base copy: Brenton's joined ἀναμέσον and an OCR copy's lost line, Josh 8:9 'μέσον');
+        2. the reading that is another edition's in another spelling (Μαχεὶρ ~ Brenton's Μαχὶρ, 2 Sam 9:5);
+        3. words against a gap, when another edition has substantially the same words (a phrase one copy skipped);
+        4. not the base copy's form when it occurs nowhere else in the corpus and a sister copy's form, one
+           or two letters away, is common (a keying slip: Ἰεδᾶε / Ἰωδᾶε, τὴς / τὴν);
+        5. else the base copy, else the heavier copy."""
+        base = cv.base_siglum if cv.base_siglum in sigs else ""
+        keys = {key_of_sig[s] for s in sigs}
+        worded = {k for k in keys if k != "om."}
+        if base and key_of_sig[base] == "om." and len(worded) == 1:
+            # A damaged pivot can place the other edition's corroborating
+            # clause in neighbouring slots (Josh 18:28). Count only words that
+            # edition has *in excess of* the base copy, so a word elsewhere in
+            # the base cannot license an extra occurrence. Require a phrase
+            # and two longer matching words, not a lone particle or OCR tail.
+            missing = Counter(next(iter(worded)).split())
+            if sum(missing.values()) >= 3:
+                base_words = Counter(canonical_compare_key(t, "greek")
+                                     for t in cv.witness_texts.get(base, "").split())
+                for sig, text in cv.witness_texts.items():
+                    if sig in sigs:
+                        continue
+                    excess = Counter(canonical_compare_key(t, "greek") for t in text.split()) - base_words
+                    supported = missing & excess
+                    if (2 * sum(supported.values()) >= sum(missing.values())
+                            and sum(len(k) >= 5 for k in supported) >= 2):
+                        return next(iter(worded)), ("the sister copy's extra phrase is corroborated by another "
+                                                    "edition elsewhere in the aligned verse")
+        agree = {key_of_sig[s] for s in sigs if key_of_sig[s] in outside}
+        if len(agree) == 1:
+            k = next(iter(agree))
+            if (k == "om." and base and key_of_sig[base] != "om." and " " not in key_of_sig[base]
+                    and not self._base_echoes(cv, base, key_of_sig[base])):
+                # one word only: Brenton's joined ἀναμέσον / διαπαντὸς leaves Swete's μέσον / παντὸς without a partner;
+                # a longer run is more likely the base copy's own verse division (Gen 24:18/19)
+                return key_of_sig[base], "the base copy has the word; an omission is no evidence against it"
+            if k == "om." and base and key_of_sig[base] == "om.":
+                # The other edition only seems to omit: it prints the words in this verse's neighbouring units, and
+                # the base copy skipped them (Josh 18:28, a half line). Not a doubling: the base copy lacks them.
+                worded = {key_of_sig[s] for s in sigs if key_of_sig[s] != "om."}
+                wk = next(iter(worded)).split() if len(worded) == 1 else []
+
+                def share(sig: str) -> float:
+                    have = {canonical_compare_key(t, "greek") for t in (cv.witness_texts.get(sig) or "").split()}
+                    return sum(1 for w in wk if w in have) / len(wk) if wk else 0.0
+
+                if len(wk) >= 3 and share(base) < 0.6 and any(
+                        share(s) >= 0.6 for s in key_of_sig if s not in sigs and key_of_sig[s] == "om."):
+                    return " ".join(wk), "a skip in the base copy; the other edition prints these words elsewhere in the verse"
+            return k, "the sister copy agrees with the other editions"
+        outside_forms = [form_of_sig[s] for s in key_of_sig if s not in sigs and key_of_sig[s] != "om."]
+        equiv = {key_of_sig[s] for s in sigs if key_of_sig[s] != "om." and any(
+            is_orthographic_equivalence([strip_punct(form_of_sig[s]), strip_punct(o)], "greek")[0] for o in outside_forms)}
+        if len(equiv) == 1 and not agree:
+            return next(iter(equiv)), "the sister copy is the other edition's reading in another spelling"
+        if "om." in keys and len(worded) == 1:
+            # only when another edition has substantially the same words, if spelt its own way (Josh 18:28
+            # Γαβαωθιαρείμ / Γαβαὼθ καὶ Ἰαρὶμ), not merely some other word (Deut 12:11 OCR 'ἐῷ' / Brenton 'ὑμῶν')
+            import difflib
+            wk = next(iter(worded)).split()
+            if any(k != "om." and (2 * len(set(wk) & set(k.split())) >= len(wk) or difflib.SequenceMatcher(
+                    None, "".join(wk), k.replace(" ", ""), autojunk=False).ratio() >= 0.6) for k in outside):
+                return next(iter(worded)), "a gap in one copy where the other copies and another edition have the words"
+        lex = cv.lexicon
+        if base and lex is not None and key_of_sig[base] != "om.":
+            b_form = strip_punct(form_of_sig[base])
+            others = {key_of_sig[s] for s in sigs if s != base}
+            if " " not in b_form and len(others) == 1 and "om." not in others and lex.form_count(b_form) <= 1:
+                o_sig = next(s for s in sigs if s != base)
+                o_form = strip_punct(form_of_sig[o_sig])
+                if (" " not in o_form and lex.form_count(o_form) >= 20
+                        and b_form[:1].isupper() == o_form[:1].isupper()  # a name is not a common word (1 Chr 4:37 Ἰδιὰ / διὰ)
+                        and edit_distance(key_of_sig[base], key_of_sig[o_sig], limit=3) <= 2):
+                    return key_of_sig[o_sig], (f"the base copy's '{b_form}' occurs nowhere else in the corpus; the sister "
+                                               f"copies' '{o_form}' is common (a keying slip)")
+        keep = base or max(sigs, key=lambda s: cv.witness_weights.get(s, 0.0))
+        return key_of_sig[keep], "the base copy is kept"
+
     def _sister_copy_split(self, key_groups: Dict[str, List[Tuple[str, List[str]]]], cv: CollatedVerse
                            ) -> Tuple[Dict[str, List[Tuple[str, List[str]]]], Optional[Dict[str, Any]]]:
         """Two digital copies of one printed edition that disagree inside a unit where other editions
@@ -2583,26 +2711,26 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
         reading leaves the vote and is logged."""
         fams = cv.witness_families or {}
         key_of_sig = {s: k for k, members in key_groups.items() for _d, sigs in members for s in sigs}
+        form_of_sig = {s: d for _k, members in key_groups.items() for d, sigs in members for s in sigs}
         by_family: Dict[str, List[str]] = {}
         for s in key_of_sig:
             by_family.setdefault(fams.get(s) or _edition_family(s), []).append(s)
         drop: Dict[str, str] = {}
+        reasons: set = set()
         for fam, sigs in by_family.items():
             if len(sigs) < 2 or len({key_of_sig[s] for s in sigs}) < 2:
                 continue
             outside = {key_of_sig[s] for s in key_of_sig if s not in sigs}
             if not outside:
                 continue  # only this family votes here: handled as an encoding difference already
-            agree = [s for s in sigs if key_of_sig[s] in outside]
-            keep = (agree if len({key_of_sig[s] for s in agree}) == 1 else []) or \
-                ([cv.base_siglum] if cv.base_siglum in sigs else []) or \
-                [max(sigs, key=lambda s: cv.witness_weights.get(s, 0.0))]
-            keep_key = key_of_sig[keep[0]]
-            if keep_key == "om.":
-                continue  # agreeing on an omission is no evidence: a copy's words are never dropped for it
+            keep_key, why = self._sister_keep(sigs, key_of_sig, form_of_sig, outside, cv)
+            # _sister_keep already protects a genuine word of the base copy.
+            # When it selects an omission, the family's rejected word must also
+            # leave the vote; otherwise this one edition votes on both sides.
             for s in sigs:
                 if key_of_sig[s] != keep_key:
                     drop[s] = keep_key
+                    reasons.add(why)
         if not drop:
             return key_groups, None
         out: Dict[str, List[Tuple[str, List[str]]]] = {}
@@ -2618,8 +2746,8 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
         kept_form = next((d for d, _s in key_groups.get(kept_key, [])), kept_key)
         return out, {
             "kept_form": kept_form, "disregarded_forms": forms, "witnesses": sorted(drop),
-            "reason": "Encoding difference between digital copies of the same printed edition (the sister copy "
-                      "agrees with the other editions); not counted as a variant",
+            "reason": "Encoding difference between digital copies of the same printed edition ("
+                      + "; ".join(sorted(reasons)) + "); not counted as a variant",
         }
 
     def _pool_spellings(self, key_groups: Dict[str, List[Tuple[str, List[str]]]], cv: CollatedVerse,
@@ -2634,21 +2762,40 @@ class OfflinePhilologicalBrain(CriticalBrainProvider):
             return key_groups
         weight = {k: self._fam([s for _d, sg in key_groups[k] for s in sg], cv) for k in keys}
         merged: Dict[str, List[Tuple[str, List[str]]]] = {}
+        pooled = set()
+
+        def may_pool(leading: str, rep: str) -> bool:
+            if language == "greek":
+                left_number = any(is_letter_numeral(w) for w in leading.split())
+                right_number = any(is_letter_numeral(w) for w in rep.split())
+                if left_number != right_number:
+                    # Unambiguous numeral expansions already share a collation key.
+                    # If their keys still differ, do not assign an ambiguous βʹ to
+                    # both δύο and δευτέρᾳ and erase that grammatical distinction.
+                    return False
+            return is_orthographic_equivalence([leading, rep], language)[0]
+
         for k in sorted(keys, key=lambda k: (-weight[k], k)):
             rep = key_groups[k][0][0]
             # compared with the group's leading spelling (requiring equivalence with every member was
             # tried on 17 Nov: it only split spelling conventions such as ἀγαπᾶν / ἀγαπᾷν and
             # συλλαβεῖν / συνλαβεῖν into apparatus units, and changed no printed text)
             target = next((t for t in merged if len(t.split()) == len(k.split())
-                           and is_orthographic_equivalence([merged[t][0][0], rep], language)[0]), None)
+                           and may_pool(merged[t][0][0], rep)), None)
             if target is None:
                 merged[k] = list(key_groups[k])
             else:
                 merged[target] = merged[target] + list(key_groups[k])
-                # logged by the caller (invariant 7: nothing disappears silently)
-                shown = next((m for m, _s in merged[target] if _has_accent_marks(m)), merged[target][0][0])
+                pooled.add(target)
+        # The preferred displayed spelling can come from the newly merged group.
+        # Log *all other* spellings once, including the old leading group, rather
+        # than incorrectly listing the displayed spelling itself as discarded.
+        for target, members in merged.items():
+            if target in pooled:
+                shown = next((d for d, _s in members if _has_accent_marks(d)), members[0][0])
+                others = [(d, sg) for d, sg in members if d != shown]
                 self._last_pool_merges.append((
-                    shown, [d for d, _s in key_groups[k]], sorted({s for _d, sg in key_groups[k] for s in sg})))
+                    shown, [d for d, _s in others], sorted({s for _d, sg in others for s in sg})))
         if "om." in key_groups:
             merged["om."] = key_groups["om."]
         return merged

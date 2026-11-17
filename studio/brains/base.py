@@ -13,7 +13,7 @@ from typing import Any, Dict, List
 
 @dataclass
 class BrainConfig:
-    provider_id: str = "offline_philological"  # "offline_philological" | "textual_analysis" | "local_ollama" | "cloud_gemini"
+    provider_id: str = "offline_philological"  # also textual_analysis, openai_review, local_ollama, cloud_gemini
     offline_locked: bool = True                # Hard air-gap switch: blocks all non-localhost network I/O
     # Local offline LLM settings (127.0.0.1 only)
     local_endpoint: str = "http://127.0.0.1:11434/api/chat"
@@ -29,6 +29,10 @@ class BrainConfig:
     claude_model: str = "claude-opus-5-5"
     claude_effort: str = "high"                # low | medium | high | xhigh | max
     anthropic_api_key: str = ""                # blank = the SDK's own credential lookup
+    # OpenAI Review Brain: advisory, never changes the deterministic text or confidence.
+    openai_model: str = "gpt-6-astra"
+    openai_effort: str = "high"
+    openai_api_key: str = ""                   # blank = OPENAI_API_KEY environment variable
 
 
 @dataclass

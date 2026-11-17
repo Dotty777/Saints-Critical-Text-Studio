@@ -27,7 +27,7 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from .catalog import BookSpec, GREEK_RESEARCH_ROOT
+from .catalog import BookSpec, GREEK_RESEARCH_ROOT, LATIN_TRANSLATION_ROOT, STUDIO_ROOT, research_root
 
 BookText = Dict[int, Dict[int, str]]
 
@@ -85,6 +85,7 @@ def clear_caches() -> None:
     _wlc_index.cache_clear()
     _mam_index.cache_clear()
     _usfx_index.cache_clear()
+    _swete_csv_index.cache_clear()
 
 
 def _split_2esdras(book: BookSpec, chapters: BookText, offset: int) -> BookText:
@@ -100,10 +101,33 @@ def _split_2esdras(book: BookSpec, chapters: BookText, offset: int) -> BookText:
 # Public entry points
 # ---------------------------------------------------------------------------
 
+def resolve_corpus_path(path: Path) -> Path:
+    """Resolve any witness path (including legacy external or pre-rebrand paths) to its current
+    self-contained home inside Saints-Critical-Text-Studio."""
+    if path.exists():
+        return path
+    parts = path.parts
+    for i, part in enumerate(parts):
+        m = re.fullmatch(r"(?:Saints|Gemini)-(Greek|Hebrew|Latin)-(?:Research-Texts|Critical-Text)", part)
+        if m:
+            moved = research_root(m.group(1)).joinpath(*parts[i + 1:])
+            if moved.exists():
+                return moved
+        if part == "Latin-Translation":
+            moved_lat = LATIN_TRANSLATION_ROOT.joinpath(*parts[i + 1:])
+            if moved_lat.exists():
+                return moved_lat
+        if part in ("Gemini-Critical-Text-Studio", "Saints-Critical-Text-Studio"):
+            moved_st = STUDIO_ROOT.joinpath(*parts[i + 1:])
+            if moved_st.exists():
+                return moved_st
+    return path
+
+
 def load_book_from_witness(witness_row: Dict[str, object], book: BookSpec) -> BookText:
     """Return ``{chapter: {verse: text}}`` for one witness and book (cached)."""
     kind = str(witness_row["parser_kind"])
-    base_path = Path(str(witness_row["file_path"]))
+    base_path = resolve_corpus_path(Path(str(witness_row["file_path"])))
     if kind == "quarantined" or not base_path.exists():
         return {}
     path_str, mtime = _mtime_key(base_path)
@@ -126,6 +150,9 @@ def _load_book_cached(kind: str, path_str: str, _mtime: int, book: BookSpec) -> 
         return _parse_swete_clean(base_path, book)
     if kind == "first1k_tei":
         return _parse_first1k_tei(base_path, book)
+    if kind == "swete_csv":
+        abbr = SWETE_CSV_BOOKS.get(book.slug)
+        return _swete_csv_index(*_mtime_key(base_path / SWETE_CSV_WORDS)).get(abbr, {}) if abbr else {}
     if kind == "brenton_usfm":
         if not book.brenton_file:
             return {}
@@ -452,6 +479,103 @@ def _swete_tei_file(work_dir: Path) -> Optional[Path]:
         if "Swete" in read_text(fp)[:30000]:
             return fp
     return files[0] if files else None
+
+
+# Swete's edition in an independent transcription: Pasquale Amicarelli's text (first a BibleWorks module),
+# published as CSV files by the LXX-Swete-1930 project (GPL-3.0). It is not OCR, so it does not share the
+# misreadings of First1KGreek and Swete Clean, which are one OCR in two conversions.
+SWETE_CSV_WORDS = "01-Swete_word_with_punctuations.csv"   # running index <TAB> word (with punctuation)
+SWETE_CSV_VERSES = "00-Swete_versification.csv"          # index of a verse's first word <TAB> Book.ch:v
+# Its book abbreviations → catalogue slugs. Daniel is Theodotion ("Dat"; "Dan" is the Old Greek), as for the
+# other Swete copies. Ezra and Nehemiah are separate books here (no 2 Esdras offset). Left out: books outside
+# the catalogue, Swete's Old Greek Daniel and Susanna/Bel, and Sirach's prologue ("Sip"), which the other Swete
+# copies skip too.
+SWETE_CSV_BOOKS = {
+    "genesis": "Gen", "exodus": "Exo", "leviticus": "Lev", "numbers": "Num", "deuteronomy": "Deu",
+    "joshua": "Jos", "judges": "Jdg", "ruth": "Rut", "1-samuel": "1Sa", "2-samuel": "2Sa", "1-kings": "1Ki",
+    "2-kings": "2Ki", "1-chronicles": "1Ch", "2-chronicles": "2Ch", "ezra": "Ezr", "nehemiah": "Neh",
+    "esther": "Est", "1-maccabees": "1Ma", "2-maccabees": "2Ma", "job": "Job", "psalms": "Psa",
+    "proverbs": "Pro", "ecclesiastes": "Ecc", "song-of-songs": "Sol", "lamentations": "Lam",
+    "wisdom-of-solomon": "Wis", "sirach": "Sir", "isaiah": "Isa", "jeremiah": "Jer", "ezekiel": "Eze",
+    "daniel": "Dat", "hosea": "Hos", "joel": "Joe", "amos": "Amo", "obadiah": "Oba", "jonah": "Jon",
+    "micah": "Mic", "nahum": "Nah", "habakkuk": "Hab", "zephaniah": "Zep", "haggai": "Hag",
+    "zechariah": "Zec", "malachi": "Mal",
+}
+# Not words: the sub-verse numbers Swete prints inside a verse ("[1]" = 2:35a, "[2]" = 2:35b …, folded into
+# the verse as Brenton's \v 35a is) and the transcription's editorial signs ⸂ ⸃ ⸆.
+_SWETE_CSV_MARKS = re.compile(r"\[\d+[a-z]?\]|[⸂⸃⸆]")
+# Places where the transcription numbers and orders verses as Rahlfs does, not as Swete prints them: (book, chapter,
+# verse) → the verse they are appended to, in this order. Theodotion's Dan 3: Swete prints ψῦχος καὶ καῦμα and
+# πάχνη καὶ χιόνες after φῶς καὶ σκότος (3:72; Brenton's 72a–b), the transcription before νύκτες (3:69–70).
+_SWETE_CSV_MOVES = {("Dat", 3, 69): (3, 72), ("Dat", 3, 70): (3, 72)}
+# Words the transcription marks ⸂ ⸃ and prints at Rahlfs's place, where Swete prints them in another verse: the
+# marked span is moved there. Jer 10:5b ("αἰρόμενα ἀρθήσονται … ἐν αὐτοῖς") stands after 10:9 in Swete (B), as in
+# First1KGreek, Swete Clean and, for its second half, Brenton.
+_SWETE_CSV_SPAN_MOVES = {("Jer", 10, 5): (10, 9)}
+
+
+@functools.lru_cache(maxsize=2)
+def _swete_csv_index(words_path: str, _mtime: int) -> Dict[str, BookText]:
+    """The Swete CSV pair → ``{book abbreviation: {chapter: {verse: text}}}``.
+
+    Its numbering is Swete's: suffixed verses are folded into their base verse (Job 2:9 holds 9a–d, Esther 3:13
+    holds Addition B) and Sirach 30–36 stand in the conventional order, so Brenton and this text number alike
+    almost everywhere; Joel, Malachi and Proverbs 24–31 differ and are re-aligned by content like the other
+    copies. Square brackets enclose letters Swete supplies where Alexandrinus is damaged (Genesis): the
+    letters are kept, as in First1KGreek. Verses the transcription leaves empty (Swete prints the number with
+    no text, e.g. 1 Sam 17:12–31, Jer 10:6–8 — B lacks them — or a numbering gap) are left out: like the
+    silence of the other Swete copies, they cast no vote."""
+    fp = Path(words_path)
+    vfp = fp.with_name(SWETE_CSV_VERSES)
+    if not fp.exists() or not vfp.exists():
+        return {}
+    words: List[str] = [""]  # 1-based running index
+    with fp.open(encoding="utf-8-sig", errors="replace") as f:
+        for line in f:
+            idx, _tab, word = line.rstrip("\r\n").partition("\t")
+            if idx.strip().isdigit():
+                n = int(idx)
+                if n >= len(words):
+                    words.extend([""] * (n + 1 - len(words)))
+                words[n] = word
+    starts: List[Tuple[int, str, int, int]] = []
+    with vfp.open(encoding="utf-8-sig", errors="replace") as f:
+        for line in f:
+            idx, _tab, ref = line.rstrip("\r\n").partition("\t")
+            m = re.fullmatch(r"([1-4]?[A-Za-z]+)\.(\d+):(\d+)", ref.strip())
+            if idx.strip().isdigit() and m:
+                starts.append((int(idx), m.group(1), int(m.group(2)), int(m.group(3))))
+    starts.sort()
+    wanted = set(SWETE_CSV_BOOKS.values())
+    out: Dict[str, BookText] = {}
+    moved_spans: List[Tuple[str, Tuple[int, int], str]] = []
+    for k, (first, abbr, ch, v) in enumerate(starts):
+        if abbr not in wanted:
+            continue
+        last = starts[k + 1][0] if k + 1 < len(starts) else len(words)
+        raw = " ".join(w for w in words[first:last] if w)
+        if (abbr, ch, v) in _SWETE_CSV_SPAN_MOVES:
+            span = re.search(r"⸂([^⸃]*)⸃", raw)
+            if span:
+                moved_spans.append((abbr, _SWETE_CSV_SPAN_MOVES[(abbr, ch, v)], span.group(1)))
+                raw = raw[: span.start()] + " " + raw[span.end():]
+        raw = _SWETE_CSV_MARKS.sub(" ", unicodedata.normalize("NFC", raw))
+        # a space missing after punctuation between two words ('Σωφάρ,Γοθὸμ', Gen 36:11) is spacing, not a reading
+        raw = re.sub(rf"(?<=[{_GREEK_CHARS}{_COMBINING}])([,.;·:{chr(0x387)}])(?=[{_GREEK_CHARS}])", r"\1 ", raw)
+        text = _attach_free_punct(norm_ws(re.sub(r"[\[\]()]", "", raw)))
+        if text:
+            out.setdefault(abbr, {}).setdefault(ch, {})[v] = text
+    for abbr, (tch, tv), span_text in moved_spans:
+        span_text = _attach_free_punct(norm_ws(_SWETE_CSV_MARKS.sub(" ", unicodedata.normalize("NFC", span_text))))
+        target = out.setdefault(abbr, {}).setdefault(tch, {})
+        target[tv] = (target.get(tv, "") + " " + span_text).strip()
+    for (abbr, ch, v), (tch, tv) in sorted(_SWETE_CSV_MOVES.items()):
+        moved = out.get(abbr, {}).get(ch, {}).pop(v, "")
+        if moved and out[abbr].get(tch, {}).get(tv):
+            out[abbr][tch][tv] += " " + moved
+        elif moved:
+            out[abbr][ch][v] = moved  # target missing: leave the verse where it was rather than lose it
+    return out
 
 
 _USFM_DROP_LINES = re.compile(r"^\\(?:id|ide|h|toc\d*|mt\d*|ms\d*|mr|r|s\d*|sr|ip|is\d*|io\d*|imt\d*|rem|cl|sp|sts)\b.*$", re.M)

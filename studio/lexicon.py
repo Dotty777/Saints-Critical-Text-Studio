@@ -24,7 +24,7 @@ from typing import Dict, Iterable, List, Optional
 
 from .catalog import DATA_DIR, EDITION_FAMILIES, get_books_for_language
 from .collator import canonical_compare_key, is_letter_numeral, is_nomen_sacrum, strip_punct, tokenize_for_alignment
-from .parsers import load_book_from_witness
+from .parsers import load_book_from_witness, resolve_corpus_path
 
 LEXICON_FORMAT = 4
 _LOCK = threading.Lock()
@@ -72,7 +72,7 @@ def edit_distance(a: str, b: str, limit: int = 3) -> int:
 def _signature(language: str, witnesses: Iterable[Dict[str, object]]) -> str:
     parts: List[str] = [str(LEXICON_FORMAT), language]
     for w in sorted(witnesses, key=lambda r: str(r["id"])):
-        p = Path(str(w["file_path"]))
+        p = resolve_corpus_path(Path(str(w["file_path"])))
         try:
             mtime = p.stat().st_mtime_ns
         except OSError:

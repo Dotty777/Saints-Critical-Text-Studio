@@ -1,7 +1,9 @@
-"""Headless CLI for Gemini Critical Text Studio (For Automation, Developers & AI Agents).
+"""Headless CLI for Saints Critical Text Studio (For Automation, Developers & AI Agents).
 
 Examples:
     python cli.py status
+    python cli.py library
+    python cli.py reexport
     python cli.py collate --lang greek --book genesis --chapters 1-3
     python cli.py collate --lang greek --book matthew --chapters 1
     python cli.py gatekeep --lang greek --siglum "MS-Test" --title "Test Fragment" --file sample.txt
@@ -37,18 +39,24 @@ def _parse_chapter_range(spec: str, max_ch: int) -> List[int]:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(description="Gemini Critical Text Studio — Offline CLI")
+    parser = argparse.ArgumentParser(description="Saints Critical Text Studio — Offline CLI")
     sub = parser.add_subparsers(dest="cmd", required=True)
 
     sub.add_parser("status", help="Show registered witnesses and Gatekeeper statuses across Greek, Hebrew, and Latin")
+    sub.add_parser("library", help="Show saved Saints Critical Text chapters inside the Studio home")
+    sub.add_parser("reexport", help="Re-export all saved chapters to their in-Studio Saints-*-Critical-Text homes")
 
     p_col = sub.add_parser("collate", help="Collate and adjudicate one or more chapters offline")
     p_col.add_argument("--lang", required=True, choices=["greek", "hebrew", "latin"])
     p_col.add_argument("--book", required=True, help="Book slug, e.g. genesis, matthew, psalms")
     p_col.add_argument("--chapters", default="1", help="Chapter number, range (e.g. 1-5), or 'all'")
     p_col.add_argument("--sync-drive", action="store_true", help="Also sync output Markdown to Google Drive (requires unlock)")
-    p_col.add_argument("--brain", choices=["offline_philological", "textual_analysis", "local_ollama", "cloud_gemini"],
-                       help="Brain for this run only (default: the one saved in settings)")
+    p_col.add_argument("--allow-network", action="store_true", help="Unlock cloud reviews for this run only (API usage may incur charges)")
+    p_col.add_argument(
+        "--brain",
+        choices=["offline_philological", "textual_analysis", "openai_review", "local_ollama", "cloud_gemini"],
+        help="Brain for this run only (default: the one saved in settings)",
+    )
 
     p_gk = sub.add_parser("gatekeep", help="Evaluate and register a new witness file via the AI Gatekeeper")
     p_gk.add_argument("--lang", required=True, choices=["greek", "hebrew", "latin"])
@@ -71,6 +79,25 @@ def main() -> int:
                 print(f"  [{r['status']:21s}] Tier {r['tier']} | w={r['weight']:.2f} | {r['siglum']:26s} | {r['title']}")
         return 0
 
+    if args.cmd == "library":
+        for lang in ("greek", "hebrew", "latin"):
+            s = engine.get_edition_home_summary(lang)
+            print(
+                f"\n=== {s['edition_title']} ({s['saved_chapter_count']}/{s['total_chapters_in_canon']} chapters, "
+                f"{s['saved_verse_count']} verses) ===\n  Home: {s['home_path']}"
+            )
+            for row in s["saved_chapters"]:
+                print(
+                    f"  - {row['book_title']} {int(row['chapter']):02d} ({row['verse_count']} vv., "
+                    f"{row['variant_verse_count']} apparatus) -> {row['local_md_path']}"
+                )
+        return 0
+
+    if args.cmd == "reexport":
+        n = engine.reexport_all_saved_chapters()
+        print(f"Re-exported {n} saved Saints Critical Text chapter(s) inside Saints-Critical-Text-Studio.")
+        return 0
+
     if args.cmd == "collate":
         slug = args.book.lower()
         if slug not in BOOKS_BY_SLUG:
@@ -82,7 +109,9 @@ def main() -> int:
             print(f"No valid chapters in '{args.chapters}' ({book.title} has {book.chapters}).", file=sys.stderr)
             return 2
         if args.brain:
-            engine.config.provider_id = args.brain  # this run only; settings.json is not changed
+            engine.config.provider_id = args.brain
+        if args.allow_network:
+            engine.config.offline_locked = False
         failures = 0
         for ch in chapters:
             try:
@@ -116,7 +145,20 @@ def main() -> int:
             declared_license=args.license,
             source_file=Path(args.file),
         )
-        print(json.dumps({"witness_id": wid, "decision": verdict.decision, "tier": verdict.tier_assigned, "weight": verdict.recommended_weight, "summary": verdict.summary, "reasons": verdict.reasons}, indent=2, ensure_ascii=False))
+        print(
+            json.dumps(
+                {
+                    "witness_id": wid,
+                    "decision": verdict.decision,
+                    "tier": verdict.tier_assigned,
+                    "weight": verdict.recommended_weight,
+                    "summary": verdict.summary,
+                    "reasons": verdict.reasons,
+                },
+                indent=2,
+                ensure_ascii=False,
+            )
+        )
         return 0
 
     return 0

@@ -1,0 +1,1 @@
+python3 download_greek_corpora.py --out ./greek_sources

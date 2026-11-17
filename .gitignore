@@ -10,3 +10,11 @@ build/
 # Local runtime state & private API keys (never commit secrets!)
 data/
 
+# Large multi-gigabyte raw witness research corpora inside Saints-*-Critical-Text
+# (Remain on disk inside Saints-Critical-Text-Studio for 100% self-contained offline operation,
+# while keeping Git commits lightweight and tracking the reconstructed Saints Critical Text chapters!)
+Saints-*-Critical-Text/*_Tier*/
+Saints-*-Critical-Text/*-base/
+Saints-*-Critical-Text/*.zip
+Saints-Latin-Critical-Text/Latin/
+Saints-Latin-Critical-Text/saints-latin-column/

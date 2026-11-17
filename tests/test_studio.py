@@ -1,6 +1,6 @@
-"""Automated offline test suite for Gemini Critical Text Studio.
+"""Automated offline test suite for Saints Critical Text Studio.
 
-The suite never touches the real database or the Gemini-*-Critical-Text folders: the
+The suite never touches the real database or the Saints-*-Critical-Text folders: the
 environment variables below point the Studio at a temporary folder *before* it is imported.
 Tests that read the real research corpora skip themselves when the corpora are absent.
 """
@@ -114,6 +114,10 @@ class TestGatekeeper(unittest.TestCase):
 
 
 class TestParsers(unittest.TestCase):
+    def test_matthew_1_18_keeps_uncorrected_sinaiticus_spelling(self) -> None:
+        # CNTR 01.txt, 40001018: x is the original hand, the next group its correction.
+        self.assertEqual(clean_cntr_mss_line("x{μνησ/στευθισησ} {μνησ/τευθεισησ}"), "μνησστευθισησ")
+
     def test_cntr_mes_markup(self) -> None:
         line = "\\1186βιβλοσ γενεσεωσ =ιυ =χυ /υιου δαυειδ γενε|αι $ιδ x{ι/σακ ισακ} {ι/σαακ ισαακ δε} το¯ {και} a{ϗ ελ/θον} ~του"
         out = clean_cntr_mss_line(line)
@@ -161,8 +165,91 @@ class TestParsers(unittest.TestCase):
         self.assertEqual(book[3][1], "Ψαλμὸς τῷ Δαυίδ Κύριε τί ἐπληθύνθησαν")
         self.assertEqual(book[3][2], "πολλοὶ")
 
+    def test_swete_csv_transcription(self) -> None:
+        from studio.catalog import BOOKS_BY_SLUG
+        from studio.parsers import SWETE_CSV_VERSES, SWETE_CSV_WORDS, load_book_from_witness
+        folder = Path(_SANDBOX) / "swete_csv"
+        folder.mkdir(exist_ok=True)
+        words = ["ΕΝ", "ἀρχῇ", "ἐποίησεν", "⸂⸆⸃", "πετόμεν[α]", "[τὰ", "με]γάλα·",   # Gen 1:1
+                 "καὶ", "ἐγένετο", "[1]", "Καὶ", "ἔδωκεν", ".",                       # Gen 1:2 with sub-verse 2a
+                 "",                                                                  # Gen 1:3 left empty
+                 "λόγος", "(ὅτι", "τόπος)",                                           # Gen 1:4
+                 "Λόγοι", "Νεεμία",                                                   # Neh 1:1
+                 "πρόλογος"]                                                          # Sip 1:1 (prologue)
+        (folder / SWETE_CSV_WORDS).write_text("".join(f"{i}\t{w}\n" for i, w in enumerate(words, 1)), encoding="utf-8")
+        (folder / SWETE_CSV_VERSES).write_text("1\tGen.1:1\n8\tGen.1:2\n14\tGen.1:3\n15\tGen.1:4\n18\tNeh.1:1\n20\tSip.1:1\n",
+                                               encoding="utf-8")
+        row = {"parser_kind": "swete_csv", "file_path": str(folder)}
+        gen = load_book_from_witness(row, BOOKS_BY_SLUG["genesis"])
+        self.assertEqual(gen[1][1], "ΕΝ ἀρχῇ ἐποίησεν πετόμενα τὰ μεγάλα·")  # signs dropped, supplied letters kept
+        self.assertEqual(gen[1][2], "καὶ ἐγένετο Καὶ ἔδωκεν.")  # sub-verse folded into its verse, like Brenton's \v 2a
+        self.assertNotIn(3, gen[1], "an empty verse casts no vote")
+        self.assertEqual(gen[1][4], "λόγος ὅτι τόπος")
+        self.assertEqual(load_book_from_witness(row, BOOKS_BY_SLUG["nehemiah"]), {1: {1: "Λόγοι Νεεμία"}})
+        self.assertEqual(load_book_from_witness(row, BOOKS_BY_SLUG["ezra"]), {}, "Ezra and Nehemiah are separate books")
+        self.assertEqual(load_book_from_witness(row, BOOKS_BY_SLUG["sirach"]), {}, "Sirach's prologue is not a verse")
+
+    def test_swete_copies_are_one_edition_and_the_transcription_leads(self) -> None:
+        from studio.catalog import EDITION_FAMILIES, ORTHOGRAPHIC_BASE
+        from studio.db import get_conn, init_db
+        init_db()
+        with get_conn() as conn:
+            rows = {r["id"]: r for r in conn.execute("SELECT * FROM witnesses WHERE language = 'greek'")}
+        swete = [wid for wid, fam in EDITION_FAMILIES.items() if fam == "swete_edition"]
+        self.assertEqual(sorted(swete), ["grk-1st1k-lxx", "grk-swete-csv", "grk-swete-lxx"])
+        self.assertEqual(max(swete, key=lambda wid: rows[wid]["weight"]), "grk-swete-csv")
+        self.assertEqual(rows["grk-swete-csv"]["license"], "GPL-3.0")
+        self.assertTrue(rows["grk-swete-csv"]["siglum"].startswith("Swete"), "the stream map keys on the siglum")
+        self.assertEqual(ORTHOGRAPHIC_BASE[("greek", "OT")][0], "swete_csv")
+
 
 class TestCollatorRules(unittest.TestCase):
+    def test_numeral_equivalence_requires_equal_values_and_wording(self) -> None:
+        for forms in (["χ΄", "τετρακόσιοι"], ["ν΄", "πεντηκονταεπτά"], ["η΄", "ὀκτωκαίδεκα"],
+                      ["ιβ᾽", "οβ΄", "δώδεκα"], ["γʹ", "ἢ"], ["βʹ", "καί"],
+                      ["γʹ σκηνάς", "σκηνὰς τρεῖς"], ["βʹ", "δύο", "δευτέρᾳ"]):
+            self.assertFalse(is_orthographic_equivalence(forms, "greek")[0], forms)
+        for forms in (["η᾽", "ἢ"], ["δʹ", "δ᾽"], ["ςʹ", "σʹ"]):
+            self.assertFalse(is_orthographic_equivalence(forms, "greek")[0], forms)
+            cv = align_witnesses_for_verse(1, dict(zip(("A", "B"), forms)), {"A": 0.9, "B": 0.8}, "greek")
+            self.assertEqual(cv.slots[0].kind, "substantive_variant", forms)
+            self.assertEqual(len(set(cv.slots[0].form_keys.values())), 2, forms)
+        for forms in (["ιβ΄", "δώδεκα"], ["κ᾽", "κ΄", "εἴκοσι"], ["φ΄", "πεντακόσιοι"],
+                      ["δʹ", "τεσσάρων"], ["͵β", "δισχίλιοι"], ["κθ΄", "εἰκοσιεννέα"],
+                      ["δʹ", "τέσσαρας"], ["γʹ", "τρίτος"], ["δʹ", "τέταρτος"],
+                      ["ιβʹ", "δωδέκατος"], ["μʹ", "τεσσαράκοντα", "τεσσεράκοντα"]):
+            self.assertTrue(is_orthographic_equivalence(forms, "greek")[0], forms)
+
+    def test_numerals_do_not_include_elisions_or_damaged_words(self) -> None:
+        from studio.collator import is_letter_numeral, _greek_letter_value
+        for token in ("δ᾽", "΄οὐκ", "ἀγχιστε΄πυσῃ", "κ΄δρου", "πα΄ντας", "βιʹ"):
+            self.assertFalse(is_letter_numeral(token), token)
+        self.assertEqual(_greek_letter_value("χ΄"), 600)
+        self.assertEqual(_greek_letter_value("υ΄"), 400)
+        self.assertEqual(_greek_letter_value("͵βκʹ"), 2020)
+        self.assertTrue(is_orthographic_equivalence(["δ᾽", "δέ"], "greek")[0])
+
+    def test_numerals_align_with_the_number_not_its_neighbour(self) -> None:
+        cv = align_witnesses_for_verse(20, {"A": "δύο ἢ τρεῖς", "B": "δυο η γʹ"},
+                                       {"A": 0.9, "B": 0.96}, "greek")
+        self.assertEqual(len(cv.slots), 3)
+        self.assertEqual(set(cv.slots[1].raw_forms), {"ἢ", "η"})
+        self.assertEqual(set(cv.slots[2].raw_forms), {"τρεῖς", "γʹ"})
+        self.assertTrue(all(s.kind == "orthographic_noise" for s in cv.slots))
+
+    def test_combined_itacism_and_doubled_consonant(self) -> None:
+        forms = ["μνηστευθείσης", "μνησστευθισησ"]
+        for pair in (forms, forms[::-1], forms + ["μνηστευθισης"]):
+            ok, reason = is_orthographic_equivalence(pair, "greek")
+            self.assertTrue(ok, pair)
+            self.assertIn("ει / ι", reason)
+            self.assertIn("double", reason)
+        # Morphological distinctions and other vowel/prefix changes remain substantive.
+        for pair in (["βάλλειν", "βαλιν"], ["γέννησις", "γενεσισ"], ["γεννήματα", "γενηματα"],
+                     ["ἡμεῖς", "ὑμῖς"], ["ἐκρίθη", "ἐγκρειθη"], ["μνηστευθείσης", ""],
+                     ["χειμάρρων", "χιμάρων"], ["χείμαρροι", "χίμαροι"]):
+            self.assertFalse(is_orthographic_equivalence(pair, "greek")[0], pair)
+
     def test_movable_nu_only_on_real_movable_nu(self) -> None:
         self.assertTrue(is_orthographic_equivalence(["ἐκάλεσεν", "ἐκάλεσε"], "greek")[0])
         self.assertTrue(is_orthographic_equivalence(["πᾶσιν", "πᾶσι"], "greek")[0])
@@ -221,6 +308,41 @@ class TestCollatorRules(unittest.TestCase):
 
 
 class TestAdjudicationRules(unittest.TestCase):
+    def test_ambiguous_numeral_does_not_pool_distinct_grammatical_forms(self) -> None:
+        cv = align_witnesses_for_verse(1, {"A": "δύο", "B": "δευτέρᾳ", "C": "βʹ"},
+                                       {"A": 0.7, "B": 0.8, "C": 0.98}, "greek")
+        result = OfflinePhilologicalBrain().adjudicate_chapter("greek", "Test", 1, [cv])[0]
+        self.assertEqual(len(result.apparatus), 1)
+        self.assertEqual({v["reading"] for v in result.apparatus[0].variants}, {"δύο", "δευτέρᾳ"})
+
+    def test_combined_spelling_is_logged_and_preserves_the_witness(self) -> None:
+        from studio.brains.textual_analysis import TextualAnalysisBrain
+        texts = {"SBLGNT": "μνηστευθείσης τῆς μητρὸς", "א (01)": "μνησστευθισησ τησ μητροσ"}
+        cv = align_witnesses_for_verse(18, texts, {"SBLGNT": 0.9, "א (01)": 0.96}, "greek")
+        cv.base_siglum = "SBLGNT"
+        cv.testament = "NT"
+        for brain in (OfflinePhilologicalBrain(), TextualAnalysisBrain()):
+            result = brain.adjudicate_chapter("greek", "Matthew", 1, [cv])[0]
+            self.assertEqual(result.critical_text, texts["SBLGNT"])
+            self.assertEqual(result.apparatus, [])
+            noise = next(d for d in result.disregarded if "μνησστευθισησ" in d.disregarded_forms)
+            self.assertIn("א (01)", noise.witnesses)
+            self.assertIn("ει / ι", noise.reason)
+            self.assertEqual(cv.witness_texts["א (01)"], texts["א (01)"])
+
+    def test_combined_spelling_pools_support_without_merging_other_readings(self) -> None:
+        texts = {"A": "μνηστευθείσης", "B": "μνησστευθισησ", "C": "λυθείσης"}
+        cv = align_witnesses_for_verse(1, texts, {"A": 0.7, "B": 0.7, "C": 0.98}, "greek")
+        cv.base_siglum = "A"
+        cv.testament = "NT"
+        result = OfflinePhilologicalBrain().adjudicate_chapter("greek", "Test", 1, [cv])[0]
+        self.assertEqual(result.critical_text, "μνηστευθείσης")
+        self.assertEqual(len(result.apparatus), 1)
+        unit = result.apparatus[0]
+        self.assertEqual(set(unit.lemma_witnesses), {"A", "B"})
+        self.assertEqual([v["reading"] for v in unit.variants], ["λυθείσης"])
+        self.assertTrue(any("μνησστευθισησ" in d.disregarded_forms for d in result.disregarded))
+
     brain = OfflinePhilologicalBrain()
 
     def adjudicate(self, texts, weights, language="greek", **extra):
@@ -236,6 +358,16 @@ class TestAdjudicationRules(unittest.TestCase):
         )
         self.assertTrue(adj.critical_text.startswith("ἀμὴν ἀμὴν"), adj.critical_text)
         self.assertTrue(adj.apparatus, "the omission must stay visible in the apparatus")
+
+    def test_sister_copy_omission_still_counts_as_one_edition(self) -> None:
+        adj = self.adjudicate(
+            {"CSV": "καὶ εἶπεν", "OCR": "καὶ μος εἶπεν", "Other": "καὶ λόγον εἶπεν"},
+            {"CSV": 0.93, "OCR": 0.92, "Other": 0.84},
+            witness_families={"CSV": "swete", "OCR": "swete", "Other": "other"},
+            base_siglum="CSV", testament="OT")
+        self.assertEqual(adj.critical_text, "καὶ εἶπεν")
+        self.assertFalse(any(v["reading"] == "μος" for a in adj.apparatus for v in a.variants))
+        self.assertTrue(any("μος" in d.disregarded_forms and "OCR" in d.witnesses for d in adj.disregarded))
 
     def test_verse_absent_from_heavier_witnesses_is_bracketed_not_deleted(self) -> None:
         adj = self.adjudicate(
@@ -365,6 +497,36 @@ class TestAdjudicationRules(unittest.TestCase):
         readings = {" ".join(t.replace("·", "").replace(",", "").split()[4:]) for t in texts.values()}
         self.assertTrue(any(canonical_compare_key(printed, "greek") == canonical_compare_key(r, "greek") for r in readings),
                         adj.critical_text)
+
+    def test_three_swete_copies_vote_once(self) -> None:
+        fam = {"CSV": "swete", "1st1K": "swete", "Swete": "swete", "Brenton": "brenton"}
+        w = {"CSV": 0.93, "1st1K": 0.92, "Swete": 0.90, "Brenton": 0.84}
+        ot = dict(witness_families=fam, base_siglum="CSV", testament="OT", lexicon=self._Lex({}))
+        # one word of the clean copy is not outvoted by the OCR copies' gap plus Brenton's joined form (Josh 8:9)
+        adj = self.adjudicate({"CSV": "καὶ ἀσπὶς ἀνὰ μέσον τῶν ὤμων", "1st1K": "καὶ ἀσπὶς ἀνὰ τῶν ὤμων",
+                               "Swete": "καὶ ἀσπὶς ἀνὰ τῶν ὤμων", "Brenton": "καὶ ἀσπὶς ἀναμέσον τῶν ὤμων"}, w, **ot)
+        self.assertIn("ἀνὰ μέσον τῶν", adj.critical_text)
+        # the copy that is the other edition's reading in another spelling stands for the edition (2 Sam 9:5)
+        adj = self.adjudicate({"CSV": "τοῦ οἴκου Μαξεὶρ υἱοῦ", "1st1K": "τοῦ οἴκου Μαχεὶρ υἱοῦ",
+                               "Swete": "τοῦ οἴκου Μαχεὶρ υἱοῦ", "Brenton": "τοῦ οἴκου Μαχὶρ υἱοῦ"}, w, **ot)
+        self.assertIn("Μαχ", adj.critical_text)
+        self.assertNotIn("Μαξ", adj.critical_text)
+        # words one copy skipped stay when the other copies and another edition have words there (Josh 10:35)
+        adj = self.adjudicate({"CSV": "καὶ ἐφόνευσεν ὃν τρόπον",
+                               "1st1K": "καὶ ἐφόνευσεν αὐτὴν ἐν στόματι ξίφους ὃν τρόπον",
+                               "Swete": "καὶ ἐφόνευσεν αὐτὴν ἐν στόματι ξίφους ὃν τρόπον",
+                               "Brenton": "καὶ ἐφόνευσεν αὐτὴν ἐν στόματι ῥομφαίας ὃν τρόπον"}, w, **ot)
+        self.assertIn("ἐν στόματι ξίφους", adj.critical_text)
+
+        class _Forms(self._Lex):
+            def form_count(self, f):
+                return {"Ἰεδᾶε": 1}.get(f, 50)
+
+        # the clean copy's form found nowhere else, one letter from the OCR copies' common form: a keying slip
+        adj = self.adjudicate({"CSV": "μετ αὐτοῦ Ἰεδᾶε ὁ πατὴρ", "1st1K": "μετ αὐτοῦ Ἰωδᾶε ὁ πατὴρ",
+                               "Swete": "μετ αὐτοῦ Ἰωδᾶε ὁ πατὴρ", "Brenton": "μετ αὐτοῦ Ἰωιαδὲ ὁ πατὴρ"},
+                              w, **dict(ot, lexicon=_Forms({})))
+        self.assertIn("Ἰωδᾶε", adj.critical_text)
 
     def test_sister_copy_slip_is_not_a_variant_and_pooling_is_logged(self) -> None:
         # Deut 31:12: Swete Clean's 'Τύριον' against First1KGreek and Brenton (invariant 4).
@@ -609,6 +771,51 @@ class TestTextualAnalysisOnCorpus(unittest.TestCase):
 
 @unittest.skipUnless(HAVE_CORPORA, "research corpora not present")
 class TestRealCorpus(unittest.TestCase):
+    def test_normal_base_word_is_not_a_suffix_echo(self) -> None:
+        verse = self.verse(self.engine.collate_and_adjudicate("greek", "genesis", 10), 32)
+        self.assertIn("κατὰ τὰ ἔθνη", verse["critical_text"])
+        verse = self.verse(self.engine.collate_and_adjudicate("greek", "isaiah", 48), 8)
+        self.assertNotIn("μος", verse["critical_text"].split())
+
+    def test_joshua_18_does_not_borrow_zebulun_from_next_chapter(self) -> None:
+        verse = self.verse(self.engine.collate_and_adjudicate("greek", "joshua", 18), 28)
+        self.assertNotIn("Ζαβουλ", verse["witness_readings"]["Swete-Amicarelli"])
+        self.assertNotIn("Ζαβουλ", verse["critical_text"])
+        self.assertNotIn("Swete-Amicarelli", verse["witness_refs"])
+        self.assertIn("Γαβαωθιαρείμ", verse["critical_text"])
+        self.assertIn("πόλεις τρεῖς καὶ δέκα", verse["critical_text"])
+        self.assertIn("ἡ κληρονομία υἱῶν Βενιαμεὶν", verse["critical_text"])
+
+    def test_micah_6_7_distinct_words_are_not_spelling_noise(self) -> None:
+        result = self.engine.collate_and_adjudicate("greek", "micah", 6)
+        verse = self.verse(result, 7)
+        self.assertTrue(any(a["lemma"] == "χειμάρρων" and any(v["reading"] == "χιμάρων" for v in a["variants"])
+                            for a in verse["apparatus"]))
+
+    def test_matthew_1_18_spelling_stays_in_noise_log(self) -> None:
+        result = self.engine.collate_and_adjudicate("greek", "matthew", 1)
+        verse = self.verse(result, 18)
+        self.assertIn("μνηστευθείσης", verse["critical_text"])
+        self.assertIn("μνησστευθισησ", verse["witness_readings"]["א (01)"])
+        self.assertFalse(any("μνησστευθισησ" in v["reading"] for a in verse["apparatus"] for v in a["variants"]))
+        self.assertTrue(any("μνησστευθισησ" in d["disregarded_forms"] and "double" in d["reason"]
+                            for d in verse["disregarded"]))
+        self.assertTrue(any(v["reading"] == "γέννησις" for a in verse["apparatus"] for v in a["variants"]))
+
+    def test_numbers_26_different_numbers_stay_in_apparatus(self) -> None:
+        result = self.engine.collate_and_adjudicate("greek", "numbers", 26)
+        for vnum in (31, 47):
+            verse = self.verse(result, vnum)
+            self.assertTrue(any("τετρακόσιοι" in v["reading"] for a in verse["apparatus"] for v in a["variants"]), vnum)
+            self.assertIn("χ", verse["critical_text"])
+
+    def test_matthew_18_20_numeral_is_not_a_conjunction(self) -> None:
+        result = self.engine.collate_and_adjudicate("greek", "matthew", 18)
+        verse = self.verse(result, 20)
+        self.assertIn("δύο ἢ τρεῖς", verse["critical_text"])
+        self.assertFalse(any(d["kept_form"] == "ἢ" and any("γʹ" in f for f in d["disregarded_forms"])
+                             for d in verse["disregarded"]))
+
     @classmethod
     def setUpClass(cls) -> None:
         from studio.engine import CriticalTextEngine
@@ -701,7 +908,38 @@ class TestRealCorpus(unittest.TestCase):
         sigla = {str(w["siglum"]) for w in data["admitted"]}
         self.assertNotIn("Swete (B/A/א)", sigla)
         self.assertIn("1st1K-LXX", sigla)
+        self.assertIn("Swete-Amicarelli", sigla, "the transcription's Isaiah is Swete's own (B), so it votes")
         self.assertTrue(any("Ottley" in n for n in data["versification_notes"]))
+
+    def test_witness_paths_stored_before_the_corpora_moved_still_load(self) -> None:
+        from studio.catalog import BOOKS_BY_SLUG
+        from studio.parsers import load_book_from_witness, resolve_corpus_path
+        old = Path("C:/old place/Saints-Greek-Research-Texts/01_Tier1_Modern_Critical_Open/OT_LXX_Swete_CSV")
+        self.assertEqual(resolve_corpus_path(old), GREEK_RESEARCH_ROOT / "01_Tier1_Modern_Critical_Open" / "OT_LXX_Swete_CSV")
+        row = {"parser_kind": "swete_csv", "file_path": str(old)}
+        self.assertIn(1, load_book_from_witness(row, BOOKS_BY_SLUG["ruth"]))
+
+    def test_swete_transcription_numbering_and_spelling(self) -> None:
+        # It reads Swete's text, numbered like Brenton: Wisdom 16 (First1KGreek calls it 17) and Sirach 30–36.
+        wis = self.engine.build_collation("greek", "wisdom-of-solomon", 16)
+        v1 = next(cv for cv in wis["collated"] if cv.verse == 1)
+        self.assertNotIn("Swete-Amicarelli", v1.witness_refs, "same number as Brenton")
+        self.assertEqual(v1.witness_refs.get("1st1K-LXX"), "17:1")
+        sir = self.engine.build_collation("greek", "sirach", 30)
+        self.assertNotIn("Swete-Amicarelli", next(cv for cv in sir["collated"] if cv.verse == 25).witness_refs)
+        self.assertEqual(sir["base_siglum"], "Swete-Amicarelli")
+        # An OCR line loss in the shared OCR (First1KGreek and Swete Clean print only "... τὴν περὶ αὐτοῦ")
+        # no longer reaches the text.
+        lev = self.engine.collate_and_adjudicate("greek", "leviticus", 1)
+        self.assertIn("καρπώματος", self.verse(lev, 4)["critical_text"])
+        # Theodotion's Dan 3: the transcription's Rahlfs-ordered 3:69–70 stand after φῶς καὶ σκότος, as Swete prints them.
+        dan = self.engine.build_collation("greek", "daniel", 3)
+        self.assertNotIn(69, [cv.verse for cv in dan["collated"]])
+        self.assertIn("ψῦχος", next(cv for cv in dan["collated"] if cv.verse == 72).witness_texts["Swete-Amicarelli"])
+        # Josh 18:28: the transcription skips half a line; Brenton prints those words in neighbouring units, so it
+        # only seems to agree with the skip. The OCR copies' words stay.
+        jos = self.engine.collate_and_adjudicate("greek", "joshua", 18)
+        self.assertIn("πόλεις τρεῖς καὶ δέκα", self.verse(jos, 28)["critical_text"])
 
     def test_first1k_reads_swetes_sirach_and_joins_line_breaks(self) -> None:
         from studio.catalog import BOOKS_BY_SLUG
@@ -733,6 +971,341 @@ class TestRealCorpus(unittest.TestCase):
     def test_invalid_chapter_is_rejected(self) -> None:
         with self.assertRaises(ValueError):
             self.engine.collate_and_adjudicate("greek", "jude", 2)
+
+    def test_saints_branding_and_library_home(self) -> None:
+        import json
+        res = self.engine.collate_and_adjudicate("greek", "ruth", 1)
+        md_path = Path(res["local_md_path"])
+        js_path = Path(res["local_json_path"])
+        self.assertIn("Saints-Greek-Critical-Text", str(md_path))
+        md_text = md_path.read_text(encoding="utf-8")
+        self.assertIn("Saints Greek Critical Text", md_text)
+        self.assertNotIn("Gemini Greek Critical Text", md_text)
+        js_obj = json.loads(js_path.read_text(encoding="utf-8"))
+        self.assertEqual(js_obj["edition"], "Saints Greek Critical Text")
+        home = self.engine.get_edition_home_summary("greek")
+        self.assertEqual(home["edition_title"], "Saints Greek Critical Text")
+        self.assertGreaterEqual(home["saved_chapter_count"], 1)
+
+
+class TestOpenAIReview(unittest.TestCase):
+    """No real API calls; transport and output validation are exercised separately."""
+
+    def setUp(self):
+        from unittest.mock import patch
+        # A mistakenly unmocked network call must fail, even if the host has credentials.
+        self.network = patch("urllib.request.build_opener", side_effect=AssertionError("unexpected network"))
+        self.network.start()
+        self.addCleanup(self.network.stop)
+
+    @staticmethod
+    def response(units, **extra):
+        import json
+        return dict({"status": "completed", "id": "test-response", "model": "test-model",
+                     "output": [{"type": "reasoning"}, {"type": "message", "content": [
+                         {"type": "output_text", "text": json.dumps({"units": units})}]}]}, **extra)
+
+    @staticmethod
+    def answer(payload, choice=0):
+        return [{"verse": v["verse"], "unit": u["unit"], "choice": choice,
+                 "confidence": 0.7 if choice is not None else None,
+                 "supporting_witnesses": u["readings"][choice]["witnesses"][:1] if choice is not None else [],
+                 "canons": ["supplied external evidence"], "rationale": "Test rationale.",
+                 "limitations": "Only the supplied transcriptions were inspected."}
+                for v in payload["verses"] for u in v["units"]]
+
+    def run_brain(self, transport, locked=False, verses=None):
+        from studio.brains.openai_review import OpenAIReviewBrain
+        from studio.brains.textual_analysis import TextualAnalysisBrain
+        if verses is None:
+            verses = [align_witnesses_for_verse(1, TestTextualAnalysisBrain.TEXTS,
+                                               TestTextualAnalysisBrain.WEIGHTS, "greek")]
+        for cv in verses:
+            cv.testament = "NT"
+            cv.witness_families = {s: s for s in cv.witness_texts}
+        baseline = TextualAnalysisBrain()
+        baseline.set_context(testament="NT")
+        before = baseline.adjudicate_chapter("greek", "Test", 1, verses)
+        brain = OpenAIReviewBrain(BrainConfig(offline_locked=locked))
+        brain.set_context(testament="NT", openai_transport=transport)
+        after = brain.adjudicate_chapter("greek", "Test", 1, verses)
+        for b, a in zip(before, after):
+            self.assertEqual((a.critical_text, a.confidence, a.decision_source, a.baseline_text),
+                             (b.critical_text, b.confidence, b.decision_source, b.baseline_text))
+            self.assertEqual([(u.lemma, u.word_index, u.word_count, u.variants) for u in a.apparatus],
+                             [(u.lemma, u.word_index, u.word_count, u.variants) for u in b.apparatus])
+        return after
+
+    @staticmethod
+    def reviews(adj):
+        return [f for u in adj.apparatus for f in u.analysis if f["canon"] == "OpenAI review"]
+
+    def test_agreement_disagreement_and_abstention_never_change_text(self):
+        for choice, status in ((0, "agreed"), (1, "disagreed"), (None, "abstained")):
+            with self.subTest(choice=choice):
+                adj = self.run_brain(lambda cfg, p: self.response(self.answer(p, choice)))[0]
+                review = self.reviews(adj)[0]
+                self.assertEqual(review["status"], status)
+                self.assertEqual(adj.needs_review, choice != 0)
+                self.assertEqual(review["response_id"], "test-response")
+                self.assertEqual(len(review["input_sha256"]), 64)
+                self.assertIn("advisory only", adj.rationale)
+
+    def test_lock_prevents_transport_and_is_visible_on_every_verse(self):
+        from unittest.mock import Mock
+        from studio.brains.openai_review import _request_review
+        transport = Mock(side_effect=AssertionError("must not call"))
+        verses = [align_witnesses_for_verse(v, TestTextualAnalysisBrain.TEXTS,
+                                          TestTextualAnalysisBrain.WEIGHTS, "greek") for v in (1, 2)]
+        for adj in self.run_brain(transport, locked=True, verses=verses):
+            self.assertIn("Strict Offline Lock", adj.rationale)
+            self.assertTrue(adj.needs_review)
+        transport.assert_not_called()
+        with self.assertRaises(PermissionError):
+            _request_review(BrainConfig(offline_locked=True), {})
+
+    def test_missing_credentials_are_visible_without_network(self):
+        from unittest.mock import patch
+        from studio.brains.openai_review import _request_review
+        with patch.dict(os.environ, {"OPENAI_API_KEY": ""}):
+            adj = self.run_brain(_request_review)[0]
+        self.assertIn("no OpenAI API key", adj.rationale)
+        self.assertEqual(self.reviews(adj)[0]["status"], "not_reviewed")
+
+    def test_invalid_choices_support_and_confidence_are_rejected(self):
+        bad = [("choice", True), ("choice", 0.5), ("choice", "0"), ("choice", -1), ("choice", 999),
+               ("supporting_witnesses", ["invented manuscript"]), ("supporting_witnesses", []),
+               ("supporting_witnesses", ["C"]), ("confidence", float("nan")),
+               ("confidence", float("inf")), ("confidence", True), ("confidence", 1.1),
+               ("confidence", "0.7"), ("verse", True), ("unit", 0.0), ("rationale", ""),
+               ("limitations", ""), ("canons", "not a list")]
+        for field, value in bad:
+            with self.subTest(field=field, value=value):
+                def transport(cfg, p):
+                    answers = self.answer(p)
+                    answers[0][field] = value
+                    return self.response(answers)
+                adj = self.run_brain(transport)[0]
+                self.assertIn("rejected", adj.rationale)
+                self.assertEqual(self.reviews(adj)[0]["status"], "not_reviewed")
+
+    def test_missing_duplicate_and_foreign_answers_are_visible(self):
+        for mode in ("missing", "duplicate", "foreign"):
+            def transport(cfg, p):
+                answers = self.answer(p)
+                if mode == "missing":
+                    answers = []
+                elif mode == "duplicate":
+                    answers += answers
+                else:
+                    answers[0]["verse"] = 999
+                return self.response(answers)
+            with self.subTest(mode=mode):
+                adj = self.run_brain(transport)[0]
+                self.assertEqual(self.reviews(adj)[0]["status"], "not_reviewed")
+                self.assertTrue(adj.needs_review)
+
+    def test_refusal_incomplete_and_malformed_output_are_visible(self):
+        responses = [self.response([], status="incomplete"), self.response([], status="failed"),
+                     self.response([], output=[{"type": "message", "content": [{"type": "refusal"}]}]),
+                     self.response([], output=[{"type": "message", "content": [{"type": "output_text", "text": "not JSON"}]}]),
+                     self.response([], output=[None])]
+        for response in responses:
+            with self.subTest(response=response):
+                adj = self.run_brain(lambda cfg, p: response)[0]
+                self.assertEqual(self.reviews(adj)[0]["status"], "not_reviewed")
+
+    def test_whole_verse_presence_and_uncontested_text_are_not_sent(self):
+        from unittest.mock import Mock
+        cv = align_witnesses_for_verse(1, {"A": "καὶ εἶπεν ὁ λαός"}, {"A": 0.5, "B": 1, "C": 1}, "greek")
+        cv.absent_witnesses = ["B", "C"]
+        transport = Mock(side_effect=AssertionError("must not call"))
+        adj = self.run_brain(transport, verses=[cv])[0]
+        self.assertTrue(any(a.kind == "verse" for a in adj.apparatus))
+        self.assertIn("Whole-verse", adj.rationale)
+        plain = align_witnesses_for_verse(1, {"A": "καὶ εἶπεν", "B": "καὶ εἶπεν"}, {"A": 1, "B": 1}, "greek")
+        self.run_brain(transport, verses=[plain])
+        transport.assert_not_called()
+
+    def test_large_verse_is_split_and_answers_are_scoped_to_each_batch(self):
+        from studio.brains.openai_review import _batches, _validate_answers, OpenAIReviewUnavailable, MAX_UNITS_PER_REQUEST
+        units = [{"unit": i, "readings": [{"text": "a", "witnesses": ["A"]}]} for i in range(43)]
+        batches = list(_batches([{"verse": 1, "units": units}]))
+        self.assertTrue(all(sum(len(v["units"]) for v in b) <= MAX_UNITS_PER_REQUEST for b in batches))
+        self.assertEqual([u["unit"] for b in batches for v in b for u in v["units"]], list(range(43)))
+        answer = self.answer({"verses": batches[0]})[0]
+        offered = {(v["verse"], u["unit"]): u for v in batches[1] for u in v["units"]}
+        with self.assertRaises(OpenAIReviewUnavailable):
+            _validate_answers({"units": [answer]}, offered)
+
+    def test_later_batch_failure_preserves_earlier_reviews(self):
+        from unittest.mock import patch
+        from studio.brains.openai_review import OpenAIReviewUnavailable
+        calls = []
+        def transport(cfg, p):
+            calls.append(p)
+            if len(calls) == 2:
+                raise OpenAIReviewUnavailable("network failure")
+            return self.response(self.answer(p))
+        verses = [align_witnesses_for_verse(v, TestTextualAnalysisBrain.TEXTS,
+                                          TestTextualAnalysisBrain.WEIGHTS, "greek") for v in (1, 2)]
+        with patch("studio.brains.openai_review.MAX_UNITS_PER_REQUEST", 1):
+            first, second = self.run_brain(transport, verses=verses)
+        self.assertEqual(self.reviews(first)[0]["status"], "agreed")
+        self.assertEqual(self.reviews(second)[0]["status"], "not_reviewed")
+
+    def test_transport_uses_structured_responses_and_does_not_log_secrets(self):
+        import json
+        import urllib.error
+        from unittest.mock import Mock, patch
+        from studio.brains.openai_review import _request_review, OpenAIReviewUnavailable, ENDPOINT, _NoRedirect
+        config = BrainConfig(offline_locked=False, openai_api_key="test-secret")
+        response = Mock()
+        response.__enter__ = Mock(return_value=response)
+        response.__exit__ = Mock(return_value=False)
+        response.read.return_value = json.dumps(self.response([])).encode()
+        opener = Mock()
+        opener.open.return_value = response
+        with patch("urllib.request.build_opener", return_value=opener):
+            _request_review(config, {"verses": []})
+            request = opener.open.call_args.args[0]
+            body = json.loads(request.data)
+            self.assertEqual(request.full_url, ENDPOINT)
+            self.assertEqual(request.get_header("Authorization"), "Bearer test-secret")
+            self.assertFalse(body["store"])
+            self.assertTrue(body["text"]["format"]["strict"])
+            self.assertEqual(body["reasoning"]["effort"], "high")
+            self.assertNotIn("test-secret", str(body))
+            for code in (401, 403, 404, 429, 500, 302):
+                opener.open.side_effect = urllib.error.HTTPError(ENDPOINT, code, "test-secret", {}, None)
+                with self.assertRaises(OpenAIReviewUnavailable) as caught:
+                    _request_review(config, {})
+                self.assertNotIn("test-secret", str(caught.exception))
+        self.assertIsNone(_NoRedirect().redirect_request(None, None, 302, "", {}, "https://example.com"))
+
+    def test_http_errors_distinguish_credits_limits_and_rate(self):
+        import io
+        import json
+        import urllib.error
+        from studio.brains.openai_review import _http_failure, ENDPOINT
+        for code, error_type, expected in (
+            ("credit_balance_exhausted", "insufficient_quota", "API credits exhausted"),
+            ("organization_usage_limit_exceeded", "insufficient_quota", "organization usage limit"),
+            ("organization_spend_limit_exceeded", "insufficient_quota", "organization hard spend limit"),
+            ("project_spend_limit_exceeded", "insufficient_quota", "project hard spend limit"),
+            ("insufficient_quota", "insufficient_quota", "billing or quota unavailable"),
+            ("rate_limit_exceeded", "rate_limit_error", "request or token rate limit"),
+            ("slow_down", "rate_limit_error", "increased too quickly"),
+        ):
+            with self.subTest(code=code):
+                stream = io.BytesIO(json.dumps({"error": {"code": code, "type": error_type,
+                    "message": "private-key and account details", "param": "private-key"}}).encode())
+                failure = _http_failure(urllib.error.HTTPError(ENDPOINT, 429, "private-key", {}, stream))
+                self.assertEqual(failure.error_code, code)
+                self.assertEqual(failure.http_status, 429)
+                self.assertTrue(failure.halt_review)
+                self.assertTrue(stream.closed)
+                self.assertIn(expected, str(failure))
+                self.assertNotIn("private-key", str(failure))
+
+    def test_unrecognized_http_body_never_leaks_server_content(self):
+        import io
+        import urllib.error
+        from studio.brains.openai_review import _http_failure, ENDPOINT
+        for raw in (b'private-key is not JSON', b'[]', b'{"error":"private-key"}',
+                    b'{"error":{"code":["private-key"],"message":"private-key"}}',
+                    b'{"error":{"code":"private-key","message":"private-key"}}', b''):
+            failure = _http_failure(urllib.error.HTTPError(ENDPOINT, 429, "private-key", {}, io.BytesIO(raw)))
+            self.assertIn("no recognized error code", str(failure))
+            self.assertEqual(failure.error_code, "")
+            self.assertNotIn("private-key", str(failure))
+        failure = _http_failure(urllib.error.HTTPError(ENDPOINT, 429, "", {}, io.BytesIO(
+            b'{"error":{"code":null,"type":"insufficient_quota","message":"private-key"}}')))
+        self.assertEqual(failure.error_code, "insufficient_quota")
+
+    def test_billing_failure_stops_later_batches_but_keeps_prior_reviews(self):
+        import io
+        import urllib.error
+        from unittest.mock import patch
+        from studio.brains.openai_review import _http_failure, ENDPOINT
+        calls = []
+        def transport(cfg, payload):
+            calls.append(payload)
+            if len(calls) == 2:
+                raise _http_failure(urllib.error.HTTPError(ENDPOINT, 429, "", {}, io.BytesIO(
+                    b'{"error":{"code":"credit_balance_exhausted","type":"insufficient_quota"}}')))
+            return self.response(self.answer(payload))
+        verses = [align_witnesses_for_verse(v, TestTextualAnalysisBrain.TEXTS,
+                                          TestTextualAnalysisBrain.WEIGHTS, "greek") for v in (1, 2, 3)]
+        with patch("studio.brains.openai_review.MAX_UNITS_PER_REQUEST", 1):
+            first, failed, skipped = self.run_brain(transport, verses=verses)
+        self.assertEqual(len(calls), 2)
+        self.assertEqual(self.reviews(first)[0]["status"], "agreed")
+        for adj, sent in ((failed, True), (skipped, False)):
+            review = self.reviews(adj)[0]
+            self.assertEqual(review["status"], "not_reviewed")
+            self.assertEqual(review["error_code"], "credit_balance_exhausted")
+            self.assertEqual(review["http_status"], 429)
+            self.assertEqual(review["request_sent"], sent)
+            self.assertTrue(adj.needs_review)
+            self.assertIn("API credits exhausted", adj.rationale)
+        self.assertIn("batch not sent", self.reviews(skipped)[0]["note"])
+
+    def test_settings_roundtrip_and_registry(self):
+        import json
+        from unittest.mock import patch
+        from studio.brains import create_brain
+        from studio.brains.openai_review import OpenAIReviewBrain
+        from studio.engine import CriticalTextEngine
+        with tempfile.TemporaryDirectory(dir=_SANDBOX) as folder:
+            settings, secrets = Path(folder) / "settings.json", Path(folder) / "secrets.json"
+            with patch("studio.engine.SETTINGS_PATH", settings), patch("studio.engine.SECRETS_PATH", secrets):
+                engine = CriticalTextEngine()
+                config = BrainConfig(provider_id="openai_review", openai_model="test-model", openai_effort="medium",
+                                     openai_api_key="test-secret", gemini_api_key="gem-test", anthropic_api_key="ant-test")
+                engine.save_settings(config)
+                self.assertEqual(engine.load_settings(), config)
+                self.assertNotIn("test-secret", settings.read_text())
+                self.assertEqual(json.loads(secrets.read_text())["anthropic_api_key"], "ant-test")
+                self.assertIsInstance(create_brain(config), OpenAIReviewBrain)
+                settings.write_text('{"provider_id": "textual_analysis"}')
+                self.assertEqual(engine.load_settings().openai_model, BrainConfig().openai_model)
+
+    def test_gatekeeper_never_admits_quarantined_witness(self):
+        from studio.brains.openai_review import OpenAIReviewBrain
+        verdict = OpenAIReviewBrain().evaluate_witness("greek", "Restricted witness", "CC BY-NC-ND",
+                                                      "ἐν ἀρχῇ ἦν ὁ λόγος", {}, {})
+        self.assertEqual(verdict.decision, "QUARANTINED_NC")
+        self.assertIn("offline", verdict.reasons[-1])
+
+    @unittest.skipUnless(HAVE_CORPORA, "research corpora not present")
+    def test_reviews_persist_in_exports_and_human_locks_survive(self):
+        import json
+        from unittest.mock import patch
+        from studio.engine import CriticalTextEngine
+        engine = CriticalTextEngine()
+        engine.config = BrainConfig(provider_id="textual_analysis")
+        baseline = engine.collate_and_adjudicate("latin", "genesis", 1, preserve_human_locks=False)
+        engine.config = BrainConfig(provider_id="openai_review", offline_locked=False)
+        def transport(cfg, payload):
+            return self.response(self.answer(payload, 1))
+        with patch("studio.brains.openai_review._request_review", side_effect=transport):
+            reviewed = engine.collate_and_adjudicate("latin", "genesis", 1)
+            self.assertEqual([v["critical_text"] for v in baseline["verses"]],
+                             [v["critical_text"] for v in reviewed["verses"]])
+            self.assertIn("OpenAI review", Path(reviewed["local_md_path"]).read_text(encoding="utf-8"))
+            exported = json.loads(Path(reviewed["local_json_path"]).read_text(encoding="utf-8"))
+            self.assertTrue(any(f.get("response_id") == "test-response"
+                                for v in exported["verses"] for a in v["apparatus"] for f in a["analysis"]))
+            engine.override_verse("latin", "genesis", 1, 9, "Human chosen wording", "Keep this decision.")
+            again = engine.collate_and_adjudicate("latin", "genesis", 1)
+            locked = next(v for v in again["verses"] if v["verse"] == 9)
+            self.assertEqual(locked["critical_text"], "Human chosen wording")
+            self.assertTrue(locked["human_locked"])
+            self.assertFalse(locked["needs_review"])
+        # Leave the shared sandbox chapter in its baseline state for unrelated tests.
+        engine.config = BrainConfig()
+        engine.collate_and_adjudicate("latin", "genesis", 1, preserve_human_locks=False)
 
 
 if __name__ == "__main__":

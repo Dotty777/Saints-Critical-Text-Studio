@@ -1,8 +1,8 @@
-"""Gemini Critical Text Studio — Native Offline-First Windows Desktop Application (Tk 9.0).
+"""Saints Critical Text Studio — Native Offline-First Windows Desktop Application (Tk 9.0).
 
 Run directly with zero internet required:
     python app.py
-or double-click `Launch-Critical-Text-Studio.vbs` (windowless native desktop launch).
+or double-click `Launch-Saints-Critical-Text-Studio.vbs` (windowless native desktop launch).
 """
 
 from __future__ import annotations
@@ -40,6 +40,7 @@ LANG_OPTIONS = [
 BRAIN_OPTIONS = [
     ("offline_philological", "Offline Philological Brain (Zero Internet)"),
     ("textual_analysis", "Textual Analysis Brain (internal evidence · offline; optional Claude review)"),
+    ("openai_review", "OpenAI Review Brain (advisory · requires unlock)"),
     ("local_ollama", "Local Offline LLM (Ollama / llama.cpp · 127.0.0.1)"),
     ("cloud_gemini", "Cloud Gemini 4 + Decision-1 (Requires Unlock)"),
 ]
@@ -48,9 +49,9 @@ BRAIN_OPTIONS = [
 class CriticalTextDesktopApp:
     def __init__(self, root: tk.Tk) -> None:
         self.root = root
-        self.root.title("Gemini Critical Text Studio — Offline-First Open-Source Edition")
-        self.root.geometry("1460x920")
-        self.root.minsize(1120, 720)
+        self.root.title("Saints Critical Text Studio — Offline-First Open-Source Edition")
+        self.root.geometry("1480x930")
+        self.root.minsize(1140, 740)
 
         self.engine = CriticalTextEngine()
         self.ui_queue: queue.Queue[Callable[[], None]] = queue.Queue()
@@ -59,12 +60,15 @@ class CriticalTextDesktopApp:
         self.current_division = tk.StringVar(value="01_Law")
         self.current_book_slug = tk.StringVar(value="genesis")
         self.current_chapter = tk.IntVar(value=1)
+        self.home_view_mode = tk.StringVar(value="scripture")
 
         self.brain_var = tk.StringVar(value=self.engine.config.provider_id)
         self.offline_lock_var = tk.BooleanVar(value=self.engine.config.offline_locked)
-        self.status_var = tk.StringVar(value="Ready · 100% Offline Desktop Mode Active")
+        self.status_var = tk.StringVar(value="Ready · 100% Offline Self-Contained Studio Active")
 
         self.loaded_chapter_data: Optional[Dict[str, Any]] = None
+        self.home_selected_chapter: Optional[Dict[str, Any]] = None
+        self.home_selected_book_slug: str = "genesis"
         self.selected_verse_obj: Optional[Dict[str, Any]] = None
         self.books_in_div: List[BookSpec] = []
 
@@ -73,6 +77,7 @@ class CriticalTextDesktopApp:
         self._refresh_divisions_and_books()
         self._refresh_witness_table()
         self._refresh_audit_log()
+        self._refresh_library_home()
         self._load_or_collate_initial()
         self._poll_queue()
 
@@ -87,6 +92,7 @@ class CriticalTextDesktopApp:
         self.font_ui_bold = ("Segoe UI", 10, "bold")
         self.font_header = ("Segoe UI Semibold", 13)
         self.font_scripture = ("Palatino Linotype", 13)
+        self.font_scripture_lg = ("Palatino Linotype", 14)
         self.font_mono = ("Consolas", 10)
 
         style.configure("Treeview", font=self.font_ui, rowheight=28)
@@ -104,14 +110,14 @@ class CriticalTextDesktopApp:
         title_box.pack(side="left")
         tk.Label(
             title_box,
-            text="GEMINI CRITICAL TEXT STUDIO",
+            text="SAINTS CRITICAL TEXT STUDIO",
             fg="#F8FAFC",
             bg="#0F172A",
             font=("Segoe UI", 14, "bold"),
         ).pack(anchor="w")
         tk.Label(
             title_box,
-            text="Open-Source Trilingual Eclectic Edition & AI Witness Gatekeeper · Works 100% Offline",
+            text="Self-Contained Trilingual Critical Edition Home, Collation Workbench & AI Witness Gatekeeper · 100% Offline",
             fg="#94A3B8",
             bg="#0F172A",
             font=("Segoe UI", 9),
@@ -145,7 +151,9 @@ class CriticalTextDesktopApp:
             values=[lbl for _, lbl in BRAIN_OPTIONS],
         )
         brain_ids = [bid for bid, _ in BRAIN_OPTIONS]
-        self.brain_combo.current(brain_ids.index(self.engine.config.provider_id) if self.engine.config.provider_id in brain_ids else 0)
+        self.brain_combo.current(
+            brain_ids.index(self.engine.config.provider_id) if self.engine.config.provider_id in brain_ids else 0
+        )
         self.brain_combo.grid(row=0, column=3, padx=(0, 14))
         self.brain_combo.bind("<<ComboboxSelected>>", self._on_brain_quick_changed)
 
@@ -166,18 +174,21 @@ class CriticalTextDesktopApp:
         )
         self.lock_btn.grid(row=0, column=4)
 
-        # === Main 3-Tab Notebook ===
+        # === Main 4-Tab Notebook ===
         self.notebook = ttk.Notebook(self.root)
         self.notebook.pack(fill="both", expand=True, padx=10, pady=(8, 4))
 
+        self.tab_home = ttk.Frame(self.notebook)
         self.tab_workbench = ttk.Frame(self.notebook)
         self.tab_gatekeeper = ttk.Frame(self.notebook)
         self.tab_settings = ttk.Frame(self.notebook)
 
-        self.notebook.add(self.tab_workbench, text="  1 · Critical Text Workbench  ")
-        self.notebook.add(self.tab_gatekeeper, text="  2 · Witness Gatekeeper (Add / Disregard Texts)  ")
-        self.notebook.add(self.tab_settings, text="  3 · Audit Log & AI Brain Configuration  ")
+        self.notebook.add(self.tab_home, text="  1 · Saints Critical Text Home (Library)  ")
+        self.notebook.add(self.tab_workbench, text="  2 · Collation Workbench  ")
+        self.notebook.add(self.tab_gatekeeper, text="  3 · Witness Gatekeeper (Add / Disregard Texts)  ")
+        self.notebook.add(self.tab_settings, text="  4 · Audit Log & AI Brain Configuration  ")
 
+        self._build_home_tab()
         self._build_workbench_tab()
         self._build_gatekeeper_tab()
         self._build_settings_tab()
@@ -192,7 +203,129 @@ class CriticalTextDesktopApp:
         self.progress.pack(side="right")
 
     # ------------------------------------------------------------------
-    # TAB 1: CRITICAL TEXT WORKBENCH
+    # TAB 1: SAINTS CRITICAL TEXT HOME (IN-STUDIO EDITION LIBRARY & READER)
+    # ------------------------------------------------------------------
+    def _build_home_tab(self) -> None:
+        banner = tk.Frame(self.tab_home, bg="#1E293B", padx=14, pady=9)
+        banner.pack(fill="x", padx=8, pady=(8, 6))
+
+        self.home_summary_var = tk.StringVar(value="Saints Critical Text Library")
+        self.home_path_var = tk.StringVar(value="")
+        left_info = tk.Frame(banner, bg="#1E293B")
+        left_info.pack(side="left", fill="x", expand=True)
+        tk.Label(
+            left_info,
+            textvariable=self.home_summary_var,
+            fg="#F8FAFC",
+            bg="#1E293B",
+            font=("Segoe UI Semibold", 11),
+        ).pack(anchor="w")
+        tk.Label(
+            left_info,
+            textvariable=self.home_path_var,
+            fg="#93C5FD",
+            bg="#1E293B",
+            font=("Consolas", 9),
+        ).pack(anchor="w")
+
+        actions = ttk.Frame(self.tab_home, padding=(8, 2))
+        actions.pack(fill="x")
+
+        ttk.Label(actions, text="Reader View:", font=self.font_ui_bold).pack(side="left", padx=(0, 6))
+        for mode_id, mode_lbl in [
+            ("scripture", "📖 Clean Scripture Edition"),
+            ("markdown", "📜 Full 4-Section Critical Edition (.md)"),
+            ("tsv", "📊 Pipeline TSV (.tsv)"),
+        ]:
+            ttk.Radiobutton(
+                actions,
+                text=mode_lbl,
+                value=mode_id,
+                variable=self.home_view_mode,
+                command=self._render_home_reader,
+            ).pack(side="left", padx=(0, 12))
+
+        ttk.Button(
+            actions,
+            text="📂 Open Edition Home Folder",
+            command=self._open_output_folder,
+        ).pack(side="right", padx=(6, 0))
+        ttk.Button(
+            actions,
+            text="⚡ Collate Next Chapter in Book",
+            command=self._collate_next_from_home,
+        ).pack(side="right", padx=(6, 0))
+        ttk.Button(
+            actions,
+            text="✎ Open in Collation Workbench",
+            style="Accent.TButton",
+            command=self._jump_from_home_to_workbench,
+        ).pack(side="right", padx=(6, 0))
+
+        split = ttk.PanedWindow(self.tab_home, orient="horizontal")
+        split.pack(fill="both", expand=True, padx=8, pady=(4, 8))
+
+        # Left: 7-Division -> 70-Book -> Saved Chapters Tree
+        tree_frame = ttk.LabelFrame(split, text=" 7-Division Saints Canon & Saved Chapters ", padding=6)
+        self.lib_tree = ttk.Treeview(
+            tree_frame,
+            columns=("progress", "details"),
+            show="tree headings",
+            selectmode="browse",
+        )
+        self.lib_tree.heading("#0", text="Division / Book / Saved Chapter")
+        self.lib_tree.heading("progress", text="Saved")
+        self.lib_tree.heading("details", text="Status / Apparatus")
+        self.lib_tree.column("#0", width=265, anchor="w")
+        self.lib_tree.column("progress", width=80, anchor="center", stretch=False)
+        self.lib_tree.column("details", width=165, anchor="w")
+
+        self.lib_tree.tag_configure("division", font=self.font_ui_bold, background="#F1F5F9")
+        self.lib_tree.tag_configure("book_saved", background="#F0FDF4", font=self.font_ui_bold)
+        self.lib_tree.tag_configure("book_empty", foreground="#64748B")
+        self.lib_tree.tag_configure("chapter_row", background="#FFFBEB")
+
+        lt_scroll = ttk.Scrollbar(tree_frame, orient="vertical", command=self.lib_tree.yview)
+        self.lib_tree.configure(yscrollcommand=lt_scroll.set)
+        self.lib_tree.pack(side="left", fill="both", expand=True)
+        lt_scroll.pack(side="right", fill="y")
+        self.lib_tree.bind("<<TreeviewSelect>>", self._on_library_node_selected)
+        self.lib_tree.bind("<Double-1>", lambda _e: self._jump_from_home_to_workbench())
+        split.add(tree_frame, weight=2)
+
+        # Right: Full Saints Edition Reader
+        reader_box = ttk.LabelFrame(split, text=" Saints Critical Text Reader (Permanent In-Studio Home) ", padding=6)
+        self.home_reader_title = ttk.Label(reader_box, text="Select a Saved Chapter", font=self.font_header)
+        self.home_reader_title.pack(anchor="w", pady=(0, 6))
+
+        txt_wrap = ttk.Frame(reader_box)
+        txt_wrap.pack(fill="both", expand=True)
+        self.home_reader_text = tk.Text(
+            txt_wrap,
+            wrap="word",
+            font=self.font_scripture_lg,
+            bg="#FFFDF7",
+            fg="#0F172A",
+            padx=18,
+            pady=14,
+            relief="flat",
+            state="disabled",
+        )
+        hr_scroll = ttk.Scrollbar(txt_wrap, orient="vertical", command=self.home_reader_text.yview)
+        self.home_reader_text.configure(yscrollcommand=hr_scroll.set)
+        self.home_reader_text.tag_configure("h1", font=("Segoe UI", 15, "bold"), foreground="#0F172A", spacing3=8)
+        self.home_reader_text.tag_configure("h2", font=("Segoe UI Semibold", 12), foreground="#1E3A8A", spacing1=10, spacing3=4)
+        self.home_reader_text.tag_configure("meta", font=("Segoe UI", 9), foreground="#475569", spacing3=8)
+        self.home_reader_text.tag_configure("vnum", foreground="#B45309", font=("Segoe UI", 10, "bold"))
+        self.home_reader_text.tag_configure("locked", background="#DCFCE7")
+        self.home_reader_text.tag_configure("mono", font=self.font_mono)
+        self.home_reader_text.tag_configure("rtl", justify="right")
+        self.home_reader_text.pack(side="left", fill="both", expand=True)
+        hr_scroll.pack(side="right", fill="y")
+        split.add(reader_box, weight=4)
+
+    # ------------------------------------------------------------------
+    # TAB 2: COLLATION WORKBENCH
     # ------------------------------------------------------------------
     def _build_workbench_tab(self) -> None:
         bar = ttk.Frame(self.tab_workbench, padding=(8, 8))
@@ -237,7 +370,7 @@ class CriticalTextDesktopApp:
 
         ttk.Button(
             bar,
-            text="📂 Open Critical Text Folder",
+            text="📂 Open Edition Home Folder",
             command=self._open_output_folder,
         ).pack(side="left", padx=(0, 6))
 
@@ -257,7 +390,7 @@ class CriticalTextDesktopApp:
         h_paned.add(right_pane, weight=2)
 
         # Left Top: Continuous Critical Text Reader
-        reader_frame = ttk.LabelFrame(left_pane, text=" Continuous Reconstructed Critical Text ", padding=6)
+        reader_frame = ttk.LabelFrame(left_pane, text=" Continuous Reconstructed Saints Critical Text ", padding=6)
         self.continuous_text = tk.Text(
             reader_frame,
             height=9,
@@ -284,7 +417,7 @@ class CriticalTextDesktopApp:
         cols = ("verse", "critical_text", "variants", "noise", "conf", "status")
         self.verse_tree = ttk.Treeview(table_frame, columns=cols, show="headings", selectmode="browse")
         self.verse_tree.heading("verse", text="V.")
-        self.verse_tree.heading("critical_text", text="Gemini Critical Text Reading")
+        self.verse_tree.heading("critical_text", text="Saints Critical Text Reading")
         self.verse_tree.heading("variants", text="Apparatus")
         self.verse_tree.heading("noise", text="Disregarded Noise")
         self.verse_tree.heading("conf", text="Confidence")
@@ -366,7 +499,7 @@ class CriticalTextDesktopApp:
         self.rationale_text.pack(fill="both", expand=True)
 
     # ------------------------------------------------------------------
-    # TAB 2: WITNESS GATEKEEPER ("ADD VS. DISREGARD")
+    # TAB 3: WITNESS GATEKEEPER ("ADD VS. DISREGARD")
     # ------------------------------------------------------------------
     def _build_gatekeeper_tab(self) -> None:
         top = ttk.Frame(self.tab_gatekeeper, padding=8)
@@ -453,12 +586,12 @@ class CriticalTextDesktopApp:
         mid.add(detail_box, weight=1)
 
     # ------------------------------------------------------------------
-    # TAB 3: AUDIT LOG & BRAIN CONFIGURATION
+    # TAB 4: AUDIT LOG & BRAIN CONFIGURATION
     # ------------------------------------------------------------------
     def _build_settings_tab(self) -> None:
         cfg_box = ttk.LabelFrame(
             self.tab_settings,
-            text=" Pluggable Open-Source AI Brain Settings (Offline Philological · Local Ollama · Optional Cloud Gemini 4) ",
+            text=" Pluggable Open-Source AI Brain Settings (Offline Philological · Textual Analysis · Local LLM · Cloud) ",
             padding=12,
         )
         cfg_box.pack(fill="x", padx=10, pady=10)
@@ -489,7 +622,7 @@ class CriticalTextDesktopApp:
         ttk.Entry(grid, textvariable=self.gem_key_var, width=44, show="•", font=self.font_mono).grid(
             row=1, column=1, sticky="w", padx=8, pady=4
         )
-        ttk.Label(grid, text="Gemini 4 Model:", font=self.font_ui_bold).grid(row=1, column=2, sticky="w", padx=(16, 4))
+        ttk.Label(grid, text="Cloud Model:", font=self.font_ui_bold).grid(row=1, column=2, sticky="w", padx=(16, 4))
         ttk.Combobox(
             grid,
             textvariable=self.gem_mdl_var,
@@ -511,12 +644,44 @@ class CriticalTextDesktopApp:
         ttk.Label(grid, text="Claude Model / Effort:", font=self.font_ui_bold).grid(row=3, column=0, sticky="w", pady=4)
         claude_box = ttk.Frame(grid)
         claude_box.grid(row=3, column=1, sticky="w", padx=8)
-        ttk.Combobox(claude_box, textvariable=self.claude_mdl_var, state="readonly", width=20,
-                     values=["claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2"]).pack(side="left")
-        ttk.Combobox(claude_box, textvariable=self.claude_effort_var, state="readonly", width=8,
+        ttk.Combobox(
+            claude_box,
+            textvariable=self.claude_mdl_var,
+            state="readonly",
+            width=20,
+            values=["claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2"],
+        ).pack(side="left")
+        ttk.Combobox(
+            claude_box,
+            textvariable=self.claude_effort_var,
+            state="readonly",
+            width=8,
+            values=["low", "medium", "high", "xhigh", "max"],
+        ).pack(side="left", padx=(6, 0))
+        ttk.Label(grid, text="ANTHROPIC_API_KEY (blank = SDK login):", font=self.font_ui_bold).grid(
+            row=3, column=2, sticky="w", padx=(16, 4)
+        )
+        ttk.Entry(grid, textvariable=self.claude_key_var, width=24, show="•", font=self.font_mono).grid(
+            row=3, column=3, sticky="w"
+        )
+
+        self.openai_key_var = tk.StringVar(value=self.engine.config.openai_api_key)
+        self.openai_mdl_var = tk.StringVar(value=self.engine.config.openai_model)
+        self.openai_effort_var = tk.StringVar(value=self.engine.config.openai_effort)
+        ttk.Label(grid, text="OpenAI review: select OpenAI Review Brain above; requires Offline Lock off. "
+                  "Sends witness text to OpenAI; API usage may incur charges. No extra packages required.",
+                  wraplength=1000).grid(row=4, column=0, columnspan=4, sticky="w", pady=(10, 4))
+        ttk.Label(grid, text="OPENAI_API_KEY (blank = environment):", font=self.font_ui_bold).grid(
+            row=5, column=0, sticky="w", pady=4)
+        ttk.Entry(grid, textvariable=self.openai_key_var, width=44, show="•", font=self.font_mono).grid(
+            row=5, column=1, sticky="w", padx=8, pady=4)
+        ttk.Label(grid, text="OpenAI Model / Effort:", font=self.font_ui_bold).grid(
+            row=5, column=2, sticky="w", padx=(16, 4))
+        openai_box = ttk.Frame(grid)
+        openai_box.grid(row=5, column=3, sticky="w")
+        ttk.Entry(openai_box, textvariable=self.openai_mdl_var, width=18, font=self.font_mono).pack(side="left")
+        ttk.Combobox(openai_box, textvariable=self.openai_effort_var, state="readonly", width=7,
                      values=["low", "medium", "high", "xhigh", "max"]).pack(side="left", padx=(6, 0))
-        ttk.Label(grid, text="ANTHROPIC_API_KEY (blank = SDK login):", font=self.font_ui_bold).grid(row=3, column=2, sticky="w", padx=(16, 4))
-        ttk.Entry(grid, textvariable=self.claude_key_var, width=24, show="•", font=self.font_mono).grid(row=3, column=3, sticky="w")
 
         ttk.Button(
             cfg_box,
@@ -547,6 +712,207 @@ class CriticalTextDesktopApp:
         self.log_tree.configure(yscrollcommand=l_scroll.set)
         self.log_tree.pack(side="left", fill="both", expand=True)
         l_scroll.pack(side="right", fill="y")
+
+    # ------------------------------------------------------------------
+    # SAINTS CRITICAL TEXT HOME (LIBRARY) HANDLERS
+    # ------------------------------------------------------------------
+    def _refresh_library_home(self, select_target: Optional[tuple[str, int]] = None) -> None:
+        lang = self.current_lang.get()
+        summary = self.engine.get_edition_home_summary(lang)
+        self.home_summary_var.set(
+            f"{summary['edition_title']}  —  {summary['saved_chapter_count']} / {summary['total_chapters_in_canon']} Chapters Saved  "
+            f"·  {summary['saved_verse_count']:,} Reconstructed Verses  ·  {summary['locked_verse_count']} Human Verified  "
+            f"·  {summary['review_flag_count']} ⚑ Review Flags"
+        )
+        self.home_path_var.set(f"In-Studio Home: {summary['home_path']}")
+
+        saved_by_book: Dict[str, List[Dict[str, Any]]] = {}
+        for row in summary["saved_chapters"]:
+            saved_by_book.setdefault(str(row["book_slug"]), []).append(row)
+
+        for item in self.lib_tree.get_children():
+            self.lib_tree.delete(item)
+
+        books = get_books_for_language(lang)
+        first_saved_iid = ""
+        target_iid = ""
+
+        for div in DIVISIONS:
+            div_books = [b for b in books if b.division == div["id"]]
+            if not div_books:
+                continue
+            div_saved_cnt = sum(len(saved_by_book.get(b.slug, [])) for b in div_books)
+            div_tot_cnt = sum(b.chapters for b in div_books)
+            div_iid = f"div:{div['id']}"
+            self.lib_tree.insert(
+                "",
+                "end",
+                iid=div_iid,
+                text=div["label"],
+                values=(f"{div_saved_cnt}/{div_tot_cnt}", f"{len(div_books)} books"),
+                open=(div_saved_cnt > 0 or div["id"] == "01_Law"),
+                tags=("division",),
+            )
+            for b in div_books:
+                b_saved = saved_by_book.get(b.slug, [])
+                b_iid = f"book:{b.slug}"
+                b_tag = "book_saved" if b_saved else "book_empty"
+                status_txt = f"{len(b_saved)} saved in Studio" if b_saved else "Not yet collated"
+                self.lib_tree.insert(
+                    div_iid,
+                    "end",
+                    iid=b_iid,
+                    text=f"{b.order:02d} · {b.title}",
+                    values=(f"{len(b_saved)}/{b.chapters}", status_txt),
+                    open=bool(b_saved),
+                    tags=(b_tag,),
+                )
+                for ch_row in b_saved:
+                    c_num = int(ch_row["chapter"])
+                    c_iid = f"ch:{b.slug}:{c_num}"
+                    if not first_saved_iid:
+                        first_saved_iid = c_iid
+                    if select_target and select_target == (b.slug, c_num):
+                        target_iid = c_iid
+                    flags_str = f" · ⚑ {ch_row['review_flag_count']}" if int(ch_row.get("review_flag_count", 0)) else ""
+                    lock_str = f" · 🔒 {ch_row['locked_count']}" if int(ch_row.get("locked_count", 0)) else ""
+                    self.lib_tree.insert(
+                        b_iid,
+                        "end",
+                        iid=c_iid,
+                        text=f"Chapter {c_num:02d}",
+                        values=(
+                            f"{ch_row['verse_count']} vv.",
+                            f"{ch_row['variant_verse_count']} apparatus{lock_str}{flags_str}",
+                        ),
+                        tags=("chapter_row",),
+                    )
+
+        pick_iid = target_iid or first_saved_iid
+        if pick_iid and self.lib_tree.exists(pick_iid):
+            self.lib_tree.selection_set(pick_iid)
+            self._on_library_node_selected()
+        else:
+            self.home_selected_chapter = None
+            self._render_home_reader()
+
+    def _on_library_node_selected(self, _event: Any = None) -> None:
+        sel = self.lib_tree.selection()
+        if not sel:
+            return
+        iid = sel[0]
+        lang = self.current_lang.get()
+        if iid.startswith("ch:"):
+            _, slug, ch_str = iid.split(":", 2)
+            self.home_selected_book_slug = slug
+            self.home_selected_chapter = self.engine.get_saved_chapter(lang, slug, int(ch_str))
+            self._render_home_reader()
+        elif iid.startswith("book:"):
+            slug = iid.split(":", 1)[1]
+            self.home_selected_book_slug = slug
+            saved_list = [r for r in self.engine.list_saved_chapters(lang) if r["book_slug"] == slug]
+            if saved_list:
+                self.home_selected_chapter = self.engine.get_saved_chapter(lang, slug, int(saved_list[0]["chapter"]))
+            else:
+                self.home_selected_chapter = None
+            self._render_home_reader()
+
+    def _render_home_reader(self) -> None:
+        self.home_reader_text.configure(state="normal")
+        self.home_reader_text.delete("1.0", "end")
+
+        ch_data = self.home_selected_chapter
+        if not ch_data:
+            book_title = BOOKS_BY_SLUG[self.home_selected_book_slug].title if self.home_selected_book_slug in BOOKS_BY_SLUG else "Selected Book"
+            self.home_reader_title.configure(text=f"{book_title} — Not Yet Collated")
+            self.home_reader_text.insert(
+                "end",
+                f"No chapters of {book_title} have been saved into the Saints {self.current_lang.get().title()} Critical Text home yet.\n\n"
+                f"Click '⚡ Collate Next Chapter in Book' above (or open '2 · Collation Workbench') to reconstruct Chapter 1 offline.",
+                ("meta",),
+            )
+            self.home_reader_text.configure(state="disabled")
+            return
+
+        lang = str(ch_data["language"])
+        b_title = str(ch_data["book_title"])
+        ch_num = int(ch_data["chapter"])
+        mode = self.home_view_mode.get()
+        self.home_reader_title.configure(
+            text=f"{b_title} {ch_num:02d} — Saints {lang.title()} Critical Text ({ch_data['verse_count']} verses)"
+        )
+
+        if mode == "markdown" and ch_data.get("local_md_path") and Path(ch_data["local_md_path"]).exists():
+            md_txt = Path(ch_data["local_md_path"]).read_text(encoding="utf-8", errors="replace")
+            for line in md_txt.splitlines():
+                if line.startswith("# "):
+                    self.home_reader_text.insert("end", line[2:] + "\n", ("h1",))
+                elif line.startswith("## ") or line.startswith("### "):
+                    self.home_reader_text.insert("end", line.lstrip("#").strip() + "\n", ("h2",))
+                else:
+                    self.home_reader_text.insert("end", line + "\n")
+        elif mode == "tsv" and ch_data.get("local_tsv_path") and Path(ch_data["local_tsv_path"]).exists():
+            tsv_txt = Path(ch_data["local_tsv_path"]).read_text(encoding="utf-8", errors="replace")
+            self.home_reader_text.insert("end", tsv_txt, ("mono",))
+        else:
+            # Clean Scripture Edition
+            self.home_reader_text.insert("end", f"{b_title} · Chapter {ch_num}\n", ("h1",))
+            self.home_reader_text.insert(
+                "end",
+                f"Saints {lang.title()} Critical Text  ·  {ch_data['verse_count']} Verses  ·  "
+                f"{ch_data['variant_verse_count']} Apparatus Units  ·  Updated {ch_data['updated_at']}\n\n",
+                ("meta",),
+            )
+            for vr in ch_data.get("verses", []):
+                self.home_reader_text.insert("end", f"{vr['verse']} ", ("vnum",))
+                tags = ("locked",) if vr.get("human_locked") else ()
+                self.home_reader_text.insert("end", f"{vr['critical_text']}\n", tags)
+            if lang == "hebrew":
+                self.home_reader_text.tag_add("rtl", "3.0", "end")
+
+        self.home_reader_text.configure(state="disabled")
+
+    def _jump_from_home_to_workbench(self) -> None:
+        slug = self.home_selected_book_slug
+        ch_num = int(self.home_selected_chapter["chapter"]) if self.home_selected_chapter else 1
+        if slug not in BOOKS_BY_SLUG:
+            return
+        book = BOOKS_BY_SLUG[slug]
+        # Set division, book, and chapter in Workbench
+        div_labels = list(self.div_combo["values"])
+        target_div_lbl = next((d["label"] for d in DIVISIONS if d["id"] == book.division), "")
+        if target_div_lbl in div_labels:
+            self.div_combo.current(div_labels.index(target_div_lbl))
+            self._populate_books_for_current_div()
+        for idx, b in enumerate(self.books_in_div):
+            if b.slug == slug:
+                self.book_combo.current(idx)
+                self.current_book_slug.set(slug)
+                self.ch_spin.configure(to=b.chapters)
+                break
+        self.current_chapter.set(ch_num)
+        self.notebook.select(self.tab_workbench)
+        self._on_chapter_selected()
+
+    def _collate_next_from_home(self) -> None:
+        lang = self.current_lang.get()
+        slug = self.home_selected_book_slug
+        if slug not in BOOKS_BY_SLUG:
+            return
+        book = BOOKS_BY_SLUG[slug]
+        saved_nums = {int(r["chapter"]) for r in self.engine.list_saved_chapters(lang) if r["book_slug"] == slug}
+        next_ch = next((c for c in range(1, book.chapters + 1) if c not in saved_nums), 1)
+
+        def _work() -> Dict[str, Any]:
+            return self.engine.collate_and_adjudicate(lang, slug, next_ch, preserve_human_locks=True)
+
+        def _done(data: Dict[str, Any]) -> None:
+            self._refresh_library_home(select_target=(slug, next_ch))
+            self.status_var.set(
+                f"Saved {book.title} {next_ch} into Saints {lang.title()} Critical Text Home ({data['verse_count']} verses)."
+            )
+
+        self._run_bg(f"Collating {lang.title()} {book.title} {next_ch}", _work, _done)
 
     # ------------------------------------------------------------------
     # EVENT HANDLERS & BACKGROUND WORKERS
@@ -590,6 +956,7 @@ class CriticalTextDesktopApp:
         self.current_lang.set(lang_code)
         self._refresh_divisions_and_books()
         self._refresh_witness_table()
+        self._refresh_library_home()
         self._load_or_collate_initial()
 
     def _on_brain_quick_changed(self, _event: Any = None) -> None:
@@ -657,7 +1024,7 @@ class CriticalTextDesktopApp:
         if saved:
             self._render_chapter(saved)
             self.status_var.set(
-                f"Loaded saved {lang.title()} Critical Text: {saved['book_title']} {ch} ({saved['verse_count']} verses, {saved['variant_verse_count']} contested)"
+                f"Loaded saved Saints {lang.title()} Critical Text: {saved['book_title']} {ch} ({saved['verse_count']} verses, {saved['variant_verse_count']} contested)"
             )
         else:
             self._run_collate_current()
@@ -675,19 +1042,19 @@ class CriticalTextDesktopApp:
             return self.engine.collate_and_adjudicate(lang, slug, ch, preserve_human_locks=True)
 
         def _done(data: Dict[str, Any]) -> None:
+            self._refresh_library_home(select_target=(slug, ch))
             still_selected = (
                 self.current_lang.get() == lang
                 and self.current_book_slug.get() == slug
                 and int(self.current_chapter.get()) == ch
             )
             if not still_selected:
-                # The user moved on while this ran; never paint an old chapter under new selectors.
                 self.status_var.set(f"Collated {lang.title()} {book.title} {ch} in the background (saved; not shown).")
                 return
             self._render_chapter(data)
             self.status_var.set(
-                f"Adjudicated & Exported {lang.title()} {book.title} {ch} → {data['verse_count']} verses "
-                f"({data['variant_verse_count']} with apparatus entries) · Saved MD/JSON/TSV"
+                f"Adjudicated & Saved {lang.title()} {book.title} {ch} → {data['verse_count']} verses "
+                f"({data['variant_verse_count']} with apparatus entries) · In-Studio Home Updated"
             )
 
         self._run_bg(f"Collating {lang.title()} {book.title} {ch}", _work, _done)
@@ -698,7 +1065,7 @@ class CriticalTextDesktopApp:
         book = BOOKS_BY_SLUG[slug]
         if not messagebox.askyesno(
             "Batch Collate Book",
-            f"Collate and adjudicate all {book.chapters} chapters of {book.title} ({lang.title()}) offline and write MD/JSON/TSV files to disk?",
+            f"Collate and adjudicate all {book.chapters} chapters of {book.title} ({lang.title()}) offline and save them into Saints-{lang.title()}-Critical-Text?",
             parent=self.root,
         ):
             return
@@ -721,11 +1088,12 @@ class CriticalTextDesktopApp:
 
         def _done(res: tuple[int, List[str]]) -> None:
             done_count, skipped = res
+            self._refresh_library_home(select_target=(slug, 1))
             self._on_chapter_selected()
             skipped_txt = ("\n\nSkipped:\n" + "\n".join(skipped[:12])) if skipped else ""
             messagebox.showinfo(
                 "Batch Collation Complete",
-                f"Collated {done_count} of {book.chapters} chapters of {book.title} ({lang.title()}).\n\nExported to:\n{CRITICAL_OUTPUT_ROOTS[lang] / book.division / book.folder_name}{skipped_txt}",
+                f"Collated {done_count} of {book.chapters} chapters of {book.title} ({lang.title()}).\n\nSaved inside Studio at:\n{CRITICAL_OUTPUT_ROOTS[lang] / book.division / book.folder_name}{skipped_txt}",
                 parent=self.root,
             )
 
@@ -747,7 +1115,7 @@ class CriticalTextDesktopApp:
                 tags = ("contested",)
             self.continuous_text.insert("end", f"{vr['critical_text']}  ", tags)
         if str(data.get("language", "")) == "hebrew":
-            self.continuous_text.tag_add("rtl", "1.0", "end")  # Tk orders Hebrew right-to-left; align it right too
+            self.continuous_text.tag_add("rtl", "1.0", "end")
         self.continuous_text.configure(state="disabled")
 
         # Render verse table
@@ -758,7 +1126,11 @@ class CriticalTextDesktopApp:
             app_cnt = len(vr.get("apparatus", []))
             dis_cnt = len(vr.get("disregarded", []))
             tag = "human_locked" if vr.get("human_locked") else ("has_variant" if app_cnt > 0 else "")
-            src_label = "🔒 Human Verified" if vr.get("human_locked") else ("⚑ Needs review" if vr.get("needs_review") else str(vr.get("decision_source", ""))[:26])
+            src_label = (
+                "🔒 Human Verified"
+                if vr.get("human_locked")
+                else ("⚑ Needs review" if vr.get("needs_review") else str(vr.get("decision_source", ""))[:26])
+            )
             self.verse_tree.insert(
                 "",
                 "end",
@@ -804,7 +1176,7 @@ class CriticalTextDesktopApp:
         if self.loaded_chapter_data and self.loaded_chapter_data.get("language") == "hebrew":
             self.verse_edit_text.tag_add("rtl", "1.0", "end")
 
-        # Populate Apparatus Listbox (each line remembers which apparatus entry/variant it is)
+        # Populate Apparatus Listbox
         self.app_listbox.delete(0, "end")
         self._current_variant_choices: List[tuple[int, int]] = []
         for a_idx, a in enumerate(vr.get("apparatus", [])):
@@ -870,8 +1242,6 @@ class CriticalTextDesktopApp:
             return
         a_idx, v_idx = self._current_variant_choices[sel[0]]
         v_num = int(self.selected_verse_obj["verse"])
-        # The engine swaps exactly the lemma's words by position (never a search-and-replace,
-        # which used to hit the wrong occurrence or letters inside other words).
         try:
             updated = self.engine.adopt_variant(
                 language=self.loaded_chapter_data["language"],
@@ -885,9 +1255,10 @@ class CriticalTextDesktopApp:
             messagebox.showwarning("Cannot Adopt Automatically", str(exc), parent=self.root)
             return
         self._render_chapter(updated)
+        self._refresh_library_home(select_target=(updated["book_slug"], int(updated["chapter"])))
         self.verse_tree.selection_set(str(v_num))
         self._on_verse_selected()
-        self.status_var.set(f"Adopted variant in verse {v_num}, locked it, and updated the local MD/JSON/TSV.")
+        self.status_var.set(f"Adopted variant in verse {v_num}, locked it, and updated the in-Studio MD/JSON/TSV.")
 
     def _save_human_verse_override(self) -> None:
         if not self.loaded_chapter_data or not self.selected_verse_obj:
@@ -912,9 +1283,10 @@ class CriticalTextDesktopApp:
             messagebox.showerror("Cannot Save", str(exc), parent=self.root)
             return
         self._render_chapter(updated)
+        self._refresh_library_home(select_target=(updated["book_slug"], int(updated["chapter"])))
         self.verse_tree.selection_set(str(v_num))
         self._on_verse_selected()
-        self.status_var.set(f"Locked human scholarly reading for Verse {v_num} and updated local MD/JSON/TSV.")
+        self.status_var.set(f"Locked human scholarly reading for Verse {v_num} and updated in-Studio MD/JSON/TSV.")
 
     def _unlock_human_verse(self) -> None:
         if not self.loaded_chapter_data or not self.selected_verse_obj:
@@ -955,7 +1327,11 @@ class CriticalTextDesktopApp:
         def _done(res: tuple[str, str]) -> None:
             _fid, url = res
             self.status_var.set(f"Synced to Google Drive: {url}")
-            messagebox.showinfo("Synced to Google Drive", f"Chapter synced cleanly to Saints Website on Google Drive:\n\n{url}", parent=self.root)
+            messagebox.showinfo(
+                "Synced to Google Drive",
+                f"Chapter synced cleanly to Saints Website on Google Drive:\n\n{url}",
+                parent=self.root,
+            )
 
         self._run_bg("Syncing Chapter to Google Drive", _work, _done)
 
@@ -1013,7 +1389,7 @@ class CriticalTextDesktopApp:
         wid = sel[0]
         current_tier = int(self._wit_by_id.get(wid, {}).get("tier", 0) or 0)
         if new_status == "ADMITTED":
-            new_tier = current_tier if 1 <= current_tier <= 4 else 1  # keep the witness's own tier
+            new_tier = current_tier if 1 <= current_tier <= 4 else 1
         else:
             new_tier = 5 if new_status == "QUARANTINED_NC" else 0
         self.engine.update_witness_status(
@@ -1146,6 +1522,9 @@ class CriticalTextDesktopApp:
             claude_model=self.claude_mdl_var.get().strip() or "claude-opus-5-5",
             claude_effort=self.claude_effort_var.get().strip() or "high",
             anthropic_api_key=self.claude_key_var.get().strip(),
+            openai_api_key=self.openai_key_var.get().strip(),
+            openai_model=self.openai_mdl_var.get().strip() or BrainConfig().openai_model,
+            openai_effort=self.openai_effort_var.get().strip() or "high",
         )
         self.engine.save_settings(cfg)
         self.status_var.set("Saved AI Brain settings locally.")

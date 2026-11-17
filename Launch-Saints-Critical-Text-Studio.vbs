@@ -1,4 +1,4 @@
-' Windowless Native Desktop Launcher for Gemini Critical Text Studio
+' Windowless Native Desktop Launcher for Saints Critical Text Studio
 Set fso = CreateObject("Scripting.FileSystemObject")
 Set shell = CreateObject("WScript.Shell")
 appDir = fso.GetParentFolderName(WScript.ScriptFullName)

@@ -17,6 +17,7 @@ from .brains.base import GatekeeperVerdict
 from .brains.offline_philological import OfflinePhilologicalBrain, _edition_family
 from .catalog import (
     BOOKS_BY_SLUG,
+    CRITICAL_OUTPUT_ROOTS,
     DATA_DIR,
     EDITION_FAMILIES,
     ORTHOGRAPHIC_BASE,
@@ -305,6 +306,10 @@ def _trim_overlong(
         restk = _keyset(_strip_doubtful(rest), lang)
         if len(restk) < 3:
             continue
+        here = anchor_book.get(chapter, {})
+        if any(t and v != u and abs(v - u) <= 3 and len(restk & _keyset(_strip_doubtful(t), lang)) / len(restk) >= 0.8
+               for v, t in here.items()):
+            continue  # the anchor prints these words in a neighbouring verse here (Exod 40:8 / Brenton's 40:10)
         hit = None
         for c, vs in anchor_book.items():
             if c == chapter:
@@ -435,6 +440,8 @@ class CriticalTextEngine:
                 cfg.claude_review = bool(raw.get("claude_review", False))
                 cfg.claude_model = raw.get("claude_model", cfg.claude_model) or cfg.claude_model
                 cfg.claude_effort = raw.get("claude_effort", cfg.claude_effort) or cfg.claude_effort
+                cfg.openai_model = raw.get("openai_model", cfg.openai_model) or cfg.openai_model
+                cfg.openai_effort = raw.get("openai_effort", cfg.openai_effort) or cfg.openai_effort
             except (OSError, ValueError):
                 pass
         if SECRETS_PATH.exists():
@@ -442,6 +449,7 @@ class CriticalTextEngine:
                 sec = json.loads(SECRETS_PATH.read_text(encoding="utf-8"))
                 cfg.gemini_api_key = sec.get("gemini_api_key", "")
                 cfg.anthropic_api_key = sec.get("anthropic_api_key", "")
+                cfg.openai_api_key = sec.get("openai_api_key", "")
             except (OSError, ValueError):
                 pass
         return cfg
@@ -460,10 +468,13 @@ class CriticalTextEngine:
             "claude_review": cfg.claude_review,
             "claude_model": cfg.claude_model,
             "claude_effort": cfg.claude_effort,
+            "openai_model": cfg.openai_model,
+            "openai_effort": cfg.openai_effort,
         }
         SETTINGS_PATH.write_text(json.dumps(public_data, indent=2), encoding="utf-8")
         SECRETS_PATH.write_text(
-            json.dumps({"gemini_api_key": cfg.gemini_api_key or "", "anthropic_api_key": cfg.anthropic_api_key or ""}, indent=2),
+            json.dumps({"gemini_api_key": cfg.gemini_api_key or "", "anthropic_api_key": cfg.anthropic_api_key or "",
+                        "openai_api_key": cfg.openai_api_key or ""}, indent=2),
             encoding="utf-8",
         )
 
@@ -680,9 +691,15 @@ class CriticalTextEngine:
                 # Two copies of one edition are paired by number only when the wording really agrees:
                 # the Saints Latin column and the Clementine number Jeremiah 25–51 differently.
                 same_edition = witness_family(w) == witness_family(anchor)
+                neighbour_reference = None
+                if lang == "greek" and book.testament == "OT":
+                    neighbour_reference = {(c, v): _strip_doubtful(t)
+                        for c in range(chapter - width, chapter + width + 1) if c != chapter
+                        for v, t in book_texts[anchor_sig].get(c, {}).items()}
                 mapped_plain, moved, notes = align_versification(
                     reference, chapter, cands_plain, lang,
-                    same_number_floor=REMAP_MIN if same_edition else SAME_NUMBER_FLOOR)
+                    same_number_floor=REMAP_MIN if same_edition else SAME_NUMBER_FLOOR,
+                    neighbour_reference=neighbour_reference)
                 # restore ⟦ ⟧ markers that were stripped for the similarity test
                 mapped = {}
                 for v, t in mapped_plain.items():
@@ -1073,6 +1090,65 @@ class CriticalTextEngine:
         out = dict(ch)
         out["verses"] = verses_out
         return out
+
+    def list_saved_chapters(self, language: Optional[str] = None) -> List[Dict[str, Any]]:
+        """List all saved chapters in the in-Studio Saints Critical Text library with lock & review counts."""
+        sql = """
+            SELECT c.*,
+                   COALESCE(SUM(CASE WHEN v.human_locked = 1 THEN 1 ELSE 0 END), 0) AS locked_count,
+                   COALESCE(SUM(CASE WHEN v.needs_review = 1 AND v.human_locked = 0 THEN 1 ELSE 0 END), 0) AS review_flag_count
+            FROM chapters c
+            LEFT JOIN verses v ON v.chapter_id = c.id
+        """
+        params: Tuple[Any, ...] = ()
+        if language:
+            sql += " WHERE c.language = ?"
+            params = (language.lower(),)
+        sql += " GROUP BY c.id ORDER BY c.language, c.chapter ASC"
+        with get_conn() as conn:
+            rows = [dict(r) for r in conn.execute(sql, params).fetchall()]
+        rows.sort(
+            key=lambda r: (
+                r["language"],
+                BOOKS_BY_SLUG[r["book_slug"]].order if r["book_slug"] in BOOKS_BY_SLUG else 999,
+                int(r["chapter"]),
+            )
+        )
+        return rows
+
+    def get_edition_home_summary(self, language: str) -> Dict[str, Any]:
+        """Summary metrics & saved chapter index for the Saints Critical Text Home tab."""
+        lang = language.lower()
+        books = get_books_for_language(lang)
+        saved = self.list_saved_chapters(lang)
+        return {
+            "language": lang,
+            "edition_title": f"Saints {lang.title()} Critical Text",
+            "home_path": str(CRITICAL_OUTPUT_ROOTS[lang]),
+            "total_books": len(books),
+            "total_chapters_in_canon": sum(b.chapters for b in books),
+            "saved_chapter_count": len(saved),
+            "saved_verse_count": sum(int(r.get("verse_count", 0)) for r in saved),
+            "locked_verse_count": sum(int(r.get("locked_count", 0)) for r in saved),
+            "review_flag_count": sum(int(r.get("review_flag_count", 0)) for r in saved),
+            "saved_chapters": saved,
+        }
+
+    def reexport_all_saved_chapters(self) -> int:
+        """Re-write all saved chapters in studio.db to their in-Studio Saints-*-Critical-Text homes."""
+        ensure_repository_scaffold()
+        count = 0
+        for row in self.list_saved_chapters():
+            slug = str(row["book_slug"])
+            if slug not in BOOKS_BY_SLUG:
+                continue
+            lang = str(row["language"])
+            ch = int(row["chapter"])
+            saved = self.get_saved_chapter(lang, slug, ch)
+            if saved:
+                self._export(lang, BOOKS_BY_SLUG[slug], ch, saved)
+                count += 1
+        return count
 
     # ------------------------------------------------------------------
     # Human editing
