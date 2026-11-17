@@ -9,7 +9,7 @@ from dataclasses import asdict
 from pathlib import Path
 from typing import Any, Dict, List, Tuple
 
-from .catalog import CRITICAL_OUTPUT_ROOTS, DIVISIONS, GDRIVE_LANGUAGE_PARENTS, BookSpec
+from .catalog import CRITICAL_OUTPUT_ROOTS, DIVISIONS, GDRIVE_LANGUAGE_PARENTS, VERSIFICATION_NOTES, BookSpec
 from .db import utc_now
 
 LANGUAGE_PRIORITIES = {
@@ -26,7 +26,12 @@ def ensure_repository_scaffold() -> Dict[str, Path]:
         for div in DIVISIONS:
             (root / div["id"]).mkdir(parents=True, exist_ok=True)
         readme = root / "README.md"
-        if not readme.exists():
+        if readme.exists():
+            # READMEs written by older versions list a TSV column that never existed: fix that line only.
+            old = readme.read_text(encoding="utf-8")
+            if _OLD_TSV_LINE in old:
+                readme.write_text(old.replace(_OLD_TSV_LINE, _TSV_README_LINE), encoding="utf-8")
+        else:
             prio, desc = LANGUAGE_PRIORITIES[lang]
             readme.write_text(
                 f"# Gemini {lang.title()} Critical Text\n\n"
@@ -37,10 +42,25 @@ def ensure_repository_scaffold() -> Dict[str, Path]:
                 f"## File Formats per Chapter\n"
                 f"- `*_Critical_Text.md` — Scholarly four-section critical edition (Witness Declaration, Continuous Critical Text, Apparatus & Disregarded Noise Log, Verse-by-Verse Rationale).\n"
                 f"- `*_Critical_Text.json` — Full structured collation, apparatus, confidence scores, and provenance.\n"
-                f"- `*_Critical_Text.tsv` — Clean tab-separated (`Book`, `Chapter`, `Verse`, `Critical_Text`, `Confidence`, `Apparatus_Count`) for downstream translation pipelines.\n",
+                + _TSV_README_LINE,
                 encoding="utf-8",
             )
     return CRITICAL_OUTPUT_ROOTS
+
+
+# The TSV columns, as written by export_chapter_files (keep the two in step).
+TSV_COLUMNS = ["Book", "Chapter", "Verse", "Critical_Text", "Confidence", "Substantive_Variants", "Human_Locked", "Analysis_Flags"]
+_TSV_README_LINE = (
+    "- `*_Critical_Text.tsv` — Clean tab-separated ("
+    + ", ".join(f"`{c}`" for c in TSV_COLUMNS)
+    + ") for downstream translation pipelines. `Substantive_Variants` counts apparatus entries (a whole-verse "
+    "entry included); `Human_Locked` is 1 for human-verified verses; `Analysis_Flags` lists the internal-evidence "
+    "findings and review flags of the verse.\n"
+)
+_OLD_TSV_LINE = (
+    "- `*_Critical_Text.tsv` — Clean tab-separated (`Book`, `Chapter`, `Verse`, `Critical_Text`, `Confidence`, "
+    "`Apparatus_Count`) for downstream translation pipelines.\n"
+)
 
 
 def export_chapter_files(
@@ -51,6 +71,9 @@ def export_chapter_files(
     quarantined_witnesses: List[Dict[str, Any]],
     verse_rows: List[Dict[str, Any]],
     model_used: str,
+    anchor_siglum: str = "",
+    base_siglum: str = "",
+    versification_notes: List[str] | None = None,
 ) -> Tuple[Path, Path, Path]:
     """Write Markdown, JSON, and TSV files for a chapter into its canonical 7-division folder."""
     ensure_repository_scaffold()
@@ -70,6 +93,12 @@ def export_chapter_files(
         f"# {book.title} {chapter:02d} — Gemini {language.title()} Critical Text",
         "",
         f"**Division:** `{book.division}` · **Language:** `{language.title()}` · **Engine:** `{model_used}` · **Updated:** `{now}`",
+        "",
+        f"**Versification:** {VERSIFICATION_NOTES.get(language.lower(), '')}"
+        + (f" Numbering anchor for this chapter: `{anchor_siglum}`." if anchor_siglum else "")
+        + (f" Spelling and punctuation follow `{base_siglum}` where it attests the adopted reading." if base_siglum else ""),
+        "",
+        "**Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.",
         "",
         "---",
         "",
@@ -94,7 +123,12 @@ def export_chapter_files(
             ]
         )
         for qw in quarantined_witnesses:
-            lines.append(f"| {qw['siglum']} | `{qw['status']}` | {qw['gatekeeper_summary']} |")
+            summary = str(qw["gatekeeper_summary"]).replace("|", "\\|").replace("\n", " ")
+            lines.append(f"| {qw['siglum']} | `{qw['status']}` | {summary} |")
+
+    if versification_notes:
+        lines.extend(["", "### Versification & Alignment Notes"])
+        lines.extend(f"- {n}" for n in versification_notes)
 
     lines.extend(
         [
@@ -123,7 +157,13 @@ def export_chapter_files(
                 f"**{v['reading']}** {' '.join(v['witnesses'])}" for v in a.get("variants", [])
             )
             lemma_wits = " ".join(a.get("lemma_witnesses", []))
-            lines.append(f"- **Apparatus:** `{a['lemma']}` {lemma_wits} **]** {vars_fmt}")
+            vtype = f" *({a['variant_type']})*" if a.get("variant_type") else ""
+            credited = a.get("credited_witnesses") or []
+            ctext = (f" *(not counted as omitting: {', '.join(credited)} — the words stand in a neighbouring unit)*"
+                     if credited else "")
+            lines.append(f"- **Apparatus:** `{a['lemma']}` {lemma_wits} **]** {vars_fmt}{vtype}{ctext}")
+            for f in a.get("analysis", []) or []:
+                lines.append(f"  - *{f.get('canon', 'analysis')}:* {f.get('note', '')}")
         for d in dis_list:
             d_forms = ", ".join(f"`{x}`" for x in d.get("disregarded_forms", []))
             d_wits = ", ".join(d.get("witnesses", []))
@@ -142,9 +182,21 @@ def export_chapter_files(
             f"### Verse {vr['verse']} (Confidence: `{vr['confidence']:.1%}` · Source: `{vr['decision_source']}`)"
         )
         lines.append(f"- **Critical Text:** {vr['critical_text']}")
+        refs = vr.get("witness_refs", {}) or {}
         for sig, wtxt in vr.get("witness_readings", {}).items():
-            lines.append(f"  - `{sig}`: {wtxt}")
+            ref_note = f" *(numbered {refs[sig]} in this witness)*" if sig in refs else ""
+            lines.append(f"  - `{sig}`{ref_note}: {wtxt}")
+        for sig in vr.get("absent_witnesses", []) or []:
+            lines.append(f"  - `{sig}`: — *(verse absent)*")
+        locked = bool(vr.get("human_locked"))
+        if vr.get("needs_review") and not locked:  # a human-verified verse has had its review
+            lines.append("- **⚑ Needs human review** (see analysis below)")
         lines.append(f"- **Philological Rationale:** {vr['rationale']}")
+        for f in vr.get("analysis", []) or []:
+            canon = f.get("canon", "analysis")
+            if locked and canon == "review flag":
+                canon += " (on the machine text, before human verification)"
+            lines.append(f"- *{canon}:* {f.get('note', '')}")
         lines.append("")
 
     md_path.write_text("\n".join(lines), encoding="utf-8")
@@ -160,6 +212,10 @@ def export_chapter_files(
         "chapter": chapter,
         "model_used": model_used,
         "updated_at": now,
+        "versification": VERSIFICATION_NOTES.get(language.lower(), ""),
+        "versification_anchor": anchor_siglum,
+        "orthographic_base": base_siglum,
+        "versification_notes": list(versification_notes or []),
         "admitted_witnesses": [
             {
                 "siglum": w["siglum"],
@@ -177,7 +233,7 @@ def export_chapter_files(
     # 3. Build TSV
     with tsv_path.open("w", encoding="utf-8", newline="") as f:
         writer = csv.writer(f, delimiter="\t")
-        writer.writerow(["Book", "Chapter", "Verse", "Critical_Text", "Confidence", "Substantive_Variants", "Human_Locked"])
+        writer.writerow(TSV_COLUMNS)
         for vr in verse_rows:
             writer.writerow(
                 [
@@ -188,10 +244,24 @@ def export_chapter_files(
                     f"{vr['confidence']:.3f}",
                     len(vr.get("apparatus", [])),
                     1 if vr.get("human_locked") else 0,
+                    _analysis_flags(vr),
                 ]
             )
 
     return md_path, json_path, tsv_path
+
+
+def _analysis_flags(vr: Dict[str, Any]) -> str:
+    """Compact, sorted list of internal-evidence canons that fired in the verse (for the TSV)."""
+    flags = {f.get("canon", "") for a in vr.get("apparatus", []) or [] for f in a.get("analysis", []) or []}
+    flags |= {f.get("canon", "") for f in vr.get("analysis", []) or []}
+    if vr.get("needs_review") and not vr.get("human_locked"):  # a human-verified verse has had its review
+        flags.add("needs_review")
+    if str(vr.get("critical_text", "")).startswith("⟦"):
+        flags.add("bracketed_verse")
+    # bookkeeping notes present on almost every unit say nothing about this verse in particular
+    flags -= {"", "external: independent streams", "external: two-stream policy", "confidence", "review flag"}
+    return ",".join(sorted(flags))
 
 
 def _run_gdrive(args: List[str]) -> str:

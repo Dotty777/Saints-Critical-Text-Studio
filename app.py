@@ -39,6 +39,7 @@ LANG_OPTIONS = [
 
 BRAIN_OPTIONS = [
     ("offline_philological", "Offline Philological Brain (Zero Internet)"),
+    ("textual_analysis", "Textual Analysis Brain (internal evidence · offline; optional Claude review)"),
     ("local_ollama", "Local Offline LLM (Ollama / llama.cpp · 127.0.0.1)"),
     ("cloud_gemini", "Cloud Gemini 4 + Decision-1 (Requires Unlock)"),
 ]
@@ -273,6 +274,7 @@ class CriticalTextDesktopApp:
         self.continuous_text.tag_configure("vnum", foreground="#B45309", font=("Segoe UI", 10, "bold"))
         self.continuous_text.tag_configure("contested", background="#FEF3C7")
         self.continuous_text.tag_configure("locked", background="#DCFCE7")
+        self.continuous_text.tag_configure("rtl", justify="right")
         self.continuous_text.pack(side="left", fill="both", expand=True)
         r_scroll.pack(side="right", fill="y")
         left_pane.add(reader_frame, weight=2)
@@ -496,6 +498,26 @@ class CriticalTextDesktopApp:
             values=["gemini-4-carbon", "gemini-4-argon", "gemini-4-hydrogen", "gemini-3.5-flash-lite"],
         ).grid(row=1, column=3, sticky="w", pady=4)
 
+        # Optional Claude review for the Textual Analysis Brain (advisory; never changes the text)
+        self.claude_review_var = tk.BooleanVar(value=self.engine.config.claude_review)
+        self.claude_mdl_var = tk.StringVar(value=self.engine.config.claude_model)
+        self.claude_effort_var = tk.StringVar(value=self.engine.config.claude_effort)
+        self.claude_key_var = tk.StringVar(value=self.engine.config.anthropic_api_key)
+        ttk.Checkbutton(
+            grid,
+            text="Claude review of contested readings (Textual Analysis Brain; needs Offline Lock off, `pip install anthropic`)",
+            variable=self.claude_review_var,
+        ).grid(row=2, column=0, columnspan=4, sticky="w", pady=(10, 4))
+        ttk.Label(grid, text="Claude Model / Effort:", font=self.font_ui_bold).grid(row=3, column=0, sticky="w", pady=4)
+        claude_box = ttk.Frame(grid)
+        claude_box.grid(row=3, column=1, sticky="w", padx=8)
+        ttk.Combobox(claude_box, textvariable=self.claude_mdl_var, state="readonly", width=20,
+                     values=["claude-opus-5-5", "claude-sonnet-5-5", "claude-fable-5-2"]).pack(side="left")
+        ttk.Combobox(claude_box, textvariable=self.claude_effort_var, state="readonly", width=8,
+                     values=["low", "medium", "high", "xhigh", "max"]).pack(side="left", padx=(6, 0))
+        ttk.Label(grid, text="ANTHROPIC_API_KEY (blank = SDK login):", font=self.font_ui_bold).grid(row=3, column=2, sticky="w", padx=(16, 4))
+        ttk.Entry(grid, textvariable=self.claude_key_var, width=24, show="•", font=self.font_mono).grid(row=3, column=3, sticky="w")
+
         ttk.Button(
             cfg_box,
             text="💾 Save Brain Configuration",
@@ -653,9 +675,19 @@ class CriticalTextDesktopApp:
             return self.engine.collate_and_adjudicate(lang, slug, ch, preserve_human_locks=True)
 
         def _done(data: Dict[str, Any]) -> None:
+            still_selected = (
+                self.current_lang.get() == lang
+                and self.current_book_slug.get() == slug
+                and int(self.current_chapter.get()) == ch
+            )
+            if not still_selected:
+                # The user moved on while this ran; never paint an old chapter under new selectors.
+                self.status_var.set(f"Collated {lang.title()} {book.title} {ch} in the background (saved; not shown).")
+                return
             self._render_chapter(data)
             self.status_var.set(
-                f"Adjudicated & Exported {lang.title()} {book.title} {ch} → {data['verse_count']} verses ({data['variant_verse_count']} apparatus units) · Saved MD/JSON/TSV"
+                f"Adjudicated & Exported {lang.title()} {book.title} {ch} → {data['verse_count']} verses "
+                f"({data['variant_verse_count']} with apparatus entries) · Saved MD/JSON/TSV"
             )
 
         self._run_bg(f"Collating {lang.title()} {book.title} {ch}", _work, _done)
@@ -671,23 +703,29 @@ class CriticalTextDesktopApp:
         ):
             return
 
-        def _work() -> int:
+        def _work() -> tuple[int, List[str]]:
             count = 0
+            skipped: List[str] = []
             for c in range(1, book.chapters + 1):
                 self.ui_queue.put(
                     lambda ch_n=c: self.status_var.set(
                         f"Batch Collating {book.title}: Chapter {ch_n} of {book.chapters}..."
                     )
                 )
-                self.engine.collate_and_adjudicate(lang, slug, c, preserve_human_locks=True)
-                count += 1
-            return count
+                try:
+                    self.engine.collate_and_adjudicate(lang, slug, c, preserve_human_locks=True)
+                    count += 1
+                except (LookupError, ValueError) as exc:
+                    skipped.append(f"{c}: {exc}")
+            return count, skipped
 
-        def _done(done_count: int) -> None:
+        def _done(res: tuple[int, List[str]]) -> None:
+            done_count, skipped = res
             self._on_chapter_selected()
+            skipped_txt = ("\n\nSkipped:\n" + "\n".join(skipped[:12])) if skipped else ""
             messagebox.showinfo(
                 "Batch Collation Complete",
-                f"Completed all {done_count} chapters of {book.title} ({lang.title()}).\n\nExported to:\n{CRITICAL_OUTPUT_ROOTS[lang] / book.division / book.folder_name}",
+                f"Collated {done_count} of {book.chapters} chapters of {book.title} ({lang.title()}).\n\nExported to:\n{CRITICAL_OUTPUT_ROOTS[lang] / book.division / book.folder_name}{skipped_txt}",
                 parent=self.root,
             )
 
@@ -708,6 +746,8 @@ class CriticalTextDesktopApp:
             elif vr.get("apparatus"):
                 tags = ("contested",)
             self.continuous_text.insert("end", f"{vr['critical_text']}  ", tags)
+        if str(data.get("language", "")) == "hebrew":
+            self.continuous_text.tag_add("rtl", "1.0", "end")  # Tk orders Hebrew right-to-left; align it right too
         self.continuous_text.configure(state="disabled")
 
         # Render verse table
@@ -718,7 +758,7 @@ class CriticalTextDesktopApp:
             app_cnt = len(vr.get("apparatus", []))
             dis_cnt = len(vr.get("disregarded", []))
             tag = "human_locked" if vr.get("human_locked") else ("has_variant" if app_cnt > 0 else "")
-            src_label = "🔒 Human Verified" if vr.get("human_locked") else str(vr.get("decision_source", ""))[:26]
+            src_label = "🔒 Human Verified" if vr.get("human_locked") else ("⚑ Needs review" if vr.get("needs_review") else str(vr.get("decision_source", ""))[:26])
             self.verse_tree.insert(
                 "",
                 "end",
@@ -755,23 +795,27 @@ class CriticalTextDesktopApp:
         self.selected_verse_obj = vr
         ch_title = self.loaded_chapter_data["book_title"] if self.loaded_chapter_data else ""
         ch_num = self.loaded_chapter_data["chapter"] if self.loaded_chapter_data else 1
-        lock_badge = " [HUMAN LOCKED]" if vr.get("human_locked") else ""
+        lock_badge = " [HUMAN LOCKED]" if vr.get("human_locked") else (" [⚑ NEEDS REVIEW]" if vr.get("needs_review") else "")
         self.inspector_hdr.configure(text=f"{ch_title} {ch_num}:{vr['verse']}{lock_badge}")
 
         self.verse_edit_text.delete("1.0", "end")
         self.verse_edit_text.insert("1.0", vr["critical_text"])
+        self.verse_edit_text.tag_configure("rtl", justify="right")
+        if self.loaded_chapter_data and self.loaded_chapter_data.get("language") == "hebrew":
+            self.verse_edit_text.tag_add("rtl", "1.0", "end")
 
-        # Populate Apparatus Listbox
+        # Populate Apparatus Listbox (each line remembers which apparatus entry/variant it is)
         self.app_listbox.delete(0, "end")
-        self._current_variant_choices: List[tuple[str, str, str]] = []
-        for a in vr.get("apparatus", []):
+        self._current_variant_choices: List[tuple[int, int]] = []
+        for a_idx, a in enumerate(vr.get("apparatus", [])):
             lemma = a["lemma"]
             lwits = " ".join(a.get("lemma_witnesses", []))
-            for var in a.get("variants", []):
+            for v_idx, var in enumerate(a.get("variants", [])):
                 rdg = var["reading"]
                 vwits = " ".join(var.get("witnesses", []))
-                self.app_listbox.insert("end", f"{lemma} ({lwits})  ]  {rdg} ({vwits})")
-                self._current_variant_choices.append((lemma, rdg, vwits))
+                prefix = "[whole verse] " if a.get("kind") == "verse" else ""
+                self.app_listbox.insert("end", f"{prefix}{lemma} ({lwits})  ]  {rdg} ({vwits})")
+                self._current_variant_choices.append((a_idx, v_idx))
         if not self._current_variant_choices:
             self.app_listbox.insert("end", "No substantive variants — witnesses agree on underlying wording.")
 
@@ -779,9 +823,25 @@ class CriticalTextDesktopApp:
         self.witness_matrix_text.configure(state="normal")
         self.witness_matrix_text.delete("1.0", "end")
         self.witness_matrix_text.insert("end", "ADMITTED WITNESS READINGS:\n", ("sig",))
+        refs = vr.get("witness_refs", {}) or {}
         for sig, wtxt in vr.get("witness_readings", {}).items():
-            self.witness_matrix_text.insert("end", f"• {sig}: ", ("sig",))
+            ref_note = f" [numbered {refs[sig]} in this witness]" if sig in refs else ""
+            self.witness_matrix_text.insert("end", f"• {sig}{ref_note}: ", ("sig",))
             self.witness_matrix_text.insert("end", f"{wtxt}\n", ("grk",))
+        for sig in vr.get("absent_witnesses", []) or []:
+            self.witness_matrix_text.insert("end", f"• {sig}: ", ("sig",))
+            self.witness_matrix_text.insert("end", "— verse absent from this witness —\n")
+
+        findings = [(a.get("lemma", ""), f) for a in vr.get("apparatus", []) for f in a.get("analysis", []) or []]
+        verse_findings = vr.get("analysis", []) or []
+        if findings or verse_findings:
+            self.witness_matrix_text.insert("end", "\nINTERNAL-EVIDENCE ANALYSIS (Textual Analysis Brain):\n", ("noise_hdr",))
+            for f in verse_findings:
+                self.witness_matrix_text.insert("end", f"• {f.get('canon', '')}: {f.get('note', '')}\n")
+            for lemma, f in findings:
+                if f.get("strength") == "info" and not str(f.get("canon", "")).startswith("variant type"):
+                    continue
+                self.witness_matrix_text.insert("end", f"• [{lemma}] {f.get('canon', '')}: {f.get('note', '')}\n")
 
         dis_list = vr.get("disregarded", [])
         if dis_list:
@@ -806,23 +866,28 @@ class CriticalTextDesktopApp:
         if not sel:
             messagebox.showinfo("Select Variant", "Select a variant line in the Critical Apparatus list first.", parent=self.root)
             return
-        lemma, rdg, vwits = self._current_variant_choices[sel[0]]
-        cur_txt = self.verse_edit_text.get("1.0", "end").strip()
-        if rdg == "om.":
-            new_txt = cur_txt.replace(lemma, "").replace("  ", " ").strip()
-        elif lemma == "om.":
-            new_txt = f"{cur_txt} {rdg}".strip()
-        else:
-            new_txt = cur_txt.replace(lemma, rdg, 1)
-        self.verse_edit_text.delete("1.0", "end")
-        self.verse_edit_text.insert("1.0", new_txt)
-        cur_rat = self.rationale_text.get("1.0", "end").strip()
-        self.rationale_text.delete("1.0", "end")
-        self.rationale_text.insert(
-            "1.0",
-            f"[Human Editorial Adoption: '{rdg}' ({vwits}) over '{lemma}'] {cur_rat}",
-        )
-        self._save_human_verse_override()
+        if sel[0] >= len(self._current_variant_choices):
+            return
+        a_idx, v_idx = self._current_variant_choices[sel[0]]
+        v_num = int(self.selected_verse_obj["verse"])
+        # The engine swaps exactly the lemma's words by position (never a search-and-replace,
+        # which used to hit the wrong occurrence or letters inside other words).
+        try:
+            updated = self.engine.adopt_variant(
+                language=self.loaded_chapter_data["language"],
+                book_slug=self.loaded_chapter_data["book_slug"],
+                chapter=int(self.loaded_chapter_data["chapter"]),
+                verse=v_num,
+                apparatus_index=a_idx,
+                variant_index=v_idx,
+            )
+        except (ValueError, KeyError, IndexError) as exc:
+            messagebox.showwarning("Cannot Adopt Automatically", str(exc), parent=self.root)
+            return
+        self._render_chapter(updated)
+        self.verse_tree.selection_set(str(v_num))
+        self._on_verse_selected()
+        self.status_var.set(f"Adopted variant in verse {v_num}, locked it, and updated the local MD/JSON/TSV.")
 
     def _save_human_verse_override(self) -> None:
         if not self.loaded_chapter_data or not self.selected_verse_obj:
@@ -830,15 +895,22 @@ class CriticalTextDesktopApp:
         v_num = int(self.selected_verse_obj["verse"])
         new_txt = self.verse_edit_text.get("1.0", "end").strip()
         new_rat = self.rationale_text.get("1.0", "end").strip()
-        updated = self.engine.override_verse(
-            language=self.current_lang.get(),
-            book_slug=self.current_book_slug.get(),
-            chapter=int(self.current_chapter.get()),
-            verse=v_num,
-            new_critical_text=new_txt,
-            rationale_note=new_rat,
-            lock=True,
-        )
+        if not new_txt:
+            messagebox.showwarning("Empty Reading", "The verse text is empty; nothing was saved.", parent=self.root)
+            return
+        try:
+            updated = self.engine.override_verse(
+                language=self.loaded_chapter_data["language"],
+                book_slug=self.loaded_chapter_data["book_slug"],
+                chapter=int(self.loaded_chapter_data["chapter"]),
+                verse=v_num,
+                new_critical_text=new_txt,
+                rationale_note=new_rat,
+                lock=True,
+            )
+        except KeyError as exc:
+            messagebox.showerror("Cannot Save", str(exc), parent=self.root)
+            return
         self._render_chapter(updated)
         self.verse_tree.selection_set(str(v_num))
         self._on_verse_selected()
@@ -849,9 +921,9 @@ class CriticalTextDesktopApp:
             return
         v_num = int(self.selected_verse_obj["verse"])
         self.engine.override_verse(
-            language=self.current_lang.get(),
-            book_slug=self.current_book_slug.get(),
-            chapter=int(self.current_chapter.get()),
+            language=self.loaded_chapter_data["language"],
+            book_slug=self.loaded_chapter_data["book_slug"],
+            chapter=int(self.loaded_chapter_data["chapter"]),
             verse=v_num,
             new_critical_text=self.verse_edit_text.get("1.0", "end").strip(),
             rationale_note=self.rationale_text.get("1.0", "end").strip(),
@@ -939,7 +1011,11 @@ class CriticalTextDesktopApp:
         if not sel:
             return
         wid = sel[0]
-        new_tier = 1 if new_status == "ADMITTED" else (5 if new_status == "QUARANTINED_NC" else 0)
+        current_tier = int(self._wit_by_id.get(wid, {}).get("tier", 0) or 0)
+        if new_status == "ADMITTED":
+            new_tier = current_tier if 1 <= current_tier <= 4 else 1  # keep the witness's own tier
+        else:
+            new_tier = 5 if new_status == "QUARANTINED_NC" else 0
         self.engine.update_witness_status(
             witness_id=wid,
             new_status=new_status,
@@ -1066,6 +1142,10 @@ class CriticalTextDesktopApp:
             gemini_model=self.gem_mdl_var.get().strip(),
             gemini_thinking_level=self.gem_think_var.get().strip(),
             use_decision_model=True,
+            claude_review=bool(self.claude_review_var.get()),
+            claude_model=self.claude_mdl_var.get().strip() or "claude-opus-5-5",
+            claude_effort=self.claude_effort_var.get().strip() or "high",
+            anthropic_api_key=self.claude_key_var.get().strip(),
         )
         self.engine.save_settings(cfg)
         self.status_var.set("Saved AI Brain settings locally.")

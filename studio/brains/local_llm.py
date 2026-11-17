@@ -9,7 +9,14 @@ import urllib.parse
 import urllib.request
 from typing import Any, Dict, List
 
-from .base import BrainConfig, CriticalBrainProvider, GatekeeperVerdict, VerseAdjudication
+from .base import (
+    BrainConfig,
+    CriticalBrainProvider,
+    GatekeeperVerdict,
+    VerseAdjudication,
+    apply_model_gatekeeper_opinion,
+    check_model_text_is_attested,
+)
 from .offline_philological import OfflinePhilologicalBrain
 
 
@@ -62,30 +69,26 @@ class LocalOllamaBrain(CriticalBrainProvider):
         file_meta: Dict[str, Any],
         existing_samples: Dict[str, str],
     ) -> GatekeeperVerdict:
-        # Run deterministic license/script/duplicate baseline first
+        # Deterministic licence / script / duplicate checks first; the model can only tighten them.
         base_verdict = self.fallback.evaluate_witness(
             language, title, declared_license, sample_text, file_meta, existing_samples
         )
         try:
             res = self._call_local_json(
-                "You are a biblical textual criticism gatekeeper. Return JSON with keys: decision (ADMITTED|QUARANTINED_NC|DISREGARDED_DUPLICATE|DISREGARDED_CORRUPT), tier_assigned (0-5), recommended_weight (0.0-1.0), summary, reason.",
-                f"Language: {language}\nTitle: {title}\nLicense: {declared_license}\nBaseline Audit: {base_verdict.summary}\nSample:\n{sample_text[:2000]}",
+                "You are a biblical textual criticism gatekeeper. Return JSON with keys: decision (ADMITTED|QUARANTINED_NC|DISREGARDED_DUPLICATE|DISREGARDED_CORRUPT), tier_assigned (1-4 if admitted), recommended_weight (0.0-1.0), summary, reason.",
+                "\n".join([
+                    f"Language: {language}",
+                    f"Title: {title}",
+                    f"License: {declared_license}",
+                    f"Baseline Audit: {base_verdict.summary}",
+                    "Sample:",
+                    sample_text[:2000],
+                ]),
             )
-            # Never allow LLM to override a hard NC/copyright quarantine to ADMITTED
-            if base_verdict.decision == "QUARANTINED_NC":
-                base_verdict.reasons.append(f"Local LLM ({self.config.local_model}) note: {res.get('reason', '')}")
-                base_verdict.model_used = f"Offline Guard + {self.config.local_model}"
-                return base_verdict
-            decision = str(res.get("decision", base_verdict.decision))
-            if decision in ("ADMITTED", "QUARANTINED_NC", "DISREGARDED_DUPLICATE", "DISREGARDED_CORRUPT"):
-                base_verdict.decision = decision
-            base_verdict.summary = str(res.get("summary") or base_verdict.summary)
-            if res.get("reason"):
-                base_verdict.reasons.append(str(res["reason"]))
-            base_verdict.model_used = f"Local LLM ({self.config.local_model})"
+            apply_model_gatekeeper_opinion(base_verdict, res, f"Local LLM ({self.config.local_model})")
         except Exception as exc:
             base_verdict.reasons.append(
-                f"Local LLM endpoint ({self.config.local_endpoint}) unreachable ({exc}); used air-gapped Offline Philological Brain."
+                f"Local LLM endpoint ({self.config.local_endpoint}) unavailable ({exc}); used the air-gapped Offline Philological Brain."
             )
         return base_verdict
 
@@ -97,22 +100,34 @@ class LocalOllamaBrain(CriticalBrainProvider):
         collated_verses: List[Any],
     ) -> List[VerseAdjudication]:
         results = self.fallback.adjudicate_chapter(language, book_title, chapter, collated_verses)
-        # Enrich contested verses via local LLM if running
+        label = f"Local LLM ({self.config.local_model})"
         for adj, cv in zip(results, collated_verses):
-            if not adj.apparatus:
-                continue
+            word_level = [a for a in adj.apparatus if a.kind == "word"]
+            if not word_level or any(a.kind == "verse" for a in adj.apparatus):
+                continue  # whole-verse questions stay with the deterministic rules and the human editor
             try:
                 res = self._call_local_json(
-                    "You are a senior textual critic of Greek, Hebrew, and Latin scripture. Given witness readings, return JSON: {\"critical_text\": \"...\", \"rationale\": \"...\", \"confidence\": 0.92}.",
-                    f"{book_title} {chapter}:{cv.verse} ({language})\nWitnesses: {json.dumps(cv.witness_texts, ensure_ascii=False)}\nBaseline critical text: {adj.critical_text}",
+                    "You are a senior textual critic of Greek, Hebrew, and Latin scripture. Choose among the witnesses' readings only; never add, translate or modernise words. Return JSON: {\"critical_text\": \"...\", \"rationale\": \"...\", \"confidence\": 0.92}.",
+                    "\n".join([
+                        f"{book_title} {chapter}:{cv.verse} ({language})",
+                        f"Witnesses: {json.dumps(cv.witness_texts, ensure_ascii=False)}",
+                        f"Baseline critical text: {adj.critical_text}",
+                    ]),
                 )
-                if res.get("critical_text"):
-                    adj.critical_text = str(res["critical_text"]).strip()
-                if res.get("rationale"):
-                    adj.rationale = str(res["rationale"]).strip()
-                if isinstance(res.get("confidence"), (int, float)):
-                    adj.confidence = float(res["confidence"])
-                adj.decision_source = f"Local LLM ({self.config.local_model})"
-            except Exception:
+            except Exception as exc:
+                adj.rationale += f" [{label} unavailable ({exc}); deterministic result kept.]"
                 break
+            proposed = str(res.get("critical_text") or "").strip()
+            problem = check_model_text_is_attested(proposed, cv.witness_texts, language)
+            if problem:
+                adj.rationale += f" [{label} proposal rejected: {problem}.]"
+                continue
+            if proposed != adj.critical_text:
+                adj.baseline_text = adj.critical_text
+                adj.critical_text = proposed
+                adj.decision_source = label
+            if res.get("rationale"):
+                adj.rationale = f"{str(res['rationale']).strip()} [{label}] Deterministic analysis: {adj.rationale}"
+            if isinstance(res.get("confidence"), (int, float)):
+                adj.confidence = max(0.0, min(1.0, float(res["confidence"])))
         return results

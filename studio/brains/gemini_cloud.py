@@ -14,7 +14,14 @@ import os
 import urllib.request
 from typing import Any, Dict, List
 
-from .base import BrainConfig, CriticalBrainProvider, GatekeeperVerdict, VerseAdjudication
+from .base import (
+    BrainConfig,
+    CriticalBrainProvider,
+    GatekeeperVerdict,
+    VerseAdjudication,
+    apply_model_gatekeeper_opinion,
+    check_model_text_is_attested,
+)
 from .offline_philological import OfflinePhilologicalBrain
 
 ALLOWED_GEMINI_MODELS = (
@@ -214,17 +221,16 @@ class CloudGeminiBrain(CriticalBrainProvider):
                 f"{probe}\nLocal Pre-Check: {base.summary}",
                 schema,
             )
-            if base.decision != "QUARANTINED_NC":
-                base.decision = res.get("decision", base.decision)
-                base.tier_assigned = int(res.get("tier_assigned", base.tier_assigned))
-                base.recommended_weight = float(res.get("recommended_weight", base.recommended_weight))
-            base.detected_license = res.get("detected_license") or base.detected_license
-            base.detected_text_type = res.get("detected_text_type") or base.detected_text_type
-            base.summary = res.get("summary") or base.summary
-            base.reasons.append(res.get("rationale", ""))
-            base.model_used = f"{self.config.gemini_model} + gemini-decision-1"
+            if base.decision == "ADMITTED":
+                base.detected_text_type = res.get("detected_text_type") or base.detected_text_type
+            label = f"Cloud {self.config.gemini_model}" + (" + gemini-decision-1" if self.config.use_decision_model else "")
+            apply_model_gatekeeper_opinion(base, res, label)
+            if self.config.use_decision_model and base.decision == "ADMITTED" and base.scores.get("license_safe", 1.0) < 0.5:
+                base.reasons.append(
+                    f"gemini-decision-1 gives only {base.scores['license_safe']:.0%} probability that the licence is open; review the licence before collating."
+                )
         except Exception as exc:
-            base.reasons.append(f"Cloud Gemini fallback to Offline Brain: {exc}")
+            base.reasons.append(f"Cloud Gemini unavailable ({exc}); evaluated by the Offline Brain only.")
         return base
 
     def adjudicate_chapter(
@@ -235,12 +241,17 @@ class CloudGeminiBrain(CriticalBrainProvider):
         collated_verses: List[Any],
     ) -> List[VerseAdjudication]:
         results = self.fallback.adjudicate_chapter(language, book_title, chapter, collated_verses)
-        if self.config.offline_locked:
-            return results
-
-        # Batch-adjudicate contested verses in a single structured Gemini 4 call
-        contested = [(adj, cv) for adj, cv in zip(results, collated_verses) if adj.apparatus]
+        # Only word-level disputes go to the model; whole-verse presence/absence stays with the
+        # deterministic rules and the human editor.
+        contested = [
+            (adj, cv) for adj, cv in zip(results, collated_verses)
+            if any(a.kind == "word" for a in adj.apparatus) and not any(a.kind == "verse" for a in adj.apparatus)
+        ]
         if not contested:
+            return results
+        if self.config.offline_locked:
+            for adj, _cv in contested:
+                adj.rationale += " [Cloud Gemini not consulted: Strict Offline Lock is on.]"
             return results
 
         try:
@@ -278,13 +289,29 @@ class CloudGeminiBrain(CriticalBrainProvider):
                 schema,
             )
             by_verse = {int(d["verse"]): d for d in res.get("decisions", []) if "verse" in d}
-            for adj in results:
-                if adj.verse in by_verse:
-                    d = by_verse[adj.verse]
-                    adj.critical_text = str(d["critical_text"]).strip()
-                    adj.confidence = float(d.get("confidence", adj.confidence))
-                    adj.rationale = str(d["rationale"]).strip()
-                    adj.decision_source = f"Cloud Gemini ({self.config.gemini_model})"
-        except Exception:
-            pass
+        except Exception as exc:
+            for adj, _cv in contested:
+                adj.rationale += f" [Cloud Gemini unavailable ({exc}); deterministic result kept.]"
+            return results
+
+        label = f"Cloud Gemini ({self.config.gemini_model})"
+        for adj, cv in contested:
+            d = by_verse.get(adj.verse)
+            if not d:
+                continue
+            proposed = str(d.get("critical_text") or "").strip()
+            problem = check_model_text_is_attested(proposed, cv.witness_texts, language)
+            if problem:
+                adj.rationale += f" [{label} proposal rejected: {problem}.]"
+                continue
+            if proposed != adj.critical_text:
+                adj.baseline_text = adj.critical_text
+                adj.critical_text = proposed
+                adj.decision_source = label
+            try:
+                adj.confidence = max(0.0, min(1.0, float(d.get("confidence", adj.confidence))))
+            except (TypeError, ValueError):
+                pass
+            if d.get("rationale"):
+                adj.rationale = f"{str(d['rationale']).strip()} [{label}] Deterministic analysis: {adj.rationale}"
         return results

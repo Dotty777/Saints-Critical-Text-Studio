@@ -1,118 +1,738 @@
-"""Automated Offline Test Suite for Gemini Critical Text Studio."""
+"""Automated offline test suite for Gemini Critical Text Studio.
+
+The suite never touches the real database or the Gemini-*-Critical-Text folders: the
+environment variables below point the Studio at a temporary folder *before* it is imported.
+Tests that read the real research corpora skip themselves when the corpora are absent.
+"""
 
 from __future__ import annotations
+import os
+import shutil
+import tempfile
+import unicodedata
 import unittest
 from pathlib import Path
 
-from studio.brains.base import BrainConfig
-from studio.brains.gemini_cloud import CloudGeminiBrain
-from studio.brains.local_llm import LocalOllamaBrain
-from studio.brains.offline_philological import OfflinePhilologicalBrain
-from studio.engine import CriticalTextEngine
+_SANDBOX = tempfile.mkdtemp(prefix="cts_tests_")
+os.environ["CTS_DATA_DIR"] = os.path.join(_SANDBOX, "data")
+os.environ["CTS_OUTPUT_ROOT"] = os.path.join(_SANDBOX, "out")
+
+from studio.brains.base import (  # noqa: E402
+    BrainConfig,
+    GatekeeperVerdict,
+    apply_model_gatekeeper_opinion,
+    check_model_text_is_attested,
+)
+from studio.brains.gemini_cloud import CloudGeminiBrain  # noqa: E402
+from studio.brains.local_llm import LocalOllamaBrain  # noqa: E402
+from studio.brains.offline_philological import OfflinePhilologicalBrain  # noqa: E402
+from studio.catalog import CRITICAL_OUTPUT_ROOTS, GREEK_RESEARCH_ROOT, HEBREW_RESEARCH_ROOT, LATIN_RESEARCH_ROOT  # noqa: E402
+from studio.collator import (  # noqa: E402
+    align_versification,
+    align_witnesses_for_verse,
+    canonical_compare_key,
+    is_orthographic_equivalence,
+)
+from studio.parsers import (  # noqa: E402
+    _apply_doubtful_brackets,
+    _render_amiatinus_fragment,
+    clean_cntr_mss_line,
+    parse_usfm_book,
+)
+
+HAVE_CORPORA = GREEK_RESEARCH_ROOT.exists() and HEBREW_RESEARCH_ROOT.exists() and LATIN_RESEARCH_ROOT.exists()
 
 
-class TestCriticalTextStudio(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls) -> None:
-        cls.engine = CriticalTextEngine()
-        cls.brain = OfflinePhilologicalBrain()
+def tearDownModule() -> None:
+    shutil.rmtree(_SANDBOX, ignore_errors=True)
 
-    def test_01_offline_airgap_guards(self) -> None:
-        """Verify CloudGeminiBrain is blocked when offline_locked=True and LocalOllamaBrain rejects external hosts."""
-        cfg_locked = BrainConfig(provider_id="cloud_gemini", offline_locked=True, gemini_api_key="dummy")
-        cloud = CloudGeminiBrain(cfg_locked)
+
+def nfc(s: str) -> str:
+    return unicodedata.normalize("NFC", s)
+
+
+class TestSandboxing(unittest.TestCase):
+    def test_outputs_go_to_sandbox(self) -> None:
+        for root in CRITICAL_OUTPUT_ROOTS.values():
+            self.assertTrue(str(root).startswith(_SANDBOX), root)
+
+
+class TestAirGapAndAIGuards(unittest.TestCase):
+    def test_offline_lock_and_loopback(self) -> None:
+        cloud = CloudGeminiBrain(BrainConfig(provider_id="cloud_gemini", offline_locked=True, gemini_api_key="dummy"))
         with self.assertRaises(PermissionError):
             cloud._check_online_allowed()
-
-        cfg_bad_host = BrainConfig(provider_id="local_ollama", local_endpoint="https://example.com/api/chat")
-        local = LocalOllamaBrain(cfg_bad_host)
+        local = LocalOllamaBrain(BrainConfig(provider_id="local_ollama", local_endpoint="https://example.com/api/chat"))
         with self.assertRaises(PermissionError):
             local._call_local_json("sys", "usr")
 
-    def test_02_gatekeeper_decisions(self) -> None:
-        """Verify AI Gatekeeper accurately Admits open Greek, Quarantines NC, Disregards Corrupt & Duplicates."""
-        # 1. Clean open Greek sample -> ADMITTED
-        clean_greek = "1:1 Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος."
-        v_clean = self.brain.evaluate_witness(
-            language="greek",
-            title="Open Papyrus P66 Sample",
-            declared_license="CC BY 4.0",
-            sample_text=clean_greek,
-            file_meta={"detected_format": "plain_verse"},
-            existing_samples={},
-        )
-        self.assertEqual(v_clean.decision, "ADMITTED")
-        self.assertGreaterEqual(v_clean.recommended_weight, 0.85)
+    def test_model_text_must_be_attested(self) -> None:
+        witnesses = {"A": "καὶ εἶπεν ὁ θεός", "B": "εἶπεν δὲ ὁ θεὸς"}
+        self.assertEqual(check_model_text_is_attested("καὶ εἶπεν ὁ θεός", witnesses, "greek"), "")
+        self.assertIn("κύριος", check_model_text_is_attested("καὶ εἶπεν ὁ κύριος", witnesses, "greek"))
+        self.assertNotEqual(check_model_text_is_attested("", witnesses, "greek"), "")
 
-        # 2. NonCommercial restricted witness -> QUARANTINED_NC (Tier 5)
-        v_nc = self.brain.evaluate_witness(
-            language="greek",
-            title="Restricted Academic Edition",
-            declared_license="CC BY-NC-ND 4.0",
-            sample_text=clean_greek,
-            file_meta={"detected_format": "plain_verse"},
-            existing_samples={},
-        )
-        self.assertEqual(v_nc.decision, "QUARANTINED_NC")
-        self.assertEqual(v_nc.tier_assigned, 5)
-        self.assertEqual(v_nc.recommended_weight, 0.0)
+    def test_model_cannot_relax_gatekeeper(self) -> None:
+        corrupt = GatekeeperVerdict("DISREGARDED_CORRUPT", 0, 0.0, "PD", "x", 0.9, {}, "corrupt")
+        apply_model_gatekeeper_opinion(corrupt, {"decision": "ADMITTED", "tier_assigned": 1, "recommended_weight": 0.9}, "M")
+        self.assertEqual(corrupt.decision, "DISREGARDED_CORRUPT")
+        self.assertEqual(corrupt.recommended_weight, 0.0)
+        admitted = GatekeeperVerdict("ADMITTED", 1, 0.86, "PD", "x", 0.9, {}, "ok")
+        apply_model_gatekeeper_opinion(admitted, {"decision": "QUARANTINED_NC"}, "M")
+        self.assertEqual((admitted.decision, admitted.tier_assigned, admitted.recommended_weight), ("QUARANTINED_NC", 5, 0.0))
 
-        # 3. English prose masquerading as Greek witness -> DISREGARDED_CORRUPT
-        v_corrupt = self.brain.evaluate_witness(
-            language="greek",
-            title="Accidental English Upload",
-            declared_license="Public Domain",
-            sample_text="In the beginning God created the heaven and the earth and saw that it was good.",
-            file_meta={"detected_format": "plain_verse"},
-            existing_samples={},
-        )
-        self.assertEqual(v_corrupt.decision, "DISREGARDED_CORRUPT")
 
-        # 4. Exact duplicate of an existing witness -> DISREGARDED_DUPLICATE
-        v_dup = self.brain.evaluate_witness(
-            language="greek",
-            title="Re-uploaded Copy",
-            declared_license="Public Domain",
-            sample_text=clean_greek,
-            file_meta={"detected_format": "plain_verse"},
-            existing_samples={"P66": clean_greek},
-        )
-        self.assertEqual(v_dup.decision, "DISREGARDED_DUPLICATE")
+class TestGatekeeper(unittest.TestCase):
+    brain = OfflinePhilologicalBrain()
+    clean_greek = "1:1 Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος."
 
-    def test_03_greek_ot_genesis_1_collation(self) -> None:
-        """Collate Priority 1 Greek OT Genesis 1 and verify orthographic normalization + export."""
+    def verdict(self, **kw):
+        args = dict(language="greek", title="Sample", declared_license="", sample_text=self.clean_greek,
+                    file_meta={"detected_format": "plain_verse"}, existing_samples={})
+        args.update(kw)
+        return self.brain.evaluate_witness(**args)
+
+    def test_decisions(self) -> None:
+        v = self.verdict(title="Open Papyrus P66 Sample", declared_license="CC BY 4.0")
+        self.assertEqual(v.decision, "ADMITTED")
+        self.assertGreaterEqual(v.recommended_weight, 0.85)
+        v = self.verdict(declared_license="CC BY-NC-ND 4.0")
+        self.assertEqual((v.decision, v.tier_assigned, v.recommended_weight), ("QUARANTINED_NC", 5, 0.0))
+        v = self.verdict(declared_license="Public Domain", sample_text="In the beginning God created the heaven and the earth.")
+        self.assertEqual(v.decision, "DISREGARDED_CORRUPT")
+        v = self.verdict(declared_license="Public Domain", existing_samples={"P66": self.clean_greek})
+        self.assertEqual(v.decision, "DISREGARDED_DUPLICATE")
+
+    def test_open_licence_with_publisher_mention_is_not_quarantined(self) -> None:
+        # e.g. the CNTR files say "All rights reserved. Released under CC BY-SA 4.0", and the
+        # Amiatinus TEI cites the Stuttgart Vulgate (Deutsche Bibelgesellschaft) in its bibliography.
+        v = self.verdict(sample_text="Copyright Alan Bunning. All rights reserved. Released under the Creative Commons "
+                                     "Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0).\n" + self.clean_greek)
+        self.assertEqual(v.decision, "ADMITTED")
+        v = self.verdict(sample_text="Stuttgart: Deutsche Bibelgesellschaft, 2007.\n" + self.clean_greek)
+        self.assertEqual(v.decision, "QUARANTINED_NC")
+
+
+class TestParsers(unittest.TestCase):
+    def test_cntr_mes_markup(self) -> None:
+        line = "\\1186βιβλοσ γενεσεωσ =ιυ =χυ /υιου δαυειδ γενε|αι $ιδ x{ι/σακ ισακ} {ι/σαακ ισαακ δε} το¯ {και} a{ϗ ελ/θον} ~του"
+        out = clean_cntr_mss_line(line)
+        self.assertTrue(out.startswith("βιβλοσ γενεσεωσ ιυ\u0305 χυ\u0305 υιου"), out)
+        self.assertIn("γενεαι", out)               # column break removed inside the word
+        self.assertIn("ιδ\u02b9", out)             # letter-numeral (NFC form of U+0374)
+        self.assertIn("ισακ ισακ", out)            # first hand kept, correction dropped
+        self.assertNotIn("ισαακ", out)
+        self.assertIn("τον", out)                  # final-nu overline
+        self.assertIn("και", out)
+        self.assertNotIn("ελθον", out)             # corrector's insertion is not first-hand text
+        self.assertTrue(out.endswith("…"), out)   # word supplied by the editor = lacuna
+        for ch in "\\|/{}$~":
+            self.assertNotIn(ch, out)
+
+    def test_doubtful_brackets(self) -> None:
+        rows = [(16, 8, "καὶ ... ἐφοβοῦντο γάρ. ⟦Πάντα δὲ ... σωτηρίας.⟧"), (16, 9, "⟦Ἀναστὰς δὲ πρωῒ"), (16, 10, "ἐκείνη πορευθεῖσα⟧"), (16, 11, "κἀκεῖνοι")]
+        out = _apply_doubtful_brackets(rows, "⟦", "⟧")
+        self.assertEqual(out[16][8], "καὶ ... ἐφοβοῦντο γάρ.")  # Shorter Ending dropped from 16:8
+        self.assertTrue(out[16][9].startswith("⟦") and out[16][9].endswith("⟧"))
+        self.assertTrue(out[16][10].startswith("⟦"))
+        self.assertEqual(out[16][11], "κἀκεῖνοι")
+
+    def test_amiatinus_reads_the_manuscript_not_the_editions(self) -> None:
+        frag = ('et tenebrae <app><lem source="#c">erant</lem><rdg source="#s"/></app> super '
+                'de fructu <choice><sic>edemus</sic><corr source="#s">uescemur</corr></choice> '
+                'aromati<expan>b<am>’</am><ex>us</ex></expan> <supplied reason="omitted" source="#s">sic</supplied> '
+                'creata<del rend="erased">e</del> <p rend="rubric">explicit liber genesis</p>')
+        out = _render_amiatinus_fragment(frag)
+        # a word the scribe left out (supplied by the transcription) is a gap that casts no vote,
+        # never the Stuttgart editors' word
+        self.assertEqual(out, "et tenebrae erant super de fructu edemus aromatibus […] creata")
+        # letters supplied inside a word: the truncated word cannot vote either
+        self.assertEqual(_render_amiatinus_fragment('sepeli<supplied reason="omitted">ui</supplied> eum'), "[…] eum")
+
+    def test_swete_ocr_residue_and_kai_compendium(self) -> None:
+        from studio.parsers import _attach_punct
+        self.assertEqual(_attach_punct("καὶ εἶπεν (13) κα ἐγένετο ’φ’ οὕτως ·"), "καὶ εἶπεν καὶ ἐγένετο οὕτως·")
+        self.assertEqual(_attach_punct("κα καὶ"), "κα καὶ", "κα before καί means text was lost: left visible")
+
+    def test_usfm_psalm_title_and_offsets(self) -> None:
+        tmp = Path(_SANDBOX) / "t.usfm"
+        tmp.write_text("\\id PSA\n\\c 3\n\\d Ψαλμὸς τῷ Δαυίδ\n\\v 1 Κύριε τί ἐπληθύνθησαν\n\\p\n\\v 2 πολλοὶ\n\\f + note\\f*\n", encoding="utf-8")
+        book = parse_usfm_book(tmp)
+        self.assertEqual(book[3][1], "Ψαλμὸς τῷ Δαυίδ Κύριε τί ἐπληθύνθησαν")
+        self.assertEqual(book[3][2], "πολλοὶ")
+
+
+class TestCollatorRules(unittest.TestCase):
+    def test_movable_nu_only_on_real_movable_nu(self) -> None:
+        self.assertTrue(is_orthographic_equivalence(["ἐκάλεσεν", "ἐκάλεσε"], "greek")[0])
+        self.assertTrue(is_orthographic_equivalence(["πᾶσιν", "πᾶσι"], "greek")[0])
+        self.assertFalse(is_orthographic_equivalence(["αὐτόν", "αὐτό"], "greek")[0])  # masc. vs neut.
+
+    def test_imperative_idete_is_not_rewritten(self) -> None:
+        from studio.collator import normalize_critical_token
+        self.assertEqual(normalize_critical_token("ἴδετε", False, "greek"), "ἴδετε")  # "see!", not "you saw"
+        self.assertEqual(normalize_critical_token("ἴδεν", False, "greek"), "εἶδεν")
+
+    def test_kath_words_are_not_merged(self) -> None:
+        cv = align_witnesses_for_verse(1, {"A": "καθὼς γέγραπται", "B": "καθότι γέγραπται"}, {"A": 0.9, "B": 0.8}, "greek")
+        self.assertEqual(cv.slots[0].kind, "substantive_variant")
+
+    def test_nomina_sacra_resolve_to_full_words(self) -> None:
+        cv = align_witnesses_for_verse(1, {"ed": "Ἰησοῦ Χριστοῦ υἱοῦ Δαυίδ", "ms": "ιυ\u0305 χυ\u0305 υιου δαδ\u0305"}, {"ed": 0.9, "ms": 0.98}, "greek")
+        self.assertTrue(all(s.kind != "substantive_variant" for s in cv.slots), [(s.raw_forms, s.kind) for s in cv.slots])
+
+    def test_hebrew_conventions(self) -> None:
+        self.assertEqual(canonical_compare_key(nfc("כׇּל"), "hebrew"), canonical_compare_key(nfc("כָּל"), "hebrew"))
+        self.assertEqual(canonical_compare_key(nfc("לַֽיהֹוָ֑ה"), "hebrew"), canonical_compare_key(nfc("לַֽיהוָ֑ה"), "hebrew"))
+        self.assertEqual(canonical_compare_key(nfc("בִּירוּשָׁלַ֖\u200dִם"), "hebrew"), canonical_compare_key(nfc("בִּירוּשָׁלִַ֖ם"), "hebrew"))
+        self.assertEqual(canonical_compare_key("(הוצא)", "hebrew"), canonical_compare_key("הוצא", "hebrew"))
+
+    def test_hebrew_pointing_conventions(self) -> None:
+        from studio.collator import hebrew_pointing_convention as conv
+        self.assertTrue(conv([nfc("וַיִּשָּׁאֶר"), nfc("וַיִּשָׁאֶר")]))       # dagesh left out in L
+        self.assertTrue(conv([nfc("אׇהֳלֹה"), "אהלה"]))                       # bare ketiv vs pointed form
+        self.assertFalse(conv([nfc("אַל"), nfc("אֶל")]))                      # vowel quality: a real difference
+        self.assertFalse(conv([nfc("לְדַעְתָּהּ"), nfc("לְדַעְתָּה")]))          # suffix mappiq: her / -
+        self.assertFalse(conv([nfc("שָׂם"), nfc("שָׁם")]))                      # shin / sin
+        ok, reason = is_orthographic_equivalence([nfc("וַיִּשָּׁאֶר"), nfc("וַיִּשָׁאֶר")], "hebrew")
+        self.assertTrue(ok and "Pointing convention" in reason)
+
+    def test_latin_spelling_conventions(self) -> None:
+        for a, b in [("inluminent", "illuminent"), ("aput", "apud"), ("conpleuitque", "compleuitque"),
+                     ("adquiesceret", "acquiesceret"), ("sescentorum", "sexcentorum"), ("temptauit", "tentavit")]:
+            self.assertTrue(is_orthographic_equivalence([a, b], "latin")[0], (a, b))
+        ok, reason = is_orthographic_equivalence(["corbum", "corvum"], "latin")
+        self.assertTrue(ok and "betacism" in reason)
+        self.assertFalse(is_orthographic_equivalence(["bibit", "vivit"], "latin")[0], "two different verbs")
+
+    def test_versification_realignment(self) -> None:
+        reference = {1: "Et erit post haec effundam spiritum meum super omnem carnem", 2: "sed et super servos meos"}
+        candidates = {(2, 28): "Et erit post haec effundam spiritum meum super omnem carnem", (2, 29): "sed et super servos meos et ancillas",
+                      (3, 1): "Quia ecce in diebus illis et in tempore illo", (3, 2): "congregabo omnes gentes"}
+        mapped, moved, _ = align_versification(reference, 3, candidates, "latin")
+        self.assertEqual(moved, {1: "2:28", 2: "2:29"})
+        self.assertIn("effundam", mapped[1])
+
+    def test_best_match_wins_in_formulaic_chapters(self) -> None:
+        reference = {33: "triginta duo millia ducenti", 35: "triginta quinque millia quadringenti"}
+        candidates = {(1, 33): "quadraginta millia quingenti", (1, 35): "triginta duo millia ducenti", (1, 37): "triginta quinque millia quadringenti"}
+        mapped, moved, _ = align_versification(reference, 1, candidates, "latin")
+        self.assertEqual(moved, {33: "1:35", 35: "1:37"})
+
+
+class TestAdjudicationRules(unittest.TestCase):
+    brain = OfflinePhilologicalBrain()
+
+    def adjudicate(self, texts, weights, language="greek", **extra):
+        cv = align_witnesses_for_verse(1, texts, weights, language)
+        for k, v in extra.items():
+            setattr(cv, k, v)
+        return self.brain.adjudicate_chapter(language, "Test", 1, [cv])[0]
+
+    def test_genuine_repetition_is_not_deleted(self) -> None:
+        adj = self.adjudicate(
+            {"A": "ἀμὴν ἀμὴν λέγω ὑμῖν", "B": "ἀμὴν ἀμὴν λέγω ὑμῖν", "C": "ἀμὴν λέγω ὑμῖν"},
+            {"A": 0.95, "B": 0.94, "C": 0.72},
+        )
+        self.assertTrue(adj.critical_text.startswith("ἀμὴν ἀμὴν"), adj.critical_text)
+        self.assertTrue(adj.apparatus, "the omission must stay visible in the apparatus")
+
+    def test_verse_absent_from_heavier_witnesses_is_bracketed_not_deleted(self) -> None:
+        adj = self.adjudicate(
+            {"Byz": "Ἀναστὰς δὲ πρωῒ", "TR": "Ἀναστὰς δὲ πρωῒ"}, {"Byz": 0.72, "TR": 0.6},
+            absent_witnesses=["B", "א"], witness_weights={"Byz": 0.72, "TR": 0.6, "B": 0.98, "א": 0.96},
+        )
+        self.assertTrue(adj.critical_text.startswith("⟦") and adj.critical_text.endswith("⟧"))
+        self.assertEqual(adj.apparatus[0].kind, "verse")
+        self.assertLess(adj.confidence, 0.5)
+
+    def test_same_edition_disagreement_is_encoding_noise(self) -> None:
+        adj = self.adjudicate(
+            {"Clem1598-USFX": "Aleph Quomodo sedet sola", "Clem-Saints": "Quomodo sedet sola"},
+            {"Clem1598-USFX": 0.88, "Clem-Saints": 0.86}, "latin",
+            witness_families={"Clem1598-USFX": "clementine", "Clem-Saints": "clementine"}, base_siglum="Clem1598-USFX",
+        )
+        self.assertEqual(adj.apparatus, [])
+        self.assertTrue(adj.disregarded)
+
+    def test_apparatus_positions_point_at_the_lemma(self) -> None:
+        adj = self.adjudicate(
+            {"A": "καὶ ἐγέννησεν τὸν Ἀσάφ", "B": "καὶ ἐγέννησεν τὸν Ἀσάφ", "C": "καὶ ἐγέννησεν τὸν Ἀσά"},
+            {"A": 0.95, "B": 0.94, "C": 0.72},
+        )
+        item = adj.apparatus[0]
+        self.assertEqual(adj.critical_text.split()[item.word_index], "Ἀσάφ")
+
+    class _Lex:
+        """Minimal corpus-frequency stand-in."""
+        def __init__(self, counts):
+            self.counts = counts
+            self.repeat_families = {}
+            self.best_form = {}
+
+        def key_count(self, k):
+            return self.counts.get(canonical_compare_key(k, "greek") if " " not in k else k, 0)
+
+        def form_count(self, f):
+            return 1000
+
+    def test_ocr_swap_only_inside_one_edition_family(self) -> None:
+        lex = self._Lex({"λεγει": 3, "λεγε": 900})
+        # the "rare" reading is printed by two independent editions: a real reading, never swapped
+        adj = self.adjudicate({"A": "καὶ λέγει αὐτῷ", "B": "καὶ λέγει αὐτῷ", "C": "καὶ λέγε αὐτῷ"},
+                              {"A": 0.95, "B": 0.94, "C": 0.72}, lexicon=lex,
+                              witness_families={"A": "a", "B": "b", "C": "c"})
+        self.assertIn("λέγει", adj.critical_text)
+        # a singular reading of a diplomatic manuscript is never imported by the swap
+        adj = self.adjudicate({"Swete": "καὶ λέγει αὐτῷ", "B (03)": "καὶ λέγε αὐτῷ"},
+                              {"Swete": 0.92, "B (03)": 0.98 - 0.1}, lexicon=lex,
+                              witness_families={"Swete": "s", "B (03)": "b"})
+        self.assertIn("λέγει", adj.critical_text)
+
+    def test_ocr_signature_is_repaired(self) -> None:
+        lex = self._Lex({"προσωπον": 900})  # the damaged form is unattested, the repair common
+        adj = self.adjudicate({"1st1K": "κατὰ πρόσαωπον αὐτοῦ", "Swete": "κατὰ πρόσαωπον αὐτοῦ", "Brenton": "κατὰ πρόσωπον αὐτοῦ"},
+                              {"1st1K": 0.92, "Swete": 0.90, "Brenton": 0.84}, lexicon=lex,
+                              witness_families={"1st1K": "swete", "Swete": "swete", "Brenton": "brenton"},
+                              base_siglum="1st1K")
+        self.assertIn("πρόσωπον", adj.critical_text)
+        self.assertTrue(any("OCR signature" in d.reason for d in adj.disregarded))
+
+    def test_lost_iota_subscript_needs_a_dative_context(self) -> None:
+        # Gen 2:2: ἡμέρα and ἕκτη are common nominatives, so counts cannot tell; after τῇ only the
+        # dative is grammatical, so the subscripts were lost in the OCR family.
+        lex = self._Lex({})
+        fam = {"1st1K": "swete", "Swete": "swete", "Brenton": "brenton"}
+        w = {"1st1K": 0.92, "Swete": 0.90, "Brenton": 0.84}
+        adj = self.adjudicate({"1st1K": "ἐν τῇ ἡμέρα τῇ ἕκτη τὰ ἔργα", "Swete": "ἐν τῇ ἡμέρα τῇ ἕκτη τὰ ἔργα",
+                               "Brenton": "ἐν τῇ ἡμέρᾳ τῇ ἕκτῃ τὰ ἔργα"}, w, lexicon=lex, witness_families=fam,
+                              base_siglum="1st1K")
+        self.assertIn("ἡμέρᾳ τῇ ἕκτῃ", adj.critical_text)
+        self.assertTrue(any("only the dative" in d.reason for d in adj.disregarded))
+        # with no governing word the nominative may be real: the heavier family's reading stands
+        adj = self.adjudicate({"1st1K": "καὶ ἡμέρα ἕκτη", "Swete": "καὶ ἡμέρα ἕκτη", "Brenton": "καὶ ἡμέρᾳ ἕκτῃ"},
+                              w, lexicon=lex, witness_families=fam, base_siglum="1st1K")
+        self.assertIn("ἡμέρα ἕκτη", adj.critical_text)
+
+    def test_recurring_ocr_form_of_a_very_common_word(self) -> None:
+        lex = self._Lex({"κοι": 147, "και": 159184, "λογοι": 3, "λογοσ": 5000})
+        self.assertTrue(self.brain._ocr_shape_slip("κοι", "και", lex))  # κοὶ ἦλθεν (Gen 11:31)
+        self.assertFalse(self.brain._ocr_shape_slip("ηλθεν", "ηλθον", lex))  # a real ending, never
+
+    def test_only_ocr_shaped_changes_are_repaired(self) -> None:
+        # Genuine rare readings of B occur once, exactly like OCR garbage: only the shape decides.
+        from studio.brains.offline_philological import _ocr_shaped, _prefix_change
+        lex = self._Lex({"απεκτεννεν": 1, "απεκτεινεν": 89, "ειρεν": 5, "ειπε": 1628, "εστηρισται": 1, "εστηρικται": 10})
+        self.assertFalse(self.brain._ocr_word_slip("απεκτεννεν", "απεκτεινεν", lex, False))  # ν/ι: a spelling
+        self.assertFalse(self.brain._ocr_word_slip("εστηρισται", "εστηρικται", lex, False))  # σ/κ: another form
+        self.assertTrue(self.brain._ocr_word_slip("ειρεν", "ειπε", lex, False))  # ρ/π misread, movable ν aside
+        self.assertTrue(_ocr_shaped("σησω", "στησω") and _ocr_shaped("απεατεψαμεν", "απεστρεψαμεν"))
+        self.assertTrue(_prefix_change("προεθηκεν", "προσεθηκεν") and _prefix_change("ενκατελειπον", "εγκατελιπον"))
+
+    def test_broken_tokens_and_stray_latin_letters(self) -> None:
+        fam = {"1st1K": "swete", "Swete": "swete", "Brenton": "brenton"}
+        w = {"1st1K": 0.92, "Swete": 0.90, "Brenton": 0.84}
+        lex = self._Lex({"σησω": 1, "στησω": 19})
+        adj = self.adjudicate({"1st1K": "καὶ σ,ήσω τὴν διαθήκην", "Swete": "καὶ σ,ήσω τὴν διαθήκην",
+                               "Brenton": "καὶ στήσω τὴν διαθήκην"}, w, lexicon=lex, witness_families=fam, base_siglum="1st1K")
+        self.assertIn("στήσω", adj.critical_text)
+        adj = self.adjudicate({"1st1K": "εἰς D τὰ ὀπίσω", "Swete": "εἰς D τὰ ὀπίσω", "Brenton": "εἰς τὰ ὀπίσω"},
+                              w, lexicon=lex, witness_families=fam, base_siglum="1st1K")
+        self.assertEqual(adj.critical_text, "εἰς τὰ ὀπίσω")
+
+    def test_dittography_with_loss(self) -> None:
+        # Gen 15:3: the doubled σπέρμα stands where Brenton reads ἔδωκας (Greek OT, one family).
+        fam = {"1st1K": "swete", "Swete": "swete", "Brenton": "brenton"}
+        adj = self.adjudicate({"1st1K": "ἐμοὶ οὐκ σπέρμα σπέρμα ὁ δὲ", "Swete": "ἐμοὶ οὐκ σπέρμα σπέρμα ὁ δὲ",
+                               "Brenton": "ἐμοὶ οὐκ ἔδωκας σπέρμα ὁ δὲ"}, {"1st1K": 0.92, "Swete": 0.90, "Brenton": 0.84},
+                              lexicon=self._Lex({}), witness_families=fam, base_siglum="1st1K", testament="OT")
+        self.assertIn("οὐκ ἔδωκας σπέρμα ὁ", adj.critical_text)
+
+    def test_neighbouring_units_must_be_attested_together(self) -> None:
+        # John 14:7: voted unit by unit the clause loses its verb ('ἂν καὶ·'), which no witness reads.
+        texts = {
+            "B (03)": "καὶ τὸν πατέρα μου ἂν ᾔδειτε ἀπʼ ἄρτι", "SBLGNT": "καὶ τὸν πατέρα μου ἂν ᾔδειτε· ἀπʼ ἄρτι",
+            "Nestle1904": "καὶ τὸν πατέρα μου ἂν ᾔδειτε· ἀπʼ ἄρτι",
+            "SRGNT": "καὶ τὸν πατέρα μου γνώσεσθε, καὶ ἀπʼ ἄρτι", "BHP": "καὶ τὸν πατέρα μου γνώσεσθε, καὶ ἀπʼ ἄρτι",
+            "א (01)": "και τον πατερα μου γνωσεσθαι και απ αρτι",
+            "RP2018": "καὶ τὸν πατέρα μου ἐγνώκειτε ἄν· καὶ ἀπʼ ἄρτι", "TR": "καὶ τὸν πατέρα μου ἐγνώκειτε ἂν· καὶ ἀπʼ ἄρτι",
+        }
+        weights = {"B (03)": 0.98, "SBLGNT": 0.94, "Nestle1904": 0.90, "SRGNT": 0.95, "BHP": 0.88, "א (01)": 0.96,
+                   "RP2018": 0.72, "TR": 0.60}
+        adj = self.adjudicate(texts, weights, witness_families={s: s for s in texts}, testament="NT")
+        words = adj.critical_text.replace("·", "").replace(",", "").split()
+        printed = " ".join(words[4:])
+        readings = {" ".join(t.replace("·", "").replace(",", "").split()[4:]) for t in texts.values()}
+        self.assertTrue(any(canonical_compare_key(printed, "greek") == canonical_compare_key(r, "greek") for r in readings),
+                        adj.critical_text)
+
+    def test_sister_copy_slip_is_not_a_variant_and_pooling_is_logged(self) -> None:
+        # Deut 31:12: Swete Clean's 'Τύριον' against First1KGreek and Brenton (invariant 4).
+        fam = {"1st1K": "swete", "Swete": "swete", "Brenton": "brenton"}
+        adj = self.adjudicate({"1st1K": "φοβεῖσθαι Κύριον τὸν θεόν", "Swete": "φοβεῖσθαι Τύριον τὸν θεόν",
+                               "Brenton": "φοβεῖσθαι Κύριον τὸν θεόν"}, {"1st1K": 0.92, "Swete": 0.90, "Brenton": 0.84},
+                              witness_families=fam, base_siglum="1st1K")
+        self.assertEqual(adj.apparatus, [])
+        self.assertIn("Κύριον", adj.critical_text)
+        self.assertTrue(any("digital copies of the same printed edition" in d.reason for d in adj.disregarded))
+        # B's itacistic spelling is pooled with its reading before the vote, and that is logged (invariant 7)
+        adj = self.adjudicate({"A": "καὶ γινώσκομεν αὐτόν", "B (03)": "και γεινωσκομεν αυτον", "C": "καὶ ἐγνώκαμεν αὐτόν"},
+                              {"A": 0.94, "B (03)": 0.98, "C": 0.72}, witness_families={"A": "a", "B (03)": "b", "C": "c"})
+        self.assertTrue(any("pooled" in d.reason for d in adj.disregarded), [d.reason for d in adj.disregarded])
+
+    def test_latin_lookalikes_keep_the_damaged_editions_own_word(self) -> None:
+        from studio.brains.offline_philological import _transliterate_latin
+        self.assertEqual(_transliterate_latin("‘Yμεῖς")[0], nfc("Ὑμεῖς"))
+        self.assertEqual(_transliterate_latin("’Aχεικὰμ")[0], nfc("Ἀχεικὰμ"))
+        self.assertEqual(_transliterate_latin("lωὰς")[0], nfc("Ἰωὰς"))
+        self.assertEqual(_transliterate_latin("Aἴνει")[0], nfc("Αἴνει"))  # B's imperative, not Brenton's αἰνεῖ
+
+    def test_subscript_grammar_guards(self) -> None:
+        from studio.brains.offline_philological import _subscript_needed
+        self.assertTrue(_subscript_needed("ὅλῃ", "γῇ", "γῆ"))           # Exod 5:12
+        self.assertTrue(_subscript_needed("ᾗ", "ἡμέρᾳ", "ἡμέρα"))       # Num 7:1
+        self.assertFalse(_subscript_needed("τῷ", "Φαραῷ", "Φαραώ"))     # an indeclinable name
+        self.assertFalse(_subscript_needed("βαλλαντίῳ,", "ἐπεσημῄνω", "ἐπεσημήνω"))  # across a comma, a verb
+        self.assertFalse(_subscript_needed("θύρᾳ", "τῇς", "τῆς"))       # a genitive article
+        self.assertFalse(_subscript_needed("νόμῳ", "Μωυσῇ", "Μωυσῆ"))  # a capitalised genitive
+
+    def test_b_spellings_and_names_are_not_repaired_from_brenton(self) -> None:
+        from studio.brains.offline_philological import _b_doubled_consonant, _same_but_subscript, _subscript_needed
+        self.assertTrue(_b_doubled_consonant("παρενεβαλλον", "παρενεβαλον"))   # B's doubled λ is kept
+        self.assertFalse(_b_doubled_consonant("πολεμονν", "πολεμον"))         # a doubled final letter is OCR
+        self.assertFalse(_b_doubled_consonant("πατεερ", "πατερ"))             # so is a doubled vowel
+        self.assertTrue(_same_but_subscript("Ῥεβέκκα", "Ῥεβέκκᾳ"))           # only the subscript was lost
+        self.assertFalse(_same_but_subscript("Λοῦζα", "Λουζᾷ"))              # Brenton declines B's indeclinable name
+        self.assertTrue(_subscript_needed("τῇ", "Ῥεβέκκᾳ", "Ῥεβέκκα"))
+        self.assertFalse(_subscript_needed("ἐν", "Λουζᾷ", "Λοῦζα"))
+        self.assertFalse(_subscript_needed("τῷ", "Φαραῴ", "Φαραώ"))           # acute + subscript: no Greek dative
+        self.assertFalse(_subscript_needed("ἵνα", "μνησθῷ", "μνησθῶ"))        # -ῶ may be a 1st person
+
+    def test_spill_division_snaps_to_the_anchor(self) -> None:
+        from studio.engine import _snap_division
+        toks = "καὶ πονηρὸν ἐφάνη τὸ ῥῆμα ἐν ὀφθαλμοῖς κυρίου. Καὶ ἀπέστειλεν κύριος τὸν Ναθὰν".split()
+        cut = _snap_division(toks, "καὶ πονηρὸν ἐφάνη τὸ ῥῆμα ἐν ὀφθαλμοῖς Κυρίου.",
+                             "Καὶ ἀπέστειλε Κύριος τὸν Νάθαν τὸν προφήτην πρὸς Δαυίδ", "greek", 10)
+        self.assertEqual(toks[cut], "Καὶ")  # the scored cut (two words late) is moved to the anchor's division
+        # Deut 6:25 / 7:1: words the witness alone has at the break are a gap; a cut inside it is kept
+        toks = "ἐὰν φυλασσώμεθα ποιεῖν ἐναντίον Κυρίου τοῦ θεοῦ ἡμῶν Κύριος. εἰσαγάγῃ σε κύριος".split()
+        cut = _snap_division(toks, "ἐὰν φυλασσώμεθα ποιεῖν ἐναντίον Κυρίου τοῦ θεοῦ ἡμῶν",
+                             "Ἐὰν δὲ εἰσαγάγῃ σε Κύριος", "greek", 9)
+        self.assertEqual(cut, 9)
+
+    def test_duplicated_tail_rule_leaves_a_different_division_alone(self) -> None:
+        # Ezek 21:7: Swete ends the verse with a clause Brenton opens 21:8 with; Swete's 21:8 lacks it.
+        from studio.engine import _drop_duplicated_tails
+        mapped = {7: "καὶ ἐπίβλεψον ἐπὶ τὰ ἅγια αὐτῶν καὶ προφητεύσεις ἐπὶ τὴν γῆν τοῦ Ἰσραήλ",
+                  8: "καὶ ἐρεῖς πρὸς τὴν γῆν τοῦ Ἰσραήλ ἰδοὺ ἐγὼ πρὸς σέ"}
+        reference = {7: "καὶ ἐπίβλεψον ἐπὶ τὰ ἅγια αὐτῶν",
+                     8: "καὶ προφητεύσεις ἐπὶ τὴν γῆν τοῦ Ἰσραὴλ καὶ ἐρεῖς πρὸς τὴν γῆν τοῦ Ἰσραὴλ ἰδοὺ ἐγὼ πρὸς σέ"}
+        self.assertEqual(_drop_duplicated_tails(mapped, reference, "greek"), [])
+        self.assertIn("προφητεύσεις", mapped[7])
+
+    def test_duplicated_tail_is_cut(self) -> None:
+        # Lev 19:30 in Swete ends with 19:31's clause, which its own 19:31 also has.
+        from studio.engine import _drop_duplicated_tails
+        mapped = {30: "τὰ σάββατά μου φυλάξεσθε καὶ ἀπὸ τῶν ἁγίων μου θοις καὶ τοῖς ἐπαοιδοῖς οὐ προσκολληθήσεσθε ἐκμιανθῆναι ἐν αὐτοῖς",
+                  31: "οὐκ ἐπακολουθήσετε ἐγγαστριμύθοις καὶ τοῖς ἐπαοιδοῖς οὐ προσκολληθήσεσθε ἐκμιανθῆναι ἐν αὐτοῖς ἐγώ εἰμι κύριος"}
+        reference = {30: "τὰ σάββατά μου φυλάξεσθε καὶ ἀπὸ τῶν ἁγίων μου φοβηθήσεσθε ἐγώ εἰμι κύριος",
+                     31: "οὐκ ἐπακολουθήσετε ἐγγαστριμύθοις καὶ τοῖς ἐπαοιδοῖς οὐ προσκολληθήσεσθε ἐκμιανθῆναι ἐν αὐτοῖς ἐγώ εἰμι κύριος"}
+        notes = _drop_duplicated_tails(mapped, reference, "greek")
+        self.assertTrue(notes)
+        self.assertNotIn("ἐπαοιδοῖς", mapped[30])
+        self.assertIn("ἐπαοιδοῖς", mapped[31])
+
+    def test_word_split_between_two_positions_is_printed_once(self) -> None:
+        # κύριε stands at two places, each outvoted, though most of the weight has it (Matt 20:30)
+        texts = {
+            "B (03)": "ἐλέησον ἡμᾶς κύριε υἱὸς Δαυίδ", "SBLGNT": "ἐλέησον ἡμᾶς κύριε υἱὸς Δαυίδ",
+            "Nestle1904": "ἐλέησον ἡμᾶς κύριε υἱὸς Δαυίδ",
+            "BHP": "κύριε ἐλέησον ἡμᾶς υἱὸς Δαυίδ", "RP2018": "κύριε ἐλέησον ἡμᾶς υἱὸς Δαυίδ",
+            "א (01)": "ἐλέησον ἡμᾶς υἱὸς Δαυίδ", "SRGNT": "ἐλέησον ἡμᾶς υἱὸς Δαυίδ",
+        }
+        weights = {"B (03)": 0.98, "SBLGNT": 0.94, "Nestle1904": 0.90, "BHP": 0.88, "RP2018": 0.72, "א (01)": 0.96, "SRGNT": 0.95}
+        adj = self.adjudicate(texts, weights, witness_families={s: s for s in texts}, testament="NT")
+        self.assertEqual(adj.critical_text.count("κύριε"), 1, adj.critical_text)
+        notes = " ".join(a.note for a in adj.apparatus)
+        self.assertIn("word conservation", notes)
+        unit = next(a for a in adj.apparatus if "conservation" in a.note)
+        self.assertLess(adj.confidence, 0.85)
+        self.assertTrue(unit.analysis)
+        lxx = self.adjudicate(texts, weights, witness_families={s: s for s in texts}, testament="OT")
+        self.assertEqual(lxx.critical_text.count("κύριε"), 0, "off outside the Greek NT (OCR-damaged files)")
+
+    def test_calibrated_confidence_is_explained(self) -> None:
+        adj = self.adjudicate({"A": "καὶ εἶπεν αὐτῷ", "B": "καὶ εἶπεν αὐτῷ", "C": "καὶ εἶπεν αὐτοῖς"},
+                              {"A": 0.95, "B": 0.94, "C": 0.72}, testament="NT",
+                              witness_families={"A": "a", "B": "b", "C": "c"})
+        self.assertTrue(0.5 < adj.confidence < 0.99)
+        basis = next(f for f in adj.analysis if f["canon"] == "confidence")
+        self.assertIn("calibrated on the Greek NT", basis["note"])
+
+    def test_single_stream_nt_verse_is_bracketed(self) -> None:
+        adj = self.adjudicate({"RP2018 (Byz)": "καὶ ταῦτα εἰπὼν ἀπέλυσε τὴν ἐκκλησίαν", "TR (KJTR)": "καὶ ταῦτα εἰπὼν ἀπέλυσε τὴν ἐκκλησίαν"},
+                              {"RP2018 (Byz)": 0.72, "TR (KJTR)": 0.6}, testament="NT",
+                              single_stream="Only one text stream (Byzantine / ecclesiastical) has this verse.")
+        self.assertTrue(adj.critical_text.startswith("⟦"))
+        self.assertLessEqual(adj.confidence, 0.2)
+
+    def test_adjacent_units_with_same_witness_split_merge(self) -> None:
+        cv = align_witnesses_for_verse(
+            1, {"A": "ὁ ἔχων τὸν υἱὸν ἔχει τὴν ζωήν", "B": "ὁ ἔχων τὸν υἱὸν ἔχει τὴν ζωήν", "C": "ὁ ἔχων ζωήν"},
+            {"A": 0.95, "B": 0.94, "C": 0.72}, "greek",
+        )
+        omissions = [s for s in cv.slots if s.kind == "substantive_variant"]
+        self.assertEqual(len(omissions), 1, [s.raw_forms for s in cv.slots])
+        self.assertIn("τὸν υἱὸν ἔχει τὴν", next(iter(f for f in omissions[0].raw_forms if f != "om.")))
+
+
+class _FakeClaude:
+    """Stands in for anthropic.Anthropic(): records requests, returns a canned structured answer."""
+
+    def __init__(self, answer=None, stop_reason="end_turn"):
+        import json as _json
+        from types import SimpleNamespace as NS
+        self.requests = []
+        outer = self
+
+        class _Messages:
+            def create(self, **kwargs):
+                outer.requests.append(kwargs)
+                payload = _json.loads(kwargs["messages"][0]["content"])
+                units = answer(payload) if callable(answer) else (answer or [])
+                return NS(stop_reason=stop_reason, stop_details=NS(category="test") if stop_reason == "refusal" else None,
+                          content=[NS(type="text", text=_json.dumps({"units": units}))])
+
+        self.beta = NS(messages=_Messages())
+
+
+class TestTextualAnalysisBrain(unittest.TestCase):
+    def brain(self, **cfg):
+        from studio.brains.textual_analysis import TextualAnalysisBrain
+        config = BrainConfig(provider_id="textual_analysis", **cfg)
+        return TextualAnalysisBrain(config)
+
+    def chapter(self, brain, texts, weights, testament="NT", **ctx):
+        cv = align_witnesses_for_verse(1, texts, weights, "greek")
+        cv.witness_families = {s: s for s in texts}
+        cv.testament = testament
+        brain.set_context(book_slug="", testament=testament, **ctx)
+        return brain.adjudicate_chapter("greek", "Test", 1, [cv])[0]
+
+    TEXTS = {"A": "καὶ εἶπεν αὐτῷ ὁ λαός", "B": "καὶ εἶπεν αὐτῷ ὁ λαός", "C": "καὶ εἶπεν ὁ λαός"}
+    WEIGHTS = {"A": 0.95, "B": 0.94, "C": 0.72}
+
+    def test_homoeoteleuton_cancels_shorter_reading_bonus(self) -> None:
+        texts = {"A": "τὸν πατέρα ἔχει ὁ ὁμολογῶν τὸν υἱὸν καὶ τὸν πατέρα ἔχει", "B": "τὸν πατέρα ἔχει"}
+        adj = self.chapter(self.brain(), texts, {"A": 0.72, "B": 0.98})
+        canons = [f["canon"] for a in adj.apparatus for f in a.analysis]
+        self.assertIn("transcriptional: homoeoteleuton", canons)
+        # without the lectio-brevior bonus B (0.98) still outweighs A (0.72): the analysis informs, it does not invent weight
+        self.assertEqual(adj.critical_text, "τὸν πατέρα ἔχει")
+
+    def test_eye_skip_is_nt_only_and_two_streams_are_labelled(self) -> None:
+        texts = {"A": "τὸν πατέρα ἔχει ὁ ὁμολογῶν τὸν υἱὸν καὶ τὸν πατέρα ἔχει", "B": "τὸν πατέρα ἔχει"}
+        adj = self.chapter(self.brain(), texts, {"A": 0.72, "B": 0.98}, testament="OT")
+        canons = [f["canon"] for a in adj.apparatus for f in a.analysis]
+        self.assertNotIn("transcriptional: homoeoteleuton", canons)
+
+    def test_convention_pairs_are_not_harmonisations(self) -> None:
+        from studio.brains.textual_analysis import _greek_convention_pair, _is_formula
+        self.assertTrue(_greek_convention_pair("ενεκα", "ενεκεν"))
+        self.assertTrue(_greek_convention_pair("ειπατε", "ειπετε"))
+        self.assertTrue(_greek_convention_pair("εαυτον", "αυτον"))
+        self.assertFalse(_greek_convention_pair("ειπεν", "ελεγεν"))
+        self.assertTrue(_is_formula(["η", "χαρισ", "του", "κυριου"]))
+
+    def test_claude_review_is_advisory_and_well_formed(self) -> None:
+        def answer(payload):
+            unit = payload["verses"][0]["units"][0]
+            return [{"verse": 1, "unit": unit["unit"], "choice": 1, "confidence": 0.7, "canons": ["lectio brevior"], "rationale": "test"},
+                    {"verse": 1, "unit": unit["unit"] + 50, "choice": 9, "confidence": 2, "canons": [], "rationale": "bogus"}]
+        fake = _FakeClaude(answer)
+        brain = self.brain(offline_locked=False, claude_review=True)
+        adj = self.chapter(brain, self.TEXTS, self.WEIGHTS, claude_client=fake)
+        req = fake.requests[0]
+        self.assertEqual(req["model"], "claude-opus-5-5")
+        self.assertEqual(req["output_config"]["format"]["type"], "json_schema")
+        self.assertEqual(req["output_config"]["effort"], "high")
+        self.assertEqual(req["system"][0]["cache_control"], {"type": "ephemeral"})
+        self.assertEqual(req["fallbacks"], "default")
+        self.assertIn("server-side-fallback-2026-07-01", req["betas"])
+        self.assertEqual(adj.critical_text, "καὶ εἶπεν αὐτῷ ὁ λαός", "Claude's opinion must not change the text")
+        self.assertTrue(adj.needs_review)
+        notes = [f["note"] for a in adj.apparatus for f in a.analysis if f["canon"] == "Claude review"]
+        self.assertEqual(len(notes), 1, "out-of-range answers are discarded")
+        self.assertIn("prefers", notes[0])
+
+    def test_claude_review_respects_offline_lock_and_refusals(self) -> None:
+        fake = _FakeClaude([])
+        adj = self.chapter(self.brain(offline_locked=True, claude_review=True), self.TEXTS, self.WEIGHTS, claude_client=fake)
+        self.assertEqual(fake.requests, [])
+        self.assertTrue(any("not run: Strict Offline Lock" in f["note"] for f in adj.analysis))
+        refusing = _FakeClaude([], stop_reason="refusal")
+        adj = self.chapter(self.brain(offline_locked=False, claude_review=True), self.TEXTS, self.WEIGHTS, claude_client=refusing)
+        self.assertTrue(any("declined" in f["note"] for f in adj.analysis))
+        self.assertFalse(adj.needs_review)
+
+
+@unittest.skipUnless(HAVE_CORPORA, "research corpora not present")
+class TestTextualAnalysisOnCorpus(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        from studio.engine import CriticalTextEngine
+        cls.engine = CriticalTextEngine()
+        cls.engine.config.provider_id = "textual_analysis"
+
+    @classmethod
+    def tearDownClass(cls) -> None:
+        cls.engine.config.provider_id = "offline_philological"
+
+    def findings(self, lang, slug, ch, verse):
+        data = self.engine.collate_and_adjudicate(lang, slug, ch)
+        v = next(x for x in data["verses"] if x["verse"] == verse)
+        return v, [(a["lemma"], f["canon"], f["note"]) for a in v["apparatus"] for f in a.get("analysis", [])]
+
+    def test_harmonisation_to_luke_in_matthew_1_25(self) -> None:
+        _v, found = self.findings("greek", "matthew", 1, 25)
+        self.assertTrue(any(c == "transcriptional: harmonisation" and "Luke 2:7" in n for _l, c, n in found), found)
+
+    def test_homoeoteleuton_in_1_john_2_23(self) -> None:
+        v, found = self.findings("greek", "1-john", 2, 23)
+        self.assertTrue(any(c == "transcriptional: homoeoteleuton" for _l, c, _n in found), found)
+        self.assertEqual(sum(1 for a in v["apparatus"] if a["kind"] == "word"), 1, "the omitted clause is one unit")
+
+    def test_transposition_is_one_unit_in_matthew_1_18(self) -> None:
+        v, _found = self.findings("greek", "matthew", 1, 18)
+        self.assertTrue(any(a.get("variant_type") == "word-order transposition" for a in v["apparatus"]))
+
+
+@unittest.skipUnless(HAVE_CORPORA, "research corpora not present")
+class TestRealCorpus(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        from studio.engine import CriticalTextEngine
+        cls.engine = CriticalTextEngine()
+
+    def verse(self, data, n):
+        return next(v for v in data["verses"] if v["verse"] == n)
+
+    def test_greek_ot_genesis_1(self) -> None:
         res = self.engine.collate_and_adjudicate("greek", "genesis", 1)
         self.assertEqual(res["verse_count"], 31)
-        v1 = res["verses"][0]["critical_text"]
-        # Diplomatic 'ΕΝ ΑΡΧΗ' must be normalized to critical 'Ἐν ἀρχῇ'
-        self.assertTrue(v1.startswith("Ἐν ἀρχῇ"), f"Unexpected Gen 1:1 start: {v1}")
-        # Itacistic 'ἴδεν' in v. 4 must be normalized to critical 'εἶδεν'
-        v4 = res["verses"][3]["critical_text"]
-        self.assertIn("εἶδεν", v4)
-        self.assertTrue(Path(res["local_md_path"]).exists())
-        self.assertTrue(Path(res["local_json_path"]).exists())
-        self.assertTrue(Path(res["local_tsv_path"]).exists())
+        self.assertTrue(self.verse(res, 1)["critical_text"].startswith("Ἐν ἀρχῇ"))
+        self.assertIn("εἶδεν", self.verse(res, 4)["critical_text"])
+        for key in ("local_md_path", "local_json_path", "local_tsv_path"):
+            self.assertTrue(Path(res[key]).exists())
+            self.assertTrue(res[key].startswith(_SANDBOX))
 
-    def test_04_greek_nt_matthew_1_collation(self) -> None:
-        """Collate Priority 1 Greek NT Matthew 1 across 8 witnesses (B, א, SRGNT, SBLGNT, Nestle, BHP, RP, TR)."""
+    def test_greek_nt_matthew_1_real_variants_only(self) -> None:
         res = self.engine.collate_and_adjudicate("greek", "matthew", 1)
         self.assertEqual(res["verse_count"], 25)
-        self.assertGreater(res["variant_verse_count"], 5)
-        # Verify v. 6 Alexandrian omits second 'ὁ βασιλεύς' present in Byzantine/TR, while recording Byz/TR in apparatus
-        v6_app = res["verses"][5]["apparatus"]
-        self.assertTrue(len(v6_app) >= 1)
+        v7 = self.verse(res, 7)
+        self.assertIn("Ἀσάφ", v7["critical_text"])
+        self.assertTrue(any("Ἀσά" == x["reading"] for a in v7["apparatus"] for x in a["variants"]))
+        v6 = self.verse(res, 6)
+        self.assertTrue(any("βασιλεὺς" in x["reading"] for a in v6["apparatus"] for x in a["variants"]))
+        self.assertEqual(self.verse(res, 1)["apparatus"], [], "contracted Ἰησοῦ Χριστοῦ in B and Sinaiticus is not a variant")
+        readings = [x["reading"] for v in res["verses"] for a in v["apparatus"] for x in a["variants"]]
+        self.assertTrue(all("(= " in r for r in readings if chr(0x305) in r), "contracted names are shown expanded")
+        self.assertFalse([r for r in readings if "|" in r or "$" in r], "MES markup leaked into readings")
+        self.assertLess(sum(len(v["apparatus"]) for v in res["verses"]), 60)
 
-    def test_05_hebrew_and_latin_genesis_1_collation(self) -> None:
-        """Collate Priority 2 Hebrew Genesis 1 (MAM + WLC) and Priority 3 Latin Genesis 1 (Amiatinus + Clementine)."""
+    def test_byzantine_witness_is_loaded_for_every_nt_book(self) -> None:
+        res = self.engine.collate_and_adjudicate("greek", "matthew", 1)
+        self.assertIn("RP2018 (Byz)", self.verse(res, 1)["witness_readings"])
+
+    def test_mark_16_long_ending_is_bracketed(self) -> None:
+        res = self.engine.collate_and_adjudicate("greek", "mark", 16)
+        v9 = self.verse(res, 9)
+        self.assertTrue(v9["critical_text"].startswith("⟦"))
+        self.assertIn("B (03)", v9["absent_witnesses"])
+        self.assertFalse(self.verse(res, 8)["critical_text"].startswith("⟦"))
+
+    def test_joel_and_nehemiah_versification(self) -> None:
+        res = self.engine.collate_and_adjudicate("greek", "joel", 3)
+        self.assertEqual(self.verse(res, 1)["witness_refs"].get("Swete (B/A/א)"), "2:28")
+        neh = self.engine.collate_and_adjudicate("greek", "nehemiah", 1)
+        self.assertIn("Νεεμία", self.verse(neh, 1)["witness_readings"]["Sixtine/Brenton"])
+
+    def test_hebrew_genesis(self) -> None:
         heb = self.engine.collate_and_adjudicate("hebrew", "genesis", 1)
         self.assertEqual(heb["verse_count"], 31)
-        import unicodedata
-        self.assertIn(unicodedata.normalize("NFC", "בְּרֵאשִׁ֖ית"), heb["verses"][0]["critical_text"])
+        self.assertTrue(self.verse(heb, 1)["critical_text"].startswith(nfc("בְּרֵאשִׁ֖ית")))
+        # Once conventions (qamats qatan, divine-name pointing, paragraph marks) are normalised, the only
+        # differences left between MAM (Aleppo) and WLC (Leningrad) in Genesis 1 are real pointing differences.
+        notes = [a["note"] for v in heb["verses"] for a in v["apparatus"]]
+        self.assertLessEqual(len(notes), 2, notes)
+        self.assertTrue(all("Vocalisation" in n for n in notes), notes)
+        gen8 = self.engine.collate_and_adjudicate("hebrew", "genesis", 8)
+        self.assertIn(nfc("(הוצא) הַיְצֵ֣א"), self.verse(gen8, 17)["critical_text"])
 
+    def test_latin_genesis(self) -> None:
         lat = self.engine.collate_and_adjudicate("latin", "genesis", 1)
         self.assertEqual(lat["verse_count"], 31)
-        # Verify Latin Genesis 1:2 or 1:4 detects Amiatinus vs Clementine substantive divergence!
-        self.assertGreaterEqual(lat["variant_verse_count"], 2)
+        self.assertIn("erant", self.verse(lat, 2)["critical_text"])  # Amiatinus' own reading, not Stuttgart's
+        self.assertGreaterEqual(lat["variant_verse_count"], 1)
+        g50 = self.engine.collate_and_adjudicate("latin", "genesis", 50)
+        self.assertNotIn("explicit", self.verse(g50, 26)["critical_text"])
+        self.assertEqual(self.engine.collate_and_adjudicate("latin", "lamentations", 1)["variant_verse_count"], 0)
+
+    def test_adopt_variant_is_positional_and_locks(self) -> None:
+        res = self.engine.collate_and_adjudicate("greek", "matthew", 1)
+        v7 = self.verse(res, 7)
+        a_idx = next(i for i, a in enumerate(v7["apparatus"]) if a["lemma"] == "Ἀσάφ")
+        v_idx = next(i for i, x in enumerate(v7["apparatus"][a_idx]["variants"]) if x["reading"] == "Ἀσά")
+        try:
+            saved = self.engine.adopt_variant("greek", "matthew", 1, 7, a_idx, v_idx)
+            new = self.verse(saved, 7)
+            self.assertTrue(new["human_locked"])
+            self.assertIn("Ἀσά,", new["critical_text"])
+            self.assertNotIn("Ἀσάφ", new["critical_text"])
+            self.assertEqual(new["critical_text"].count("Ἀβιὰ"), v7["critical_text"].count("Ἀβιὰ"))
+            again = self.engine.collate_and_adjudicate("greek", "matthew", 1)
+            self.assertTrue(self.verse(again, 7)["human_locked"], "re-collation must keep human-locked verses")
+        finally:
+            self.engine.override_verse("greek", "matthew", 1, 7, v7["critical_text"], v7["rationale"], lock=False)
+            self.engine.collate_and_adjudicate("greek", "matthew", 1)
+
+    def test_isaiah_leaves_out_ottleys_codex_a(self) -> None:
+        data = self.engine.build_collation("greek", "isaiah", 1)
+        sigla = {str(w["siglum"]) for w in data["admitted"]}
+        self.assertNotIn("Swete (B/A/א)", sigla)
+        self.assertIn("1st1K-LXX", sigla)
+        self.assertTrue(any("Ottley" in n for n in data["versification_notes"]))
+
+    def test_first1k_reads_swetes_sirach_and_joins_line_breaks(self) -> None:
+        from studio.catalog import BOOKS_BY_SLUG
+        from studio.parsers import _parse_first1k_tei, _swete_tei_file
+        tlg = GREEK_RESEARCH_ROOT / "01_Tier1_Modern_Critical_Open" / "OT_LXX_First1KGreek_tlg0527" / "data" / "tlg0527"
+        sirach = BOOKS_BY_SLUG["sirach"]
+        self.assertIn("Swete", (_swete_tei_file(tlg / sirach.tlg_work).read_text(encoding="utf-8"))[:30000])
+        gen = _parse_first1k_tei(tlg, BOOKS_BY_SLUG["genesis"])
+        self.assertIn("κληρονομήσω", gen[15][8])
+
+    def test_versification_duplicates_and_fillers(self) -> None:
+        sir = self.engine.build_collation("greek", "sirach", 30)
+        v25 = next(cv for cv in sir["collated"] if cv.verse == 25)
+        self.assertEqual(v25.witness_refs.get("1st1K-LXX"), "33:25", "Sirach 30–36 order differs in Swete")
+        ps = self.engine.build_collation("greek", "psalms", 14)
+        self.assertNotIn(7, [cv.verse for cv in ps["collated"]], "Swete Clean's stray psalm title is not a verse")
+        sam = self.engine.build_collation("hebrew", "1-samuel", 23)
+        self.assertNotIn(29, [cv.verse for cv in sam["collated"]])
+        self.assertTrue(any("24:1" in n for n in sam["versification_notes"]))
+        gen = self.engine.build_collation("latin", "genesis", 5)
+        self.assertNotIn(32, [cv.verse for cv in gen["collated"]], "the Saints filler copy of 5:31 is not a verse")
+
+    def test_silent_editions_count_as_lacking_matthew_17_21(self) -> None:
+        res = self.engine.collate_and_adjudicate("greek", "matthew", 17)
+        v21 = self.verse(res, 21)
+        self.assertTrue(v21["critical_text"].startswith("⟦"))
+        self.assertIn("SBLGNT", v21["absent_witnesses"])
+
+    def test_invalid_chapter_is_rejected(self) -> None:
+        with self.assertRaises(ValueError):
+            self.engine.collate_and_adjudicate("greek", "jude", 2)
 
 
 if __name__ == "__main__":

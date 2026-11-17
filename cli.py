@@ -47,6 +47,8 @@ def main() -> int:
     p_col.add_argument("--book", required=True, help="Book slug, e.g. genesis, matthew, psalms")
     p_col.add_argument("--chapters", default="1", help="Chapter number, range (e.g. 1-5), or 'all'")
     p_col.add_argument("--sync-drive", action="store_true", help="Also sync output Markdown to Google Drive (requires unlock)")
+    p_col.add_argument("--brain", choices=["offline_philological", "textual_analysis", "local_ollama", "cloud_gemini"],
+                       help="Brain for this run only (default: the one saved in settings)")
 
     p_gk = sub.add_parser("gatekeep", help="Evaluate and register a new witness file via the AI Gatekeeper")
     p_gk.add_argument("--lang", required=True, choices=["greek", "hebrew", "latin"])
@@ -76,17 +78,34 @@ def main() -> int:
             return 2
         book = BOOKS_BY_SLUG[slug]
         chapters = _parse_chapter_range(args.chapters, book.chapters)
+        if not chapters:
+            print(f"No valid chapters in '{args.chapters}' ({book.title} has {book.chapters}).", file=sys.stderr)
+            return 2
+        if args.brain:
+            engine.config.provider_id = args.brain  # this run only; settings.json is not changed
+        failures = 0
         for ch in chapters:
-            data = engine.collate_and_adjudicate(args.lang, slug, ch, preserve_human_locks=True)
+            try:
+                data = engine.collate_and_adjudicate(args.lang, slug, ch, preserve_human_locks=True)
+            except (LookupError, ValueError) as exc:
+                failures += 1
+                print(f"[SKIP] {args.lang.upper()} {book.title} {ch:02d}: {exc}", file=sys.stderr)
+                continue
+            bracketed = sum(1 for v in data["verses"] if v["critical_text"].startswith("⟦"))
+            review = [str(v["verse"]) for v in data["verses"] if v.get("needs_review")]
             print(
                 f"[OK] {args.lang.upper()} {book.title} {ch:02d}: {data['verse_count']} verses, "
-                f"{data['variant_verse_count']} substantive variant verses -> {data['local_md_path']}"
+                f"{data['variant_verse_count']} with apparatus"
+                + (f", {bracketed} bracketed ⟦ ⟧" if bracketed else "")
+                + (f", review: v{','.join(review)}" if review else "")
+                + f" -> {data['local_md_path']}"
             )
             if args.sync_drive:
+                print("     --sync-drive given: Offline Lock lifted for this run only.")
                 engine.config.offline_locked = False
                 fid, url = engine.sync_saved_chapter_to_drive(args.lang, slug, ch)
                 print(f"     Synced to Google Drive: {url} ({fid})")
-        return 0
+        return 1 if failures else 0
 
     if args.cmd == "gatekeep":
         wid, verdict = engine.ingest_new_witness(

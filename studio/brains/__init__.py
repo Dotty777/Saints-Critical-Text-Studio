@@ -7,9 +7,11 @@ from .base import BrainConfig, CriticalBrainProvider
 from .gemini_cloud import CloudGeminiBrain
 from .local_llm import LocalOllamaBrain
 from .offline_philological import OfflinePhilologicalBrain
+from .textual_analysis import TextualAnalysisBrain
 
 BRAIN_REGISTRY: Dict[str, Type[CriticalBrainProvider]] = {
     OfflinePhilologicalBrain.provider_id: OfflinePhilologicalBrain,
+    TextualAnalysisBrain.provider_id: TextualAnalysisBrain,
     LocalOllamaBrain.provider_id: LocalOllamaBrain,
     CloudGeminiBrain.provider_id: CloudGeminiBrain,
 }

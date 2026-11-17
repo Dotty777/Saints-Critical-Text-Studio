@@ -1,7 +1,25 @@
-"""Multi-Format Biblical Witness Parsers & Future-Upload Auto-Detector."""
+"""Multi-Format Biblical Witness Parsers & Future-Upload Auto-Detector.
+
+Every parser reads a whole book once and returns ``{chapter: {verse: text}}``; results are
+cached per process (keyed on the file's modification time), so collating a chapter can also
+look at the neighbouring chapters of every witness when it re-aligns verse numbering.
+
+Conventions shared by all parsers
+---------------------------------
+* Text is NFC-normalised with collapsed whitespace.
+* ``VERSE_ABSENT`` (an empty string) means the witness is extant at this point but
+  deliberately lacks the verse (CNTR "-" lines, e.g. Mark 16:9–20 in Sinaiticus and
+  Vaticanus). A verse that is simply missing from the dictionary means the witness is not
+  extant there (lacuna, book not present) and casts no vote.
+* ``LACUNA_MARK`` ("…") stands where a manuscript has lost text inside a verse; the
+  collator treats that witness's apparent omissions in the verse as non-evidence.
+* Verses an edition prints inside double brackets as later additions (SBLGNT ⟦ ⟧) keep the
+  brackets around the whole verse so the collator can count them as "absent" votes.
+"""
 
 from __future__ import annotations
 import csv
+import functools
 import json
 import re
 import unicodedata
@@ -9,7 +27,13 @@ import xml.etree.ElementTree as ET
 from pathlib import Path
 from typing import Dict, List, Optional, Tuple
 
-from .catalog import BOOKS_BY_SLUG, BOOKS_BY_USFM, BookSpec
+from .catalog import BookSpec, GREEK_RESEARCH_ROOT
+
+BookText = Dict[int, Dict[int, str]]
+
+VERSE_ABSENT = ""
+LACUNA_MARK = "…"
+DOUBTFUL_OPEN, DOUBTFUL_CLOSE = "⟦", "⟧"
 
 # OSIS book ID map for MAPM_Masorah.xml and general OSIS files
 OSIS_TO_USFM = {
@@ -28,10 +52,62 @@ OSIS_TO_USFM = {
     "Jas": "JAS", "1Pet": "1PE", "2Pet": "2PE", "1John": "1JN", "2John": "2JN",
     "3John": "3JN", "Jude": "JUD", "Rev": "REV",
 }
+USFM_TO_OSIS = {v: k for k, v in OSIS_TO_USFM.items()}
+
+# Swete's and Brenton's "2 Esdras" files hold Ezra (ch. 1–10) and Nehemiah (ch. 11–23).
+_ESDRAS_B_EZRA_LAST_CHAPTER = 10
 
 
 def norm_ws(text: str) -> str:
     return re.sub(r"\s+", " ", unicodedata.normalize("NFC", text)).strip()
+
+
+def _mtime_key(path: Path) -> Tuple[str, int]:
+    try:
+        return str(path), path.stat().st_mtime_ns
+    except OSError:
+        return str(path), 0
+
+
+@functools.lru_cache(maxsize=64)
+def _read_text_cached(path_str: str, _mtime: int) -> str:
+    return Path(path_str).read_text(encoding="utf-8", errors="replace")
+
+
+def read_text(path: Path) -> str:
+    return _read_text_cached(*_mtime_key(path))
+
+
+def clear_caches() -> None:
+    _read_text_cached.cache_clear()
+    _load_book_cached.cache_clear()
+    _nestle_index.cache_clear()
+    _wlc_index.cache_clear()
+    _mam_index.cache_clear()
+    _usfx_index.cache_clear()
+
+
+def _split_2esdras(book: BookSpec, chapters: BookText, offset: int) -> BookText:
+    """Map a shared 2 Esdras file onto Ezra (1–10) or Nehemiah (11–23 → 1–13)."""
+    if offset:
+        return {c - offset: v for c, v in chapters.items() if c > offset}
+    if book.slug == "ezra":
+        return {c: v for c, v in chapters.items() if c <= _ESDRAS_B_EZRA_LAST_CHAPTER}
+    return chapters
+
+
+# ---------------------------------------------------------------------------
+# Public entry points
+# ---------------------------------------------------------------------------
+
+def load_book_from_witness(witness_row: Dict[str, object], book: BookSpec) -> BookText:
+    """Return ``{chapter: {verse: text}}`` for one witness and book (cached)."""
+    kind = str(witness_row["parser_kind"])
+    base_path = Path(str(witness_row["file_path"]))
+    if kind == "quarantined" or not base_path.exists():
+        return {}
+    path_str, mtime = _mtime_key(base_path)
+    return _load_book_cached(kind, path_str, mtime, book)
 
 
 def load_chapter_from_witness(
@@ -39,452 +115,801 @@ def load_chapter_from_witness(
     book: BookSpec,
     chapter: int,
 ) -> Dict[int, str]:
-    """Return {verse_num: text} for a single witness, book, and chapter."""
-    kind = str(witness_row["parser_kind"])
-    base_path = Path(str(witness_row["file_path"]))
+    """Return ``{verse: text}`` for a single witness, book, and chapter (absent verses = "")."""
+    return dict(load_book_from_witness(witness_row, book).get(chapter, {}))
 
-    if kind == "quarantined" or not base_path.exists():
-        return {}
 
+@functools.lru_cache(maxsize=512)
+def _load_book_cached(kind: str, path_str: str, _mtime: int, book: BookSpec) -> BookText:
+    base_path = Path(path_str)
     if kind == "swete_clean":
-        return _parse_swete_clean(base_path, book, chapter)
+        return _parse_swete_clean(base_path, book)
     if kind == "first1k_tei":
-        return _parse_first1k_tei(base_path, book, chapter)
+        return _parse_first1k_tei(base_path, book)
     if kind == "brenton_usfm":
         if not book.brenton_file:
             return {}
-        return parse_usfm_chapter(base_path / book.brenton_file, chapter)
+        return _split_2esdras(book, parse_usfm_book(base_path / book.brenton_file, drop_square_brackets=True),
+                              book.brenton_chapter_offset)
     if kind == "cntr_edition":
-        if not book.cntr_book:
-            return {}
-        return _parse_cntr_edition(base_path, book.cntr_book, chapter)
+        return _parse_cntr_file(base_path, book.cntr_book, clean=_clean_cntr_edition_line) if book.cntr_book else {}
     if kind == "cntr_mss":
-        if not book.cntr_book:
-            return {}
-        return _parse_cntr_mss(base_path, book.cntr_book, chapter)
+        return _parse_cntr_file(base_path, book.cntr_book, clean=clean_cntr_mss_line) if book.cntr_book else {}
     if kind == "sblgnt_txt":
-        if not book.sbl_code:
-            return {}
-        return _parse_sblgnt_txt(base_path / f"{book.sbl_code}.txt", chapter)
+        return _parse_sblgnt_txt(base_path / f"{book.sbl_code}.txt") if book.sbl_code else {}
     if kind == "nestle_csv":
-        if not book.sbl_code:
-            return {}
-        return _parse_nestle_csv(base_path, book.sbl_code, chapter)
+        return _nestle_index(*_mtime_key(base_path)).get(book.sbl_code or "", {}) if book.sbl_code else {}
     if kind == "rp_csv":
-        if not book.rp_code:
-            return {}
-        return _parse_rp_csv(base_path / f"{book.rp_code}.csv", chapter)
+        return _parse_rp_csv(base_path / f"{book.rp_code}.csv") if book.rp_code else {}
     if kind == "wlc_tsv":
-        return _parse_wlc_tsv(base_path, book.usfm_code, chapter)
+        return _wlc_index(*_mtime_key(base_path)).get(book.usfm_code, {})
     if kind == "mam_osis":
-        return _parse_mam_osis(base_path, book.usfm_code, chapter)
+        return _mam_index(*_mtime_key(base_path)).get(book.usfm_code, {})
     if kind == "usfx_xml":
-        return _parse_usfx_xml(base_path, book.usfm_code, chapter)
+        return _usfx_index(*_mtime_key(base_path)).get(book.usfm_code, {})
     if kind == "latin_saints_json":
-        return _parse_latin_saints_json(base_path / book.slug / "verses.json", chapter)
+        return _parse_latin_saints_json(base_path / book.slug / "verses.json")
     if kind == "amiatinus_tei":
-        return _parse_amiatinus_tei(base_path, book, chapter)
+        return _parse_amiatinus_tei(base_path, book)
     if kind == "custom_auto":
-        return parse_custom_witness_chapter(base_path, book, chapter)
-
+        return parse_custom_witness_book(base_path, book)
     return {}
 
 
-def _parse_swete_clean(data_dir: Path, book: BookSpec, chapter: int) -> Dict[int, str]:
+# ---------------------------------------------------------------------------
+# Greek Old Testament
+# ---------------------------------------------------------------------------
+
+_SUFFIXED_VERSE = re.compile(r"(\d+)([A-Za-z]+\d*)")  # Swete's 9a, 35I, 11s, and Esther's "1a1" (= C11)
+_CONTINUES_PREVIOUS = "+"  # pseudo verse id: words that continue the verse written before them
+# Books whose First1K chapters open with a title outside the verse divs (checked over every book; elsewhere
+# such text is the end of the previous chapter, e.g. Job 16, Song of Songs 7).
+_CHAPTER_TITLE_BOOKS = frozenset({"psalms", "isaiah", "lamentations", "obadiah"})
+
+
+def _parse_swete_clean(data_dir: Path, book: BookSpec) -> BookText:
+    """Swete (via First1KGreek) one-word-per-line files: ``book.chapter.verse word``.
+
+    Suffixed verses (Job 2:9a–d, 3 Kingdoms 2:35a–o …) and Esther's Additions are placed by
+    ``_place_swete_verses``, so the pluses Swete prints are kept."""
     if not book.swete_file:
         return {}
     fp = data_dir / book.swete_file
     if not fp.exists():
         return {}
-    target_ch = chapter + book.swete_chapter_offset
-    verses: Dict[int, List[str]] = {}
-    with fp.open(encoding="utf-8", errors="replace") as f:
-        for line in f:
-            line = line.strip()
-            if not line:
-                continue
-            parts = line.split(None, 1)
-            if len(parts) < 2:
-                continue
-            ref_parts = parts[0].split(".")
-            if len(ref_parts) < 3:
-                continue
-            try:
-                ch_num = int(ref_parts[1])
-                v_num = int(ref_parts[2])
-            except ValueError:
-                continue
-            if ch_num == target_ch:
-                verses.setdefault(v_num, []).append(parts[1])
-    return {v: norm_ws(" ".join(words).replace("•", "·")) for v, words in verses.items()}
+    pieces: List[Tuple[str, str, List[str]]] = []  # (chapter id, verse id, words) in file order
+    for line in read_text(fp).splitlines():
+        parts = line.strip().split(None, 1)
+        if len(parts) < 2:
+            continue
+        ref = parts[0].split(".")
+        if len(ref) < 3:
+            continue
+        if pieces and pieces[-1][0] == ref[1] and pieces[-1][1] == ref[2]:
+            pieces[-1][2].append(parts[1])
+        else:
+            pieces.append((ref[1], ref[2], [parts[1]]))
+    seq = [
+        (ch_id, v_id, _clean_swete_piece(norm_ws(" ".join(ws).replace("•", "·")), ch_id, v_id))
+        for ch_id, v_id, ws in pieces
+    ]
+    return _split_2esdras(book, _place_swete_verses(seq, book), book.swete_chapter_offset)
 
 
-def _parse_first1k_tei(tlg_dir: Path, book: BookSpec, chapter: int) -> Dict[int, str]:
+def _esther_addition_slot(ch_id: str, v_id: str) -> Optional[Tuple[int, int]]:
+    """Where Brenton (the Greek OT versification anchor) prints the Esther Additions that Swete
+    numbers in a series of their own. Additions B, C and E (Swete 3:1a–7a, 4:1a–30a, 8:1a–24a,
+    printed after 3:13, 4:17 and 8:12) are placed by the general rule in ``_place_swete_verses``."""
+    if ch_id == "prologue":  # Addition A (A1–17): Brenton 1:1, 1b–1r, before the canonical 1:1 (Brenton 1s)
+        return 1, 1
+    m = re.fullmatch(r"(\d+)b", v_id)
+    if ch_id == "4" and m:  # Addition D (D1–16): Brenton 5:1, 1a–1f (D1–11) and 5:2, 2a–2b (D12–16)
+        return 5, (1 if int(m.group(1)) <= 11 else 2)
+    if ch_id == "10" and v_id.isdigit():  # Addition F (F1–11) = Brenton 10:3a–3l; Swete prints 10:1–3 as 1a–3a
+        return 10, 3
+    return None
+
+
+def _place_swete_verses(seq: List[Tuple[str, str, str]], book: BookSpec) -> BookText:
+    """Assign Swete/First1K pieces ``(chapter id, verse id, text)``, in document order, to verses.
+
+    A plain verse id keeps its number. A suffixed id (2:9a) is added to its base verse, as
+    ``parse_usfm_book`` folds Brenton's ``\\v 9a`` into 9, with two exceptions that keep the words
+    where Swete prints them: a suffixed id whose base lies *behind* the verse just written starts a
+    run that stays with that verse (Swete's own series for an addition, e.g. Esther 3:1a–7a after
+    3:13, or a displaced half-verse such as Sirach 7:16b after 7:17a, which Brenton prints as 7:17a);
+    and a base at or beyond the next plain verse is a misprint (Proverbs 25 "29a" between 20 and 21
+    is 20a). A non-numeric verse id ("head" in Isaiah 32: the end of 31:9 printed above the chapter
+    number) or ``_CONTINUES_PREVIOUS`` continues the verse written before it."""
+    special = [_esther_addition_slot(ch_id, v_id) if book.slug == "esther" else None for ch_id, v_id, _t in seq]
+    next_plain: List[Optional[int]] = [None] * len(seq)
+    upcoming: Dict[str, int] = {}
+    for i in range(len(seq) - 1, -1, -1):
+        next_plain[i] = upcoming.get(seq[i][0])
+        if seq[i][1].isdigit() and special[i] is None:
+            upcoming[seq[i][0]] = int(seq[i][1])
+    verses: Dict[int, Dict[int, List[str]]] = {}
+    last: Optional[Tuple[int, int]] = None  # the verse most recently written, in any chapter
+    held: List[str] = []  # continuation text met before any verse: it goes in front of the next one
+    cur_ch: Optional[str] = None
+    cur: Optional[int] = None  # the verse most recently written in the current chapter
+    run = False
+    prev: Optional[Tuple[int, int]] = None  # the previous chapter's last verse
+    for i, (ch_id, v_id, text) in enumerate(seq):
+        if ch_id != cur_ch:
+            prev = (int(cur_ch), cur) if cur_ch is not None and cur_ch.isdigit() and cur is not None else None
+            cur_ch, cur, run = ch_id, None, False
+        slot = special[i]
+        if slot is None:
+            m = _SUFFIXED_VERSE.fullmatch(v_id)
+            if not (v_id.isdigit() or m):
+                if last is not None:
+                    verses[last[0]][last[1]].append(text)
+                else:
+                    held.append(text)
+                continue
+            base = int(v_id) if v_id.isdigit() else int(m.group(1))
+            if not ch_id.isdigit() or int(ch_id) < 1 or base < 1:
+                continue  # deliberately skipped: prologues (Sirach 0.0) and Odes' "iva"/"ivb" are not verses
+            if v_id.isdigit() and cur is None and prev and base == prev[1] > 1 and book.slug not in _CHAPTER_TITLE_BOOKS:
+                # Swete Clean's form of the same continuation: the end of the previous chapter's last verse,
+                # labelled with that verse's number at the head of the next chapter (Job 16 "35", Song 7 "12")
+                verses[prev[0]][prev[1]].append(text)
+                last = prev
+                continue
+            if v_id.isdigit():
+                v, run = base, False
+            elif cur is not None and (run or base < cur or (next_plain[i] is not None and base >= next_plain[i])):
+                v, run = cur, run or base < cur
+            else:
+                v = base
+            slot = (int(ch_id), v)
+        bucket = verses.setdefault(slot[0], {}).setdefault(slot[1], [])
+        if held:
+            bucket.extend(held)
+            held = []
+        bucket.append(text)
+        last = slot
+        if str(slot[0]) == ch_id:
+            cur = slot[1]
+    out: BookText = {}
+    for ch, vs in verses.items():
+        for v, texts in vs.items():
+            joined = _attach_free_punct(norm_ws(" ".join(texts)))
+            if joined:
+                out.setdefault(ch, {})[v] = joined
+    return out
+
+
+# Characters built with chr(): NFC would fold the ano teleia and Greek question mark into '·' and ';', and
+# combining accents are invisible in source.
+_PUNCT_CLASS = chr(0xB7) + chr(0x387) + ";" + chr(0x37E) + ",.:!?"
+_GREEK_CHARS = chr(0x370) + "-" + chr(0x3FF) + chr(0x1F00) + "-" + chr(0x1FFF)
+_COMBINING = chr(0x300) + "-" + chr(0x36F)
+_SWETE_JUNK = re.compile(
+    r"[’'‘ʼ᾽][^\s’'‘ʼ᾽]?[’'‘ʼ᾽]?"       # stray marginal marks such as ’φ’
+    r"|\*?\(?[0-9][0-9,]*\)?|[⁰¹²³⁴⁵⁶⁷⁸⁹]+"   # inline verse numbers: 13, (13), (5,6), *30, ²⁵
+    r"|[ᵃᵇᶜᵈᵉ]+"                              # a sub-verse letter standing alone ('ᵃ ὥραν', Job 36:28a)
+    r"|\(\?\?\)|[|+¶*]+|bb"                 # sigla and markup residue (a lone * stands in 3 Kgdms 2:35a–o)
+    rf"|[IVXLC]+[{_PUNCT_CLASS}]?"          # a bare chapter numeral (XXVIII before Gen 28) or margin mark: never Greek
+)
+# Inline verse numbers in parentheses anywhere in a verse: '(22)εἰς', '(17b-19)', 'Ἰακώβ,(26)καὶ', '⁽2)καὶ',
+# and the orphan ',23)' or '()' left where the opening part or a superscript digit was lost.
+_INLINE_VERSE_NO = re.compile(r"[(⁽]{1,2}(?:\d+[a-z]?(?:[,\-–]\d+[a-z]?)*)?[)⁾]|(?<!\S),?\d+[a-z]?[)⁾]")
+_ROMAN_DIGITS = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100}
+
+
+def _roman_value(numeral: str) -> int:
+    vals = [_ROMAN_DIGITS[c] for c in numeral]
+    return sum(-v if i + 1 < len(vals) and vals[i + 1] > v else v for i, v in enumerate(vals))
+
+
+def _clean_swete_piece(text: str, ch_id: str, v_id: str) -> str:
+    """Clean one Swete/First1K verse or sub-verse, knowing the source's own chapter and verse ids."""
+    m = _SUFFIXED_VERSE.fullmatch(v_id)
+    if m:
+        # the sub-verse letter printed before the first word: 'aὥσπερ' (Prov 25:20a), 'a Κἀγὼ' (Sir 33:16a),
+        # 'a ¹⁶aἐκ' (Prov 3:16a), and a Greek look-alike standing alone ('α ἐν ταῖς', 2 Chr 36:5a)
+        letter = m.group(2)[0].lower()
+        alike = {"a": "α", "b": "β"}.get(letter, letter)
+        text = re.sub(r"[⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇ]+(?=\S)", "", text)
+        text = re.sub(rf"^(?:[{letter}{alike}]\s+|{letter})+(?=[{_GREEK_CHARS}])", "", text)
+    # a non-numeric id (Isaiah 32 "head", a continuation) stands before verse 1 of its chapter
+    verse = int(v_id) if v_id.isdigit() else int(m.group(1)) if m else 0
+    return _attach_punct(text, int(ch_id) if ch_id.isdigit() else None, verse)
+
+
+def _clean_swete_token(t: str, at_start: bool, at_end: bool, chapter: Optional[int], verse: Optional[int]) -> str:
+    """OCR residue inside one token: a Latin o for omicron, chapter numerals and verse numbers glued to a word."""
+    if re.search(f"[{_GREEK_CHARS}]", t):
+        t = t.replace("o", "ο").replace("O", "Ο")  # Latin o among Greek letters is an OCR omicron ('oἱ', '20oὐ')
+    if chapter is not None:
+        # the chapter numeral glued to the first word of the chapter or the last word before it ('IXκαὶ' at 9:1,
+        # 'καταIX' at 8:22); other Latin capitals stand for Greek letters ('Xανάαν', Joshua 14:1) and are left alone
+        for pat, here in ((rf"^([IVXLC]+)(?=[{_GREEK_CHARS}])", at_start),
+                          (rf"(?<=[{_GREEK_CHARS}{_COMBINING}])([IVXLC]+)$", at_end)):
+            g = re.search(pat, t) if here else None
+            if g and _roman_value(g.group(1)) in (chapter, chapter + 1):
+                # The OCR often lost words where the chapter numeral stood: leave a lacuna mark, which the
+                # engine removes again if those words turn up in the neighbouring verse.
+                t = (LACUNA_MARK + " " + t[g.end():]) if g.start() == 0 else (t[: g.start()] + " " + LACUNA_MARK)
+    g = re.match(rf"(\d+)(?=[{_GREEK_CHARS}])", t)
+    if g and verse is not None:
+        own, nxt = str(verse), str(verse + 1)
+        # a verse number glued to a word ('20οὐ', '8Ἐξομολογεῖσθε'), sometimes without its first digit ('9ἰδοὺ'
+        # for 19); at the start of a verse any digits are its number. Other digits are OCR letters ('2διήλ').
+        if at_start or g.group(1) in (own, nxt) or (len(g.group(1)) < len(nxt) and nxt.endswith(g.group(1))):
+            t = t[g.end():]
+    g = re.search(rf"(?<=[{_PUNCT_CLASS}])(\d+)$", t)  # the next verse number glued after the last word: 'ἡμῖν;43'
+    if g and verse is not None and g.group(1) in (str(verse), str(verse + 1)):
+        t = t[: g.start()]
+    return t
+
+
+def _attach_punct(text: str, chapter: Optional[int] = None, verse: Optional[int] = None) -> str:
+    """Clean a Swete/First1KGreek verse: attach free-standing punctuation ("οὐρανοῦ · καὶ"),
+    drop OCR residue (’φ’, inline verse numbers, chapter numerals, ¶, |, +), strip superscript numbers
+    glued to words, and restore καί where only the "κα" of the καί compendium survived the OCR.
+    ``chapter`` and ``verse`` (the source's own numbers) let numbers glued to words be recognised."""
+    text = text.replace("¶", " ").replace("̣", "")  # a dot below a letter is OCR noise in these prints
+    text = re.sub(r"(?<=\S)[⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇ]+|[⁰¹²³⁴⁵⁶⁷⁸⁹ᵃᵇ]+(?=\S)", "", text)
+    text = _INLINE_VERSE_NO.sub(" ", text)
+    toks: List[str] = []
+    raw_toks = text.split()
+    for i, raw_tok in enumerate(raw_toks):
+        t = _clean_swete_token(raw_tok, not toks, i == len(raw_toks) - 1, chapter, verse)
+        bare = re.fullmatch(rf"([IVXLC]+)[{_PUNCT_CLASS}]?", t or "")
+        if (bare and chapter is not None and _roman_value(bare.group(1)) in (chapter, chapter + 1)
+                and (not toks or i == len(raw_toks) - 1)):
+            toks.append(LACUNA_MARK)  # a chapter numeral at the edge of a verse: words may be lost there
+            continue
+        if t and not _SWETE_JUNK.fullmatch(t):
+            toks.append(t)
+    for i, t in enumerate(toks):
+        nxt = toks[i + 1] if i + 1 < len(toks) else ""
+        nxt_base = "".join(c for c in unicodedata.normalize("NFD", nxt.lower()) if unicodedata.category(c) != "Mn")
+        nxt_core = re.sub(r"[^\w]", "", nxt_base)
+        if t in ("κα", "Κα") and nxt_core == "ι":  # a split καί ('κα ὶ', Gen 38:14) is one word
+            toks[i] = ("καὶ" if t == "κα" else "Καὶ") + re.sub(rf"^[^\W\d_]+[{_COMBINING}]*", "", nxt)
+            toks[i + 1] = ""
+        elif t in ("κα", "Κα") and nxt and nxt_core != "και" and re.search(r"[αεηιουω]", nxt_core):
+            toks[i] = "καὶ" if t == "κα" else "Καὶ"  # (κα before καί or a vowel-less fragment = text lost: leave it)
+    return _attach_free_punct(" ".join(t for t in toks if t))
+
+
+def _attach_free_punct(text: str) -> str:
+    return re.sub(r"\s+([··;;,.:!?])(?=\s|$)", r"\1", text)
+
+
+def _tei_text_without_notes(elem: ET.Element) -> str:
+    """Concatenate an element's text, skipping <note> subtrees but keeping their tails."""
+    chunks: List[str] = []
+
+    def walk(e: ET.Element) -> None:
+        if e.text:
+            chunks.append(e.text)
+        for child in e:
+            if child.tag.split("}")[-1] != "note":
+                walk(child)
+            if child.tail:
+                chunks.append(child.tail)
+
+    walk(elem)
+    return " ".join(chunks)
+
+
+def _parse_first1k_tei(tlg_dir: Path, book: BookSpec) -> BookText:
     if not book.tlg_work:
         return {}
     work_dir = tlg_dir / book.tlg_work
-    if not work_dir.exists():
+    xml_file = _swete_tei_file(work_dir) if work_dir.exists() else None
+    if not xml_file:
         return {}
-    xml_files = sorted(work_dir.glob("*.1st1K-grc1.xml"))
-    if not xml_files:
-        return {}
-    target_ch = str(chapter + book.swete_chapter_offset)
     ns = {"tei": "http://www.tei-c.org/ns/1.0"}
     try:
-        tree = ET.parse(str(xml_files[0]))
+        root = ET.fromstring(read_text(xml_file).encode("utf-8"))
     except ET.ParseError:
         return {}
-    root = tree.getroot()
-    out: Dict[int, str] = {}
+
+    def clean(raw_txt: str, ch_id: str, v_id: str) -> str:
+        # § marks a section start and [ ] enclose letters the transcriber supplied; keep the letters.
+        # NFC first, so an accent stored as a combining mark does not stop the join below ('βού-\nτυρον').
+        raw_txt = unicodedata.normalize("NFC", raw_txt.replace("•", "·").replace("§", " "))
+        # A word broken across a printed line ("κλη-<lb/> ρονομήσω", "θάλασ- ’σαν") is one word.
+        raw_txt = re.sub(rf"(?<=[^\W\d_]|[{_COMBINING}])-\s+[’'‘ʼ᾽]?(?=[^\W\d_])", "", raw_txt)
+        return _clean_swete_piece(norm_ws(re.sub(r"[\[\]]", "", raw_txt)), ch_id, v_id)
+
+    seq: List[Tuple[str, str, str]] = []  # (chapter id, verse id, text) in document order
+    verse_tag = "{http://www.tei-c.org/ns/1.0}div"
     for ch_div in root.findall(".//tei:div[@subtype='chapter']", ns):
-        if ch_div.attrib.get("n") != target_ch:
-            continue
+        ch_str = ch_div.attrib.get("n", "")
+        # Text before the first verse div. In Psalms, Isaiah's oracles, Lamentations and Obadiah it is a
+        # title that Brenton prints in verse 1 (Psalm 14: <lg> after <head>); elsewhere it is the end of
+        # the previous chapter's last verse printed after the chapter number (Job 16 holds the end of 15:35,
+        # Song of Songs 7 the end of 6:12).
+        prelude: List[str] = []
+        for child in ch_div:
+            tag = child.tag.split("}")[-1]
+            if child.tag == verse_tag and child.attrib.get("subtype") == "verse":
+                break
+            if tag in ("lg", "p", "l", "ab"):
+                prelude.append(_tei_text_without_notes(child))
+        if prelude:
+            title = book.slug in _CHAPTER_TITLE_BOOKS
+            seq.append((ch_str, "1" if title else _CONTINUES_PREVIOUS,
+                        clean(" ".join(prelude), ch_str, "0" if title else _CONTINUES_PREVIOUS)))
         for v_div in ch_div.findall(".//tei:div[@subtype='verse']", ns):
             v_str = v_div.attrib.get("n", "")
-            if not v_str.isdigit():
-                continue
-            # Remove marginal notes (<note>...</note>) while preserving their .tail text!
-            text_chunks: List[str] = []
-            for elem in v_div.iter():
-                tag = elem.tag.split("}")[-1]
-                if tag == "note":
-                    if elem.tail:
-                        text_chunks.append(elem.tail)
-                    continue
-                if elem.text and tag != "div":
-                    text_chunks.append(elem.text)
-                if elem.tail and tag != "div":
-                    text_chunks.append(elem.tail)
-            cleaned = norm_ws(" ".join(text_chunks).replace("•", "·"))
-            if cleaned:
-                out[int(v_str)] = cleaned
+            seq.append((ch_str, v_str, clean(_tei_text_without_notes(v_div), ch_str, v_str)))
+    return _split_2esdras(book, _place_swete_verses(seq, book), book.swete_chapter_offset)
+
+
+def _swete_tei_file(work_dir: Path) -> Optional[Path]:
+    """First1KGreek sometimes holds two Greek editions of a book (Sirach: Hart's minuscule 248 and
+    Swete; Isaiah: Swete and Ottley's Codex A). Pick the one whose header names Swete."""
+    files = sorted(work_dir.glob("*.1st1K-grc*.xml"))
+    for fp in files:
+        if "Swete" in read_text(fp)[:30000]:
+            return fp
+    return files[0] if files else None
+
+
+_USFM_DROP_LINES = re.compile(r"^\\(?:id|ide|h|toc\d*|mt\d*|ms\d*|mr|r|s\d*|sr|ip|is\d*|io\d*|imt\d*|rem|cl|sp|sts)\b.*$", re.M)
+
+
+def _move_heading_into_chapter(m: "re.Match[str]") -> str:
+    """Brenton's USFM prints a chapter's capitalised Greek heading as the last paragraph of the
+    previous chapter ('\\p ΤΟ ῬΗΜΑ ΤΟ ΚΑΤΑ ΔΑΜΑΣΚΟΥ.' just before '\\c 17' in Isaiah). Such an
+    all-capitals Greek paragraph belongs to the chapter that follows: it is moved after the chapter
+    marker, so it opens verse 1 there (as Swete prints it) instead of closing the previous verse."""
+    text = m.group(1)
+    greek = [c for c in text if "Ͱ" <= c <= "Ͽ" or "ἀ" <= c <= "῿"]
+    letters = [c for c in greek if c.isalpha()]
+    if len(letters) >= 4 and not any(c.islower() for c in letters):
+        return f"{m.group(2)}\\p {text}\n"
+    return m.group(0)
+
+
+def _move_heading_into_verse(m: "re.Match[str]") -> str:
+    """An all-capitals Greek '\\p' heading right before '\\v N' is printed at the start of verse N."""
+    text = m.group(1)
+    letters = [c for c in text if ("Ͱ" <= c <= "Ͽ" or "ἀ" <= c <= "῿") and c.isalpha()]
+    if len(letters) >= 4 and not any(c.islower() for c in letters):
+        return f"{m.group(2)}{text} "
+    return m.group(0)
+
+
+def parse_usfm_book(fp: Path, drop_square_brackets: bool = False) -> BookText:
+    """Parse a USFM file into chapters and verses (footnotes, cross-refs and headings removed).
+
+    ``drop_square_brackets`` removes an edition's editorial [ ] marks but keeps the words inside
+    (Brenton brackets Proverbs 24:22a–e and Amos 2:3 "ἄρχοντας"; they are not part of the text)."""
+    if not fp.exists():
+        return {}
+    raw = read_text(fp)
+    if drop_square_brackets:
+        raw = re.sub(r"[\[\]]", " ", raw)
+    raw = re.sub(r"\\f\s.*?\\f\*", " ", raw, flags=re.DOTALL)
+    raw = re.sub(r"\\x\s.*?\\x\*", " ", raw, flags=re.DOTALL)
+    raw = re.sub(r"\\\+?w\s+([^|\\]+?)(?:\|[^\\]*)?\\\+?w\*", r"\1", raw)
+    raw = _USFM_DROP_LINES.sub(" ", raw)
+    raw = re.sub(r"\\p[ \t]+([^\\\n]+?)[ \t]*\n(\s*\\c\s+\d+[^\n]*\n)", _move_heading_into_chapter, raw)
+    # the same inside a chapter: an all-capitals heading paragraph opens the verse that follows it
+    # (Isa 21:11 'ΤΟ ὍΡΑΜΑ ΤΗΣ ἸΔΟΥΜΑΙΑΣ', Sirach's 'ἘΓΚΡΑΤΕΙΑ ΨΥΧΗΣ'), not the end of the one before
+    raw = re.sub(r"\\p[ \t]+([^\\\n]+?)[ \t]*\n((?:[ \t]*\\p[ \t]*\n)*\s*\\v\s+\d+[a-z]?\s)", _move_heading_into_verse, raw)
+    out: BookText = {}
+    for ch_match in re.finditer(r"\\c\s+(\d+)(.*?)(?=\\c\s+\d+|\Z)", raw, flags=re.DOTALL):
+        ch = int(ch_match.group(1))
+        body = ch_match.group(2)
+        pieces = re.split(r"\\v\s+(\d+)[a-z]?\s", body)
+        preface = pieces[0]  # e.g. a psalm title given in \d before \v 1
+        verses: Dict[int, List[str]] = {}
+        for i in range(1, len(pieces) - 1, 2):
+            verses.setdefault(int(pieces[i]), []).append(pieces[i + 1])
+        title = norm_ws(re.sub(r"\\[a-z]+\d*\*?", " ", preface))
+        if title and 1 in verses:
+            verses[1].insert(0, title)
+        cleaned = {
+            v: norm_ws(re.sub(r"\\[a-z]+\d*\*?", " ", " ".join(parts)))
+            for v, parts in verses.items()
+        }
+        out[ch] = {v: t for v, t in cleaned.items() if t}
     return out
 
 
 def parse_usfm_chapter(fp: Path, chapter: int) -> Dict[int, str]:
+    return parse_usfm_book(fp).get(chapter, {})
+
+
+# ---------------------------------------------------------------------------
+# Greek New Testament
+# ---------------------------------------------------------------------------
+
+def _parse_cntr_file(fp: Path, book_num: int, clean) -> BookText:
+    """CNTR ``BBCCCVVV text`` files (editions and manuscript transcriptions)."""
     if not fp.exists():
         return {}
-    raw = fp.read_text(encoding="utf-8", errors="replace")
-    # Strip footnotes/crossrefs \f ... \f* and \x ... \x* and word attributes |...
-    raw = re.sub(r"\\f\b.*?\\f\*", " ", raw, flags=re.DOTALL)
-    raw = re.sub(r"\\x\b.*?\\x\*", " ", raw, flags=re.DOTALL)
-    raw = re.sub(r"\\w\s+([^|\\]+)\|[^\\]*\\w\*", r"\1", raw)
-
-    cur_ch = 0
-    cur_v = 0
-    verses: Dict[int, List[str]] = {}
-    for line in raw.splitlines():
-        line = line.strip()
-        if not line:
+    prefix = f"{book_num:02d}"
+    out: BookText = {}
+    for line in read_text(fp).splitlines():
+        if not line.startswith(prefix):
             continue
-        m_c = re.match(r"^\\c\s+(\d+)", line)
-        if m_c:
-            cur_ch = int(m_c.group(1))
-            cur_v = 0
+        parts = line.strip().split(" ", 1)
+        ref = parts[0]
+        if len(ref) != 8 or not ref.isdigit():
             continue
-        if cur_ch != chapter:
+        ch, v = int(ref[2:5]), int(ref[5:8])
+        body = parts[1].strip() if len(parts) > 1 else ""
+        if body == "-":
+            out.setdefault(ch, {})[v] = VERSE_ABSENT
             continue
-        if line.startswith("\\v "):
-            m_v = re.match(r"^\\v\s+(\d+)[a-z]?\s*(.*)", line)
-            if m_v:
-                cur_v = int(m_v.group(1))
-                txt = re.sub(r"\\[a-z0-9]+\*?", " ", m_v.group(2))
-                verses.setdefault(cur_v, []).append(txt)
-        elif cur_v > 0 and not line.startswith("\\id") and not line.startswith("\\h"):
-            # Continuation paragraph inside verse
-            if re.match(r"^\\[pmqsb]\d?\s*$", line):
-                continue
-            txt = re.sub(r"\\[a-z0-9]+\*?", " ", line)
-            verses.setdefault(cur_v, []).append(txt)
-    return {v: norm_ws(" ".join(parts)) for v, parts in verses.items() if norm_ws(" ".join(parts))}
-
-
-def _parse_cntr_edition(fp: Path, book_num: int, chapter: int) -> Dict[int, str]:
-    if not fp.exists():
-        return {}
-    prefix = f"{book_num:02d}{chapter:03d}"
-    out: Dict[int, str] = {}
-    with fp.open(encoding="utf-8", errors="replace") as f:
-        for line in f:
-            if line.startswith("#") or not line.startswith(prefix):
-                continue
-            parts = line.strip().split(" ", 1)
-            if len(parts) < 2 or len(parts[0]) < 8:
-                continue
-            v_num = int(parts[0][5:8])
-            txt = parts[1].replace("¶", "").replace("˚", "").replace("¦", "")
-            out[v_num] = norm_ws(txt)
+        if body in ("", "+"):  # "+" alone = verse present but not transcribed
+            continue
+        cleaned = clean(body)
+        if cleaned:
+            out.setdefault(ch, {})[v] = cleaned
     return out
 
 
-def _clean_cntr_mss_line(raw: str) -> str:
-    txt = re.sub(r"\\[0-9A-Za-z]+", " ", raw)  # strip folio markers like \522
-    # Resolve scribal corrections x{first_hand} {corrector} -> keep first_hand (primary MS reading)
-    txt = re.sub(r"x\{([^}]*)\}\s*\{[^}]*\}", r"\1", txt)
-    txt = re.sub(r"[{}%]", "", txt)
-    txt = txt.replace("/", "")  # column line breaks
-    txt = txt.replace("¯", "ν")  # final-nu overline
-    # Keep nomina sacra legible with macron indicator (e.g. =ιυ -> ιυ̅)
-    txt = re.sub(r"=([α-ωΑ-Ω]+)", lambda m: m.group(1) + "\u0305", txt)
+def _clean_cntr_edition_line(raw: str) -> str:
+    # ¶ paragraph, ˚ nomen-sacrum flag, ¦ and ⋄ (alternate verse division) are layout marks, not text.
+    return norm_ws(raw.replace("¶", " ").replace("˚", "").replace("¦", " ").replace("⋄", " "))
+
+
+GAP_WORD = "[…]"  # one word known to be lost or unreadable at this point: casts no vote in its slot
+
+
+_MES_GROUP = r"[xab]?\{[^{}]*\}"
+
+
+def _resolve_mes_corrections(txt: str) -> str:
+    """Keep the first hand in MES correction runs: ``x{orig} {corr} a{corr2}`` → ``orig``."""
+
+    def keep_first(m: re.Match[str]) -> str:
+        groups = re.findall(r"([xab]?)\{([^{}]*)\}", m.group(0))
+        is_correction_run = len(groups) > 1 and (groups[0][0] == "x" or any(p in ("a", "b") for p, _ in groups[1:]))
+        if is_correction_run:
+            return " " + groups[0][1] + " "
+        if len(groups) == 1 and groups[0][0] in ("a", "b"):
+            return " "  # corrector-only insertion: not first-hand text
+        return " ".join(body for _, body in groups)
+
+    return re.sub(rf"{_MES_GROUP}(?:\s*{_MES_GROUP})*", keep_first, txt)
+
+
+def clean_cntr_mss_line(raw: str) -> str:
+    """Render a CNTR Manuscript Encoding Specification line as first-hand text.
+
+    Nomina sacra keep their contraction with a combining overline (``ιυ̅``) and letter-numerals
+    get the Greek numeral sign (``ιδʹ``); the collator recognises both. Lost text becomes "…".
+    """
+    txt = re.sub(r"\\\d*", "", raw)  # page breaks (\1186)
+    txt = _resolve_mes_corrections(txt)
+    txt = txt.replace("", "μου")  # CNTR's μου ligature (γα = γάμου, κοσ = κόσμου)
+    txt = re.sub(r"~[^\s{}]+", f" {LACUNA_MARK} ", txt)  # words supplied by the editor (not extant)
+    txt = re.sub(r"\S*�\S*", f" {GAP_WORD} ", txt)  # illegible word: a gap, not a reading
+    txt = re.sub(r"[&*]", f" {LACUNA_MARK} ", txt)  # line / verse remnants in lacuna
+    txt = re.sub(r"[0-9]", "", txt)  # stray section numbers
+    txt = re.sub(r"[/|_⋄%^+\[\]]", "", txt)  # line/column breaks, damage & supply marks
+    txt = txt.replace("¯", "ν")  # overline for final nu
+    txt = txt.replace("ϗ", "και")  # kai compendium
+    txt = re.sub(r"=([α-ωϲ]+)", lambda m: m.group(1) + "\u0305", txt)  # nomina sacra
+    txt = re.sub(r"\$([α-ω]+)", lambda m: m.group(1) + "\u0374", txt)  # letter-numerals
+    txt = txt.replace("$", "")
+    txt = re.sub(rf"(?:\s*{LACUNA_MARK})+", f" {LACUNA_MARK}", txt)
     return norm_ws(txt)
 
 
-def _parse_cntr_mss(fp: Path, book_num: int, chapter: int) -> Dict[int, str]:
-    if not fp.exists():
-        return {}
-    prefix = f"{book_num:02d}{chapter:03d}"
-    out: Dict[int, str] = {}
-    with fp.open(encoding="utf-8", errors="replace") as f:
-        for line in f:
-            if not line.startswith(prefix):
-                continue
-            parts = line.strip().split(" ", 1)
-            if len(parts) < 2 or len(parts[0]) < 8:
-                continue
-            v_num = int(parts[0][5:8])
-            cleaned = _clean_cntr_mss_line(parts[1])
-            if cleaned:
-                out[v_num] = cleaned
+# Kept for backwards compatibility with earlier imports.
+_clean_cntr_mss_line = clean_cntr_mss_line
+
+_SBLGNT_SIGLA = re.compile(r"[⸀⸁⸂⸃⸄⸅\[\]]")
+
+
+def _apply_doubtful_brackets(ordered: List[Tuple[int, int, str]], open_tok: str, close_tok: str) -> BookText:
+    """Resolve double brackets that an edition uses for later additions (SBLGNT ⟦ ⟧, Nestle [[ ]]).
+
+    A verse lying wholly inside brackets is returned wrapped in ⟦ ⟧ (the collator counts it as
+    an "absent" vote for that edition). Bracketed text inside an otherwise unbracketed verse —
+    e.g. the Shorter Ending printed after Mark 16:8 — is dropped from that verse."""
+    out: BookText = {}
+    inside = False
+    for ch, v, body in ordered:
+        main: List[str] = []
+        doubtful: List[str] = []
+        for i, seg in enumerate(re.split(rf"({re.escape(open_tok)}|{re.escape(close_tok)})", body)):
+            if seg == open_tok:
+                inside = True
+            elif seg == close_tok:
+                inside = False
+            elif seg.strip():
+                (doubtful if inside else main).append(seg)
+        main_txt, doubt_txt = norm_ws(" ".join(main)), norm_ws(" ".join(doubtful))
+        if main_txt:
+            out.setdefault(ch, {})[v] = main_txt
+        elif doubt_txt:
+            out.setdefault(ch, {})[v] = f"{DOUBTFUL_OPEN}{doubt_txt}{DOUBTFUL_CLOSE}"
     return out
 
 
-def _parse_sblgnt_txt(fp: Path, chapter: int) -> Dict[int, str]:
+def _parse_sblgnt_txt(fp: Path) -> BookText:
+    """SBLGNT ``Book C:V<TAB>text`` files with apparatus sigla (⸀ ⸂ ⸃ …) removed."""
     if not fp.exists():
         return {}
-    out: Dict[int, str] = {}
-    pat = re.compile(rf"^[1-3]?[A-Za-z]+\s+{chapter}:(\d+)\t(.*)$")
-    with fp.open(encoding="utf-8", errors="replace") as f:
-        for line in f:
-            m = pat.match(line.rstrip("\r\n"))
-            if m:
-                out[int(m.group(1))] = norm_ws(m.group(2))
-    return out
+    ordered: List[Tuple[int, int, str]] = []
+    for line in read_text(fp).splitlines():
+        m = re.match(r"^[1-3]?[A-Za-z]+\s+(\d+):(\d+)\t(.*)$", line.rstrip("\r\n"))
+        if m:
+            ordered.append((int(m.group(1)), int(m.group(2)), _SBLGNT_SIGLA.sub("", m.group(3))))
+    return _apply_doubtful_brackets(ordered, DOUBTFUL_OPEN, DOUBTFUL_CLOSE)
 
 
 def load_sblgnt_apparatus(sbl_code: Optional[str], chapter: int) -> Dict[int, List[str]]:
     if not sbl_code:
         return {}
-    from .catalog import GREEK_RESEARCH_ROOT
     fp = GREEK_RESEARCH_ROOT / "01_Tier1_Modern_Critical_Open" / "NT_SBLGNT_Logos" / "data" / "sblgntapp" / "text" / f"{sbl_code}.txt"
     if not fp.exists():
         return {}
     notes: Dict[int, List[str]] = {}
     cur_v: Optional[int] = None
-    with fp.open(encoding="utf-8", errors="replace") as f:
-        for raw_line in f:
-            line = raw_line.strip().replace("\xa0", " ")
-            if not line:
-                continue
-            m_hdr = re.match(rf"^{chapter}:(\d+)\s+(.*)$", line)
-            if m_hdr:
-                cur_v = int(m_hdr.group(1))
-                notes.setdefault(cur_v, []).append(m_hdr.group(2))
-            elif line.startswith("•") and cur_v is not None:
-                notes.setdefault(cur_v, []).append(line.lstrip("• ").strip())
-            elif re.match(r"^\d+:\d+\s+", line):
-                cur_v = None
+    for raw_line in read_text(fp).splitlines():
+        line = raw_line.strip().replace("\xa0", " ")
+        if not line:
+            continue
+        m_hdr = re.match(rf"^{chapter}:(\d+)\s+(.*)$", line)
+        if m_hdr:
+            cur_v = int(m_hdr.group(1))
+            notes.setdefault(cur_v, []).append(norm_ws(m_hdr.group(2)))
+        elif line.startswith("•") and cur_v is not None:
+            notes.setdefault(cur_v, []).append(norm_ws(line.lstrip("• ")))
+        elif re.match(r"^\d+:\d+\s+", line):
+            cur_v = None
     return notes
 
 
-def _parse_nestle_csv(fp: Path, sbl_code: str, chapter: int) -> Dict[int, str]:
+@functools.lru_cache(maxsize=4)
+def _nestle_index(path_str: str, _mtime: int) -> Dict[str, BookText]:
+    """Nestle 1904 morphology CSV (one word per row) → {sbl_code: {ch: {v: text}}}.
+    Mark 16:99 (the Shorter Ending, which Nestle prints after 16:8) is not a verse and is skipped."""
+    fp = Path(path_str)
     if not fp.exists():
         return {}
-    prefix = f"{sbl_code} {chapter}:"
-    verses: Dict[int, List[str]] = {}
+    words: Dict[str, Dict[int, Dict[int, List[str]]]] = {}
     with fp.open(encoding="utf-8-sig", errors="replace") as f:
         for line in f:
-            if not line.startswith(prefix):
-                continue
             cols = line.rstrip("\r\n").split("\t")
             if len(cols) < 2:
                 continue
-            v_str = cols[0].split(":")[1]
-            if v_str.isdigit():
-                verses.setdefault(int(v_str), []).append(cols[1])
-    return {v: norm_ws(" ".join(toks)) for v, toks in verses.items()}
-
-
-def _parse_rp_csv(fp: Path, chapter: int) -> Dict[int, str]:
-    if not fp.exists():
-        return {}
-    out: Dict[int, str] = {}
-    with fp.open(encoding="utf-8", errors="replace", newline="") as f:
-        reader = csv.DictReader(f)
-        for row in reader:
-            try:
-                if int(row.get("chapter", 0)) == chapter:
-                    v_num = int(row.get("verse", 0))
-                    txt = (row.get("text") or "").replace("¶", "")
-                    out[v_num] = norm_ws(txt)
-            except ValueError:
+            m = re.match(r"^([1-3]?[A-Za-z]+) (\d+):(\d+)$", cols[0])
+            if not m:
                 continue
+            ch, v = int(m.group(2)), int(m.group(3))
+            if v >= 99:
+                continue
+            words.setdefault(m.group(1), {}).setdefault(ch, {}).setdefault(v, []).append(cols[1])
+    out: Dict[str, BookText] = {}
+    for b, chs in words.items():
+        ordered = [
+            (ch, v, " ".join(ws).replace("[[", " [[ ").replace("]]", " ]] "))
+            for ch in sorted(chs) for v, ws in sorted(chs[ch].items())
+        ]
+        out[b] = _apply_doubtful_brackets(ordered, "[[", "]]")
     return out
 
 
-def _parse_wlc_tsv(fp: Path, usfm_code: str, chapter: int) -> Dict[int, str]:
+def _parse_rp_csv(fp: Path) -> BookText:
     if not fp.exists():
         return {}
-    prefix = f"{usfm_code}\t{chapter}\t"
-    out: Dict[int, str] = {}
-    with fp.open(encoding="utf-8", errors="replace") as f:
-        for line in f:
-            if not line.startswith(prefix):
-                continue
-            cols = line.rstrip("\r\n").split("\t", 3)
-            if len(cols) == 4 and cols[2].isdigit():
-                out[int(cols[2])] = norm_ws(cols[3])
+    out: BookText = {}
+    for row in csv.DictReader(read_text(fp).splitlines()):
+        try:
+            ch, v = int(row.get("chapter") or 0), int(row.get("verse") or 0)
+        except ValueError:
+            continue
+        txt = norm_ws((row.get("text") or "").replace("¶", " "))
+        if ch and v and txt:
+            out.setdefault(ch, {})[v] = txt
     return out
 
 
-def _parse_mam_osis(fp: Path, usfm_code: str, chapter: int) -> Dict[int, str]:
+# ---------------------------------------------------------------------------
+# Hebrew
+# ---------------------------------------------------------------------------
+
+# Paragraph markers (petuha/setuma) and the inverted nun are layout, not words.
+_HEBREW_LAYOUT_TOKENS = {"פ", "ס", "׆", "{פ}", "{ס}", "{ש}", "{ר}"}
+
+
+def _strip_hebrew_layout(text: str) -> str:
+    text = re.sub(r"\{[פסשר]\}", " ", text)
+    text = re.sub(r"\s*־\s*", "־", text)  # the WLC export has stray spaces around maqaf
+    return " ".join(t for t in text.split() if t not in _HEBREW_LAYOUT_TOKENS)
+
+
+@functools.lru_cache(maxsize=4)
+def _wlc_index(path_str: str, _mtime: int) -> Dict[str, BookText]:
+    fp = Path(path_str)
     if not fp.exists():
         return {}
-    osis_book = next((k for k, v in OSIS_TO_USFM.items() if v == usfm_code), None)
-    if not osis_book:
-        return {}
-    ch_prefix = f"{osis_book}.{chapter}."
-    raw = fp.read_text(encoding="utf-8", errors="replace")
-    # Extract chapter slice rapidly without DOM-loading all 7.3 MB every time
-    start_marker = f'sID="{osis_book}.{chapter}"'
-    s_idx = raw.find(start_marker)
-    if s_idx == -1:
-        return {}
-    end_marker = f'eID="{osis_book}.{chapter}"'
-    e_idx = raw.find(end_marker, s_idx)
-    chunk = raw[s_idx : (e_idx if e_idx != -1 else s_idx + 120000)]
+    out: Dict[str, BookText] = {}
+    for line in read_text(fp).splitlines():
+        cols = line.split("\t", 3)
+        if len(cols) == 4 and cols[1].isdigit() and cols[2].isdigit():
+            raw_txt = re.sub(r'l s="H[^"]*"|seg type="x-[a-z]+"|</?seg>?|\bseg\b|/l\b', " ", cols[3])  # leaked markup
+            txt = norm_ws(_strip_hebrew_layout(raw_txt))
+            if txt:
+                out.setdefault(cols[0], {}).setdefault(int(cols[1]), {})[int(cols[2])] = txt
+    return out
 
-    out: Dict[int, str] = {}
-    # Match <verse osisID="Gen.1.1" .../> ... <verse eID="Gen.1.1"/>
+
+@functools.lru_cache(maxsize=4)
+def _mam_index(path_str: str, _mtime: int) -> Dict[str, BookText]:
+    """MAM / OSIS milestone verses → {usfm: {ch: {v: text}}}.
+
+    A ketiv is rendered in parentheses before its qere, as MAM prints it: ``(הוצא) הַיְצֵ֣א``.
+    The collator compares the ketiv with witnesses that only carry the ketiv (the WLC export)."""
+    fp = Path(path_str)
+    if not fp.exists():
+        return {}
+    raw = read_text(fp)
+    out: Dict[str, BookText] = {}
     pat = re.compile(
-        rf'<verse[^>]*osisID="{re.escape(ch_prefix)}(\d+)"[^>]*/>(.*?)<verse[^>]*eID="{re.escape(ch_prefix)}\1"\s*/>',
+        r'<verse[^>]*\bosisID="([1-3]?[A-Za-z]+)\.(\d+)\.(\d+)"[^>]*/>(.*?)<verse[^>]*\beID="\1\.\2\.\3"\s*/>',
         re.DOTALL,
     )
-    for m in pat.finditer(chunk):
-        v_num = int(m.group(1))
-        v_xml = m.group(2)
-        # Drop <note ...>...</note> Masoretic footnotes while keeping Ketiv/Qere text
-        v_xml = re.sub(r"<note\b.*?</note>", "", v_xml, flags=re.DOTALL)
-        v_txt = re.sub(r"<[^>]+>", "", v_xml)
-        v_txt = v_txt.replace("{פ}", "").replace("{ס}", "")
-        out[v_num] = norm_ws(v_txt)
+    for m in pat.finditer(raw):
+        usfm = OSIS_TO_USFM.get(m.group(1))
+        if not usfm:
+            continue
+        v_xml = re.sub(r"<note\b.*?</note>", "", m.group(4), flags=re.DOTALL)
+        # Large/small/suspended letters are inline <seg>s, sometimes nested inside a ketiv: unwrap
+        # them first so the ketiv seg is matched whole.
+        v_xml = re.sub(r'</?seg type="x-(?:big|small|suspended|large|reversednun|symbol|space)"[^>]*>', "", v_xml)
+        v_xml = v_xml.replace("♫", " ")
+        v_xml = re.sub(r'<seg type="x-ketiv">(.*?)</seg>', lambda k: "(" + "_".join(re.sub(r"<[^>]+>", "", k.group(1)).split()) + ")", v_xml, flags=re.DOTALL)
+        v_xml = re.sub(r"</?seg\b[^>]*>", "", v_xml)  # inline: large/small/suspended letters stay in the word
+        v_txt = norm_ws(_strip_hebrew_layout(re.sub(r"<[^>]+>", " ", v_xml)))
+        if v_txt:
+            out.setdefault(usfm, {}).setdefault(int(m.group(2)), {})[int(m.group(3))] = v_txt
     return out
 
 
-def _parse_usfx_xml(fp: Path, usfm_code: str, chapter: int) -> Dict[int, str]:
+# ---------------------------------------------------------------------------
+# Latin
+# ---------------------------------------------------------------------------
+
+@functools.lru_cache(maxsize=4)
+def _usfx_index(path_str: str, _mtime: int) -> Dict[str, BookText]:
+    fp = Path(path_str)
     if not fp.exists():
         return {}
-    raw = fp.read_text(encoding="utf-8", errors="replace")
-    b_start = raw.find(f'<book id="{usfm_code}"')
-    if b_start == -1:
-        return {}
-    b_end = raw.find("</book>", b_start)
-    book_chunk = raw[b_start : (b_end if b_end != -1 else len(raw))]
-
-    c_marker = f'<c id="{chapter}"/>'
-    c_start = book_chunk.find(c_marker)
-    if c_start == -1:
-        return {}
-    next_c = re.search(r'<c id="\d+"\s*/>', book_chunk[c_start + len(c_marker) :])
-    ch_chunk = (
-        book_chunk[c_start : c_start + len(c_marker) + next_c.start()]
-        if next_c
-        else book_chunk[c_start:]
-    )
-
-    out: Dict[int, str] = {}
-    for m in re.finditer(r'<v id="(\d+)"\s*/>(.*?)<ve\s*/>', ch_chunk, flags=re.DOTALL):
-        v_num = int(m.group(1))
-        inner = re.sub(r"<f\b.*?</f>", " ", m.group(2), flags=re.DOTALL)
-        inner = re.sub(r"<[^>]+>", "", inner)
-        # Clean French spacing before colon/question mark if present
-        inner = re.sub(r"\s+([:;?!])", r"\1", inner)
-        out[v_num] = norm_ws(inner)
+    raw = read_text(fp)
+    out: Dict[str, BookText] = {}
+    for b in re.finditer(r'<book id="([0-9A-Z]{3})"(.*?)</book>', raw, flags=re.DOTALL):
+        book_chunk = b.group(2)
+        chapters: BookText = {}
+        for c in re.finditer(r'<c id="(\d+)"\s*/>(.*?)(?=<c id="\d+"\s*/>|\Z)', book_chunk, flags=re.DOTALL):
+            verses: Dict[int, str] = {}
+            for m in re.finditer(r'<v id="(\d+)"[^>]*/>(.*?)<ve\s*/>', c.group(2), flags=re.DOTALL):
+                inner = re.sub(r"<f\b.*?</f>", " ", m.group(2), flags=re.DOTALL)
+                inner = re.sub(r"<x\b.*?</x>", " ", inner, flags=re.DOTALL)
+                inner = re.sub(r"<[^>]+>", "", inner)
+                inner = re.sub(r"\s+([:;?!])", r"\1", inner)  # French-style spacing before punctuation
+                inner = re.sub(r"^\s*Prologus\s+", "", inner)  # heading word inlined into Lamentations 1:1
+                txt = norm_ws(inner)
+                if txt:
+                    verses[int(m.group(1))] = txt
+            if verses:
+                chapters[int(c.group(1))] = verses
+        out[b.group(1)] = chapters
     return out
 
 
-def _parse_latin_saints_json(fp: Path, chapter: int) -> Dict[int, str]:
+def _parse_latin_saints_json(fp: Path) -> BookText:
     if not fp.exists():
         return {}
-    data = json.loads(fp.read_text(encoding="utf-8"))
+    data = json.loads(read_text(fp))
+    out: BookText = {}
+    entries = []
     for ch_obj in data.get("chapters", []):
-        if int(ch_obj.get("chapter", 0)) == chapter:
-            out: Dict[int, str] = {}
-            for v in ch_obj.get("verses", []):
-                ref = v.get("reference", "")
-                m = re.search(r":(\d+)$", ref)
-                lat = (v.get("latin") or "").strip()
-                if m and lat:
-                    txt = re.sub(r"\s+([:;?!])", r"\1", lat)
-                    out[int(m.group(1))] = norm_ws(txt)
-            return out
-    return {}
+        try:
+            ch = int(ch_obj.get("chapter", 0))
+        except (TypeError, ValueError):
+            continue
+        for v in ch_obj.get("verses", []):
+            m = re.search(r":(\d+)$", str(v.get("reference", "")))
+            lat = (v.get("latin") or "").strip()
+            # 244 verses (Sirach, 1–2 Maccabees) carry an English "· Translation note. …" for the site
+            # inside the Latin field: it is not part of the Latin text.
+            lat = re.split(r"\s*·?\s*Translation note\b", lat)[0].strip()
+            if m and lat:
+                entries.append((ch, int(m.group(1)), str(v.get("card_id") or ""), lat))
+    # The Saints column pads a few places with a copy of another verse (Gen 5:32 repeats 5:31, 49:32
+    # repeats 49:30, 50:23 repeats 50:22); both entries carry the same card_id. Keep the entry whose
+    # own reference is the card's and drop the filler copy, so the edition's real verse can take
+    # its place.
+    by_card: Dict[str, List[Tuple[int, int]]] = {}
+    for ch, vn, card, _lat in entries:
+        if card:
+            by_card.setdefault(card, []).append((ch, vn))
+    text_of = {(ch, vn): lat for ch, vn, _card, lat in entries}
+    fillers = set()
+    for card, refs in by_card.items():
+        if len(refs) < 2:
+            continue
+        cm = re.search(r"-(\d+)-(\d+)$", card)
+        own = (int(cm.group(1)), int(cm.group(2))) if cm else None
+        keep = own if own in refs else refs[0]
+        # only a verbatim copy is a filler; a verse the Saints numbering split off keeps its own text
+        fillers.update(r for r in refs if r != keep and norm_ws(text_of[r]) == norm_ws(text_of[keep]))
+    for ch, vn, _card, lat in entries:
+        if (ch, vn) not in fillers:
+            out.setdefault(ch, {})[vn] = norm_ws(re.sub(r"\s+([:;?!])", r"\1", lat))
+    return out
 
 
-def _render_amiatinus_fragment(xml_frag: str, prefer_hand: str = "first") -> str:
-    """Render Codex Amiatinus TEI fragment, expanding nomina sacra and choosing #s (first hand) or #c (corrector)."""
-    # Remove <fw>...</fw>, <del>...</del>, <note>...</note>
-    s = re.sub(r"<fw\b.*?</fw>", " ", xml_frag, flags=re.DOTALL)
-    s = re.sub(r"<del\b.*?</del>", "", s, flags=re.DOTALL)
-    s = re.sub(r"<note\b.*?</note>", " ", s, flags=re.DOTALL)
+def _render_amiatinus_fragment(xml_frag: str) -> str:
+    """Render the Digital Latin Library transcription of Codex Amiatinus as the manuscript reads.
 
-    def repl_app(match: re.Match[str]) -> str:
-        app_body = match.group(1)
-        s_rdg = re.search(r'<(?:lem|rdg)[^>]*source="#s"[^>]*>(.*?)</(?:lem|rdg)>', app_body, flags=re.DOTALL)
-        s_empty = re.search(r'<(?:lem|rdg)[^>]*source="#s"[^>]*/\s*>', app_body)
-        c_rdg = re.search(r'<(?:lem|rdg)[^>]*source="#c"[^>]*>(.*?)</(?:lem|rdg)>', app_body, flags=re.DOTALL)
-        if prefer_hand == "first":
-            if s_empty:
-                return ""
-            if s_rdg:
-                return s_rdg.group(1)
-        if c_rdg:
-            return c_rdg.group(1)
-        lem = re.search(r"<lem[^>]*>(.*?)</lem>", app_body, flags=re.DOTALL)
-        return lem.group(1) if lem else ""
-
-    s = re.sub(r"<app\b[^>]*>(.*?)</app>", repl_app, s, flags=re.DOTALL)
-    # Join word-internal line breaks (<lb break="no"/>) without space, then replace normal <lb/> with space
-    s = re.sub(r'\s*<lb\b[^>]*break="no"[^>]*/\s*>\s*', "", s)
-    s = re.sub(r"<(?:lb|pb|cb|space)\b[^>]*/\s*>", " ", s)
-    # Strip remaining tags (<hi>, <name>, <expan>, <abbr>, <ex>) while concatenating inner characters!
+    In this file ``@source`` values name printed editions, not scribal hands: ``#c`` Hetzenauer's
+    Clementine (1906), ``#r`` the Rome Benedictine Vulgate (1926–95), ``#s`` the Stuttgart Vulgate
+    (Weber–Gryson, 2007). ``<lem>`` carries the manuscript's text; ``<rdg>`` records an edition that
+    prints otherwise, so it is dropped. Editorial corrections (``<corr>``, ``<reg>``), editor-supplied
+    text (``<supplied>``), erasures (``<del>``) and abbreviation marks (``<am>``) are not manuscript
+    text; ``<sic>``/``<orig>`` (what the scribe wrote), ``<add>`` and ``<surplus>`` are."""
+    s = re.sub(r'<p\b[^>]*rend="rubric"[^>]*>.*?</p>', " ", xml_frag, flags=re.DOTALL)  # titles / colophons
+    s = re.sub(r"<label\b[^>/]*>.*?</label>", " ", s, flags=re.DOTALL)  # capitulum numbers (layout)
+    # Words the scribe left out and the transcription supplies (from the Stuttgart edition): the
+    # manuscript has a gap there, which must not count as an omission vote. One gap per supplied word;
+    # letters supplied inside a word make the whole word a gap (truncated word).
+    s = re.sub(
+        r"<supplied\b[^>]*>(.*?)</supplied>",
+        lambda m: "§GAP" + str(max(1, len(re.sub(r"<[^>]+>", " ", m.group(1)).split()))) + "§",
+        s, flags=re.DOTALL,
+    )
+    for tag in ("fw", "note", "del", "am", "corr", "reg", "rdg"):
+        s = re.sub(rf"<{tag}\b[^>]*/>", "", s)
+        s = re.sub(rf"<{tag}\b.*?</{tag}>", "", s, flags=re.DOTALL)
+    s = re.sub(r'\s*<lb\b[^>]*break="no"[^>]*/\s*>\s*', "", s)  # word-internal line break
+    s = re.sub(r"<(?:lb|pb|cb|gb|space|label|supplied)\b[^>]*/\s*>", " ", s)
     s = re.sub(r"<[^>]+>", "", s)
-    return norm_ws(s)
+    out: List[str] = []
+    for tok in norm_ws(s).split():
+        m = re.fullmatch(r"§GAP(\d+)§", tok)
+        if m:
+            out.extend([GAP_WORD] * int(m.group(1)))
+        elif "§GAP" in tok:
+            out.append(GAP_WORD)  # truncated word
+        else:
+            out.append(tok)
+    return " ".join(out)
 
 
-def _parse_amiatinus_tei(fp: Path, book: BookSpec, chapter: int) -> Dict[int, str]:
-    # Currently 0011r-genesis.xml is downloaded locally; also check directory if more books are added
+def _parse_amiatinus_tei(fp: Path, book: BookSpec) -> BookText:
     target_fp: Optional[Path] = None
-    if fp.is_file() and book.slug in fp.name.lower():
+    if fp.is_file() and book.slug in fp.stem.lower().split("-", 1)[-1]:
         target_fp = fp
     elif fp.parent.exists():
-        matches = list(fp.parent.glob(f"*{book.slug.replace('-', '')}*.xml"))
-        if matches:
-            target_fp = matches[0]
+        target_fp = next((p for p in sorted(fp.parent.glob("*.xml")) if p.stem.lower().split("-", 1)[-1] == book.slug), None)
     if not target_fp or not target_fp.exists():
         return {}
-
-    raw = target_fp.read_text(encoding="utf-8", errors="replace")
-    # Find milestones <milestone unit="v" n="1.1"/>
-    pat = re.compile(r'<milestone\s+unit="v"\s+n="(\d+)\.(\d+)"\s*/>')
-    matches = list(pat.finditer(raw))
-    out: Dict[int, str] = {}
-    for idx, m in enumerate(matches):
-        ch_num = int(m.group(1))
-        v_num = int(m.group(2))
-        if ch_num != chapter:
-            continue
+    raw = read_text(target_fp)
+    if "<TEI" not in raw[:5000]:
+        return {}
+    marks = list(re.finditer(r'<milestone\s+unit="v"\s+n="(\d+)\.(\d+)"\s*/>', raw))
+    out: BookText = {}
+    for idx, m in enumerate(marks):
         start = m.end()
-        end = matches[idx + 1].start() if idx + 1 < len(matches) else raw.find("</div>", start)
-        frag = raw[start : (end if end != -1 else len(raw))]
-        first_hand = _render_amiatinus_fragment(frag, prefer_hand="first")
-        corr_hand = _render_amiatinus_fragment(frag, prefer_hand="corrector")
-        if first_hand and corr_hand and first_hand != corr_hand:
-            # Surface both first hand (*#s) and corrector (^c) if they differ, or return first_hand as primary MS text
-            out[v_num] = first_hand
-        elif first_hand:
-            out[v_num] = first_hand
+        end = marks[idx + 1].start() if idx + 1 < len(marks) else raw.find("</body>", start)
+        text = _render_amiatinus_fragment(raw[start: (end if end != -1 else len(raw))])
+        if text:
+            out.setdefault(int(m.group(1)), {})[int(m.group(2))] = text
     return out
 
+
+# ---------------------------------------------------------------------------
+# User-supplied witnesses
+# ---------------------------------------------------------------------------
 
 def extract_text_preview(fp: Path, max_chars: int = 8000) -> Tuple[str, Dict[str, object]]:
     """Extract sample text & structural diagnostics from any uploaded witness file (including PDF)."""
@@ -500,7 +925,10 @@ def extract_text_preview(fp: Path, max_chars: int = 8000) -> Tuple[str, Dict[str
     if ext == ".pdf":
         meta["detected_format"] = "pdf"
         try:
-            import fitz  # PyMuPDF
+            try:
+                import pymupdf as fitz  # type: ignore
+            except ImportError:
+                import fitz  # type: ignore  # older PyMuPDF
             doc = fitz.open(str(fp))
             meta["page_count"] = len(doc)
             pages = [doc[i].get_text("text") for i in range(min(5, len(doc)))]
@@ -528,40 +956,41 @@ def extract_text_preview(fp: Path, max_chars: int = 8000) -> Tuple[str, Dict[str
         meta["detected_format"] = "tabular"
     else:
         meta["detected_format"] = "plain_verse"
-
     return sample, meta
 
 
-def parse_custom_witness_chapter(fp: Path, book: BookSpec, chapter: int) -> Dict[int, str]:
-    """Auto-parse user-uploaded witness files (.usfm, .tsv, .csv, .json, .xml, .txt)."""
+def parse_custom_witness_book(fp: Path, book: BookSpec) -> BookText:
+    """Auto-parse a user-uploaded witness (.usfm, .usfx, .osis, .json, .tsv, .csv, .txt)."""
     if not fp.exists():
         return {}
-    sample, meta = extract_text_preview(fp, max_chars=4096)
+    _sample, meta = extract_text_preview(fp, max_chars=4096)
     fmt = meta.get("detected_format")
-
     if fmt == "usfm":
-        return parse_usfm_chapter(fp, chapter)
+        return parse_usfm_book(fp)
     if fmt == "usfx_xml":
-        return _parse_usfx_xml(fp, book.usfm_code, chapter)
+        return _usfx_index(*_mtime_key(fp)).get(book.usfm_code, {})
     if fmt == "osis_xml":
-        return _parse_mam_osis(fp, book.usfm_code, chapter)
+        return _mam_index(*_mtime_key(fp)).get(book.usfm_code, {})
 
-    raw = fp.read_text(encoding="utf-8", errors="replace")
+    raw = read_text(fp)
+    out: BookText = {}
     if fmt == "json":
         try:
             obj = json.loads(raw)
-            if isinstance(obj, dict) and "chapters" in obj:
-                return _parse_latin_saints_json(fp, chapter)
-            if isinstance(obj, dict):
-                # Support {"1": {"1": "text"}} or {"GEN 1:1": "text"}
-                ch_obj = obj.get(str(chapter))
-                if isinstance(ch_obj, dict):
-                    return {int(k): norm_ws(str(v)) for k, v in ch_obj.items() if str(k).isdigit()}
-        except Exception:
-            pass
+        except ValueError:
+            obj = None
+        if isinstance(obj, dict) and "chapters" in obj:
+            return _parse_latin_saints_json(fp)
+        if isinstance(obj, dict):
+            # {"1": {"1": "text"}}  (chapter → verse → text)
+            for ch_key, ch_obj in obj.items():
+                if str(ch_key).isdigit() and isinstance(ch_obj, dict):
+                    for v_key, txt in ch_obj.items():
+                        if str(v_key).isdigit() and str(txt).strip():
+                            out.setdefault(int(ch_key), {})[int(v_key)] = norm_ws(str(txt))
+            if out:
+                return out
 
-    # Tabular or plain-text lines: support "GEN\t1\t1\t...", "Genesis 1:1 ...", "1:1 ...", or "1 ..." (single-chapter upload)
-    out: Dict[int, str] = {}
     book_aliases = {
         book.usfm_code.lower(),
         book.slug.lower(),
@@ -569,32 +998,31 @@ def parse_custom_witness_chapter(fp: Path, book: BookSpec, chapter: int) -> Dict
         (book.sbl_code or "").lower(),
     }
     book_aliases.discard("")
-
     for line in raw.splitlines():
         line_s = line.strip()
         if not line_s or line_s.startswith("#"):
             continue
-        # TSV: BOOK \t CH \t V \t TEXT
         cols = line_s.split("\t")
-        if len(cols) >= 4 and cols[1].isdigit() and cols[2].isdigit():
-            if cols[0].strip().lower() in book_aliases and int(cols[1]) == chapter:
-                out[int(cols[2])] = norm_ws(cols[3])
-                continue
-        # BCV 8-digit CNTR format: 40001001 text
-        m_bcv = re.match(r"^(\d{2})(\d{3})(\d{3})\s+(.*)$", line_s)
-        if m_bcv and book.cntr_book and int(m_bcv.group(1)) == book.cntr_book and int(m_bcv.group(2)) == chapter:
-            out[int(m_bcv.group(3))] = norm_ws(m_bcv.group(4))
+        if len(cols) >= 4 and cols[1].isdigit() and cols[2].isdigit():  # BOOK \t CH \t V \t TEXT
+            if cols[0].strip().lower() in book_aliases:
+                out.setdefault(int(cols[1]), {})[int(cols[2])] = norm_ws(cols[3])
             continue
-        # Book Ch:V Text
-        m_ref = re.match(r"^([1-3]?\s*[A-Za-z\-]+)\s+(\d+):(\d+)\s+(.*)$", line_s)
+        m_bcv = re.match(r"^(\d{2})(\d{3})(\d{3})\s+(.*)$", line_s)  # CNTR 40001001 text
+        if m_bcv:
+            if book.cntr_book and int(m_bcv.group(1)) == book.cntr_book:
+                body = m_bcv.group(4).strip()
+                out.setdefault(int(m_bcv.group(2)), {})[int(m_bcv.group(3))] = VERSE_ABSENT if body == "-" else norm_ws(body)
+            continue
+        m_ref = re.match(r"^([1-3]?\s*[A-Za-z][A-Za-z\- ]*?)\s+(\d+):(\d+)\s+(.*)$", line_s)  # Book C:V text
         if m_ref:
-            b_tok = m_ref.group(1).strip().lower()
-            if b_tok in book_aliases and int(m_ref.group(2)) == chapter:
-                out[int(m_ref.group(3))] = norm_ws(m_ref.group(4))
-                continue
-        # Ch:V Text
-        m_cv = re.match(rf"^{chapter}:(\d+)\s+(.*)$", line_s)
-        if m_cv:
-            out[int(m_cv.group(1))] = norm_ws(m_cv.group(2))
+            if m_ref.group(1).strip().lower() in book_aliases:
+                out.setdefault(int(m_ref.group(2)), {})[int(m_ref.group(3))] = norm_ws(m_ref.group(4))
             continue
+        m_cv = re.match(r"^(\d+):(\d+)\s+(.*)$", line_s)  # C:V text
+        if m_cv:
+            out.setdefault(int(m_cv.group(1)), {})[int(m_cv.group(2))] = norm_ws(m_cv.group(3))
     return out
+
+
+def parse_custom_witness_chapter(fp: Path, book: BookSpec, chapter: int) -> Dict[int, str]:
+    return parse_custom_witness_book(fp, book).get(chapter, {})

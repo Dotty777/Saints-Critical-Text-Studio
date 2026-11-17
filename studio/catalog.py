@@ -1,12 +1,21 @@
 """Canonical 7-Division, 70-Book Saints.Bible Catalog & Witness Path Mappings."""
 
 from __future__ import annotations
+import os
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Dict, List, Optional
 
-REPO_ROOT = Path(r"C:\Users\penna\Documents\Saints Website Repository")
-STUDIO_ROOT = REPO_ROOT / "Gemini-Critical-Text-Studio"
+# Paths are derived from this file's location so the Studio works wherever the
+# repository folder lives. Environment overrides (the test suite uses them so it
+# never writes into the real critical-text folders or database):
+#   CTS_REPO_ROOT    – folder holding the Saints-*-Research-Texts corpora
+#   CTS_OUTPUT_ROOT  – folder that receives Gemini-{Greek,Hebrew,Latin}-Critical-Text
+#   CTS_DATA_DIR     – folder for studio.db, settings.json and user witnesses
+STUDIO_ROOT = Path(__file__).resolve().parents[1]
+REPO_ROOT = Path(os.environ.get("CTS_REPO_ROOT") or STUDIO_ROOT.parent)
+OUTPUT_ROOT = Path(os.environ.get("CTS_OUTPUT_ROOT") or REPO_ROOT)
+DATA_DIR = Path(os.environ.get("CTS_DATA_DIR") or (STUDIO_ROOT / "data"))
 
 GREEK_RESEARCH_ROOT = REPO_ROOT / "Saints-Greek-Research-Texts"
 HEBREW_RESEARCH_ROOT = REPO_ROOT / "Saints-Hebrew-Research-Texts"
@@ -14,9 +23,98 @@ LATIN_RESEARCH_ROOT = REPO_ROOT / "Saints-Latin-Research-Texts"
 LATIN_TRANSLATION_ROOT = REPO_ROOT / "Latin-Translation"
 
 CRITICAL_OUTPUT_ROOTS = {
-    "greek": REPO_ROOT / "Gemini-Greek-Critical-Text",
-    "hebrew": REPO_ROOT / "Gemini-Hebrew-Critical-Text",
-    "latin": REPO_ROOT / "Gemini-Latin-Critical-Text",
+    "greek": OUTPUT_ROOT / "Gemini-Greek-Critical-Text",
+    "hebrew": OUTPUT_ROOT / "Gemini-Hebrew-Critical-Text",
+    "latin": OUTPUT_ROOT / "Gemini-Latin-Critical-Text",
+}
+
+# Which witness (by parser kind, first one present wins) defines verse numbering
+# for each language and testament. Every other witness is re-aligned to it by
+# content, so editions that number chapters differently (Joel, Malachi, Daniel,
+# Sirach, 1 Samuel 17, the Vulgate generally) are never collated verse-against-
+# the-wrong-verse. Greek OT: Brenton/eBible (Saints.Bible numbering); NT: SBLGNT;
+# Hebrew: WLC (MT numbering); Latin: the Saints Clementine JSON, which follows
+# Saints.Bible numbering and records the Vulgate reference where it differs.
+VERSIFICATION_ANCHORS = {
+    ("greek", "OT"): ["brenton_usfm", "swete_clean", "first1k_tei"],
+    ("greek", "NT"): ["sblgnt_txt", "nestle_csv", "cntr_edition"],
+    ("hebrew", "OT"): ["wlc_tsv", "mam_osis"],
+    ("latin", "OT"): ["latin_saints_json", "usfx_xml"],
+    ("latin", "NT"): ["latin_saints_json", "usfx_xml"],
+}
+
+# Which witness supplies spelling, accentuation, capitalisation and punctuation
+# whenever it attests the adopted reading, so the critical text keeps one
+# consistent orthography instead of mixing conventions word by word.
+ORTHOGRAPHIC_BASE = {
+    ("greek", "OT"): ["first1k_tei", "swete_clean", "brenton_usfm"],
+    ("greek", "NT"): ["sblgnt_txt", "cntr_edition"],
+    ("hebrew", "OT"): ["mam_osis", "wlc_tsv"],
+    ("latin", "OT"): ["usfx_xml", "latin_saints_json"],
+    ("latin", "NT"): ["usfx_xml", "latin_saints_json"],
+}
+
+# Digital copies of one printed edition vote once (max weight), never twice.
+EDITION_FAMILIES = {
+    "grk-swete-lxx": "swete_edition",          # Swete Clean is derived from First1KGreek tlg0527
+    "grk-1st1k-lxx": "swete_edition",
+    "lat-clementine-usfx": "clementine_edition",
+    "lat-saints-staging": "clementine_edition",  # Saints Latin column = Clementine, renumbered
+    "heb-wlc-tsv": "leningrad_codex",
+    "heb-leningrad-usfx-corrupt": "leningrad_codex",
+}
+
+# Witness files that are not what their catalogue entry says for one book: (witness id, book slug)
+# -> reason. They are left out of that book's collation and the reason is logged with the chapter.
+WITNESS_BOOK_EXCLUSIONS = {
+    ("grk-swete-lxx", "isaiah"): (
+        "Swete Clean is left out of Isaiah: its Isaiah file is Ottley's 1904 transcription of Codex "
+        "Alexandrinus (A), a different text and OCR, not Swete (its build overwrote Swete's file). "
+        "First1KGreek supplies Swete's Isaiah. Whether readings of A may vote is the owner's decision."
+    ),
+}
+
+# How many chapters on each side a witness's verses may be re-aligned from (default 1). Sirach
+# 30–36 stand in a different order in Swete and in Brenton, so its verses must be found up to six
+# chapters away.
+ALIGNMENT_WINDOW = {
+    "sirach": 6,
+    "proverbs": 7,               # Swete 24:22–37 = Brenton 30:1–14, Swete 29:28–49 = Brenton 31:10–31
+    ("latin", "jeremiah"): 26,   # the Saints column follows the Septuagint order of Jeremiah 25–51
+}
+
+# Printed editions whose silence is a decision: when one of them has the verses on both sides of a
+# verse (within two verses) but not the verse itself, it counts as lacking that verse. Manuscript
+# transcriptions (01, 03), Swete and the OT editions are never counted this way — their silence can
+# be a gap in the file, a homoeoteleuton in the codex or a different numbering.
+SILENT_MEANS_ABSENT = {"grk-nt-sblgnt", "grk-nt-nestle1904", "grk-nt-rp2018", "grk-nt-kjtr"}
+
+# Text streams (independent lines of evidence), shared by the engine and the brains.
+# Keys are witness sigla prefixes.
+STREAM_OF_SIGLUM = [
+    ("א (01)", "early manuscripts"), ("B (03)", "early manuscripts"),
+    ("SRGNT", "modern critical editions"), ("BHP", "modern critical editions"),
+    ("SBLGNT", "modern critical editions"), ("Nestle1904", "modern critical editions"),
+    ("RP2018", "Byzantine / ecclesiastical"), ("TR (KJTR)", "Byzantine / ecclesiastical"),
+    ("Swete", "Vaticanus-based LXX (Swete)"), ("1st1K", "Vaticanus-based LXX (Swete)"),
+    ("Sixtine/Brenton", "Sixtine LXX (Brenton)"),
+    ("MAM", "Aleppo tradition (MAM)"), ("WLC", "Leningrad Codex (WLC)"),
+    ("Amiatinus", "early Vulgate manuscript (Amiatinus)"),
+    ("Clem", "Clementine Vulgate"),
+]
+
+
+def stream_of(siglum: str) -> str:
+    for prefix, stream in STREAM_OF_SIGLUM:
+        if siglum.startswith(prefix):
+            return stream
+    return f"other ({siglum})"
+
+
+VERSIFICATION_NOTES = {
+    "greek": "Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content.",
+    "hebrew": "Masoretic (MT) numbering. Psalms 10–147 carry MT numbers, one higher than the Septuagint/Vulgate psalm numbers used by the Greek and Latin editions.",
+    "latin": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
 }
 
 # Google Drive parent folders inside "Saints Website" (1V_ObdWyPF8Z8JmfdC6XYSsZN8AGCyYnc)
@@ -54,6 +152,7 @@ class BookSpec:
     # Greek OT mappings
     swete_file: Optional[str] = None
     swete_chapter_offset: int = 0  # e.g. Nehemiah = Esdras_B ch 11..23 (offset +10)
+    brenton_chapter_offset: int = 0  # Brenton's 16-EZR file is also 2 Esdras (Nehemiah = ch 11..23)
     tlg_work: Optional[str] = None
     brenton_file: Optional[str] = None
     # Greek NT mappings
@@ -98,7 +197,8 @@ BOOKS: List[BookSpec] = [
     BookSpec(15, "ezra", "15_Ezra", "Ezra", "02_Judgement", "OT", 10, "EZR",
              swete_file="18.Esdras_B.txt", tlg_work="tlg018", brenton_file="16-EZRgrcbrent.usfm"),
     BookSpec(16, "nehemiah", "16_Nehemiah", "Nehemiah", "02_Judgement", "OT", 13, "NEH",
-             swete_file="18.Esdras_B.txt", swete_chapter_offset=10, tlg_work="tlg018", brenton_file="16-EZRgrcbrent.usfm"),
+             swete_file="18.Esdras_B.txt", swete_chapter_offset=10, tlg_work="tlg018", brenton_file="16-EZRgrcbrent.usfm",
+             brenton_chapter_offset=10),
     BookSpec(17, "esther", "17_Esther", "Esther", "02_Judgement", "OT", 10, "EST",
              swete_file="19.Esther.txt", tlg_work="tlg019", brenton_file="43-ESGgrcbrent.usfm"),
     BookSpec(18, "1-maccabees", "18_1_Maccabees", "1 Maccabees", "02_Judgement", "OT", 16, "1MA",
@@ -132,7 +232,9 @@ BOOKS: List[BookSpec] = [
     BookSpec(30, "ezekiel", "30_Ezekiel", "Ezekiel", "04_Providence", "OT", 48, "EZK",
              swete_file="53.Ezechiel.txt", tlg_work="tlg053", brenton_file="27-EZKgrcbrent.usfm"),
     BookSpec(31, "daniel", "31_Daniel", "Daniel", "04_Providence", "OT", 12, "DAN",
-             swete_file="56.Daniel_translatio_Graeca.txt", tlg_work="tlg056", brenton_file="66-DAGgrcbrent.usfm"),
+             # Theodotion (Swete 57 / tlg057): the version Brenton and the churches read. The Old Greek
+             # (Swete 56) is a different translation, so collating it against Brenton produced false variants.
+             swete_file="57.Daniel_Theodotionis_versio.txt", tlg_work="tlg057", brenton_file="66-DAGgrcbrent.usfm"),
     BookSpec(32, "hosea", "32_Hosea", "Hosea", "04_Providence", "OT", 14, "HOS",
              swete_file="36.Osee.txt", tlg_work="tlg036", brenton_file="29-HOSgrcbrent.usfm"),
     BookSpec(33, "joel", "33_Joel", "Joel", "04_Providence", "OT", 4, "JOL",
@@ -160,25 +262,25 @@ BOOKS: List[BookSpec] = [
 
     # 05_Salvation (44-47) - NT Gospels
     BookSpec(44, "matthew", "44_Matthew", "Matthew", "05_Salvation", "NT", 28, "MAT",
-             has_hebrew=False, cntr_book=40, sbl_code="Matt", rp_code="MT", ugnt_file="41-MAT.usfm"),
+             has_hebrew=False, cntr_book=40, sbl_code="Matt", rp_code="MAT", ugnt_file="41-MAT.usfm"),
     BookSpec(45, "mark", "45_Mark", "Mark", "05_Salvation", "NT", 16, "MRK",
-             has_hebrew=False, cntr_book=41, sbl_code="Mark", rp_code="MR", ugnt_file="42-MRK.usfm"),
+             has_hebrew=False, cntr_book=41, sbl_code="Mark", rp_code="MAR", ugnt_file="42-MRK.usfm"),
     BookSpec(46, "luke", "46_Luke", "Luke", "05_Salvation", "NT", 24, "LUK",
-             has_hebrew=False, cntr_book=42, sbl_code="Luke", rp_code="LU", ugnt_file="43-LUK.usfm"),
+             has_hebrew=False, cntr_book=42, sbl_code="Luke", rp_code="LUK", ugnt_file="43-LUK.usfm"),
     BookSpec(47, "john", "47_John", "John", "05_Salvation", "NT", 21, "JHN",
              has_hebrew=False, cntr_book=43, sbl_code="John", rp_code="JOH", ugnt_file="44-JHN.usfm"),
 
     # 06_Discipleship (48-69)
     BookSpec(48, "acts", "48_Acts", "Acts", "06_Discipleship", "NT", 28, "ACT",
-             has_hebrew=False, cntr_book=44, sbl_code="Acts", rp_code="AC", ugnt_file="45-ACT.usfm"),
+             has_hebrew=False, cntr_book=44, sbl_code="Acts", rp_code="ACT", ugnt_file="45-ACT.usfm"),
     BookSpec(49, "romans", "49_Romans", "Romans", "06_Discipleship", "NT", 16, "ROM",
-             has_hebrew=False, cntr_book=45, sbl_code="Rom", rp_code="RO", ugnt_file="46-ROM.usfm"),
+             has_hebrew=False, cntr_book=45, sbl_code="Rom", rp_code="ROM", ugnt_file="46-ROM.usfm"),
     BookSpec(50, "1-corinthians", "50_1_Corinthians", "1 Corinthians", "06_Discipleship", "NT", 16, "1CO",
              has_hebrew=False, cntr_book=46, sbl_code="1Cor", rp_code="1CO", ugnt_file="47-1CO.usfm"),
     BookSpec(51, "2-corinthians", "51_2_Corinthians", "2 Corinthians", "06_Discipleship", "NT", 13, "2CO",
              has_hebrew=False, cntr_book=47, sbl_code="2Cor", rp_code="2CO", ugnt_file="48-2CO.usfm"),
     BookSpec(52, "galatians", "52_Galatians", "Galatians", "06_Discipleship", "NT", 6, "GAL",
-             has_hebrew=False, cntr_book=48, sbl_code="Gal", rp_code="GA", ugnt_file="49-GAL.usfm"),
+             has_hebrew=False, cntr_book=48, sbl_code="Gal", rp_code="GAL", ugnt_file="49-GAL.usfm"),
     BookSpec(53, "ephesians", "53_Ephesians", "Ephesians", "06_Discipleship", "NT", 6, "EPH",
              has_hebrew=False, cntr_book=49, sbl_code="Eph", rp_code="EPH", ugnt_file="50-EPH.usfm"),
     BookSpec(54, "philippians", "54_Philippians", "Philippians", "06_Discipleship", "NT", 4, "PHP",
@@ -200,7 +302,7 @@ BOOKS: List[BookSpec] = [
     BookSpec(62, "hebrews", "62_Hebrews", "Hebrews", "06_Discipleship", "NT", 13, "HEB",
              has_hebrew=False, cntr_book=58, sbl_code="Heb", rp_code="HEB", ugnt_file="59-HEB.usfm"),
     BookSpec(63, "james", "63_James", "James", "06_Discipleship", "NT", 5, "JAS",
-             has_hebrew=False, cntr_book=59, sbl_code="Jas", rp_code="JAS", ugnt_file="60-JAS.usfm"),
+             has_hebrew=False, cntr_book=59, sbl_code="Jas", rp_code="JAM", ugnt_file="60-JAS.usfm"),
     BookSpec(64, "1-peter", "64_1_Peter", "1 Peter", "06_Discipleship", "NT", 5, "1PE",
              has_hebrew=False, cntr_book=60, sbl_code="1Pet", rp_code="1PE", ugnt_file="61-1PE.usfm"),
     BookSpec(65, "2-peter", "65_2_Peter", "2 Peter", "06_Discipleship", "NT", 3, "2PE",
@@ -216,7 +318,7 @@ BOOKS: List[BookSpec] = [
 
     # 07_Glory (70)
     BookSpec(70, "revelation", "70_Revelation", "Revelation", "07_Glory", "NT", 22, "REV",
-             has_hebrew=False, cntr_book=66, sbl_code="Rev", rp_code="RE", ugnt_file="67-REV.usfm"),
+             has_hebrew=False, cntr_book=66, sbl_code="Rev", rp_code="REV", ugnt_file="67-REV.usfm"),
 ]
 
 BOOKS_BY_SLUG: Dict[str, BookSpec] = {b.slug: b for b in BOOKS}

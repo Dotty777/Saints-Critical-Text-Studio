@@ -9,14 +9,18 @@ import sqlite3
 from typing import Any, Dict, Iterator, List, Optional
 
 from .catalog import (
+    DATA_DIR,
     GREEK_RESEARCH_ROOT,
     HEBREW_RESEARCH_ROOT,
     LATIN_RESEARCH_ROOT,
     LATIN_TRANSLATION_ROOT,
-    STUDIO_ROOT,
 )
 
-DB_PATH = STUDIO_ROOT / "data" / "studio.db"
+DB_PATH = DATA_DIR / "studio.db"
+
+# Bump when the built-in witness descriptions below change. On start-up, rows that no human has
+# overridden are refreshed to the new descriptions; overridden rows are left exactly as they are.
+SEED_VERSION = 3
 
 
 def utc_now() -> str:
@@ -99,6 +103,11 @@ def init_db() -> None:
                 UNIQUE(chapter_id, verse)
             );
 
+            CREATE TABLE IF NOT EXISTS meta (
+                key TEXT PRIMARY KEY,
+                value TEXT NOT NULL
+            );
+
             CREATE TABLE IF NOT EXISTS gatekeeper_log (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
                 created_at TEXT NOT NULL,
@@ -114,6 +123,11 @@ def init_db() -> None:
             );
             """
         )
+        verse_cols = {r["name"] for r in conn.execute("PRAGMA table_info(verses)")}
+        if "analysis_json" not in verse_cols:  # added with the Textual Analysis Brain
+            conn.execute("ALTER TABLE verses ADD COLUMN analysis_json TEXT NOT NULL DEFAULT '[]'")
+        if "needs_review" not in verse_cols:
+            conn.execute("ALTER TABLE verses ADD COLUMN needs_review INTEGER NOT NULL DEFAULT 0")
         seed_default_witnesses(conn)
 
 
@@ -134,12 +148,24 @@ def _seed_row(
     file_path: Path,
     summary: str,
     scores: Dict[str, Any],
+    refresh: bool = False,
 ) -> None:
     now = utc_now()
-    existing = conn.execute("SELECT id FROM witnesses WHERE id = ?", (wid,)).fetchone()
-    if existing:
-        return
+    existing = conn.execute("SELECT id, human_override FROM witnesses WHERE id = ?", (wid,)).fetchone()
     gk_json = json.dumps(scores, ensure_ascii=False)
+    if existing:
+        if refresh and not int(existing["human_override"]):
+            conn.execute(
+                """
+                UPDATE witnesses SET testament_scope = ?, siglum = ?, title = ?, tier = ?, status = ?,
+                    license = ?, date_range = ?, text_type = ?, weight = ?, parser_kind = ?, file_path = ?,
+                    gatekeeper_summary = ?, gatekeeper_json = ?, updated_at = ?
+                WHERE id = ?
+                """,
+                (scope, siglum, title, tier, status, license_str, date_range, text_type, weight,
+                 parser_kind, str(file_path), summary, gk_json, now, wid),
+            )
+        return
     conn.execute(
         """
         INSERT INTO witnesses (
@@ -205,10 +231,10 @@ def seed_default_witnesses(conn: sqlite3.Connection) -> None:
             "Public Domain / CC BY-SA 4.0",
             "4th–5th c. CE Uncials (ed. 1909–1930)",
             "Diplomatic Uncial (Codex Vaticanus B; Alexandrinus A in Gen 1:1–46:28a)",
-            0.94,
+            0.90,
             "swete_clean",
             GREEK_RESEARCH_ROOT / "01_Tier1_Modern_Critical_Open" / "OT_LXX_Swete_Clean" / "data",
-            "ADMITTED (Tier 1 Primary OT Anchor): Public-domain diplomatic uncial witness preserving Codex Vaticanus (B) and Codex Alexandrinus (A) where B has physical lacunae. Diplomatic uncial caps and itacisms (e.g., ἴδεν) are normalized during eclectic reconstruction and logged in apparatus.",
+            "ADMITTED (Tier 1, weighted just below First1KGreek): a converted copy of the First1KGreek Swete files, so the two count as one edition. Swete prints Codex Vaticanus (B), with Alexandrinus (A) where B is lost. Its conversion adds a few slips of its own (Τυρίου for Κυρίου, split words, stray psalm-title verses), so First1KGreek supplies the spelling. In Isaiah its file is Ottley's Codex A, so it is left out of Isaiah.",
             {"license_safe": 1.0, "independence": 0.96, "quality": 0.98, "confidence": 0.98},
         ),
         (
@@ -225,7 +251,7 @@ def seed_default_witnesses(conn: sqlite3.Connection) -> None:
             0.92,
             "first1k_tei",
             GREEK_RESEARCH_ROOT / "01_Tier1_Modern_Critical_Open" / "OT_LXX_First1KGreek_tlg0527" / "data" / "tlg0527",
-            "ADMITTED (Tier 1 XML Witness): Open-license EpiDoc TEI-XML transcription verifying Swete page/line milestones, marginal uncial transitions, and punctuation.",
+            "ADMITTED (Tier 1 XML Witness): Open-license EpiDoc TEI-XML of Swete's edition — the source from which Swete Clean is derived, so the two count as one edition and never double-vote.",
             {"license_safe": 0.98, "independence": 0.85, "quality": 0.97, "confidence": 0.96},
         ),
         (
@@ -495,16 +521,16 @@ def seed_default_witnesses(conn: sqlite3.Connection) -> None:
             "latin",
             "OT/NT",
             "Amiatinus (A)",
-            "Codex Amiatinus Digital TEI-XML (c. 700 CE Pandect)",
+            "Codex Amiatinus — Digital Latin Library TEI transcription (Genesis only)",
             2,
             "ADMITTED",
-            "Open Source / Public Domain MS",
+            "CC BY-SA 4.0 (Digital Latin Library transcription)",
             "c. 700 CE Northumbrian Hieronymian Pandect",
             "Early Hieronymian Vulgate (Pre-Sixto-Clementine)",
             0.97,
             "amiatinus_tei",
             LATIN_RESEARCH_ROOT / "latin-base" / "0011r-genesis.xml",
-            "ADMITTED (Tier 2 Premier Early Vulgate Pandect): Oldest surviving complete Latin Bible manuscript (c. 700 CE), recording both first-hand (#s) and corrector (#c) readings prior to medieval/Clementine expansions.",
+            "ADMITTED (Tier 2 Premier Early Vulgate Pandect): Oldest surviving complete Latin Bible manuscript (c. 700 CE); the local transcription covers Genesis only. In this file the source sigla #c, #r and #s name printed editions (Hetzenauer's Clementine 1906, the Rome Vulgate 1926–95, the Stuttgart Vulgate 2007), not scribal hands; the Studio reads the manuscript's own text (<lem>, <sic>/<orig>, scribal additions) and never substitutes an edition's reading or editor-supplied text.",
             {"license_safe": 0.99, "independence": 1.0, "quality": 0.98, "confidence": 0.99},
         ),
         (
@@ -529,7 +555,7 @@ def seed_default_witnesses(conn: sqlite3.Connection) -> None:
             "latin",
             "OT/NT",
             "Clem-Saints",
-            "Saints.Bible Audited Clementine Vulgate Repository",
+            "Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering)",
             1,
             "ADMITTED",
             "Public Domain",
@@ -538,10 +564,34 @@ def seed_default_witnesses(conn: sqlite3.Connection) -> None:
             0.86,
             "latin_saints_json",
             LATIN_TRANSLATION_ROOT,
-            "ADMITTED (Tier 1 Orthographic & Alignment Check): Audited Clementine Vulgate JSON files across all 70 books.",
+            "ADMITTED (Tier 1 numbering anchor): The Clementine Latin as shown on Saints.Bible, numbered like the site. Same edition as Clem1598-USFX, so the two vote once together; it defines Latin verse numbering and the USFX text is re-aligned to it by content.",
             {"license_safe": 1.0, "independence": 0.80, "quality": 0.98, "confidence": 0.97},
         ),
     ]
 
+    stored = conn.execute("SELECT value FROM meta WHERE key = 'seed_version'").fetchone()
+    stored_version = int(stored["value"]) if stored else 0
+    has_rows = conn.execute("SELECT COUNT(*) AS n FROM witnesses").fetchone()["n"] > 0
+    refresh = has_rows and stored_version < SEED_VERSION
     for row in seeds:
-        _seed_row(conn, *row)
+        _seed_row(conn, *row, refresh=refresh)
+    if refresh:
+        conn.execute(
+            """
+            INSERT INTO gatekeeper_log (
+                created_at, language, witness_title, file_path, decision,
+                tier_assigned, confidence, model_used, summary, details_json
+            ) VALUES (?, 'all', 'Built-in witness catalogue', '', 'CATALOGUE_REFRESH', 0, 1.0, 'Studio upgrade', ?, '{}')
+            """,
+            (
+                utc_now(),
+                f"Built-in witness descriptions refreshed to catalogue v{SEED_VERSION} "
+                "(Amiatinus source sigla corrected; Clementine/Saints Latin marked as one edition; "
+                "Swete Clean weighted 0.90, below First1KGreek, and left out of Isaiah). "
+                "Witnesses with a human override were left unchanged.",
+            ),
+        )
+    conn.execute(
+        "INSERT INTO meta (key, value) VALUES ('seed_version', ?) ON CONFLICT(key) DO UPDATE SET value = excluded.value",
+        (str(SEED_VERSION),),
+    )
