@@ -1,6 +1,6 @@
 # Proverbs 30 — Saints Greek Critical Text
 
-**Division:** `03_Wisdom` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T22:16:13Z`
+**Division:** `03_Wisdom` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:11:44Z`
 
 **Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
 
@@ -601,6 +601,204 @@
 - Swete (B/A/א): 29:27 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 31:27 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 33 verse(s) re-aligned by content (1←24:24, 2←24:25, 3←24:26, 4←24:27, 5←24:28, 6←24:29…)
+- LXX-Orthodox (Οʹ): 23:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:26 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:27 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:28 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:29 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:32 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:33 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:34 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 23:35 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:23 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:26 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:27 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:28 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:29 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:30 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:31 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:32 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 24:33 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:23 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:26 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:27 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 25:28 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:23 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:26 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:27 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 26:28 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:23 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:26 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:27 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:23 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:26 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:27 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:28 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:23 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:26 kept in its own chapter (stronger match to its own reference verse)
 
 ---
 
@@ -655,7 +853,7 @@
 
 ### Proverbs 30:2
 - **Apparatus:** `πάντων` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἁπάντων** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `ἀφρονέστατος` over `Ἀφρονέστατος` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
@@ -665,7 +863,7 @@
 
 ### Proverbs 30:4
 - **Apparatus:** `ἐκράτησεν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἐκράτησε πάντων** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `τίς` over `Τίς` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `γῆς,` over `γῆς;` (Sixtine/Brenton) — *Punctuation / spacing difference only*
@@ -700,7 +898,7 @@
 
 ### Proverbs 30:11
 - **Apparatus:** `τὴν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τὴς** Sixtine/Brenton *(inflection or spelling (same stem))*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `ἔκγονον` over `Ἔκγονον` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
@@ -725,10 +923,10 @@
 
 ### Proverbs 30:16
 - **Apparatus:** `ᾅδης` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἄδης** Sixtine/Brenton *(inflection or spelling (same stem))*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - **Apparatus:** `καὶ τάρταρος` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **om.** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `γυναικὸς` over `γυναικὸς,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `ὕδατος` over `ὕδατος,` (Sixtine/Brenton) — *Punctuation / spacing difference only*

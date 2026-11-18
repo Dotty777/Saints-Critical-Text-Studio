@@ -7,11 +7,12 @@
   "usfm_code": "2MA",
   "chapter": 8,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T19:13:13Z",
-  "versification": "Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content.",
+  "updated_at": "2026-11-18T03:11:08Z",
+  "versification": "Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62.",
   "versification_anchor": "Sixtine/Brenton",
   "orthographic_base": "Swete-Amicarelli",
   "versification_notes": [
+    "LXX-Orthodox (Οʹ): LXX-Orthodox is left out of 2 Maccabees: its file labelled 2MA (53-2MAgrclxx.usfm) is 4 Maccabees (title ΜΑΚΚΑΒΑΙΩΝ Δ, 18 chapters); the set has no 2 Maccabees.",
     "Swete-Amicarelli: verse 7:8 runs into its neighbour across the anchor's division between 7:8 and 7:9; re-divided there",
     "Swete-Amicarelli: 7:1 kept in its own chapter (stronger match to its own reference verse)",
     "Swete-Amicarelli: 7:2 kept in its own chapter (stronger match to its own reference verse)",
@@ -252,6 +253,7 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [],
   "verses": [
     {
       "id": 17933,
@@ -267,6 +269,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 3,
@@ -294,7 +297,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -339,7 +342,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -445,6 +448,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 4,
@@ -472,7 +476,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -517,7 +521,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -611,6 +615,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [],
       "disregarded": [
         {
@@ -656,6 +661,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 0,
@@ -683,7 +689,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -756,6 +762,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 2,
@@ -783,7 +790,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -828,7 +835,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -911,6 +918,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 3,
@@ -938,7 +946,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -983,7 +991,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1077,6 +1085,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 6,
@@ -1104,7 +1113,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1157,7 +1166,7 @@
             },
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1202,7 +1211,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1247,7 +1256,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1341,6 +1350,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [],
       "disregarded": [
         {
@@ -1397,6 +1407,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 10,
@@ -1424,7 +1435,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1469,7 +1480,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1514,7 +1525,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1559,7 +1570,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1604,7 +1615,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1649,7 +1660,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1744,6 +1755,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [],
       "disregarded": [
         {
@@ -1799,6 +1811,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 7,
@@ -1826,7 +1839,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1871,7 +1884,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1916,7 +1929,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2001,6 +2014,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 11,
@@ -2028,7 +2042,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2111,6 +2125,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 9,
@@ -2146,7 +2161,7 @@
             },
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2199,7 +2214,7 @@
             },
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2304,6 +2319,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [],
       "disregarded": [
         {
@@ -2370,6 +2386,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 14,
@@ -2397,7 +2414,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2485,6 +2502,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 8,
@@ -2512,7 +2530,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2557,7 +2575,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2600,7 +2618,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2645,7 +2663,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2742,6 +2760,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [],
       "disregarded": [
         {
@@ -2799,6 +2818,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 25,
@@ -2826,7 +2846,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2871,7 +2891,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2991,6 +3011,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 14,
@@ -3018,7 +3039,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3063,7 +3084,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3157,6 +3178,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 7,
@@ -3184,7 +3206,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3229,7 +3251,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3274,7 +3296,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3381,6 +3403,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 16,
@@ -3408,7 +3431,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3453,7 +3476,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3559,6 +3582,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 1,
@@ -3586,7 +3610,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3631,7 +3655,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3680,6 +3704,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 4,
@@ -3707,7 +3732,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3752,7 +3777,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3850,6 +3875,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 19,
@@ -3877,7 +3903,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3922,7 +3948,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3967,7 +3993,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4063,6 +4089,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 4,
@@ -4090,7 +4117,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4135,7 +4162,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4257,6 +4284,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 6,
@@ -4284,7 +4312,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4329,7 +4357,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4426,6 +4454,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 21,
@@ -4453,7 +4482,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4561,6 +4590,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 10,
@@ -4588,7 +4618,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4633,7 +4663,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4738,6 +4768,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [],
       "disregarded": [
         {
@@ -4804,6 +4835,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 1,
@@ -4831,7 +4863,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4876,7 +4908,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4921,7 +4953,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4966,7 +4998,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -5107,6 +5139,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [],
       "disregarded": [
         {
@@ -5162,6 +5195,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [],
       "disregarded": [
         {
@@ -5207,6 +5241,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 11,
@@ -5234,7 +5269,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -5279,7 +5314,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -5324,7 +5359,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -5407,6 +5442,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 5,
@@ -5434,7 +5470,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -5517,6 +5553,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 27,
@@ -5544,7 +5581,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -5616,6 +5653,7 @@
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [],
       "apparatus": [
         {
           "slot_index": 16,
@@ -5643,7 +5681,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -5688,7 +5726,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",

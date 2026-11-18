@@ -1,8 +1,8 @@
 # Ezra 02 — Saints Greek Critical Text
 
-**Division:** `02_Judgement` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T19:12:50Z`
+**Division:** `02_Judgement` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:10:40Z`
 
-**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
+**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -17,6 +17,13 @@
 | **1st1K-LXX** | First1KGreek Septuagint EpiDoc TEI-XML (tlg0527) | Tier 1 | `0.92` | CC BY-SA 4.0 | Diplomatic Uncial TEI-XML with Marginal Witness Sigla |
 | **Swete (B/A/א)** | Swete Septuagint Diplomatic Uncial Text (Cambridge 1909–1930) | Tier 1 | `0.90` | Public Domain / CC BY-SA 4.0 | Diplomatic Uncial (Codex Vaticanus B; Alexandrinus A in Gen 1:1–46:28a) |
 | **Sixtine/Brenton** | Sixtine-Vaticanus Septuagint (1587 / Brenton 1851 USFM) | Tier 2 | `0.84` | Public Domain | Sixtine Ecclesiastical & Vaticanus Printed Tradition |
+
+### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
+
+| Siglum | Witness Title | Tier | License | Text-Type |
+| :--- | :--- | :---: | :--- | :--- |
+| **LXX-Orthodox (Οʹ)** | Orthodox Ecclesiastical Septuagint (Η Παλαιά Διαθήκη κατά τους Εβδομήκοντα) | Tier 3 | Public Domain | Greek Orthodox Ecclesiastical / Majority Septuagint |
 
 ### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
 | Source | Status | Reason Excluded from Open Critical Text |
@@ -87,6 +94,29 @@
 - Swete (B/A/א): 3:12 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 3:13 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 1 verse(s) re-aligned by content (16←2:15)
+- LXX-Orthodox (Οʹ): 1:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 1:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 1:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 1:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 1:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 1:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 1:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 1:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 1:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 1:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 3:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 3:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 3:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 3:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 3:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 3:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 3:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 3:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 3:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 3:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 3:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 3:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 3:13 kept in its own chapter (stronger match to its own reference verse)
 
 ---
 
@@ -168,17 +198,17 @@
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
 ### Ezra 2:1
-- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **οἱ** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **οἱ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `ἐκ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἀπὸ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ἐκ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἀπὸ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `ἀποίκισεν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἀπῴκισε** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ἀποίκισεν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἀπῴκισε** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `ἐπέστρεψεν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἐπέστρεψαν** Sixtine/Brenton *(inflection or spelling (same stem))*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ἐπέστρεψεν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) **]** **ἐπέστρεψαν** Sixtine/Brenton *(inflection or spelling (same stem))*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `ἀποικίας` over `ἀποικίας,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `Ναβουχοδονοσὸρ` over `Ναβουχοδονόσορ` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
@@ -186,14 +216,14 @@
 - *Disregarded Surface Variant:* kept `Ἰούδα` over `Ἰουδὰ` (1st1K-LXX, Swete (B/A/א), Swete-Amicarelli) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### Ezra 2:2
-- **Apparatus:** `Νεέμιος Ἀραίας Ῥεελειά Μαραθχαῖος Βασφάμ Μαλσάρ Βατουσί` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Νεεμίας Σαραΐας Ῥεελίας Μαρδοχαῖος Βαλασὰν Μασφὰρ Βαγουαὶ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Νεέμιος Ἀραίας Ῥεελειά Μαραθχαῖος Βασφάμ Μαλσάρ Βατουσί` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Νεεμίας Σαραΐας Ῥεελίας Μαρδοχαῖος Βαλασὰν Μασφὰρ Βαγουαὶ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Βαλλειά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ῥεοὺμ Βαανά** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Βαλλειά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ῥεοὺμ Βαανά** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **λαοῦ** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **λαοῦ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `οἳ` over `Οἳ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ζοροβαβέλ,` over `Ζοροβάβελ,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
@@ -203,39 +233,42 @@
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Φαρές,` over `Φαρὲς,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἑβδομήκοντα δύο·` over `ἑβδομηκονταδύο.` (Sixtine/Brenton) — *Word division differs (same letters written as one word or two)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `ἑβδομήκοντα δύο· / ἑβδομηκονταδύο·` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Ezra 2:4
-- **Apparatus:** `καὶ υἱοὶ Ἀσάφ τετρακόσιοι ἑβδομήκοντα δύο` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Υἱοὶ Σαφατία τριακόσιοι ἑβδομηκονταδύο** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `καὶ υἱοὶ Ἀσάφ τετρακόσιοι ἑβδομήκοντα δύο` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Υἱοὶ Σαφατία τριακόσιοι ἑβδομηκονταδύο** Sixtine/Brenton ; **υἱοὶ Σαφατία τριακόσιοι ἑβδομηκονταπέντε·** LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 
 ### Ezra 2:5
-- **Apparatus:** `Ἠρά ἑπτακόσιοι ἑβδομήκοντα πέντε` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἄρες ἑπτακόσιοι ἑβδομηκονταπέντε** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἠρά ἑπτακόσιοι ἑβδομήκοντα πέντε` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἄρες ἑπτακόσιοι ἑβδομηκονταπέντε** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:6
-- **Apparatus:** `Φαλαβμωάβ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Φαὰθ Μωὰβ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Φαλαβμωάβ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Φαὰθ Μωὰβ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Ἰωβάβ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἰωὰβ** Sixtine/Brenton *(proper-name spelling)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἰωβάβ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἰωὰβ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ἰησοῦε` over `Ἰησουὲ` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `δέκα δύο·` over `δεκαδύο.` (Sixtine/Brenton) — *Word division differs (same letters written as one word or two)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `δέκα δύο· / δεκαδύο·` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Ezra 2:7
-- **Apparatus:** `Μαλάμ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Αἰλὰμ** Sixtine/Brenton *(proper-name spelling)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Μαλάμ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Αἰλὰμ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `πεντήκοντα τέσσαρες·` over `πεντηκοντατέσσαρες.` (Sixtine/Brenton) — *Word division differs (same letters written as one word or two)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `πεντήκοντα τέσσαρες· / πεντηκοντατέσσαρες·` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Ezra 2:8
-- **Apparatus:** `Ζαθουά ἐννακόσιοι τεσσεράκοντα πέντε` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ζατθουὰ ἐννακόσιοι τεσσαρακονταπέντε** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ζαθουά ἐννακόσιοι τεσσεράκοντα πέντε` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ζατθουὰ ἐννακόσιοι τεσσαρακονταπέντε** Sixtine/Brenton ; **Ζατθουὰ ἐνακόσιοι τεσσαρακονταπέντε·** LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
@@ -245,40 +278,40 @@
 - *Disregarded Surface Variant:* kept `ἑξήκοντα·` over `ἐξήκοντα·` (1st1K-LXX, Swete (B/A/א)) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### Ezra 2:10
-- **Apparatus:** `Βανού ἑξακόσιοι τεσσεράκοντα δύο` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βανουὶ ἑξακόσιοι τεσσαρακονταδύο** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Βανού ἑξακόσιοι τεσσεράκοντα δύο` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βανουὶ ἑξακόσιοι τεσσαρακονταδύο** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:11
-- **Apparatus:** `Βαβεί ἑξακόσιοι εἴκοσι τρεῖς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βαβαῒ ἑξακόσιοι εἰκοσιτρεῖς** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Βαβεί ἑξακόσιοι εἴκοσι τρεῖς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βαβαῒ ἑξακόσιοι εἰκοσιτρεῖς** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:12
-- **Apparatus:** `τρισχίλιοι διακόσιοι εἴκοσι δύο` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **χίλιοι διακόσιοι εἰκοσιδύο** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `τρισχίλιοι διακόσιοι εἴκοσι δύο` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **χίλιοι διακόσιοι εἰκοσιδύο** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ἀσγάδ,` over `Ἀσγὰδ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:13
-- **Apparatus:** `Ἀδωνικάν ἑξακόσιοι ἑξήκοντα ἕξ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀδωνικὰμ ἑξακόσιοι ἑξηκονταέξ** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἀδωνικάν ἑξακόσιοι ἑξήκοντα ἕξ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀδωνικὰμ ἑξακόσιοι ἑξηκονταέξ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `om.` over `υἱοὶ Βαογεί δισχίλιοι πεντήκοντα ἕξ` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 
 ### Ezra 2:14
-- **Apparatus:** `Βαογεὶ` Swete-Amicarelli **]** **Βαγουὲ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Βαογεὶ` Swete-Amicarelli **]** **Βαγουὲ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `πεντήκοντα` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **πεντηκονταέξ** Sixtine/Brenton *(inflection or spelling (same stem))*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `πεντήκοντα` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **πεντηκονταέξ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(inflection or spelling (same stem))*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `ἕξ` Swete-Amicarelli **]** **om.** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ἕξ` Swete-Amicarelli **]** **om.** Sixtine/Brenton LXX-Orthodox (Οʹ) *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Βαογεὶ` over `Ἀδίν` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the base copy is kept); not counted as a variant*
@@ -286,14 +319,14 @@
 - *Disregarded Surface Variant:* kept `ἕξ` over `τέσσαρες` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the base copy is kept); not counted as a variant*
 
 ### Ezra 2:15
-- **Apparatus:** `Ἀδίν τετρακόσιοι πεντήκοντα τέσσαρες` Swete-Amicarelli **]** **Ἀδδὶν τετρακόσιοι πεντηκοντατέσσαρες** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἀδίν τετρακόσιοι πεντήκοντα τέσσαρες` Swete-Amicarelli **]** **Ἀδδὶν τετρακόσιοι πεντηκοντατέσσαρες** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:16
-- **Apparatus:** `ἐνενήκοντα δύο` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἐννενηκονταοκτώ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ἐνενήκοντα δύο` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἐννενηκονταοκτώ** Sixtine/Brenton ; **ἐνενηκονταοκτώ·** LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ἑζεκίᾳ,` over `Ἐζεκίᾳ,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
@@ -302,28 +335,30 @@
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Βασού,` over `Βασσοῦ,` (Sixtine/Brenton) — *Single / double consonant spelling (Ἰωάνης / Ἰωάννης type)*
 - *Disregarded Surface Variant:* kept `εἴκοσι τρεῖς·` over `εἰκοσιτρεῖς.` (Sixtine/Brenton) — *Word division differs (same letters written as one word or two)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Βασού, / Βασσοῦ` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Single / double consonant spelling (Ἰωάνης / Ἰωάννης type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `εἴκοσι τρεῖς· / εἰκοσιτρεῖς·` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Ezra 2:18
-- **Apparatus:** `Οὐρά ἑκατὸν δέκα δύο` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἰωρὰ ἑκατὸν δεκαδύο** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Οὐρά ἑκατὸν δέκα δύο` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἰωρὰ ἑκατὸν δεκαδύο** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:19
-- **Apparatus:** `Ἁσέμ διακόσιοι εἴκοσι τρεῖς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀσοὺμ διακόσιοι εἰκοσιτρεῖς** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἁσέμ διακόσιοι εἴκοσι τρεῖς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀσοὺμ διακόσιοι εἰκοσιτρεῖς** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:20
-- **Apparatus:** `Ταβέρ ἐνενήκοντα πέντε` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Γαβὲρ ἐννενηκονταπέντε** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ταβέρ ἐνενήκοντα πέντε` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Γαβὲρ ἐννενηκονταπέντε** Sixtine/Brenton ; **Γαβὲρ ἐνενηκονταπέντε·** LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:21
-- **Apparatus:** `Βαρθαλέεμ ἑκατὸν εἴκοσι τρεῖς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βεθλαὲμ ἑκατὸν εἰκοσιτρεῖς** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Βαρθαλέεμ ἑκατὸν εἴκοσι τρεῖς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βεθλαὲμ ἑκατὸν εἰκοσιτρεῖς** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `om.` over `υἱοὶ Νετωφά πεντήκοντα ἕξ` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
@@ -332,47 +367,51 @@
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Νετωφά,` over `Νετωφὰ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `πεντήκοντα ἕξ·` over `πεντηκονταέξ.` (Sixtine/Brenton) — *Word division differs (same letters written as one word or two)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `πεντήκοντα ἕξ· / πεντηκονταέξ·` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Ezra 2:23
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ἀναθώθ,` over `Ἀναθὼθ,` (1st1K-LXX, Sixtine/Brenton, Swete (B/A/א)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `εἴκοσι ὀκτώ·` over `εἰκοσιοκτώ.` (Sixtine/Brenton) — *Word division differs (same letters written as one word or two)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `εἴκοσι ὀκτώ· / εἰκοσιοκτώ·` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Ezra 2:24
-- **Apparatus:** `Ἀσμώθ τεσσεράκοντα δύο` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀζμὼθ τεσσαρακοντατρεῖς** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἀσμώθ τεσσεράκοντα δύο` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀζμὼθ τεσσαρακοντατρεῖς** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:25
-- **Apparatus:** `Καριωθιαρόμ Καφειρὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Καριαθιαρὶμ Χαφιρὰ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Καριωθιαρόμ Καφειρὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Καριαθιαρὶμ Χαφιρὰ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `τεσσεράκοντα τρεῖς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τεσσαρακοντατρεῖς** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `τεσσεράκοντα τρεῖς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) **]** **τεσσαρακοντατρεῖς** Sixtine/Brenton *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Βηρώθ,` over `Βηρὼθ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:26
-- **Apparatus:** `Ἁρὰμ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τῆς Ῥαμὰ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἁρὰμ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τῆς Ῥαμὰ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Γάβαα,` over `Γαβαὰ,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `εἴκοσι εἷς·` over `εἰκοσιεῖς.` (Sixtine/Brenton) — *Word division differs (same letters written as one word or two)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `εἴκοσι εἷς· / εἰκοσιεῖς·` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Ezra 2:27
 - *Disregarded Surface Variant:* kept `ἄνδρες` over `Ἄνδρες` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Μαχμάς,` over `Μαχμὰς,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `εἴκοσι δύο·` over `εἵκοσι δύο·`, `εἰκοσιδύο.` (1st1K-LXX, Sixtine/Brenton, Swete (B/A/א)) — *Word division differs (same letters written as one word or two)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `εἴκοσι δύο· / εἰκοσιδύο·` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Ezra 2:28
-- **Apparatus:** `Γαιθὴλ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βαιθὴλ** Sixtine/Brenton *(proper-name spelling)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Γαιθὴλ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βαιθὴλ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `διακόσιοι εἴκοσι τρεῖς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τετρακόσιοι εἰκοσιτρεῖς** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `διακόσιοι εἴκοσι τρεῖς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τετρακόσιοι εἰκοσιτρεῖς** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `ἄνδρες` over `Ἄνδρες` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ἀιά,` over `Ἀϊὰ,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
@@ -381,239 +420,248 @@
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ναβού,` over `Ναβοῦ,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `πεντήκοντα δύο·` over `πεντηκονταδύο.` (Sixtine/Brenton) — *Word division differs (same letters written as one word or two)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `πεντήκοντα δύο· / πεντηκονταδύο·` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Ezra 2:30
-- **Apparatus:** `Μαγεβώς ἑκατὸν πεντήκοντα ἕξ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Μαγεβὶς ἑκατὸν πεντηκονταέξ** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Μαγεβώς ἑκατὸν πεντήκοντα ἕξ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Μαγεβὶς ἑκατὸν πεντηκονταέξ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:31
-- **Apparatus:** `δισχίλιοι διακόσιοι πεντήκοντα τέσσαρες` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **χίλιοι διακόσιοι πεντηκοντατέσσαρες** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `δισχίλιοι διακόσιοι πεντήκοντα τέσσαρες` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **χίλιοι διακόσιοι πεντηκοντατέσσαρες** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ἠλαμάρ,` over `Ἠλαμὰρ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:32
-- **Apparatus:** `Ἡράμ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἠλὰμ** Sixtine/Brenton *(proper-name spelling)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἡράμ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἠλὰμ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `εἴκοσι·` over `εἴκοσι.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `εἴκοσι· / εἴκοσιν·` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Ezra 2:33
-- **Apparatus:** `Λόδ Ἁρὼθ καὶ Ὠνών ἑξακόσιοι εἴκοσι πέντε` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Λοδαδὶ καὶ Ὠνὼ ἑπτακόσιοι εἰκοσιπέντε** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Λόδ Ἁρὼθ καὶ Ὠνών ἑξακόσιοι εἴκοσι πέντε` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Λοδαδὶ καὶ Ὠνὼ ἑπτακόσιοι εἰκοσιπέντε** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:34
-- **Apparatus:** `Ἰερειά τριακόσιοι τεσσεράκοντα πέντε` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἱεριχὼ τριακόσιοι τεσσαρακονταπέντε** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἰερειά τριακόσιοι τεσσεράκοντα πέντε` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἱεριχὼ τριακόσιοι τεσσαρακονταπέντε** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:35
-- **Apparatus:** `Σαανά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Σεναὰ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Σαανά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Σεναὰ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `τριάκοντα` over `τριαάκοντα` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 
 ### Ezra 2:36
-- **Apparatus:** `Ἰεουδὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἰεδουὰ** Sixtine/Brenton *(proper-name spelling)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἰεουδὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἰεδουὰ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
+- **Apparatus:** `ἐννακόσιοι ἑβδομήκοντα τρεῖς·` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **ἐνακόσιοι ἑβδομηκοντατρεῖς·** LXX-Orthodox (Οʹ)
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἑβδομήκοντα τρεῖς·` over `ἑβδομηκοντατρεῖς.` (Sixtine/Brenton) — *Word division differs (same letters written as one word or two)*
 
 ### Ezra 2:37
-- **Apparatus:** `α πεντήκοντα δύο` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **χίλιοι πεντηκονταδύο** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `α πεντήκοντα δύο` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **χίλιοι πεντηκονταδύο** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ἐμμήρ,` over `Ἐμμὴρ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:38
-- **Apparatus:** `α διακόσιοι τεσσεράκοντα ἑπτά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **χίλιοι διακόσιοι τεσσαρακονταεπτά** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `α διακόσιοι τεσσεράκοντα ἑπτά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **χίλιοι διακόσιοι τεσσαρακονταεπτά** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Φασσούρ,` over `Φασσοὺρ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:40
-- **Apparatus:** `Ἰησοῦε` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἰησοῦ** Sixtine/Brenton *(proper-name spelling)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἰησοῦε` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἰησοῦ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Σοδουιά ἑβδομήκοντα τέσσαρες` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ὠδουΐα ἑβδομηκοντατέσσαρες** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Σοδουιά ἑβδομήκοντα τέσσαρες` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ὠδουΐα ἑβδομηκοντατέσσαρες** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Λευεῖται·` over `Λευῖται` (Sixtine/Brenton) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Λευεῖται· / Λευῖται` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### Ezra 2:41
-- **Apparatus:** `τεσσεράκοντα ὀκτώ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **εἰκοσιοκτώ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἀσάφ,` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **Ἀνασὰφ** LXX-Orthodox (Οʹ)
+- **Apparatus:** `τεσσεράκοντα ὀκτώ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **εἰκοσιοκτώ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `οἱ` over `Οἱ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ᾄδοντες` over `ἄδοντες` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 - *Disregarded Surface Variant:* kept `Ἀσάφ,` over `Ἀσὰφ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:42
-- **Apparatus:** `πυλῶν υἱοὶ Σαλούμ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **πυλωρῶν υἱοὶ Σελλοὺμ** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `πυλῶν υἱοὶ Σαλούμ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **πυλωρῶν υἱοὶ Σελλοὺμ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Ἀκούμ υἱοὶ Ἁτητά υἱοὶ Ἀβαού` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀκοὺβ υἱοὶ Ἀτιτὰ υἱοὶ Σωβαῒ** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἀκούμ υἱοὶ Ἁτητά υἱοὶ Ἀβαού` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀκοὺβ υἱοὶ Ἀτιτὰ υἱοὶ Σωβαῒ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ἀτήρ,` over `Ἀτὴρ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Τελμών,` over `Τελμὼν,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `τριάκοντα ἐννέα.` over `τριακονταεννέα.` (Sixtine/Brenton) — *Word division differs (same letters written as one word or two)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `τριάκοντα ἐννέα. / τριακονταεννέα·` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Ezra 2:43
-- **Apparatus:** `Ἁσουφέ υἱοὶ Ταβώθ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀσουφὰ υἱοὶ Ταβαὼθ** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἁσουφέ υἱοὶ Ταβώθ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀσουφὰ υἱοὶ Ταβαὼθ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `οἱ` over `Οἱ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ναθεινίμ·` over `Ναθινὶμ,` (Sixtine/Brenton) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
 - *Disregarded Surface Variant:* kept `Σουθιά,` over `Σουθία,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Ναθεινίμ· / Ναθινίμ,` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### Ezra 2:44
-- **Apparatus:** `Σωήλ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Σιαὰ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Σωήλ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Σιαὰ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Καδής,` over `Κάδης,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `Φαδών,` over `Φαδὼν,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:45
-- **Apparatus:** `Ἀκαβώθ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀκοὺβ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἀκαβώθ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀκοὺβ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Λαβανώ,` over `Λαβάνώ,`, `Λαβανὼ,` (1st1K-LXX, Sixtine/Brenton, Swete (B/A/א)) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `Ἁγαβά,` over `Ἀγαβὰ,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### Ezra 2:46
-- **Apparatus:** `Σαμαάν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Σελαμὶ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Σαμαάν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Σελαμὶ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Ἁγάβ,` over `Ἀγὰβ,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `Ἁνάν,` over `Ἀνὰν,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### Ezra 2:47
-- **Apparatus:** `Κεδέδ υἱοὶ Γάελ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Γεδδὴλ υἱοὶ Γαὰρ** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Κεδέδ υἱοὶ Γάελ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Γεδδὴλ υἱοὶ Γαὰρ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Ῥεήλ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ῥαϊὰ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ῥεήλ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ῥαϊὰ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `υρὶ` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 
 ### Ezra 2:48
-- **Apparatus:** `Νεχωδά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Νεκωδὰ** Sixtine/Brenton *(proper-name spelling)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Νεχωδά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Νεκωδὰ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Ῥασών,` over `Ῥασὼν,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Γαζέμ,` over `Γαζὲμ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:49
-- **Apparatus:** `Οὐσά υἱοὶ Φισόν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀζὼ υἱοὶ Φασὴ** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Οὐσά υἱοὶ Φισόν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀζὼ υἱοὶ Φασὴ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Βασεί,` over `Βασὶ,` (Sixtine/Brenton) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Βασεί, / Βασί,` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### Ezra 2:50
-- **Apparatus:** `Μανωεμείν υἱοὶ Ναφεισών` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Μοουνὶμ υἱοὶ Νεφουσὶμ** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Μανωεμείν υἱοὶ Ναφεισών` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Μοουνὶμ υἱοὶ Νεφουσὶμ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Ἀσενά,` over `Ἀσενὰ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:51
-- **Apparatus:** `Βακκούκ υἱοὶ Ἁφεικά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βακβοὺκ υἱοὶ Ἀκουφὰ** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Βακκούκ υἱοὶ Ἁφεικά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βακβοὺκ υἱοὶ Ἀκουφὰ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Ἁρούρ,` over `Ἀροὺρ,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### Ezra 2:52
-- **Apparatus:** `Βασαδῶε` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βασαλὼθ** Sixtine/Brenton *(proper-name spelling)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Βασαδῶε` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βασαλὼθ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Ἁρησά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀρσὰ** Sixtine/Brenton *(proper-name spelling)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἁρησά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀρσὰ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Μαουδά,` over `Μαουδὰ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:53
-- **Apparatus:** `Βαρκούς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βαρκὸς υἱοὶ Σισάρα** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Βαρκούς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βαρκὸς υἱοὶ Σισάρα** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Θέμα,` over `Θεμὰ,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### Ezra 2:54
-- **Apparatus:** `Νασούς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Νασθιὲ** Sixtine/Brenton *(inflection or spelling (same stem))*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Νασούς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Νασθιὲ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(inflection or spelling (same stem))*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Ἁτουφά,` over `Ἀτουφά·` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### Ezra 2:55
-- **Apparatus:** `Ἀβδησέλ` Swete-Amicarelli **]** **δούλων Σαλωμὼν** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἀβδησέλ` Swete-Amicarelli **]** **δούλων Σαλωμὼν** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Σατεί υἱοὶ Ἁσεφῆραθ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Σωταῒ υἱοὶ Σεφηρὰ** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Σατεί υἱοὶ Ἁσεφῆραθ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Σωταῒ υἱοὶ Σεφηρὰ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ἀβδησέλ` over `Ἀβδησει` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the base copy is kept); not counted as a variant*
 - *Disregarded Surface Variant:* kept `Φαδουρά,` over `Φαδουρὰ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:56
-- **Apparatus:** `Γεδηά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Γεδὴλ** Sixtine/Brenton *(proper-name spelling)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Γεδηά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Γεδὴλ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `θἱοὶ` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 - *Disregarded Surface Variant:* kept `Ἰεηλά,` over `Ἰεηλὰ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Δαρκών,` over `Δαρκὼν,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:57
-- **Apparatus:** `Ἁτειά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀτὶλ** Sixtine/Brenton *(proper-name spelling)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἁτειά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀτὶλ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Φασράθ` Swete-Amicarelli **]** **Φαχερὰθ** Sixtine/Brenton *(proper-name spelling)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Φασράθ` Swete-Amicarelli **]** **Φαχερὰθ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Ἁσεβωείν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀσεβωεὶμ** Sixtine/Brenton *(proper-name spelling)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἁσεβωείν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀσεβωεὶμ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Σαφατειά,` over `Σαφατία,` (Sixtine/Brenton) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
 - *Disregarded Surface Variant:* kept `Φασράθ` over `om.` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (a gap in one copy where the other copies and another edition have the words); not counted as a variant*
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `om.` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 - *Disregarded Surface Variant:* kept `Ἠμεί` over `Τμεί` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Σαφατειά, / Σαφατία,` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### Ezra 2:58
-- **Apparatus:** `Ναθεινὶν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ναθανὶμ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ναθεινὶν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ναθανὶμ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Ἀσεδησελμὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀβδησελμὰ** Sixtine/Brenton *(proper-name spelling)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἀσεδησελμὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀβδησελμὰ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `τοβ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τριακόσιοι ἐννενηκονταδύο** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `τοβ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τριακόσιοι ἐννενηκονταδύο** Sixtine/Brenton ; **τριακόσιοι ἐνενηκονταδύο.** LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `πάντες` over `Πάντες` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:59
-- **Apparatus:** `Θερμέλεθ Θααρησά Χαρούς` Swete-Amicarelli **]** **Θελμελὲχ Θελαρησὰ Χεροὺβ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Θερμέλεθ Θααρησά Χαρούς` Swete-Amicarelli **]** **Θελμελὲχ Θελαρησὰ Χεροὺβ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Ἐμήρ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἐμμὴρ** Sixtine/Brenton *(proper-name spelling)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἐμήρ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἐμμὴρ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `ἠδυνάσθησαν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἐδυνάσθησαν τοῦ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ἠδυνάσθησαν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἐδυνάσθησαν τοῦ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `ἐν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἐξ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ἐν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἐξ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Θερμέλεθ Θααρησά Χαρούς` over `ἡερμέλεθ ααρησά Καρούς` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the base copy is kept); not counted as a variant*
@@ -623,27 +671,28 @@
 - *Disregarded Surface Variant:* kept `εἰσίν·` over `εἰσιν·` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### Ezra 2:60
-- **Apparatus:** `Λαχεά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Δαλαΐα** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Λαχεά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Δαλαΐα** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Τωβειά` Swete-Amicarelli **]** **Τωβίου** Sixtine/Brenton *(inflection or spelling (same stem))*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Τωβειά` Swete-Amicarelli **]** **Τωβίου** Sixtine/Brenton LXX-Orthodox (Οʹ) *(inflection or spelling (same stem))*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `Υἱοὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Βουά,` over `Βουὰ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Τωβειά` over `Γωβειά` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the base copy is kept); not counted as a variant*
 - *Disregarded Surface Variant:* kept `Νεκωδά` over `Nεκωδά` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 - *Disregarded Surface Variant:* kept `πεντήκοντα δύο.` over `πεντηκονταδύο.` (Sixtine/Brenton) — *Word division differs (same letters written as one word or two)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `πεντήκοντα δύο. / πεντηκονταδύο·` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Ezra 2:61
-- **Apparatus:** `Ζαρβελθεί` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βερζελλαῒ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ζαρβελθεί` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βερζελλαῒ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τῶν** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τῶν** Sixtine/Brenton LXX-Orthodox (Οʹ) *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `ἐν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἐπὶ τῷ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ἐν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἐπὶ τῷ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `υἱοὶ` over `υἰρὶ` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
@@ -654,48 +703,52 @@
 - *Disregarded Surface Variant:* kept `Γαλααδείτου` over `Γαλααδίτου` (Sixtine/Brenton) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
 - *Disregarded Surface Variant:* kept `γυναῖκα` over `γυναῖκα,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `αὐτῶν·` over `αὐτῶν.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Ἁκούς, / Ἀκκούς,` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Single / double consonant spelling (Ἰωάνης / Ἰωάννης type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Βερζελλαεὶ / Βερζελλαΐ`, `Γαλααδείτου / Γαλααδίτου` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### Ezra 2:62
 - *Disregarded Surface Variant:* kept `οὗτοι` over `οὖτοι`, `Οὗτοι` (1st1K-LXX, Sixtine/Brenton, Swete (B/A/א)) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `μεθωεσείμ,` over `μεθωεσὶμ,` (Sixtine/Brenton) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `μεθωεσείμ, / μεθωεσίμ,` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### Ezra 2:63
-- **Apparatus:** `Ἁθερσαὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἀθερσασθὰ** Sixtine/Brenton *(inflection or spelling (same stem))*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Ἁθερσαὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἀθερσασθὰ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(inflection or spelling (same stem))*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἁγίων` over `ἁγίων,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `φωτίζουσιν` over `φωτίζουσι` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `φωτίζουσιν / φωτίζουσι` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Ezra 2:64
-- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ὁμοῦ** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ὁμοῦ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Πᾶσα` over `Μᾶσα` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 - *Disregarded Surface Variant:* kept `ἑξήκοντα,` over `ἐξήκοντα,` (1st1K-LXX, Swete (B/A/א)) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### Ezra 2:65
-- **Apparatus:** `παιδισκῶν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **καὶ παιδισκῶν αὐτῶν** Sixtine/Brenton *(partial substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `παιδισκῶν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **καὶ παιδισκῶν αὐτῶν** Sixtine/Brenton ; **παιδισκῶν αὐτῶν,** LXX-Orthodox (Οʹ) *(partial substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `τριάκοντα τέσσαρες` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τριακονταεπτά** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `τριάκοντα τέσσαρες` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τριακονταεπτά** Sixtine/Brenton ; **τριακοντεπτά·** LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `ᾠδαὶ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ᾄδουσαι** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ᾠδαὶ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ᾄδουσαι** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `οὗτοι` over `οὖτοι` (1st1K-LXX, Swete (B/A/א)) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `ᾄδοντες` over `ἄδοντες` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 
 ### Ezra 2:66
-- **Apparatus:** `τριάκοντα καὶ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τριακονταέξ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `τριάκοντα καὶ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τριακονταέξ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `τεσσεράκοντα` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τεσσαρακονταπέντε** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `τεσσεράκοντα` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τεσσαρακονταπέντε** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `πέντε` Swete-Amicarelli **]** **om.** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `πέντε` Swete-Amicarelli **]** **om.** Sixtine/Brenton LXX-Orthodox (Οʹ) *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `ἵπποι` over `ἵπτ ποι` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 - *Disregarded Surface Variant:* kept `αὐτῶν` over `αὐτῶν,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
@@ -703,36 +756,37 @@
 - *Disregarded Surface Variant:* kept `πέντε` over `πέντη` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the base copy is kept); not counted as a variant*
 
 ### Ezra 2:67
-- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἑξακισχίλιοι** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἑξακισχίλιοι** Sixtine/Brenton LXX-Orthodox (Οʹ) *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `κάμηλοι` over `κά. μηλοι`, `Κάμηλοι` (1st1K-LXX, Sixtine/Brenton, Swete (B/A/א)) — *Word division differs (same letters written as one word or two)*
 - *Disregarded Surface Variant:* kept `αὐτῶν` over `αὐτῶν,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `τριάκοντα πέντε·` over `τριακονταπέντε·` (Sixtine/Brenton) — *Word division differs (same letters written as one word or two)*
 - *Disregarded Surface Variant:* kept `αὐτῶν` over `αὐτῶν,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `εἴκοσι.` over `εἶκοσι.` (1st1K-LXX, Swete (B/A/א)) — *Accent or breathing differs between accented editions (editorial interpretation)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `τριάκοντα πέντε· / τριακονταπέντε,` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Ezra 2:68
-- **Apparatus:** `ἐλθεῖν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **εἰσελθεῖν** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ἐλθεῖν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **εἰσελθεῖν** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Ἰερουσαλὴμ` over `Ἱερουσαλὴμ,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `θεοῦ` over `Θεοῦ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Ezra 2:69
-- **Apparatus:** `μναῖ πεντακισχίλιαι` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **μνὰς πεντακισχιλίας** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `μναῖ πεντακισχίλιαι` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **μνὰς πεντακισχιλίας** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `καθαρόν·` over `καθαρὸν` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `μναῖ` over `μναὶ` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `κοθωνοὶ` over `κόθωνοι` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### Ezra 2:70
-- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **οἱ** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **οἱ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Θανιεὶμ` Swete-Amicarelli **]** **Ναθινὶμ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `Θανιεὶμ` Swete-Amicarelli **]** **Ναθινὶμ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἱερεῖς` over `ἱερεῖς,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
@@ -741,6 +795,7 @@
 - *Disregarded Surface Variant:* kept `ᾄδοντες` over `ἄδοντες` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 - *Disregarded Surface Variant:* kept `πυλωροὶ` over `πυλωροὶ,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `Θανιεὶμ` over `ανιεὶμ` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the base copy is kept); not counted as a variant*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Λευεῖται / Λευῖται` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ---
 
@@ -752,6 +807,7 @@
   - `1st1K-LXX`: Καὶ οὗτοι υἱοὶ τῆς χώρας οἱ ἀναβαίνοντες ἐκ τῆς αἰχμαλωσίας τῆς ἀποικίας ἧς ἀποίκισεν Ναβουχοδονοσὸρ βασιλεὺς Βαβυλῶνος εἰς Βαβυλῶνα, καὶ ἐπέστρεψεν εἰς Ἰερουσαλὴμ καὶ Ἰουδὰ ἀνὴρ εἰς πόλιν αὐτοῦ·
   - `Swete (B/A/א)`: Καὶ οὗτοι υἱοὶ τῆς χώρας οἱ ἀναβαίνοντες ἐκ τῆς αἰχμαλωσίας τῆς ἀποικίας ἧς ἀποίκισεν Ναβουχοδονοσὸρ βασιλεὺς Βαβυλῶνος εἰς Βαβυλῶνα, καὶ ἐπέστρεψεν εἰς Ἰερουσαλὴμ καὶ Ἰουδὰ ἀνὴρ εἰς πόλιν αὐτοῦ·
   - `Sixtine/Brenton`: Καὶ οὗτοι οἱ υἱοὶ τῆς χώρας οἱ ἀναβαίνοντες ἀπὸ τῆς αἰχμαλωσίας τῆς ἀποικίας, ἧς ἀπῴκισε Ναβουχοδονόσορ βασιλεὺς Βαβυλῶνος εἰς Βαβυλῶνα, καὶ ἐπέστρεψαν εἰς Ἱερουσαλὴμ καὶ Ἰούδα ἀνὴρ εἰς πόλιν αὐτοῦ·
+  - `LXX-Orthodox (Οʹ)`: ΚΑΙ οὗτοι οἱ υἱοὶ τῆς χώρας οἱ ἀναβαίνοντες ἀπὸ τῆς αἰχμαλωσίας τῆς ἀποικίας, ἧς ἀπῴκισε Ναβουχοδονόσορ βασιλεὺς Βαβυλῶνος εἰς Βαβυλῶνα, καὶ ἐπέστρεψεν εἰς Ἱερουσαλὴμ καὶ Ἰούδα ἀνὴρ εἰς πόλιν αὐτοῦ,
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over οἱ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'ἐκ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἀπὸ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'ἀποίκισεν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἀπῴκισε (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'ἐπέστρεψεν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἐπέστρεψαν (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 8% = product of 4 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -761,6 +817,7 @@
   - `1st1K-LXX`: οἳ ἦλθον μετὰ Ζοροβαβέλ, Ἰησοῦς, Νεέμιος, Ἀραίας. Ῥεελειά, Μαραθχαῖος, Βασφάμ, Μαλσάρ, Βατουσί, Βαλλειά. ἀνδρῶν ἀριθμὸς Ἰσραήλ·
   - `Swete (B/A/א)`: οἳ ἦλθον μετὰ Ζοροβαβέλ, Ἰησοῦς, Νεέμιος, Ἀραίας. Ῥεελειά, Μαραθχαῖος, Βασφάμ, Μαλσάρ, Βατουσί, Βαλλειά. ἀνδρῶν ἀριθμὸς Ἰσραήλ·
   - `Sixtine/Brenton`: Οἳ ἦλθον μετὰ Ζοροβάβελ, Ἰησοῦς, Νεεμίας, Σαραΐας, Ῥεελίας, Μαρδοχαῖος, Βαλασὰν, Μασφὰρ, Βαγουαὶ, Ῥεοὺμ, Βαανά· ἀνδρῶν ἀριθμὸς λαοῦ Ἰσραήλ.
+  - `LXX-Orthodox (Οʹ)`: οἳ ἦλθον μετὰ Ζοροβάβελ· Ἰησοῦς, Νεεμίας, Σαραΐας, Ρεελίας, Μαρδοχαῖος, Βαλασάν, Μασφάρ, Βαγουαί, Ρεούμ, Βαανά, ἀνδρῶν ἀριθμὸς λαοῦ Ἰσραήλ·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Νεέμιος Ἀραίας Ῥεελειά Μαραθχαῖος Βασφάμ Μαλσάρ Βατουσί' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Νεεμίας Σαραΐας Ῥεελίας Μαρδοχαῖος Βαλασὰν Μασφὰρ Βαγουαὶ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Βαλλειά' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ῥεοὺμ Βαανά (Sixtine/Brenton). [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over λαοῦ (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 15% = product of 3 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -770,6 +827,7 @@
   - `1st1K-LXX`: υἱοὶ Φαρές, δισχίλιοι ἑκατὸν ἑβδομήκοντα δύο.
   - `Swete (B/A/א)`: υἱοὶ Φαρές, δισχίλιοι ἑκατὸν ἑβδομήκοντα δύο.
   - `Sixtine/Brenton`: Υἱοὶ Φαρὲς, δισχίλιοι ἑκατὸν ἑβδομηκονταδύο.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Φαρὲς δισχίλιοι ἑκατὸν ἑβδομηκονταδύο·
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Word division differs (same letters written as one word or two)).
 
 ### Verse 4 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -778,6 +836,7 @@
   - `1st1K-LXX`: καὶ υἱοὶ Ἀσάφ, τετρακόσιοι ἑβδομήκοντα δύο·
   - `Swete (B/A/א)`: καὶ υἱοὶ Ἀσάφ, τετρακόσιοι ἑβδομήκοντα δύο·
   - `Sixtine/Brenton`: Υἱοὶ Σαφατία, τριακόσιοι ἑβδομηκονταδύο.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Σαφατία τριακόσιοι ἑβδομηκονταπέντε·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'καὶ υἱοὶ Ἀσάφ τετρακόσιοι ἑβδομήκοντα δύο' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Υἱοὶ Σαφατία τριακόσιοι ἑβδομηκονταδύο (Sixtine/Brenton).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -787,6 +846,7 @@
   - `1st1K-LXX`: υἱοὶ Ἠρά, ἑπτακόσιοι ἑβδομήκοντα πέντε·
   - `Swete (B/A/א)`: υἱοὶ Ἠρά, ἑπτακόσιοι ἑβδομήκοντα πέντε·
   - `Sixtine/Brenton`: Υἱοὶ Ἄρες, ἑπτακόσιοι ἑβδομηκονταπέντε.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἄρες ἑπτακόσιοι ἑβδομηκονταπέντε·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Ἠρά ἑπτακόσιοι ἑβδομήκοντα πέντε' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἄρες ἑπτακόσιοι ἑβδομηκονταπέντε (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -796,6 +856,7 @@
   - `1st1K-LXX`: υἱοὶ Φαλαβμωάβ, τοῖς υἱοῖς Ἰησοῦε Ἰωβάβ, δισχίλιοι ὀκτακόσιοι δέκα δύο·
   - `Swete (B/A/א)`: υἱοὶ Φαλαβμωάβ, τοῖς υἱοῖς Ἰησοῦε Ἰωβάβ, δισχίλιοι ὀκτακόσιοι δέκα δύο·
   - `Sixtine/Brenton`: Υἱοὶ Φαὰθ Μωὰβ τοῖς υἱοῖς Ἰησουὲ Ἰωὰβ, δισχίλιοι ὀκτακόσιοι δεκαδύο.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Φαὰθ Μωὰβ τοῖς υἱοῖς Ἰησουὲ Ἰωὰβ δισχίλιοι ὀκτακόσιοι δεκαδύο·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Φαλαβμωάβ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Φαὰθ Μωὰβ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Ἰωβάβ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἰωὰβ (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -805,6 +866,7 @@
   - `1st1K-LXX`: υἱοὶ Μαλάμ, χίλιοι διακόσιοι πεντήκοντα τέσσαρες·
   - `Swete (B/A/א)`: υἱοὶ Μαλάμ, χίλιοι διακόσιοι πεντήκοντα τέσσαρες·
   - `Sixtine/Brenton`: Υἱοὶ Αἰλὰμ, χίλιοι διακόσιοι πεντηκοντατέσσαρες.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Αἰλὰμ χίλιοι διακόσιοι πεντηκοντατέσσαρες·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Μαλάμ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Αἰλὰμ (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -814,6 +876,7 @@
   - `1st1K-LXX`: υἱοὶ Ζαθουά, ἐννακόσιοι τεσσεράκοντα πέντε·
   - `Swete (B/A/א)`: υἱοὶ Ζαθουά, ἐννακόσιοι τεσσεράκοντα πέντε·
   - `Sixtine/Brenton`: Υἱοὶ Ζατθουὰ, ἐννακόσιοι τεσσαρακονταπέντε.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ζατθουὰ ἐνακόσιοι τεσσαρακονταπέντε·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Ζαθουά ἐννακόσιοι τεσσεράκοντα πέντε' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ζατθουὰ ἐννακόσιοι τεσσαρακονταπέντε (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -823,6 +886,7 @@
   - `1st1K-LXX`: υἱοὶ Ζακχού, ἑπτακόσιοι ἐξήκοντα·
   - `Swete (B/A/א)`: υἱοὶ Ζακχού, ἑπτακόσιοι ἐξήκοντα·
   - `Sixtine/Brenton`: Υἱοὶ Ζακχοὺ, ἑπτακόσιοι ἑξήκοντα.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ζακχοὺ ἑπτακόσιοι ἑξήκοντα·
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention).
 
 ### Verse 10 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -831,6 +895,7 @@
   - `1st1K-LXX`: υἱοὶ Βανού, ἑξακόσιοι τεσσεράκοντα δύο·
   - `Swete (B/A/א)`: υἱοὶ Βανού, ἑξακόσιοι τεσσεράκοντα δύο·
   - `Sixtine/Brenton`: Υἱοὶ Βανουὶ, ἑξακόσιοι τεσσαρακονταδύο.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Βανουὶ ἑξακόσιοι τεσσαρακονταδύο·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Βανού ἑξακόσιοι τεσσεράκοντα δύο' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βανουὶ ἑξακόσιοι τεσσαρακονταδύο (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -840,6 +905,7 @@
   - `1st1K-LXX`: υἱοὶ Βαβεί, ἑξακόσιοι εἴκοσι τρεῖς·
   - `Swete (B/A/א)`: υἱοὶ Βαβεί, ἑξακόσιοι εἴκοσι τρεῖς·
   - `Sixtine/Brenton`: Υἱοὶ Βαβαῒ, ἑξακόσιοι εἰκοσιτρεῖς.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Βαβαΐ ἑξακόσιοι εἰκοσιτρεῖς·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Βαβεί ἑξακόσιοι εἴκοσι τρεῖς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βαβαῒ ἑξακόσιοι εἰκοσιτρεῖς (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -849,6 +915,7 @@
   - `1st1K-LXX`: υἱοὶ Ἀσγάδ, τρισχίλιοι διακόσιοι εἴκοσι δύο·
   - `Swete (B/A/א)`: υἱοὶ Ἀσγάδ, τρισχίλιοι διακόσιοι εἴκοσι δύο·
   - `Sixtine/Brenton`: Υἱοὶ Ἀσγὰδ, χίλιοι διακόσιοι εἰκοσιδύο.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἀσγὰδ χίλιοι διακόσιοι εἰκοσιδύο·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'τρισχίλιοι διακόσιοι εἴκοσι δύο' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over χίλιοι διακόσιοι εἰκοσιδύο (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -858,6 +925,7 @@
   - `1st1K-LXX`: υἱοὶ Ἀδωνικάν, ἑξακόσιοι ἐξήκοντα ἕξ· υἱοὶ Βαογεί, δισχίλιοι πεντήκοντα ἕξ·
   - `Swete (B/A/א)`: υἱοὶ Ἀδωνικάν, ἑξακόσιοι ἐξήκοντα ἕξ· υἱοὶ Βαογεί, δισχίλιοι πεντήκοντα ἕξ·
   - `Sixtine/Brenton`: Υἱοὶ Ἀδωνικὰμ, ἑξακόσιοι ἑξηκονταέξ.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἀδωνικὰμ ἑξακόσιοι ἑξηκονταέξ·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Ἀδωνικάν ἑξακόσιοι ἑξήκοντα ἕξ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἀδωνικὰμ ἑξακόσιοι ἑξηκονταέξ (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -867,6 +935,7 @@
   - `1st1K-LXX`: υἱοὶ Ἀδίν, τετρακόσιοι πεντήκοντα τέσσαρες·
   - `Swete (B/A/א)`: υἱοὶ Ἀδίν, τετρακόσιοι πεντήκοντα τέσσαρες·
   - `Sixtine/Brenton`: Υἱοὶ Βαγουὲ, δισχίλιοι πεντηκονταέξ.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Βαγουὲ δισχίλιοι πεντηκονταέξ·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Βαογεὶ' [Swete-Amicarelli] (weight 0.93, confidence 53%) over Βαγουὲ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'πεντήκοντα' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over πεντηκονταέξ (Sixtine/Brenton). [Omission in some witnesses] Adopted 'ἕξ' [Swete-Amicarelli] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 15% = product of 3 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure). 2 unit(s) are one witness against one, where any choice is weakly supported.
 
@@ -874,6 +943,7 @@
 - **Critical Text:** υἱοὶ Ἀδίν, τετρακόσιοι πεντήκοντα τέσσαρες·
   - `Swete-Amicarelli`: υἱοὶ Ἀδίν, τετρακόσιοι πεντήκοντα τέσσαρες·
   - `Sixtine/Brenton`: Υἱοὶ Ἀδδὶν, τετρακόσιοι πεντηκοντατέσσαρες.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἀδδὶν τετρακόσιοι πεντηκοντατέσσαρες·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Ἀδίν τετρακόσιοι πεντήκοντα τέσσαρες' [Swete-Amicarelli] (weight 0.93, confidence 53%) over Ἀδδὶν τετρακόσιοι πεντηκοντατέσσαρες (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure). 1 unit(s) are one witness against one, where any choice is weakly supported.
 
@@ -883,6 +953,7 @@
   - `1st1K-LXX` *(numbered 2:15 in this witness)*: υἱοὶ Ἀτὴρ τῷ Ἑζεκίᾳ, ἐνενήκοντα δύο·
   - `Swete (B/A/א)` *(numbered 2:15 in this witness)*: υἱοὶ Ἀτὴρ τῷ Ἑζεκίᾳ, ἐνενήκοντα δύο·
   - `Sixtine/Brenton`: Υἱοὶ Ἀτὴρ τῷ Ἐζεκίᾳ, ἐννενηκονταοκτώ.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἀτὴρ τῷ Ἐζεκίᾳ ἐνενηκονταοκτώ·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'ἐνενήκοντα δύο' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἐννενηκονταοκτώ (Sixtine/Brenton). Versification: 1st1K-LXX numbers this verse 2:15; Swete (B/A/א) numbers this verse 2:15 (re-aligned by content). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -892,6 +963,7 @@
   - `1st1K-LXX`: υἱοὶ Βασού, τριακόσιοι εἴκοσι τρεῖς·
   - `Swete (B/A/א)`: υἱοὶ Βασού, τριακόσιοι εἴκοσι τρεῖς·
   - `Sixtine/Brenton`: Υἱοὶ Βασσοῦ, τριακόσιοι εἰκοσιτρεῖς.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Βασσοῦ τριακόσιοι εἰκοσιτρεῖς·
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Single / double consonant spelling (Ἰωάνης / Ἰωάννης type); Word division differs (same letters written as one word or two)).
 
 ### Verse 18 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -900,6 +972,7 @@
   - `1st1K-LXX`: υἱοὶ Οὐρά, ἑκατὸν δέκα δύο.
   - `Swete (B/A/א)`: υἱοὶ Οὐρά, ἑκατὸν δέκα δύο.
   - `Sixtine/Brenton`: Υἱοὶ Ἰωρὰ, ἑκατὸν δεκαδύο.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἰωρὰ ἑκατὸν δεκαδύο·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Οὐρά ἑκατὸν δέκα δύο' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἰωρὰ ἑκατὸν δεκαδύο (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -909,6 +982,7 @@
   - `1st1K-LXX`: υἱοὶ Ἁσέμ, διακόσιοι εἴκοσι τρεῖς·
   - `Swete (B/A/א)`: υἱοὶ Ἁσέμ, διακόσιοι εἴκοσι τρεῖς·
   - `Sixtine/Brenton`: Υἱοὶ Ἀσοὺμ, διακόσιοι εἰκοσιτρεῖς.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἀσοὺμ διακόσιοι εἰκοσιτρεῖς·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Ἁσέμ διακόσιοι εἴκοσι τρεῖς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἀσοὺμ διακόσιοι εἰκοσιτρεῖς (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -918,6 +992,7 @@
   - `1st1K-LXX`: υἱοὶ Ταβέρ, ἐνενήκοντα πέντε·
   - `Swete (B/A/א)`: υἱοὶ Ταβέρ, ἐνενήκοντα πέντε·
   - `Sixtine/Brenton`: Υἱοὶ Γαβὲρ, ἐννενηκονταπέντε.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Γαβὲρ ἐνενηκονταπέντε·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Ταβέρ ἐνενήκοντα πέντε' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Γαβὲρ ἐννενηκονταπέντε (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -927,6 +1002,7 @@
   - `1st1K-LXX`: υἱοὶ Βαρθαλέεμ, ἑκατὸν εἴκοσι τρεῖς· υἱοὶ Νετωφά, πεντήκοντα ἕξ·
   - `Swete (B/A/א)`: υἱοὶ Βαρθαλέεμ, ἑκατὸν εἴκοσι τρεῖς· υἱοὶ Νετωφά, πεντήκοντα ἕξ·
   - `Sixtine/Brenton`: Υἱοὶ Βεθλαὲμ, ἑκατὸν εἰκοσιτρεῖς.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Βεθλαὲμ ἑκατὸν εἰκοσιτρεῖς·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Βαρθαλέεμ ἑκατὸν εἴκοσι τρεῖς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βεθλαὲμ ἑκατὸν εἰκοσιτρεῖς (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -934,6 +1010,7 @@
 - **Critical Text:** υἱοὶ Νετωφά, πεντήκοντα ἕξ·
   - `Swete-Amicarelli`: υἱοὶ Νετωφά, πεντήκοντα ἕξ·
   - `Sixtine/Brenton`: Υἱοὶ Νετωφὰ, πεντηκονταέξ.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Νετωφὰ πεντηκονταέξ·
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Word division differs (same letters written as one word or two)).
 
 ### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -942,6 +1019,7 @@
   - `1st1K-LXX`: υἱοὶ Ἀναθὼθ, ἑκατὸν εἴκοσι ὀκτώ·
   - `Swete (B/A/א)`: υἱοὶ Ἀναθὼθ, ἑκατὸν εἴκοσι ὀκτώ·
   - `Sixtine/Brenton`: Υἱοὶ Ἀναθὼθ, ἑκατὸν εἰκοσιοκτώ.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἀναθὼθ ἑκατὸν εἰκοσιοκτώ·
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Word division differs (same letters written as one word or two)).
 
 ### Verse 24 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -950,6 +1028,7 @@
   - `1st1K-LXX`: υἱοὶ Ἀσμώθ, τεσσεράκοντα δύο·
   - `Swete (B/A/א)`: υἱοὶ Ἀσμώθ, τεσσεράκοντα δύο·
   - `Sixtine/Brenton`: Υἱοὶ Ἀζμὼθ, τεσσαρακοντατρεῖς.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἀζμὼθ τεσσαρακοντατρεῖς·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Ἀσμώθ τεσσεράκοντα δύο' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἀζμὼθ τεσσαρακοντατρεῖς (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -959,6 +1038,7 @@
   - `1st1K-LXX`: υἱοὶ Καριωθιαρόμ, Καφειρὰ καὶ Βηρώθ, ἑπτακόσιοι τεσσεράκοντα τρεῖς·
   - `Swete (B/A/א)`: υἱοὶ Καριωθιαρόμ, Καφειρὰ καὶ Βηρώθ, ἑπτακόσιοι τεσσεράκοντα τρεῖς·
   - `Sixtine/Brenton`: Υἱοὶ Καριαθιαρὶμ, Χαφιρὰ, καὶ Βηρὼθ, ἑπτακόσιοι τεσσαρακοντατρεῖς.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Καριαθιαρὶμ Χαφιρὰ καὶ Βηρὼθ ἑπτακόσιοι τεσσαρακοντατρεῖς·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Καριωθιαρόμ Καφειρὰ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Καριαθιαρὶμ Χαφιρὰ (Sixtine/Brenton). [Variation unit spanning several words] Adopted 'τεσσεράκοντα τρεῖς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over τεσσαρακοντατρεῖς (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -968,6 +1048,7 @@
   - `1st1K-LXX`: υἱοὶ Ἀρὰμ καὶ Γάβαα, ἑξακόσιοι εἴκοσι εἷς·
   - `Swete (B/A/א)`: υἱοὶ Ἀρὰμ καὶ Γάβαα, ἑξακόσιοι εἴκοσι εἷς·
   - `Sixtine/Brenton`: Υἱοὶ τῆς Ῥαμὰ καὶ Γαβαὰ, ἑξακόσιοι εἰκοσιεῖς.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ τῆς Ραμὰ καὶ Γαβαὰ ἑξακόσιοι εἰκοσιεῖς·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Ἁρὰμ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over τῆς Ῥαμὰ (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -977,6 +1058,7 @@
   - `1st1K-LXX`: ἄνδρες Μαχμάς, ἑκατὸν εἵκοσι δύο·
   - `Swete (B/A/א)`: ἄνδρες Μαχμάς, ἑκατὸν εἵκοσι δύο·
   - `Sixtine/Brenton`: Ἄνδρες Μαχμὰς, ἑκατὸν εἰκοσιδύο.
+  - `LXX-Orthodox (Οʹ)`: ἄνδρες Μαχμὰς ἑκατὸν εἰκοσιδύο·
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Word division differs (same letters written as one word or two)).
 
 ### Verse 28 (Confidence: `28.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -985,6 +1067,7 @@
   - `1st1K-LXX`: ἄνδρες Γαιθὴλ καὶ Ἀιά, διακόσιοι εἴκοσι τρεῖς·
   - `Swete (B/A/א)`: ἄνδρες Γαιθὴλ καὶ Ἀιά, διακόσιοι εἴκοσι τρεῖς·
   - `Sixtine/Brenton`: Ἄνδρες Βαιθὴλ καὶ Ἀϊὰ, τετρακόσιοι εἰκοσιτρεῖς.
+  - `LXX-Orthodox (Οʹ)`: ἄνδρες Βαιθὴλ καὶ Ἀϊὰ τετρακόσιοι εἰκοσιτρεῖς·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Γαιθὴλ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βαιθὴλ (Sixtine/Brenton). [Variation unit spanning several words] Adopted 'διακόσιοι εἴκοσι τρεῖς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over τετρακόσιοι εἰκοσιτρεῖς (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -994,6 +1077,7 @@
   - `1st1K-LXX`: υἱοὶ Ναβού, πεντήκοντα δύο·
   - `Swete (B/A/א)`: υἱοὶ Ναβού, πεντήκοντα δύο·
   - `Sixtine/Brenton`: Υἱοὶ Ναβοῦ, πεντηκονταδύο.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ναβοὺ πεντηκονταδύο·
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Word division differs (same letters written as one word or two)).
 
 ### Verse 30 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1002,6 +1086,7 @@
   - `1st1K-LXX`: υἱοὶ Μαγεβώς, ἑκατὸν πεντήκοντα ἕξ·
   - `Swete (B/A/א)`: υἱοὶ Μαγεβώς, ἑκατὸν πεντήκοντα ἕξ·
   - `Sixtine/Brenton`: Υἱοὶ Μαγεβὶς, ἑκατὸν πεντηκονταέξ.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Μαγεβὶς ἑκατὸν πεντηκονταέξ·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Μαγεβώς ἑκατὸν πεντήκοντα ἕξ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Μαγεβὶς ἑκατὸν πεντηκονταέξ (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1011,6 +1096,7 @@
   - `1st1K-LXX`: υἱοὶ Ἠλαμάρ, δισχίλιοι διακόσιοι πεντήκοντα τέσσαρες·
   - `Swete (B/A/א)`: υἱοὶ Ἠλαμάρ, δισχίλιοι διακόσιοι πεντήκοντα τέσσαρες·
   - `Sixtine/Brenton`: Υἱοὶ Ἠλαμὰρ, χίλιοι διακόσιοι πεντηκοντατέσσαρες.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἠλαμὰρ χίλιοι διακόσιοι πεντηκοντατέσσαρες·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'δισχίλιοι διακόσιοι πεντήκοντα τέσσαρες' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over χίλιοι διακόσιοι πεντηκοντατέσσαρες (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1020,6 +1106,7 @@
   - `1st1K-LXX`: υἱοὶ Ἡράμ, τριακόσιοι εἴκοσι·
   - `Swete (B/A/א)`: υἱοὶ Ἡράμ, τριακόσιοι εἴκοσι·
   - `Sixtine/Brenton`: Υἱοὶ Ἠλὰμ, τριακόσιοι εἴκοσι.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἠλὰμ τριακόσιοι εἴκοσιν·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Ἡράμ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἠλὰμ (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1029,6 +1116,7 @@
   - `1st1K-LXX`: υἱοὶ Λόδ, Ἁρὼθ καὶ Ὠνών, ἑξακόσιοι εἴκοσι πέντε·
   - `Swete (B/A/א)`: υἱοὶ Λόδ, Ἁρὼθ καὶ Ὠνών, ἑξακόσιοι εἴκοσι πέντε·
   - `Sixtine/Brenton`: Υἱοὶ Λοδαδὶ καὶ Ὠνὼ, ἑπτακόσιοι εἰκοσιπέντε.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Λοδαδὶ καὶ Ὠνὼ ἑπτακόσιοι εἰκοσιπέντε·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Λόδ Ἁρὼθ καὶ Ὠνών ἑξακόσιοι εἴκοσι πέντε' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Λοδαδὶ καὶ Ὠνὼ ἑπτακόσιοι εἰκοσιπέντε (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1038,6 +1126,7 @@
   - `1st1K-LXX`: υἱοὶ Ἰερειά, τριακόσιοι τεσσεράκοντα πέντε·
   - `Swete (B/A/א)`: υἱοὶ Ἰερειά, τριακόσιοι τεσσεράκοντα πέντε·
   - `Sixtine/Brenton`: Υἱοὶ Ἱεριχὼ, τριακόσιοι τεσσαρακονταπέντε.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἱεριχὼ τριακόσιοι τεσσαρακονταπέντε·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Ἰερειά τριακόσιοι τεσσεράκοντα πέντε' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἱεριχὼ τριακόσιοι τεσσαρακονταπέντε (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1047,6 +1136,7 @@
   - `1st1K-LXX`: υἱοὶ Σαανά, τρισχίλιοι ἑξακόσιοι τριαάκοντα.
   - `Swete (B/A/א)`: υἱοὶ Σαανά, τρισχίλιοι ἑξακόσιοι τριαάκοντα.
   - `Sixtine/Brenton`: Υἱοὶ Σεναὰ, τρισχίλιοι ἑξακόσιοι τριάκοντα.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Σεναὰ τρισχίλιοι ἑξακόσιοι τριάκοντα·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Σαανά' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Σεναὰ (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1056,6 +1146,7 @@
   - `1st1K-LXX`: καὶ οἱ ἱερεῖς υἱοὶ Ἰεουδὰ τῷ οἴκῳ Ἰησοῖ, ἐννακόσιοι ἑβδομήκοντα τρεῖς·
   - `Swete (B/A/א)`: καὶ οἱ ἱερεῖς υἱοὶ Ἰεουδὰ τῷ οἴκῳ Ἰησοῖ, ἐννακόσιοι ἑβδομήκοντα τρεῖς·
   - `Sixtine/Brenton`: Καὶ οἱ ἱερεῖς υἱοὶ Ἰεδουὰ τῷ οἴκῳ Ἰησοῖ, ἐννακόσιοι ἑβδομηκοντατρεῖς.
+  - `LXX-Orthodox (Οʹ)`: καὶ οἱ ἱερεῖς υἱοὶ Ἰεδουὰ τῷ οἴκῳ Ἰησοῖ ἐνακόσιοι ἑβδομηκοντατρεῖς·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Ἰεουδὰ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἰεδουὰ (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1065,6 +1156,7 @@
   - `1st1K-LXX`: υἱοὶ Ἐμμήρ, α πεντήκοντα δύο·
   - `Swete (B/A/א)`: υἱοὶ Ἐμμήρ, α πεντήκοντα δύο·
   - `Sixtine/Brenton`: Υἱοὶ Ἐμμὴρ, χίλιοι πεντηκονταδύο.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἐμμὴρ χίλιοι πεντηκονταδύο·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'α πεντήκοντα δύο' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over χίλιοι πεντηκονταδύο (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1074,12 +1166,14 @@
   - `1st1K-LXX`: υἱοὶ Φασσούρ, α διακόσιοι τεσσεράκοντα ἑπτά·
   - `Swete (B/A/א)`: υἱοὶ Φασσούρ, α διακόσιοι τεσσεράκοντα ἑπτά·
   - `Sixtine/Brenton`: Υἱοὶ Φασσοὺρ, χίλιοι διακόσιοι τεσσαρακονταεπτά.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Φασσοὺρ χίλιοι διακόσιοι τεσσαρακονταεπτά·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'α διακόσιοι τεσσεράκοντα ἑπτά' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over χίλιοι διακόσιοι τεσσαρακονταεπτά (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
 ### Verse 39 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Υἱοὶ Ἠρὲμ, χίλιοι ἑπτά.
   - `Sixtine/Brenton`: Υἱοὶ Ἠρὲμ, χίλιοι ἑπτά.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἠρὲμ χίλιοι ἑπτά·
 - **Philological Rationale:** Unanimous witness agreement across Sixtine/Brenton (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 40 (Confidence: `28.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1088,6 +1182,7 @@
   - `1st1K-LXX`: καὶ οἱ Λευεῖται· υἱοὶ Ἰησοῦε καὶ Καδμιὴλ τοῖς υἱοῖς Σοδουιά, ἑβδομήκοντα τέσσαρες·
   - `Swete (B/A/א)`: καὶ οἱ Λευεῖται· υἱοὶ Ἰησοῦε καὶ Καδμιὴλ τοῖς υἱοῖς Σοδουιά, ἑβδομήκοντα τέσσαρες·
   - `Sixtine/Brenton`: Καὶ οἱ Λευῖται υἱοὶ Ἰησοῦ καὶ Καδμιὴλ τοῖς υἱοῖς Ὠδουΐα, ἑβδομηκοντατέσσαρες.
+  - `LXX-Orthodox (Οʹ)`: καὶ οἱ Λευῖται υἱοὶ Ἰησοῦ καὶ Καδμιὴλ τοῖς υἱοῖς Ὠδουΐα ἑβδομηκοντατέσσαρες·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Ἰησοῦε' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἰησοῦ (Sixtine/Brenton). [Variation unit spanning several words] Adopted 'Σοδουιά ἑβδομήκοντα τέσσαρες' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ὠδουΐα ἑβδομηκοντατέσσαρες (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1097,6 +1192,7 @@
   - `1st1K-LXX`: οἱ ἄδοντες υἱοὶ Ἀσάφ, ἑκατὸν τεσσεράκοντα ὀκτώ·
   - `Swete (B/A/א)`: οἱ ἄδοντες υἱοὶ Ἀσάφ, ἑκατὸν τεσσεράκοντα ὀκτώ·
   - `Sixtine/Brenton`: Οἱ ᾄδοντες υἱοὶ Ἀσὰφ, ἑκατὸν εἰκοσιοκτώ.
+  - `LXX-Orthodox (Οʹ)`: οἱ ᾄδοντες υἱοὶ Ἀνασὰφ ἑκατὸν εἰκοσιοκτώ·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'τεσσεράκοντα ὀκτώ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over εἰκοσιοκτώ (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1106,6 +1202,7 @@
   - `1st1K-LXX`: υἱοὶ τῶν πυλῶν υἱοὶ Σαλούμ, υἱοὶ Ἀτήρ, υἱοὶ Τελμών, υἱοὶ Ἀκούμ. υἱοὶ Ἁτητά, υἱοὶ Ἀβαού, οἱ πάντες ἑκατὸν τριάκοντα ἐννέα.
   - `Swete (B/A/א)`: υἱοὶ τῶν πυλῶν υἱοὶ Σαλούμ, υἱοὶ Ἀτήρ, υἱοὶ Τελμών, υἱοὶ Ἀκούμ. υἱοὶ Ἁτητά, υἱοὶ Ἀβαού, οἱ πάντες ἑκατὸν τριάκοντα ἐννέα.
   - `Sixtine/Brenton`: Υἱοὶ τῶν πυλωρῶν, υἱοὶ Σελλοὺμ, υἱοὶ Ἀτὴρ, υἱοὶ Τελμὼν, υἱοὶ Ἀκοὺβ, υἱοὶ Ἀτιτὰ, υἱοὶ Σωβαῒ, οἱ πάντες ἑκατὸν τριακονταεννέα.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ τῶν πυλωρῶν υἱοὶ Σελλούμ, υἱοὶ Ἀτήρ, υἱοὶ Τελμών, υἱοὶ Ἀκούβ, υἱοὶ Ἀτιτά, υἱοὶ Σωβαΐ, οἱ πάντες ἑκατὸν τριακονταεννέα·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'πυλῶν υἱοὶ Σαλούμ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over πυλωρῶν υἱοὶ Σελλοὺμ (Sixtine/Brenton). [Variation unit spanning several words] Adopted 'Ἀκούμ υἱοὶ Ἁτητά υἱοὶ Ἀβαού' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἀκοὺβ υἱοὶ Ἀτιτὰ υἱοὶ Σωβαῒ (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1115,6 +1212,7 @@
   - `1st1K-LXX`: οἱ Ναθεινίμ· υἱοὶ Σουθιά, υἱοὶ Ἁσουφέ, υἱοὶ Ταβώθ,
   - `Swete (B/A/א)`: οἱ Ναθεινίμ· υἱοὶ Σουθιά, υἱοὶ Ἁσουφέ, υἱοὶ Ταβώθ,
   - `Sixtine/Brenton`: Οἱ Ναθινὶμ, υἱοὶ Σουθία, υἱοὶ Ἀσουφὰ, υἱοὶ Ταβαὼθ,
+  - `LXX-Orthodox (Οʹ)`: οἱ Ναθινίμ, υἱοὶ Σουθία, υἱοὶ Ἀσουφά, υἱοὶ Ταβαώθ,
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Ἁσουφέ υἱοὶ Ταβώθ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἀσουφὰ υἱοὶ Ταβαὼθ (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1124,6 +1222,7 @@
   - `1st1K-LXX`: υἱοὶ Καδής, υἱοὶ Σωήλ, υἱοὶ Φαδών,
   - `Swete (B/A/א)`: υἱοὶ Καδής, υἱοὶ Σωήλ, υἱοὶ Φαδών,
   - `Sixtine/Brenton`: υἱοὶ Κάδης, υἱοὶ Σιαὰ, υἱοὶ Φαδὼν,
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Κάδης, υἱοὶ Σιαά, υἱοὶ Φαδών,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Σωήλ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Σιαὰ (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1133,6 +1232,7 @@
   - `1st1K-LXX`: υἱοὶ Λαβάνώ, υἱοὶ Ἁγαβά, υἱοὶ Ἀκαβώθ,
   - `Swete (B/A/א)`: υἱοὶ Λαβάνώ, υἱοὶ Ἁγαβά, υἱοὶ Ἀκαβώθ,
   - `Sixtine/Brenton`: υἱοὶ Λαβανὼ, υἱοὶ Ἀγαβὰ, υἱοὶ Ἀκοὺβ,
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Λαβανώ, υἱοὶ Ἀγαβά, υἱοὶ Ἀκούβ,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Ἀκαβώθ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἀκοὺβ (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1142,6 +1242,7 @@
   - `1st1K-LXX`: υἱοὶ Ἁγάβ, υἱοὶ Σαμαάν, υἱοὶ Ἁνάν,
   - `Swete (B/A/א)`: υἱοὶ Ἁγάβ, υἱοὶ Σαμαάν, υἱοὶ Ἁνάν,
   - `Sixtine/Brenton`: υἱοὶ Ἀγὰβ, υἱοὶ Σελαμὶ, υἱοὶ Ἀνὰν,
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἀγάβ, υἱοὶ Σελαμί, υἱοὶ Ἀνάν,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Σαμαάν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Σελαμὶ (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1151,6 +1252,7 @@
   - `1st1K-LXX`: υἱοὶ Κεδέδ, υἱοὶ Γάελ, υρὶ Ῥεήλ,
   - `Swete (B/A/א)`: υἱοὶ Κεδέδ, υἱοὶ Γάελ, υρὶ Ῥεήλ,
   - `Sixtine/Brenton`: υἱοὶ Γεδδὴλ, υἱοὶ Γαὰρ, υἱοὶ Ῥαϊὰ,
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Γεδδήλ, υἱοὶ Γαάρ, υἱοὶ Ραϊά,
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Κεδέδ υἱοὶ Γάελ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Γεδδὴλ υἱοὶ Γαὰρ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Ῥεήλ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ῥαϊὰ (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1160,6 +1262,7 @@
   - `1st1K-LXX`: υἱοὶ Ῥασών, υἱοὶ Νεχωδά, υἱοὶ Γαζέμ,
   - `Swete (B/A/א)`: υἱοὶ Ῥασών, υἱοὶ Νεχωδά, υἱοὶ Γαζέμ,
   - `Sixtine/Brenton`: υἱοὶ Ῥασὼν, υἱοὶ Νεκωδὰ, υἱοὶ Γαζὲμ,
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ρασών, υἱοὶ Νεκωδά, υἱοὶ Γαζέμ,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Νεχωδά' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Νεκωδὰ (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1169,6 +1272,7 @@
   - `1st1K-LXX`: υἱοὶ Οὐσά, υἱοὶ Φισόν, υἱοὶ Βασεί,
   - `Swete (B/A/א)`: υἱοὶ Οὐσά, υἱοὶ Φισόν, υἱοὶ Βασεί,
   - `Sixtine/Brenton`: υἱοὶ Ἀζὼ, υἱοὶ Φασὴ, υἱοὶ Βασὶ,
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἀζώ, υἱοὶ Φασή, υἱοὶ Βασί,
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Οὐσά υἱοὶ Φισόν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἀζὼ υἱοὶ Φασὴ (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1178,6 +1282,7 @@
   - `1st1K-LXX`: υἱοὶ Ἀσενά, υἱοὶ Μανωεμείν, υἱοὶ Ναφεισών,
   - `Swete (B/A/א)`: υἱοὶ Ἀσενά, υἱοὶ Μανωεμείν, υἱοὶ Ναφεισών,
   - `Sixtine/Brenton`: υἱοὶ Ἀσενὰ, υἱοὶ Μοουνὶμ, υἱοὶ Νεφουσὶμ,
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἀσενά, υἱοὶ Μοουνίμ, υἱοὶ Νεφουσίμ,
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Μανωεμείν υἱοὶ Ναφεισών' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Μοουνὶμ υἱοὶ Νεφουσὶμ (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1187,6 +1292,7 @@
   - `1st1K-LXX`: υἱοὶ Βακκούκ, υἱοὶ Ἁφεικά, υἱοὶ Ἁρούρ,
   - `Swete (B/A/א)`: υἱοὶ Βακκούκ, υἱοὶ Ἁφεικά, υἱοὶ Ἁρούρ,
   - `Sixtine/Brenton`: υἱοὶ Βακβοὺκ, υἱοὶ Ἀκουφὰ, υἱοὶ Ἀροὺρ,
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Βακβούκ, υἱοὶ Ἀκουφά, υἱοὶ Ἀρούρ,
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Βακκούκ υἱοὶ Ἁφεικά' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βακβοὺκ υἱοὶ Ἀκουφὰ (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1196,6 +1302,7 @@
   - `1st1K-LXX`: υἱοὶ Βασαδῶε, υἱοὶ Μαουδά, υἱοὶ Ἁρησά,
   - `Swete (B/A/א)`: υἱοὶ Βασαδῶε, υἱοὶ Μαουδά, υἱοὶ Ἁρησά,
   - `Sixtine/Brenton`: υἱοὶ Βασαλὼθ, υἱοὶ Μαουδὰ, υἱοὶ Ἀρσὰ,
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Βασαλώθ, υἱοὶ Μαουδά, υἱοὶ Ἀρσά,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Βασαδῶε' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βασαλὼθ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Ἁρησά' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἀρσὰ (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1205,6 +1312,7 @@
   - `1st1K-LXX`: υἱοὶ Βαρκούς, υἱοὶ Θέμα,
   - `Swete (B/A/א)`: υἱοὶ Βαρκούς, υἱοὶ Θέμα,
   - `Sixtine/Brenton`: υἱοὶ Βαρκὸς, υἱοὶ Σισάρα, υἱοὶ Θεμὰ,
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Βαρκός, υἱοὶ Σισάρα, υἱοὶ Θεμά,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Βαρκούς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βαρκὸς υἱοὶ Σισάρα (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1214,6 +1322,7 @@
   - `1st1K-LXX`: υἱοὶ Νασούς, υἱοὶ Ἁτουφά,
   - `Swete (B/A/א)`: υἱοὶ Νασούς, υἱοὶ Ἁτουφά,
   - `Sixtine/Brenton`: υἱοὶ Νασθιὲ, υἱοὶ Ἀτουφά·
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Νασθιέ, υἱοὶ Ἀτουφά,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Νασούς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Νασθιὲ (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1223,6 +1332,7 @@
   - `1st1K-LXX`: υἱοὶ Ἀβδησει, υἱοὶ Σατεί, υἱοὶ Ἀσεφῆραθ, υἱοὶ Φαδουρά,
   - `Swete (B/A/א)`: υἱοὶ Ἀβδησει, υἱοὶ Σατεί, υἱοὶ Ἀσεφῆραθ, υἱοὶ Φαδουρά,
   - `Sixtine/Brenton`: Υἱοὶ δούλων Σαλωμὼν, υἱοὶ Σωταῒ, υἱοὶ Σεφηρὰ, υἱοὶ Φαδουρὰ,
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ δούλων Σαλωμών, υἱοὶ Σωταΐ, υἱοὶ Σεφηρά, υἱοὶ Φαδουρά,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Ἀβδησέλ' [Swete-Amicarelli] (weight 0.93, confidence 53%) over δούλων Σαλωμὼν (Sixtine/Brenton). [Variation unit spanning several words] Adopted 'Σατεί υἱοὶ Ἁσεφῆραθ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Σωταῒ υἱοὶ Σεφηρὰ (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure). 1 unit(s) are one witness against one, where any choice is weakly supported.
 
@@ -1232,6 +1342,7 @@
   - `1st1K-LXX`: θἱοὶ Ἰεηλά, υἱοὶ Δαρκών, υἱοὶ Γεδηά,
   - `Swete (B/A/א)`: θἱοὶ Ἰεηλά, υἱοὶ Δαρκών, υἱοὶ Γεδηά,
   - `Sixtine/Brenton`: υἱοὶ Ἰεηλὰ, υἱοὶ Δαρκὼν, υἱοὶ Γεδὴλ,
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Ἰεηλά, υἱοὶ Δαρκών, υἱοὶ Γεδήλ,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Γεδηά' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Γεδὴλ (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1241,6 +1352,7 @@
   - `1st1K-LXX`: υἱοὶ Σαφατειά, υἱοὶ Ἀτειά, υἱοὶ Ἀσεβωείν, υἱοὶ Τμεί
   - `Swete (B/A/א)`: υἱοὶ Σαφατειά, υἱοὶ Ἀτειά, υἱοὶ Ἀσεβωείν, υἱοὶ Τμεί
   - `Sixtine/Brenton`: υἱοὶ Σαφατία, υἱοὶ Ἀτὶλ, υἱοὶ Φαχερὰθ, υἱοὶ Ἀσεβωεὶμ, υἱοὶ Ἡμεΐ.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Σαφατία, υἱοὶ Ἀτίλ, υἱοὶ Φαχεράθ, υἱοὶ Ἀσεβωείμ, υἱοὶ Ἡμεΐ·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Ἁτειά' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἀτὶλ (Sixtine/Brenton). [Omission in some witnesses] Adopted 'Φασράθ' [Swete-Amicarelli] (weight 0.93, confidence 53%) over Φαχερὰθ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Ἁσεβωείν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἀσεβωεὶμ (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 15% = product of 3 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure). 1 unit(s) are one witness against one, where any choice is weakly supported.
 
@@ -1250,6 +1362,7 @@
   - `1st1K-LXX`: πάντες οἱ Ναθεινὶν καὶ υἱοὶ Ἀσεδησελμὰ τοβ
   - `Swete (B/A/א)`: πάντες οἱ Ναθεινὶν καὶ υἱοὶ Ἀσεδησελμὰ τοβ
   - `Sixtine/Brenton`: Πάντες οἱ Ναθανὶμ, καὶ υἱοὶ Ἀβδησελμὰ, τριακόσιοι ἐννενηκονταδύο.
+  - `LXX-Orthodox (Οʹ)`: πάντες οἱ Ναθανὶμ καὶ υἱοὶ Ἀβδησελμὰ τριακόσιοι ἐνενηκονταδύο.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Ναθεινὶν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ναθανὶμ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Ἀσεδησελμὰ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἀβδησελμὰ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'τοβ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over τριακόσιοι ἐννενηκονταδύο (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 15% = product of 3 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1259,6 +1372,7 @@
   - `1st1K-LXX`: καὶ οὗτοι οἱ ἀναβάντες ἀπὸ ἡερμέλεθ, ααρησά, Καρούς, Ἠδαν, Ἐμήρ· καὶ οὐκ ἡδυνάσθησαν ἀναγγεῖλαι οἶκον πατριᾶς αὐτῶν καὶ σπέρμα αὐτῶν εἰ ἐν Ἰσραὴλ εἰσίν·
   - `Swete (B/A/א)`: καὶ οὗτοι οἱ ἀναβάντες ἀπὸ ἡερμέλεθ, ααρησά, Καρούς, Ἠδαν, Ἐμήρ· καὶ οὐκ ἡδυνάσθησαν ἀναγγεῖλαι οἶκον πατριᾶς αὐτῶν καὶ σπέρμα αὐτῶν εἰ ἐν Ἰσραὴλ εἰσίν·
   - `Sixtine/Brenton`: Καὶ οὗτοι οἱ ἀναβάντες ἀπὸ Θελμελὲχ, Θελαρησὰ, Χεροὺβ, Ἡδὰν, Ἐμμὴρ· καὶ οὐκ ἐδυνάσθησαν τοῦ ἀναγγεῖλαι οἶκον πατριᾶς αὐτῶν καὶ σπέρμα αὐτῶν, εἰ ἐξ Ἰσραήλ εἰσιν·
+  - `LXX-Orthodox (Οʹ)`: καὶ οὗτοι οἱ ἀναβάντες ἀπὸ Θελμελέχ, Θελαρησά, Χερούβ, Ἡδάν, Ἐμμήρ καὶ οὐκ ἐδυνάσθησαν τοῦ ἀναγγεῖλαι οἶκον πατριᾶς αὐτῶν καὶ σπέρμα αὐτῶν εἰ ἐξ Ἱσραήλ εἰσιν·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Θερμέλεθ Θααρησά Χαρούς' [Swete-Amicarelli] (weight 0.93, confidence 53%) over Θελμελὲχ Θελαρησὰ Χεροὺβ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Ἐμήρ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἐμμὴρ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'ἠδυνάσθησαν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἐδυνάσθησαν τοῦ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'ἐν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἐξ (Sixtine/Brenton). Also normalised 6 orthographic/surface variation(s).
 - *confidence:* Verse confidence 8% = product of 4 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure). 1 unit(s) are one witness against one, where any choice is weakly supported.
 
@@ -1268,6 +1382,7 @@
   - `1st1K-LXX`: υἱοὶ Λαχεά, υἱοὶ Βουά, υἱοὶ Γωβειά, υἱοὶ Nεκωδά, ἑξακόσιοι πεντήκοντα δύο.
   - `Swete (B/A/א)`: υἱοὶ Λαχεά, υἱοὶ Βουά, υἱοὶ Γωβειά, υἱοὶ Nεκωδά, ἑξακόσιοι πεντήκοντα δύο.
   - `Sixtine/Brenton`: Υἱοὶ Δαλαΐα, υἱοὶ Βουὰ, υἱοὶ Τωβίου, υἱοὶ Νεκωδὰ, ἑξακόσιοι πεντηκονταδύο.
+  - `LXX-Orthodox (Οʹ)`: υἱοὶ Δαλαΐα, υἱοὶ Βουά, υἱοὶ Τωβίου, υἱοὶ Νεκωδά, ἑξακόσιοι πεντηκονταδύο·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Λαχεά' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Δαλαΐα (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Τωβειά' [Swete-Amicarelli] (weight 0.93, confidence 53%) over Τωβίου (Sixtine/Brenton). Also normalised 5 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure). 1 unit(s) are one witness against one, where any choice is weakly supported.
 
@@ -1277,6 +1392,7 @@
   - `1st1K-LXX`: καὶ ἀπὸ τῶν υἱῶν τῶν ἱερέων υἰρὶ Λαβειά, υἱοὶ Ἀκούς, υἱοὶ ΖαρβελθεΊ, ὅς ἔλαβεν ἀπὸ θυγατέρων Βερζελλαεὶ τοῦ Γαλααδείτου γυναῖκα καὶ ἐκλήθη ἐν ὀνόματι αὐτῶν·
   - `Swete (B/A/א)`: καὶ ἀπὸ τῶν υἱῶν τῶν ἱερέων υἰρὶ Λαβειά, υἱοὶ Ἀκούς, υἱοὶ ΖαρβελθεΊ, ὅς ἔλαβεν ἀπὸ θυγατέρων Βερζελλαεὶ τοῦ Γαλααδείτου γυναῖκα καὶ ἐκλήθη ἐν ὀνόματι αὐτῶν·
   - `Sixtine/Brenton`: Καὶ ἀπὸ τῶν υἱῶν τῶν ἱερέων υἱοὶ Λαβεία, υἱοὶ Ἀκκοὺς, υἱοὶ Βερζελλαῒ, ὃς ἔλαβεν ἀπὸ τῶν θυγατέρων Βερζελλαῒ τοῦ Γαλααδίτου γυναῖκα, καὶ ἐκλήθη ἐπὶ τῷ ὀνόματι αὐτῶν.
+  - `LXX-Orthodox (Οʹ)`: καὶ ἀπὸ τῶν υἱῶν τῶν ἱερέων υἱοὶ Λαβεία, υἱοὶ Ἀκκούς, υἱοὶ Βερζελλαΐ, ὃς ἔλαβεν ἀπὸ τῶν θυγατέρων Βερζελλαΐ τοῦ Γαλααδίτου γυναῖκα, καὶ ἐκλήθη ἐπὶ τῷ ὀνόματι αὐτῶν·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Ζαρβελθεί' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βερζελλαῒ (Sixtine/Brenton). [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over τῶν (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'ἐν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἐπὶ τῷ (Sixtine/Brenton). Also normalised 9 orthographic/surface variation(s).
 - *confidence:* Verse confidence 15% = product of 3 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1286,6 +1402,7 @@
   - `1st1K-LXX`: οὖτοι ἐζήτησαν γραφὴν αὐτῶν οἱ μεθωεσείμ, καὶ οὐχ εὑρέθησαν, καὶ ἠγχιστεύθησαν ἀπὸ τῆς ἱερατείας.
   - `Swete (B/A/א)`: οὖτοι ἐζήτησαν γραφὴν αὐτῶν οἱ μεθωεσείμ, καὶ οὐχ εὑρέθησαν, καὶ ἠγχιστεύθησαν ἀπὸ τῆς ἱερατείας.
   - `Sixtine/Brenton`: Οὗτοι ἐζήτησαν γραφὴν αὐτῶν οἱ μεθωεσὶμ, καὶ οὐχ εὑρέθησαν, καὶ ἠγχιστεύθησαν ἀπὸ τῆς ἱερατείας.
+  - `LXX-Orthodox (Οʹ)`: οὗτοι, ἐζήτησαν γραφὴν αὐτῶν οἱ μεθωεσίμ, καὶ οὐχ εὑρέθησαν, καὶ ἠγχιστεύθησαν ἀπὸ τῆς ἱερατείας·
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 2 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Koine/Uncial itacistic spelling (ει / ι equivalence)).
 
 ### Verse 63 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1294,6 +1411,7 @@
   - `1st1K-LXX`: καὶ εἶπεν Ἁθερσαὰ αὐτοῖς τοῦ μὴ φαγεῖν ἀπὸ τοῦ ἁγίου τῶν ἁγίων ἕως ἀναστῇ ἱερεὺς τοῖς φωτίζουσιν καὶ τοῖς τελείοις.
   - `Swete (B/A/א)`: καὶ εἶπεν Ἁθερσαὰ αὐτοῖς τοῦ μὴ φαγεῖν ἀπὸ τοῦ ἁγίου τῶν ἁγίων ἕως ἀναστῇ ἱερεὺς τοῖς φωτίζουσιν καὶ τοῖς τελείοις.
   - `Sixtine/Brenton`: Καὶ εἶπεν ἀθερσασθὰ αὐτοῖς τοῦ μὴ φαγεῖν ἀπὸ τοῦ ἁγίου τῶν ἁγίων, ἕως ἀναστῇ ἱερεὺς τοῖς φωτίζουσι καὶ τοῖς τελείοις.
+  - `LXX-Orthodox (Οʹ)`: καὶ εἶπεν Ἀθερσασθὰ αὐτοῖς τοῦ μὴ φαγεῖν ἀπὸ τοῦ ἁγίου τῶν ἁγίων ἕως ἀναστῇ ἱερεὺς τοῖς φωτίζουσι καὶ τοῖς τελείοις.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Ἁθερσαὰ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἀθερσασθὰ (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1303,6 +1421,7 @@
   - `1st1K-LXX`: Μᾶσα δὲ ἡ ἐκκλησία ὡσεὶ τέσσαρες μυριάδες δισχίλιοι τριακόσιοι ἐξήκοντα,
   - `Swete (B/A/א)`: Μᾶσα δὲ ἡ ἐκκλησία ὡσεὶ τέσσαρες μυριάδες δισχίλιοι τριακόσιοι ἐξήκοντα,
   - `Sixtine/Brenton`: Πᾶσα δὲ ἡ ἐκκλησία ὁμοῦ ὡσεὶ τέσσαρες μυριάδες δισχίλιοι τριακόσιοι ἑξήκοντα,
+  - `LXX-Orthodox (Οʹ)`: πᾶσα δὲ ἡ ἐκκλησία ὁμοῦ ὡσεὶ τέσσαρες μυριάδες δισχίλιοι τριακόσιοι ἑξήκοντα,
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ὁμοῦ (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1312,6 +1431,7 @@
   - `1st1K-LXX`: χωρὶς δούλων αὐτῶν παιδισκῶν, οὖτοι ἑπτακισχίλιοι τριακόσιοι τριάκοντα τέσσαρες· καὶ οὗτοι ἄδοντες καὶ ᾠδαὶ διακόσιοι.
   - `Swete (B/A/א)`: χωρὶς δούλων αὐτῶν παιδισκῶν, οὖτοι ἑπτακισχίλιοι τριακόσιοι τριάκοντα τέσσαρες· καὶ οὗτοι ἄδοντες καὶ ᾠδαὶ διακόσιοι.
   - `Sixtine/Brenton`: χωρὶς δούλων αὐτῶν καὶ παιδισκῶν αὐτῶν, οὗτοι ἑπτακισχίλιοι τριακόσιοι τριακονταεπτά· καὶ οὗτοι ᾄδοντες καὶ ᾄδουσαι διακόσιοι.
+  - `LXX-Orthodox (Οʹ)`: χωρὶς δούλων αὐτῶν καὶ παιδισκῶν αὐτῶν, οὗτοι ἑπτακισχίλιοι τριακόσιοι τριακοντεπτά· καὶ οὗτοι ᾄδοντες καὶ ᾄδουσαι διακόσιοι·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'παιδισκῶν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over καὶ παιδισκῶν αὐτῶν (Sixtine/Brenton). [Variation unit spanning several words] Adopted 'τριάκοντα τέσσαρες' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over τριακονταεπτά (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'ᾠδαὶ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ᾄδουσαι (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 15% = product of 3 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1321,6 +1441,7 @@
   - `1st1K-LXX`: ἵπτ ποι αὐτῶν ἑπτακόσιοι τριάκοντα καὶ ἡμίονοι αὐτῶν διακόσιοι τεσσεράκοντα πέντη.
   - `Swete (B/A/א)`: ἵπτ ποι αὐτῶν ἑπτακόσιοι τριάκοντα καὶ ἡμίονοι αὐτῶν διακόσιοι τεσσεράκοντα πέντη.
   - `Sixtine/Brenton`: Ἵπποι αὐτῶν, ἑπτακόσιοι τριακονταέξ· ἡμίονοι αὐτῶν, διακόσιοι τεσσαρακονταπέντε·
+  - `LXX-Orthodox (Οʹ)`: ἵπποι αὐτῶν ἑπτακόσιοι τριακονταέξ, ἡμίονοι αὐτῶν διακόσιοι τεσσαρακονταπέντε,
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'τριάκοντα καὶ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over τριακονταέξ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'τεσσεράκοντα' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over τεσσαρακονταπέντε (Sixtine/Brenton). [Omission in some witnesses] Adopted 'πέντε' [Swete-Amicarelli] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 15% = product of 3 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure). 1 unit(s) are one witness against one, where any choice is weakly supported.
 
@@ -1330,6 +1451,7 @@
   - `1st1K-LXX`: κά. μηλοι αὐτῶν τετρακόσιοι τριάκοντα πέντε· ὄνοι αὐτῶν ἑπτακόσιοι εἶκοσι.
   - `Swete (B/A/א)`: κά. μηλοι αὐτῶν τετρακόσιοι τριάκοντα πέντε· ὄνοι αὐτῶν ἑπτακόσιοι εἶκοσι.
   - `Sixtine/Brenton`: Κάμηλοι αὐτῶν, τετρακόσιοι τριακονταπέντε· ὄνοι αὐτῶν, ἑξακισχίλιοι ἑπτακόσιοι εἴκοσι.
+  - `LXX-Orthodox (Οʹ)`: κάμηλοι αὐτῶν τετρακόσιοι τριακονταπέντε, ὄνοι αὐτῶν ἑξακισχίλιοι ἑπτακόσιοι εἴκοσι.
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἑξακισχίλιοι (Sixtine/Brenton). Also normalised 5 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1339,6 +1461,7 @@
   - `1st1K-LXX`: Καὶ ἀπὸ ἀρχόντων πατριῶν ἐν τῷ ἐλθεῖν αὐτοὺς εἰς οἶκον Κυρίου τὸν ἐν Ἰερουσαλὴμ ἡκουσιάσαντο εἰς οἶκον τοῦ θεοῦ τοῦ στῆσαι αὐτὸν ἐπὶ τὴν ἑτοιμασίαν αὐτοῦ·
   - `Swete (B/A/א)`: Καὶ ἀπὸ ἀρχόντων πατριῶν ἐν τῷ ἐλθεῖν αὐτοὺς εἰς οἶκον Κυρίου τὸν ἐν Ἰερουσαλὴμ ἡκουσιάσαντο εἰς οἶκον τοῦ θεοῦ τοῦ στῆσαι αὐτὸν ἐπὶ τὴν ἑτοιμασίαν αὐτοῦ·
   - `Sixtine/Brenton`: Καὶ ἀπὸ ἀρχόντων πατριῶν ἐν τῷ εἰσελθεῖν αὐτοὺς εἰς οἶκον Κυρίου τὸν ἐν Ἱερουσαλὴμ, ἡκουσιάσαντο εἰς οἶκον τοῦ Θεοῦ, τοῦ στῆσαι αὐτὸν ἐπὶ τὴν ἑτοιμασίαν αὐτοῦ·
+  - `LXX-Orthodox (Οʹ)`: καὶ ἀπὸ ἀρχόντων πατριῶν ἐν τῷ εἰσελθεῖν αὐτοὺς εἰς οἶκον Κυρίου τὸν ἐν Ἱερουσαλὴμ ἡκουσιάσαντο εἰς οἶκον τοῦ Θεοῦ τοῦ στῆσαι αὐτὸν ἐπὶ τὴν ἑτοιμασίαν αὐτοῦ·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'ἐλθεῖν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over εἰσελθεῖν (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1348,6 +1471,7 @@
   - `1st1K-LXX`: ὡς ἡ δύναμις αὐτῶν, ἔδωκαν εἰς θησαυρὸν τοῦ ἔργου χρυσίον καθαρόν· μναῖ ἓξ μυριάδες καὶ χίλιαι, καὶ ἀργυρίου μναῖ πεντακισχίλιαι, καὶ κοθωνοὶ τῶν ἱερέων ἑκατόν.
   - `Swete (B/A/א)`: ὡς ἡ δύναμις αὐτῶν, ἔδωκαν εἰς θησαυρὸν τοῦ ἔργου χρυσίον καθαρόν· μναῖ ἓξ μυριάδες καὶ χίλιαι, καὶ ἀργυρίου μναῖ πεντακισχίλιαι, καὶ κοθωνοὶ τῶν ἱερέων ἑκατόν.
   - `Sixtine/Brenton`: ὡς ἡ δύναμις αὐτῶν, ἔδωκαν εἰς θησαυρὸν τοῦ ἔργου χρυσίον καθαρὸν μναὶ ἓξ μυριάδες καὶ χίλιαι, καὶ ἀργυρίου μνὰς πεντακισχιλίας, καὶ κόθωνοι τῶν ἱερέων ἑκατόν.
+  - `LXX-Orthodox (Οʹ)`: ὡς ἡ δύναμις αὐτῶν, ἔδωκαν εἰς θησαυρὸν τοῦ ἔργου χρυσίον καθαρόν, μναῖ ἓξ μυριάδες καὶ χίλιαι, καὶ ἀργυρίου μνᾶς πεντακισχιλίας, καὶ κόθωνοι τῶν ἱερέων ἑκατόν.
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'μναῖ πεντακισχίλιαι' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over μνὰς πεντακισχιλίας (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1357,5 +1481,6 @@
   - `1st1K-LXX`: καὶ ἐκάθισαν οἱ ἱερεῖς καὶ οἱ Λευεῖται καὶ ἀπὸ τοῦ λαοῦ καὶ οἱ ἄδοντες καὶ οἱ πυλωροὶ καὶ οἱ ανιεὶμ ἐν πόλεσιν αὐτῶν, καὶ πᾶς Ἰσραὴλ ἐν πόλεσιν αὐτῶν.
   - `Swete (B/A/א)`: καὶ ἐκάθισαν οἱ ἱερεῖς καὶ οἱ Λευεῖται καὶ ἀπὸ τοῦ λαοῦ καὶ οἱ ἄδοντες καὶ οἱ πυλωροὶ καὶ οἱ ανιεὶμ ἐν πόλεσιν αὐτῶν, καὶ πᾶς Ἰσραὴλ ἐν πόλεσιν αὐτῶν.
   - `Sixtine/Brenton`: Καὶ ἐκάθισαν οἱ ἱερεῖς, καὶ οἱ Λευῖται, καὶ οἱ ἀπὸ τοῦ λαοῦ, καὶ οἱ ᾄδοντες, καὶ οἱ πυλωροὶ, καὶ οἱ Ναθινὶμ ἐν πόλεσιν αὐτῶν, καὶ πᾶς Ἰσραὴλ ἐν πόλεσιν αὐτῶν.
+  - `LXX-Orthodox (Οʹ)`: καὶ ἐκάθισαν οἱ ἱερεῖς καὶ οἱ Λευῖται καὶ οἱ ἀπὸ τοῦ λαοῦ καὶ οἱ ᾄδοντες καὶ οἱ πυλωροὶ καὶ οἱ Ναθινὶμ ἐν πόλεσιν αὐτῶν καὶ πᾶς Ἰσραὴλ ἐν πόλεσιν αὐτῶν.
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over οἱ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Θανιεὶμ' [Swete-Amicarelli] (weight 0.93, confidence 53%) over Ναθινὶμ (Sixtine/Brenton). Also normalised 7 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure). 1 unit(s) are one witness against one, where any choice is weakly supported.

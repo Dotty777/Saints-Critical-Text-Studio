@@ -95,8 +95,13 @@ EDITION_FAMILIES = {
     "grk-swete-lxx": "swete_edition",          # Swete Clean is derived from First1KGreek tlg0527
     "grk-1st1k-lxx": "swete_edition",
     "grk-swete-csv": "swete_edition",          # independent transcription of the same edition (not OCR)
+    "grk-nt-kjtr": "tr_edition",               # printed Textus Receptus editions vote once together
+    "grk-nt-tr-scrivener": "tr_edition",
+    "grk-nt-tr-boyd": "tr_edition",
     "lat-clementine-usfx": "clementine_edition",
     "lat-saints-staging": "clementine_edition",  # Saints Latin column = Clementine, renumbered
+    "lat-vulg-hetzenauer": "clementine_edition", # Hetzenauer 1906 critical Sixto-Clementine
+    "lat-vulg-conte": "clementine_edition",      # Conte 2009 Public Domain Sixto-Clementine
     "heb-wlc-tsv": "leningrad_codex",
     "heb-leningrad-usfx-corrupt": "leningrad_codex",
 }
@@ -104,6 +109,10 @@ EDITION_FAMILIES = {
 # Witness files that are not what their catalogue entry says for one book: (witness id, book slug)
 # -> reason. They are left out of that book's collation and the reason is logged with the chapter.
 WITNESS_BOOK_EXCLUSIONS = {
+    ("grk-lxx-orthodox", "2-maccabees"): (
+        "LXX-Orthodox is left out of 2 Maccabees: its file labelled 2MA (53-2MAgrclxx.usfm) is 4 Maccabees "
+        "(title ΜΑΚΚΑΒΑΙΩΝ Δ, 18 chapters); the set has no 2 Maccabees."
+    ),
     ("grk-swete-lxx", "isaiah"): (
         "Swete Clean is left out of Isaiah: its Isaiah file is Ottley's 1904 transcription of Codex "
         "Alexandrinus (A), a different text and OCR, not Swete (its build overwrote Swete's file). "
@@ -125,7 +134,10 @@ ALIGNMENT_WINDOW = {
 # verse (within two verses) but not the verse itself, it counts as lacking that verse. Manuscript
 # transcriptions (01, 03), Swete and the OT editions are never counted this way — their silence can
 # be a gap in the file, a homoeoteleuton in the codex or a different numbering.
-SILENT_MEANS_ABSENT = {"grk-nt-sblgnt", "grk-nt-nestle1904", "grk-nt-rp2018", "grk-nt-kjtr"}
+SILENT_MEANS_ABSENT = {
+    "grk-nt-sblgnt", "grk-nt-nestle1904", "grk-nt-rp2018", "grk-nt-tcgnt",
+    "grk-nt-pt1904", "grk-nt-kjtr", "grk-nt-tr-scrivener", "grk-nt-tr-boyd",
+}
 
 # Text streams (independent lines of evidence), shared by the engine and the brains.
 # Keys are witness sigla prefixes.
@@ -133,13 +145,35 @@ STREAM_OF_SIGLUM = [
     ("א (01)", "early manuscripts"), ("B (03)", "early manuscripts"),
     ("SRGNT", "modern critical editions"), ("BHP", "modern critical editions"),
     ("SBLGNT", "modern critical editions"), ("Nestle1904", "modern critical editions"),
-    ("RP2018", "Byzantine / ecclesiastical"), ("TR (KJTR)", "Byzantine / ecclesiastical"),
+    ("RP2018", "Byzantine / ecclesiastical"), ("TCGNT", "Byzantine / ecclesiastical"),
+    ("PT1904", "Byzantine / ecclesiastical"), ("TR", "Byzantine / ecclesiastical"),
     ("Swete", "Vaticanus-based LXX (Swete)"), ("1st1K", "Vaticanus-based LXX (Swete)"),  # all three Swete copies
-    ("Sixtine/Brenton", "Sixtine LXX (Brenton)"),
+    ("Sixtine/Brenton", "Sixtine / Ecclesiastical LXX"), ("LXX-Orthodox", "Sixtine / Ecclesiastical LXX"),
     ("MAM", "Aleppo tradition (MAM)"), ("WLC", "Leningrad Codex (WLC)"),
+    ("BenChayyim", "Medieval Masoretic Majority (Ben Chayyim)"),
+    ("Letteris", "Medieval Masoretic Majority (Ben Chayyim)"),
     ("Amiatinus", "early Vulgate manuscript (Amiatinus)"),
-    ("Clem", "Clementine Vulgate"),
+    ("Clem", "Clementine Vulgate"), ("VulgHetzenauer", "Clementine Vulgate"), ("VulgConte", "Clementine Vulgate"),
+    ("VulgSistina", "Sixtine Vulgate (1590)"),
 ]
+
+
+# Majority and ecclesiastical editions collated for the apparatus only (added 17 Nov 2026). Each is
+# re-aligned to the numbering anchor like every witness, and wherever it differs in substance from the
+# edited text its reading is recorded in the apparatus (spelling and pointing conventions go to the
+# disregarded log). They never vote on the text, choose a spelling or feed the corpus lexicon, so the
+# edition keeps its basis: Swete's Codex Vaticanus in the Greek OT, reasoned eclecticism in the Greek
+# NT (the Byzantine stream keeps its two votes, RP2018 and the TR), MAM's pointing in the Hebrew and
+# the Saints Clementine in the Latin. A verse only they print is noted, not printed.
+APPARATUS_ONLY = frozenset({
+    "grk-lxx-orthodox", "grk-nt-tcgnt", "grk-nt-pt1904", "grk-nt-tr-scrivener", "grk-nt-tr-boyd",
+    "heb-benchayyim-1525", "heb-letteris-1852",
+    "lat-vulg-hetzenauer", "lat-vulg-conte", "lat-vulg-sistina",
+})
+
+
+def is_apparatus_only(w) -> bool:
+    return str(w["id"]) in APPARATUS_ONLY
 
 
 # Copies of one edition that were digitised independently of each other (keyed by siglum like the

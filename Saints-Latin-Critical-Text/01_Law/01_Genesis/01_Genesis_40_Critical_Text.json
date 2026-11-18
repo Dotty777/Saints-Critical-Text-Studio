@@ -7,7 +7,7 @@
   "usfm_code": "GEN",
   "chapter": 40,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:10:02Z",
+  "updated_at": "2026-11-18T03:16:09Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -37,6 +37,29 @@
       "license": "CC BY-SA 4.0 (Digital Latin Library transcription)"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 62663,
@@ -47,11 +70,49 @@
       "witness_readings": {
         "Clem1598-USFX": "His ita gestis, accidit ut peccarent duo eunuchi, pincerna regis Ægypti, et pistor, domino suo.",
         "Clem-Saints": "His ita gestis, accidit ut peccarent duo eunuchi, pincerna regis Ægypti, et pistor, domino suo.",
-        "Amiatinus (A)": "His ita gestis accidit ut peccarent duo eunuchi pincerna regis aegypti et pistor domino suo"
+        "Amiatinus (A)": "His ita gestis accidit ut peccarent duo eunuchi pincerna regis aegypti et pistor domino suo",
+        "VulgHetzenauer (1906)": "His ita gestis, accidit ut peccarent duo eunuchi, pincerna regis Ægypti, et pistor, domino suo.",
+        "VulgConte (2009)": "His ita gestis, accidit ut peccarent duo eunuchi, pincerna regis Ægypti, et pistor, domino suo.",
+        "VulgSistina (1590)": "His itaque gestis, accidit ut peccarent duo eunuchi, pincerna regis Aegypti, et pistor, domino suo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "ita",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "itaque",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 1,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ita",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 2,
@@ -123,10 +184,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Iratusque contra eos Pharao (nam alter pincernis præerat, alter pistoribus),",
         "Clem-Saints": "Iratusque contra eos Pharao (nam alter pincernis præerat, alter pistoribus),",
-        "Amiatinus (A)": "iratusque pharao contra eos nam alter pincernis praeerat alter pistoribus"
+        "Amiatinus (A)": "iratusque pharao contra eos nam alter pincernis praeerat alter pistoribus",
+        "VulgHetzenauer (1906)": "Iratusque contra eos Pharao (nam alter pincernis præerat, alter pistoribus)",
+        "VulgConte (2009)": "Iratusque contra eos Pharao (nam alter pincernis præerat, alter pistoribus)",
+        "VulgSistina (1590)": "Iratusque contra eos Pharao (nam alter pincernis praeerat, alter pistoribus)"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 1,
@@ -140,7 +209,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -192,7 +264,10 @@
               "adopt_text": "Pharao",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -302,10 +377,18 @@
       "witness_readings": {
         "Clem1598-USFX": "misit eos in carcerem principis militum, in quo erat vinctus et Joseph.",
         "Clem-Saints": "misit eos in carcerem principis militum, in quo erat vinctus et Joseph.",
-        "Amiatinus (A)": "misit eos in carcerem principis militum ubi erat uinctus […] ioseph"
+        "Amiatinus (A)": "misit eos in carcerem principis militum ubi erat uinctus […] ioseph",
+        "VulgHetzenauer (1906)": "misit eos in carcerem principis militum, in quo erat vinctus et Ioseph.",
+        "VulgConte (2009)": "misit eos in carcerem principis militum, in quo erat vinctus et Ioseph.",
+        "VulgSistina (1590)": "misit eos in carcerem principis militum, in quo erat vinctus et Ioseph."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -319,7 +402,10 @@
               "adopt_text": "in quo",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -410,10 +496,18 @@
       "witness_readings": {
         "Clem1598-USFX": "At custos carceris tradidit eos Joseph, qui et ministrabat eis: aliquantulum temporis fluxerat, et illi in custodia tenebantur.",
         "Clem-Saints": "At custos carceris tradidit eos Joseph, qui et ministrabat eis: aliquantulum temporis fluxerat, et illi in custodia tenebantur.",
-        "Amiatinus (A)": "at custos carceris tradidit eos ioseph qui et ministrabat eis aliquantum temporis fluxerat, et illi in custodia tenebantur"
+        "Amiatinus (A)": "at custos carceris tradidit eos ioseph qui et ministrabat eis aliquantum temporis fluxerat, et illi in custodia tenebantur",
+        "VulgHetzenauer (1906)": "At custos carceris tradidit eos Ioseph, qui et ministrabat eis: aliquantulum temporis fluxerat, et illi in custodia tenebantur.",
+        "VulgConte (2009)": "At custos carceris tradidit eos Ioseph, qui et ministrabat eis: aliquantulum temporis fluxerat, et illi in custodia tenebantur.",
+        "VulgSistina (1590)": "At custos carceris tradidit eos Ioseph, qui et ministrabat eis: aliquantulum temporis fluxerat, et illi in custodia tenebantur."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 10,
@@ -427,7 +521,10 @@
               "adopt_text": "aliquantulum",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -529,10 +626,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Videruntque ambo somnium nocte una, juxta interpretationem congruam sibi:",
         "Clem-Saints": "Videruntque ambo somnium nocte una, juxta interpretationem congruam sibi:",
-        "Amiatinus (A)": "uideruntque ambo somnium nocte una iuxta interpraetationem congruam sibi"
+        "Amiatinus (A)": "uideruntque ambo somnium nocte una iuxta interpraetationem congruam sibi",
+        "VulgHetzenauer (1906)": "Videruntque ambo somnium nocte una iuxta interpretationem congruam sibi:",
+        "VulgConte (2009)": "Videruntque ambo somnium nocte una iuxta interpretationem congruam sibi:",
+        "VulgSistina (1590)": "Videruntque ambo somnium nocte una iuxta interpretationem congruam sibi:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -605,10 +710,18 @@
       "witness_readings": {
         "Clem1598-USFX": "ad quos cum introisset Joseph mane, et vidisset eos tristes,",
         "Clem-Saints": "ad quos cum introisset Joseph mane, et vidisset eos tristes,",
-        "Amiatinus (A)": "ad quos cum introisset ioseph mane et uidisset eos tristes"
+        "Amiatinus (A)": "ad quos cum introisset ioseph mane et uidisset eos tristes",
+        "VulgHetzenauer (1906)": "ad quos cum introisset Ioseph mane, et vidisset eos tristes,",
+        "VulgConte (2009)": "ad quos cum introisset Ioseph mane, et vidisset eos tristes,",
+        "VulgSistina (1590)": "ad quos cum introisset Ioseph mane, et vidisset eos tristes,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -670,10 +783,18 @@
       "witness_readings": {
         "Clem1598-USFX": "sciscitatus est eos, dicens: Cur tristior est hodie solito facies vestra?",
         "Clem-Saints": "sciscitatus est eos, dicens: Cur tristior est hodie solito facies vestra?",
-        "Amiatinus (A)": "sciscitatus est dicens cur tristior est hodie solito facies uestra"
+        "Amiatinus (A)": "sciscitatus est dicens cur tristior est hodie solito facies uestra",
+        "VulgHetzenauer (1906)": "sciscitatus est eos, dicens: Cur tristior est hodie solito facies vestra?",
+        "VulgConte (2009)": "sciscitatus est eos, dicens: Cur tristior est hodie solito facies vestra?",
+        "VulgSistina (1590)": "sciscitatus est eos, dicens: Cur tristior est hodie solito facies vestra?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 2,
@@ -687,7 +808,10 @@
               "adopt_text": "eos",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -778,10 +902,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Qui responderunt: Somnium vidimus, et non est qui interpretetur nobis. Dixitque ad eos Joseph: Numquid non Dei est interpretatio? referte mihi quid videritis.",
         "Clem-Saints": "Qui responderunt: Somnium vidimus, et non est qui interpretetur nobis. Dixitque ad eos Joseph: Numquid non Dei est interpretatio? referte mihi quid videritis.",
-        "Amiatinus (A)": "qui responderunt somnium uidimus et non est qui interpraetetur nobis dixitque ad eos ioseph numquid non dei est interpretatio referte mihi quid uideritis"
+        "Amiatinus (A)": "qui responderunt somnium uidimus et non est qui interpraetetur nobis dixitque ad eos ioseph numquid non dei est interpretatio referte mihi quid uideritis",
+        "VulgHetzenauer (1906)": "Qui responderunt: Somnium vidimus, et non est qui interpretetur nobis. Dixitque ad eos Ioseph: Numquid non Dei est interpretatio? referte mihi quid videritis.",
+        "VulgConte (2009)": "Qui responderunt: Somnium vidimus, et non est qui interpretetur nobis. Dixitque ad eos Ioseph: Numquid non Dei est interpretatio? referte mihi quid videritis.",
+        "VulgSistina (1590)": "Qui responderunt: Somnium vidimus, et non est qui interpretetur nobis. Dixitque ad eos Ioseph: Numquid non Dei est interpretatio? referte mihi quid videritis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -931,10 +1063,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Narravit prior, præpositus pincernarum, somnium suum: Videbam coram me vitem,",
         "Clem-Saints": "Narravit prior, præpositus pincernarum, somnium suum: Videbam coram me vitem,",
-        "Amiatinus (A)": "narrauit prior praepositus pincernarum somnium suum uidebam coram me uitem"
+        "Amiatinus (A)": "narrauit prior praepositus pincernarum somnium suum uidebam coram me uitem",
+        "VulgHetzenauer (1906)": "Narravit prior, præpositus pincernarum, somnium suum: Videbam coram me vitem,",
+        "VulgConte (2009)": "Narravit prior, præpositus pincernarum, somnium suum: Videbam coram me vitem,",
+        "VulgSistina (1590)": "Narravit prior, praepositus pincernarum, somnium suum: Videbam coram me vitem,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1029,10 +1169,18 @@
       "witness_readings": {
         "Clem1598-USFX": "in qua erant tres propagines, crescere paulatim in gemmas, et post flores uvas maturescere:",
         "Clem-Saints": "in qua erant tres propagines, crescere paulatim in gemmas, et post flores uvas maturescere:",
-        "Amiatinus (A)": "in qua erant tres propagines crescere paulatim gemmas et post flores uuas maturescere"
+        "Amiatinus (A)": "in qua erant tres propagines crescere paulatim gemmas et post flores uuas maturescere",
+        "VulgHetzenauer (1906)": "in qua erant tres propagines, crescere paulatim in gemmas, et post flores uvas maturescere:",
+        "VulgConte (2009)": "in qua erant tres propagines, crescere paulatim in gemmas, et post flores uvas maturescere:",
+        "VulgSistina (1590)": "in qua erant tres propagines, crescere paulatim in gemmas, et post flores uvas maturescere:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 7,
@@ -1046,7 +1194,10 @@
               "adopt_text": "in",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1148,10 +1299,18 @@
       "witness_readings": {
         "Clem1598-USFX": "calicemque Pharaonis in manu mea: tuli ergo uvas, et expressi in calicem quem tenebam, et tradidi poculum Pharaoni.",
         "Clem-Saints": "calicemque Pharaonis in manu mea: tuli ergo uvas, et expressi in calicem quem tenebam, et tradidi poculum Pharaoni.",
-        "Amiatinus (A)": "calicemque pharaonis in manu mea tuli ergo uuas et expressi in calicem quem tenebam, et tradidi poculum pharaoni"
+        "Amiatinus (A)": "calicemque pharaonis in manu mea tuli ergo uuas et expressi in calicem quem tenebam, et tradidi poculum pharaoni",
+        "VulgHetzenauer (1906)": "calicemque Pharaonis in manu mea: tuli ergo uvas, et expressi in calicem quem tenebam, et tradidi poculum Pharaoni.",
+        "VulgConte (2009)": "calicemque Pharaonis in manu mea: tuli ergo uvas, et expressi in calicem quem tenebam, et tradidi poculum Pharaoni.",
+        "VulgSistina (1590)": "calicemque Pharaonis in manu mea: tuli ergo uvas, et expressi in calicem quem tenebam, et tradidi poculum Pharaoni."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1213,10 +1372,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Respondit Joseph: Hæc est interpretatio somnii: tres propagines, tres adhuc dies sunt:",
         "Clem-Saints": "Respondit Joseph: Hæc est interpretatio somnii: tres propagines, tres adhuc dies sunt:",
-        "Amiatinus (A)": "respondit ioseph haec est interpretatio somnii tres propagines tres adhuc dies sunt"
+        "Amiatinus (A)": "respondit ioseph haec est interpretatio somnii tres propagines tres adhuc dies sunt",
+        "VulgHetzenauer (1906)": "Respondit Ioseph: Hæc est interpretatio somnii: Tres propagines, tres adhuc dies sunt:",
+        "VulgConte (2009)": "Respondit Ioseph: Hæc est interpretatio somnii: Tres propagines, tres adhuc dies sunt:",
+        "VulgSistina (1590)": "Respondit Ioseph: Haec est interpretatio somnii: Tres propagines, tres adhuc dies sunt:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1300,10 +1467,18 @@
       "witness_readings": {
         "Clem1598-USFX": "post quos recordabitur Pharao ministerii tui, et restituet te in gradum pristinum: dabisque ei calicem juxta officium tuum, sicut ante facere consueveras.",
         "Clem-Saints": "post quos recordabitur Pharao ministerii tui, et restituet te in gradum pristinum: dabisque ei calicem juxta officium tuum, sicut ante facere consueveras.",
-        "Amiatinus (A)": "post quos recordabitur pharao magisterii tui et restituet te in gradum pristinum dabisque ei calicem iuxta officium tuum sicut facere ante […]"
+        "Amiatinus (A)": "post quos recordabitur pharao magisterii tui et restituet te in gradum pristinum dabisque ei calicem iuxta officium tuum sicut facere ante […]",
+        "VulgHetzenauer (1906)": "post quos recordabitur Pharao ministerii tui, et restituet te in gradum pristinum: dabisque ei calicem iuxta officium tuum, sicut ante facere consueveras.",
+        "VulgConte (2009)": "post quos recordabitur Pharao ministerii tui, et restituet te in gradum pristinum: dabisque ei calicem iuxta officium tuum, sicut ante facere consueveras.",
+        "VulgSistina (1590)": "post quos recordabitur Pharao ministerii tui, et restituet te in gradum pristinum: dabisque ei calicem iuxta officium tuum, sicut ante facere consueveras."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 4,
@@ -1317,7 +1492,10 @@
               "adopt_text": "ministerii",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1354,7 +1532,10 @@
           "lemma": "om.",
           "lemma_witnesses": [
             "Clem1598-USFX",
-            "Clem-Saints"
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
           ],
           "variants": [
             {
@@ -1413,7 +1594,10 @@
               "adopt_text": "consueveras",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1526,10 +1710,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Tantum memento mei, cum bene tibi fuerit, et facias mecum misericordiam: ut suggeras Pharaoni ut educat me de isto carcere:",
         "Clem-Saints": "Tantum memento mei, cum bene tibi fuerit, et facias mecum misericordiam: ut suggeras Pharaoni ut educat me de isto carcere:",
-        "Amiatinus (A)": "tantum memento mei cum tibi bene fuerit et facies mecum misericordiam ut suggeras pharaoni et educat me de isto carcere"
+        "Amiatinus (A)": "tantum memento mei cum tibi bene fuerit et facies mecum misericordiam ut suggeras pharaoni et educat me de isto carcere",
+        "VulgHetzenauer (1906)": "Tantum memento mei, cum bene tibi fuerit, et facias mecum misericordiam: ut suggeras Pharaoni ut educat me de isto carcere:",
+        "VulgConte (2009)": "Tantum memento mei, cum bene tibi fuerit, et facias mecum misericordiam: ut suggeras Pharaoni ut educat me de isto carcere:",
+        "VulgSistina (1590)": "Tantum memento mei, cum bene tibi fuerit, et facias mecum misericordiam: ut suggeras Pharaoni ut educat me de isto carcere:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 4,
@@ -1546,9 +1738,18 @@
                 "Clem-Saints"
               ],
               "weight_sum": 0.88
+            },
+            {
+              "reading": "tibi",
+              "witnesses": [
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'tibi bene' [Amiatinus (A)] (weight 0.97, confidence 53%) over bene tibi (Clem1598-USFX, Clem-Saints).",
+          "note": "[Variation unit spanning several words] Adopted 'tibi bene' [Amiatinus (A)] (weight 0.97, confidence 53%) over bene tibi (Clem1598-USFX, Clem-Saints). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
           "word_index": 4,
           "word_count": 2,
           "kind": "word",
@@ -1587,7 +1788,10 @@
               "adopt_text": "facias",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1631,7 +1835,10 @@
               "adopt_text": "ut",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1755,11 +1962,49 @@
       "witness_readings": {
         "Clem1598-USFX": "quia furto sublatus sum de terra Hebræorum, et hic innocens in lacum missus sum.",
         "Clem-Saints": "quia furto sublatus sum de terra Hebræorum, et hic innocens in lacum missus sum.",
-        "Amiatinus (A)": "quia furto sublatus sum de terra hebreorum et hic innocens in lacum missus sum"
+        "Amiatinus (A)": "quia furto sublatus sum de terra hebreorum et hic innocens in lacum missus sum",
+        "VulgHetzenauer (1906)": "quia furto sublatus sum de terra Hebræorum, et hic innocens in lacum missus sum.",
+        "VulgConte (2009)": "quia furto sublatus sum de terra Hebræorum, et hic innocens in lacum missus sum.",
+        "VulgSistina (1590)": "quia furtim sublatus sum de terra Hebraeorum, et hic innocens in lacum missus sum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "furto",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "furtim",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 1,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "furto",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 6,
@@ -1798,10 +2043,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Videns pistorum magister quod prudenter somnium dissolvisset, ait: Et ego vidi somnium: quod tria canistra farinæ haberem super caput meum:",
         "Clem-Saints": "Videns pistorum magister quod prudenter somnium dissolvisset, ait: Et ego vidi somnium: quod tria canistra farinæ haberem super caput meum:",
-        "Amiatinus (A)": "uidens pistorum magister quod prudenter somnium dissoluisset ait et ego uidi somnium quod haberem tria canistra farinae super caput meum"
+        "Amiatinus (A)": "uidens pistorum magister quod prudenter somnium dissoluisset ait et ego uidi somnium quod haberem tria canistra farinae super caput meum",
+        "VulgHetzenauer (1906)": "Videns pistorum magister quod prudenter somnium dissolvisset, ait: Et ego vidi somnium, Quod tria canistra farinæ haberem super caput meum:",
+        "VulgConte (2009)": "Videns pistorum magister quod prudenter somnium dissolvisset, ait: Et ego vidi somnium: Quod tria canistra farinæ haberem super caput meum:",
+        "VulgSistina (1590)": "Videns pistorum magister quod prudenter somnium dissolvisset, ait: Et ego vidi somnium, Quod tria canistra farinae haberem super caput meum:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 13,
@@ -1815,7 +2068,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1867,7 +2123,10 @@
               "adopt_text": "haberem",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2021,10 +2280,18 @@
       "witness_readings": {
         "Clem1598-USFX": "et in uno canistro quod erat excelsius, portare me omnes cibos qui fiunt arte pistoria, avesque comedere ex eo.",
         "Clem-Saints": "et in uno canistro quod erat excelsius, portare me omnes cibos qui fiunt arte pistoria, avesque comedere ex eo.",
-        "Amiatinus (A)": "et in uno canistro quod erat excelsius portare me omnes cibos qui fiunt arte pistoria auesque comedere ex eo"
+        "Amiatinus (A)": "et in uno canistro quod erat excelsius portare me omnes cibos qui fiunt arte pistoria auesque comedere ex eo",
+        "VulgHetzenauer (1906)": "et in uno canistro quod erat excelsius, portare me omnes cibos qui fiunt arte pistoria, avesque comedere ex eo.",
+        "VulgConte (2009)": "et in uno canistro quod erat excelsius, portare me omnes cibos qui fiunt arte pistoria, avesque comedere ex eo.",
+        "VulgSistina (1590)": "et in uno canistro quod erat excelsius, portare me omnes cibos qui fiunt arte pistoria, avesque comedere ex eo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2086,10 +2353,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Respondit Joseph: Hæc est interpretatio somnii: tria canistra, tres adhuc dies sunt:",
         "Clem-Saints": "Respondit Joseph: Hæc est interpretatio somnii: tria canistra, tres adhuc dies sunt:",
-        "Amiatinus (A)": "respondit ioseph haec est interpretatio somnii tria canistra tres adhuc dies sunt"
+        "Amiatinus (A)": "respondit ioseph haec est interpretatio somnii tria canistra tres adhuc dies sunt",
+        "VulgHetzenauer (1906)": "Respondit Ioseph: Hæc est interpretatio somnii: Tria canistra, tres adhuc dies sunt:",
+        "VulgConte (2009)": "Respondit Ioseph: Hæc est interpretatio somnii: Tria canistra, tres adhuc dies sunt:",
+        "VulgSistina (1590)": "Respondit Ioseph: Haec est interpretatio somnii: Tria canistra, tres adhuc dies sunt:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2173,10 +2448,18 @@
       "witness_readings": {
         "Clem1598-USFX": "post quos auferet Pharao caput tuum, ac suspendet te in cruce, et lacerabunt volucres carnes tuas.",
         "Clem-Saints": "post quos auferet Pharao caput tuum, ac suspendet te in cruce, et lacerabunt volucres carnes tuas.",
-        "Amiatinus (A)": "post quos auferet pharao caput tuum ac suspendet te in crucem et lacerabunt uolucres carnes tuas"
+        "Amiatinus (A)": "post quos auferet pharao caput tuum ac suspendet te in crucem et lacerabunt uolucres carnes tuas",
+        "VulgHetzenauer (1906)": "post quos auferet Pharao caput tuum, ac suspendet te in cruce, et lacerabunt volucres carnes tuas.",
+        "VulgConte (2009)": "post quos auferet Pharao caput tuum, ac suspendet te in cruce, et lacerabunt volucres carnes tuas.",
+        "VulgSistina (1590)": "post quos auferet Pharao caput tuum, ac suspendet te in cruce, et lacerabunt volucres carnes tuas."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 10,
@@ -2190,7 +2473,10 @@
               "adopt_text": "cruce",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2292,10 +2578,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Exinde dies tertius natalitius Pharaonis erat: qui faciens grande convivium pueris suis, recordatus est inter epulas magistri pincernarum, et pistorum principis.",
         "Clem-Saints": "Exinde dies tertius natalitius Pharaonis erat: qui faciens grande convivium pueris suis, recordatus est inter epulas magistri pincernarum, et pistorum principis.",
-        "Amiatinus (A)": "exin dies tertius natalicius pharaonis erat qui faciens grande conuiuium pueris suis recordatus est inter epulas magistri pincernarum et pistorum principis"
+        "Amiatinus (A)": "exin dies tertius natalicius pharaonis erat qui faciens grande conuiuium pueris suis recordatus est inter epulas magistri pincernarum et pistorum principis",
+        "VulgHetzenauer (1906)": "Exinde dies tertius natalitius Pharaonis erat: qui faciens grande convivium pueris suis, recordatus est inter epulas magistri pincernarum, et pistorum principis.",
+        "VulgConte (2009)": "Exinde dies tertius natalitius Pharaonis erat: qui faciens grande convivium pueris suis, recordatus est inter epulas magistri pincernarum, et pistorum principis.",
+        "VulgSistina (1590)": "Exinde dies tertius natalitius Pharaonis erat: qui faciens grande convivium pueris suis, recordatus est inter epulas magistri pincernarum, et pistorum principis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 0,
@@ -2309,7 +2603,10 @@
               "adopt_text": "Exinde",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2444,10 +2741,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Restituitque alterum in locum suum, ut porrigeret ei poculum:",
         "Clem-Saints": "Restituitque alterum in locum suum, ut porrigeret ei poculum:",
-        "Amiatinus (A)": "restituitque alterum in locum suum ut porrigeret regi poculum"
+        "Amiatinus (A)": "restituitque alterum in locum suum ut porrigeret regi poculum",
+        "VulgHetzenauer (1906)": "Restituitque alterum in locum suum, ut porrigeret ei poculum:",
+        "VulgConte (2009)": "Restituitque alterum in locum suum, ut porrigeret ei poculum:",
+        "VulgSistina (1590)": "Restituitque alterum in locum suum, ut porrigeret ei poculum:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 7,
@@ -2461,7 +2766,10 @@
               "adopt_text": "ei",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2552,10 +2860,18 @@
       "witness_readings": {
         "Clem1598-USFX": "alterum suspendit in patibulo, ut conjectoris veritas probaretur.",
         "Clem-Saints": "alterum suspendit in patibulo, ut conjectoris veritas probaretur.",
-        "Amiatinus (A)": "alterum suspendit in patibulo ut coniectoris ueritas probaretur"
+        "Amiatinus (A)": "alterum suspendit in patibulo ut coniectoris ueritas probaretur",
+        "VulgHetzenauer (1906)": "alterum suspendit in patibulo, ut coniectoris veritas probaretur.",
+        "VulgConte (2009)": "alterum suspendit in patibulo, ut coniectoris veritas probaretur.",
+        "VulgSistina (1590)": "alterum suspendit in patibulo, ut coniectoris veritas probaretur."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2617,10 +2933,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et tamen succedentibus prosperis, præpositus pincernarum oblitus est interpretis sui.",
         "Clem-Saints": "Et tamen succedentibus prosperis, præpositus pincernarum oblitus est interpretis sui.",
-        "Amiatinus (A)": "ad tamen succedentibus prosperis praepositus pincernarum oblitus est interpretis sui"
+        "Amiatinus (A)": "ad tamen succedentibus prosperis praepositus pincernarum oblitus est interpretis sui",
+        "VulgHetzenauer (1906)": "Et tamen succedentibus prosperis, præpositus pincernarum oblitus est interpretis sui.",
+        "VulgConte (2009)": "Et tamen succedentibus prosperis, præpositus pincernarum oblitus est interpretis sui.",
+        "VulgSistina (1590)": "Et tamen succedentibus prosperis, praepositus pincernarum oblitus est interpretis sui."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 0,
@@ -2634,7 +2958,10 @@
               "adopt_text": "Et",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }

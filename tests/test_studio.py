@@ -1056,7 +1056,9 @@ class TestRealCorpus(unittest.TestCase):
         self.assertGreaterEqual(lat["variant_verse_count"], 1)
         g50 = self.engine.collate_and_adjudicate("latin", "genesis", 50)
         self.assertNotIn("explicit", self.verse(g50, 26)["critical_text"])
-        self.assertEqual(self.engine.collate_and_adjudicate("latin", "lamentations", 1)["variant_verse_count"], 0)
+        lam1 = self.engine.collate_and_adjudicate("latin", "lamentations", 1)
+        self.assertEqual(self.verse(lam1, 1)["apparatus"], [], "acrostic and prologue formatting inside Clementine/Sixtine is not a variant")
+        self.assertLessEqual(lam1["variant_verse_count"], 2, "only real VulgSistina 1590 variants (e.g. Iuda vs Judas in 1:3) appear")
 
     def test_adopt_variant_is_positional_and_locks(self) -> None:
         res = self.engine.collate_and_adjudicate("greek", "matthew", 1)
@@ -1232,6 +1234,70 @@ class TestRealCorpus(unittest.TestCase):
         self.assertIn("filii Dodan fuerunt", self.verse(gen25, 3)["critical_text"])
         gen44 = self.engine.collate_and_adjudicate("latin", "genesis", 44)
         self.assertIn("(necdum enim de loco abierant)", self.verse(gen44, 14)["critical_text"])
+
+    def test_trilingual_majority_witnesses_loaded_and_collated(self) -> None:
+        # 1. Greek NT: Robinson-Pierpont, Boyd TCGNT, Antoniades 1904, KJTR, Scrivener 1894, Boyd TR
+        jhn1 = self.engine.collate_and_adjudicate("greek", "john", 1)
+        w_jhn1 = self.verse(jhn1, 1)["witness_readings"]
+        for sig in ("RP2018 (Byz)", "TCGNT (Byz)", "PT1904 (Byz)", "TR (KJTR)", "TR-Scrivener (1894)", "TR-Boyd (Elz/Scr/Steph)"):
+            self.assertIn(sig, w_jhn1)
+
+        # 2. Greek OT: Orthodox Ecclesiastical Septuagint alongside Swete & Sixtine/Brenton
+        gen1 = self.engine.collate_and_adjudicate("greek", "genesis", 1)
+        self.assertIn("LXX-Orthodox (Οʹ)", self.verse(gen1, 1)["witness_readings"])
+
+        # 3. Hebrew OT: Ben Chayyim (1525) & Letteris (1852) alongside MAM & WLC (Deut 23:2 דכא vs דכה)
+        deu23 = self.engine.collate_and_adjudicate("hebrew", "deuteronomy", 23)
+        v2 = self.verse(deu23, 2)
+        self.assertIn("BenChayyim (1525)", v2["witness_readings"])
+        self.assertIn("Letteris (1852)", v2["witness_readings"])
+        self.assertTrue(v2["witness_readings"]["BenChayyim (1525)"].split()[1].endswith("א"))
+        self.assertTrue(v2["disregarded"] or v2["apparatus"])
+
+        # 4. Latin OT/NT: Hetzenauer (1906), Conte (2009), Sixtine (1590), plus Stuttgart quarantined
+        lat_gen1 = self.engine.collate_and_adjudicate("latin", "genesis", 1)
+        v2_lat = self.verse(lat_gen1, 2)
+        for sig in ("VulgHetzenauer (1906)", "VulgConte (2009)", "VulgSistina (1590)"):
+            self.assertIn(sig, v2_lat["witness_readings"])
+        self.assertNotIn("Stuttgart-BSV [QUARANTINED]", v2_lat["witness_readings"])
+        self.assertTrue(any("Domini" in x["reading"] for a in v2_lat["apparatus"] for x in a["variants"]))
+
+    def test_majority_editions_are_apparatus_witnesses_that_never_vote(self) -> None:
+        from studio.catalog import APPARATUS_ONLY
+        self.assertIn("grk-nt-tcgnt", APPARATUS_ONLY)
+        # Matt 6:13: the doxology stays out of the text and is recorded with all six Byzantine/TR editions.
+        m6 = self.verse(self.engine.collate_and_adjudicate("greek", "matthew", 6), 13)
+        self.assertNotIn("δύναμις", m6["critical_text"])
+        doxology = [v for a in m6["apparatus"] for v in a["variants"] if "δύναμις" in v["reading"]]
+        self.assertTrue(doxology and {"TCGNT (Byz)", "PT1904 (Byz)", "RP2018 (Byz)"} <= set(doxology[0]["witnesses"]))
+        self.assertIn("TCGNT (Byz)", m6["witness_readings"])
+        self.assertIn("TCGNT (Byz)", m6["apparatus_witnesses"])
+        # John 1:18 keeps μονογενὴς θεός; the Byzantine/TR υἱός is in the apparatus.
+        j1 = self.verse(self.engine.collate_and_adjudicate("greek", "john", 1), 18)
+        self.assertIn("θεὸς", j1["critical_text"])
+        # 1 Sam 17:12-31 (lacking in B, printed by the Orthodox LXX only) are not printed.
+        s17 = self.engine.collate_and_adjudicate("greek", "1-samuel", 17)
+        self.assertNotIn(12, [v["verse"] for v in s17["verses"]])
+        # MAM's pointing stays (qamats qatan in כׇּל), and Letteris's consonantal variant is recorded.
+        g1 = self.verse(self.engine.collate_and_adjudicate("hebrew", "genesis", 1), 21)
+        self.assertIn("כׇּל", g1["critical_text"])
+        d23 = self.verse(self.engine.collate_and_adjudicate("hebrew", "deuteronomy", 23), 2)
+        unit = next(a for a in d23["apparatus"] if any("Letteris (1852)" in v["witnesses"] for v in a["variants"]))
+        self.assertIn("BenChayyim (1525)", unit["lemma_witnesses"])
+        # The Hetzenauer/Conte files lack Lamentations' prologue: not recorded as their omission.
+        lam1 = self.verse(self.engine.collate_and_adjudicate("latin", "lamentations", 1), 1)
+        self.assertFalse(any("VulgHetzenauer (1906)" in v["witnesses"] for a in lam1["apparatus"] for v in a["variants"]))
+
+    def test_orthodox_septuagint_file_cleanup(self) -> None:
+        from studio.catalog import BOOKS_BY_SLUG, WITNESS_BOOK_EXCLUSIONS
+        from studio.parsers import load_book_from_witness
+        self.assertIn(("grk-lxx-orthodox", "2-maccabees"), WITNESS_BOOK_EXCLUSIONS, "its 2MA file is 4 Maccabees")
+        w = next(w for w in self.engine.list_witnesses("greek") if w["id"] == "grk-lxx-orthodox")
+        deu = load_book_from_witness(w, BOOKS_BY_SLUG["deuteronomy"])
+        self.assertTrue(deu[2][10].startswith("οἱ Ὀμμὶν"), "verse 10, run on inside 9 as '(10 …', is split out")
+        self.assertNotIn("(10", deu[2][9])
+        self.assertNotIn("Κεφ.", load_book_from_witness(w, BOOKS_BY_SLUG["exodus"])[36][8])
+        self.assertNotRegex(load_book_from_witness(w, BOOKS_BY_SLUG["1-kings"])[2][35], r"\d")
 
     def test_greek_zephaniah_3_psalms_phantoms_and_orthographic_repairs(self) -> None:
         zep3 = self.engine.collate_and_adjudicate("greek", "zephaniah", 3)

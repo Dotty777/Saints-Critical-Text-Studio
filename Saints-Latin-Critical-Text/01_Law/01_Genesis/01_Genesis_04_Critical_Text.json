@@ -7,7 +7,7 @@
   "usfm_code": "GEN",
   "chapter": 4,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:09:57Z",
+  "updated_at": "2026-11-18T03:16:03Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -35,6 +35,29 @@
       "license": "CC BY-SA 4.0 (Digital Latin Library transcription)"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 61571,
@@ -45,10 +68,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Adam vero cognovit uxorem suam Hevam, quæ concepit et peperit Cain, dicens: Possedi hominem per Deum.",
         "Clem-Saints": "Adam vero cognovit uxorem suam Hevam, quæ concepit et peperit Cain, dicens: Possedi hominem per Deum.",
-        "Amiatinus (A)": "Adam uero cognouit haeuam uxorem suam quae concepit et peperit cain dicens possedi hominem per dominum"
+        "Amiatinus (A)": "Adam uero cognouit haeuam uxorem suam quae concepit et peperit cain dicens possedi hominem per dominum",
+        "VulgHetzenauer (1906)": "Adam vero cognovit uxorem suam Hevam: quæ concepit et peperit Cain, dicens: Possedi hominem per Deum.",
+        "VulgConte (2009)": "Adam vero cognovit uxorem suam Hevam: quæ concepit et peperit Cain, dicens: Possedi hominem per Deum.",
+        "VulgSistina (1590)": "Adam vero cognovit uxorem suam Hevam: quae concepit et peperit Cain, dicens: Possedi hominem per Deum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 3,
@@ -62,7 +93,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -114,7 +148,10 @@
               "adopt_text": "Hevam",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -166,7 +203,10 @@
               "adopt_text": "Deum",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -290,10 +330,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Rursumque peperit fratrem ejus Abel. Fuit autem Abel pastor ovium, et Cain agricola.",
         "Clem-Saints": "Rursumque peperit fratrem ejus Abel. Fuit autem Abel pastor ovium, et Cain agricola.",
-        "Amiatinus (A)": "rursusque peperit fratrem eius abel fuit autem abel pastor ouium et cain agricola"
+        "Amiatinus (A)": "rursusque peperit fratrem eius abel fuit autem abel pastor ouium et cain agricola",
+        "VulgHetzenauer (1906)": "Rursumque peperit fratrem eius Abel. Fuit autem Abel pastor ovium, et Cain agricola.",
+        "VulgConte (2009)": "Rursumque peperit fratrem eius Abel. Fuit autem Abel pastor ovium, et Cain agricola.",
+        "VulgSistina (1590)": "Rursumque peperit fratrem eius Abel. Fuit autem Abel pastor ovium, et Cain agricola."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 0,
@@ -307,7 +355,10 @@
               "adopt_text": "Rursumque",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -442,10 +493,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Factum est autem post multos dies ut offerret Cain de fructibus terræ munera Domino.",
         "Clem-Saints": "Factum est autem post multos dies ut offerret Cain de fructibus terræ munera Domino.",
-        "Amiatinus (A)": "Factum est autem post multos dies ut offerret cain de fructibus terrae munera domino"
+        "Amiatinus (A)": "Factum est autem post multos dies ut offerret cain de fructibus terrae munera domino",
+        "VulgHetzenauer (1906)": "Factum est autem post multos dies ut offerret Cain de fructibus terræ munera Domino.",
+        "VulgConte (2009)": "Factum est autem post multos dies ut offerret Cain de fructibus terræ munera Domino.",
+        "VulgSistina (1590)": "Factum est autem post multos dies ut offerret Cain de fructibus terrae munera Domino."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -496,10 +555,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Abel quoque obtulit de primogenitis gregis sui, et de adipibus eorum: et respexit Dominus ad Abel, et ad munera ejus.",
         "Clem-Saints": "Abel quoque obtulit de primogenitis gregis sui, et de adipibus eorum: et respexit Dominus ad Abel, et ad munera ejus.",
-        "Amiatinus (A)": "abel quoque obtulit de primogenitis gregis sui et de adipibus eorum et respexit dominus ad abel et ad munera eius"
+        "Amiatinus (A)": "abel quoque obtulit de primogenitis gregis sui et de adipibus eorum et respexit dominus ad abel et ad munera eius",
+        "VulgHetzenauer (1906)": "Abel quoque obtulit de primogenitis gregis sui, et de adipibus eorum: et respexit Dominus ad Abel, et ad munera eius.",
+        "VulgConte (2009)": "Abel quoque obtulit de primogenitis gregis sui, et de adipibus eorum: et respexit Dominus ad Abel, et ad munera eius.",
+        "VulgSistina (1590)": "Abel quoque obtulit de primogenitis gregis sui, et de adipibus eorum: et respexit Dominus ad Abel, et ad munera eius."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -583,11 +650,49 @@
       "witness_readings": {
         "Clem1598-USFX": "Ad Cain vero, et ad munera illius non respexit: iratusque est Cain vehementer, et concidit vultus ejus.",
         "Clem-Saints": "Ad Cain vero, et ad munera illius non respexit: iratusque est Cain vehementer, et concidit vultus ejus.",
-        "Amiatinus (A)": "ad cain uero et ad munera illius non respexit iratusque est cain uehementer et concidit uultus eius"
+        "Amiatinus (A)": "ad cain uero et ad munera illius non respexit iratusque est cain uehementer et concidit uultus eius",
+        "VulgHetzenauer (1906)": "Ad Cain vero, et ad munera illius non respexit: iratusque est Cain vehementer, et concidit vultus eius.",
+        "VulgConte (2009)": "Ad Cain vero, et ad munera illius non respexit: iratusque est Cain vehementer, et concidit vultus eius.",
+        "VulgSistina (1590)": "Ad Cain autem, et ad munera illius non respexit: iratusque est Cain vehementer, et concidit vultus eius."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "vero,",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "autem,",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 2,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "uero",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -692,10 +797,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Dixitque Dominus ad eum: Quare iratus es? et cur concidit facies tua?",
         "Clem-Saints": "Dixitque Dominus ad eum: Quare iratus es? et cur concidit facies tua?",
-        "Amiatinus (A)": "dixitque dominus ad eum quare mestus es et cur concidit facies tua"
+        "Amiatinus (A)": "dixitque dominus ad eum quare mestus es et cur concidit facies tua",
+        "VulgHetzenauer (1906)": "Dixitque Dominus ad eum: Quare iratus es? et cur concidit facies tua?",
+        "VulgConte (2009)": "Dixitque Dominus ad eum: Quare iratus es? et cur concidit facies tua?",
+        "VulgSistina (1590)": "Dixitque Dominus ad eum: Quare iratus es? et cur concidit facies tua?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 5,
@@ -709,7 +822,10 @@
               "adopt_text": "iratus",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -833,11 +949,49 @@
       "witness_readings": {
         "Clem1598-USFX": "nonne si bene egeris, recipies: sin autem male, statim in foribus peccatum aderit? sed sub te erit appetitus ejus, et tu dominaberis illius.",
         "Clem-Saints": "nonne si bene egeris, recipies: sin autem male, statim in foribus peccatum aderit? sed sub te erit appetitus ejus, et tu dominaberis illius.",
-        "Amiatinus (A)": "nonne si bene egeris recipies sin autem male statim in foribus peccatum aderit sed sub te erit appetitus eius et tu dominaberis illius"
+        "Amiatinus (A)": "nonne si bene egeris recipies sin autem male statim in foribus peccatum aderit sed sub te erit appetitus eius et tu dominaberis illius",
+        "VulgHetzenauer (1906)": "Nonne si bene egeris, recipies: sin autem male, statim in foribus peccatum aderit? sed sub te erit appetitus eius, et tu dominaberis illius.",
+        "VulgConte (2009)": "Nonne si bene egeris, recipies: sin autem male, statim in foribus peccatum aderit? sed sub te erit appetitus eius, et tu dominaberis illius.",
+        "VulgSistina (1590)": "Nonne si bene egeris, recipies: sin autem male, statim in foribus peccatum tuum aderit? sed sub te erit appetitus eius, et tu dominaberis illius."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "tuum",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 12,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 3,
@@ -920,10 +1074,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Dixitque Cain ad Abel fratrem suum: Egrediamur foras. Cumque essent in agro, consurrexit Cain adversus fratrem suum Abel, et interfecit eum.",
         "Clem-Saints": "Dixitque Cain ad Abel fratrem suum: Egrediamur foras. Cumque essent in agro, consurrexit Cain adversus fratrem suum Abel, et interfecit eum.",
-        "Amiatinus (A)": "dixitque cain ad abel fratrem suum egrediamur foras cumque essent in agro consurrexit cain aduersus abel fratrem suum et interfecit eum"
+        "Amiatinus (A)": "dixitque cain ad abel fratrem suum egrediamur foras cumque essent in agro consurrexit cain aduersus abel fratrem suum et interfecit eum",
+        "VulgHetzenauer (1906)": "Dixitque Cain ad Abel fratrem suum: Egrediamur foras. Cumque essent in agro, consurrexit Cain adversus fratrem suum Abel, et interfecit eum.",
+        "VulgConte (2009)": "Dixitque Cain ad Abel fratrem suum: Egrediamur foras. Cumque essent in agro, consurrexit Cain adversus fratrem suum Abel, et interfecit eum.",
+        "VulgSistina (1590)": "Dixitque Cain ad Abel fratrem suum: Egrediamur foras. Cumque essent in agro, consurrexit Cain adversus fratrem suum Abel, et interfecit eum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 15,
@@ -937,7 +1099,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -989,7 +1154,10 @@
               "adopt_text": "Abel",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1176,11 +1344,48 @@
       "witness_readings": {
         "Clem1598-USFX": "Et ait Dominus ad Cain: Ubi est Abel frater tuus? Qui respondit: Nescio: num custos fratris mei sum ego?",
         "Clem-Saints": "Et ait Dominus ad Cain: Ubi est Abel frater tuus? Qui respondit: Nescio: num custos fratris mei sum ego?",
-        "Amiatinus (A)": "et ait dominus ad cain ubi est abel frater tuus qui respondit nescio num custos fratris mei sum"
+        "Amiatinus (A)": "et ait dominus ad cain ubi est abel frater tuus qui respondit nescio num custos fratris mei sum",
+        "VulgHetzenauer (1906)": "Et ait Dominus ad Cain: Ubi est Abel frater tuus? Qui respondit: Nescio: Num custos fratris mei sum ego?",
+        "VulgConte (2009)": "Et ait Dominus ad Cain: Ubi est Abel frater tuus? Qui respondit: Nescio: Num custos fratris mei sum ego?",
+        "VulgSistina (1590)": "Et ait Dominus ad Cain: Ubi est Abel frater tuus? Qui respondit: Nescio: Numquid custos fratris mei sum ego?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "num",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "Numquid",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 13,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "num",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
         {
           "slot_index": 18,
           "lemma": "om.",
@@ -1193,7 +1398,10 @@
               "adopt_text": "ego",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1350,10 +1558,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Dixitque ad eum: Quid fecisti? vox sanguinis fratris tui clamat ad me de terra.",
         "Clem-Saints": "Dixitque ad eum: Quid fecisti? vox sanguinis fratris tui clamat ad me de terra.",
-        "Amiatinus (A)": "dixitque ad eum quid fecisti uox sanguinis fratris tui clamat ad me de terra"
+        "Amiatinus (A)": "dixitque ad eum quid fecisti uox sanguinis fratris tui clamat ad me de terra",
+        "VulgHetzenauer (1906)": "Dixitque ad eum: Quid fecisti? vox sanguinis fratris tui clamat ad me de terra.",
+        "VulgConte (2009)": "Dixitque ad eum: Quid fecisti? vox sanguinis fratris tui clamat ad me de terra.",
+        "VulgSistina (1590)": "Dixitque ad eum: Quid fecisti? vox sanguinis fratris tui clamat ad me de terra."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1437,10 +1653,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Nunc igitur maledictus eris super terram, quæ aperuit os suum, et suscepit sanguinem fratris tui de manu tua.",
         "Clem-Saints": "Nunc igitur maledictus eris super terram, quæ aperuit os suum, et suscepit sanguinem fratris tui de manu tua.",
-        "Amiatinus (A)": "nunc igitur maledictus eris super terram quae aperuit os suum et suscepit sanguinem fratris tui de manu tua"
+        "Amiatinus (A)": "nunc igitur maledictus eris super terram quae aperuit os suum et suscepit sanguinem fratris tui de manu tua",
+        "VulgHetzenauer (1906)": "Nunc igitur maledictus eris super terram, quæ aperuit os suum, et suscepit sanguinem fratris tui de manu tua.",
+        "VulgConte (2009)": "Nunc igitur maledictus eris super terram, quæ aperuit os suum, et suscepit sanguinem fratris tui de manu tua.",
+        "VulgSistina (1590)": "Nunc igitur maledictus eris super terram, quae aperuit os suum, et suscepit sanguinem fratris tui de manu tua."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1513,10 +1737,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Cum operatus fueris eam, non dabit tibi fructus suos: vagus et profugus eris super terram.",
         "Clem-Saints": "Cum operatus fueris eam, non dabit tibi fructus suos: vagus et profugus eris super terram.",
-        "Amiatinus (A)": "cum operatus fueris eam non dabit tibi fructus suos uagus et profugus eris super terram"
+        "Amiatinus (A)": "cum operatus fueris eam non dabit tibi fructus suos uagus et profugus eris super terram",
+        "VulgHetzenauer (1906)": "Cum operatus fueris eam, non dabit tibi fructus suos: vagus et profugus eris super terram.",
+        "VulgConte (2009)": "Cum operatus fueris eam, non dabit tibi fructus suos: vagus et profugus eris super terram.",
+        "VulgSistina (1590)": "Cum operatus fueris eam, non dabit tibi fructus suos: vagus et profugus eris super terram."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1589,10 +1821,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Dixitque Cain ad Dominum: Major est iniquitas mea, quam ut veniam merear.",
         "Clem-Saints": "Dixitque Cain ad Dominum: Major est iniquitas mea, quam ut veniam merear.",
-        "Amiatinus (A)": "dixitque cain ad dominum maior est iniquitas mea quam ut ueniam merear"
+        "Amiatinus (A)": "dixitque cain ad dominum maior est iniquitas mea quam ut ueniam merear",
+        "VulgHetzenauer (1906)": "Dixitque Cain ad Dominum: Maior est iniquitas mea, quam ut veniam merear.",
+        "VulgConte (2009)": "Dixitque Cain ad Dominum: Maior est iniquitas mea, quam ut veniam merear.",
+        "VulgSistina (1590)": "Dixitque Cain ad Dominum: Maior est iniquitas mea, quam ut veniam merear."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1687,10 +1927,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Ecce ejicis me hodie a facie terræ, et a facie tua abscondar, et ero vagus et profugus in terra: omnis igitur qui invenerit me, occidet me.",
         "Clem-Saints": "Ecce ejicis me hodie a facie terræ, et a facie tua abscondar, et ero vagus et profugus in terra: omnis igitur qui invenerit me, occidet me.",
-        "Amiatinus (A)": "ecce eicis me hodie a facie terrae et a facie tua abscondar et ero uagus et profugus in terra omnis igitur qui inuenerit me occidet me"
+        "Amiatinus (A)": "ecce eicis me hodie a facie terrae et a facie tua abscondar et ero uagus et profugus in terra omnis igitur qui inuenerit me occidet me",
+        "VulgHetzenauer (1906)": "Ecce eiicis me hodie a facie terræ, et a facie tua abscondar, et ero vagus et profugus in terra: omnis igitur qui invenerit me, occidet me.",
+        "VulgConte (2009)": "Ecce eiicis me hodie a facie terræ, et a facie tua abscondar, et ero vagus et profugus in terra: omnis igitur qui invenerit me, occidet me.",
+        "VulgSistina (1590)": "Ecce eiicis me hodie a facie terrae, et a facie tua abscondar, et ero vagus et profugus in terra: omnis igitur qui invenerit me, occidet me."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1807,11 +2055,48 @@
       "witness_readings": {
         "Clem1598-USFX": "Dixitque ei Dominus: Nequaquam ita fiet: sed omnis qui occiderit Cain, septuplum punietur. Posuitque Dominus Cain signum, ut non interficeret eum omnis qui invenisset eum.",
         "Clem-Saints": "Dixitque ei Dominus: Nequaquam ita fiet: sed omnis qui occiderit Cain, septuplum punietur. Posuitque Dominus Cain signum, ut non interficeret eum omnis qui invenisset eum.",
-        "Amiatinus (A)": "dixitque ei dominus nequaquam ita fiet sed omnis qui occiderit cain septuplum punietur posuitque dominus cain signum ut non eum interficeret omnis qui inuenisset eum"
+        "Amiatinus (A)": "dixitque ei dominus nequaquam ita fiet sed omnis qui occiderit cain septuplum punietur posuitque dominus cain signum ut non eum interficeret omnis qui inuenisset eum",
+        "VulgHetzenauer (1906)": "Dixitque ei Dominus: Nequaquam ita fiet: sed omnis qui occiderit Cain, septuplum punietur. Posuitque Dominus Cain signum, ut non interficeret eum omnis qui invenisset eum.",
+        "VulgConte (2009)": "Dixitque ei Dominus: Nequaquam ita fiet: sed omnis qui occiderit Cain, septuplum punietur. Posuitque Dominus Cain signum, ut non interficeret eum omnis qui invenisset eum.",
+        "VulgSistina (1590)": "Dixitque ei Dominus: Nequaquam ita fiet: sed omnis qui occiderit Cain, septuplum punietur. Posuitque Dominus in Cain signum, ut non interficeret eum omnis qui invenisset eum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "in",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 15,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
         {
           "slot_index": 19,
           "lemma": "eum interficeret",
@@ -1827,9 +2112,18 @@
                 "Clem-Saints"
               ],
               "weight_sum": 0.88
+            },
+            {
+              "reading": "eum",
+              "witnesses": [
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'eum interficeret' [Amiatinus (A)] (weight 0.97, confidence 53%) over interficeret eum (Clem1598-USFX, Clem-Saints).",
+          "note": "[Variation unit spanning several words] Adopted 'eum interficeret' [Amiatinus (A)] (weight 0.97, confidence 53%) over interficeret eum (Clem1598-USFX, Clem-Saints). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
           "word_index": 19,
           "word_count": 2,
           "kind": "word",
@@ -2014,10 +2308,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Egressusque Cain a facie Domini, habitavit profugus in terra ad orientalem plagam Eden.",
         "Clem-Saints": "Egressusque Cain a facie Domini, habitavit profugus in terra ad orientalem plagam Eden.",
-        "Amiatinus (A)": "Egressusque cain a facie domini habitauit in terra profugus ad orientalem plagam eden"
+        "Amiatinus (A)": "Egressusque cain a facie domini habitauit in terra profugus ad orientalem plagam eden",
+        "VulgHetzenauer (1906)": "Egressusque Cain a facie Domini, habitavit profugus in terra ad orientalem plagam Eden.",
+        "VulgConte (2009)": "Egressusque Cain a facie Domini, habitavit profugus in terra ad orientalem plagam Eden.",
+        "VulgSistina (1590)": "Egressusque Cain a facie Domini, habitavit profugus in terra ad orientalem plagam Eden."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -2031,7 +2333,10 @@
               "adopt_text": "profugus",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2083,7 +2388,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2193,10 +2501,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Cognovit autem Cain uxorem suam, quæ concepit, et peperit Henoch: et ædificavit civitatem, vocavitque nomen ejus ex nomine filii sui, Henoch.",
         "Clem-Saints": "Cognovit autem Cain uxorem suam, quæ concepit, et peperit Henoch: et ædificavit civitatem, vocavitque nomen ejus ex nomine filii sui, Henoch.",
-        "Amiatinus (A)": "cognouit autem cain uxorem suam quae concepit et peperit enoch et aedificauit ciuitatem uocauitque nomen eius ex nomine filii sui enoch"
+        "Amiatinus (A)": "cognouit autem cain uxorem suam quae concepit et peperit enoch et aedificauit ciuitatem uocauitque nomen eius ex nomine filii sui enoch",
+        "VulgHetzenauer (1906)": "Cognovit autem Cain uxorem suam, quæ concepit, et peperit Henoch: et ædificavit civitatem, vocavitque nomen eius ex nomine filii sui, Henoch.",
+        "VulgConte (2009)": "Cognovit autem Cain uxorem suam, quæ concepit, et peperit Henoch: et ædificavit civitatem, vocavitque nomen eius ex nomine filii sui, Henoch.",
+        "VulgSistina (1590)": "Cognovit autem Cain uxorem suam, quae concepit, et peperit Henoch: et aedificavit civitatem, vocavitque nomen eius ex nomine filii sui, Henoch."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2346,10 +2662,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Porro Henoch genuit Irad, et Irad genuit Maviaël, et Maviaël genuit Mathusaël, et Mathusaël genuit Lamech.",
         "Clem-Saints": "Porro Henoch genuit Irad, et Irad genuit Maviaël, et Maviaël genuit Mathusaël, et Mathusaël genuit Lamech.",
-        "Amiatinus (A)": "porro enoch genuit irad et irad genuit mauiahel et mauiahel genuit mathusahel et matusahel genuit lamech"
+        "Amiatinus (A)": "porro enoch genuit irad et irad genuit mauiahel et mauiahel genuit mathusahel et matusahel genuit lamech",
+        "VulgHetzenauer (1906)": "Porro Henoch genuit Irad, et Irad genuit Maviael, et Maviael genuit Mathusael, et Mathusael genuit Lamech.",
+        "VulgConte (2009)": "Porro Henoch genuit Irad, et Irad genuit Maviael, et Maviael genuit Mathusael, et Mathusael genuit Lamech.",
+        "VulgSistina (1590)": "Porro Henoch genuit Irad, et Irad genuit Maviael, et Maviael genuit Mathusael, et Mathusael genuit Lamech."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2466,10 +2790,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Qui accepit duas uxores, nomen uni Ada, et nomen alteri Sella.",
         "Clem-Saints": "Qui accepit duas uxores, nomen uni Ada, et nomen alteri Sella.",
-        "Amiatinus (A)": "qui accepit uxores duas nomen uni ada et nomen alteri sella"
+        "Amiatinus (A)": "qui accepit uxores duas nomen uni ada et nomen alteri sella",
+        "VulgHetzenauer (1906)": "Qui accepit duas uxores, nomen uni Ada, et nomen alteri Sella.",
+        "VulgConte (2009)": "Qui accepit duas uxores, nomen uni Ada, et nomen alteri Sella.",
+        "VulgSistina (1590)": "Qui accepit duas uxores, nomen uni Ada, et nomen alteri Sella."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 2,
@@ -2486,9 +2818,18 @@
                 "Clem-Saints"
               ],
               "weight_sum": 0.88
+            },
+            {
+              "reading": "uxores,",
+              "witnesses": [
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'uxores duas' [Amiatinus (A)] (weight 0.97, confidence 53%) over duas uxores (Clem1598-USFX, Clem-Saints).",
+          "note": "[Variation unit spanning several words] Adopted 'uxores duas' [Amiatinus (A)] (weight 0.97, confidence 53%) over duas uxores (Clem1598-USFX, Clem-Saints). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
           "word_index": 2,
           "word_count": 2,
           "kind": "word",
@@ -2574,10 +2915,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Genuitque Ada Jabel, qui fuit pater habitantium in tentoriis, atque pastorum.",
         "Clem-Saints": "Genuitque Ada Jabel, qui fuit pater habitantium in tentoriis, atque pastorum.",
-        "Amiatinus (A)": "genuitque ada ihobel qui fuit pater habitantium in tentoriis atque pastorum"
+        "Amiatinus (A)": "genuitque ada ihobel qui fuit pater habitantium in tentoriis atque pastorum",
+        "VulgHetzenauer (1906)": "Genuitque Ada Iabel, qui fuit pater habitantium in tentoriis, atque pastorum.",
+        "VulgConte (2009)": "Genuitque Ada Iabel, qui fuit pater habitantium in tentoriis, atque pastorum.",
+        "VulgSistina (1590)": "Genuitque Ada Iabel, qui fuit pater habitantium in tentoriis, atque pastorum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 2,
@@ -2591,7 +2940,10 @@
               "adopt_text": "Jabel",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2693,10 +3045,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et nomen fratris ejus Jubal: ipse fuit pater canentium cithara et organo.",
         "Clem-Saints": "Et nomen fratris ejus Jubal: ipse fuit pater canentium cithara et organo.",
-        "Amiatinus (A)": "et nomen fratris eius iubal ipse fuit pater canentium cithara et organo"
+        "Amiatinus (A)": "et nomen fratris eius iubal ipse fuit pater canentium cithara et organo",
+        "VulgHetzenauer (1906)": "Et nomen fratris eius Iubal: ipse fuit pater canentium cithara et organo.",
+        "VulgConte (2009)": "Et nomen fratris eius Iubal: ipse fuit pater canentium cithara et organo.",
+        "VulgSistina (1590)": "Et nomen fratris eius Iubal: ipse fuit pater canentium cithara et organo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2758,10 +3118,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Sella quoque genuit Tubalcain, qui fuit malleator et faber in cuncta opera æris et ferri. Soror vero Tubalcain, Noëma.",
         "Clem-Saints": "Sella quoque genuit Tubalcain, qui fuit malleator et faber in cuncta opera æris et ferri. Soror vero Tubalcain, Noëma.",
-        "Amiatinus (A)": "sella quoque genuit thubalcain qui fuit malleator et faber in cuncta opera aeris et ferri soror uero thubalcain noemma"
+        "Amiatinus (A)": "sella quoque genuit thubalcain qui fuit malleator et faber in cuncta opera aeris et ferri soror uero thubalcain noemma",
+        "VulgHetzenauer (1906)": "Sella quoque genuit Tubalcain, qui fuit malleator et faber in cuncta opera æris et ferri. Soror vero Tubalcain, Noema.",
+        "VulgConte (2009)": "Sella quoque genuit Tubalcain, qui fuit malleator et faber in cuncta opera æris et ferri. Soror vero Tubalcain, Noema.",
+        "VulgSistina (1590)": "Sella quoque genuit Tubalcain, qui fuit malleator et faber in cuncta opera aeris et ferri. Soror vero Tubalcain, Noema."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2867,10 +3235,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Dixitque Lamech uxoribus suis Adæ et Sellæ: Audite vocem meam, uxores Lamech; auscultate sermonem meum: quoniam occidi virum in vulnus meum, et adolescentulum in livorem meum.",
         "Clem-Saints": "Dixitque Lamech uxoribus suis Adæ et Sellæ: Audite vocem meam, uxores Lamech; auscultate sermonem meum: quoniam occidi virum in vulnus meum, et adolescentulum in livorem meum.",
-        "Amiatinus (A)": "dixitque lamech uxoribus suis adae et sellae audite uocem meam uxores lamech auscultate sermonem meum quoniam occidi uirum in uulnus meum et adulescentulum in liuorem meum"
+        "Amiatinus (A)": "dixitque lamech uxoribus suis adae et sellae audite uocem meam uxores lamech auscultate sermonem meum quoniam occidi uirum in uulnus meum et adulescentulum in liuorem meum",
+        "VulgHetzenauer (1906)": "Dixitque Lamech uxoribus suis Adæ et Sellæ: Audite vocem meam uxores Lamech, auscultate sermonem meum: quoniam occidi virum in vulnus meum, et adolescentulum in livorem meum.",
+        "VulgConte (2009)": "Dixitque Lamech uxoribus suis Adæ et Sellæ: Audite vocem meam uxores Lamech, auscultate sermonem meum: quoniam occidi virum in vulnus meum, et adolescentulum in livorem meum.",
+        "VulgSistina (1590)": "Dixitque Lamech uxoribus suis Adae et Sellae: Audite vocem meam uxores Lamech, auscultate sermonem meum: quoniam occidi virum in vulnus meum, et adolescentulum in livorem meum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3053,10 +3429,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Septuplum ultio dabitur de Cain: de Lamech vero septuagies septies.",
         "Clem-Saints": "Septuplum ultio dabitur de Cain: de Lamech vero septuagies septies.",
-        "Amiatinus (A)": "septuplum ultio dabitur de cain de lamech uero septuagies septies"
+        "Amiatinus (A)": "septuplum ultio dabitur de cain de lamech uero septuagies septies",
+        "VulgHetzenauer (1906)": "Septuplum ultio dabitur de Cain: de Lamech vero septuagies septies.",
+        "VulgConte (2009)": "Septuplum ultio dabitur de Cain: de Lamech vero septuagies septies.",
+        "VulgSistina (1590)": "Septuplum ultio dabitur de Cain: de Lamech vero septuagies septies."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3129,10 +3513,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Cognovit quoque adhuc Adam uxorem suam: et peperit filium, vocavitque nomen ejus Seth, dicens: Posuit mihi Deus semen aliud pro Abel, quem occidit Cain.",
         "Clem-Saints": "Cognovit quoque adhuc Adam uxorem suam: et peperit filium, vocavitque nomen ejus Seth, dicens: Posuit mihi Deus semen aliud pro Abel, quem occidit Cain.",
-        "Amiatinus (A)": "Cognouit quoque adhuc adam uxorem suam et peperit filium uocauitque nomen eius seth dicens posuit mihi deus semen aliud pro abel quem occidit cain"
+        "Amiatinus (A)": "Cognouit quoque adhuc adam uxorem suam et peperit filium uocauitque nomen eius seth dicens posuit mihi deus semen aliud pro abel quem occidit cain",
+        "VulgHetzenauer (1906)": "Cognovit quoque adhuc Adam uxorem suam: et peperit filium, vocavitque nomen eius Seth, dicens: Posuit mihi Deus semen aliud pro Abel, quem occidit Cain.",
+        "VulgConte (2009)": "Cognovit quoque adhuc Adam uxorem suam: et peperit filium, vocavitque nomen eius Seth, dicens: Posuit mihi Deus semen aliud pro Abel, quem occidit Cain.",
+        "VulgSistina (1590)": "Cognovit quoque adhuc Adam uxorem suam: et peperit filium, vocavitque nomen eius Seth, dicens: Posuit mihi Deus semen aliud pro Abel, quem occidit Cain."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3282,10 +3674,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Sed et Seth natus est filius, quem vocavit Enos: iste cœpit invocare nomen Domini.",
         "Clem-Saints": "Sed et Seth natus est filius, quem vocavit Enos: iste cœpit invocare nomen Domini.",
-        "Amiatinus (A)": "sed et seth natus est filius quem uocauit enos iste coepit inuocare nomen domini"
+        "Amiatinus (A)": "sed et seth natus est filius quem uocauit enos iste coepit inuocare nomen domini",
+        "VulgHetzenauer (1906)": "Sed et Seth natus est filius, quem vocavit Enos: iste cœpit invocare nomen Domini.",
+        "VulgConte (2009)": "Sed et Seth natus est filius, quem vocavit Enos: iste cœpit invocare nomen Domini.",
+        "VulgSistina (1590)": "Sed et Seth natus est filius, quem vocavit Enos: iste coepit invocare nomen Domini."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {

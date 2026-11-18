@@ -1,8 +1,8 @@
 # Jeremiah 40 — Saints Greek Critical Text
 
-**Division:** `04_Providence` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T19:14:25Z`
+**Division:** `04_Providence` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:12:29Z`
 
-**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
+**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -17,6 +17,13 @@
 | **1st1K-LXX** | First1KGreek Septuagint EpiDoc TEI-XML (tlg0527) | Tier 1 | `0.92` | CC BY-SA 4.0 | Diplomatic Uncial TEI-XML with Marginal Witness Sigla |
 | **Swete (B/A/א)** | Swete Septuagint Diplomatic Uncial Text (Cambridge 1909–1930) | Tier 1 | `0.90` | Public Domain / CC BY-SA 4.0 | Diplomatic Uncial (Codex Vaticanus B; Alexandrinus A in Gen 1:1–46:28a) |
 | **Sixtine/Brenton** | Sixtine-Vaticanus Septuagint (1587 / Brenton 1851 USFM) | Tier 2 | `0.84` | Public Domain | Sixtine Ecclesiastical & Vaticanus Printed Tradition |
+
+### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
+
+| Siglum | Witness Title | Tier | License | Text-Type |
+| :--- | :--- | :---: | :--- | :--- |
+| **LXX-Orthodox (Οʹ)** | Orthodox Ecclesiastical Septuagint (Η Παλαιά Διαθήκη κατά τους Εβδομήκοντα) | Tier 3 | Public Domain | Greek Orthodox Ecclesiastical / Majority Septuagint |
 
 ### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
 | Source | Status | Reason Excluded from Open Critical Text |
@@ -226,6 +233,73 @@
 - Swete (B/A/א): 41:20 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 41:21 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 41:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): verse 39:21 runs into its neighbour across the anchor's division between 39:21 and 39:22; re-divided there
+- LXX-Orthodox (Οʹ): 39:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:23 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:26 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:27 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:28 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:29 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:30 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:31 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:32 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:33 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:34 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:35 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:36 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:37 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:38 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:39 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:40 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:41 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:42 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:43 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:44 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 41:22 kept in its own chapter (stronger match to its own reference verse)
 
 ---
 
@@ -260,16 +334,19 @@
 - *Disregarded Surface Variant:* kept `αὐτὴν` over `αὐτὴν,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `αὐτήν,` over `αὐτὴν,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `αὐτῷ` over `αὐτῷ·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `εἶπεν / εἶπε` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Jeremiah 40:3
 - *Disregarded Surface Variant:* kept `μὲ` over `μέ` (1st1K-LXX, Swete (B/A/א)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἰσχυρὰ` over `ἰσχυρὰ,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### Jeremiah 40:4
+- **Apparatus:** `om.` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **ὁ Θεὸς Ἰσραὴλ** LXX-Orthodox (Οʹ)
 - *Disregarded Surface Variant:* kept `ὅτι` over `Ὅτι` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `εἶπεν` over `εἶπε` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
 - *Disregarded Surface Variant:* kept `ταύτης` over `ταύτης,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `βασιλέως` over `βασιλεως` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `εἶπεν / εἶπε` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Jeremiah 40:5
 - *Disregarded Surface Variant:* kept `Χαλδαίους` over `Χαλδαίους,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
@@ -281,20 +358,22 @@
 - *Disregarded Surface Variant:* kept `αὐτῶν` over `αὐτῶυ` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 
 ### Jeremiah 40:6
-- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ποιήσω καὶ** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `om.` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **εἰσακούειν** LXX-Orthodox (Οʹ)
+- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ποιήσω καὶ** Sixtine/Brenton ; **ποιήσω αὐτοῖς** LXX-Orthodox (Οʹ) *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `αὐτοῖς` over `αὐτοῖς,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `αὐτήν,` over `αὐτὴν,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `πίστιν·` over `πίστιν.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### Jeremiah 40:7
-- **Apparatus:** `ἐπιστρέψω` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἀποστρέψω** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ἐπιστρέψω` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἀποστρέψω** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `τὴν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **om.** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `τὴν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) **]** **om.** Sixtine/Brenton *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
+- **Apparatus:** `καὶ` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **om.** LXX-Orthodox (Οʹ)
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ἰούδα` over `Ἰούδα,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `Ἰσραήλ,` over `Ἰσραὴλ,` (1st1K-LXX, Sixtine/Brenton, Swete (B/A/א)) — *Accentuation / capitalisation / breathing convention*
@@ -325,10 +404,11 @@
 - *Disregarded Surface Variant:* kept `Ἰερουσαλὴμ` over `Ἱερουσαλὴμ,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `ἠρημωμέναις` over `ἠρημωμέναις,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `κτήνη,` over `κτήνη·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `εἶπεν / εἶπε` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Jeremiah 40:11
-- **Apparatus:** `τὸ πρότερον εἶπεν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τοπρότερον εἶπε** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `τὸ πρότερον εἶπεν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) **]** **τοπρότερον εἶπε** Sixtine/Brenton *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `φωνὴ` over `Φωνὴ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `εὐφροσύνης` over `εὐφροσύνης,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
@@ -337,17 +417,20 @@
 - *Disregarded Surface Variant:* kept `Ἐξομολογεῖσθε` over `ἐξομολογεῖσθε` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Παντοκράτορι,` over `παντοκράτορι,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `εἰσοίσουσιν` over `εἰσοίσουσι` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `εἰσοίσουσιν / εἰσοίσουσι` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Jeremiah 40:12
-- **Apparatus:** `ὅτι` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἔτι** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ὅτι` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἔτι** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
+- **Apparatus:** `om.` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **καὶ** LXX-Orthodox (Οʹ)
 - *Disregarded Surface Variant:* kept `οὕτως` over `Οὕτως` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `εἶπεν` over `εἶπε` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
 - *Disregarded Surface Variant:* kept `δυνάμεων` over `δυνάμεων,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `Ἔσται` over `ἔσται` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἐρήμῳ` over `ἐρήμῳ,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `ἄνθρωπον` over `ἄνθραωπον` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `εἶπεν / εἶπε` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Jeremiah 40:13
 - *Disregarded Surface Variant:* kept `πόλεσιν` over `πόλεσι` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
@@ -360,6 +443,8 @@
 - *Disregarded Surface Variant:* kept `Ἰερουσαλὴμ` over `Ἱερουσαλὴμ,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `Ἰούδα,` over `Ἰούδα·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `εἶπεν` over `εἶπε` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `πόλεσιν / πόλεσι`, `πόλεσιν / πόλεσι`, `πόλεσιν / πόλεσι`, `εἶπεν / εἶπε` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `ὀρινῆς / ὀρεινῆς`, `Βενιαμεὶν / Βενιαμὶν` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ---
 
@@ -371,6 +456,7 @@
   - `1st1K-LXX`: Καὶ ἐγενετο λόγος Κυρίου πρὸς Ἰερεμίαν δεύτερον, καὶ αὐτὸς ἦν ἔτι δεδεμένος ἐν τῇ αὐλῇ τῆς φυλακῆς, λέγων
   - `Swete (B/A/א)`: Καὶ ἐγενετο λόγος Κυρίου πρὸς Ἰερεμίαν δεύτερον, καὶ αὐτὸς ἦν ἔτι δεδεμένος ἐν τῇ αὐλῇ τῆς φυλακῆς, λέγων
   - `Sixtine/Brenton`: Καὶ ἐγένετο λόγος Κυρίου πρὸς Ἱερεμίαν δεύτερον, καὶ αὐτὸς ἦν ἔτι δεδεμένος ἐν τῇ αὐλῇ τῆς φυλακῆς, λέγων,
+  - `LXX-Orthodox (Οʹ)`: ΚΑΙ ἐγένετο λόγος Κυρίου πρὸς Ἱερεμίαν δεύτερον, καὶ αὐτὸς ἦν ἔτι δεδεμένος ἐν τῇ αὐλῇ τῆς φυλακῆς λέγων·
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Punctuation / spacing difference only).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -379,6 +465,7 @@
   - `1st1K-LXX`: Οὕτως εἶπεν Κύριος, ποιῶν γῆν καὶ πλάσσων αὐτὴν τοῦ ἀνορθῶσαι αὐτήν, Κύριος ὄνομα αὐτῷ
   - `Swete (B/A/א)`: Οὕτως εἶπεν Κύριος, ποιῶν γῆν καὶ πλάσσων αὐτὴν τοῦ ἀνορθῶσαι αὐτήν, Κύριος ὄνομα αὐτῷ
   - `Sixtine/Brenton`: Οὕτως εἶπε Κύριος, ποιῶν γῆν, καὶ πλάσσων αὐτὴν, τοῦ ἀνορθῶσαι αὐτὴν, Κύριος ὄνομα αὐτῷ·
+  - `LXX-Orthodox (Οʹ)`: οὕτως εἶπε Κύριος ποιῶν γῆν καὶ πλάσσων αὐτὴν τοῦ ἀνορθῶσαι αὐτήν, Κύριος ὄνομα αὐτῷ·
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 5 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -387,6 +474,7 @@
   - `1st1K-LXX`: Κέκραξον πρὸς μέ καὶ ἀποκριθήσομαί σοι, καὶ ἀπαγγελῶ σοι μεγάλα καὶ ἰσχυρὰ ἃ οὐκ ἔγνως αὐτά.
   - `Swete (B/A/א)`: Κέκραξον πρὸς μέ καὶ ἀποκριθήσομαί σοι, καὶ ἀπαγγελῶ σοι μεγάλα καὶ ἰσχυρὰ ἃ οὐκ ἔγνως αὐτά.
   - `Sixtine/Brenton`: Κέκραξον πρὸς μὲ, καὶ ἀποκριθήσομαί σοι, καὶ ἀπαγγελῶ σοι μεγάλα καὶ ἰσχυρὰ, ἃ οὐκ ἔγνως αὐτά.
+  - `LXX-Orthodox (Οʹ)`: κέκραξον πρός με, καὶ ἀποκριθήσομαί σοι καὶ ἀπαγγελῶ σοι μεγάλα καὶ ἰσχυρά, ἃ οὐκ ἔγνως αὐτά.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 2 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -395,6 +483,7 @@
   - `1st1K-LXX`: ὅτι οὕτως εἶπεν Κύριος περὶ οἴκων τῆς πόλεως ταύτης καὶ περὶ οἴκων βασιλέως Ἰούδα τῶν καθῃρημένων εἰς χάρακας καὶ προμαχῶνας,
   - `Swete (B/A/א)`: ὅτι οὕτως εἶπεν Κύριος περὶ οἴκων τῆς πόλεως ταύτης καὶ περὶ οἴκων βασιλέως Ἰούδα τῶν καθῃρημένων εἰς χάρακας καὶ προμαχῶνας,
   - `Sixtine/Brenton`: Ὅτι οὕτως εἶπε Κύριος περὶ οἴκων τῆς πόλεως ταύτης, καὶ περὶ οἴκων βασιλεως Ἰούδα τῶν καθῃρημένων εἰς χάρακας καὶ προμαχῶνας,
+  - `LXX-Orthodox (Οʹ)`: ὅτι οὕτως εἶπε Κύριος ὁ Θεὸς Ἰσραὴλ περὶ οἴκων τῆς πόλεως ταύτης καὶ περὶ οἴκων βασιλέως Ἰούδα τῶν καθῃρημένων εἰς χάρακας καὶ προμαχῶνας
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 4 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -403,6 +492,7 @@
   - `1st1K-LXX`: τοῦ μάχεσθαι πρὸς τοὺς Χαλδαίους καὶ πληρῶσαι αὐτὴν τῶν νεκρῶν τῶν ἀνθρώπων οὓς ἐπάταξα ἐν ὀργῇ μου καὶ ἐν θυμῷ μου, καὶ ἀπέστρεψα τὸ πρόσωπόν μου ἀπʼ αὐτῶν περὶ πασῶν τῶν πονηριῶν αὐτῶυ
   - `Swete (B/A/א)`: τοῦ μάχεσθαι πρὸς τοὺς Χαλδαίους καὶ πληρῶσαι αὐτὴν τῶν νεκρῶν τῶν ἀνθρώπων οὓς ἐπάταξα ἐν ὀργῇ μου καὶ ἐν θυμῷ μου, καὶ ἀπέστρεψα τὸ πρόσωπόν μου ἀπʼ αὐτῶν περὶ πασῶν τῶν πονηριῶν αὐτῶυ
   - `Sixtine/Brenton`: τοῦ μάχεσθαι πρὸς τοὺς Χαλδαίους, καὶ πληρῶσαι αὐτὴν τῶν νεκρῶν τῶν ἀνθρώπων, οὓς ἐπάταξα ἐν ὀργῇ μου, καὶ ἐν θυμῷ μου· καὶ ἀπέστρεψα τὸ πρόσωπόν μου ἀπʼ αὐτῶν, περὶ πασῶν τῶν πονηριῶν αὐτῶν.
+  - `LXX-Orthodox (Οʹ)`: τοῦ μάχεσθαι πρὸς τοὺς Χαλδαίους καὶ πληρῶσαι αὐτὴν τῶν νεκρῶν τῶν ἀνθρώπων, οὓς ἐπάταξα ἐν ὀργῇ μου καὶ ἐν θυμῷ μου, καὶ ἀπέστρεψα τὸ πρόσωπόν μου ἀπ' αὐτῶν περὶ πασῶν τῶν πονηριῶν αὐτῶν·
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 7 surface variation(s) (Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant; Punctuation / spacing difference only).
 
 ### Verse 6 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -411,6 +501,7 @@
   - `1st1K-LXX`: Ἰδοὺ ἐγὼ ἀνάγω αὐτῇ συνούλωσιν καὶ ἴαμα, καὶ φανερώσω αὐτοῖς καὶ ἰατρεύσω αὐτήν, καὶ εἰρήνην καὶ πίστιν·
   - `Swete (B/A/א)`: Ἰδοὺ ἐγὼ ἀνάγω αὐτῇ συνούλωσιν καὶ ἴαμα, καὶ φανερώσω αὐτοῖς καὶ ἰατρεύσω αὐτήν, καὶ εἰρήνην καὶ πίστιν·
   - `Sixtine/Brenton`: Ἰδοὺ ἐγὼ ἀνάγω αὐτῇ συνούλωσιν καὶ ἴαμα, καὶ φανερώσω αὐτοῖς, καὶ ἰατρεύσω αὐτὴν, καὶ ποιήσω καὶ εἰρήνην καὶ πίστιν.
+  - `LXX-Orthodox (Οʹ)`: ἰδοὺ ἐγὼ ἀνάγω αὐτῇ συνούλωσιν καὶ ἴαμα καὶ φανερώσω αὐτοῖς εἰσακούειν καὶ ἰατρεύσω αὐτὴν καὶ ποιήσω αὐτοῖς εἰρήνην καὶ πίστιν.
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ποιήσω καὶ (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -420,6 +511,7 @@
   - `1st1K-LXX`: καὶ ἐπιστρέψω τὴν ἀποικίαν Ἰούδα καὶ τὴν ἀποικίαν Ἰσραὴλ, καὶ οἰκοδομήσω αὐτοὺς καθὼς καὶ τὸ πρότερον,
   - `Swete (B/A/א)`: καὶ ἐπιστρέψω τὴν ἀποικίαν Ἰούδα καὶ τὴν ἀποικίαν Ἰσραὴλ, καὶ οἰκοδομήσω αὐτοὺς καθὼς καὶ τὸ πρότερον,
   - `Sixtine/Brenton`: Καὶ ἀποστρέψω τὴν ἀποικίαν Ἰούδα, καὶ ἀποικίαν Ἰσραὴλ, καὶ οἰκοδομήσω αὐτοὺς καθὼς καὶ τοπρότερον.
+  - `LXX-Orthodox (Οʹ)`: καὶ ἀποστρέψω τὴν ἀποικίαν Ἰούδα καὶ τὴν ἀποικίαν Ἰσραὴλ καὶ οἰκοδομήσω αὐτοὺς καθὼς τὸ πρότερον.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'ἐπιστρέψω' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἀποστρέψω (Sixtine/Brenton). [Omission in some witnesses] Adopted 'τὴν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -429,6 +521,7 @@
   - `1st1K-LXX`: καὶ καθαριῶ αὐτοὺς ἀπὸ πασῶν τῶν ἀδικιῶν αὐτῶν ὧν ἡμάρτοσάν μοι, καὶ οὐ μὴ μνησθήσομαι ἁμαρτιῶν αὐτῶν ὧν ἥμαρτόν μοι καὶ ἀπέστησαν ἀπʼ ἐμοῦ.
   - `Swete (B/A/א)`: καὶ καθαριῶ αὐτοὺς ἀπὸ πασῶν τῶν ἀδικιῶν αὐτῶν ὧν ἡμάρτοσάν μοι, καὶ οὐ μὴ μνησθήσομαι ἁμαρτιῶν αὐτῶν ὧν ἥμαρτόν μοι καὶ ἀπέστησαν ἀπʼ ἐμοῦ.
   - `Sixtine/Brenton`: Καὶ καθαριῶ αὐτοὺς ἀπὸ πασῶν τῶν ἀδικιῶν αὐτῶν, ὧν ἡμάρτοσάν μοι, καὶ οὐ μὴ μνησθήσομαι ἁμαρτιῶν αὐτῶν, ὧν ἥμαρτόν μοι, καὶ ἀπέστησαν ἀπʼ ἐμοῦ.
+  - `LXX-Orthodox (Οʹ)`: καὶ καθαριῶ αὐτοὺς ἀπὸ πασῶν τῶν ἀδικιῶν αὐτῶν, ὧν ἡμάρτοσάν μοι, καὶ οὐ μὴ μνησθήσομαι ἁμαρτιῶν αὐτῶν, ὧν ἥμαρτόν μοι καὶ ἀπέστησαν ἀπ' ἐμοῦ.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 5 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -437,6 +530,7 @@
   - `1st1K-LXX`: καὶ ἔσται εἰς εὐφροσύνην καὶ αἴνεσιν καὶ εἰς μεγαλειότητα παντὶ τῷ λαῷ τῆς γῆς οἵτινες ἀκούσονται πάντα τὰ ἀγαθὰ ἃ ἐγὼ ποιήσω, καὶ φοβηθήσονται καὶ πικρανθήσονται περὶ πάντων τῶν ἀγαθῶν καὶ περὶ πάσης τῆς εἰρήνης ἧς ἐγὼ ποιήσω αὐτοῖς.
   - `Swete (B/A/א)`: καὶ ἔσται εἰς εὐφροσύνην καὶ αἴνεσιν καὶ εἰς μεγαλειότητα παντὶ τῷ λαῷ τῆς γῆς οἵτινες ἀκούσονται πάντα τὰ ἀγαθὰ ἃ ἐγὼ ποιήσω, καὶ φοβηθήσονται καὶ πικρανθήσονται περὶ πάντων τῶν ἀγαθῶν καὶ περὶ πάσης τῆς εἰρήνης ἧς ἐγὼ ποιήσω αὐτοῖς.
   - `Sixtine/Brenton`: Καὶ ἔσται εἰς εὐφροσύνην καὶ αἴνεσιν, καὶ εἰς μεγαλειότητα παντὶ τῷ λαῷ τῆς γῆς, οἵτινες ἀκούσονται πάντα τὰ ἀγαθὰ ἃ ἐγὼ ποιήσω, καὶ φοβηθήσονται καὶ πικρανθήσονται περὶ πάντων τῶν ἀγαθῶν, καὶ περὶ πάσης τῆς εἰρήνης ἧς ἐγὼ ποιήσω αὐτοῖς.
+  - `LXX-Orthodox (Οʹ)`: καὶ ἔσται εἰς εὐφροσύνην καὶ αἴνεσιν καὶ εἰς μεγαλειότητα παντὶ τῷ λαῷ τῆς γῆς, οἵτινες ἀκούσονται πάντα τὰ ἀγαθά, ἃ ἐγὼ ποιήσω, καὶ φοβηθήσονται καὶ πικρανθήσονται περὶ πάντων τῶν ἀγαθῶν καὶ περὶ πάσης τῆς εἰρήνης, ἧς ἐγὼ ποιήσω αὐτοῖς.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 4 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -445,6 +539,7 @@
   - `1st1K-LXX`: οὕτως εἶπεν Κύριος Ἔτι ἀκουσθήσεται ἐν τῷ τόπῳ τούτῳ ᾧ ὑμεῖς λέγετε Ἔρημός ἐστιν ἀπὸ ἀνθρώπων καὶ κτηνῶν, ἐν πόλεσιν Ἰούδα καὶ ἔξωθεν Ἰερουσαλὴμ ταῖς ἠρημωμέναις παρὰ τὸ μὴ εἶναι ἄνθρωπον καὶ κτήνη,
   - `Swete (B/A/א)`: οὕτως εἶπεν Κύριος Ἔτι ἀκουσθήσεται ἐν τῷ τόπῳ τούτῳ ᾧ ὑμεῖς λέγετε Ἔρημός ἐστιν ἀπὸ ἀνθρώπων καὶ κτηνῶν, ἐν πόλεσιν Ἰούδα καὶ ἔξωθεν Ἰερουσαλὴμ ταῖς ἠρημωμέναις παρὰ τὸ μὴ εἶναι ἄνθρωπον καὶ κτήνη,
   - `Sixtine/Brenton`: Οὕτως εἶπε Κύριος, ἔτι ἀκουσθήσεται ἐν τῷ τόπῳ τούτῳ, ᾧ ὑμεῖς λέγετε, ἔρημός ἐστιν ἀπὸ ἀνθρώπων καὶ κτηνῶν, ἐν πόλεσιν Ἰούδα, καὶ ἔξωθεν Ἱερουσαλὴμ, ταῖς ἠρημωμέναις, παρὰ τὸ μὴ εἶναι ἄνθρωπον καὶ κτήνη·
+  - `LXX-Orthodox (Οʹ)`: Οὕτως εἶπε Κύριος· ἔτι ἀκουσθήσεται ἐν τῷ τόπῳ τούτῳ, ᾧ ὑμεῖς λέγετε· ἔρημός ἐστιν ἀπὸ ἀνθρώπων καὶ κτηνῶν, ἐν πόλεσιν Ἰούδα καὶ ἔξωθεν Ἱερουσαλήμ, ταῖς ἠρημωμέναις παρὰ τὸ μὴ εἶναι ἄνθρωπον καὶ κτήνη,
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 11 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).
 
 ### Verse 11 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -453,6 +548,7 @@
   - `1st1K-LXX`: φωνὴ εὐφροσύνης καὶ φωνὴ χαρμοσύνης, φωνὴ νυμφίου καὶ φωνὴ νύμφης, φωνὴ λεγόντων Ἐξομολογεῖσθε Κυρίῳ Παντοκράτορι, ὅτι χρηστὸς Κύριος, ὅτι εἰς τὸν αἰῶνα τὸ ἔλεος αὐτοῦ· καὶ εἰσοίσουσιν δῶρα εἰς οἶκον Κυρίου, ὅτι ἀποστρέψω πᾶσαν τὴν ἀποικίαν τῆς γῆς ἐκείνης κατὰ τὸ πρότερον, εἶπεν Κύριος.
   - `Swete (B/A/א)`: φωνὴ εὐφροσύνης καὶ φωνὴ χαρμοσύνης, φωνὴ νυμφίου καὶ φωνὴ νύμφης, φωνὴ λεγόντων Ἐξομολογεῖσθε Κυρίῳ Παντοκράτορι, ὅτι χρηστὸς Κύριος, ὅτι εἰς τὸν αἰῶνα τὸ ἔλεος αὐτοῦ· καὶ εἰσοίσουσιν δῶρα εἰς οἶκον Κυρίου, ὅτι ἀποστρέψω πᾶσαν τὴν ἀποικίαν τῆς γῆς ἐκείνης κατὰ τὸ πρότερον, εἶπεν Κύριος.
   - `Sixtine/Brenton`: Φωνὴ εὐφροσύνης, καὶ φωνὴ χαρμοσύνης, φωνὴ νυμφίου, καὶ φωνὴ νύμφης, φωνὴ λεγόντων, ἐξομολογεῖσθε Κυρίῳ παντοκράτορι, ὅτι χρηστὸς Κύριος, ὅτι εἰς τὸν αἰῶνα τὸ ἔλεος αὐτοῦ· καὶ εἰσοίσουσι δῶρα εἰς οἶκον Κυρίου, ὅτι ἀποστρέψω πᾶσαν τὴν ἀποικίαν τῆς γῆς ἐκείνης κατὰ τοπρότερον, εἶπε Κύριος.
+  - `LXX-Orthodox (Οʹ)`: φωνὴ εὐφροσύνης καὶ φωνὴ χαρμοσύνης, φωνὴ νυμφίου καὶ φωνὴ νύμφης, φωνὴ λεγόντων· ἐξομολογεῖσθε Κυρίῳ παντοκράτορι, ὅτι χρηστὸς Κύριος, ὅτι εἰς τὸν αἰῶνα τὸ ἔλεος αὐτοῦ· καὶ εἰσοίσουσι δῶρα εἰς οἶκον Κυρίου, ὅτι ἀποστρέψω πᾶσαν τὴν ἀποικίαν τῆς γῆς ἐκείνης κατὰ τὸ πρότερον, εἶπε Κύριος·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'τὸ πρότερον εἶπεν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over τοπρότερον εἶπε (Sixtine/Brenton). Also normalised 7 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -462,6 +558,7 @@
   - `1st1K-LXX`: οὕτως εἶπεν Κύριος τῶν δυνάμεων ὅτι Ἔσται ἐν τῷ τόπῳ τούτῳ τῷ ἐρήμῳ παρὰ τὸ μὴ εἶναι ἄνθραωπον καὶ κτῆνος, ἐν πάσαις ταῖς πόλεσιν αὐτοῦ καταλύματα ποιμένων κοιταζόντων πρόβατα,
   - `Swete (B/A/א)`: οὕτως εἶπεν Κύριος τῶν δυνάμεων ὅτι Ἔσται ἐν τῷ τόπῳ τούτῳ τῷ ἐρήμῳ παρὰ τὸ μὴ εἶναι ἄνθραωπον καὶ κτῆνος, ἐν πάσαις ταῖς πόλεσιν αὐτοῦ καταλύματα ποιμένων κοιταζόντων πρόβατα,
   - `Sixtine/Brenton`: Οὕτως εἶπε Κύριος τῶν δυνάμεων, ἔτι ἔσται ἐν τῷ τόπῳ τούτῳ τῷ ἐρήμῳ, παρὰ τὸ μὴ εἶναι ἄνθρωπον καὶ κτῆνος, ἐν πάσαις ταῖς πόλεσιν αὐτοῦ καταλύματα ποιμένων κοιταζόντων πρόβατα,
+  - `LXX-Orthodox (Οʹ)`: οὕτως εἶπε Κύριος τῶν δυνάμεων· ἔτι ἔσται ἐν τῷ τόπῳ τούτῳ τῷ ἐρήμῳ παρὰ τὸ μὴ εἶναι ἄνθρωπον καὶ κτῆνος καὶ ἐν πάσαις ταῖς πόλεσιν αὐτοῦ καταλύματα ποιμένων κοιταζόντων πρόβατα·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'ὅτι' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἔτι (Sixtine/Brenton). Also normalised 6 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -471,4 +568,5 @@
   - `1st1K-LXX`: ἐν πόλεσιν τῆς ὀρινῆς καὶ ἐν πόλεσιν τῆς σεφηλὰ καὶ ἐν πόλεσιν τῆς νάγεβ καὶ ἐν γῇ Βενιαμεὶν καὶ ἐν ταῖς κύκλῳ Ἰερουσαλὴμ καὶ ἐν πόλεσιν Ἰούδα, ἔτι παρελεύσεται πρόβατα ἐπὶ χεῖρα ἀριθμοῦντος, εἶπεν Κύριος.
   - `Swete (B/A/א)`: ἐν πόλεσιν τῆς ὀρινῆς καὶ ἐν πόλεσιν τῆς σεφηλὰ καὶ ἐν πόλεσιν τῆς νάγεβ καὶ ἐν γῇ Βενιαμεὶν καὶ ἐν ταῖς κύκλῳ Ἰερουσαλὴμ καὶ ἐν πόλεσιν Ἰούδα, ἔτι παρελεύσεται πρόβατα ἐπὶ χεῖρα ἀριθμοῦντος, εἶπεν Κύριος.
   - `Sixtine/Brenton`: ἐν πόλεσι τῆς ὀρεινῆς, καὶ ἐν πόλεσι τῆς σεφηλὰ, καὶ ἐν πόλεσι τῆς ναγὲβ, καὶ ἐν γῇ Βενιαμὶν, καὶ ἐν ταῖς κύκλῳ Ἱερουσαλὴμ, καὶ ἐν πόλεσιν Ἰούδα· ἔτι παρελεύσεται πρόβατα ἐπὶ χεῖρα ἀριθμοῦντος, εἶπε Κύριος.
+  - `LXX-Orthodox (Οʹ)`: ἐν πόλεσι τῆς ὀρεινῆς καὶ ἐν πόλεσι τῆς Σεφηλὰ καὶ ἐν πόλεσι τῆς Ναγὲβ καὶ ἐν γῇ Βενιαμὶν καὶ ἐν ταῖς κύκλῳ Ἱερουσαλὴμ καὶ ἐν πόλεσιν Ἰούδα ἔτι παρελεύσεται πρόβατα ἐπὶ χεῖρα ἀριθμοῦντος, εἶπε Κύριος.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 10 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Euphonic movable-nu (-ν) variation; Koine/Uncial itacistic spelling (ει / ι equivalence); Punctuation / spacing difference only).

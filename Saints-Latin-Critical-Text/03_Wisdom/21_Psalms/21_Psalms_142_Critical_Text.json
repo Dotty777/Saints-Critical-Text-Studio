@@ -7,7 +7,7 @@
   "usfm_code": "PSA",
   "chapter": 142,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:10:57Z",
+  "updated_at": "2026-11-18T03:17:25Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -28,6 +28,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 79250,
@@ -37,11 +60,48 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Psalmus David, quando persequebatur eum Absalom filius ejus. Domine, exaudi orationem meam; auribus percipe obsecrationem meam in veritate tua; exaudi me in tua justitia.",
-        "Clem-Saints": "Psalmus David, quando persequebatur eum Absalom filius ejus. Domine, exaudi orationem meam; auribus percipe obsecrationem meam in veritate tua; exaudi me in tua justitia."
+        "Clem-Saints": "Psalmus David, quando persequebatur eum Absalom filius ejus. Domine, exaudi orationem meam; auribus percipe obsecrationem meam in veritate tua; exaudi me in tua justitia.",
+        "VulgHetzenauer (1906)": "Psalmus David, Quando persequebatur eum Absalom filius eius. Domine exaudi orationem meam: auribus percipe obsecrationem meam in veritate tua: exaudi me in tua iustitia.",
+        "VulgConte (2009)": "Psalmus David, Quando persequebatur eum Absalom filius eius. Domine exaudi orationem meam: auribus percipe obsecrationem meam in veritate tua: exaudi me in tua iustitia.",
+        "VulgSistina (1590)": "Psalmus David, Quando eum filius suus persequebatur eum Absalom filius eius. Domine exaudi orationem meam: auribus percipe obsecrationem meam in veritate tua: exaudi me in tua iustitia."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "eum filius suus",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 3,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -56,10 +116,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et non intres in judicium cum servo tuo, quia non justificabitur in conspectu tuo omnis vivens.",
-        "Clem-Saints": "Et non intres in judicium cum servo tuo, quia non justificabitur in conspectu tuo omnis vivens."
+        "Clem-Saints": "Et non intres in judicium cum servo tuo, quia non justificabitur in conspectu tuo omnis vivens.",
+        "VulgHetzenauer (1906)": "Et non intres in iudicium cum servo tuo: quia non iustificabitur in conspectu tuo omnis vivens.",
+        "VulgConte (2009)": "Et non intres in iudicium cum servo tuo: quia non iustificabitur in conspectu tuo omnis vivens.",
+        "VulgSistina (1590)": "Et non intres in iudicium cum servo tuo: quia non iustificabitur in conspectu tuo omnis vivens."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -75,10 +143,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Quia persecutus est inimicus animam meam; humiliavit in terra vitam meam; collocavit me in obscuris, sicut mortuos sæculi.",
-        "Clem-Saints": "Quia persecutus est inimicus animam meam; humiliavit in terra vitam meam; collocavit me in obscuris, sicut mortuos sæculi."
+        "Clem-Saints": "Quia persecutus est inimicus animam meam; humiliavit in terra vitam meam; collocavit me in obscuris, sicut mortuos sæculi.",
+        "VulgHetzenauer (1906)": "Quia persecutus est inimicus animam meam: humiliavit in terra vitam meam. Collocavit me in obscuris sicut mortuos sæculi:",
+        "VulgConte (2009)": "Quia persecutus est inimicus animam meam: humiliavit in terra vitam meam. Collocavit me in obscuris sicut mortuos sæculi:",
+        "VulgSistina (1590)": "Quia persecutus est inimicus animam meam: humiliavit in terra vitam meam. Collocavit me in obscuris sicut mortuos saeculi:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -94,10 +170,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et anxiatus est super me spiritus meus; in me turbatum est cor meum.",
-        "Clem-Saints": "Et anxiatus est super me spiritus meus; in me turbatum est cor meum."
+        "Clem-Saints": "Et anxiatus est super me spiritus meus; in me turbatum est cor meum.",
+        "VulgHetzenauer (1906)": "et anxiatus est super me spiritus meus, in me turbatum est cor meum.",
+        "VulgConte (2009)": "et anxiatus est super me spiritus meus, in me turbatum est cor meum.",
+        "VulgSistina (1590)": "et anxiatus est super me spiritus meus, in me turbatum est cor meum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -113,10 +197,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Memor fui dierum antiquorum; meditatus sum in omnibus operibus tuis: in factis manuum tuarum meditabar.",
-        "Clem-Saints": "Memor fui dierum antiquorum; meditatus sum in omnibus operibus tuis: in factis manuum tuarum meditabar."
+        "Clem-Saints": "Memor fui dierum antiquorum; meditatus sum in omnibus operibus tuis: in factis manuum tuarum meditabar.",
+        "VulgHetzenauer (1906)": "Memor fui dierum antiquorum, meditatus sum in omnibus operibus tuis: in factis manuum tuarum meditabar.",
+        "VulgConte (2009)": "Memor fui dierum antiquorum, meditatus sum in omnibus operibus tuis: in factis manuum tuarum meditabar.",
+        "VulgSistina (1590)": "Memor fui dierum antiquorum, meditatus sum in omnibus operibus tuis: in factis manuum tuarum meditabar."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -132,10 +224,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Expandi manus meas ad te; anima mea sicut terra sine aqua tibi.",
-        "Clem-Saints": "Expandi manus meas ad te; anima mea sicut terra sine aqua tibi."
+        "Clem-Saints": "Expandi manus meas ad te; anima mea sicut terra sine aqua tibi.",
+        "VulgHetzenauer (1906)": "Expandi manus meas ad te: anima mea sicut terra sine aqua tibi:",
+        "VulgConte (2009)": "Expandi manus meas ad te: anima mea sicut terra sine aqua tibi:",
+        "VulgSistina (1590)": "Expandi manus meas ad te: anima mea sicut terra sine aqua tibi:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -151,10 +251,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Velociter exaudi me, Domine; defecit spiritus meus. Non avertas faciem tuam a me, et similis ero descendentibus in lacum.",
-        "Clem-Saints": "Velociter exaudi me, Domine; defecit spiritus meus. Non avertas faciem tuam a me, et similis ero descendentibus in lacum."
+        "Clem-Saints": "Velociter exaudi me, Domine; defecit spiritus meus. Non avertas faciem tuam a me, et similis ero descendentibus in lacum.",
+        "VulgHetzenauer (1906)": "Velociter exaudi me Domine: defecit spiritus meus. Non avertas faciem tuam a me: et similis ero descendentibus in lacum.",
+        "VulgConte (2009)": "Velociter exaudi me Domine: defecit spiritus meus. Non avertas faciem tuam a me: et similis ero descendentibus in lacum.",
+        "VulgSistina (1590)": "Velociter exaudi me Domine: defecit spiritus meus. Non avertas faciem tuam a me: et similis ero descendentibus in lacum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -170,10 +278,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Auditam fac mihi mane misericordiam tuam, quia in te speravi. Notam fac mihi viam in qua ambulem, quia ad te levavi animam meam.",
-        "Clem-Saints": "Auditam fac mihi mane misericordiam tuam, quia in te speravi. Notam fac mihi viam in qua ambulem, quia ad te levavi animam meam."
+        "Clem-Saints": "Auditam fac mihi mane misericordiam tuam, quia in te speravi. Notam fac mihi viam in qua ambulem, quia ad te levavi animam meam.",
+        "VulgHetzenauer (1906)": "Auditam fac mihi mane misericordiam tuam: quia in te speravi. Notam fac mihi viam, in qua ambulem: quia ad te levavi animam meam.",
+        "VulgConte (2009)": "Auditam fac mihi mane misericordiam tuam: quia in te speravi. Notam fac mihi viam, in qua ambulem: quia ad te levavi animam meam.",
+        "VulgSistina (1590)": "Auditam fac mihi mane misericordiam tuam: quia in te speravi. Notam fac mihi viam, in qua ambulem: quia ad te levavi animam meam."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -189,10 +305,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Eripe me de inimicis meis, Domine: ad te confugi.",
-        "Clem-Saints": "Eripe me de inimicis meis, Domine: ad te confugi."
+        "Clem-Saints": "Eripe me de inimicis meis, Domine: ad te confugi.",
+        "VulgHetzenauer (1906)": "Eripe me de inimicis meis Domine, ad te confugi:",
+        "VulgConte (2009)": "Eripe me de inimicis meis Domine, ad te confugi:",
+        "VulgSistina (1590)": "Eripe me de inimicis meis Domine, ad te confugi:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -208,10 +332,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Doce me facere voluntatem tuam, quia Deus meus es tu. Spiritus tuus bonus deducet me in terram rectam.",
-        "Clem-Saints": "Doce me facere voluntatem tuam, quia Deus meus es tu. Spiritus tuus bonus deducet me in terram rectam."
+        "Clem-Saints": "Doce me facere voluntatem tuam, quia Deus meus es tu. Spiritus tuus bonus deducet me in terram rectam.",
+        "VulgHetzenauer (1906)": "doce me facere voluntatem tuam, quia Deus meus es tu. Spiritus tuus bonus deducet me in terram rectam:",
+        "VulgConte (2009)": "doce me facere voluntatem tuam, quia Deus meus es tu. Spiritus tuus bonus deducet me in terram rectam:",
+        "VulgSistina (1590)": "doce me facere voluntatem tuam, quia Deus meus es tu. Spiritus tuus bonus deducet me in terram rectam:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -227,10 +359,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Propter nomen tuum, Domine, vivificabis me: in æquitate tua, educes de tribulatione animam meam,",
-        "Clem-Saints": "Propter nomen tuum, Domine, vivificabis me: in æquitate tua, educes de tribulatione animam meam,"
+        "Clem-Saints": "Propter nomen tuum, Domine, vivificabis me: in æquitate tua, educes de tribulatione animam meam,",
+        "VulgHetzenauer (1906)": "propter nomen tuum Domine vivificabis me, in æquitate tua. Educes de tribulatione animam meam:",
+        "VulgConte (2009)": "propter nomen tuum Domine vivificabis me, in æquitate tua. Educes de tribulatione animam meam:",
+        "VulgSistina (1590)": "propter nomen tuum Domine vivificabis me, in aequitate tua. Educes de tribulatione animam meam:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -246,10 +386,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et in misericordia tua disperdes inimicos meos, et perdes omnes qui tribulant animam meam, quoniam ego servus tuus sum.",
-        "Clem-Saints": "et in misericordia tua disperdes inimicos meos, et perdes omnes qui tribulant animam meam, quoniam ego servus tuus sum."
+        "Clem-Saints": "et in misericordia tua disperdes inimicos meos, et perdes omnes qui tribulant animam meam, quoniam ego servus tuus sum.",
+        "VulgHetzenauer (1906)": "et in misericordia tua disperdes inimicos meos. Et perdes omnes, qui tribulant animam meam: quoniam ego servus tuus sum.",
+        "VulgConte (2009)": "et in misericordia tua disperdes inimicos meos. Et perdes omnes, qui tribulant animam meam: quoniam ego servus tuus sum.",
+        "VulgSistina (1590)": "et in misericordia tua disperdes inimicos meos. Et perdes omnes, qui tribulant animam meam: quoniam ego servus tuus sum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",

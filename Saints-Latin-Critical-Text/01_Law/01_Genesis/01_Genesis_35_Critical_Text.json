@@ -7,7 +7,7 @@
   "usfm_code": "GEN",
   "chapter": 35,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:10:01Z",
+  "updated_at": "2026-11-18T03:16:08Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -35,6 +35,29 @@
       "license": "CC BY-SA 4.0 (Digital Latin Library transcription)"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 62502,
@@ -45,10 +68,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Interea locutus est Deus ad Jacob: Surge, et ascende Bethel, et habita ibi, facque altare Deo qui apparuit tibi quando fugiebas Esau fratrem tuum.",
         "Clem-Saints": "Interea locutus est Deus ad Jacob: Surge, et ascende Bethel, et habita ibi, facque altare Deo qui apparuit tibi quando fugiebas Esau fratrem tuum.",
-        "Amiatinus (A)": "Interea locutus est deus ad iacob surge et ascende bethel et habita ibi facque altare deo qui apparuit tibi quando fugiebas esau fratrem tuum"
+        "Amiatinus (A)": "Interea locutus est deus ad iacob surge et ascende bethel et habita ibi facque altare deo qui apparuit tibi quando fugiebas esau fratrem tuum",
+        "VulgHetzenauer (1906)": "Interea locutus est Deus ad Iacob: Surge, et ascende Bethel, et habita ibi, facque altare Deo qui apparuit tibi quando fugiebas Esau fratrem tuum.",
+        "VulgConte (2009)": "Interea locutus est Deus ad Iacob: Surge, et ascende Bethel, et habita ibi, facque altare Deo qui apparuit tibi quando fugiebas Esau fratrem tuum.",
+        "VulgSistina (1590)": "Interea locutus est Deus ad Iacob: Surge, et ascende Bethel, et habita ibi, facque altare Deo qui apparuit tibi quando fugiebas Esau fratrem tuum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -154,10 +185,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Jacob vero convocata omni domo sua, ait: Abjicite deos alienos qui in medio vestri sunt, et mundamini, ac mutate vestimenta vestra.",
         "Clem-Saints": "Jacob vero convocata omni domo sua, ait: Abjicite deos alienos qui in medio vestri sunt, et mundamini, ac mutate vestimenta vestra.",
-        "Amiatinus (A)": "iacob uero conuocata omni domo sua ait abicite deos alienos qui in medio uestri sunt et mundamini ac mutate uestimenta uestra"
+        "Amiatinus (A)": "iacob uero conuocata omni domo sua ait abicite deos alienos qui in medio uestri sunt et mundamini ac mutate uestimenta uestra",
+        "VulgHetzenauer (1906)": "Iacob vero convocata omni domo sua, ait: Abiicite deos alienos qui in medio vestri sunt, et mundamini, ac mutate vestimenta vestra.",
+        "VulgConte (2009)": "Iacob vero convocata omni domo sua, ait: Abiicite deos alienos qui in medio vestri sunt, et mundamini, ac mutate vestimenta vestra.",
+        "VulgSistina (1590)": "Iacob vero convocata omni domo sua, ait: Abiicite deos alienos qui in medio vestri sunt, et mundamini, ac mutate vestimenta vestra."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -296,10 +335,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Surgite, et ascendamus in Bethel, ut faciamus ibi altare Deo: qui exaudivit me in die tribulationis meæ, et socius fuit itineris mei.",
         "Clem-Saints": "Surgite, et ascendamus in Bethel, ut faciamus ibi altare Deo: qui exaudivit me in die tribulationis meæ, et socius fuit itineris mei.",
-        "Amiatinus (A)": "surgite et ascendamus in bethel ut faciamus ibi altare deo qui exaudiuit me in die tribulationis meae et fuit socius itineris mei"
+        "Amiatinus (A)": "surgite et ascendamus in bethel ut faciamus ibi altare deo qui exaudiuit me in die tribulationis meae et fuit socius itineris mei",
+        "VulgHetzenauer (1906)": "Surgite, et ascendamus in Bethel, ut faciamus ibi altare Deo: qui exaudivit me in die tribulationis meæ, et socius fuit itineris mei.",
+        "VulgConte (2009)": "Surgite, et ascendamus in Bethel, ut faciamus ibi altare Deo: qui exaudivit me in die tribulationis meæ, et socius fuit itineris mei.",
+        "VulgSistina (1590)": "Surgite, et ascendamus in Bethel, ut faciamus ibi altare Deo: qui exaudivit me in die tribulationis meae, et socius fuit itineris mei."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 18,
@@ -316,9 +363,18 @@
                 "Clem-Saints"
               ],
               "weight_sum": 0.88
+            },
+            {
+              "reading": "fuit",
+              "witnesses": [
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'fuit socius' [Amiatinus (A)] (weight 0.97, confidence 53%) over socius fuit (Clem1598-USFX, Clem-Saints).",
+          "note": "[Variation unit spanning several words] Adopted 'fuit socius' [Amiatinus (A)] (weight 0.97, confidence 53%) over socius fuit (Clem1598-USFX, Clem-Saints). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
           "word_index": 18,
           "word_count": 2,
           "kind": "word",
@@ -437,10 +493,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Dederunt ergo ei omnes deos alienos quos habebant, et inaures quæ erant in auribus eorum: at ille infodit ea subter terebinthum, quæ est post urbem Sichem.",
         "Clem-Saints": "Dederunt ergo ei omnes deos alienos quos habebant, et inaures quæ erant in auribus eorum: at ille infodit ea subter terebinthum, quæ est post urbem Sichem.",
-        "Amiatinus (A)": "dederunt ergo ei omnes deos alienos quos habebant et inaures quae erant in auribus eorum at ille infodit ea sub terebinthum quae est post urbem sychem"
+        "Amiatinus (A)": "dederunt ergo ei omnes deos alienos quos habebant et inaures quae erant in auribus eorum at ille infodit ea sub terebinthum quae est post urbem sychem",
+        "VulgHetzenauer (1906)": "Dederunt ergo ei omnes deos alienos quos habebant, et inaures quæ erant in auribus eorum: at ille infodit ea subter terebinthum, quæ est post urbem Sichem.",
+        "VulgConte (2009)": "Dederunt ergo ei omnes deos alienos quos habebant, et inaures quæ erant in auribus eorum: at ille infodit ea subter terebinthum, quæ est post urbem Sichem.",
+        "VulgSistina (1590)": "Dederunt ergo ei omnes deos alienos quos habebant, et inaures quae erant in auribus eorum: at ille infodit eas subter terebinthum, quae est post urbem Sichem."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 19,
@@ -454,7 +518,10 @@
               "adopt_text": "subter",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -589,10 +656,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Cumque profecti essent, terror Dei invasit omnes per circuitum civitates, et non sunt ausi persequi recedentes.",
         "Clem-Saints": "Cumque profecti essent, terror Dei invasit omnes per circuitum civitates, et non sunt ausi persequi recedentes.",
-        "Amiatinus (A)": "cumque profecti essent terror dei inuasit omnes per circuitum ciuitatis et non sunt ausi persequi recedentes"
+        "Amiatinus (A)": "cumque profecti essent terror dei inuasit omnes per circuitum ciuitatis et non sunt ausi persequi recedentes",
+        "VulgHetzenauer (1906)": "Cumque profecti essent, terror Dei invasit omnes per circuitum civitates, et non sunt ausi persequi recedentes.",
+        "VulgConte (2009)": "Cumque profecti essent, terror Dei invasit omnes per circuitum civitates, et non sunt ausi persequi recedentes.",
+        "VulgSistina (1590)": "Cumque profecti essent, terror Dei invasit omnes per circuitum civitates, et non sunt ausi persequi recedentes."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 9,
@@ -606,7 +681,10 @@
               "adopt_text": "civitates",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -719,10 +797,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Venit igitur Jacob Luzam, quæ est in terra Chanaan, cognomento Bethel: ipse et omnis populus cum eo.",
         "Clem-Saints": "Venit igitur Jacob Luzam, quæ est in terra Chanaan, cognomento Bethel: ipse et omnis populus cum eo.",
-        "Amiatinus (A)": "uenit […] iacob luzam quae est in terra chanaan cognomento bethel ipse et omnis populus cum eo"
+        "Amiatinus (A)": "uenit […] iacob luzam quae est in terra chanaan cognomento bethel ipse et omnis populus cum eo",
+        "VulgHetzenauer (1906)": "Venit igitur Iacob Luzam, quæ est in terra Chanaan, cognomento Bethel: ipse et omnis populus cum eo.",
+        "VulgConte (2009)": "Venit igitur Iacob Luzam, quæ est in terra Chanaan, cognomento Bethel: ipse et omnis populus cum eo.",
+        "VulgSistina (1590)": "Venit igitur Iacob Luzam, quae est in terra Chanaan, cognomento Bethel: ipse et omnis populus cum eo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -817,10 +903,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Ædificavitque ibi altare, et appellavit nomen loci illius, Domus Dei: ibi enim apparuit ei Deus cum fugeret fratrem suum.",
         "Clem-Saints": "Ædificavitque ibi altare, et appellavit nomen loci illius, Domus Dei: ibi enim apparuit ei Deus cum fugeret fratrem suum.",
-        "Amiatinus (A)": "aedificauitque ibi altare et appellauit nomen loci domus dei ibi enim apparuit ei deus cum fugeret fratrem suum"
+        "Amiatinus (A)": "aedificauitque ibi altare et appellauit nomen loci domus dei ibi enim apparuit ei deus cum fugeret fratrem suum",
+        "VulgHetzenauer (1906)": "Ædificavitque ibi altare, et appellavit nomen loci illius, Domus Dei: ibi enim apparuit ei Deus cum fugeret fratrem suum.",
+        "VulgConte (2009)": "Ædificavitque ibi altare, et appellavit nomen loci illius, Domus Dei: ibi enim apparuit ei Deus cum fugeret fratrem suum.",
+        "VulgSistina (1590)": "Aedificavitque ibi altare, et appellavit nomen loci illius, Domus Dei: ibi enim apparuit ei Deus cum fugeret fratrem suum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 7,
@@ -834,7 +928,10 @@
               "adopt_text": "illius",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -969,16 +1066,27 @@
       "witness_readings": {
         "Clem1598-USFX": "Eodem tempore mortua est Debora nutrix Rebeccæ, et sepulta est ad radices Bethel subter quercum: vocatumque est nomen loci illius, Quercus fletus.",
         "Clem-Saints": "Eodem tempore mortua est Debora nutrix Rebeccæ, et sepulta est ad radices Bethel subter quercum: vocatumque est nomen loci illius, Quercus fletus.",
-        "Amiatinus (A)": "eodem tempore mortua est debbora nutrix rebeccae et sepulta est ad radices bethel subter quaercum uocatumque est nomen loci quaercus fletus"
+        "Amiatinus (A)": "eodem tempore mortua est debbora nutrix rebeccae et sepulta est ad radices bethel subter quaercum uocatumque est nomen loci quaercus fletus",
+        "VulgHetzenauer (1906)": "Eodem tempore mortua est Debora nutrix Rebeccæ, et sepulta est ad radices Bethel subter quercum: vocatumque est nomen loci illius, Quercus fletus.",
+        "VulgConte (2009)": "Eodem tempore mortua est Debora nutrix Rebeccæ, et sepulta est ad radices Bethel subter quercum: vocatumque est nomen loci illius, Quercus fletus.",
+        "VulgSistina (1590)": "Eodem tempore mortua est Debora nutrix Rebeccae, et sepulta est ad radices Bethel subter quercum: vocatumque est nomen loci illius, Quercus fletus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 19,
           "lemma": "Quercus",
           "lemma_witnesses": [
-            "Amiatinus (A)"
+            "Amiatinus (A)",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
           ],
           "variants": [
             {
@@ -1121,10 +1229,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Apparuit autem iterum Deus Jacob postquam reversus est de Mesopotamia Syriæ, benedixitque ei",
         "Clem-Saints": "Apparuit autem iterum Deus Jacob postquam reversus est de Mesopotamia Syriæ, benedixitque ei",
-        "Amiatinus (A)": "Apparuit autem iterum deus iacob postquam reuersus est de mesopotamiam syriae benedixitque ei"
+        "Amiatinus (A)": "Apparuit autem iterum deus iacob postquam reuersus est de mesopotamiam syriae benedixitque ei",
+        "VulgHetzenauer (1906)": "Apparuit autem iterum Deus Iacob postquam reversus est de Mespotamia Syriæ, benedixitque ei,",
+        "VulgConte (2009)": "Apparuit autem iterum Deus Iacob postquam reversus est de Mespotamia Syriæ, benedixitque ei,",
+        "VulgSistina (1590)": "Apparuit autem iterum Deus Iacob postquam reversus est de Mesopotamia Syriae, benedixitque ei,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 9,
@@ -1138,12 +1254,21 @@
               "adopt_text": "Mesopotamia",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
+            },
+            {
+              "reading": "Mespotamia",
+              "witnesses": [
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Lexical, morphological, or word-order variant] Adopted 'Mesopotamiam' [Amiatinus (A)] (weight 0.97, confidence 53%) over Mesopotamia (Clem1598-USFX, Clem-Saints).",
+          "note": "[Lexical, morphological, or word-order variant] Adopted 'Mesopotamiam' [Amiatinus (A)] (weight 0.97, confidence 53%) over Mesopotamia (Clem1598-USFX, Clem-Saints). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
           "word_index": 9,
           "word_count": 1,
           "kind": "word",
@@ -1240,10 +1365,18 @@
       "witness_readings": {
         "Clem1598-USFX": "dicens: Non vocaberis ultra Jacob, sed Israël erit nomen tuum. Et appellavit eum Israël,",
         "Clem-Saints": "dicens: Non vocaberis ultra Jacob, sed Israël erit nomen tuum. Et appellavit eum Israël,",
-        "Amiatinus (A)": "dicens non uocaueris ultra iacob sed israhel erit nomen tuum et appellauit eum israhel"
+        "Amiatinus (A)": "dicens non uocaueris ultra iacob sed israhel erit nomen tuum et appellauit eum israhel",
+        "VulgHetzenauer (1906)": "dicens: Non vocaberis ultra Iacob, sed Israel erit nomen tuum. Et appellavit eum Israel,",
+        "VulgConte (2009)": "dicens: Non vocaberis ultra Iacob, sed Israel erit nomen tuum. Et appellavit eum Israel,",
+        "VulgSistina (1590)": "dicens: Non vocaberis ultra Iacob, sed Israel erit nomen tuum. Et appellavit eum Israel,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1360,10 +1493,18 @@
       "witness_readings": {
         "Clem1598-USFX": "dixitque ei: Ego Deus omnipotens: cresce, et multiplicare: gentes et populi nationum ex te erunt, reges de lumbis tuis egredientur,",
         "Clem-Saints": "dixitque ei: Ego Deus omnipotens: cresce, et multiplicare: gentes et populi nationum ex te erunt, reges de lumbis tuis egredientur,",
-        "Amiatinus (A)": "dixitque ei ego deus omnipotens cresce et multiplicare gentes et populi nationum erunt ex te reges de lumbis tuis egredientur"
+        "Amiatinus (A)": "dixitque ei ego deus omnipotens cresce et multiplicare gentes et populi nationum erunt ex te reges de lumbis tuis egredientur",
+        "VulgHetzenauer (1906)": "dixitque ei: Ego Deus omnipotens, cresce, et multiplicare: gentes, et populi nationum ex te erunt, reges de lumbis tuis egredientur.",
+        "VulgConte (2009)": "dixitque ei: Ego Deus omnipotens, cresce, et multiplicare: gentes, et populi nationum ex te erunt, reges de lumbis tuis egredientur.",
+        "VulgSistina (1590)": "dixitque ei: Ego Deus omnipotens, cresce, et multiplicare: gentes, et populi nationum ex te erunt, reges de lumbis tuis egredientur."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 12,
@@ -1377,7 +1518,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1429,7 +1573,10 @@
               "adopt_text": "erunt",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1572,10 +1719,18 @@
       "witness_readings": {
         "Clem1598-USFX": "terramque quam dedi Abraham et Isaac, dabo tibi et semini tuo post te.",
         "Clem-Saints": "terramque quam dedi Abraham et Isaac, dabo tibi et semini tuo post te.",
-        "Amiatinus (A)": "terramque quam dedi abraham et isaac dabo tibi et semini tuo post te"
+        "Amiatinus (A)": "terramque quam dedi abraham et isaac dabo tibi et semini tuo post te",
+        "VulgHetzenauer (1906)": "Terramque quam dedi Abraham et Isaac, dabo tibi et semini tuo post te.",
+        "VulgConte (2009)": "Terramque quam dedi Abraham et Isaac, dabo tibi et semini tuo post te.",
+        "VulgSistina (1590)": "Terramque quam dedi Abraham et Isaac, dabo tibi et semini tuo post te."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1626,10 +1781,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et recessit ab eo.",
         "Clem-Saints": "Et recessit ab eo.",
-        "Amiatinus (A)": "et recessit ab eo"
+        "Amiatinus (A)": "et recessit ab eo",
+        "VulgHetzenauer (1906)": "Et recessit ab eo.",
+        "VulgConte (2009)": "Et recessit ab eo.",
+        "VulgSistina (1590)": "Et recessit ab eo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1669,10 +1832,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Ille vero erexit titulum lapideum in loco quo locutus fuerat ei Deus: libans super eum libamina, et effundens oleum:",
         "Clem-Saints": "Ille vero erexit titulum lapideum in loco quo locutus fuerat ei Deus: libans super eum libamina, et effundens oleum:",
-        "Amiatinus (A)": "ille uero erexit titulum lapideum in loco quo locutus ei fuerat deus libans super eum libamina et effundens oleum"
+        "Amiatinus (A)": "ille uero erexit titulum lapideum in loco quo locutus ei fuerat deus libans super eum libamina et effundens oleum",
+        "VulgHetzenauer (1906)": "Ille vero erexit titulum lapideum in loco quo locutus fuerat ei Deus: libans super eum libamina, et effundens oleum:",
+        "VulgConte (2009)": "Ille vero erexit titulum lapideum in loco quo locutus fuerat ei Deus: libans super eum libamina, et effundens oleum:",
+        "VulgSistina (1590)": "Ille vero erexit titulum lapideum in loco quo locutus fuerat ei Deus: libans super eum libamina, et effundens oleum:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 9,
@@ -1689,9 +1860,18 @@
                 "Clem-Saints"
               ],
               "weight_sum": 0.88
+            },
+            {
+              "reading": "ei",
+              "witnesses": [
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'ei fuerat' [Amiatinus (A)] (weight 0.97, confidence 53%) over fuerat ei (Clem1598-USFX, Clem-Saints).",
+          "note": "[Variation unit spanning several words] Adopted 'ei fuerat' [Amiatinus (A)] (weight 0.97, confidence 53%) over fuerat ei (Clem1598-USFX, Clem-Saints). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
           "word_index": 9,
           "word_count": 2,
           "kind": "word",
@@ -1799,10 +1979,18 @@
       "witness_readings": {
         "Clem1598-USFX": "vocansque nomen loci illius Bethel.",
         "Clem-Saints": "vocansque nomen loci illius Bethel.",
-        "Amiatinus (A)": "uocansque nomen loci bethel"
+        "Amiatinus (A)": "uocansque nomen loci bethel",
+        "VulgHetzenauer (1906)": "vocansque nomen loci illius, Bethel.",
+        "VulgConte (2009)": "vocansque nomen loci illius, Bethel.",
+        "VulgSistina (1590)": "vocansque nomen loci illius, Bethel."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 3,
@@ -1816,7 +2004,10 @@
               "adopt_text": "illius",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1896,10 +2087,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Egressus autem inde, venit verno tempore ad terram quæ ducit Ephratam: in qua cum parturiret Rachel,",
         "Clem-Saints": "Egressus autem inde, venit verno tempore ad terram quæ ducit Ephratam: in qua cum parturiret Rachel,",
-        "Amiatinus (A)": "egressus inde uenit uerno tempore ad terram quae ducit efratham in qua cum parturiret rahel"
+        "Amiatinus (A)": "egressus inde uenit uerno tempore ad terram quae ducit efratham in qua cum parturiret rahel",
+        "VulgHetzenauer (1906)": "Egressus autem inde, venit verno tempore ad terram quæ ducit Ephratam: in qua cum parturiret Rachel,",
+        "VulgConte (2009)": "Egressus autem inde, venit verno tempore ad terram quæ ducit Ephratam: in qua cum parturiret Rachel,",
+        "VulgSistina (1590)": "Egressus autem inde, venit verno tempore ad terram quae ducit Ephratam: in qua cum parturiret Rachel,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 1,
@@ -1913,7 +2112,10 @@
               "adopt_text": "autem",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1957,7 +2159,10 @@
               "adopt_text": "Rachel",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2081,10 +2286,18 @@
       "witness_readings": {
         "Clem1598-USFX": "ob difficultatem partus periclitari cœpit. Dixitque ei obstetrix: Noli timere, quia et hunc habebis filium.",
         "Clem-Saints": "ob difficultatem partus periclitari cœpit. Dixitque ei obstetrix: Noli timere, quia et hunc habebis filium.",
-        "Amiatinus (A)": "ob difficultatem partus periclitari coepit dixitque ei obstetrix ·noli timere quia et hunc habebis filium"
+        "Amiatinus (A)": "ob difficultatem partus periclitari coepit dixitque ei obstetrix ·noli timere quia et hunc habebis filium",
+        "VulgHetzenauer (1906)": "ob difficultatem partus periclitari cœpit. Dixitque ei obstetrix: Noli timere, quia et hunc habebis filium.",
+        "VulgConte (2009)": "ob difficultatem partus periclitari cœpit. Dixitque ei obstetrix: Noli timere, quia et hunc habebis filium.",
+        "VulgSistina (1590)": "ob difficultatem partus periclitari coepit. Dixitque ei obstetrix: Noli timere, quia et hunc habebis filium."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2168,10 +2381,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Egrediente autem anima præ dolore, et imminente jam morte, vocavit nomen filii sui Benomi, id est, Filius doloris mei: pater vero appellavit eum Benjamin, id est, Filius dextræ.",
         "Clem-Saints": "Egrediente autem anima præ dolore, et imminente jam morte, vocavit nomen filii sui Benomi, id est, Filius doloris mei: pater vero appellavit eum Benjamin, id est, Filius dextræ.",
-        "Amiatinus (A)": "egrediente autem anima prae dolore et inminente iam morte uocauit nomen filii sui benoni id est filius doloris mei pater uero appellauit eum beniamin id est filius dexterae"
+        "Amiatinus (A)": "egrediente autem anima prae dolore et inminente iam morte uocauit nomen filii sui benoni id est filius doloris mei pater uero appellauit eum beniamin id est filius dexterae",
+        "VulgHetzenauer (1906)": "Egrediente autem anima præ dolore, et imminente iam morte, vocavit nomen filii sui Benomi, id est filius doloris mei: pater vero appellavit eum Beniamin, id est filius dextræ.",
+        "VulgConte (2009)": "Egrediente autem anima præ dolore, et imminente iam morte, vocavit nomen filii sui Benomi, id est, filius doloris mei: pater vero appellavit eum Beniamin, id est, filius dextræ.",
+        "VulgSistina (1590)": "Egrediente autem anima prae dolore, et imminente iam morte, vocavit nomen filii sui Benomi, id est filius doloris mei: pater vero appellavit eum Beniamin, id est filius dextrae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 13,
@@ -2185,7 +2406,10 @@
               "adopt_text": "Benomi",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2229,7 +2453,10 @@
               "adopt_text": "dextræ",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2452,10 +2679,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Mortua est ergo Rachel, et sepulta est in via quæ ducit Ephratam, hæc est Bethlehem.",
         "Clem-Saints": "Mortua est ergo Rachel, et sepulta est in via quæ ducit Ephratam, hæc est Bethlehem.",
-        "Amiatinus (A)": "Mortua est ergo rahel et sepulta in uia quae ducit […] haec est bethleem"
+        "Amiatinus (A)": "Mortua est ergo rahel et sepulta in uia quae ducit […] haec est bethleem",
+        "VulgHetzenauer (1906)": "Mortua est ergo Rachel, et sepulta est in via quæ ducit Ephratam, hæc est Bethlehem.",
+        "VulgConte (2009)": "Mortua est ergo Rachel, et sepulta est in via quæ ducit Ephratam, hæc est Bethlehem.",
+        "VulgSistina (1590)": "Mortua est ergo Rachel, et sepulta est in via quae ducit Ephratam, haec est Bethlehem."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 3,
@@ -2469,7 +2704,10 @@
               "adopt_text": "Rachel",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2513,7 +2751,10 @@
               "adopt_text": "est",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2615,10 +2856,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Erexitque Jacob titulum super sepulchrum ejus: hic est titulus monumenti Rachel, usque in præsentem diem.",
         "Clem-Saints": "Erexitque Jacob titulum super sepulchrum ejus: hic est titulus monumenti Rachel, usque in præsentem diem.",
-        "Amiatinus (A)": "erexitque iacob titulum super sepulchrum eius hic est titulus monumenti rahel usque in praesentem diem"
+        "Amiatinus (A)": "erexitque iacob titulum super sepulchrum eius hic est titulus monumenti rahel usque in praesentem diem",
+        "VulgHetzenauer (1906)": "Erexitque Iacob titulum super sepulchrum eius: hic est titulus monumenti Rachel, usque in præsentem diem.",
+        "VulgConte (2009)": "Erexitque Iacob titulum super sepulchrum eius: hic est titulus monumenti Rachel, usque in præsentem diem.",
+        "VulgSistina (1590)": "Erexitque Iacob titulum super sepulchrum eius: hic est titulus monumenti Rachel, usque in praesentem diem."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 10,
@@ -2632,7 +2881,10 @@
               "adopt_text": "Rachel",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2745,10 +2997,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Egressus inde, fixit tabernaculum trans Turrem gregis.",
         "Clem-Saints": "Egressus inde, fixit tabernaculum trans Turrem gregis.",
-        "Amiatinus (A)": "egressus inde fixit tabernaculum trans turrem gregis"
+        "Amiatinus (A)": "egressus inde fixit tabernaculum trans turrem gregis",
+        "VulgHetzenauer (1906)": "Egressus inde, fixit tabernaculum trans Turrem gregis.",
+        "VulgConte (2009)": "Egressus inde, fixit tabernaculum trans Turrem Gregis.",
+        "VulgSistina (1590)": "Egressus inde, fixit tabernaculum trans Turrem gregis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2809,10 +3069,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Cumque habitaret in illa regione, abiit Ruben, et dormivit cum Bala concubina patris sui: quod illum minime latuit. Erant autem filii Jacob duodecim.",
-        "Amiatinus (A)": "cumque habitaret in illa regione abiit ruben et dormiuit cum bala concubina patris sui quod illum minime latuit Erant autem filii iacob duodecim"
+        "Amiatinus (A)": "cumque habitaret in illa regione abiit ruben et dormiuit cum bala concubina patris sui quod illum minime latuit Erant autem filii iacob duodecim",
+        "VulgHetzenauer (1906)": "Cumque habitaret in illa regione, abiit Ruben, et dormivit cum Bala concubina patris sui: quod illum minime latuit. Erant autem filii Iacob duodecim.",
+        "VulgConte (2009)": "Cumque habitaret in illa regione, abiit Ruben, et dormivit cum Bala concubina patris sui: quod illum minime latuit. Erant autem filii Iacob duodecim.",
+        "VulgSistina (1590)": "Cumque habitaret in illa regione, abiit Ruben, et dormivit cum Bala concubina patris sui: quod illum minime latuit. Erant autem filii Iacob duodecim."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2929,10 +3197,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Filii Liæ: primogenitus Ruben, et Simeon, et Levi, et Judas, et Issachar, et Zabulon.",
         "Clem-Saints": "Filii Liæ: primogenitus Ruben, et Simeon, et Levi, et Judas, et Issachar, et Zabulon.",
-        "Amiatinus (A)": "filii liae primogenitus ruben et symeon et leui et iudas et issachar et zabulon"
+        "Amiatinus (A)": "filii liae primogenitus ruben et symeon et leui et iudas et issachar et zabulon",
+        "VulgHetzenauer (1906)": "Filii Liæ: primogenitus Ruben, et Simeon, et Levi, et Iudas, et Issachar, et Zabulon.",
+        "VulgConte (2009)": "Filii Liæ: primogenitus Ruben, et Simeon, et Levi, et Iudas, et Issachar, et Zabulon.",
+        "VulgSistina (1590)": "Filii Liae: primogenitus Ruben, et Simeon, et Levi, et Iudas, et Issachar, et Zabulon."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3038,10 +3314,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Filii Rachel: Joseph et Benjamin.",
         "Clem-Saints": "Filii Rachel: Joseph et Benjamin.",
-        "Amiatinus (A)": "filii rahel ioseph et beniamin"
+        "Amiatinus (A)": "filii rahel ioseph et beniamin",
+        "VulgHetzenauer (1906)": "Filii Rachel: Ioseph et Beniamin.",
+        "VulgConte (2009)": "Filii Rachel: Ioseph et Beniamin.",
+        "VulgSistina (1590)": "Filii Rachel: Ioseph et Beniamin."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 1,
@@ -3055,7 +3339,10 @@
               "adopt_text": "Rachel",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -3146,10 +3433,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Filii Balæ ancillæ Rachelis: Dan et Nephthali.",
         "Clem-Saints": "Filii Balæ ancillæ Rachelis: Dan et Nephthali.",
-        "Amiatinus (A)": "filii balae ancillae rahelis dan et nepthalim"
+        "Amiatinus (A)": "filii balae ancillae rahelis dan et nepthalim",
+        "VulgHetzenauer (1906)": "Filii Balæ ancillæ Rachelis: Dan et Nephthali.",
+        "VulgConte (2009)": "Filii Balæ ancillæ Rachelis: Dan et Nephthali.",
+        "VulgSistina (1590)": "Filii Balae ancillae Rachelis: Dan et Nephthali."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 3,
@@ -3163,7 +3458,10 @@
               "adopt_text": "Rachelis",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -3207,7 +3505,10 @@
               "adopt_text": "Nephthali",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -3309,10 +3610,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Filii Zelphæ ancillæ Liæ: Gad et Aser: hi sunt filii Jacob, qui nati sunt ei in Mesopotamia Syriæ.",
         "Clem-Saints": "Filii Zelphæ ancillæ Liæ: Gad et Aser: hi sunt filii Jacob, qui nati sunt ei in Mesopotamia Syriæ.",
-        "Amiatinus (A)": "filii zelfae ancillae liae gad et aser hii filii iacob qui nati sunt ei in mesopotamiam syriae"
+        "Amiatinus (A)": "filii zelfae ancillae liae gad et aser hii filii iacob qui nati sunt ei in mesopotamiam syriae",
+        "VulgHetzenauer (1906)": "Filii Zelphæ ancillæ Liæ: Gad et Aser: hi sunt filii Iacob, qui nati sunt ei in Mesopotamia Syriæ.",
+        "VulgConte (2009)": "Filii Zelphæ ancillæ Liæ: Gad et Aser: hi sunt filii Iacob, qui nati sunt ei in Mesopotamia Syriæ.",
+        "VulgSistina (1590)": "Filii Zelphae ancillae Liae: Gad et Aser: hi sunt filii Iacob, qui nati sunt ei in Mesopotamia Syriae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 8,
@@ -3326,7 +3635,10 @@
               "adopt_text": "sunt",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -3370,7 +3682,10 @@
               "adopt_text": "Mesopotamia",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -3527,10 +3842,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Venit etiam ad Isaac patrem suum in Mambre, civitatem Arbee, hæc est Hebron, in qua peregrinatus est Abraham et Isaac.",
         "Clem-Saints": "Venit etiam ad Isaac patrem suum in Mambre, civitatem Arbee, hæc est Hebron, in qua peregrinatus est Abraham et Isaac.",
-        "Amiatinus (A)": "uenit etiam ad isaac patrem suum in mambre ciuitatem arbae haec est hebron in qua peregrinatus est abraham et isaac"
+        "Amiatinus (A)": "uenit etiam ad isaac patrem suum in mambre ciuitatem arbae haec est hebron in qua peregrinatus est abraham et isaac",
+        "VulgHetzenauer (1906)": "Venit etiam ad Isaac patrem suum in Mambre, Civitatem Arbee, hæc est Hebron: in qua peregrinatus est Abraham et Isaac.",
+        "VulgConte (2009)": "Venit etiam ad Isaac patrem suum in Mambre, civitatem Arbee, hæc est Hebron: in qua peregrinatus est Abraham et Isaac.",
+        "VulgSistina (1590)": "Venit etiam ad Isaac patrem suum in Mambre, Civitatem Arbee, haec est Hebron: in qua peregrinatus est Abraham et Isaac."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 9,
@@ -3544,7 +3867,10 @@
               "adopt_text": "Arbee",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -3690,10 +4016,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et completi sunt dies Isaac centum octoginta annorum.",
         "Clem-Saints": "Et completi sunt dies Isaac centum octoginta annorum.",
-        "Amiatinus (A)": "et conpleti sunt dies isaac centum octoginta annorum"
+        "Amiatinus (A)": "et conpleti sunt dies isaac centum octoginta annorum",
+        "VulgHetzenauer (1906)": "Et completi sunt dies Isaac centum octoginta annorum.",
+        "VulgConte (2009)": "Et completi sunt dies Isaac centum octoginta annorum.",
+        "VulgSistina (1590)": "Et completi sunt dies Isaac centum octoginta annorum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3755,10 +4089,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Consumptusque ætate mortuus est: et appositus est populo suo senex et plenus dierum: et sepelierunt eum Esau et Jacob filii sui.",
         "Clem-Saints": "Consumptusque ætate mortuus est: et appositus est populo suo senex et plenus dierum: et sepelierunt eum Esau et Jacob filii sui.",
-        "Amiatinus (A)": "consumptusque aetate mortuus est et adpositus populo suo senex et plenus dierum et sepelierunt eum esau et iacob filii sui"
+        "Amiatinus (A)": "consumptusque aetate mortuus est et adpositus populo suo senex et plenus dierum et sepelierunt eum esau et iacob filii sui",
+        "VulgHetzenauer (1906)": "Consumptusque ætate mortuus est: et appositus est populo suo senex et plenus dierum: et sepelierunt eum Esau et Iacob filii sui.",
+        "VulgConte (2009)": "Consumptusque ætate mortuus est: et appositus est populo suo senex et plenus dierum: et sepelierunt eum Esau et Iacob filii sui.",
+        "VulgSistina (1590)": "Consumptusque aetate mortuus est: et appositus est populo suo senex et plenus dierum: et sepelierunt eum Esau et Iacob filii sui."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -3772,7 +4114,10 @@
               "adopt_text": "est",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }

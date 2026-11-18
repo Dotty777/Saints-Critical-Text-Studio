@@ -7,8 +7,8 @@
   "usfm_code": "ACT",
   "chapter": 18,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:08:08Z",
-  "versification": "Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content.",
+  "updated_at": "2026-11-18T03:13:53Z",
+  "versification": "Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62.",
   "versification_anchor": "SBLGNT",
   "orthographic_base": "SBLGNT",
   "versification_notes": [],
@@ -70,6 +70,36 @@
       "license": "CC BY-SA 4.0"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "TCGNT (Byz)",
+      "title": "The Text-Critical Greek New Testament: Byzantine Text (Robert Adam Boyd)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "PT1904 (Byz)",
+      "title": "1904 Ecumenical Patriarchal Greek New Testament (Basileios Antoniades)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "TR-Scrivener (1894)",
+      "title": "Scrivener Textus Receptus (Cambridge 1894 Polytonic Edition)",
+      "tier": 3,
+      "license": "Public Domain / GPL-3.0",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "TR-Boyd (Elz/Scr/Steph)",
+      "title": "Polytonic Textus Receptus (Stephanus 1550 / Elzevir 1624 / Scrivener 1894)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 34731,
@@ -85,10 +115,20 @@
         "RP2018 (Byz)": "Μετὰ δὲ ταῦτα χωρισθεὶς ὁ Παῦλος ἐκ τῶν Ἀθηνῶν ἦλθεν εἰς Κόρινθον.",
         "TR (KJTR)": "Μετὰ δὲ ταῦτα χωρισθεὶς ὁ Παῦλος ἐκ τῶν Ἀθηνῶν, ἦλθεν εἰς Κόρινθον·",
         "B (03)": "με ταυτα χωρισθεισ εκ των αθηνων ηλθεν εισ κορινθον",
-        "א (01)": "μετα ταυτα χωρισθεισ εκ των αθηνων ηλθεν εισ κορινθον"
+        "א (01)": "μετα ταυτα χωρισθεισ εκ των αθηνων ηλθεν εισ κορινθον",
+        "TCGNT (Byz)": "Μετὰ δὲ ταῦτα χωρισθεὶς ὁ Παῦλος ἐκ τῶν Ἀθηνῶν ἦλθεν εἰς Κόρινθον.",
+        "PT1904 (Byz)": "Μετὰ δὲ ταῦτα χωρισθεὶς ὁ Παῦλος ἐκ τῶν Ἀθηνῶν ἦλθεν εἰς Κόρινθον·",
+        "TR-Scrivener (1894)": "Μετὰ δὲ ταῦτα χωρισθεὶς ὁ Παῦλος ἐκ τῶν Ἀθηνῶν ἦλθεν εἰς Κόρινθον.",
+        "TR-Boyd (Elz/Scr/Steph)": "Μετὰ δὲ ταῦτα χωρισθεὶς ὁ Παῦλος ἐκ τῶν Ἀθηνῶν ἦλθεν εἰς Κόρινθον."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 0,
@@ -110,9 +150,19 @@
                 "B (03)"
               ],
               "weight_sum": 0.98
+            },
+            {
+              "reading": "Μετὰ δὲ",
+              "witnesses": [
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Lexical, morphological, or word-order variant] Adopted 'Μετὰ' [א (01), SRGNT, SBLGNT, Nestle1904, RP2018 (Byz), TR (KJTR), BHP] (weight 5.95, confidence 99%) over με (B (03)).",
+          "note": "[Lexical, morphological, or word-order variant] Adopted 'Μετὰ' [א (01), SRGNT, SBLGNT, Nestle1904, RP2018 (Byz), TR (KJTR), BHP] (weight 5.95, confidence 99%) over με (B (03)). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
           "word_index": 0,
           "word_count": 1,
           "kind": "word",
@@ -148,7 +198,11 @@
               "adopt_text": "δὲ",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -189,7 +243,11 @@
               "adopt_text": "ὁ Παῦλος",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -340,10 +398,20 @@
         "RP2018 (Byz)": "Καὶ εὑρών τινα Ἰουδαῖον ὀνόματι Ἀκύλαν, Ποντικὸν τῷ γένει, προσφάτως ἐληλυθότα ἀπὸ τῆς Ἰταλίας, καὶ Πρίσκιλλαν γυναῖκα αὐτοῦ, διὰ τὸ τεταχέναι Κλαύδιον χωρίζεσθαι πάντας τοὺς Ἰουδαίους ἐκ τῆς Ῥώμης, προσῆλθεν αὐτοῖς·",
         "TR (KJTR)": "Καὶ εὑρών τινα Ἰουδαῖον ὀνόματι Ἀκύλαν, Ποντικὸν τῷ γένει, προσφάτως ἐληλυθότα ἀπὸ τῆς Ἰταλίας, καὶ Πρίσκιλλαν γυναῖκα αὐτοῦ· (διὰ τὸ διατεταχέναι Κλαύδιον χωρίζεσθαι πάντας τοὺς Ἰουδαίους ἐκ τῆς Ῥώμης:) προσῆλθεν αὐτοῖς.",
         "B (03)": "και ευρων τινα ιουδαιον ονοματι ακυλαν ποντικον τω γενει προσφατωσ εληλυθοτα απο τησ ιταλιασ και πρισκιλλαν γυναικα αυτου δια το διατεταχεναι χωριζεσθαι παντασ τουσ ιουδαιουσ απο τησ ρωμησ προσηλθεν αυτοισ",
-        "א (01)": "και ευρων τινα ιουδαιον ονοματι ακυλαν ποντικον τω γενι προσφατωσ εληλυθοτα απο τησ ιταλιασ και πρισκιλλαν γυναικα αυτου δια το τεχεναι κλαυδιον χωριζεσθαι παντασ τουσ ιουδαιουσ απο τησ ρωμησ προσηλθεν αυτοισ"
+        "א (01)": "και ευρων τινα ιουδαιον ονοματι ακυλαν ποντικον τω γενι προσφατωσ εληλυθοτα απο τησ ιταλιασ και πρισκιλλαν γυναικα αυτου δια το τεχεναι κλαυδιον χωριζεσθαι παντασ τουσ ιουδαιουσ απο τησ ρωμησ προσηλθεν αυτοισ",
+        "TCGNT (Byz)": "καὶ εὑρών τινα Ἰουδαῖον ὀνόματι Ἀκύλαν, Ποντικὸν τῷ γένει, προσφάτως ἐληλυθότα ἀπὸ τῆς Ἰταλίας καὶ Πρίσκιλλαν γυναῖκα αὐτοῦ διὰ τὸ διατεταχέναι Κλαύδιον χωρίζεσθαι πάντας τοὺς Ἰουδαίους ἐκ τῆς Ῥώμης, προσῆλθεν αὐτοῖς,",
+        "PT1904 (Byz)": "καὶ εὑρών τινα Ἰουδαῖον ὀνόματι Ἀκύλαν, Ποντικὸν τῷ γένει, προσφάτως ἐληλυθότα ἀπὸ τῆς Ἰταλίας, καὶ Πρίσκιλλαν γυναῖκα αὐτοῦ, διὰ τὸ διατεταχέναι Κλαύδιον χωρίζεσθαι πάντας τοὺς Ἰουδαίους ἀπὸ τῆς Ῥώμης, προσῆλθεν αὐτοῖς,",
+        "TR-Scrivener (1894)": "καὶ εὑρών τινα Ἰουδαῖον ὀνόματι Ἀκύλαν, Ποντικὸν τῷ γένει, προσφάτως ἐληλυθότα ἀπὸ τῆς Ἰταλίας, καὶ Πρίσκιλλαν γυναῖκα αὐτοῦ, διὰ τὸ διατεταχέναι Κλαύδιον χωρίζεσθαι πάντας τοὺς Ἰουδαίους ἐκ τῆς Ῥώμης, προσῆλθεν αὐτοῖς·",
+        "TR-Boyd (Elz/Scr/Steph)": "Καὶ εὑρών τινα Ἰουδαῖον ὀνόματι Ἀκύλαν, Ποντικὸν τῷ γένει, προσφάτως ἐληλυθότα ἀπὸ τῆς Ἰταλίας, καὶ Πρίσκιλλαν γυναῖκα αὐτοῦ, διὰ τὸ διατεταχέναι Κλαύδιον χωρίζεσθαι πάντας τοὺς Ἰουδαίους ἐκ τῆς Ῥώμης, προσῆλθεν αὐτοῖς·"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 20,
@@ -354,7 +422,11 @@
             "SBLGNT",
             "Nestle1904",
             "BHP",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -403,7 +475,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -443,7 +519,8 @@
             "SRGNT",
             "SBLGNT",
             "Nestle1904",
-            "BHP"
+            "BHP",
+            "PT1904 (Byz)"
           ],
           "variants": [
             {
@@ -451,7 +528,10 @@
               "adopt_text": "ἐκ",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -835,11 +915,56 @@
         "RP2018 (Byz)": "καὶ διὰ τὸ ὁμότεχνον εἶναι, ἔμενεν παρ’ αὐτοῖς καὶ εἰργάζετο· ἦσαν γὰρ σκηνοποιοὶ τὴν τέχνην.",
         "TR (KJTR)": "Καὶ διὰ τὸ ὁμότεχνον εἶναι, ἔμενεν παρʼ αὐτοῖς, καὶ εἰργάζετο: ἦσαν γὰρ σκηνοποιοὶ τὴν τέχνην.",
         "B (03)": "και δια το ομοτεχνον ειναι εμενεν παρ αυτοισ και ηργαζοντο ησαν γαρ σκηνοποιοι τη τεχνη",
-        "א (01)": "και δια το ομοτεχνον ειναι εμενεν παρ αυτοισ και ηργαζοντο ησαν γαρ σκηνοποιοι τη τεχνη"
+        "א (01)": "και δια το ομοτεχνον ειναι εμενεν παρ αυτοισ και ηργαζοντο ησαν γαρ σκηνοποιοι τη τεχνη",
+        "TCGNT (Byz)": "καὶ διὰ τὸ ὁμότεχνον εἶναι ἔμενε παρ᾽ αὐτοῖς καὶ εἰργάζετο· ἦσαν γὰρ σκηνοποιοὶ τῇ τέχνῃ.",
+        "PT1904 (Byz)": "καὶ διὰ τὸ ὁμότεχνον εἶναι ἔμεινε παρ᾽ αὐτοῖς καὶ εἰργάζετο· ἦσαν γὰρ σκηνοποιοὶ τῇ τέχνῃ.",
+        "TR-Scrivener (1894)": "καὶ διὰ τὸ ὁμότεχνον εἶναι, ἔμενε παρ᾽ αὐτοῖς καὶ εἰργάζετο· ἦσαν γὰρ σκηνοποιοὶ τὴν τέχνην.",
+        "TR-Boyd (Elz/Scr/Steph)": "καὶ διὰ τὸ ὁμότεχνον εἶναι, ἔμενε παρ᾿ αὐτοῖς καὶ εἰργάζετο· ἦσαν γὰρ σκηνοποιοὶ τὴν τέχνην."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "ἔμενεν",
+          "lemma_witnesses": [
+            "B (03)",
+            "BHP",
+            "Nestle1904",
+            "RP2018 (Byz)",
+            "SBLGNT",
+            "SRGNT",
+            "TR (KJTR)",
+            "א (01)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
+          ],
+          "variants": [
+            {
+              "reading": "ἔμεινε",
+              "witnesses": [
+                "PT1904 (Byz)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 5,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "εμενεν",
+          "confidence": 0.976,
+          "credited_witnesses": []
+        },
         {
           "slot_index": 9,
           "lemma": "ἠργάζοντο",
@@ -856,7 +981,11 @@
               "adopt_text": "εἰργάζετο",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             },
@@ -897,7 +1026,9 @@
             "SRGNT",
             "SBLGNT",
             "Nestle1904",
-            "BHP"
+            "BHP",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)"
           ],
           "variants": [
             {
@@ -905,7 +1036,9 @@
               "adopt_text": "τὴν τέχνην",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -1079,6 +1212,21 @@
             "א (01)"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἔμενεν / ἔμενε",
+            "ἔμενεν / ἔμενε",
+            "ἔμενεν / ἔμενε"
+          ],
+          "witnesses": [
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'ἠργάζοντο' [B (03), א (01), SRGNT, Nestle1904, BHP] (weight 4.67, confidence 99%) over εἰργάζετο (RP2018 (Byz), TR (KJTR)); ἠργάζετο (SBLGNT). [Variation unit spanning several words] Adopted 'τῇ τέχνῃ' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over τὴν τέχνην (RP2018 (Byz), TR (KJTR)). Also normalised 12 orthographic/surface variation(s).",
@@ -1109,10 +1257,20 @@
         "RP2018 (Byz)": "Διελέγετο δὲ ἐν τῇ συναγωγῇ κατὰ πᾶν σάββατον, ἔπειθέν τε Ἰουδαίους καὶ Ἕλληνας.",
         "TR (KJTR)": "Διελέγετο δὲ ἐν τῇ συναγωγῇ κατὰ πᾶν σάββατον, ἔπειθέν τε Ἰουδαίους καὶ Ἕλληνας.",
         "B (03)": "διελεγετο δε εν τη συναγωγη κατα παν σαββατον επειθεν τε ιουδαιουσ και ελληνασ",
-        "א (01)": "διελεγετο δε εν τη συναγωγη κατα παν σαββατον επιθεν τε ιουδαιουσ και ελληνασ"
+        "א (01)": "διελεγετο δε εν τη συναγωγη κατα παν σαββατον επιθεν τε ιουδαιουσ και ελληνασ",
+        "TCGNT (Byz)": "διελέγετο δὲ ἐν τῇ συναγωγῇ κατὰ πᾶν σάββατον, ἔπειθέ τε Ἰουδαίους καὶ Ἕλληνας.",
+        "PT1904 (Byz)": "διελέγετο δὲ ἐν τῇ συναγωγῇ κατὰ πᾶν σάββατον, ἔπειθέ τε Ἰουδαίους καὶ Ἕλληνας.",
+        "TR-Scrivener (1894)": "διελέγετο δὲ ἐν τῇ συναγωγῇ κατὰ πᾶν σάββατον, ἔπειθέ τε Ἰουδαίους καὶ Ἕλληνας.",
+        "TR-Boyd (Elz/Scr/Steph)": "Διελέγετο δὲ ἐν τῇ συναγωγῇ κατὰ πᾶν σάββατον, ἔπειθέ τε Ἰουδαίους καὶ Ἕλληνας."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1266,6 +1424,23 @@
             "א (01)"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἔπειθέν / ἔπειθέ",
+            "ἔπειθέν / ἔπειθέ",
+            "ἔπειθέν / ἔπειθέ",
+            "ἔπειθέν / ἔπειθέ"
+          ],
+          "witnesses": [
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across SRGNT, SBLGNT, BHP, Nestle1904, RP2018 (Byz), TR (KJTR), B (03), א (01). Normalised 12 surface variation(s) (Accentuation / capitalisation / breathing convention; Koine/Uncial itacistic spelling (ει / ι equivalence)).",
@@ -1287,10 +1462,20 @@
         "RP2018 (Byz)": "Ὡς δὲ κατῆλθον ἀπὸ τῆς Μακεδονίας ὅ τε Σίλας καὶ ὁ Τιμόθεος, συνείχετο τῷ πνεύματι ὁ Παῦλος, διαμαρτυρόμενος τοῖς Ἰουδαίοις τὸν χριστὸν Ἰησοῦν.",
         "TR (KJTR)": "Ὡς δὲ κατῆλθον ἀπὸ τῆς Μακεδονίας ὅ τε Σίλας καὶ ὁ Τιμόθεος, συνείχετο τῷ πνεύματι ὁ Παῦλος, διαμαρτυρόμενος τοῖς Ἰουδαίοις τὸν Χριστὸν Ἰησοῦν.",
         "B (03)": "ωσ δε κατηλθον απο τησ μακεδονιασ ο τε σειλασ και ο τιμοθεοσ συνειχετο τω λογω ο παυλοσ διαμαρτυρομενοσ τοισ ιουδαιοισ ειναι τον χν̅ ιν̅",
-        "א (01)": "ωσ δε κατηλθον απο τησ μακαιδονιασ ο τε σιλασ και ο τιμοθεοσ συνειχετο τω λογω ο παυλοσ διαμαρτυρομενοσ τοισ ιουδαιοισ ειναι τον χν̅ ιν̅"
+        "א (01)": "ωσ δε κατηλθον απο τησ μακαιδονιασ ο τε σιλασ και ο τιμοθεοσ συνειχετο τω λογω ο παυλοσ διαμαρτυρομενοσ τοισ ιουδαιοισ ειναι τον χν̅ ιν̅",
+        "TCGNT (Byz)": "Ὡς δὲ κατῆλθον ἀπὸ τῆς Μακεδονίας ὅ τε Σίλας καὶ ὁ Τιμόθεος, συνείχετο τῷ Πνεύματι ὁ Παῦλος διαμαρτυρόμενος τοῖς Ἰουδαίοις τὸν Χριστὸν Ἰησοῦν.",
+        "PT1904 (Byz)": "Ὡς δὲ κατῆλθον ἀπὸ τῆς Μακεδονίας ὅ τε Σίλας καὶ ὁ Τιμόθεος, συνείχετο τῷ πνεύματι ὁ Παῦλος διαμαρτυρόμενος τοῖς Ἰουδαίοις τὸν Χριστὸν Ἰησοῦν.",
+        "TR-Scrivener (1894)": "Ὡς δὲ κατῆλθον ἀπὸ τῆς Μακεδονίας ὅ τε Σίλας καὶ ὁ Τιμόθεος, συνείχετο τῷ πνεύματι ὁ Παῦλος, διαμαρτυρόμενος τοῖς Ἰουδαίοις τὸν Χριστὸν Ἰησοῦν.",
+        "TR-Boyd (Elz/Scr/Steph)": "Ὡς δὲ κατῆλθον ἀπὸ τῆς Μακεδονίας ὅ τε Σίλας καὶ ὁ Τιμόθεος, συνείχετο τῷ πνεύματι ὁ Παῦλος, διαμαρτυρόμενος τοῖς Ἰουδαίοις τὸν Χριστὸν Ἰησοῦν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 5,
@@ -1302,7 +1487,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -1350,7 +1539,11 @@
               "adopt_text": "πνεύματι",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -1391,7 +1584,11 @@
               "adopt_text": "",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -1698,10 +1895,20 @@
         "RP2018 (Byz)": "Ἀντιτασσομένων δὲ αὐτῶν καὶ βλασφημούντων, ἐκτιναξάμενος τὰ ἱμάτια, εἶπεν πρὸς αὐτούς, Τὸ αἷμα ὑμῶν ἐπὶ τὴν κεφαλὴν ὑμῶν· καθαρὸς ἐγώ· ἀπὸ τοῦ νῦν εἰς τὰ ἔθνη πορεύσομαι.",
         "TR (KJTR)": "Ἀντιτασσομένων δὲ αὐτῶν, καὶ βλασφημούντων, ἐκτιναξάμενος τὰ ἱμάτια, εἶπεν πρὸς αὐτούς, Τὸ αἷμα ὑμῶν ἐπὶ τὴν κεφαλὴν ὑμῶν· καθαρὸς ἐγώ: ἀπὸ τοῦ νῦν εἰς τὰ Ἔθνη πορεύσομαι.",
         "B (03)": "αντιτασσομενων δε αυτων και βλασφημουντων εκτιναξαμενοσ τα ιματια ειπεν προσ αυτουσ το αιμα υμων επι την κεφαλην υμων καθαροσ εγω απο του νυν εισ τα εθνη πορευσομαι",
-        "א (01)": "αντιτασσομενων δε αυτων και βλασφημουντων εκτιναξαμενοσ τα ιματια ειπεν προσ αυτουσ το αιμα υμων επι την κεφαλην υμων καθαροσ εγω απο του νυν εισ τα εθνη πορευσομαι"
+        "א (01)": "αντιτασσομενων δε αυτων και βλασφημουντων εκτιναξαμενοσ τα ιματια ειπεν προσ αυτουσ το αιμα υμων επι την κεφαλην υμων καθαροσ εγω απο του νυν εισ τα εθνη πορευσομαι",
+        "TCGNT (Byz)": "ἀντιτασσομένων δὲ αὐτῶν καὶ βλασφημούντων ἐκτιναξάμενος τὰ ἱμάτια εἶπε πρὸς αὐτούς, Τὸ αἷμα ὑμῶν ἐπὶ τὴν κεφαλὴν ὑμῶν· καθαρὸς ἐγώ· ἀπὸ τοῦ νῦν εἰς τὰ ἔθνη πορεύσομαι.",
+        "PT1904 (Byz)": "ἀντιτασσομένων δὲ αὐτῶν καὶ βλασφημούντων ἐκτιναξάμενος τὰ ἱμάτια εἶπε πρὸς αὐτούς· τὸ αἷμα ὑμῶν ἐπὶ τὴν κεφαλὴν ὑμῶν· καθαρὸς ἐγώ· ἀπὸ τοῦ νῦν εἰς τὰ ἔθνη πορεύσομαι.",
+        "TR-Scrivener (1894)": "ἀντιτασσομένων δὲ αὐτῶν καὶ βλασφημούντων, ἐκτιναξάμενος τὰ ἱμάτια, εἶπε πρὸς αὐτούς, Τὸ αἷμα ὑμῶν ἐπὶ τὴν κεφαλὴν ὑμῶν· καθαρὸς ἐγώ· ἀπὸ τοῦ νῦν εἰς τὰ ἔθνη πορεύσομαι.",
+        "TR-Boyd (Elz/Scr/Steph)": "Ἀντιτασσομένων δὲ αὐτῶν καὶ βλασφημούντων, ἐκτιναξάμενος τὰ ἱμάτια, εἶπε πρὸς αὐτούς, Τὸ αἷμα ὑμῶν ἐπὶ τὴν κεφαλὴν ὑμῶν· καθαρὸς ἐγώ· ἀπὸ τοῦ νῦν εἰς τὰ ἔθνη πορεύσομαι."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2037,6 +2244,23 @@
             "א (01)"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "εἶπεν / εἶπε",
+            "εἶπεν / εἶπε",
+            "εἶπεν / εἶπε",
+            "εἶπεν / εἶπε"
+          ],
+          "witnesses": [
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across SRGNT, SBLGNT, BHP, Nestle1904, RP2018 (Byz), TR (KJTR), B (03), א (01). Normalised 27 surface variation(s) (Accentuation / capitalisation / breathing convention).",
@@ -2058,10 +2282,20 @@
         "RP2018 (Byz)": "Καὶ μεταβὰς ἐκεῖθεν ἦλθεν εἰς οἰκίαν τινὸς ὀνόματι Ἰούστου, σεβομένου τὸν θεόν, οὗ ἡ οἰκία ἦν συνομοροῦσα τῇ συναγωγῇ.",
         "TR (KJTR)": "Καὶ μεταβὰς ἐκεῖθεν, ἦλθεν εἰς οἰκίαν, τινὸς ὀνόματι Ἰούστου, σεβομένου τὸν Θεόν, οὗ ἡ οἰκία ἦν συνομοροῦσα τῇ συναγωγῇ.",
         "B (03)": "και μεταβασ εκειθεν ηλθεν εισ οικιαν τινοσ ονοματι τιτιου ιουστου σεβομενου τον θν̅ ου η οικια ην συνομορουσα τη συναγωγη",
-        "א (01)": "και μεταβασ εκειθεν εισηλθεν εισ οικιαν τινοσ ονοματι τιτου ιουστου σεβομενου τον θν̅ ου η οικια ην συνομορουσα τη συναγωγη"
+        "א (01)": "και μεταβασ εκειθεν εισηλθεν εισ οικιαν τινοσ ονοματι τιτου ιουστου σεβομενου τον θν̅ ου η οικια ην συνομορουσα τη συναγωγη",
+        "TCGNT (Byz)": "καὶ μεταβὰς ἐκεῖθεν ἦλθεν εἰς οἰκίαν τινὸς ὀνόματι Ἰούστου, σεβομένου τὸν Θεόν, οὗ ἡ οἰκία ἦν συνομοροῦσα τῇ συναγωγῇ.",
+        "PT1904 (Byz)": "καὶ μεταβὰς ἐκεῖθεν ἦλθεν εἰς οἰκίαν τινὸς ὀνόματι Ἰούστου, σεβομένου τὸν Θεόν, οὗ ἡ οἰκία ἦν συνομοροῦσα τῇ συναγωγῇ.",
+        "TR-Scrivener (1894)": "καὶ μεταβὰς ἐκεῖθεν ἦλθεν εἰς οἰκίαν τινὸς ὀνόματι Ἰούστου, σεβομένου τὸν Θεόν, οὗ ἡ οἰκία ἦν συνομοροῦσα τῇ συναγωγῇ.",
+        "TR-Boyd (Elz/Scr/Steph)": "Καὶ μεταβὰς ἐκεῖθεν ἦλθεν εἰς οἰκίαν τινὸς ὀνόματι Ἰούστου, σεβομένου τὸν Θεόν, οὗ ἡ οἰκία ἦν συνομοροῦσα τῇ συναγωγῇ."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 3,
@@ -2080,7 +2314,11 @@
                 "B (03)",
                 "Nestle1904",
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 3.2
             }
@@ -2120,7 +2358,11 @@
               "adopt_text": "",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             },
@@ -2408,10 +2650,20 @@
         "RP2018 (Byz)": "Κρίσπος δὲ ὁ ἀρχισυνάγωγος ἐπίστευσεν τῷ κυρίῳ σὺν ὅλῳ τῷ οἴκῳ αὐτοῦ· καὶ πολλοὶ τῶν Κορινθίων ἀκούοντες ἐπίστευον καὶ ἐβαπτίζοντο.",
         "TR (KJTR)": "Κρίσπος δὲ, ὁ ἀρχισυνάγωγος, ἐπίστευσεν τῷ Κυρίῳ σὺν ὅλῳ τῷ οἴκῳ αὐτοῦ· καὶ πολλοὶ τῶν Κορινθίων ἀκούοντες ἐπίστευον, καὶ ἐβαπτίζοντο.",
         "B (03)": "κρεισποσ δε ο αρχισυναγωγοσ επιστευσεν τω κω̅ συν ολω τω οικω αυτου και πολλοι των κορινθιων ακουοντεσ επιστευον και εβαπτιζοντο",
-        "א (01)": "κρισποσ δε ο αρχισυναγωγοσ επιστευσεν τω κω̅ συν ολω τω οικω αυτου και πολλοι των κορινθιων ακουοντεσ επιστευον και εβαπτιζοντο"
+        "א (01)": "κρισποσ δε ο αρχισυναγωγοσ επιστευσεν τω κω̅ συν ολω τω οικω αυτου και πολλοι των κορινθιων ακουοντεσ επιστευον και εβαπτιζοντο",
+        "TCGNT (Byz)": "Κρίσπος δὲ ὁ ἀρχισυνάγωγος ἐπίστευσε τῷ Κυρίῳ σὺν ὅλῳ τῷ οἴκῳ αὐτοῦ, καὶ πολλοὶ τῶν Κορινθίων ἀκούοντες ἐπίστευον καὶ ἐβαπτίζοντο.",
+        "PT1904 (Byz)": "Κρίσπος δὲ ὁ ἀρχισυνάγωγος ἐπίστευσε τῷ Κυρίῳ σὺν ὅλῳ τῷ οἴκῳ αὐτοῦ, καὶ πολλοὶ τῶν Κορινθίων ἀκούοντες ἐπίστευον καὶ ἐβαπτίζοντο.",
+        "TR-Scrivener (1894)": "Κρίσπος δὲ ὁ ἀρχισυνάγωγος ἐπίστευσε τῷ Κυρίῳ σὺν ὅλῳ τῷ οἴκῳ αὐτοῦ· καὶ πολλοὶ τῶν Κορινθίων ἀκούοντες ἐπίστευον καὶ ἐβαπτίζοντο.",
+        "TR-Boyd (Elz/Scr/Steph)": "Κρίσπος δὲ ὁ ἀρχισυνάγωγος ἐπίστευσε τῷ Κυρίῳ σὺν ὅλῳ τῷ οἴκῳ αὐτοῦ· καὶ πολλοὶ τῶν Κορινθίων ἀκούοντες ἐπίστευον καὶ ἐβαπτίζοντο."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2659,6 +2911,23 @@
             "א (01)"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἐπίστευσεν / ἐπίστευσε",
+            "ἐπίστευσεν / ἐπίστευσε",
+            "ἐπίστευσεν / ἐπίστευσε",
+            "ἐπίστευσεν / ἐπίστευσε"
+          ],
+          "witnesses": [
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across SRGNT, SBLGNT, BHP, Nestle1904, RP2018 (Byz), TR (KJTR), B (03), א (01). Normalised 20 surface variation(s) (Accentuation / capitalisation / breathing convention; Koine/Uncial itacistic spelling (ει / ι equivalence); Nomen sacrum (contracted sacred name) for the full word).",
@@ -2680,10 +2949,20 @@
         "RP2018 (Byz)": "Εἶπεν δὲ ὁ κύριος δι’ ὁράματος ἐν νυκτὶ τῷ Παύλῳ, Μὴ φοβοῦ, ἀλλὰ λάλει καὶ μὴ σιωπήσῃς·",
         "TR (KJTR)": "Εἶπεν δὲ ὁ Κύριος διʼ ὁράματος ἐν νυκτὶ τῷ Παύλῳ, Μὴ φοβοῦ, ἀλλὰ λάλει, καὶ μὴ σιωπήσῃς:",
         "B (03)": "ειπεν δε ο κσ̅ εν νυκτι δι οραματοσ τω παυλω μη φοβου αλλα λαλει και μη σιωπησησ",
-        "א (01)": "ειπεν δε ο κσ̅ εν νυκτι δι οραματοσ τω παυλω μη φοβου αλλα λαλει και μη σιωπησησ"
+        "א (01)": "ειπεν δε ο κσ̅ εν νυκτι δι οραματοσ τω παυλω μη φοβου αλλα λαλει και μη σιωπησησ",
+        "TCGNT (Byz)": "εἶπε δὲ ὁ Κύριος δι᾽ ὁράματος ἐν νυκτὶ τῷ Παύλῳ, Μὴ φοβοῦ, ἀλλὰ λάλει καὶ μὴ σιωπήσῃς,",
+        "PT1904 (Byz)": "Εἶπε δὲ ὁ Κύριος δι᾽ ὁράματος ἐν νυκτὶ τῷ Παύλῳ· μὴ φοβοῦ, ἀλλὰ λάλει καὶ μὴ σιωπήσῃς,",
+        "TR-Scrivener (1894)": "εἶπε δὲ ὁ Κύριος δι᾽ ὁράματος ἐν νυκτὶ τῷ Παύλῳ, Μὴ φοβοῦ, ἀλλὰ λάλει καὶ μὴ σιωπήσῃς·",
+        "TR-Boyd (Elz/Scr/Steph)": "Εἶπε δὲ ὁ Κύριος δι᾿ ὁράματος ἐν νυκτὶ τῷ Παύλῳ, Μὴ φοβοῦ, ἀλλὰ λάλει καὶ μὴ σιωπήσῃς·"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 4,
@@ -2702,7 +2981,11 @@
               "adopt_text": "δι ὁράματος",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -2751,7 +3034,11 @@
               "adopt_text": "",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -2976,6 +3263,23 @@
             "א (01)"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "εἶπεν / Εἶπε",
+            "εἶπεν / εἶπε",
+            "εἶπεν / Εἶπε",
+            "εἶπεν / εἶπε"
+          ],
+          "witnesses": [
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "[Addition / omission between witnesses] Adopted 'om.' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.73, confidence 99%) over δι ὁράματος (RP2018 (Byz), TR (KJTR)). [Variation unit spanning several words] Adopted 'δι ὁράματος' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over om. (RP2018 (Byz), TR (KJTR)). Also normalised 15 orthographic/surface variation(s).",
@@ -3006,10 +3310,20 @@
         "RP2018 (Byz)": "διότι ἐγώ εἰμι μετὰ σοῦ, καὶ οὐδεὶς ἐπιθήσεταί σοι τοῦ κακῶσαί σε· διότι λαός ἐστίν μοι πολὺς ἐν τῇ πόλει ταύτῃ.",
         "TR (KJTR)": "Διότι ἐγώ εἰμι μετὰ σοῦ, καὶ οὐδεὶς ἐπιθήσεταί σοι τοῦ κακῶσαί σε: διότι λαός ἐστί μοι πολὺς ἐν τῇ πόλει ταύτῃ.",
         "B (03)": "διοτι εγω ειμι μετα σου και ουδεισ επιθησεται σοι του κακωσαι σε διοτι λαοσ εστι μοι πολυσ εν τη πολει ταυτη",
-        "א (01)": "αλλα διοτι εγω ειμι μετα σου και ουδισ επιθησεται σοι του κακωσε σε διοτι λαοσ εστι μοι πολυσ εν τη πολι ταυτη"
+        "א (01)": "αλλα διοτι εγω ειμι μετα σου και ουδισ επιθησεται σοι του κακωσε σε διοτι λαοσ εστι μοι πολυσ εν τη πολι ταυτη",
+        "TCGNT (Byz)": "διότι ἐγώ εἰμι μετὰ σοῦ καὶ οὐδεὶς ἐπιθήσεταί σοι τοῦ κακῶσαί σε, διότι λαός ἐστί μοι πολὺς ἐν τῇ πόλει ταύτῃ.",
+        "PT1904 (Byz)": "διότι ἐγώ εἰμι μετὰ σοῦ, καὶ οὐδεὶς ἐπιθήσεταί σοι τοῦ κακῶσαί σε, διότι λαός ἐστί μοι πολὺς ἐν τῇ πόλει ταύτῃ.",
+        "TR-Scrivener (1894)": "διότι ἐγώ εἰμι μετὰ σοῦ, καὶ οὐδεὶς ἐπιθήσεταί σοι τοῦ κακῶσαί σε· διότι λαός ἐστί μοι πολὺς ἐν τῇ πόλει ταύτῃ.",
+        "TR-Boyd (Elz/Scr/Steph)": "διότι ἐγώ εἰμι μετὰ σοῦ, καὶ οὐδεὶς ἐπιθήσεταί σοι τοῦ κακῶσαί σε· διότι λαός ἐστί μοι πολὺς ἐν τῇ πόλει ταύτῃ."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 0,
@@ -3021,7 +3335,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -3062,7 +3380,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -3350,10 +3672,20 @@
         "RP2018 (Byz)": "Ἐκάθισέν τε ἐνιαυτὸν καὶ μῆνας ἕξ, διδάσκων ἐν αὐτοῖς τὸν λόγον τοῦ θεοῦ.",
         "TR (KJTR)": "Ἐκάθισέν τε ἐνιαυτὸν καὶ μῆνας ἓξ, διδάσκων ἐν αὐτοῖς τὸν λόγον τοῦ Θεοῦ.",
         "B (03)": "εκαθισεν δε ενιαυτον και μηνασ εξ διδασκων εν αυτοισ τον λογον του θυ̅",
-        "א (01)": "εκαθισεν δε ενιαυτον και ενα και μηνασ εξ διδασκων εν αυτοισ τον λογον του θυ̅"
+        "א (01)": "εκαθισεν δε ενιαυτον και ενα και μηνασ εξ διδασκων εν αυτοισ τον λογον του θυ̅",
+        "TCGNT (Byz)": "ἐκάθισέ τε ἐνιαυτὸν καὶ μῆνας ἓξ διδάσκων ἐν αὐτοῖς τὸν λόγον τοῦ Θεοῦ.",
+        "PT1904 (Byz)": "ἐκάθισέ τε ἐνιαυτὸν καὶ μῆνας ἓξ διδάσκων ἐν αὐτοῖς τὸν λόγον τοῦ Θεοῦ.",
+        "TR-Scrivener (1894)": "ἐκάθισέ τε ἐνιαυτὸν καὶ μῆνας ἕξ, διδάσκων ἐν αὐτοῖς τὸν λόγον τοῦ Θεοῦ.",
+        "TR-Boyd (Elz/Scr/Steph)": "Ἐκάθισέ τε ἐνιαυτὸν καὶ μῆνας ἕξ, διδάσκων ἐν αὐτοῖς τὸν λόγον τοῦ Θεοῦ."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 1,
@@ -3372,7 +3704,11 @@
               "adopt_text": "τε",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -3406,7 +3742,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -3633,10 +3973,20 @@
         "RP2018 (Byz)": "Γαλλίωνος δὲ ἀνθυπατεύοντος τῆς Ἀχαΐας, κατεπέστησαν ὁμοθυμαδὸν οἱ Ἰουδαῖοι τῷ Παύλῳ, καὶ ἤγαγον αὐτὸν ἐπὶ τὸ βῆμα,",
         "TR (KJTR)": "Γαλλίωνος δὲ ἀνθυπατεύοντος τῆς Ἀχαΐας, κατεπέστησαν ὁμοθυμαδὸν οἱ Ἰουδαῖοι τῷ Παύλῳ, καὶ ἤγαγον αὐτὸν ἐπὶ τὸ βῆμα,",
         "B (03)": "γαλλιωνοσ δε ανθυπατου οντοσ τησ αχαιασ κατεπεστησαν οι ιουδαιοι ομοθυμαδον τω παυλω και ηγαγον αυτον επι το βημα",
-        "א (01)": "γαλλιωνοσ δε ανθυπατου οντοσ τησ αχαιασ κατεπεστησαν ομοθυμαδον οι ιουδαιοι τω παυλω και ηγαγον αυτον παρα το βημα"
+        "א (01)": "γαλλιωνοσ δε ανθυπατου οντοσ τησ αχαιασ κατεπεστησαν ομοθυμαδον οι ιουδαιοι τω παυλω και ηγαγον αυτον παρα το βημα",
+        "TCGNT (Byz)": "Γαλλίωνος δὲ ἀνθυπατεύοντος τῆς Ἀχαΐας κατεπέστησαν ὁμοθυμαδὸν οἱ Ἰουδαῖοι τῷ Παύλῳ καὶ ἤγαγον αὐτὸν ἐπὶ τὸ βῆμα",
+        "PT1904 (Byz)": "Γαλλίωνος δὲ ἀνθυπατεύοντος τῆς Ἀχαΐας κατεπέστησαν ὁμοθυμαδὸν οἱ Ἰουδαῖοι τῷ Παύλῳ καὶ ἤγαγον αὐτὸν ἐπὶ τὸ βῆμα,",
+        "TR-Scrivener (1894)": "Γαλλίωνος δὲ ἀνθυπατεύοντος τῆς Ἀχαΐας, κατεπέστησαν ὁμοθυμαδὸν οἱ Ἰουδαῖοι τῷ Παύλῳ, καὶ ἤγαγον αὐτὸν ἐπὶ τὸ βῆμα,",
+        "TR-Boyd (Elz/Scr/Steph)": "Γαλλίωνος δὲ ἀνθυπατεύοντος τῆς Ἀχαΐας, κατεπέστησαν ὁμοθυμαδὸν οἱ Ἰουδαῖοι τῷ Παύλῳ, καὶ ἤγαγον αὐτὸν ἐπὶ τὸ βῆμα,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 2,
@@ -3655,7 +4005,11 @@
               "adopt_text": "ἀνθυπατεύοντος",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -3689,7 +4043,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -3738,7 +4096,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -3787,7 +4149,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -4017,10 +4383,20 @@
         "RP2018 (Byz)": "λέγοντες ὅτι Παρὰ τὸν νόμον οὗτος ἀναπείθει τοὺς ἀνθρώπους σέβεσθαι τὸν θεόν.",
         "TR (KJTR)": "Λέγοντες, ὅτι Παρὰ τὸν νόμον οὗτος ἀναπείθει τοὺς ἀνθρώπους σέβεσθαι τὸν Θεόν.",
         "B (03)": "λεγοντεσ οτι παρα τον νομον αναπειθει ουτοσ τουσ ανθρωπουσ σεβεσθαι τον θν̅",
-        "א (01)": "λεγοντεσ οτι παρα τον νομον αναπειθει ουτοσ τουσ ανουσ̅ σεβεσθαι τον θν̅"
+        "א (01)": "λεγοντεσ οτι παρα τον νομον αναπειθει ουτοσ τουσ ανουσ̅ σεβεσθαι τον θν̅",
+        "TCGNT (Byz)": "λέγοντες ὅτι Παρὰ τὸν νόμον οὗτος ἀναπείθει τοὺς ἀνθρώπους σέβεσθαι τὸν Θεόν.",
+        "PT1904 (Byz)": "λέγοντες ὅτι παρὰ τὸν νόμον οὗτος ἀναπείθει τοὺς ἀνθρώπους σέβεσθαι τὸν Θεόν.",
+        "TR-Scrivener (1894)": "λέγοντες ὅτι Παρὰ τὸν νόμον οὗτος ἀναπείθει τοὺς ἀνθρώπους σέβεσθαι τὸν Θεόν.",
+        "TR-Boyd (Elz/Scr/Steph)": "λέγοντες ὅτι Παρὰ τὸν νόμον οὗτος ἀναπείθει τοὺς ἀνθρώπους σέβεσθαι τὸν Θεόν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 5,
@@ -4042,9 +4418,19 @@
                 "TR (KJTR)"
               ],
               "weight_sum": 1.32
+            },
+            {
+              "reading": "ἀναπείθει",
+              "witnesses": [
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'ἀναπείθει οὗτος' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over οὗτος ἀναπείθει (RP2018 (Byz), TR (KJTR)).",
+          "note": "[Variation unit spanning several words] Adopted 'ἀναπείθει οὗτος' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over οὗτος ἀναπείθει (RP2018 (Byz), TR (KJTR)). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
           "word_index": 5,
           "word_count": 2,
           "kind": "word",
@@ -4225,10 +4611,20 @@
         "RP2018 (Byz)": "Μέλλοντος δὲ τοῦ Παύλου ἀνοίγειν τὸ στόμα, εἶπεν ὁ Γαλλίων πρὸς τοὺς Ἰουδαίους, Εἰ μὲν οὖν ἦν ἀδίκημά τι ἢ ῥᾳδιούργημα πονηρόν, ὦ Ἰουδαῖοι, κατὰ λόγον ἂν ἠνεσχόμην ὑμῶν·",
         "TR (KJTR)": "Μέλλοντος δὲ τοῦ Παύλου ἀνοίγειν τὸ στόμα, εἶπεν ὁ Γαλλίων πρὸς τοὺς Ἰουδαίους, Εἰ μὲν οὖν ἦν ἀδίκημά τι ἢ ῥᾳδιούργημα πονηρόν, ὦ Ἰουδαῖοι, κατὰ λόγον ἂν ἠνεσχόμην ὑμῶν:",
         "B (03)": "μελλοντοσ δε του παυλου ανοιγειν το στομα ειπεν ο γαλλιων προσ τουσ ιουδαιουσ ει μεν ην αδικημα τι η ραδιουργημα πονηρον ω ιουδαιοι κατα λογον αν ανεσχομην υμων",
-        "א (01)": "μελλοντοσ δε του παυλου ανοιγιν το στομα ειπεν ο γαλλιων προσ τουσ ιουδαιουσ ει μεν ην αδικημα τι η ραδιουργημα πονηρον ω ιουδαιοι κατα λογον αν ανεσχομην υμων"
+        "א (01)": "μελλοντοσ δε του παυλου ανοιγιν το στομα ειπεν ο γαλλιων προσ τουσ ιουδαιουσ ει μεν ην αδικημα τι η ραδιουργημα πονηρον ω ιουδαιοι κατα λογον αν ανεσχομην υμων",
+        "TCGNT (Byz)": "μέλλοντος δὲ τοῦ Παύλου ἀνοίγειν τὸ στόμα εἶπεν ὁ Γαλλίων πρὸς τοὺς Ἰουδαίους, Εἰ μὲν οὖν ἦν ἀδίκημά τι ἢ ῥᾳδιούργημα πονηρόν, ὦ Ἰουδαῖοι, κατὰ λόγον ἂν ἠνεσχόμην ὑμῶν·",
+        "PT1904 (Byz)": "μέλλοντος δὲ τοῦ Παύλου ἀνοίγειν τὸ στόμα εἶπεν ὁ Γαλλίων πρὸς τοὺς Ἰουδαίους· εἰ μὲν οὖν ἦν ἀδίκημά τι ἢ ῥᾳδιούργημα πονηρόν, ὦ Ἰουδαῖοι, κατὰ λόγον ἂν ἠνεσχόμην ὑμῶν·",
+        "TR-Scrivener (1894)": "μέλλοντος δὲ τοῦ Παύλου ἀνοίγειν τὸ στόμα, εἶπεν ὁ Γαλλίων πρὸς τοὺς Ἰουδαίους, Εἰ μὲν οὖν ἦν ἀδίκημά τι ἢ ῥᾳδιούργημα πονηρόν, ὦ Ἰουδαῖοι, κατὰ λόγον ἂν ἠνεσχόμην ὑμῶν·",
+        "TR-Boyd (Elz/Scr/Steph)": "Μέλλοντος δὲ τοῦ Παύλου ἀνοίγειν τὸ στόμα, εἶπεν ὁ Γαλλίων πρὸς τοὺς Ἰουδαίους, Εἰ μὲν οὖν ἦν ἀδίκημά τι ἢ ῥᾳδιούργημα πονηρόν, ὦ Ἰουδαῖοι, κατὰ λόγον ἂν ἠνεσχόμην ὑμῶν·"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 15,
@@ -4247,7 +4643,11 @@
               "adopt_text": "οὖν",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -4288,7 +4688,11 @@
               "adopt_text": "ἠνεσχόμην",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -4662,10 +5066,20 @@
         "RP2018 (Byz)": "εἰ δὲ ζήτημά ἐστιν περὶ λόγου καὶ ὀνομάτων καὶ νόμου τοῦ καθ’ ὑμᾶς, ὄψεσθε αὐτοί· κριτὴς γὰρ ἐγὼ τούτων οὐ βούλομαι εἶναι.",
         "TR (KJTR)": "Εἰ δὲ ζήτημά ἐστιν περὶ λόγου καὶ ὀνομάτων, καὶ νόμου τοῦ καθʼ ὑμᾶς, ὄψεσθε αὐτοί· κριτὴς γὰρ ἐγὼ τούτων οὐ βούλομαι εἶναι.",
         "B (03)": "ει δε ζητηματα εστιν περι λογου και ονοματων και νομου του καθ υμασ οψεσθε αυτοι κριτησ εγω τουτων ου βουλομαι ειναι",
-        "א (01)": "ει δε ζητηματα εστιν περι λογου και ονοματων και νομου του καθ υμασ οψεσθε αυτοι κριτησ εγω τουτων ου βουλομαι ειναι"
+        "א (01)": "ει δε ζητηματα εστιν περι λογου και ονοματων και νομου του καθ υμασ οψεσθε αυτοι κριτησ εγω τουτων ου βουλομαι ειναι",
+        "TCGNT (Byz)": "εἰ δὲ ζήτημά ἐστι περὶ λόγου καὶ ὀνομάτων καὶ νόμου τοῦ καθ᾽ ὑμᾶς, ὄψεσθε αὐτοί· κριτὴς γὰρ ἐγὼ τούτων οὐ βούλομαι εἶναι.",
+        "PT1904 (Byz)": "εἰ δὲ ζήτημά ἐστι περὶ λόγου καὶ ὀνομάτων καὶ νόμου τοῦ καθ᾽ ὑμᾶς, ὄψεσθε αὐτοί· κριτὴς γὰρ ἐγὼ τούτων οὐ βούλομαι εἶναι.",
+        "TR-Scrivener (1894)": "εἰ δὲ ζήτημά ἐστι περὶ λόγου καὶ ὀνομάτων καὶ νόμου τοῦ καθ᾽ ὑμᾶς, ὄψεσθε αὐτοί· κριτὴς γὰρ ἐγὼ τούτων οὐ βούλομαι εἶναι.",
+        "TR-Boyd (Elz/Scr/Steph)": "εἰ δὲ ζήτημά ἐστι περὶ λόγου καὶ ὀνομάτων καὶ νόμου τοῦ καθ᾿ ὑμᾶς, ὄψεσθε αὐτοί· κριτὴς γὰρ ἐγὼ τούτων οὐ βούλομαι εἶναι."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 2,
@@ -4684,7 +5098,11 @@
               "adopt_text": "ζήτημά",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -4725,7 +5143,11 @@
               "adopt_text": "γὰρ",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -5025,10 +5447,20 @@
         "RP2018 (Byz)": "Καὶ ἀπήλασεν αὐτοὺς ἀπὸ τοῦ βήματος.",
         "TR (KJTR)": "Καὶ ἀπήλασεν αὐτοὺς ἀπὸ τοῦ βήματος.",
         "B (03)": "και απηλασεν αυτουσ απο του βηματοσ",
-        "א (01)": "και απηλασεν αυτουσ απο του βηματοσ"
+        "א (01)": "και απηλασεν αυτουσ απο του βηματοσ",
+        "TCGNT (Byz)": "καὶ ἀπήλασεν αὐτοὺς ἀπὸ τοῦ βήματος.",
+        "PT1904 (Byz)": "καὶ ἀπήλασεν αὐτοὺς ἀπὸ τοῦ βήματος.",
+        "TR-Scrivener (1894)": "καὶ ἀπήλασεν αὐτοὺς ἀπὸ τοῦ βήματος.",
+        "TR-Boyd (Elz/Scr/Steph)": "Καὶ ἀπήλασεν αὐτοὺς ἀπὸ τοῦ βήματος."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -5127,10 +5559,20 @@
         "RP2018 (Byz)": "Ἐπιλαβόμενοι δὲ πάντες οἱ Ἕλληνες Σωσθένην τὸν ἀρχισυνάγωγον ἔτυπτον ἔμπροσθεν τοῦ βήματος. Καὶ οὐδὲν τούτων τῷ Γαλλίωνι ἔμελλεν.",
         "TR (KJTR)": "Ἐπιλαβόμενοι δὲ πάντες οἱ Ἕλληνες Σωσθένην, τὸν ἀρχισυνάγωγον, ἔτυπτον ἔμπροσθεν τοῦ βήματος. Καὶ οὐδὲν τούτων τῷ Γαλλίωνι ἔμελεν.",
         "B (03)": "επιλαβομενοι δε παντεσ σωσθενην τον αρχισυναγωγον ετυπτον εμπροσθεν του βηματοσ και ουδεν τουτων των τω γαλλιωνι εμελεν",
-        "א (01)": "επιλαβομενοι δε παντεσ σωσθενην τον αρχισυναγωγον ετυπτον εμπροσθεν του βηματοσ και ουδεν τουτων τω γαλλιωνι εμελλεν"
+        "א (01)": "επιλαβομενοι δε παντεσ σωσθενην τον αρχισυναγωγον ετυπτον εμπροσθεν του βηματοσ και ουδεν τουτων τω γαλλιωνι εμελλεν",
+        "TCGNT (Byz)": "ἐπιλαβόμενοι δὲ πάντες οἱ Ἕλληνες Σωσθένην τὸν ἀρχισυνάγωγον ἔτυπτον ἔμπροσθεν τοῦ βήματος· καὶ οὐδὲν τούτων τῷ Γαλλίωνι ἔμελλεν.",
+        "PT1904 (Byz)": "ἐπιλαβόμενοι δὲ πάντες οἱ Ἕλληνες Σωσθένην τὸν ἀρχισυνάγωγον ἔτυπτον ἔμπροσθεν τοῦ βήματος· καὶ οὐδὲν τούτων τῷ Γαλλίωνι ἔμελεν.",
+        "TR-Scrivener (1894)": "ἐπιλαβόμενοι δὲ πάντες οἱ Ἕλληνες Σωσθένην τὸν ἀρχισυνάγωγον ἔτυπτον ἔμπροσθεν τοῦ βήματος. καὶ οὐδὲν τούτων τῷ Γαλλίωνι ἔμελεν.",
+        "TR-Boyd (Elz/Scr/Steph)": "Ἐπιλαβόμενοι δὲ πάντες οἱ Ἕλληνες Σωσθένην τὸν ἀρχισυνάγωγον ἔτυπτον ἔμπροσθεν τοῦ βήματος. Καὶ οὐδὲν τούτων τῷ Γαλλίωνι ἔμελεν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 3,
@@ -5149,7 +5591,11 @@
               "adopt_text": "οἱ Ἕλληνες",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -5183,7 +5629,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -5223,7 +5673,10 @@
             "SBLGNT",
             "Nestle1904",
             "BHP",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -5231,7 +5684,8 @@
               "adopt_text": "ἔμελλεν",
               "witnesses": [
                 "א (01)",
-                "RP2018 (Byz)"
+                "RP2018 (Byz)",
+                "TCGNT (Byz)"
               ],
               "weight_sum": 1.68
             }
@@ -5474,10 +5928,20 @@
         "RP2018 (Byz)": "Ὁ δὲ Παῦλος ἔτι προσμείνας ἡμέρας ἱκανάς, τοῖς ἀδελφοῖς ἀποταξάμενος, ἐξέπλει εἰς τὴν Συρίαν, καὶ σὺν αὐτῷ Πρίσκιλλα καὶ Ἀκύλας, κειράμενος τὴν κεφαλὴν ἐν Κεγχρεαῖς· εἶχεν γὰρ εὐχήν.",
         "TR (KJTR)": "Ὁ δὲ Παῦλος ἔτι προσμείνας ἡμέρας ἱκανάς, τοῖς ἀδελφοῖς ἀποταξάμενος, ἐξέπλει εἰς τὴν Συρίαν, καὶ σὺν αὐτῷ Πρίσκιλλα καὶ Ἀκύλας· κειράμενος τὴν κεφαλὴν ἐν Κεγχρεαῖς: εἶχεν γὰρ εὐχήν.",
         "B (03)": "ο δε παυλοσ ετι προσμεινασ ημερασ ικανασ τοισ αδελφοισ αποταξαμενοσ εξεπλει εισ την συριαν και συν αυτω πρεισκιλλα και ακυλασ κειραμενοσ εν κεγχρεαισ την κεφαλην ειχεν γαρ ευχην",
-        "א (01)": "ο δε παυλοσ εφη ετι προσμινασ ημερασ ικανασ τοισ αδελφοισ αποταξαμενοσ εξεπλει εισ την συριαν και συν αυτω πρισκιλλα και ακυλασ κειραμενοσ εν κενχραιαισ την κεφαλην ειχεν γαρ ευχην"
+        "א (01)": "ο δε παυλοσ εφη ετι προσμινασ ημερασ ικανασ τοισ αδελφοισ αποταξαμενοσ εξεπλει εισ την συριαν και συν αυτω πρισκιλλα και ακυλασ κειραμενοσ εν κενχραιαισ την κεφαλην ειχεν γαρ ευχην",
+        "TCGNT (Byz)": "Ὁ δὲ Παῦλος ἔτι προσμείνας ἡμέρας ἱκανάς, τοῖς ἀδελφοῖς ἀποταξάμενος ἐξέπλει εἰς τὴν Συρίαν, καὶ σὺν αὐτῷ Πρίσκιλλα καὶ Ἀκύλας, κειράμενος τὴν κεφαλὴν ἐν Κεγχρεαῖς· εἶχε γὰρ εὐχήν.",
+        "PT1904 (Byz)": "Ὁ δὲ Παῦλος ἔτι προσμείνας ἡμέρας ἱκανάς, τοῖς ἀδελφοῖς ἀποταξάμενος ἐξέπλει εἰς τὴν Συρίαν, καὶ σὺν αὐτῷ Πρίσκιλλα καὶ Ἀκύλας, κειράμενος τὴν κεφαλὴν ἐν Κεγχρεαῖς· εἶχε γὰρ εὐχήν.",
+        "TR-Scrivener (1894)": "Ὁ δὲ Παῦλος ἔτι προσμείνας ἡμέρας ἱκανάς, τοῖς ἀδελφοῖς ἀποταξάμενος, ἐξέπλει εἰς τὴν Συρίαν, καὶ σὺν αὐτῷ Πρίσκιλλα καὶ Ἀκύλας, κειράμενος τὴν κεφαλὴν ἐν Κεγχρεαῖς· εἶχε γὰρ εὐχήν.",
+        "TR-Boyd (Elz/Scr/Steph)": "Ὁ δὲ Παῦλος ἔτι προσμείνας ἡμέρας ἱκανάς, τοῖς ἀδελφοῖς ἀποταξάμενος, ἐξέπλει εἰς τὴν Συρίαν, καὶ σὺν αὐτῷ Πρίσκιλλα καὶ Ἀκύλας, κειράμενος τὴν κεφαλὴν ἐν Κεγχρεαῖς· εἶχε γὰρ εὐχήν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 3,
@@ -5489,7 +5953,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -5537,7 +6005,11 @@
               "adopt_text": "τὴν κεφαλὴν",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -5577,7 +6049,11 @@
             "SRGNT",
             "SBLGNT",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -5637,9 +6113,19 @@
                 "TR (KJTR)"
               ],
               "weight_sum": 1.32
+            },
+            {
+              "reading": "εἶχε",
+              "witnesses": [
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'τὴν κεφαλήν' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over om. (RP2018 (Byz), TR (KJTR)).",
+          "note": "[Variation unit spanning several words] Adopted 'τὴν κεφαλήν' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over om. (RP2018 (Byz), TR (KJTR)). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
           "word_index": 23,
           "word_count": 2,
           "kind": "word",
@@ -6004,10 +6490,20 @@
         "RP2018 (Byz)": "Κατήντησεν δὲ εἰς Ἔφεσον, καὶ ἐκείνους κατέλιπεν αὐτοῦ· αὐτὸς δὲ εἰσελθὼν εἰς τὴν συναγωγὴν διελέχθη τοῖς Ἰουδαίοις.",
         "TR (KJTR)": "Κατήντησεν δὲ εἰς Ἔφεσον, κἀκείνους κατέλιπεν αὐτοῦ: αὐτὸς δὲ εἰσελθὼν εἰς τὴν συναγωγὴν, διελέχθη τοῖς Ἰουδαίοις.",
         "B (03)": "κατηντησαν δε εισ εφεσον κακεινουσ κατελιπεν αυτου αυτοσ δε εισελθων εισ την συναγωγην διελεξατο τοισ ιουδαιοισ",
-        "א (01)": "κατηντησαν δε εισ εφεσον κακεινουσ κατελιπεν εκει αυτοσ δε εισελθων εισ την συναγωγην διελεξατο τοισ ιουδαιοισ"
+        "א (01)": "κατηντησαν δε εισ εφεσον κακεινουσ κατελιπεν εκει αυτοσ δε εισελθων εισ την συναγωγην διελεξατο τοισ ιουδαιοισ",
+        "TCGNT (Byz)": "κατήντησε δὲ εἰς Ἔφεσον, καὶ ἐκείνους κατέλιπεν αὐτοῦ, αὐτὸς δὲ εἰσελθὼν εἰς τὴν συναγωγὴν διελέχθη τοῖς Ἰουδαίοις.",
+        "PT1904 (Byz)": "κατήντησε δὲ εἰς Ἔφεσον, κἀκείνους κατέλιπεν αὐτοῦ, αὐτὸς δὲ εἰσελθὼν εἰς τὴν συναγωγὴν διελέχθη τοῖς Ἰουδαίοις.",
+        "TR-Scrivener (1894)": "κατήντησε δὲ εἰς Ἔφεσον, κἀκείνους κατέλιπεν αὐτοῦ· αὐτὸς δὲ εἰσελθὼν εἰς τὴν συναγωγὴν διελέχθη τοῖς Ἰουδαίοις.",
+        "TR-Boyd (Elz/Scr/Steph)": "Κατήντησε δὲ εἰς Ἔφεσον, κἀκείνους κατέλιπεν αὐτοῦ· αὐτὸς δὲ εἰσελθὼν εἰς τὴν συναγωγὴν διελέχθη τοῖς Ἰουδαίοις."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 0,
@@ -6026,7 +6522,11 @@
               "adopt_text": "Κατήντησεν",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -6060,14 +6560,18 @@
             "SBLGNT",
             "Nestle1904",
             "BHP",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
               "reading": "καὶ ἐκείνους",
               "adopt_text": "καὶ ἐκείνους",
               "witnesses": [
-                "RP2018 (Byz)"
+                "RP2018 (Byz)",
+                "TCGNT (Byz)"
               ],
               "weight_sum": 0.72
             }
@@ -6101,7 +6605,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -6149,7 +6657,11 @@
               "adopt_text": "διελέχθη",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -6348,10 +6860,20 @@
         "RP2018 (Byz)": "Ἐρωτώντων δὲ αὐτῶν ἐπὶ πλείονα χρόνον μεῖναι παρ’ αὐτοῖς, οὐκ ἐπένευσεν·",
         "TR (KJTR)": "Ἐρωτώντων δὲ αὐτῶν ἐπὶ πλείονα χρόνον μεῖναι παρʼ αὐτοῖς, οὐκ ἐπένευσεν·",
         "B (03)": "ερωτωντων δε αυτων επι πλειονα χρονον μειναι ουκ επενευσεν",
-        "א (01)": "ερωτωντων δε αυτων επι πλειονα χρονον μειναι ουκ επενευσεν"
+        "א (01)": "ερωτωντων δε αυτων επι πλειονα χρονον μειναι ουκ επενευσεν",
+        "TCGNT (Byz)": "ἐρωτώντων δὲ αὐτῶν ἐπὶ πλείονα χρόνον μεῖναι παρ᾽ αὐτοῖς οὐκ ἐπένευσεν,",
+        "PT1904 (Byz)": "ἐρωτώντων δὲ αὐτῶν ἐπὶ πλείονα χρόνον μεῖναι παρ᾽ αὐτοῖς οὐκ ἐπένευσεν,",
+        "TR-Scrivener (1894)": "ἐρωτώντων δὲ αὐτῶν ἐπὶ πλείονα χρόνον μεῖναι παρ᾽ αὐτοῖς, οὐκ ἐπένευσεν·",
+        "TR-Boyd (Elz/Scr/Steph)": "Ἐρωτώντων δὲ αὐτῶν ἐπὶ πλείονα χρόνον μεῖναι παρ᾿ αὐτοῖς, οὐκ ἐπένευσεν·"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 7,
@@ -6370,7 +6892,11 @@
               "adopt_text": "παρ αὐτοῖς",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -6537,10 +7063,20 @@
         "RP2018 (Byz)": "ἀλλ’ ἀπετάξατο αὐτοῖς εἰπών, Δεῖ με πάντως τὴν ἑορτὴν τὴν ἐρχομένην ποιῆσαι εἰς Ἱεροσόλυμα· πάλιν δὲ ἀνακάμψω πρὸς ὑμᾶς, τοῦ θεοῦ θέλοντος. Ἀνήχθη ἀπὸ τῆς Ἐφέσου,",
         "TR (KJTR)": "Ἀλλʼ ἀπετάξατο αὐτοῖς, εἰπών, Δεῖ με πάντως τὴν ἑορτὴν τὴν ἐρχομένην ποιῆσαι εἰς Ἰεροσόλυμα: πάλιν δὲ ἀνακάμψω πρὸς ὑμᾶς, τοῦ Θεοῦ θέλοντος. Καὶ ἀνήχθη ἀπὸ τῆς Ἐφέσου.",
         "B (03)": "αλλα αποταξαμενοσ και ειπων παλιν ανακαμψω προσ υμασ του θυ̅ θελοντοσ ανηχθη απο τησ εφεσου",
-        "א (01)": "αλλα αποταξαμενοσ και ειπων παλιν ανακαμψω προσ υμασ του θυ̅ θελοντοσ ανηχθη δε απο τησ εφεσου"
+        "א (01)": "αλλα αποταξαμενοσ και ειπων παλιν ανακαμψω προσ υμασ του θυ̅ θελοντοσ ανηχθη δε απο τησ εφεσου",
+        "TCGNT (Byz)": "ἀλλὰ ἀπετάξατο αὐτοῖς εἰπών, Δεῖ με πάντως τὴν ἑορτὴν τὴν ἐρχομένην ποιῆσαι εἰς Ἱεροσόλυμα, πάλιν δὲ ἀνακάμψω πρὸς ὑμᾶς τοῦ Θεοῦ θέλοντος. καὶ ἀνήχθη ἀπὸ τῆς Ἐφέσου,",
+        "PT1904 (Byz)": "ἀλλὰ ἀπετάξατο αὐτοῖς εἰπών· δεῖ με πάντως τὴν ἑορτὴν τὴν ἐρχομένην ποιῆσαι εἰς Ἱεροσόλυμα, πάλιν δὲ ἀνακάμψω πρὸς ὑμᾶς τοῦ Θεοῦ θέλοντος. καὶ ἀνήχθη ἀπὸ τῆς Ἐφέσου,",
+        "TR-Scrivener (1894)": "ἀλλ᾽ ἀπετάξατο αὐτοῖς εἰπών, Δεῖ με πάντως τὴν ἑορτὴν τὴν ἐρχομένην ποιῆσαι εἰς Ἱεροσόλυμα· πάλιν δὲ ἀνακάμψω πρὸς ὑμᾶς, τοῦ Θεοῦ θέλοντος. καὶ ἀνήχθη ἀπὸ τῆς Ἐφέσου.",
+        "TR-Boyd (Elz/Scr/Steph)": "ἀλλ᾿ ἀπετάξατο αὐτοῖς εἰπών, Δεῖ με πάντως τὴν ἑορτὴν τὴν ἐρχομένην ποιῆσαι εἰς Ἱεροσόλυμα· πάλιν δὲ ἀνακάμψω πρὸς ὑμᾶς, τοῦ Θεοῦ θέλοντος. Καὶ ἀνήχθη ἀπὸ τῆς Ἐφέσου,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 1,
@@ -6559,7 +7095,11 @@
               "adopt_text": "ἀπετάξατο αὐτοῖς",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -6600,7 +7140,11 @@
               "adopt_text": "Δεῖ με πάντως τὴν ἑορτὴν τὴν ἐρχομένην ποιῆσαι εἰς Ἱεροσόλυμα",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -6641,7 +7185,11 @@
               "adopt_text": "δὲ",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -6682,7 +7230,11 @@
               "reading": "Καὶ",
               "adopt_text": "Καὶ",
               "witnesses": [
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 0.6
             }
@@ -6716,7 +7268,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -6950,10 +7506,20 @@
         "RP2018 (Byz)": "καὶ κατελθὼν εἰς Καισάρειαν, ἀναβὰς καὶ ἀσπασάμενος τὴν ἐκκλησίαν, κατέβη εἰς Ἀντιόχειαν.",
         "TR (KJTR)": "Καὶ κατελθὼν εἰς Καισάρειαν, ἀναβὰς, καὶ ἀσπασάμενος τὴν ἐκκλησίαν, κατέβη εἰς Ἀντιόχειαν.",
         "B (03)": "και κατελθων εισ καισαρειαν αναβασ και ασπασαμενοσ την εκκλησιαν κατεβη εισ αντιοχειαν",
-        "א (01)": "και κατελθων εισ καισαριαν αναβασ και ασπασαμενοσ την εκκλησιαν κατεβη εισ αντιοχειαν"
+        "א (01)": "και κατελθων εισ καισαριαν αναβασ και ασπασαμενοσ την εκκλησιαν κατεβη εισ αντιοχειαν",
+        "TCGNT (Byz)": "καὶ κατελθὼν εἰς Καισάρειαν, ἀναβὰς καὶ ἀσπασάμενος τὴν ἐκκλησίαν κατέβη εἰς Ἀντιόχειαν.",
+        "PT1904 (Byz)": "καὶ κατελθὼν εἰς Καισάρειαν, ἀναβὰς καὶ ἀσπασάμενος τὴν ἐκκλησίαν κατέβη εἰς Ἀντιόχειαν,",
+        "TR-Scrivener (1894)": "καὶ κατελθὼν εἰς Καισάρειαν, ἀναβὰς καὶ ἀσπασάμενος τὴν ἐκκλησίαν, κατέβη εἰς Ἀντιόχειαν.",
+        "TR-Boyd (Elz/Scr/Steph)": "καὶ κατελθὼν εἰς Καισάρειαν, ἀναβὰς καὶ ἀσπασάμενος τὴν ἐκκλησίαν, κατέβη εἰς Ἀντιόχειαν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -7126,10 +7692,20 @@
         "RP2018 (Byz)": "Καὶ ποιήσας χρόνον τινὰ ἐξῆλθεν, διερχόμενος καθεξῆς τὴν Γαλατικὴν χώραν καὶ Φρυγίαν, ἐπιστηρίζων πάντας τοὺς μαθητάς.",
         "TR (KJTR)": "Καὶ ποιήσας χρόνον τινὰ, ἐξῆλθεν, διερχόμενος καθεξῆς τὴν Γαλατικὴν χώραν καὶ Φρυγίαν, ἐπιστηρίζων πάντας τοὺς μαθητάς.",
         "B (03)": "και ποιησασ χρονον τινα εξηλθεν διερχομενοσ καθεξησ την γαλατικην χωραν και φρυγιαν στηριζων παντασ τουσ μαθητασ",
-        "א (01)": "και ποιησασ χρονον τινα εξηλθεν διερχομενοσ και καθεξησ την γαλατικην χωραν και φρυγιαν στηριζων παντασ τουσ μαθητασ"
+        "א (01)": "και ποιησασ χρονον τινα εξηλθεν διερχομενοσ και καθεξησ την γαλατικην χωραν και φρυγιαν στηριζων παντασ τουσ μαθητασ",
+        "TCGNT (Byz)": "καὶ ποιήσας χρόνον τινὰ ἐξῆλθε διερχόμενος καθεξῆς τὴν Γαλατικὴν χώραν καὶ Φρυγίαν, ἐπιστηρίζων πάντας τοὺς μαθητάς.",
+        "PT1904 (Byz)": "καὶ ποιήσας χρόνον τινὰ ἐξῆλθε διερχόμενος καθεξῆς τὴν Γαλατικὴν χώραν καὶ Φρυγίαν, ἐπιστηρίζων πάντας τοὺς μαθητάς.",
+        "TR-Scrivener (1894)": "καὶ ποιήσας χρόνον τινὰ ἐξῆλθε, διερχόμενος καθεξῆς τὴν Γαλατικὴν χώραν καὶ Φρυγίαν, ἐπιστηρίζων πάντας τοὺς μαθητάς.",
+        "TR-Boyd (Elz/Scr/Steph)": "Καὶ ποιήσας χρόνον τινὰ ἐξῆλθε, διερχόμενος καθεξῆς τὴν Γαλατικὴν χώραν καὶ Φρυγίαν, ἐπιστηρίζων πάντας τοὺς μαθητάς."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -7141,7 +7717,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -7189,7 +7769,11 @@
               "adopt_text": "ἐπιστηρίζων",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -7398,6 +7982,23 @@
             "א (01)"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἐξῆλθεν, / ἐξῆλθε",
+            "ἐξῆλθεν, / ἐξῆλθε",
+            "ἐξῆλθεν, / ἐξῆλθε,",
+            "ἐξῆλθεν, / ἐξῆλθε,"
+          ],
+          "witnesses": [
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "[Addition / omission between witnesses] Adopted 'om.' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 6.09, confidence 99%) over και (א (01)). [Lexical, morphological, or word-order variant] Adopted 'στηρίζων' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over ἐπιστηρίζων (RP2018 (Byz), TR (KJTR)). Also normalised 15 orthographic/surface variation(s).",
@@ -7428,10 +8029,20 @@
         "RP2018 (Byz)": "Ἰουδαῖος δέ τις Ἀπολλὼς ὀνόματι, Ἀλεξανδρεὺς τῷ γένει, ἀνὴρ λόγιος, κατήντησεν εἰς Ἔφεσον, δυνατὸς ὢν ἐν ταῖς γραφαῖς.",
         "TR (KJTR)": "Ἰουδαῖος δέ τις Ἀπολλῶς ὀνόματι, Ἀλεξανδρεὺς τῷ γένει, ἀνὴρ λόγιος, κατήντησεν εἰς Ἔφεσον, δυνατὸς ὢν ἐν ταῖς γραφαῖς.",
         "B (03)": "ιουδαιοσ δε τισ απολλωσ ονοματι αλεξανδρευσ τω γενει ανηρ λογιοσ κατηντησεν εισ εφεσον δυνατοσ ων εν ταισ γραφαισ",
-        "א (01)": "ιουδαιοσ δε τισ απελλησ ονοματι αλεξανδρευσ τω γενει ανηρ λογιοσ κατηντησεν εισ εφεσον δυνατοσ ων εν ταισ γραφαισ"
+        "א (01)": "ιουδαιοσ δε τισ απελλησ ονοματι αλεξανδρευσ τω γενει ανηρ λογιοσ κατηντησεν εισ εφεσον δυνατοσ ων εν ταισ γραφαισ",
+        "TCGNT (Byz)": "Ἰουδαῖος δέ τις Ἀπολλὼς ὀνόματι, Ἀλεξανδρεὺς τῷ γένει, ἀνὴρ λόγιος, κατήντησεν εἰς Ἔφεσον, δυνατὸς ὢν ἐν ταῖς γραφαῖς.",
+        "PT1904 (Byz)": "Ἰουδαῖος δέ τις Ἀπολλὼς ὀνόματι, Ἀλεξανδρεὺς τῷ γένει, ἀνὴρ λόγιος, κατήντησεν εἰς Ἔφεσον, δυνατὸς ὢν ἐν ταῖς γραφαῖς.",
+        "TR-Scrivener (1894)": "Ἰουδαῖος δέ τις Ἀπολλὼς ὀνόματι, Ἀλεξανδρεὺς τῷ γένει, ἀνὴρ λόγιος, κατήντησεν εἰς Ἔφεσον, δυνατὸς ὢν ἐν ταῖς γραφαῖς.",
+        "TR-Boyd (Elz/Scr/Steph)": "Ἰουδαῖος δέ τις Ἀπολλὼς ὀνόματι, Ἀλεξανδρεὺς τῷ γένει, ἀνὴρ λόγιος, κατήντησεν εἰς Ἔφεσον, δυνατὸς ὢν ἐν ταῖς γραφαῖς."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 3,
@@ -7443,7 +8054,11 @@
             "Nestle1904",
             "BHP",
             "TR (KJTR)",
-            "RP2018 (Byz)"
+            "RP2018 (Byz)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -7712,10 +8327,20 @@
         "RP2018 (Byz)": "Οὗτος ἦν κατηχημένος τὴν ὁδὸν τοῦ κυρίου, καὶ ζέων τῷ πνεύματι ἐλάλει καὶ ἐδίδασκεν ἀκριβῶς τὰ περὶ τοῦ κυρίου, ἐπιστάμενος μόνον τὸ βάπτισμα Ἰωάννου·",
         "TR (KJTR)": "Οὗτος ἦν κατηχημένος τὴν ὁδὸν τοῦ Κυρίου· καὶ ζέων τῷ πνεύματι, ἐλάλει καὶ ἐδίδασκεν ἀκριβῶς τὰ περὶ τοῦ Κυρίου, ἐπιστάμενος μόνον τὸ βάπτισμα Ἰωάννου.",
         "B (03)": "ουτοσ ην κατηχημενοσ την οδον κυ̅ και ζεων τω πνευματι ελαλει δε και εδιδασκεν ακρειβωσ τα περι του ιυ̅ επισταμενοσ μονον το βαπτισμα ιωανου",
-        "א (01)": "ουτοσ ην κατηχημενοσ την οδον του κυ̅ και ζεων τω πνι̅ ω ελαλει και εδιδασκεν ακριβωσ τα περι του ιυ̅ επισταμενοσ μονον το βαπτισμα ιωαννου"
+        "א (01)": "ουτοσ ην κατηχημενοσ την οδον του κυ̅ και ζεων τω πνι̅ ω ελαλει και εδιδασκεν ακριβωσ τα περι του ιυ̅ επισταμενοσ μονον το βαπτισμα ιωαννου",
+        "TCGNT (Byz)": "οὗτος ἦν κατηχημένος τὴν ὁδὸν τοῦ Κυρίου, καὶ ζέων τῷ πνεύματι ἐλάλει καὶ ἐδίδασκεν ἀκριβῶς τὰ περὶ τοῦ Κυρίου, ἐπιστάμενος μόνον τὸ βάπτισμα Ἰωάννου·",
+        "PT1904 (Byz)": "οὗτος ἦν κατηχημένος τὴν ὁδὸν τοῦ Κυρίου, καὶ ζέων τῷ πνεύματι ἐλάλει καὶ ἐδίδασκεν ἀκριβῶς τὰ περὶ τοῦ Κυρίου, ἐπιστάμενος μόνον τὸ βάπτισμα Ἰωάννου·",
+        "TR-Scrivener (1894)": "οὗτος ἦν κατηχημένος τὴν ὁδὸν τοῦ Κυρίου, καὶ ζέων τῷ πνεύματι ἐλάλει καὶ ἐδίδασκεν ἀκριβῶς τὰ περὶ τοῦ Κυρίου, ἐπιστάμενος μόνον τὸ βάπτισμα Ἰωάννου·",
+        "TR-Boyd (Elz/Scr/Steph)": "Οὗτος ἦν κατηχημένος τὴν ὁδὸν τοῦ Κυρίου, καὶ ζέων τῷ πνεύματι ἐλάλει καὶ ἐδίδασκεν ἀκριβῶς τὰ περὶ τοῦ Κυρίου, ἐπιστάμενος μόνον τὸ βάπτισμα Ἰωάννου·"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 5,
@@ -7727,7 +8352,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -7768,7 +8397,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -7809,7 +8442,11 @@
             "Nestle1904",
             "BHP",
             "RP2018 (Byz)",
-            "TR (KJTR)"
+            "TR (KJTR)",
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
           ],
           "variants": [
             {
@@ -7857,7 +8494,11 @@
               "adopt_text": "κυρίου",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -8191,10 +8832,20 @@
         "RP2018 (Byz)": "οὗτός τε ἤρξατο παρρησιάζεσθαι ἐν τῇ συναγωγῇ. Ἀκούσαντες δὲ αὐτοῦ Ἀκύλας καὶ Πρίσκιλλα, προσελάβοντο αὐτόν, καὶ ἀκριβέστερον αὐτῷ ἐξέθεντο τὴν τοῦ θεοῦ ὁδόν.",
         "TR (KJTR)": "Οὗτός τε ἤρξατο παρρησιάζεσθαι ἐν τῇ συναγωγῇ: ἀκούσαντες δὲ αὐτοῦ Ἀκύλας καὶ Πρίσκιλλα, προσελάβοντο αὐτόν, καὶ ἀκριβέστερον αὐτῷ ἐξέθεντο τὴν τοῦ Θεοῦ ὁδόν.",
         "B (03)": "ουτοσ τε ηρξατο παρρησιαζεσθαι εν τη συναγωγη ακουσαντεσ δε αυτου πρισκιλλα και ακυλασ προσελαβοντο αυτον και ακρειβεστερον αυτω εξεθεντο την οδον του θυ̅",
-        "א (01)": "ουτοσ τε ηρξατο παρησιαζεσθαι εν τη συναγωγη ακουσαντεσ δε αυτου πρισκιλλα και ακυλα προσελαβοντο αυτον και ακριβεστερον αυτω εξεθεντο την οδον του θυ̅"
+        "א (01)": "ουτοσ τε ηρξατο παρησιαζεσθαι εν τη συναγωγη ακουσαντεσ δε αυτου πρισκιλλα και ακυλα προσελαβοντο αυτον και ακριβεστερον αυτω εξεθεντο την οδον του θυ̅",
+        "TCGNT (Byz)": "οὗτός τε ἤρξατο παρρησιάζεσθαι ἐν τῇ συναγωγῇ. ἀκούσαντες δὲ αὐτοῦ Ἀκύλας καὶ Πρίσκιλλα προσελάβοντο αὐτὸν καὶ ἀκριβέστερον αὐτῷ ἐξέθεντο τὴν τοῦ Θεοῦ ὁδόν.",
+        "PT1904 (Byz)": "οὗτός τε ἤρξατο παρρησιάζεσθαι ἐν τῇ συναγωγῇ. ἀκούσαντες δὲ αὐτοῦ Ἀκύλας καὶ Πρίσκιλλα προσελάβοντο αὐτὸν καὶ ἀκριβέστερον αὐτῷ ἐξέθεντο τὴν ὁδὸν τοῦ Θεοῦ.",
+        "TR-Scrivener (1894)": "οὗτός τε ἤρξατο παρρησιάζεσθαι ἐν τῇ συναγωγῇ. ἀκούσαντες δὲ αὐτοῦ Ἀκύλας καὶ Πρίσκιλλα, προσελάβοντο αὐτόν, καὶ ἀκριβέστερον αὐτῷ ἐξέθεντο τὴν τοῦ Θεοῦ ὁδόν.",
+        "TR-Boyd (Elz/Scr/Steph)": "οὗτός τε ἤρξατο παρρησιάζεσθαι ἐν τῇ συναγωγῇ. Ἀκούσαντες δὲ αὐτοῦ Ἀκύλας καὶ Πρίσκιλλα, προσελάβοντο αὐτόν, καὶ ἀκριβέστερον αὐτῷ ἐξέθεντο τὴν τοῦ Θεοῦ ὁδόν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [
         {
           "slot_index": 10,
@@ -8216,9 +8867,19 @@
                 "TR (KJTR)"
               ],
               "weight_sum": 1.32
+            },
+            {
+              "reading": "Πρίσκιλλα",
+              "witnesses": [
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'Πρίσκιλλα καὶ' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over Ἀκύλας καὶ Πρίσκιλλα (RP2018 (Byz), TR (KJTR)).",
+          "note": "[Variation unit spanning several words] Adopted 'Πρίσκιλλα καὶ' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over Ἀκύλας καὶ Πρίσκιλλα (RP2018 (Byz), TR (KJTR)). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
           "word_index": 10,
           "word_count": 2,
           "kind": "word",
@@ -8253,7 +8914,11 @@
               "adopt_text": "",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             },
@@ -8294,7 +8959,8 @@
             "SRGNT",
             "SBLGNT",
             "Nestle1904",
-            "BHP"
+            "BHP",
+            "PT1904 (Byz)"
           ],
           "variants": [
             {
@@ -8302,7 +8968,10 @@
               "adopt_text": "",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -8343,7 +9012,8 @@
             "SRGNT",
             "SBLGNT",
             "Nestle1904",
-            "BHP"
+            "BHP",
+            "PT1904 (Byz)"
           ],
           "variants": [
             {
@@ -8351,7 +9021,10 @@
               "adopt_text": "ὁδόν",
               "witnesses": [
                 "RP2018 (Byz)",
-                "TR (KJTR)"
+                "TR (KJTR)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Scrivener (1894)"
               ],
               "weight_sum": 1.32
             }
@@ -8647,10 +9320,20 @@
         "RP2018 (Byz)": "Βουλομένου δὲ αὐτοῦ διελθεῖν εἰς τὴν Ἀχαΐαν, προτρεψάμενοι οἱ ἀδελφοὶ ἔγραψαν τοῖς μαθηταῖς ἀποδέξασθαι αὐτόν· ὃς παραγενόμενος συνεβάλετο πολὺ τοῖς πεπιστευκόσιν διὰ τῆς χάριτος·",
         "TR (KJTR)": "Βουλομένου δὲ αὐτοῦ διελθεῖν εἰς τὴν Ἀχαΐαν, προτρεψάμενοι οἱ ἀδελφοὶ ἔγραψαν τοῖς μαθηταῖς ἀποδέξασθαι αὐτόν: ὃς, παραγενόμενος, συνεβάλετο πολὺ τοῖς πεπιστευκόσιν διὰ τῆς χάριτος:",
         "B (03)": "βουλομενου δε αυτου διελθειν εισ την αχαιαν προτρεψαμενοι οι αδελφοι εγραψαν τοισ μαθηταισ αποδεξασθαι αυτον οσ παραγενομενοσ συνεβαλετο πολυ τοισ πεπιστευκοσιν δια τησ χαριτοσ",
-        "א (01)": "βουλομενου δε αυτου διελθειν εισ την αχαιαν προτρεψαμενοι οι αδελφοι εγραψαν τοισ μαθηταισ αποδεξασθαι αυτον οσ παραγενομενοσ συνεβαλετο πολυ τοισ πεπιστευκοσιν δια τησ χαριτοσ"
+        "א (01)": "βουλομενου δε αυτου διελθειν εισ την αχαιαν προτρεψαμενοι οι αδελφοι εγραψαν τοισ μαθηταισ αποδεξασθαι αυτον οσ παραγενομενοσ συνεβαλετο πολυ τοισ πεπιστευκοσιν δια τησ χαριτοσ",
+        "TCGNT (Byz)": "βουλομένου δὲ αὐτοῦ διελθεῖν εἰς τὴν Ἀχαΐαν προτρεψάμενοι οἱ ἀδελφοὶ ἔγραψαν τοῖς μαθηταῖς ἀποδέξασθαι αὐτόν· ὃς παραγενόμενος συνεβάλετο πολὺ τοῖς πεπιστευκόσι διὰ τῆς χάριτος·",
+        "PT1904 (Byz)": "βουλομένου δὲ αὐτοῦ διελθεῖν εἰς τὴν Ἀχαΐαν προτρεψάμενοι οἱ ἀδελφοὶ ἔγραψαν τοῖς μαθηταῖς ἀποδέξασθαι αὐτόν· ὃς παραγενόμενος συνεβάλετο πολὺ τοῖς πεπιστευκόσι διὰ τῆς χάριτος·",
+        "TR-Scrivener (1894)": "βουλομένου δὲ αὐτοῦ διελθεῖν εἰς τὴν Ἀχαΐαν, προτρεψάμενοι οἱ ἀδελφοὶ ἔγραψαν τοῖς μαθηταῖς ἀποδέξασθαι αὐτόν· ὃς παραγενόμενος συνεβάλετο πολὺ τοῖς πεπιστευκόσι διὰ τῆς χάριτος·",
+        "TR-Boyd (Elz/Scr/Steph)": "Βουλομένου δὲ αὐτοῦ διελθεῖν εἰς τὴν Ἀχαΐαν, προτρεψάμενοι οἱ ἀδελφοὶ ἔγραψαν τοῖς μαθηταῖς ἀποδέξασθαι αὐτόν· ὃς παραγενόμενος συνεβάλετο πολὺ τοῖς πεπιστευκόσι διὰ τῆς χάριτος·"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -8944,6 +9627,23 @@
             "א (01)"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "πεπιστευκόσιν / πεπιστευκόσι",
+            "πεπιστευκόσιν / πεπιστευκόσι",
+            "πεπιστευκόσιν / πεπιστευκόσι",
+            "πεπιστευκόσιν / πεπιστευκόσι"
+          ],
+          "witnesses": [
+            "PT1904 (Byz)",
+            "TCGNT (Byz)",
+            "TR-Boyd (Elz/Scr/Steph)",
+            "TR-Scrivener (1894)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across SRGNT, SBLGNT, BHP, Nestle1904, RP2018 (Byz), TR (KJTR), B (03), א (01). Normalised 24 surface variation(s) (Accentuation / capitalisation / breathing convention).",
@@ -8965,10 +9665,20 @@
         "RP2018 (Byz)": "εὐτόνως γὰρ τοῖς Ἰουδαίοις διακατηλέγχετο δημοσίᾳ, ἐπιδεικνὺς διὰ τῶν γραφῶν εἶναι τὸν χριστὸν Ἰησοῦν.",
         "TR (KJTR)": "Εὐτόνως γὰρ τοῖς Ἰουδαίοις διακατηλέγχετο, δημοσίᾳ, ἐπιδεικνὺς διὰ τῶν γραφῶν εἶναι τὸν Χριστὸν Ἰησοῦν.",
         "B (03)": "ευτονωσ γαρ τοισ ιουδαιοισ διακατηλεγχετο δημοσια επιδικνυσ δια των γραφων ειναι τον χν̅ ιν̅",
-        "א (01)": "ευτονωσ γαρ τοισ ιουδαιοισ διακατηλεγχετο δημοσια επιδικνυσ δια των γραφων ειναι τον χν̅ ιν̅"
+        "א (01)": "ευτονωσ γαρ τοισ ιουδαιοισ διακατηλεγχετο δημοσια επιδικνυσ δια των γραφων ειναι τον χν̅ ιν̅",
+        "TCGNT (Byz)": "εὐτόνως γὰρ τοῖς Ἰουδαίοις διακατηλέγχετο δημοσίᾳ ἐπιδεικνὺς διὰ τῶν γραφῶν εἶναι τὸν Χριστὸν Ἰησοῦν.",
+        "PT1904 (Byz)": "εὐτόνως γὰρ τοῖς Ἰουδαίοις διακατηλέγχετο δημοσίᾳ ἐπιδεικνὺς διὰ τῶν γραφῶν εἶναι τὸν Χριστὸν Ἰησοῦν.",
+        "TR-Scrivener (1894)": "εὐτόνως γὰρ τοῖς Ἰουδαίοις διακατηλέγχετο δημοσίᾳ, ἐπιδεικνὺς διὰ τῶν γραφῶν εἶναι τὸν Χριστὸν Ἰησοῦν.",
+        "TR-Boyd (Elz/Scr/Steph)": "εὐτόνως γὰρ τοῖς Ἰουδαίοις διακατηλέγχετο δημοσίᾳ, ἐπιδεικνὺς διὰ τῶν γραφῶν εἶναι τὸν Χριστὸν Ἰησοῦν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "PT1904 (Byz)",
+        "TCGNT (Byz)",
+        "TR-Boyd (Elz/Scr/Steph)",
+        "TR-Scrivener (1894)"
+      ],
       "apparatus": [],
       "disregarded": [
         {

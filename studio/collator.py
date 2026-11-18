@@ -80,6 +80,10 @@ class CollatedVerse:
     lexicon: Any = None                     # corpus frequencies (studio.lexicon.Lexicon) or None
     testament: str = ""                     # "OT" / "NT"
     single_stream: str = ""                 # note when only one text stream has the verse (Greek NT)
+    # Apparatus-only witnesses (catalog.APPARATUS_ONLY): their re-aligned text ("" = no such verse) and own
+    # "ch:v" when re-aligned. They are not in witness_texts and never vote.
+    apparatus_texts: Dict[str, str] = field(default_factory=dict)
+    apparatus_refs: Dict[str, str] = field(default_factory=dict)
 
 
 def strip_punct(token: str) -> str:
@@ -401,6 +405,8 @@ def _greek_ortho_variant(keys: Set[str]) -> str:
         return "Movable final sigma (οὕτω/οὕτως type)"
     if len({k.replace("ει", "ι") for k in keys}) == 1:
         return "Koine/Uncial itacistic spelling (ει / ι equivalence)"
+    if len({re.sub(r"^(δα|λε)β(ει|ι)", r"\1υ\2", k).replace("ει", "ι") for k in keys}) == 1:
+        return "Semitic proper-name transliteration convention (Δαυίδ / Δαυεὶδ / Δαβίδ, Λευί / Λεβί)"
     combined = {re.sub(r"ν$", "", k.replace("ει", "ι")) for k in keys}
     if (len(combined) == 1 and min(len(k) for k in keys) >= 3
             and all(_movable_nu_stem(re.sub(r"ν$", "", k)) or not k.endswith("ν") for k in keys)

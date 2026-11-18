@@ -1,6 +1,6 @@
 # Genesis 31 — Saints Latin Critical Text
 
-**Division:** `01_Law` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T15:10:01Z`
+**Division:** `01_Law` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:16:07Z`
 
 **Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
@@ -13,9 +13,23 @@
 ### Admitted Collation Witnesses (Open-Source Tiers 1–4)
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
-| **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Vulgate |
+| **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **Amiatinus (A)** | Codex Amiatinus — Digital Latin Library TEI transcription (Genesis only) | Tier 2 | `0.97` | CC BY-SA 4.0 (Digital Latin Library transcription) | Early Hieronymian Vulgate (Pre-Sixto-Clementine) |
+
+### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
+
+| Siglum | Witness Title | Tier | License | Text-Type |
+| :--- | :--- | :---: | :--- | :--- |
+| **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
+| **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
+| **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
+
+### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
+| Source | Status | Reason Excluded from Open Critical Text |
+| :--- | :---: | :--- |
+| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
 
 ---
 
@@ -107,7 +121,7 @@
 - *Disregarded Surface Variant:* kept `tecum.` over `tecum` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:4
-- **Apparatus:** `Rahel` Amiatinus (A) **]** **Rachel** Clem1598-USFX Clem-Saints *(proper-name spelling)*
+- **Apparatus:** `Rahel` Amiatinus (A) **]** **Rachel** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(proper-name spelling)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Misit,` over `misit` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -132,7 +146,7 @@
 - *Disregarded Surface Variant:* kept `vestro.` over `uestro` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 
 ### Genesis 31:7
-- **Apparatus:** `om.` Amiatinus (A) **]** **et** Clem1598-USFX Clem-Saints *(omission / addition)*
+- **Apparatus:** `om.` Amiatinus (A) **]** **et** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Sed` over `sed` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -158,6 +172,7 @@
 - *Disregarded Surface Variant:* kept `quæque` over `quaeque` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 - *Disregarded Surface Variant:* kept `mercede:` over `mercede` (Amiatinus (A)) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `pepererunt.` over `pepererunt` (Amiatinus (A)) — *Punctuation / spacing difference only*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `e contrario, / econtrario`, `e contrario, / econtrario`, `e contrario, / econtrario` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Genesis 31:9
 - *Disregarded Surface Variant:* kept `Tulitque` over `tulitque` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -188,7 +203,7 @@
 - *Disregarded Surface Variant:* kept `Adsum.` over `adsum` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 
 ### Genesis 31:12
-- **Apparatus:** `respersos atque maculosos` Amiatinus (A) **]** **maculosos atque respersos** Clem1598-USFX Clem-Saints *(word-order transposition)*
+- **Apparatus:** `respersos atque maculosos` Amiatinus (A) **]** **maculosos atque respersos** Clem1598-USFX Clem-Saints ; **respersos.** VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(word-order transposition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Qui` over `qui` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -219,7 +234,7 @@
 - *Disregarded Surface Variant:* kept `tuæ.` over `tuae` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 
 ### Genesis 31:14
-- **Apparatus:** `Responderunt Rahel` Amiatinus (A) **]** **Responderuntque Rachel** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `Responderunt Rahel` Amiatinus (A) **]** **Responderuntque Rachel** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Lia:` over `lia` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -227,9 +242,10 @@
 - *Disregarded Surface Variant:* kept `quidquam` over `quicquam` (Amiatinus (A)) — *Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `hæreditate` over `hereditate` (Amiatinus (A)) — *Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `nostri?` over `nostri` (Amiatinus (A)) — *Punctuation / spacing difference only*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `hæreditate / hereditate`, `hæreditate / hereditate`, `hæreditate / hereditate` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Genesis 31:15
-- **Apparatus:** `vendedit` Amiatinus (A) **]** **vendidit** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `vendedit` Amiatinus (A) **]** **vendidit** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `reputavit` over `reputauit` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -238,15 +254,15 @@
 - *Disregarded Surface Variant:* kept `nostrum?` over `nostrum` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:16
-- **Apparatus:** `nobis` Amiatinus (A) **]** **om.** Clem1598-USFX Clem-Saints *(word-order transposition)*
+- **Apparatus:** `nobis` Amiatinus (A) **]** **om.** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(word-order transposition)*
   - *variant type: transposition:* Units 'nobis' and 'om.' together form one word-order variant (Clem-Saints, Clem1598-USFX transpose).
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
-- **Apparatus:** `om.` Amiatinus (A) **]** **nobis** Clem1598-USFX Clem-Saints *(word-order transposition)*
+- **Apparatus:** `om.` Amiatinus (A) **]** **nobis** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(word-order transposition)*
   - *variant type: transposition:* Units 'nobis' and 'om.' together form one word-order variant (Clem-Saints, Clem1598-USFX transpose).
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
-- **Apparatus:** `om.` Amiatinus (A) **]** **tibi Deus** Clem1598-USFX Clem-Saints *(omission / addition)*
+- **Apparatus:** `om.` Amiatinus (A) **]** **tibi Deus** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Sed` over `sed` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -258,7 +274,7 @@
 - *Disregarded Surface Variant:* kept `fac.` over `fac` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:17
-- **Apparatus:** `et` Amiatinus (A) **]** **ac** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `et` Amiatinus (A) **]** **ac** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Jacob,` over `iacob` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -268,10 +284,10 @@
 - *Disregarded Surface Variant:* kept `abiit.` over `abiit` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:18
-- **Apparatus:** `om.` Amiatinus (A) **]** **suam** Clem1598-USFX Clem-Saints *(omission / addition)*
+- **Apparatus:** `om.` Amiatinus (A) **]** **suam** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
-- **Apparatus:** `Mesopotamiam quaesierat` Amiatinus (A) **]** **Mesopotamia acquisierat** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `Mesopotamiam quaesierat` Amiatinus (A) **]** **Mesopotamia acquisierat** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Tulitque` over `tulitque` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -281,7 +297,7 @@
 - *Disregarded Surface Variant:* kept `Chanaan.` over `chanaan` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 
 ### Genesis 31:19
-- **Apparatus:** `Laban ierat` Amiatinus (A) **]** **ierat Laban** Clem1598-USFX Clem-Saints *(word-order transposition)*
+- **Apparatus:** `Laban ierat` Amiatinus (A) **]** **ierat Laban** Clem1598-USFX Clem-Saints ; **Laban** VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(word-order transposition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Eo` over `eo` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -290,7 +306,7 @@
 - *Disregarded Surface Variant:* kept `sui.` over `sui` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:20
-- **Apparatus:** `om.` Amiatinus (A) **]** **suo** Clem1598-USFX Clem-Saints *(omission / addition)*
+- **Apparatus:** `om.` Amiatinus (A) **]** **suo** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Noluitque` over `noluitque` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -298,7 +314,7 @@
 - *Disregarded Surface Variant:* kept `fugeret.` over `fugeret` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:21
-- **Apparatus:** `eius` Amiatinus (A) **]** **sui** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `eius` Amiatinus (A) **]** **sui** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Cumque` over `cumque` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -311,9 +327,10 @@
 ### Genesis 31:22
 - *Disregarded Surface Variant:* kept `Laban` over `laban` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 - *Disregarded Surface Variant:* kept `Jacob.` over `iacob` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `nuntiatum / nunciatum`, `nuntiatum / nunciatum`, `nuntiatum / nunciatum` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Genesis 31:23
-- **Apparatus:** `om.` Amiatinus (A) **]** **eum** Clem1598-USFX Clem-Saints *(omission / addition)*
+- **Apparatus:** `om.` Amiatinus (A) **]** **eum** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Qui,` over `qui` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -324,7 +341,7 @@
 - *Disregarded Surface Variant:* kept `Galaad.` over `galaad` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 
 ### Genesis 31:24
-- **Apparatus:** `Dominum` Amiatinus (A) **]** **Deum** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `Dominum` Amiatinus (A) **]** **Deum** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Viditque` over `uiditque` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -333,10 +350,10 @@
 - *Disregarded Surface Variant:* kept `Jacob.` over `iacob` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 
 ### Genesis 31:25
-- **Apparatus:** `cum` Amiatinus (A) **]** **cumque** Clem1598-USFX Clem-Saints *(inflection or spelling (same stem))*
+- **Apparatus:** `cum` Amiatinus (A) **]** **cumque** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
-- **Apparatus:** `om.` Amiatinus (A) **]** **fuisset** Clem1598-USFX Clem-Saints *(omission / addition)*
+- **Apparatus:** `om.` Amiatinus (A) **]** **fuisset** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Jamque` over `iamque` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -355,7 +372,7 @@
 - *Disregarded Surface Variant:* kept `gladio?` over `gladio` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:27
-- **Apparatus:** `cithara` Amiatinus (A) **]** **citharis** Clem1598-USFX Clem-Saints *(inflection or spelling (same stem))*
+- **Apparatus:** `cithara` Amiatinus (A) **]** **citharis** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `voluisti,` over `uoluisti` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -365,10 +382,10 @@
 - *Disregarded Surface Variant:* kept `tympanis,` over `tympanis` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:28
-- **Apparatus:** `ac` Amiatinus (A) **]** **et** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `ac` Amiatinus (A) **]** **et** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
-- **Apparatus:** `om.` Amiatinus (A) **]** **quidem** Clem1598-USFX Clem-Saints *(omission / addition)*
+- **Apparatus:** `om.` Amiatinus (A) **]** **quidem** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Non` over `non` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -376,10 +393,11 @@
 - *Disregarded Surface Variant:* kept `es:` over `es` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:29
-- **Apparatus:** `quidem` Amiatinus (A) **]** **om.** Clem1598-USFX Clem-Saints *(omission / addition)*
+- **Apparatus:** `quidem` Amiatinus (A) **]** **om.** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
-- **Apparatus:** `cum` Amiatinus (A) **]** **contra** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `vestri` Amiatinus (A) Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **tui** VulgSistina (1590)
+- **Apparatus:** `cum` Amiatinus (A) **]** **contra** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `valet` over `ualet` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -393,7 +411,7 @@
 - *Disregarded Surface Variant:* kept `durius.` over `durius` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:30
-- **Apparatus:** `tibi erat` Amiatinus (A) **]** **erat tibi** Clem1598-USFX Clem-Saints *(word-order transposition)*
+- **Apparatus:** `tibi erat` Amiatinus (A) **]** **erat tibi** Clem1598-USFX Clem-Saints ; **tibi** VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(word-order transposition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Esto,` over `esto` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -410,10 +428,10 @@
 - *Disregarded Surface Variant:* kept `tuas.` over `tuas` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:32
-- **Apparatus:** `furtim` Amiatinus (A) **]** **furti** Clem1598-USFX Clem-Saints *(inflection or spelling (same stem))*
+- **Apparatus:** `furtim` Amiatinus (A) **]** **furti** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
-- **Apparatus:** `Rahel` Amiatinus (A) **]** **Rachel** Clem1598-USFX Clem-Saints *(proper-name spelling)*
+- **Apparatus:** `Rahel` Amiatinus (A) **]** **Rachel** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(proper-name spelling)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Quod` over `quod` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -432,10 +450,10 @@
 - *Disregarded Surface Variant:* kept `idola.` over `idola` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:33
-- **Apparatus:** `est` Amiatinus (A) **]** **om.** Clem1598-USFX Clem-Saints *(omission / addition)*
+- **Apparatus:** `est` Amiatinus (A) **]** **om.** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
-- **Apparatus:** `Rahelis` Amiatinus (A) **]** **Rachelis** Clem1598-USFX Clem-Saints *(proper-name spelling)*
+- **Apparatus:** `Rahelis` Amiatinus (A) **]** **Rachelis** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(proper-name spelling)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Ingressus` over `ingressus` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -447,7 +465,7 @@
 - *Disregarded Surface Variant:* kept `Cumque` over `cumque` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 
 ### Genesis 31:34
-- **Apparatus:** `stramen` Amiatinus (A) **]** **stramenta** Clem1598-USFX Clem-Saints *(inflection or spelling (same stem))*
+- **Apparatus:** `stramen` Amiatinus (A) **]** **stramenta** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `cameli,` over `cameli` (Amiatinus (A)) — *Punctuation / spacing difference only*
@@ -464,9 +482,10 @@
 - *Disregarded Surface Variant:* kept `mihi:` over `mihi` (Amiatinus (A)) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `quærentis` over `quaerentis` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 - *Disregarded Surface Variant:* kept `est.` over `est` (Amiatinus (A)) — *Punctuation / spacing difference only*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `sollicitudo / solicitudo`, `sollicitudo / solicitudo`, `sollicitudo / solicitudo` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Genesis 31:36
-- **Apparatus:** `om.` Amiatinus (A) **]** **meum** Clem1598-USFX Clem-Saints *(omission / addition)*
+- **Apparatus:** `om.` Amiatinus (A) **]** **meum** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Tumensque` over `tumensque` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -487,7 +506,7 @@
 - *Disregarded Surface Variant:* kept `te.` over `te` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:38
-- **Apparatus:** `stereles` Amiatinus (A) **]** **steriles** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `stereles` Amiatinus (A) **]** **steriles** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Idcirco` over `idcirco` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -500,7 +519,7 @@
 - *Disregarded Surface Variant:* kept `comedi:` over `comedi` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:39
-- **Apparatus:** `periebat` Amiatinus (A) **]** **peribat** Clem1598-USFX Clem-Saints *(inflection or spelling (same stem))*
+- **Apparatus:** `periebat` Amiatinus (A) **]** **peribat** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `tibi,` over `tibi` (Amiatinus (A)) — *Punctuation / spacing difference only*
@@ -509,7 +528,7 @@
 - *Disregarded Surface Variant:* kept `exigebas:` over `exigebas` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:40
-- **Apparatus:** `fugiebat` Amiatinus (A) **]** **fugiebatque** Clem1598-USFX Clem-Saints *(inflection or spelling (same stem))*
+- **Apparatus:** `fugiebat` Amiatinus (A) **]** **fugiebatque** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `æstu` over `aestu` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -518,7 +537,7 @@
 - *Disregarded Surface Variant:* kept `meis.` over `meis` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:41
-- **Apparatus:** `Sic` Amiatinus (A) **]** **Sicque** Clem1598-USFX Clem-Saints *(inflection or spelling (same stem))*
+- **Apparatus:** `Sic` Amiatinus (A) **]** **Sicque** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `viginti` over `uiginti` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -529,8 +548,10 @@
 - *Disregarded Surface Variant:* kept `tuis:` over `tuis` (Amiatinus (A)) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `immutasti` over `inmutasti` (Amiatinus (A)) — *Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `vicibus.` over `uicibus` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `quatuordecim / quattuordecim` (VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Genesis 31:42
+- **Apparatus:** `dimisisses:` Amiatinus (A) Clem-Saints Clem1598-USFX VulgConte (2009) VulgSistina (1590) **]** **demisisses:** VulgHetzenauer (1906)
 - *Disregarded Surface Variant:* kept `Nisi` over `nisi` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 - *Disregarded Surface Variant:* kept `Deus` over `deus` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 - *Disregarded Surface Variant:* kept `Abraham,` over `abraham` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -543,7 +564,7 @@
 - *Disregarded Surface Variant:* kept `heri.` over `heri` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:43
-- **Apparatus:** `om.` Amiatinus (A) **]** **meæ** Clem1598-USFX Clem-Saints *(omission / addition)*
+- **Apparatus:** `om.` Amiatinus (A) **]** **meæ** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Respondit` over `respondit` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -557,7 +578,7 @@
 - *Disregarded Surface Variant:* kept `meis?` over `meis` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:44
-- **Apparatus:** `om.` Amiatinus (A) **]** **in** Clem1598-USFX Clem-Saints *(omission / addition)*
+- **Apparatus:** `om.` Amiatinus (A) **]** **in** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Veni` over `ueni` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -580,7 +601,7 @@
 - *Disregarded Surface Variant:* kept `eum:` over `eum` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:47
-- **Apparatus:** `Tumulus` Amiatinus (A) **]** **Tumulum** Clem1598-USFX Clem-Saints *(proper-name spelling)*
+- **Apparatus:** `Tumulus` Amiatinus (A) **]** **Tumulum** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(proper-name spelling)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `vocavit` over `uocauit` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -594,7 +615,7 @@
 - *Disregarded Surface Variant:* kept `suæ.` over `suae` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 
 ### Genesis 31:48
-- **Apparatus:** `testis erit` Amiatinus (A) **]** **erit testis** Clem1598-USFX Clem-Saints *(word-order transposition)*
+- **Apparatus:** `testis erit` Amiatinus (A) **]** **erit testis** Clem1598-USFX Clem-Saints ; **testis** VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(word-order transposition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Dixitque` over `dixitque` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -608,11 +629,11 @@
 - *Disregarded Surface Variant:* kept `testis.` over `testis` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:49
-- **Apparatus:** `Dominus` Amiatinus (A) **]** **om.** Clem1598-USFX Clem-Saints *(word-order transposition)*
+- **Apparatus:** `Dominus` Amiatinus (A) **]** **om.** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(word-order transposition)*
   - *variant type: transposition:* Units 'Dominus' and 'om.' together form one word-order variant (Clem-Saints, Clem1598-USFX transpose).
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
-- **Apparatus:** `om.` Amiatinus (A) **]** **Dominus** Clem1598-USFX Clem-Saints *(word-order transposition)*
+- **Apparatus:** `om.` Amiatinus (A) **]** **Dominus** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(word-order transposition)*
   - *variant type: transposition:* Units 'Dominus' and 'om.' together form one word-order variant (Clem-Saints, Clem1598-USFX transpose).
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
@@ -621,7 +642,7 @@
 - *Disregarded Surface Variant:* kept `nobis,` over `nobis` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:50
-- **Apparatus:** `uxores alias` Amiatinus (A) **]** **alias uxores** Clem1598-USFX Clem-Saints *(word-order transposition)*
+- **Apparatus:** `uxores alias` Amiatinus (A) **]** **alias uxores** Clem1598-USFX Clem-Saints ; **uxores** VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(word-order transposition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `meas,` over `meas` (Amiatinus (A)) — *Punctuation / spacing difference only*
@@ -637,10 +658,10 @@
 - *Disregarded Surface Variant:* kept `te,` over `te` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:52
-- **Apparatus:** `testimonio` Amiatinus (A) **]** **testimonium** Clem1598-USFX Clem-Saints *(inflection or spelling (same stem))*
+- **Apparatus:** `testimonio` Amiatinus (A) **]** **testimonium** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
-- **Apparatus:** `praeteriens` Amiatinus (A) **]** **præterieris** Clem1598-USFX Clem-Saints *(inflection or spelling (same stem))*
+- **Apparatus:** `praeteriens` Amiatinus (A) **]** **præterieris** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `erit:` over `erit` (Amiatinus (A)) — *Punctuation / spacing difference only*
@@ -650,10 +671,10 @@
 - *Disregarded Surface Variant:* kept `cogitans.` over `cogitans` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:53
-- **Apparatus:** `Nahor` Amiatinus (A) **]** **Nachor** Clem1598-USFX Clem-Saints *(proper-name spelling)*
+- **Apparatus:** `Nahor` Amiatinus (A) **]** **Nachor** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(proper-name spelling)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
-- **Apparatus:** `om.` Amiatinus (A) **]** **ergo** Clem1598-USFX Clem-Saints *(omission / addition)*
+- **Apparatus:** `om.` Amiatinus (A) **]** **ergo** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Deus` over `deus` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -677,10 +698,10 @@
 - *Disregarded Surface Variant:* kept `ibi:` over `ibi` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 31:55
-- **Apparatus:** `ac` Amiatinus (A) **]** **et** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `ac` Amiatinus (A) **]** **et** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
-- **Apparatus:** `reversus` Amiatinus (A) **]** **reversusque est** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `reversus` Amiatinus (A) **]** **reversusque est** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Laban` over `laban` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -700,6 +721,9 @@
   - `Clem1598-USFX`: Postquam autem audivit verba filiorum Laban dicentium: Tulit Jacob omnia quæ fuerunt patris nostri, et de illius facultate ditatus, factus est inclytus:
   - `Clem-Saints`: Postquam autem audivit verba filiorum Laban dicentium: Tulit Jacob omnia quæ fuerunt patris nostri, et de illius facultate ditatus, factus est inclytus:
   - `Amiatinus (A)`: postquam autem audiuit uerba filiorum laban dicentium tulit iacob omnia quae fuerunt patris nostri et de illius facultate ditatus factus est inclytus
+  - `VulgHetzenauer (1906)`: Postquam autem audivit verba filiorum Laban dicentium: Tulit Iacob omnia quæ fuerunt patris nostri, et de illius facultate ditatus, factus est inclytus:
+  - `VulgConte (2009)`: Postquam autem audivit verba filiorum Laban dicentium: Tulit Iacob omnia quæ fuerunt patris nostri, et de illius facultate ditatus, factus est inclytus:
+  - `VulgSistina (1590)`: Postquam autem audivit verba filiorum Laban dicentium: Tulit Iacob omnia quae fuerunt patris nostri, et de illius facultate ditatus, factus est inclytus:
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 11 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -707,6 +731,9 @@
   - `Clem1598-USFX`: animadvertit quoque faciem Laban, quod non esset erga se sicut heri et nudiustertius,
   - `Clem-Saints`: animadvertit quoque faciem Laban, quod non esset erga se sicut heri et nudiustertius,
   - `Amiatinus (A)`: animaduertit quoque faciem laban quod non esset erga se sicut heri et nudius tertius
+  - `VulgHetzenauer (1906)`: animadvertit quoque faciem Laban, quod non esset erga se sicut heri et nudiustertius,
+  - `VulgConte (2009)`: animadvertit quoque faciem Laban, quod non esset erga se sicut heri et nudiustertius,
+  - `VulgSistina (1590)`: animadvertit quoque faciem Laban, quod non esset erga se sicut heri et nudiustertius,
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 3 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Word division differs (same letters written as one word or two)).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -714,6 +741,9 @@
   - `Clem1598-USFX`: maxime dicente sibi Domino: Revertere in terram patrum tuorum, et ad generationem tuam, eroque tecum.
   - `Clem-Saints`: maxime dicente sibi Domino: Revertere in terram patrum tuorum, et ad generationem tuam, eroque tecum.
   - `Amiatinus (A)`: maxime dicente sibi domino reuertere in terram patrum tuorum et ad generationem tuam eroque tecum
+  - `VulgHetzenauer (1906)`: maxime dicente sibi Domino: Revertere in terram patrum tuorum, et ad generationem tuam, eroque tecum.
+  - `VulgConte (2009)`: maxime dicente sibi Domino: Revertere in terram patrum tuorum, et ad generationem tuam, eroque tecum.
+  - `VulgSistina (1590)`: maxime dicente sibi Domino: Revertere in terram patrum tuorum, et ad generationem tuam, eroque tecum.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 5 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 4 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -721,6 +751,9 @@
   - `Clem1598-USFX`: Misit, et vocavit Rachel et Liam in agrum, ubi pascebat greges,
   - `Clem-Saints`: Misit, et vocavit Rachel et Liam in agrum, ubi pascebat greges,
   - `Amiatinus (A)`: misit et uocauit rahel et liam in agrum ubi pascebat greges
+  - `VulgHetzenauer (1906)`: Misit, et vocavit Rachel et Liam in agrum, ubi pascebat greges,
+  - `VulgConte (2009)`: Misit, et vocavit Rachel et Liam in agrum, ubi pascebat greges,
+  - `VulgSistina (1590)`: Misit, et vocavit Rachel et Liam in agrum, ubi pascebat greges,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Rahel' [Amiatinus (A)] (weight 0.97, confidence 53%) over Rachel (Clem1598-USFX, Clem-Saints). Also normalised 5 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -729,6 +762,9 @@
   - `Clem1598-USFX`: dixitque eis: Video faciem patris vestri quod non sit erga me sicut heri et nudiustertius: Deus autem patris mei fuit mecum.
   - `Clem-Saints`: dixitque eis: Video faciem patris vestri quod non sit erga me sicut heri et nudiustertius: Deus autem patris mei fuit mecum.
   - `Amiatinus (A)`: dixitque eis uideo faciem patris uestri quod non sit erga me sicut heri et nudius tertius deus autem patris mei fuit mecum
+  - `VulgHetzenauer (1906)`: dixitque eis: Video faciem patris vestri quod non sit erga me sicut heri, et nudiustertius: Deus autem patris mei fuit mecum.
+  - `VulgConte (2009)`: dixitque eis: Video faciem patris vestri quod non sit erga me sicut heri, et nudiustertius: Deus autem patris mei fuit mecum.
+  - `VulgSistina (1590)`: dixitque eis: Video faciem patris vestri quod non sit erga me sicut heri, et nudiustertius: Deus autem patris mei fuit mecum.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 6 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only; Word division differs (same letters written as one word or two)).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -736,6 +772,9 @@
   - `Clem1598-USFX`: Et ipsæ nostis quod totis viribus meis servierim patri vestro.
   - `Clem-Saints`: Et ipsæ nostis quod totis viribus meis servierim patri vestro.
   - `Amiatinus (A)`: et ipsae nostis quod totis uiribus meis seruierim patri uestro
+  - `VulgHetzenauer (1906)`: Et ipsæ nostis quod totis viribus meis servierim patri vestro.
+  - `VulgConte (2009)`: Et ipsæ nostis quod totis viribus meis servierim patri vestro.
+  - `VulgSistina (1590)`: Et ipsae nostis quod totis viribus meis servierim patri vestro.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 5 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)).
 
 ### Verse 7 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -743,6 +782,9 @@
   - `Clem1598-USFX`: Sed et pater vester circumvenit me et mutavit mercedem meam decem vicibus: et tamen non dimisit eum Deus ut noceret mihi.
   - `Clem-Saints`: Sed et pater vester circumvenit me et mutavit mercedem meam decem vicibus: et tamen non dimisit eum Deus ut noceret mihi.
   - `Amiatinus (A)`: sed pater uester circumuenit me et mutauit mercedem meam decem uicibus et tamen non dimisit eum deus ut noceret mihi
+  - `VulgHetzenauer (1906)`: Sed et pater vester circumvenit me, et mutavit mercedem meam decem vicibus: et tamen non dimisit eum Deus ut noceret mihi.
+  - `VulgConte (2009)`: Sed et pater vester circumvenit me, et mutavit mercedem meam decem vicibus: et tamen non dimisit eum Deus ut noceret mihi.
+  - `VulgSistina (1590)`: Sed et pater vester circumvenit me, et mutavit mercedem meam decem vicibus: et tamen non dimisit eum Deus ut noceret mihi.
 - **Philological Rationale:** [Omission in some witnesses] Adopted 'om.' [Amiatinus (A)] (weight 1.09, confidence 53%) over et (Clem1598-USFX, Clem-Saints). Also normalised 7 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -751,6 +793,9 @@
   - `Clem1598-USFX`: Si quando dixit: Variæ erunt mercedes tuæ: pariebant omnes oves varios fœtus; quando vero e contrario, ait: Alba quæque accipies pro mercede: omnes greges alba pepererunt.
   - `Clem-Saints`: Si quando dixit: Variæ erunt mercedes tuæ: pariebant omnes oves varios fœtus; quando vero e contrario, ait: Alba quæque accipies pro mercede: omnes greges alba pepererunt.
   - `Amiatinus (A)`: si quando dixit uariae erunt mercedes tuae pariebant omnes oues uarios fetus quando uero e contrario ait alba quaeque accipies pro mercede omnes greges alba pepererunt
+  - `VulgHetzenauer (1906)`: Si quando dixit: Variæ erunt mercedes tuæ: pariebant omnes oves varios fœtus. quando vero econtrario ait: Alba quæque accipies pro mercede: omnes greges alba pepererunt.
+  - `VulgConte (2009)`: Si quando dixit: Variæ erunt mercedes tuæ: pariebant omnes oves varios fœtus. Quando vero econtrario ait: Alba quæque accipies pro mercede: omnes greges alba pepererunt.
+  - `VulgSistina (1590)`: Si quando dixit: Variae erunt mercedes tuae: pariebant omnes oves varios foetus. quando vero econtrario ait: Alba quaeque accipies pro mercede: omnes greges alba pepererunt.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 14 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type); Punctuation / spacing difference only).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -758,6 +803,9 @@
   - `Clem1598-USFX`: Tulitque Deus substantiam patris vestri, et dedit mihi.
   - `Clem-Saints`: Tulitque Deus substantiam patris vestri, et dedit mihi.
   - `Amiatinus (A)`: tulitque deus substantiam patris uestri et dedit mihi
+  - `VulgHetzenauer (1906)`: Tulitque Deus substantiam patris vestri, et dedit mihi.
+  - `VulgConte (2009)`: Tulitque Deus substantiam patris vestri, et dedit mihi.
+  - `VulgSistina (1590)`: Tulitque Deus substantiam patris vestri, et dedit mihi.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 4 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -765,6 +813,9 @@
   - `Clem1598-USFX`: Postquam enim conceptus ovium tempus advenerat, levavi oculos meos, et vidi in somnis ascendentes mares super feminas, varios et maculosos, et diversorum colorum.
   - `Clem-Saints`: Postquam enim conceptus ovium tempus advenerat, levavi oculos meos, et vidi in somnis ascendentes mares super feminas, varios et maculosos, et diversorum colorum.
   - `Amiatinus (A)`: postquam enim conceptus ouium tempus aduenerat leuaui oculos meos et uidi in somnis ascendentes mares super feminas uarios et maculosos et diuersorum colorum
+  - `VulgHetzenauer (1906)`: Postquam enim conceptus ovium tempus advenerat, levavi oculos meos, et vidi in somnis ascendentes mares super feminas, varios et maculosos, et diversorum colorum.
+  - `VulgConte (2009)`: Postquam enim conceptus ovium tempus advenerat, levavi oculos meos, et vidi in somnis ascendentes mares super feminas, varios et maculosos, et diversorum colorum.
+  - `VulgSistina (1590)`: Postquam enim conceptus ovium tempus advenerat, levavi oculos meos, et vidi in somnis ascendentes mares super feminas, varios et maculosos, et diversorum colorum.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 11 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -772,6 +823,9 @@
   - `Clem1598-USFX`: Dixitque angelus Dei ad me in somnis: Jacob? Et ego respondi: Adsum.
   - `Clem-Saints`: Dixitque angelus Dei ad me in somnis: Jacob? Et ego respondi: Adsum.
   - `Amiatinus (A)`: dixitque angelus dei ad me in somnis iacob et ego respondi adsum
+  - `VulgHetzenauer (1906)`: Dixitque angelus Dei ad me in somnis: Iacob? Et ego respondi: Adsum.
+  - `VulgConte (2009)`: Dixitque Angelus Dei ad me in somnis: Iacob? Et ego respondi: Adsum.
+  - `VulgSistina (1590)`: Dixitque angelus Dei ad me in somnis: Iacob? Et ego respondi: Adsum.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 7 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 12 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -779,6 +833,9 @@
   - `Clem1598-USFX`: Qui ait: Leva oculos tuos, et vide universos masculos ascendentes super feminas, varios, maculosos, atque respersos. Vidi enim omnia quæ fecit tibi Laban.
   - `Clem-Saints`: Qui ait: Leva oculos tuos, et vide universos masculos ascendentes super feminas, varios, maculosos, atque respersos. Vidi enim omnia quæ fecit tibi Laban.
   - `Amiatinus (A)`: qui ait leua oculos tuos et uide uniuersos masculos ascendentes super feminas uarios respersos atque maculosos uidi enim omnia quae fecit tibi laban
+  - `VulgHetzenauer (1906)`: Qui ait: Leva oculos tuos, et vide universos masculos ascendentes super feminas, varios, maculosos, atque respersos. Vidi enim omnia quæ fecit tibi Laban.
+  - `VulgConte (2009)`: Qui ait: Leva oculos tuos, et vide universos masculos ascendentes super feminas, varios, maculosos, atque respersos. Vidi enim omnia quæ fecit tibi Laban.
+  - `VulgSistina (1590)`: Qui ait: Leva oculos tuos, et vide universos masculos ascendentes super feminas, varios, maculosos, atque respersos. Vidi enim omnia quae fecit tibi Laban.
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'respersos atque maculosos' [Amiatinus (A)] (weight 0.97, confidence 53%) over maculosos atque respersos (Clem1598-USFX, Clem-Saints). Also normalised 11 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -787,6 +844,9 @@
   - `Clem1598-USFX`: Ego sum Deus Bethel, ubi unxisti lapidem, et votum vovisti mihi. Nunc ergo surge, et egredere de terra hac, revertens in terram nativitatis tuæ.
   - `Clem-Saints`: Ego sum Deus Bethel, ubi unxisti lapidem, et votum vovisti mihi. Nunc ergo surge, et egredere de terra hac, revertens in terram nativitatis tuæ.
   - `Amiatinus (A)`: ego sum deus bethel ubi unxisti lapidem et uotum uouisti mihi nunc ergo surge et egredere de terra hac reuertens in terram natiuitatis tuae
+  - `VulgHetzenauer (1906)`: Ego sum Deus Bethel, ubi unxisti lapidem, et votum vovisti mihi. Nunc ergo surge, et egredere de terra hac, revertens in terram nativitatis tuæ.
+  - `VulgConte (2009)`: Ego sum Deus Bethel, ubi unxisti lapidem, et votum vovisti mihi. Nunc ergo surge, et egredere de terra hac, revertens in terram nativitatis tuæ.
+  - `VulgSistina (1590)`: Ego sum Deus Bethel, ubi unxisti lapidem, et votum vovisti mihi. Nunc ergo surge, et egredere de terra hac, revertens in terram nativitatis tuae.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 13 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 14 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -794,6 +854,9 @@
   - `Clem1598-USFX`: Responderuntque Rachel et Lia: Numquid habemus residui quidquam in facultatibus et hæreditate domus patris nostri?
   - `Clem-Saints`: Responderuntque Rachel et Lia: Numquid habemus residui quidquam in facultatibus et hæreditate domus patris nostri?
   - `Amiatinus (A)`: responderunt rahel et lia numquid habemus residui quicquam in facultatibus et hereditate domus patris nostri
+  - `VulgHetzenauer (1906)`: Responderuntque Rachel et Lia: Numquid habemus residui quidquam in facultatibus, et hereditate domus patris nostri?
+  - `VulgConte (2009)`: Responderuntque Rachel et Lia: Numquid habemus residui quidquam in facultatibus, et hereditate domus patris nostri?
+  - `VulgSistina (1590)`: Responderuntque Rachel et Lia: Numquid habemus residui quidquam in facultatibus, et hereditate domus patris nostri?
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Responderunt Rahel' [Amiatinus (A)] (weight 0.97, confidence 53%) over Responderuntque Rachel (Clem1598-USFX, Clem-Saints). Also normalised 5 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -802,6 +865,9 @@
   - `Clem1598-USFX`: nonne quasi alienas reputavit nos, et vendidit, comeditque pretium nostrum?
   - `Clem-Saints`: nonne quasi alienas reputavit nos, et vendidit, comeditque pretium nostrum?
   - `Amiatinus (A)`: nonne quasi alienas reputauit nos et uendedit comeditque praetium nostrum
+  - `VulgHetzenauer (1906)`: Nonne quasi alienas reputavit nos, et vendidit, comeditque pretium nostrum?
+  - `VulgConte (2009)`: Nonne quasi alienas reputavit nos, et vendidit, comeditque pretium nostrum?
+  - `VulgSistina (1590)`: Nonne quasi alienas reputavit nos, et vendidit, comeditque pretium nostrum?
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'vendedit' [Amiatinus (A)] (weight 0.97, confidence 53%) over vendidit (Clem1598-USFX, Clem-Saints). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -810,6 +876,9 @@
   - `Clem1598-USFX`: Sed Deus tulit opes patris nostri, et eas tradidit nobis, ac filiis nostris: unde omnia quæ præcepit tibi Deus, fac.
   - `Clem-Saints`: Sed Deus tulit opes patris nostri, et eas tradidit nobis, ac filiis nostris: unde omnia quæ præcepit tibi Deus, fac.
   - `Amiatinus (A)`: sed deus tulit opes patris nostri et nobis eas tradidit ac filiis nostris unde omnia quae praecepit fac
+  - `VulgHetzenauer (1906)`: Sed Deus tulit opes patris nostri, et eas tradidit nobis, ac filiis nostris: unde omnia quæ præcepit tibi Deus, fac.
+  - `VulgConte (2009)`: Sed Deus tulit opes patris nostri, et eas tradidit nobis, ac filiis nostris: unde omnia quæ præcepit tibi Deus, fac.
+  - `VulgSistina (1590)`: Sed Deus tulit opes patris nostri, et eas tradidit nobis, ac filiis nostris: unde omnia quae praecepit tibi Deus, fac.
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'nobis' [Amiatinus (A)] (weight 0.97, confidence 53%) over om. (Clem1598-USFX, Clem-Saints). [Omission in some witnesses] Adopted 'om.' [Amiatinus (A)] (weight 1.09, confidence 53%) over nobis (Clem1598-USFX, Clem-Saints). [Variation unit spanning several words] Adopted 'om.' [Amiatinus (A)] (weight 1.09, confidence 53%) over tibi Deus (Clem1598-USFX, Clem-Saints). Also normalised 7 orthographic/surface variation(s).
 - *confidence:* Verse confidence 15% = product of 3 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -818,6 +887,9 @@
   - `Clem1598-USFX`: Surrexit itaque Jacob, et impositis liberis ac conjugibus suis super camelos, abiit.
   - `Clem-Saints`: Surrexit itaque Jacob, et impositis liberis ac conjugibus suis super camelos, abiit.
   - `Amiatinus (A)`: Surrexit itaque iacob et inpositis liberis et coniugibus suis super camelos abiit
+  - `VulgHetzenauer (1906)`: Surrexit itaque Iacob, et impositis liberis, ac coniugibus suis super camelos, abiit.
+  - `VulgConte (2009)`: Surrexit itaque Iacob, et impositis liberis, ac coniugibus suis super camelos, abiit.
+  - `VulgSistina (1590)`: Surrexit itaque Iacob, et impositis liberis, ac coniugibus suis super camelos, abiit.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'et' [Amiatinus (A)] (weight 0.97, confidence 53%) over ac (Clem1598-USFX, Clem-Saints). Also normalised 5 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -826,6 +898,9 @@
   - `Clem1598-USFX`: Tulitque omnem substantiam suam, et greges, et quidquid in Mesopotamia acquisierat, pergens ad Isaac patrem suum in terram Chanaan.
   - `Clem-Saints`: Tulitque omnem substantiam suam, et greges, et quidquid in Mesopotamia acquisierat, pergens ad Isaac patrem suum in terram Chanaan.
   - `Amiatinus (A)`: tulitque omnem substantiam et greges et quicquid in mesopotamiam quaesierat pergens ad isaac patrem suum in terram chanaan
+  - `VulgHetzenauer (1906)`: Tulitque omnem substantiam suam, et greges, et quidquid in Mesopotamia acquisierat, pergens ad Isaac patrem suum in terram Chanaan.
+  - `VulgConte (2009)`: Tulitque omnem substantiam suam, et greges, et quidquid in Mesopotamia acquisierat, pergens ad Isaac patrem suum in terram Chanaan.
+  - `VulgSistina (1590)`: Tulitque omnem substantiam suam, et greges, et quidquid in Mesopotamia acquisierat, pergens ad Isaac patrem suum in terram Chanaan.
 - **Philological Rationale:** [Omission in some witnesses] Adopted 'om.' [Amiatinus (A)] (weight 1.09, confidence 53%) over suam (Clem1598-USFX, Clem-Saints). [Variation unit spanning several words] Adopted 'Mesopotamiam quaesierat' [Amiatinus (A)] (weight 0.97, confidence 53%) over Mesopotamia acquisierat (Clem1598-USFX, Clem-Saints). Also normalised 5 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -834,6 +909,9 @@
   - `Clem1598-USFX`: Eo tempore ierat Laban ad tondendas oves, et Rachel furata est idola patris sui.
   - `Clem-Saints`: Eo tempore ierat Laban ad tondendas oves, et Rachel furata est idola patris sui.
   - `Amiatinus (A)`: eo tempore laban ierat ad tondendas oues et rachel furata est idola patris sui
+  - `VulgHetzenauer (1906)`: Eo tempore ierat Laban ad tondendas oves, et Rachel furata est idola patris sui.
+  - `VulgConte (2009)`: Eo tempore ierat Laban ad tondendas oves, et Rachel furata est idola patris sui.
+  - `VulgSistina (1590)`: Eo tempore ierat Laban ad tondendas oves, et Rachel furata est idola patris sui.
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Laban ierat' [Amiatinus (A)] (weight 0.97, confidence 53%) over ierat Laban (Clem1598-USFX, Clem-Saints). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -842,6 +920,9 @@
   - `Clem1598-USFX`: Noluitque Jacob confiteri socero suo quod fugeret.
   - `Clem-Saints`: Noluitque Jacob confiteri socero suo quod fugeret.
   - `Amiatinus (A)`: noluitque iacob confiteri socero quod fugeret
+  - `VulgHetzenauer (1906)`: Noluitque Iacob confiteri socero suo quod fugeret.
+  - `VulgConte (2009)`: Noluitque Iacob confiteri socero suo quod fugeret.
+  - `VulgSistina (1590)`: Noluitque Iacob confiteri socero suo quod fugeret.
 - **Philological Rationale:** [Omission in some witnesses] Adopted 'om.' [Amiatinus (A)] (weight 1.09, confidence 53%) over suo (Clem1598-USFX, Clem-Saints). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -850,6 +931,9 @@
   - `Clem1598-USFX`: Cumque abiisset tam ipse quam omnia quæ juris sui erant, et amne transmisso pergeret contra montem Galaad,
   - `Clem-Saints`: Cumque abiisset tam ipse quam omnia quæ juris sui erant, et amne transmisso pergeret contra montem Galaad,
   - `Amiatinus (A)`: cumque abisset tam ipse quam omnia quae iuris eius erant et amne transmisso pergeret contra montem galaad
+  - `VulgHetzenauer (1906)`: Cumque abiisset tam ipse quam omnia quæ iuris sui erant, et amne transmisso pergeret contra montem Galaad,
+  - `VulgConte (2009)`: Cumque abiisset tam ipse quam omnia quæ iuris sui erant, et amne transmisso pergeret contra Montem Galaad,
+  - `VulgSistina (1590)`: Cumque abiisset tam ipse quam omnia quae iuris sui erant, et amne transmisso pergeret contra montem Galaad,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'eius' [Amiatinus (A)] (weight 0.97, confidence 53%) over sui (Clem1598-USFX, Clem-Saints). Also normalised 6 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -858,6 +942,9 @@
   - `Clem1598-USFX`: nuntiatum est Laban die tertio quod fugeret Jacob.
   - `Clem-Saints`: nuntiatum est Laban die tertio quod fugeret Jacob.
   - `Amiatinus (A)`: nuntiatum est laban die tertio quod fugeret iacob
+  - `VulgHetzenauer (1906)`: nunciatum est Laban die tertio quod fugeret Iacob.
+  - `VulgConte (2009)`: nunciatum est Laban die tertio quod fugeret Iacob.
+  - `VulgSistina (1590)`: nunciatum est Laban die tertio quod fugeret Iacob.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 2 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)).
 
 ### Verse 23 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -865,6 +952,9 @@
   - `Clem1598-USFX`: Qui, assumptis fratribus suis, persecutus est eum diebus septem: et comprehendit eum in monte Galaad.
   - `Clem-Saints`: Qui, assumptis fratribus suis, persecutus est eum diebus septem: et comprehendit eum in monte Galaad.
   - `Amiatinus (A)`: qui adsumptis fratribus suis persecutus est eum diebus septem et conpraehendit in monte galaad
+  - `VulgHetzenauer (1906)`: Qui, assumptis fratribus suis, persecutus est eum diebus septem: et comprehendit eum in Monte Galaad.
+  - `VulgConte (2009)`: Qui, assumptis fratribus suis, persecutus est eum diebus septem: et comprehendit eum in Monte Galaad.
+  - `VulgSistina (1590)`: Qui, assumptis fratribus suis, persecutus est eum diebus septem: et comprehendit eum in Monte Galaad.
 - **Philological Rationale:** [Omission in some witnesses] Adopted 'om.' [Amiatinus (A)] (weight 1.09, confidence 53%) over eum (Clem1598-USFX, Clem-Saints). Also normalised 6 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -873,6 +963,9 @@
   - `Clem1598-USFX`: Viditque in somnis dicentem sibi Deum: Cave ne quidquam aspere loquaris contra Jacob.
   - `Clem-Saints`: Viditque in somnis dicentem sibi Deum: Cave ne quidquam aspere loquaris contra Jacob.
   - `Amiatinus (A)`: uiditque in somnis dicentem sibi dominum caue ne quicquam aspere loquaris contra iacob
+  - `VulgHetzenauer (1906)`: Viditque in somnis dicentem sibi Deum: Cave ne quidquam aspere loquaris contra Iacob.
+  - `VulgConte (2009)`: Viditque in somnis dicentem sibi Deum: Cave ne quidquam aspere loquaris contra Iacob.
+  - `VulgSistina (1590)`: Viditque in somnis dicentem sibi Deum: Cave ne quidquam aspere loquaris contra Iacob.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Dominum' [Amiatinus (A)] (weight 0.97, confidence 53%) over Deum (Clem1598-USFX, Clem-Saints). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -881,6 +974,9 @@
   - `Clem1598-USFX`: Jamque Jacob extenderat in monte tabernaculum: cumque ille consecutus fuisset eum cum fratribus suis, in eodem monte Galaad fixit tentorium.
   - `Clem-Saints`: Jamque Jacob extenderat in monte tabernaculum: cumque ille consecutus fuisset eum cum fratribus suis, in eodem monte Galaad fixit tentorium.
   - `Amiatinus (A)`: iamque iacob extenderat in monte tabernaculum cum ille consecutus eum cum fratribus suis in eodem monte galaad fixit tentorium
+  - `VulgHetzenauer (1906)`: Iamque Iacob extenderat in monte tabernaculum: cumque ille consecutus fuisset eum cum fratribus suis, in eodem Monte Galaad fixit tentorium.
+  - `VulgConte (2009)`: Iamque Iacob extenderat in monte tabernaculum: cumque ille consecutus fuisset eum cum fratribus suis, in eodem Monte Galaad fixit tentorium.
+  - `VulgSistina (1590)`: Iamque Iacob extenderat in monte tabernaculum: cumque ille consecutus fuisset eum cum fratribus suis, in eodem Monte Galaad fixit tentorium.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'cum' [Amiatinus (A)] (weight 0.97, confidence 53%) over cumque (Clem1598-USFX, Clem-Saints). [Omission in some witnesses] Adopted 'om.' [Amiatinus (A)] (weight 1.09, confidence 53%) over fuisset (Clem1598-USFX, Clem-Saints). Also normalised 6 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -889,6 +985,9 @@
   - `Clem1598-USFX`: Et dixit ad Jacob: Quare ita egisti, ut clam me abigeres filias meas quasi captivas gladio?
   - `Clem-Saints`: Et dixit ad Jacob: Quare ita egisti, ut clam me abigeres filias meas quasi captivas gladio?
   - `Amiatinus (A)`: et dixit ad iacob quare ita egisti ut clam me abigeres filias meas quasi captiuas gladio
+  - `VulgHetzenauer (1906)`: Et dixit ad Iacob: Quare ita egisti, ut clam me abigeres filias meas quasi captivas gladio?
+  - `VulgConte (2009)`: Et dixit ad Iacob: Quare ita egisti, ut clam me abigeres filias meas quasi captivas gladio?
+  - `VulgSistina (1590)`: Et dixit ad Iacob: Quare ita egisti, ut clam me abigeres filias meas quasi captivas gladio?
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 6 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 27 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -896,6 +995,9 @@
   - `Clem1598-USFX`: cur ignorante me fugere voluisti, nec indicare mihi, ut prosequerer te cum gaudio, et canticis, et tympanis, et citharis?
   - `Clem-Saints`: cur ignorante me fugere voluisti, nec indicare mihi, ut prosequerer te cum gaudio, et canticis, et tympanis, et citharis?
   - `Amiatinus (A)`: cur ignorante me fugere uoluisti nec indicare mihi ut prosequerer te cum gaudio et canticis et tympanis et cithara
+  - `VulgHetzenauer (1906)`: Cur ignorante me fugere voluisti, nec indicare mihi, ut prosequerer te cum gaudio, et canticis, et tympanis, et citharis?
+  - `VulgConte (2009)`: Cur ignorante me fugere voluisti, nec indicare mihi, ut prosequerer te cum gaudio, et canticis, et tympanis, et citharis?
+  - `VulgSistina (1590)`: Cur ignorante me fugere voluisti, nec indicare mihi, ut prosequerer te cum gaudio, et canticis, et tympanis, et citharis?
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'cithara' [Amiatinus (A)] (weight 0.97, confidence 53%) over citharis (Clem1598-USFX, Clem-Saints). Also normalised 5 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -904,6 +1006,9 @@
   - `Clem1598-USFX`: Non es passus ut oscularer filios meos et filias: stulte operatus es: et nunc quidem
   - `Clem-Saints`: Non es passus ut oscularer filios meos et filias: stulte operatus es: et nunc quidem
   - `Amiatinus (A)`: non es passus ut oscularer filios meos ac filias stulte operatus es et nunc
+  - `VulgHetzenauer (1906)`: Non es passus ut oscularer filios meos et filias: stulte operatus es: et nunc quidem
+  - `VulgConte (2009)`: Non es passus ut oscularer filios meos et filias: stulte operatus es: et nunc quidem
+  - `VulgSistina (1590)`: Non es passus ut oscularer filios meos et filias: stulte operatus es: et nunc quidem
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'ac' [Amiatinus (A)] (weight 0.97, confidence 53%) over et (Clem1598-USFX, Clem-Saints). [Omission in some witnesses] Adopted 'om.' [Amiatinus (A)] (weight 1.09, confidence 53%) over quidem (Clem1598-USFX, Clem-Saints). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -912,6 +1017,9 @@
   - `Clem1598-USFX`: valet manus mea reddere tibi malum: sed Deus patris vestri heri dixit mihi: Cave ne loquaris contra Jacob quidquam durius.
   - `Clem-Saints`: valet manus mea reddere tibi malum: sed Deus patris vestri heri dixit mihi: Cave ne loquaris contra Jacob quidquam durius.
   - `Amiatinus (A)`: ualet quidem manus mea reddere tibi malum sed deus patris uestri heri dixit mihi caue ne loquaris cum iacob quicquam durius
+  - `VulgHetzenauer (1906)`: valet manus mea reddere tibi malum: sed Deus patris vestri heri dixit mihi: Cave ne loquaris contra Iacob quidquam durius.
+  - `VulgConte (2009)`: valet manus mea reddere tibi malum: sed Deus patris vestri heri dixit mihi: Cave ne loquaris contra Iacob quidquam durius.
+  - `VulgSistina (1590)`: valet manus mea reddere tibi malum: sed Deus patris tui heri dixit mihi: Cave ne loquaris contra Iacob quidquam durius.
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'quidem' [Amiatinus (A)] (weight 0.97, confidence 53%) over om. (Clem1598-USFX, Clem-Saints). [Lexical, morphological, or word-order variant] Adopted 'cum' [Amiatinus (A)] (weight 0.97, confidence 53%) over contra (Clem1598-USFX, Clem-Saints). Also normalised 9 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -920,6 +1028,9 @@
   - `Clem1598-USFX`: Esto, ad tuos ire cupiebas, et desiderio erat tibi domus patris tui: cur furatus es deos meos?
   - `Clem-Saints`: Esto, ad tuos ire cupiebas, et desiderio erat tibi domus patris tui: cur furatus es deos meos?
   - `Amiatinus (A)`: esto ad tuos ire cupiebas et desiderio tibi erat domus patris tui cur furatus es deos meos
+  - `VulgHetzenauer (1906)`: Esto, ad tuos ire cupiebas, et desiderio erat tibi domus patris tui: cur furatus es deos meos?
+  - `VulgConte (2009)`: Esto, ad tuos ire cupiebas, et desiderio erat tibi domus patris tui: cur furatus es deos meos?
+  - `VulgSistina (1590)`: Esto, ad tuos ire cupiebas, et desiderio erat tibi domus patris tui: cur furatus es deos meos?
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'tibi erat' [Amiatinus (A)] (weight 0.97, confidence 53%) over erat tibi (Clem1598-USFX, Clem-Saints). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -928,6 +1039,9 @@
   - `Clem1598-USFX`: Respondit Jacob: Quod inscio te profectus sum, timui ne violenter auferres filias tuas.
   - `Clem-Saints`: Respondit Jacob: Quod inscio te profectus sum, timui ne violenter auferres filias tuas.
   - `Amiatinus (A)`: respondit iacob quod inscio te profectus sum timui ne uiolenter auferres filias tuas
+  - `VulgHetzenauer (1906)`: Respondit Iacob: Quod inscio te profectus sum, timui ne violenter auferres filias tuas.
+  - `VulgConte (2009)`: Respondit Iacob: Quod inscio te profectus sum, timui ne violenter auferres filias tuas.
+  - `VulgSistina (1590)`: Respondit Iacob: Quod inscio te profectus sum, timui ne violenter auferres filias tuas.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 6 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 32 (Confidence: `28.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -935,6 +1049,9 @@
   - `Clem1598-USFX`: Quod autem furti me arguis: apud quemcumque inveneris deos tuos, necetur coram fratribus nostris: scrutare, quidquid tuorum apud me inveneris, et aufer. Hæc dicens, ignorabat quod Rachel furata esset idola.
   - `Clem-Saints`: Quod autem furti me arguis: apud quemcumque inveneris deos tuos, necetur coram fratribus nostris: scrutare, quidquid tuorum apud me inveneris, et aufer. Hæc dicens, ignorabat quod Rachel furata esset idola.
   - `Amiatinus (A)`: quod autem furtim me arguis aput quemcumque inueneris deos tuos necetur coram fratribus nostris scrutare quicquid tuorum aput me inueneris et aufer haec dicens ignorabat quod rahel furata esset idola
+  - `VulgHetzenauer (1906)`: Quod autem furti me arguis: apud quemcumque inveneris deos tuos, necetur coram fratribus nostris. scrutare, quidquid tuorum apud me inveneris, et aufer. hæc dicens, ignorabat quod Rachel furata esset idola.
+  - `VulgConte (2009)`: Quod autem furti me arguis: apud quemcumque inveneris deos tuos, necetur coram fratribus nostris. Scrutare, quidquid tuorum apud me inveneris, et aufer. Hæc dicens, ignorabat quod Rachel furata esset idola.
+  - `VulgSistina (1590)`: Quod autem furti me arguis: apud quemcumque inveneris deos tuos, necetur coram fratribus nostris. scrutare, quidquid tuorum apud me inveneris, et aufer. haec dicens, ignorabat quod Rachel furata esset idola.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'furtim' [Amiatinus (A)] (weight 0.97, confidence 53%) over furti (Clem1598-USFX, Clem-Saints). [Lexical, morphological, or word-order variant] Adopted 'Rahel' [Amiatinus (A)] (weight 0.97, confidence 53%) over Rachel (Clem1598-USFX, Clem-Saints). Also normalised 14 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -943,6 +1060,9 @@
   - `Clem1598-USFX`: Ingressus itaque Laban tabernaculum Jacob, et Liæ, et utriusque famulæ, non invenit. Cumque intrasset tentorium Rachelis,
   - `Clem-Saints`: Ingressus itaque Laban tabernaculum Jacob, et Liæ, et utriusque famulæ, non invenit. Cumque intrasset tentorium Rachelis,
   - `Amiatinus (A)`: ingressus est itaque laban tabernaculum iacob et liae et utriusque famulae non inuenit cumque intrasset tentorium rahelis
+  - `VulgHetzenauer (1906)`: Ingressus itaque Laban tabernaculum Iacob et Liæ, et utriusque famulæ, non invenit. Cumque intrasset tentorium Rachelis,
+  - `VulgConte (2009)`: Ingressus itaque Laban tabernaculum Iacob et Liæ, et utriusque famulæ, non invenit. Cumque intrasset tentorium Rachelis,
+  - `VulgSistina (1590)`: Ingressus itaque Laban tabernaculum Iacob et Liae, et utriusque famulae, non invenit. Cumque intrasset tentorium Rachelis,
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'est' [Amiatinus (A)] (weight 0.97, confidence 53%) over om. (Clem1598-USFX, Clem-Saints). [Lexical, morphological, or word-order variant] Adopted 'Rahelis' [Amiatinus (A)] (weight 0.97, confidence 53%) over Rachelis (Clem1598-USFX, Clem-Saints). Also normalised 7 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -951,6 +1071,9 @@
   - `Clem1598-USFX`: illa festinans abscondit idola subter stramenta cameli, et sedit desuper: scrutantique omne tentorium, et nihil invenienti,
   - `Clem-Saints`: illa festinans abscondit idola subter stramenta cameli, et sedit desuper: scrutantique omne tentorium, et nihil invenienti,
   - `Amiatinus (A)`: illa festinans abscondit idola subter stramen cameli et sedit desuper scrutantique omne tentorium et nihil inuenienti
+  - `VulgHetzenauer (1906)`: illa festinans abscondit idola subter stramenta cameli, et sedit desuper: scrutantique omne tentorium, et nihil invenienti,
+  - `VulgConte (2009)`: illa festinans abscondit idola subter stramenta cameli, et sedit desuper: scrutantique omne tentorium, et nihil invenienti,
+  - `VulgSistina (1590)`: illa festinans abscondit idola subter stramenta cameli, et sedit desuper: scrutantique omne tentorium, et nihil invenienti,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'stramen' [Amiatinus (A)] (weight 0.97, confidence 53%) over stramenta (Clem1598-USFX, Clem-Saints). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -959,6 +1082,9 @@
   - `Clem1598-USFX`: ait: Ne irascatur dominus meus quod coram te assurgere nequeo: quia juxta consuetudinem feminarum nunc accidit mihi: sic delusa sollicitudo quærentis est.
   - `Clem-Saints`: ait: Ne irascatur dominus meus quod coram te assurgere nequeo: quia juxta consuetudinem feminarum nunc accidit mihi: sic delusa sollicitudo quærentis est.
   - `Amiatinus (A)`: ait ne irascatur dominus meus quod coram te adsurgere nequeo quia iuxta consuetudinem feminarum nunc accidit mihi sic delusa sollicitudo quaerentis est
+  - `VulgHetzenauer (1906)`: ait: Ne irascatur dominus meus quod coram te assurgere nequeo: quia iuxta consuetudinem feminarum nunc accidit mihi. sic delusa solicitudo quærentis est.
+  - `VulgConte (2009)`: ait: Ne irascatur dominus meus quod coram te assurgere nequeo: quia iuxta consuetudinem feminarum nunc accidit mihi. Sic delusa solicitudo quærentis est.
+  - `VulgSistina (1590)`: ait: Ne irascatur dominus meus quod coram te assurgere nequeo: quia iuxta consuetudinem feminarum nunc accidit mihi. sic delusa solicitudo quaerentis est.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 8 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type); Punctuation / spacing difference only).
 
 ### Verse 36 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -966,6 +1092,9 @@
   - `Clem1598-USFX`: Tumensque Jacob, cum jurgio ait: Quam ob culpam meam, et ob quod peccatum meum sic exarsisti post me,
   - `Clem-Saints`: Tumensque Jacob, cum jurgio ait: Quam ob culpam meam, et ob quod peccatum meum sic exarsisti post me,
   - `Amiatinus (A)`: tumensque iacob cum iurgio ait quam ob culpam meam et ob quod peccatum sic exarsisti post me
+  - `VulgHetzenauer (1906)`: Tumensque Iacob, cum iurgio ait: Quam ob culpam meam, et ob quod peccatum meum sic exarsisti post me,
+  - `VulgConte (2009)`: Tumensque Iacob, cum iurgio ait: Quam ob culpam meam, et ob quod peccatum meum sic exarsisti post me,
+  - `VulgSistina (1590)`: Tumensque Iacob, cum iurgio ait: Quam ob culpam meam, et ob quod peccatum meum sic exarsisti post me,
 - **Philological Rationale:** [Omission in some witnesses] Adopted 'om.' [Amiatinus (A)] (weight 1.09, confidence 53%) over meum (Clem1598-USFX, Clem-Saints). Also normalised 7 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -974,6 +1103,9 @@
   - `Clem1598-USFX`: et scrutatus es omnem supellectilem meam? quid invenisti de cuncta substantia domus tuæ? pone hic coram fratribus meis, et fratribus tuis, et judicent inter me et te.
   - `Clem-Saints`: et scrutatus es omnem supellectilem meam? quid invenisti de cuncta substantia domus tuæ? pone hic coram fratribus meis, et fratribus tuis, et judicent inter me et te.
   - `Amiatinus (A)`: et scrutatus es omnem supellectilem meam quid inuenisti de cuncta substantia domus tuae pone hic coram fratribus meis et fratribus tuis et iudicent inter me et te
+  - `VulgHetzenauer (1906)`: et scrutatus es omnem supellectilem meam? Quid invenisti de cuncta substantia domus tuæ? pone hic coram fratribus meis, et fratribus tuis, et iudicent inter me, et te.
+  - `VulgConte (2009)`: et scrutatus es omnem supellectilem meam? Quid invenisti de cuncta substantia domus tuæ? pone hic coram fratribus meis, et fratribus tuis, et iudicent inter me, et te.
+  - `VulgSistina (1590)`: et scrutatus es omnem supellectilem meam? Quid invenisti de cuncta substantia domus tuae? pone hic coram fratribus meis, et fratribus tuis, et iudicent inter me, et te.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 7 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 38 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -981,6 +1113,9 @@
   - `Clem1598-USFX`: Idcirco viginti annis fui tecum? oves tuæ et capræ steriles non fuerunt, arietes gregis tui non comedi:
   - `Clem-Saints`: Idcirco viginti annis fui tecum? oves tuæ et capræ steriles non fuerunt, arietes gregis tui non comedi:
   - `Amiatinus (A)`: idcirco uiginti annis fui tecum oues tuae et caprae stereles non fuerunt arietes gregis tui non comedi
+  - `VulgHetzenauer (1906)`: Idcirco viginti annis fui tecum? oves tuæ et capræ steriles non fuerunt, arietes gregis tui non comedi:
+  - `VulgConte (2009)`: Idcirco viginti annis fui tecum? oves tuæ et capræ steriles non fuerunt, arietes gregis tui non comedi:
+  - `VulgSistina (1590)`: Idcirco viginti annis fui tecum? oves tuae et caprae steriles non fuerunt, arietes gregis tui non comedi:
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'stereles' [Amiatinus (A)] (weight 0.97, confidence 53%) over steriles (Clem1598-USFX, Clem-Saints). Also normalised 8 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -989,6 +1124,9 @@
   - `Clem1598-USFX`: nec captum a bestia ostendi tibi, ego damnum omne reddebam: quidquid furto peribat, a me exigebas:
   - `Clem-Saints`: nec captum a bestia ostendi tibi, ego damnum omne reddebam: quidquid furto peribat, a me exigebas:
   - `Amiatinus (A)`: nec captum a bestia ostendi tibi ego damnum omne reddebam quicquid furto periebat a me exigebas
+  - `VulgHetzenauer (1906)`: nec captum a bestia ostendi tibi, ego damnum omne reddebam: quidquid furto peribat, a me exigebas:
+  - `VulgConte (2009)`: nec captum a bestia ostendi tibi, ego damnum omne reddebam: quidquid furto peribat, a me exigebas:
+  - `VulgSistina (1590)`: nec captum a bestia ostendi tibi, ego damnum omne reddebam: quidquid furto peribat, a me exigebas:
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'periebat' [Amiatinus (A)] (weight 0.97, confidence 53%) over peribat (Clem1598-USFX, Clem-Saints). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -997,6 +1135,9 @@
   - `Clem1598-USFX`: die noctuque æstu urebar, et gelu, fugiebatque somnus ab oculis meis.
   - `Clem-Saints`: die noctuque æstu urebar, et gelu, fugiebatque somnus ab oculis meis.
   - `Amiatinus (A)`: die noctuque aestu urebar et gelu fugiebat somnus ab oculis meis
+  - `VulgHetzenauer (1906)`: die noctuque æstu urebar, et gelu, fugiebatque somnus ab oculis meis.
+  - `VulgConte (2009)`: die noctuque æstu urebar, et gelu, fugiebatque somnus ab oculis meis.
+  - `VulgSistina (1590)`: die noctuque aestu urebar, et gelu, fugiebatque somnus ab oculis meis.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'fugiebat' [Amiatinus (A)] (weight 0.97, confidence 53%) over fugiebatque (Clem1598-USFX, Clem-Saints). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1005,6 +1146,9 @@
   - `Clem1598-USFX`: Sicque per viginti annos in domo tua servivi tibi, quatuordecim pro filiabus, et sex pro gregibus tuis: immutasti quoque mercedem meam decem vicibus.
   - `Clem-Saints`: Sicque per viginti annos in domo tua servivi tibi, quatuordecim pro filiabus, et sex pro gregibus tuis: immutasti quoque mercedem meam decem vicibus.
   - `Amiatinus (A)`: sic per uiginti annos in domo tua seruiui tibi quattuordecim pro filiabus et sex pro gregibus tuis inmutasti quoque mercedem meam decem uicibus
+  - `VulgHetzenauer (1906)`: Sicque per viginti annos in domo tua servivi tibi, quatuordecim pro filiabus, et sex pro gregibus tuis: immutasti quoque mercedem meam decem vicibus.
+  - `VulgConte (2009)`: Sicque per viginti annos in domo tua servivi tibi, quatuordecim pro filiabus, et sex pro gregibus tuis: immutasti quoque mercedem meam decem vicibus.
+  - `VulgSistina (1590)`: Sicque per viginti annos in domo tua servivi tibi, quattuordecim pro filiabus, et sex pro gregibus tuis: immutasti quoque mercedem meam decem vicibus.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Sic' [Amiatinus (A)] (weight 0.97, confidence 53%) over Sicque (Clem1598-USFX, Clem-Saints). Also normalised 8 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1013,6 +1157,9 @@
   - `Clem1598-USFX`: Nisi Deus patris mei Abraham, et timor Isaac affuisset mihi, forsitan modo nudum me dimisisses: afflictionem meam et laborem manuum mearum respexit Deus, et arguit te heri.
   - `Clem-Saints`: Nisi Deus patris mei Abraham, et timor Isaac affuisset mihi, forsitan modo nudum me dimisisses: afflictionem meam et laborem manuum mearum respexit Deus, et arguit te heri.
   - `Amiatinus (A)`: nisi deus patris mei abraham et timor isaac adfuisset mihi forsitan modo nudum me dimisisses adflictionem meam et laborem manuum mearum respexit deus et arguit te heri
+  - `VulgHetzenauer (1906)`: Nisi Deus patris mei Abraham, et timor Isaac affuisset mihi, forsitan modo nudum me demisisses: afflictionem meam et laborem manuum mearum respexit Deus, et arguit te heri.
+  - `VulgConte (2009)`: Nisi Deus patris mei Abraham, et timor Isaac affuisset mihi, forsitan modo nudum me dimisisses: afflictionem meam et laborem manuum mearum respexit Deus, et arguit te heri.
+  - `VulgSistina (1590)`: Nisi Deus patris mei Abraham, et timor Isaac affuisset mihi, forsitan modo nudum me dimisisses: afflictionem meam et laborem manuum mearum respexit Deus, et arguit te heri.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 10 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type); Punctuation / spacing difference only).
 
 ### Verse 43 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1020,6 +1167,9 @@
   - `Clem1598-USFX`: Respondit ei Laban: Filiæ meæ et filii, et greges tui, et omnia quæ cernis, mea sunt: quid possum facere filiis et nepotibus meis?
   - `Clem-Saints`: Respondit ei Laban: Filiæ meæ et filii, et greges tui, et omnia quæ cernis, mea sunt: quid possum facere filiis et nepotibus meis?
   - `Amiatinus (A)`: respondit ei laban filiae et filii et greges tui et omnia quae cernis mea sunt quid possum facere filiis et nepotibus meis
+  - `VulgHetzenauer (1906)`: Respondit ei Laban: Filiæ meæ et filii, et greges tui, et omnia quæ cernis, mea sunt: quid possum facere filiis et nepotibus meis?
+  - `VulgConte (2009)`: Respondit ei Laban: Filiæ meæ et filii, et greges tui, et omnia quæ cernis, mea sunt: quid possum facere filiis et nepotibus meis?
+  - `VulgSistina (1590)`: Respondit ei Laban: Filiae meae et filii, et greges tui, et omnia quae cernis, mea sunt: quid possum facere filiis et nepotibus meis?
 - **Philological Rationale:** [Omission in some witnesses] Adopted 'om.' [Amiatinus (A)] (weight 1.09, confidence 53%) over meæ (Clem1598-USFX, Clem-Saints). Also normalised 9 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1028,6 +1178,9 @@
   - `Clem1598-USFX`: Veni ergo, et ineamus fœdus, ut sit in testimonium inter me et te.
   - `Clem-Saints`: Veni ergo, et ineamus fœdus, ut sit in testimonium inter me et te.
   - `Amiatinus (A)`: ueni ergo et ineamus foedus ut sit testimonium inter me et te
+  - `VulgHetzenauer (1906)`: Veni ergo, et ineamus fœdus: ut sit in testimonium inter me et te.
+  - `VulgConte (2009)`: Veni ergo, et ineamus fœdus: ut sit in testimonium inter me et te.
+  - `VulgSistina (1590)`: Veni ergo, et ineamus foedus: ut sit in testimonium inter me et te.
 - **Philological Rationale:** [Omission in some witnesses] Adopted 'om.' [Amiatinus (A)] (weight 1.09, confidence 53%) over in (Clem1598-USFX, Clem-Saints). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1036,6 +1189,9 @@
   - `Clem1598-USFX`: Tulit itaque Jacob lapidem, et erexit illum in titulum:
   - `Clem-Saints`: Tulit itaque Jacob lapidem, et erexit illum in titulum:
   - `Amiatinus (A)`: tulit itaque iacob lapidem et erexit illum in titulum
+  - `VulgHetzenauer (1906)`: Tulit itaque Iacob lapidem, et erexit illum in titulum:
+  - `VulgConte (2009)`: Tulit itaque Iacob lapidem, et erexit illum in titulum:
+  - `VulgSistina (1590)`: Tulit itaque Iacob lapidem, et erexit illum in titulum:
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 4 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 46 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1043,6 +1199,9 @@
   - `Clem1598-USFX`: dixitque fratribus suis: Afferte lapides. Qui congregantes fecerunt tumulum, comederuntque super eum:
   - `Clem-Saints`: dixitque fratribus suis: Afferte lapides. Qui congregantes fecerunt tumulum, comederuntque super eum:
   - `Amiatinus (A)`: dixitque fratribus suis adferte lapides qui congregantes fecerunt tumulum comederuntque super eum
+  - `VulgHetzenauer (1906)`: dixitque fratribus suis: Afferte lapides. Qui congregantes fecerunt tumulum, comederuntque super eum:
+  - `VulgConte (2009)`: dixitque fratribus suis: Afferte lapides. Qui congregantes fecerunt tumulum, comederuntque super eum:
+  - `VulgSistina (1590)`: dixitque fratribus suis: Afferte lapides. Qui congregantes fecerunt tumulum, comederuntque super eum:
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 6 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type); Punctuation / spacing difference only).
 
 ### Verse 47 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1050,6 +1209,9 @@
   - `Clem1598-USFX`: quem vocavit Laban Tumulum testis: et Jacob, Acervum testimonii, uterque juxta proprietatem linguæ suæ.
   - `Clem-Saints`: quem vocavit Laban Tumulum testis: et Jacob, Acervum testimonii, uterque juxta proprietatem linguæ suæ.
   - `Amiatinus (A)`: quem uocauit laban tumulus testis et iacob aceruum testimonii uterque iuxta proprietatem linguae suae
+  - `VulgHetzenauer (1906)`: quem vocavit Laban Tumulum testis: et Iacob, Acervum testimonii, uterque iuxta proprietatem linguæ suæ.
+  - `VulgConte (2009)`: quem vocavit Laban Tumulum Testis: et Iacob, Acervum Testimonii, uterque iuxta proprietatem linguæ suæ.
+  - `VulgSistina (1590)`: quem vocavit Laban Tumulum testis: et Iacob, Acervum testimonii, uterque iuxta proprietatem linguae suae.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Tumulus' [Amiatinus (A)] (weight 0.97, confidence 53%) over Tumulum (Clem1598-USFX, Clem-Saints). Also normalised 9 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1058,6 +1220,9 @@
   - `Clem1598-USFX`: Dixitque Laban: Tumulus iste erit testis inter me et te hodie, et idcirco appellatum est nomen ejus Galaad, id est, Tumulus testis.
   - `Clem-Saints`: Dixitque Laban: Tumulus iste erit testis inter me et te hodie, et idcirco appellatum est nomen ejus Galaad, id est, Tumulus testis.
   - `Amiatinus (A)`: dixitque laban tumulus iste testis erit inter me et te hodie et idcirco appellatum est nomen eius galaad id est tumulus testis
+  - `VulgHetzenauer (1906)`: Dixitque Laban: Tumulus iste erit testis inter me et te hodie, et idcirco appellatum est nomen eius Galaad, id est, Tumulus testis.
+  - `VulgConte (2009)`: Dixitque Laban: Tumulus iste erit testis inter me et te hodie: et idcirco appellatum est nomen eius Galaad, id est, Tumulus Testis.
+  - `VulgSistina (1590)`: Dixitque Laban: Tumulus iste erit testis inter me et te hodie, et idcirco appellatum est nomen eius Galaad, id est, Tumulus testis.
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'testis erit' [Amiatinus (A)] (weight 0.97, confidence 53%) over erit testis (Clem1598-USFX, Clem-Saints). Also normalised 9 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1066,6 +1231,9 @@
   - `Clem1598-USFX`: Intueatur et judicet Dominus inter nos quando recesserimus a nobis,
   - `Clem-Saints`: Intueatur et judicet Dominus inter nos quando recesserimus a nobis,
   - `Amiatinus (A)`: intueatur dominus et iudicet inter nos quando recesserimus a nobis
+  - `VulgHetzenauer (1906)`: Intueatur et iudicet Dominus inter nos quando recesserimus a nobis,
+  - `VulgConte (2009)`: Intueatur et iudicet Dominus inter nos quando recesserimus a nobis,
+  - `VulgSistina (1590)`: Intueatur et iudicet Dominus inter nos quando recesserimus a nobis,
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'Dominus' [Amiatinus (A)] (weight 0.97, confidence 53%) over om. (Clem1598-USFX, Clem-Saints). [Omission in some witnesses] Adopted 'om.' [Amiatinus (A)] (weight 1.09, confidence 53%) over Dominus (Clem1598-USFX, Clem-Saints). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1074,6 +1242,9 @@
   - `Clem1598-USFX`: si afflixeris filias meas, et si introduxeris alias uxores super eas: nullus sermonis nostri testis est absque Deo, qui præsens respicit.
   - `Clem-Saints`: si afflixeris filias meas, et si introduxeris alias uxores super eas: nullus sermonis nostri testis est absque Deo, qui præsens respicit.
   - `Amiatinus (A)`: si afflixeris filias meas et si introduxeris uxores alias super eas nullus sermonis nostri testis est absque deo qui praesens respicit
+  - `VulgHetzenauer (1906)`: si afflixeris filias meas, et si introduxeris alias uxores super eas: nullus sermonis nostri testis est absque Deo, qui præsens respicit.
+  - `VulgConte (2009)`: si afflixeris filias meas, et si introduxeris alias uxores super eas: nullus sermonis nostri testis est absque Deo, qui præsens respicit.
+  - `VulgSistina (1590)`: si afflixeris filias meas, et si introduxeris alias uxores super eas: nullus sermonis nostri testis est absque Deo, qui praesens respicit.
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'uxores alias' [Amiatinus (A)] (weight 0.97, confidence 53%) over alias uxores (Clem1598-USFX, Clem-Saints). Also normalised 5 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1082,6 +1253,9 @@
   - `Clem1598-USFX`: Dixitque rursus ad Jacob: En tumulus hic, et lapis quem erexi inter me et te,
   - `Clem-Saints`: Dixitque rursus ad Jacob: En tumulus hic, et lapis quem erexi inter me et te,
   - `Amiatinus (A)`: dixitque rursus ad iacob En tumulus hic et lapis quem erexi inter me et te
+  - `VulgHetzenauer (1906)`: Dixitque rursus ad Iacob: En tumulus hic, et lapis quem erexi inter me et te,
+  - `VulgConte (2009)`: Dixitque rursus ad Iacob: En tumulus hic, et lapis quem erexi inter me et te,
+  - `VulgSistina (1590)`: Dixitque rursus ad Iacob: En tumulus hic, et lapis quem erexi inter me et te,
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 4 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 52 (Confidence: `28.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1089,6 +1263,9 @@
   - `Clem1598-USFX`: testis erit: tumulus, inquam, iste et lapis sint in testimonium, si aut ego transiero illum pergens ad te, aut tu præterieris, malum mihi cogitans.
   - `Clem-Saints`: testis erit: tumulus, inquam, iste et lapis sint in testimonium, si aut ego transiero illum pergens ad te, aut tu præterieris, malum mihi cogitans.
   - `Amiatinus (A)`: testis erit tumulus inquam iste et lapis sint in testimonio si aut ego transiero illum pergens ad te aut tu praeteriens malum mihi cogitans
+  - `VulgHetzenauer (1906)`: testis erit: tumulus, inquam, iste et lapis sint in testimonium, si aut ego transiero illum pergens ad te, aut tu præterieris, malum mihi cogitans.
+  - `VulgConte (2009)`: testis erit: tumulus, inquam, iste et lapis sint in testimonium, si aut ego transiero illum pergens ad te, aut tu præterieris, malum mihi cogitans.
+  - `VulgSistina (1590)`: testis erit: tumulus, inquam, iste et lapis sint in testimonium, si aut ego transiero illum pergens ad te, aut tu praeterieris, malum mihi cogitans.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'testimonio' [Amiatinus (A)] (weight 0.97, confidence 53%) over testimonium (Clem1598-USFX, Clem-Saints). [Lexical, morphological, or word-order variant] Adopted 'praeteriens' [Amiatinus (A)] (weight 0.97, confidence 53%) over præterieris (Clem1598-USFX, Clem-Saints). Also normalised 5 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1097,6 +1274,9 @@
   - `Clem1598-USFX`: Deus Abraham, et Deus Nachor, judicet inter nos, Deus patris eorum. Juravit ergo Jacob per timorem patris sui Isaac:
   - `Clem-Saints`: Deus Abraham, et Deus Nachor, judicet inter nos, Deus patris eorum. Juravit ergo Jacob per timorem patris sui Isaac:
   - `Amiatinus (A)`: deus abraham et deus nahor iudicet inter nos deus patris eorum iurauit iacob per timorem patris sui isaac
+  - `VulgHetzenauer (1906)`: Deus Abraham, et Deus Nachor iudicet inter nos, Deus patris eorum. Iuravit ergo Iacob per timorem patris sui Isaac:
+  - `VulgConte (2009)`: Deus Abraham, et Deus Nachor iudicet inter nos, Deus patris eorum. Iuravit ergo Iacob per timorem patris sui Isaac:
+  - `VulgSistina (1590)`: Deus Abraham, et Deus Nachor iudicet inter nos, Deus patris eorum. Iuravit ergo Iacob per timorem patris sui Isaac:
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Nahor' [Amiatinus (A)] (weight 0.97, confidence 53%) over Nachor (Clem1598-USFX, Clem-Saints). [Omission in some witnesses] Adopted 'om.' [Amiatinus (A)] (weight 1.09, confidence 53%) over ergo (Clem1598-USFX, Clem-Saints). Also normalised 10 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1105,6 +1285,9 @@
   - `Clem1598-USFX`: immolatisque victimis in monte, vocavit fratres suos ut ederent panem. Qui cum comedissent, manserunt ibi:
   - `Clem-Saints`: immolatisque victimis in monte, vocavit fratres suos ut ederent panem. Qui cum comedissent, manserunt ibi:
   - `Amiatinus (A)`: immolatisque uictimis in monte uocauit fratres suos ut ederent panem qui cum comedissent manserunt ibi
+  - `VulgHetzenauer (1906)`: immolatisque victimis in monte, vocavit fratres suos ut ederent panem. Qui cum comedissent, manserunt ibi.
+  - `VulgConte (2009)`: immolatisque victimis in monte, vocavit fratres suos ut ederent panem. Qui cum comedissent, manserunt ibi.
+  - `VulgSistina (1590)`: immolatisque victimis in monte, vocavit fratres suos ut ederent panem. Qui cum comedissent, manserunt ibi.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 7 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 55 (Confidence: `28.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1112,5 +1295,8 @@
   - `Clem1598-USFX`: Laban vero de nocte consurgens, osculatus est filios, et filias suas, et benedixit illis: reversusque est in locum suum.
   - `Clem-Saints`: Laban vero de nocte consurgens, osculatus est filios, et filias suas, et benedixit illis: reversusque est in locum suum.
   - `Amiatinus (A)`: laban uero de nocte consurgens osculatus est filios ac filias suas et benedixit illis reuersus in locum suum
+  - `VulgHetzenauer (1906)`: Laban vero de nocte consurgens, osculatus est filios, et filias suas, et benedixit illis: reversusque est in locum suum.
+  - `VulgConte (2009)`: Laban vero de nocte consurgens, osculatus est filios, et filias suas, et benedixit illis: reversusque est in locum suum.
+  - `VulgSistina (1590)`: Laban vero de nocte consurgens, osculatus est filios, et filias suas, et benedixit illis: reversusque est in locum suum.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'ac' [Amiatinus (A)] (weight 0.97, confidence 53%) over et (Clem1598-USFX, Clem-Saints). [Variation unit spanning several words] Adopted 'reversus' [Amiatinus (A)] (weight 0.97, confidence 53%) over reversusque est (Clem1598-USFX, Clem-Saints). Also normalised 7 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).

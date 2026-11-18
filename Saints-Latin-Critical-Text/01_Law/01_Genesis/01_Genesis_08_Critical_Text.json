@@ -7,7 +7,7 @@
   "usfm_code": "GEN",
   "chapter": 8,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:09:57Z",
+  "updated_at": "2026-11-18T03:16:03Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -35,6 +35,29 @@
       "license": "CC BY-SA 4.0 (Digital Latin Library transcription)"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 61674,
@@ -45,10 +68,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Recordatus autem Deus Noë, cunctorumque animantium, et omnium jumentorum, quæ erant cum eo in arca, adduxit spiritum super terram, et imminutæ sunt aquæ.",
         "Clem-Saints": "Recordatus autem Deus Noë, cunctorumque animantium, et omnium jumentorum, quæ erant cum eo in arca, adduxit spiritum super terram, et imminutæ sunt aquæ.",
-        "Amiatinus (A)": "recordatus est autem deus noe cunctorumque animantium et omnium iumentorum quae erant cum eo in arca adduxit spiritum super terram et inminutae sunt aquae"
+        "Amiatinus (A)": "recordatus est autem deus noe cunctorumque animantium et omnium iumentorum quae erant cum eo in arca adduxit spiritum super terram et inminutae sunt aquae",
+        "VulgHetzenauer (1906)": "Recordatus autem Deus Noe, cunctorumque animantium, et omnium iumentorum, quæ erant cum eo in arca, adduxit spiritum super terram, et imminutæ sunt aquæ.",
+        "VulgConte (2009)": "Recordatus autem Deus Noe, cunctorumque animantium, et omnium iumentorum, quæ erant cum eo in arca, adduxit spiritum super terram, et imminutæ sunt aquæ.",
+        "VulgSistina (1590)": "Recordatus autem Deus Noe, cunctorumque animantium, et omnium iumentorum, quae erant cum eo in arca, adduxit spiritum super terram, et imminutae sunt aquae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 1,
@@ -62,7 +93,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -230,10 +264,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et clausi sunt fontes abyssi, et cataractæ cæli: et prohibitæ sunt pluviæ de cælo.",
         "Clem-Saints": "Et clausi sunt fontes abyssi, et cataractæ cæli: et prohibitæ sunt pluviæ de cælo.",
-        "Amiatinus (A)": "et clausi sunt fontes abyssi et cataractae caeli et prohibitae sunt pluuiae de caelo"
+        "Amiatinus (A)": "et clausi sunt fontes abyssi et cataractae caeli et prohibitae sunt pluuiae de caelo",
+        "VulgHetzenauer (1906)": "Et clausi sunt fontes abyssi, et cataractæ cæli: et prohibitæ sunt pluviæ de cælo.",
+        "VulgConte (2009)": "Et clausi sunt fontes abyssi, et cataractæ cæli: et prohibitæ sunt pluviæ de cælo.",
+        "VulgSistina (1590)": "Et clausi sunt fontes abyssi, et cataractae caeli: et prohibitae sunt pluviae de caelo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -328,10 +370,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Reversæque sunt aquæ de terra euntes et redeuntes: et cœperunt minui post centum quinquaginta dies.",
         "Clem-Saints": "Reversæque sunt aquæ de terra euntes et redeuntes: et cœperunt minui post centum quinquaginta dies.",
-        "Amiatinus (A)": "reuersaeque aquae de terra euntes et redeuntes et coeperunt minui post centum quinquaginta dies"
+        "Amiatinus (A)": "reuersaeque aquae de terra euntes et redeuntes et coeperunt minui post centum quinquaginta dies",
+        "VulgHetzenauer (1906)": "Reversæque sunt aquæ de terra euntes et redeuntes: et cœperunt minui post centum quinquaginta dies.",
+        "VulgConte (2009)": "Reversæque sunt aquæ de terra euntes et redeuntes: et cœperunt minui post centum quinquaginta dies.",
+        "VulgSistina (1590)": "Reversaeque sunt aquae de terra euntes et redeuntes: et coeperunt minui post centum quinquaginta dies."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 1,
@@ -345,7 +395,10 @@
               "adopt_text": "sunt",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -458,10 +511,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Requievitque arca mense septimo, vigesimo septimo die mensis, super montes Armeniæ.",
         "Clem-Saints": "Requievitque arca mense septimo, vigesimo septimo die mensis, super montes Armeniæ.",
-        "Amiatinus (A)": "requieuitque arca mense septimo uicesima septima die mensis super montes armeniae"
+        "Amiatinus (A)": "requieuitque arca mense septimo uicesima septima die mensis super montes armeniae",
+        "VulgHetzenauer (1906)": "Requievitque arca mense septimo, vigesimo septimo die mensis super montes Armeniæ.",
+        "VulgConte (2009)": "Requievitque arca mense septimo, vigesimo septimo die mensis super montes Armeniæ.",
+        "VulgSistina (1590)": "Requievitque arca mense septimo, vigesimo septimo die mensis super montes Armeniae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 4,
@@ -475,7 +536,10 @@
               "adopt_text": "vigesimo septimo",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -577,10 +641,18 @@
       "witness_readings": {
         "Clem1598-USFX": "At vero aquæ ibant et decrescebant usque ad decimum mensem: decimo enim mense, primo die mensis, apparuerunt cacumina montium.",
         "Clem-Saints": "At vero aquæ ibant et decrescebant usque ad decimum mensem: decimo enim mense, primo die mensis, apparuerunt cacumina montium.",
-        "Amiatinus (A)": "at uero aquae ibant et decrescebant usque ad decimum mensem decimo enim mense prima die mensis apparuerunt cacumina montium"
+        "Amiatinus (A)": "at uero aquae ibant et decrescebant usque ad decimum mensem decimo enim mense prima die mensis apparuerunt cacumina montium",
+        "VulgHetzenauer (1906)": "At vero aquæ ibant et decrescebant usque ad decimum mensem: decimo enim mense, primo die mensis, apparuerunt cacumina montium.",
+        "VulgConte (2009)": "At vero aquæ ibant et decrescebant usque ad decimum mensem: decimo enim mense, primo die mensis, apparuerunt cacumina montium.",
+        "VulgSistina (1590)": "At vero aquae ibant et decrescebant usque ad decimum mensem: decimo enim mense, primo die mensis, apparuerunt cacumina montium."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 13,
@@ -594,7 +666,10 @@
               "adopt_text": "primo",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -729,10 +804,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Cumque transissent quadraginta dies, aperiens Noë fenestram arcæ, quam fecerat, dimisit corvum,",
         "Clem-Saints": "Cumque transissent quadraginta dies, aperiens Noë fenestram arcæ, quam fecerat, dimisit corvum,",
-        "Amiatinus (A)": "cumque transissent quadraginta dies aperiens noe fenestram arcae quam fecerat dimisit corbum"
+        "Amiatinus (A)": "cumque transissent quadraginta dies aperiens noe fenestram arcae quam fecerat dimisit corbum",
+        "VulgHetzenauer (1906)": "Cumque transissent quadraginta dies, aperiens Noe fenestram arcæ, quam fecerat, dimisit corvum:",
+        "VulgConte (2009)": "Cumque transissent quadraginta dies, aperiens Noe fenestram arcæ, quam fecerat, dimisit corvum:",
+        "VulgSistina (1590)": "Cumque transissent quadraginta dies, aperiens Noe fenestram arcae, quam fecerat, dimisit corvum:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -816,10 +899,18 @@
       "witness_readings": {
         "Clem1598-USFX": "qui egrediebatur, et non revertebatur, donec siccarentur aquæ super terram.",
         "Clem-Saints": "qui egrediebatur, et non revertebatur, donec siccarentur aquæ super terram.",
-        "Amiatinus (A)": "qui egrediebatur et non reuertebatur donec siccarentur aquae super terram"
+        "Amiatinus (A)": "qui egrediebatur et non reuertebatur donec siccarentur aquae super terram",
+        "VulgHetzenauer (1906)": "qui egrediebatur, et non revertebatur, donec siccarentur aquæ super terram.",
+        "VulgConte (2009)": "qui egrediebatur, et non revertebatur, donec siccarentur aquæ super terram.",
+        "VulgSistina (1590)": "qui egrediebatur, et non revertebatur, donec siccarentur aquae super terram."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -881,10 +972,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Emisit quoque columbam post eum, ut videret si jam cessassent aquæ super faciem terræ.",
         "Clem-Saints": "Emisit quoque columbam post eum, ut videret si jam cessassent aquæ super faciem terræ.",
-        "Amiatinus (A)": "emisit quoque columbam post eum ut uideret si iam cessassent aquae super faciem terrae"
+        "Amiatinus (A)": "emisit quoque columbam post eum ut uideret si iam cessassent aquae super faciem terrae",
+        "VulgHetzenauer (1906)": "Emisit quoque columbam post eum, ut videret si iam cessassent aquæ super faciem terræ.",
+        "VulgConte (2009)": "Emisit quoque columbam post eum, ut videret si iam cessassent aquæ super faciem terræ.",
+        "VulgSistina (1590)": "Emisit quoque columbam post eum, ut videret si iam cessassent aquae super faciem terrae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -968,11 +1067,49 @@
       "witness_readings": {
         "Clem1598-USFX": "Quæ cum non invenisset ubi requiesceret pes ejus, reversa est ad eum in arcam: aquæ enim erant super universam terram: extenditque manum, et apprehensam intulit in arcam.",
         "Clem-Saints": "Quæ cum non invenisset ubi requiesceret pes ejus, reversa est ad eum in arcam: aquæ enim erant super universam terram: extenditque manum, et apprehensam intulit in arcam.",
-        "Amiatinus (A)": "quae cum non inuenisset ubi requiesceret pes eius reuersa est ad eum in arcam aquae enim erant super uniuersam terram extenditque manum et adpraehensam intulit in arcam"
+        "Amiatinus (A)": "quae cum non inuenisset ubi requiesceret pes eius reuersa est ad eum in arcam aquae enim erant super uniuersam terram extenditque manum et adpraehensam intulit in arcam",
+        "VulgHetzenauer (1906)": "Quæ cum non invenisset ubi requiesceret pes eius, reversa est ad eum in arcam: aquæ enim erant super universam terram: extenditque manum, et apprehensam intulit in arcam.",
+        "VulgConte (2009)": "Quæ cum non invenisset ubi requiesceret pes eius, reversa est ad eum in arcam: aquæ enim erant super universam terram: extenditque manum, et apprehensam intulit in arcam.",
+        "VulgSistina (1590)": "Quae cum non invenisset ubi requiesceret pes eius, reversa est ad eum in arcam: aquae enim erant super universam terram: extenditque manum suam, et apprehensam intulit in arcam."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "suam,",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 22,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -1110,10 +1247,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Expectatis autem ultra septem diebus aliis, rursum dimisit columbam ex arca.",
         "Clem-Saints": "Expectatis autem ultra septem diebus aliis, rursum dimisit columbam ex arca.",
-        "Amiatinus (A)": "expectatis autem ultra septem diebus aliis rursum dimisit columbam ex arca"
+        "Amiatinus (A)": "expectatis autem ultra septem diebus aliis rursum dimisit columbam ex arca",
+        "VulgHetzenauer (1906)": "Expectatis autem ultra septem diebus aliis, rursum dimisit columbam ex arca.",
+        "VulgConte (2009)": "Expectatis autem ultra septem diebus aliis, rursum dimisit columbam ex arca.",
+        "VulgSistina (1590)": "Expectatis autem ultra septem diebus aliis, rursum dimisit columbam ex arca."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1164,10 +1309,18 @@
       "witness_readings": {
         "Clem1598-USFX": "At illa venit ad eum ad vesperam, portans ramum olivæ virentibus foliis in ore suo: intellexit ergo Noë quod cessassent aquæ super terram.",
         "Clem-Saints": "At illa venit ad eum ad vesperam, portans ramum olivæ virentibus foliis in ore suo: intellexit ergo Noë quod cessassent aquæ super terram.",
-        "Amiatinus (A)": "at illa uenit ad eum ad uesperam portans ramum oliuae uirentibus foliis in ore suo intellexit igitur noe quod cessassent aquae super terram"
+        "Amiatinus (A)": "at illa uenit ad eum ad uesperam portans ramum oliuae uirentibus foliis in ore suo intellexit igitur noe quod cessassent aquae super terram",
+        "VulgHetzenauer (1906)": "At illa venit ad eum ad vesperam, portans ramum olivæ virentibus foliis in ore suo. intellexit ergo Noe quod cessassent aquæ super terram.",
+        "VulgConte (2009)": "At illa venit ad eum ad vesperam, portans ramum olivæ virentibus foliis in ore suo. Intellexit ergo Noe quod cessassent aquæ super terram.",
+        "VulgSistina (1590)": "At illa venit ad eum ad vesperam, portans ramum olivae virentibus foliis in ore suo. intellexit ergo Noe quod cessassent aquae super terram."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 16,
@@ -1181,7 +1334,10 @@
               "adopt_text": "ergo",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1338,10 +1494,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Expectavitque nihilominus septem alios dies: et emisit columbam, quæ non est reversa ultra ad eum.",
         "Clem-Saints": "Expectavitque nihilominus septem alios dies: et emisit columbam, quæ non est reversa ultra ad eum.",
-        "Amiatinus (A)": "expectauitque nihilominus septem alios dies et emisit columbam quae non est reuersa ultra ad eum"
+        "Amiatinus (A)": "expectauitque nihilominus septem alios dies et emisit columbam quae non est reuersa ultra ad eum",
+        "VulgHetzenauer (1906)": "Expectavitque nihilominus septem alios dies: et emisit columbam, quæ non est reversa ultra ad eum.",
+        "VulgConte (2009)": "Expectavitque nihilominus septem alios dies: et emisit columbam, quæ non est reversa ultra ad eum.",
+        "VulgSistina (1590)": "Expectavitque nihilominus septem alios dies: et emisit columbam, quae non est reversa ultra ad eum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1425,10 +1589,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Igitur sexcentesimo primo anno, primo mense, prima die mensis, imminutæ sunt aquæ super terram: et aperiens Noë tectum arcæ, aspexit, viditque quod exsiccata esset superficies terræ.",
         "Clem-Saints": "Igitur sexcentesimo primo anno, primo mense, prima die mensis, imminutæ sunt aquæ super terram: et aperiens Noë tectum arcæ, aspexit, viditque quod exsiccata esset superficies terræ.",
-        "Amiatinus (A)": "igitur sescentesimo primo anno primo mense prima die mensis inminutae sunt aquae super terram et aperiens noe tectum arcae aspexit uiditque quod exsiccata esset superficies terrae"
+        "Amiatinus (A)": "igitur sescentesimo primo anno primo mense prima die mensis inminutae sunt aquae super terram et aperiens noe tectum arcae aspexit uiditque quod exsiccata esset superficies terrae",
+        "VulgHetzenauer (1906)": "Igitur sexcentesimo primo anno, primo mense, prima die mensis imminutæ sunt aquæ super terram: et aperiens Noe tectum arcæ, aspexit, viditque quod exiccata esset superficies terræ.",
+        "VulgConte (2009)": "Igitur sexcentesimo primo anno, primo mense, prima die mensis imminutæ sunt aquæ super terram: et aperiens Noe tectum arcæ, aspexit, viditque quod exiccata esset superficies terræ.",
+        "VulgSistina (1590)": "Igitur sexcentesimo primo anno, primo mense, prima die mensis imminutae sunt aquae super terram: et aperiens Noe tectum arcae, aspexit, viditque quod exiccata esset superficies terrae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1573,6 +1745,21 @@
             "Amiatinus (A)"
           ],
           "reason": "Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "exsiccata / exiccata",
+            "exsiccata / exiccata",
+            "exsiccata / exiccata"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
         }
       ],
       "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 13 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type); Punctuation / spacing difference only).",
@@ -1589,10 +1776,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Mense secundo, septimo et vigesimo die mensis arefacta est terra.",
         "Clem-Saints": "Mense secundo, septimo et vigesimo die mensis arefacta est terra.",
-        "Amiatinus (A)": "mense secundo septima et uicesima die mensis arefacta est terra"
+        "Amiatinus (A)": "mense secundo septima et uicesima die mensis arefacta est terra",
+        "VulgHetzenauer (1906)": "Mense secundo, septimo et vigesimo die mensis arefacta est terra.",
+        "VulgConte (2009)": "Mense secundo, septimo et vigesimo die mensis arefacta est terra.",
+        "VulgSistina (1590)": "Mense secundo, septimo et vigesimo die mensis arefacta est terra."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 2,
@@ -1606,7 +1801,10 @@
               "adopt_text": "septimo et vigesimo",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1697,10 +1895,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Locutus est autem Deus ad Noë, dicens:",
         "Clem-Saints": "Locutus est autem Deus ad Noë, dicens:",
-        "Amiatinus (A)": "Locutus est autem deus ad noe dicens"
+        "Amiatinus (A)": "Locutus est autem deus ad noe dicens",
+        "VulgHetzenauer (1906)": "Locutus est autem Deus ad Noe, dicens:",
+        "VulgConte (2009)": "Locutus est autem Deus ad Noe, dicens:",
+        "VulgSistina (1590)": "Locutus est autem Deus ad Noe, dicens:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1751,10 +1957,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Egredere de arca, tu et uxor tua, filii tui et uxores filiorum tuorum tecum.",
         "Clem-Saints": "Egredere de arca, tu et uxor tua, filii tui et uxores filiorum tuorum tecum.",
-        "Amiatinus (A)": "egredere de arca tu et uxor tua filii tui et uxores filiorum tuorum tecum"
+        "Amiatinus (A)": "egredere de arca tu et uxor tua filii tui et uxores filiorum tuorum tecum",
+        "VulgHetzenauer (1906)": "Egredere de arca, tu et uxor tua, filii tui et uxores filiorum tuorum tecum.",
+        "VulgConte (2009)": "Egredere de arca, tu et uxor tua, filii tui et uxores filiorum tuorum tecum.",
+        "VulgSistina (1590)": "Egredere de arca, tu et uxor tua, filii tui et uxores filiorum tuorum tecum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1816,10 +2030,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Cuncta animantia, quæ sunt apud te, ex omni carne, tam in volatilibus quam in bestiis et universis reptilibus, quæ reptant super terram, educ tecum, et ingredimini super terram: crescite et multiplicamini super eam.",
         "Clem-Saints": "Cuncta animantia, quæ sunt apud te, ex omni carne, tam in volatilibus quam in bestiis et universis reptilibus, quæ reptant super terram, educ tecum, et ingredimini super terram: crescite et multiplicamini super eam.",
-        "Amiatinus (A)": "cuncta animantia quae sunt aput te ex omni carne tam in uolatilibus quam in bestiis et in uniuersis reptilibus quae reptant super terram educ tecum et ingredimini super terram crescite et multiplicamini super eam"
+        "Amiatinus (A)": "cuncta animantia quae sunt aput te ex omni carne tam in uolatilibus quam in bestiis et in uniuersis reptilibus quae reptant super terram educ tecum et ingredimini super terram crescite et multiplicamini super eam",
+        "VulgHetzenauer (1906)": "Cuncta animantia, quæ sunt apud te, ex omni carne, tam in volatilibus quam in bestiis et universis reptilibus, quæ reptant super terram, educ tecum, et ingredimini super terram: crescite et multiplicamini super eam.",
+        "VulgConte (2009)": "Cuncta animantia, quæ sunt apud te, ex omni carne, tam in volatilibus quam in bestiis et universis reptilibus, quæ reptant super terram, educ tecum, et ingredimini super terram: crescite et multiplicamini super eam.",
+        "VulgSistina (1590)": "Cuncta animantia, quae sunt apud te, ex omni carne, tam in volatilibus quam in bestiis et universis reptilibus, quae reptant super terram, educ tecum, et ingredimini super terram: crescite et multiplicamini super eam."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 16,
@@ -1833,7 +2055,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2045,10 +2270,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Egressus est ergo Noë, et filii ejus: uxor illius, et uxores filiorum ejus cum eo.",
         "Clem-Saints": "Egressus est ergo Noë, et filii ejus: uxor illius, et uxores filiorum ejus cum eo.",
-        "Amiatinus (A)": "egressus est ergo noe et filii eius uxor illius et uxores filiorum eius cum eo"
+        "Amiatinus (A)": "egressus est ergo noe et filii eius uxor illius et uxores filiorum eius cum eo",
+        "VulgHetzenauer (1906)": "Egressus est ergo Noe, et filii eius: uxor illius, et uxores filiorum eius cum eo.",
+        "VulgConte (2009)": "Egressus est ergo Noe, et filii eius: uxor illius, et uxores filiorum eius cum eo.",
+        "VulgSistina (1590)": "Egressus est ergo Noe, et filii eius: uxor illius, et uxores filiorum eius cum eo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2132,10 +2365,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Sed et omnia animantia, jumenta, et reptilia quæ reptant super terram, secundum genus suum, egressa sunt de arca.",
         "Clem-Saints": "Sed et omnia animantia, jumenta, et reptilia quæ reptant super terram, secundum genus suum, egressa sunt de arca.",
-        "Amiatinus (A)": "sed et omnia animantia iumenta et reptilia quae repunt super terram secundum genus suum arcam egressa sunt"
+        "Amiatinus (A)": "sed et omnia animantia iumenta et reptilia quae repunt super terram secundum genus suum arcam egressa sunt",
+        "VulgHetzenauer (1906)": "Sed et omnia animantia, iumenta, et reptilia quæ reptant super terram secundum genus suum, egressa sunt de arca.",
+        "VulgConte (2009)": "Sed et omnia animantia, iumenta, et reptilia quæ reptant super terram secundum genus suum, egressa sunt de arca.",
+        "VulgSistina (1590)": "Sed et omnia animantia, iumenta, et reptilia quae reptant super terram secundum genus suum, egressa sunt de arca."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 8,
@@ -2149,7 +2390,10 @@
               "adopt_text": "reptant",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2193,7 +2437,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2237,7 +2484,10 @@
               "adopt_text": "de arca",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2361,10 +2611,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Ædificavit autem Noë altare Domino: et tollens de cunctis pecoribus et volucribus mundis, obtulit holocausta super altare.",
         "Clem-Saints": "Ædificavit autem Noë altare Domino: et tollens de cunctis pecoribus et volucribus mundis, obtulit holocausta super altare.",
-        "Amiatinus (A)": "aedificauit autem noe altare domino et tollens de cunctis pecoribus et uolucribus mundis obtulit holocausta super altare"
+        "Amiatinus (A)": "aedificauit autem noe altare domino et tollens de cunctis pecoribus et uolucribus mundis obtulit holocausta super altare",
+        "VulgHetzenauer (1906)": "Ædificavit autem Noe altare Domino: et tollens de cunctis pecoribus et volucribus mundis, obtulit holocausta super altare.",
+        "VulgConte (2009)": "Ædificavit autem Noe altare Domino: et tollens de cunctis pecoribus et volucribus mundis, obtulit holocausta super altare.",
+        "VulgSistina (1590)": "Aedificavit autem Noe altare Domino: et tollens de cunctis pecoribus et volucribus mundis, obtulit holocausta super altare."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2448,10 +2706,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Odoratusque est Dominus odorem suavitatis, et ait: Nequaquam ultra maledicam terræ propter homines: sensus enim et cogitatio humani cordis in malum prona sunt ab adolescentia sua: non igitur ultra percutiam omnem animam viventem sicut feci.",
         "Clem-Saints": "Odoratusque est Dominus odorem suavitatis, et ait: Nequaquam ultra maledicam terræ propter homines: sensus enim et cogitatio humani cordis in malum prona sunt ab adolescentia sua: non igitur ultra percutiam omnem animam viventem sicut feci.",
-        "Amiatinus (A)": "odoratusque est dominus odorem suauitatis et ait ad eum nequaquam ultra maledicam terrae propter homines sensus enim et cogitatio humani cordis in malum prona sunt ab adulescentia sua non igitur ultra percutiam omnem animantem sicut feci"
+        "Amiatinus (A)": "odoratusque est dominus odorem suauitatis et ait ad eum nequaquam ultra maledicam terrae propter homines sensus enim et cogitatio humani cordis in malum prona sunt ab adulescentia sua non igitur ultra percutiam omnem animantem sicut feci",
+        "VulgHetzenauer (1906)": "Odoratusque est Dominus odorem suavitatis, et ait: Nequaquam ultra maledicam terræ propter homines: sensus enim et cogitatio humani cordis in malum prona sunt ab adolescentia sua: non igitur ultra percutiam omnem animam viventem sicut feci.",
+        "VulgConte (2009)": "Odoratusque est Dominus odorem suavitatis, et ait: Nequaquam ultra maledicam terræ propter homines: sensus enim et cogitatio humani cordis in malum prona sunt ab adolescentia sua: non igitur ultra percutiam omnem animam viventem sicut feci.",
+        "VulgSistina (1590)": "Odoratusque est Dominus odorem suavitatis, et ait: Nequaquam ultra maledicam terrae propter homines: sensus enim et cogitatio humani cordis in malum prona sunt ab adolescentia sua: non igitur ultra percutiam omnem animam viventem sicut feci."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 7,
@@ -2465,7 +2731,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2509,7 +2778,10 @@
               "adopt_text": "animam viventem",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2677,10 +2949,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Cunctis diebus terræ, sementis et messis, frigus et æstus, æstas et hiems, nox et dies non requiescent.",
         "Clem-Saints": "Cunctis diebus terræ, sementis et messis, frigus et æstus, æstas et hiems, nox et dies non requiescent.",
-        "Amiatinus (A)": "cunctis diebus terrae sementis et messis frigus et aestus aestas et hiemps nox et dies non requiescent"
+        "Amiatinus (A)": "cunctis diebus terrae sementis et messis frigus et aestus aestas et hiemps nox et dies non requiescent",
+        "VulgHetzenauer (1906)": "Cunctis diebus terræ, sementis et messis, frigus et æstus, æstas et hiems, nox et dies non requiescent.",
+        "VulgConte (2009)": "Cunctis diebus terræ, sementis et messis, frigus et æstus, æstas et hiems, nox et dies non requiescent.",
+        "VulgSistina (1590)": "Cunctis diebus terrae, sementis et messis, frigus et aestus, aestas et hiems, nox et dies non requiescent."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {

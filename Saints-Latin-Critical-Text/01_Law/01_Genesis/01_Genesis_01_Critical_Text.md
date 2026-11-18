@@ -1,6 +1,6 @@
 # Genesis 01 — Saints Latin Critical Text
 
-**Division:** `01_Law` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T15:09:56Z`
+**Division:** `01_Law` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:16:02Z`
 
 **Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
@@ -13,9 +13,23 @@
 ### Admitted Collation Witnesses (Open-Source Tiers 1–4)
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
-| **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Vulgate |
+| **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **Amiatinus (A)** | Codex Amiatinus — Digital Latin Library TEI transcription (Genesis only) | Tier 2 | `0.97` | CC BY-SA 4.0 (Digital Latin Library transcription) | Early Hieronymian Vulgate (Pre-Sixto-Clementine) |
+
+### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
+
+| Siglum | Witness Title | Tier | License | Text-Type |
+| :--- | :--- | :---: | :--- | :--- |
+| **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
+| **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
+| **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
+
+### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
+| Source | Status | Reason Excluded from Open Critical Text |
+| :--- | :---: | :--- |
+| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
 
 ---
 
@@ -64,6 +78,7 @@
 - *Disregarded Surface Variant:* kept `terram.` over `terram` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 1:2
+- **Apparatus:** `Dei` Amiatinus (A) Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **Domini** VulgSistina (1590)
 - *Disregarded Surface Variant:* kept `Terra` over `terra` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 - *Disregarded Surface Variant:* kept `vacua,` over `uacua` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 - *Disregarded Surface Variant:* kept `tenebræ` over `tenebrae` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -80,7 +95,7 @@
 - *Disregarded Surface Variant:* kept `lux.` over `lux` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 1:4
-- **Apparatus:** `ac tenebras` Amiatinus (A) **]** **a tenebris** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `ac tenebras` Amiatinus (A) **]** **a tenebris** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Et` over `et` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -129,7 +144,7 @@
 - *Disregarded Surface Variant:* kept `secundus.` over `secundus` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 1:9
-- **Apparatus:** `Factumque` Amiatinus (A) **]** **Et factum** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `Factumque` Amiatinus (A) **]** **Et factum** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Dixit` over `dixit` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -171,7 +186,7 @@
 - *Disregarded Surface Variant:* kept `ita.` over `ita` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 1:12
-- **Apparatus:** `adferentem` Amiatinus (A) **]** **facientem** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `adferentem` Amiatinus (A) **]** **facientem** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Et` over `et` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -186,7 +201,7 @@
 - *Disregarded Surface Variant:* kept `bonum.` over `bonum` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 1:13
-- **Apparatus:** `Factumque` Amiatinus (A) **]** **Et factum** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `Factumque` Amiatinus (A) **]** **Et factum** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `vespere` over `uespere` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -194,7 +209,7 @@
 - *Disregarded Surface Variant:* kept `tertius.` over `tertius` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 1:14
-- **Apparatus:** `ut` Amiatinus (A) **]** **et** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `ut` Amiatinus (A) **]** **et** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Dixit` over `dixit` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -214,7 +229,7 @@
 - *Disregarded Surface Variant:* kept `ita.` over `ita` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 1:16
-- **Apparatus:** `magna luminaria` Amiatinus (A) **]** **luminaria magna** Clem1598-USFX Clem-Saints *(word-order transposition)*
+- **Apparatus:** `magna luminaria` Amiatinus (A) **]** **luminaria magna** Clem1598-USFX Clem-Saints ; **magna:** VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(word-order transposition)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Fecitque` over `fecitque` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -258,10 +273,10 @@
 - *Disregarded Surface Variant:* kept `cæli.` over `caeli` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 
 ### Genesis 1:21
-- **Apparatus:** `coeta` Amiatinus (A) **]** **cete** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `coeta` Amiatinus (A) **]** **cete** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
-- **Apparatus:** `mutabilem` Amiatinus (A) **]** **motabilem** Clem1598-USFX Clem-Saints *(lexical substitution)*
+- **Apparatus:** `mutabilem` Amiatinus (A) **]** **motabilem** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Creavitque` over `creauitque` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -335,6 +350,7 @@
 - *Disregarded Surface Variant:* kept `terra.` over `terra` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 1:27
+- **Apparatus:** `om.` Amiatinus (A) Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **et similitudinem** VulgSistina (1590)
 - *Disregarded Surface Variant:* kept `Et` over `et` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 - *Disregarded Surface Variant:* kept `creavit` over `creauit` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
 - *Disregarded Surface Variant:* kept `Deus` over `deus` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -364,7 +380,7 @@
 - *Disregarded Surface Variant:* kept `terram.` over `terram` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 1:29
-- **Apparatus:** `semet` Amiatinus (A) **]** **semetipsis** Clem1598-USFX Clem-Saints *(inflection or spelling (same stem))*
+- **Apparatus:** `semet` Amiatinus (A) **]** **semetipsis** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Dixitque` over `dixitque` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -392,7 +408,7 @@
 - *Disregarded Surface Variant:* kept `ita.` over `ita` (Amiatinus (A)) — *Punctuation / spacing difference only*
 
 ### Genesis 1:31
-- **Apparatus:** `fecit` Amiatinus (A) **]** **fecerat** Clem1598-USFX Clem-Saints *(inflection or spelling (same stem))*
+- **Apparatus:** `fecit` Amiatinus (A) **]** **fecerat** Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early Vulgate manuscript (Amiatinus); other reading(s): Clementine Vulgate.
   - *external: two-stream policy:* Policy decision: one early Vulgate manuscript (Amiatinus) against the Clementine edition, with no third Hieronymian witness. Amiatinus, the oldest complete Vulgate, is followed; check against a critical Vulgate.
 - *Disregarded Surface Variant:* kept `Viditque` over `uiditque` (Amiatinus (A)) — *Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)*
@@ -414,6 +430,9 @@
   - `Clem1598-USFX`: In principio creavit Deus cælum et terram.
   - `Clem-Saints`: In principio creavit Deus cælum et terram.
   - `Amiatinus (A)`: In principio creauit deus caelum et terram
+  - `VulgHetzenauer (1906)`: In principio creavit Deus cælum, et terram.
+  - `VulgConte (2009)`: In principio creavit Deus cælum, et terram.
+  - `VulgSistina (1590)`: In principio creavit Deus caelum, et terram.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 4 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -421,6 +440,9 @@
   - `Clem1598-USFX`: Terra autem erat inanis et vacua, et tenebræ erant super faciem abyssi: et spiritus Dei ferebatur super aquas.
   - `Clem-Saints`: Terra autem erat inanis et vacua, et tenebræ erant super faciem abyssi: et spiritus Dei ferebatur super aquas.
   - `Amiatinus (A)`: terra autem erat inanis et uacua et tenebrae erant super faciem abyssi et spiritus dei ferebatur super aquas
+  - `VulgHetzenauer (1906)`: Terra autem erat inanis et vacua, et tenebræ erant super faciem abyssi: et Spiritus Dei ferebatur super aquas.
+  - `VulgConte (2009)`: Terra autem erat inanis et vacua, et tenebræ erant super faciem abyssi: et Spiritus Dei ferebatur super aquas.
+  - `VulgSistina (1590)`: Terra autem erat inanis et vacua, et tenebrae erant super faciem abyssi: et Spiritus Domini ferebatur super aquas.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 6 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -428,6 +450,9 @@
   - `Clem1598-USFX`: Dixitque Deus: Fiat lux. Et facta est lux.
   - `Clem-Saints`: Dixitque Deus: Fiat lux. Et facta est lux.
   - `Amiatinus (A)`: dixitque deus fiat lux et facta est lux
+  - `VulgHetzenauer (1906)`: Dixitque Deus: Fiat lux. Et facta est lux.
+  - `VulgConte (2009)`: Dixitque Deus: Fiat lux. Et facta est lux.
+  - `VulgSistina (1590)`: Dixitque Deus: Fiat lux. Et facta est lux.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 6 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 4 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -435,6 +460,9 @@
   - `Clem1598-USFX`: Et vidit Deus lucem quod esset bona: et divisit lucem a tenebris.
   - `Clem-Saints`: Et vidit Deus lucem quod esset bona: et divisit lucem a tenebris.
   - `Amiatinus (A)`: et uidit deus lucem quod esset bona et diuisit lucem ac tenebras
+  - `VulgHetzenauer (1906)`: Et vidit Deus lucem quod esset bona: et divisit lucem a tenebris.
+  - `VulgConte (2009)`: Et vidit Deus lucem quod esset bona: et divisit lucem a tenebris.
+  - `VulgSistina (1590)`: Et vidit Deus lucem quod esset bona: et divisit lucem a tenebris.
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'ac tenebras' [Amiatinus (A)] (weight 0.97, confidence 53%) over a tenebris (Clem1598-USFX, Clem-Saints). Also normalised 5 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -443,6 +471,9 @@
   - `Clem1598-USFX`: Appellavitque lucem Diem, et tenebras Noctem: factumque est vespere et mane, dies unus.
   - `Clem-Saints`: Appellavitque lucem Diem, et tenebras Noctem: factumque est vespere et mane, dies unus.
   - `Amiatinus (A)`: appellauitque lucem diem et tenebras noctem factumque est uespere et mane dies unus
+  - `VulgHetzenauer (1906)`: Appellavitque lucem Diem, et tenebras Noctem: factumque est vespere et mane, dies unus.
+  - `VulgConte (2009)`: Appellavitque lucem Diem, et tenebras Noctem: factumque est vespere et mane, dies unus.
+  - `VulgSistina (1590)`: Appellavitque lucem Diem, et tenebras Noctem: factumque est vespere et mane, dies unus.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 6 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -450,6 +481,9 @@
   - `Clem1598-USFX`: Dixit quoque Deus: Fiat firmamentum in medio aquarum: et dividat aquas ab aquis.
   - `Clem-Saints`: Dixit quoque Deus: Fiat firmamentum in medio aquarum: et dividat aquas ab aquis.
   - `Amiatinus (A)`: dixit quoque deus fiat firmamentum in medio aquarum et diuidat aquas ab aquis
+  - `VulgHetzenauer (1906)`: Dixit quoque Deus: Fiat firmamentum in medio aquarum: et dividat aquas ab aquis.
+  - `VulgConte (2009)`: Dixit quoque Deus: Fiat firmamentum in medio aquarum: et dividat aquas ab aquis.
+  - `VulgSistina (1590)`: Dixit quoque Deus: Fiat firmamentum in medio aquarum: et dividat aquas ab aquis.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 6 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -457,6 +491,9 @@
   - `Clem1598-USFX`: Et fecit Deus firmamentum, divisitque aquas, quæ erant sub firmamento, ab his, quæ erant super firmamentum. Et factum est ita.
   - `Clem-Saints`: Et fecit Deus firmamentum, divisitque aquas, quæ erant sub firmamento, ab his, quæ erant super firmamentum. Et factum est ita.
   - `Amiatinus (A)`: et fecit deus firmamentum diuisitque aquas quae erant sub firmamento ab his quae erant super firmamentum et factum est ita
+  - `VulgHetzenauer (1906)`: Et fecit Deus firmamentum, divisitque aquas, quæ erant sub firmamento, ab his, quæ erant super firmamentum. Et factum est ita.
+  - `VulgConte (2009)`: Et fecit Deus firmamentum, divisitque aquas, quæ erant sub firmamento, ab his, quæ erant super firmamentum. Et factum est ita.
+  - `VulgSistina (1590)`: Et fecit Deus firmamentum, divisitque aquas, quae erant sub firmamento, ab his, quae erant super firmamentum. Et factum est ita.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 12 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -464,6 +501,9 @@
   - `Clem1598-USFX`: Vocavitque Deus firmamentum, Cælum: et factum est vespere et mane, dies secundus.
   - `Clem-Saints`: Vocavitque Deus firmamentum, Cælum: et factum est vespere et mane, dies secundus.
   - `Amiatinus (A)`: uocauitque deus firmamentum caelum et factum est uespere et mane dies secundus
+  - `VulgHetzenauer (1906)`: Vocavitque Deus firmamentum, Cælum: et factum est vespere et mane, dies secundus.
+  - `VulgConte (2009)`: Vocavitque Deus firmamentum, Cælum: et factum est vespere et mane, dies secundus.
+  - `VulgSistina (1590)`: Vocavitque Deus firmamentum, Caelum: et factum est vespere et mane, dies secundus.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 7 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 9 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -471,6 +511,9 @@
   - `Clem1598-USFX`: Dixit vero Deus: Congregentur aquæ, quæ sub cælo sunt, in locum unum: et appareat arida. Et factum est ita.
   - `Clem-Saints`: Dixit vero Deus: Congregentur aquæ, quæ sub cælo sunt, in locum unum: et appareat arida. Et factum est ita.
   - `Amiatinus (A)`: dixit uero deus congregentur aquae quae sub caelo sunt in locum unum et appareat arida factumque est ita
+  - `VulgHetzenauer (1906)`: Dixit vero Deus: Congregentur aquæ, quæ sub cælo sunt, in locum unum: et appareat arida. Et factum est ita.
+  - `VulgConte (2009)`: Dixit vero Deus: Congregentur aquæ, quæ sub cælo sunt, in locum unum: et appareat arida. Et factum est ita.
+  - `VulgSistina (1590)`: Dixit vero Deus: Congregentur aquae, quae sub caelo sunt, in locum unum: et appareat arida. Et factum est ita.
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Factumque' [Amiatinus (A)] (weight 0.97, confidence 53%) over Et factum (Clem1598-USFX, Clem-Saints). Also normalised 11 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -479,6 +522,9 @@
   - `Clem1598-USFX`: Et vocavit Deus aridam Terram, congregationesque aquarum appellavit Maria. Et vidit Deus quod esset bonum.
   - `Clem-Saints`: Et vocavit Deus aridam Terram, congregationesque aquarum appellavit Maria. Et vidit Deus quod esset bonum.
   - `Amiatinus (A)`: et uocauit deus aridam terram congregationesque aquarum appellauit maria et uidit deus quod esset bonum
+  - `VulgHetzenauer (1906)`: Et vocavit Deus aridam, Terram, congregationesque aquarum appellavit Maria. Et vidit Deus quod esset bonum.
+  - `VulgConte (2009)`: Et vocavit Deus aridam, Terram, congregationesque aquarum appellavit Maria. Et vidit Deus quod esset bonum.
+  - `VulgSistina (1590)`: Et vocavit Deus aridam, Terram, congregationesque aquarum appellavit Maria. Et vidit Deus quod esset bonum.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 10 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -486,6 +532,9 @@
   - `Clem1598-USFX`: Et ait: Germinet terra herbam virentem, et facientem semen, et lignum pomiferum faciens fructum juxta genus suum, cujus semen in semetipso sit super terram. Et factum est ita.
   - `Clem-Saints`: Et ait: Germinet terra herbam virentem, et facientem semen, et lignum pomiferum faciens fructum juxta genus suum, cujus semen in semetipso sit super terram. Et factum est ita.
   - `Amiatinus (A)`: et ait germinet terra herbam uirentem et facientem semen et lignum pomiferum faciens fructum iuxta genus suum cuius semen in semet ipso sit super terram et factum est ita
+  - `VulgHetzenauer (1906)`: Et ait: Germinet terra herbam virentem, et facientem semen, et lignum pomiferum faciens fructum iuxta genus suum, cuius semen in semetipso sit super terram. Et factum est ita.
+  - `VulgConte (2009)`: Et ait: Germinet terra herbam virentem, et facientem semen, et lignum pomiferum faciens fructum iuxta genus suum, cuius semen in semetipso sit super terram. Et factum est ita.
+  - `VulgSistina (1590)`: Et ait: Germinet terra herbam virentem, et facientem semen, et lignum pomiferum faciens fructum iuxta genus suum, cuius semen in semetipso sit super terram. Et factum est ita.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 12 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only; Word division differs (same letters written as one word or two)).
 
 ### Verse 12 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -493,6 +542,9 @@
   - `Clem1598-USFX`: Et protulit terra herbam virentem, et facientem semen juxta genus suum, lignumque faciens fructum, et habens unumquodque sementem secundum speciem suam. Et vidit Deus quod esset bonum.
   - `Clem-Saints`: Et protulit terra herbam virentem, et facientem semen juxta genus suum, lignumque faciens fructum, et habens unumquodque sementem secundum speciem suam. Et vidit Deus quod esset bonum.
   - `Amiatinus (A)`: et protulit terra herbam uirentem et adferentem semen iuxta genus suum lignumque faciens fructum et habens unumquodque sementem secundum speciem suam et uidit deus quod esset bonum
+  - `VulgHetzenauer (1906)`: Et protulit terra herbam virentem, et facientem semen iuxta genus suum, lignumque faciens fructum, et habens unumquodque sementem secundum speciem suam. Et vidit Deus quod esset bonum.
+  - `VulgConte (2009)`: Et protulit terra herbam virentem, et facientem semen iuxta genus suum, lignumque faciens fructum, et habens unumquodque sementem secundum speciem suam. Et vidit Deus quod esset bonum.
+  - `VulgSistina (1590)`: Et protulit terra herbam virentem, et facientem semen iuxta genus suum, lignumque faciens fructum, et habens unumquodque sementem secundum speciem suam. Et vidit Deus quod esset bonum.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'adferentem' [Amiatinus (A)] (weight 0.97, confidence 53%) over facientem (Clem1598-USFX, Clem-Saints). Also normalised 10 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -501,6 +553,9 @@
   - `Clem1598-USFX`: Et factum est vespere et mane, dies tertius.
   - `Clem-Saints`: Et factum est vespere et mane, dies tertius.
   - `Amiatinus (A)`: factumque est uespere et mane dies tertius
+  - `VulgHetzenauer (1906)`: Et factum est vespere et mane, dies tertius.
+  - `VulgConte (2009)`: Et factum est vespere et mane, dies tertius.
+  - `VulgSistina (1590)`: Et factum est vespere et mane, dies tertius.
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Factumque' [Amiatinus (A)] (weight 0.97, confidence 53%) over Et factum (Clem1598-USFX, Clem-Saints). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -509,6 +564,9 @@
   - `Clem1598-USFX`: Dixit autem Deus: Fiant luminaria in firmamento cæli, et dividant diem ac noctem, et sint in signa et tempora, et dies et annos:
   - `Clem-Saints`: Dixit autem Deus: Fiant luminaria in firmamento cæli, et dividant diem ac noctem, et sint in signa et tempora, et dies et annos:
   - `Amiatinus (A)`: dixit autem deus fiant luminaria in firmamento caeli ut diuidant diem ac noctem et sint in signa et tempora et dies et annos
+  - `VulgHetzenauer (1906)`: Dixit autem Deus: Fiant luminaria in firmamento cæli, et dividant diem ac noctem, et sint in signa et tempora, et dies et annos:
+  - `VulgConte (2009)`: Dixit autem Deus: Fiant luminaria in firmamento cæli, et dividant diem ac noctem, et sint in signa et tempora, et dies et annos:
+  - `VulgSistina (1590)`: Dixit autem Deus: Fiant luminaria in firmamento caeli, et dividant diem ac noctem, et sint in signa et tempora, et dies et annos:
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'ut' [Amiatinus (A)] (weight 0.97, confidence 53%) over et (Clem1598-USFX, Clem-Saints). Also normalised 8 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -517,6 +575,9 @@
   - `Clem1598-USFX`: ut luceant in firmamento cæli, et illuminent terram. Et factum est ita.
   - `Clem-Saints`: ut luceant in firmamento cæli, et illuminent terram. Et factum est ita.
   - `Amiatinus (A)`: ut luceant in firmamento caeli et inluminent terram et factum est ita
+  - `VulgHetzenauer (1906)`: ut luceant in firmamento cæli, et illuminent terram. Et factum est ita.
+  - `VulgConte (2009)`: ut luceant in firmamento cæli, et illuminent terram. Et factum est ita.
+  - `VulgSistina (1590)`: ut luceant in firmamento caeli, et illuminent terram. Et factum est ita.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 5 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type); Punctuation / spacing difference only).
 
 ### Verse 16 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -524,6 +585,9 @@
   - `Clem1598-USFX`: Fecitque Deus duo luminaria magna: luminare majus, ut præesset diei: et luminare minus, ut præesset nocti: et stellas.
   - `Clem-Saints`: Fecitque Deus duo luminaria magna: luminare majus, ut præesset diei: et luminare minus, ut præesset nocti: et stellas.
   - `Amiatinus (A)`: fecitque deus duo magna luminaria luminare maius ut praeesset diei et luminare minus ut praeesset nocti et stellas
+  - `VulgHetzenauer (1906)`: Fecitque Deus duo luminaria magna: luminare maius, ut præesset diei: et luminare minus, ut præesset nocti: et stellas.
+  - `VulgConte (2009)`: Fecitque Deus duo luminaria magna: luminare maius, ut præesset diei: et luminare minus, ut præesset nocti: et stellas.
+  - `VulgSistina (1590)`: Fecitque Deus duo luminaria magna: luminare maius, ut praeesset diei: et luminare minus, ut praeesset nocti: et stellas.
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'magna luminaria' [Amiatinus (A)] (weight 0.97, confidence 53%) over luminaria magna (Clem1598-USFX, Clem-Saints). Also normalised 9 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -532,6 +596,9 @@
   - `Clem1598-USFX`: Et posuit eas in firmamento cæli, ut lucerent super terram,
   - `Clem-Saints`: Et posuit eas in firmamento cæli, ut lucerent super terram,
   - `Amiatinus (A)`: et posuit eas in firmamento caeli ut lucerent super terram
+  - `VulgHetzenauer (1906)`: Et posuit eas in firmamento cæli, ut lucerent super terram,
+  - `VulgConte (2009)`: Et posuit eas in firmamento cæli, ut lucerent super terram,
+  - `VulgSistina (1590)`: Et posuit eas in firmamento caeli, ut lucerent super terram,
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 3 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -539,6 +606,9 @@
   - `Clem1598-USFX`: et præessent diei ac nocti, et dividerent lucem ac tenebras. Et vidit Deus quod esset bonum.
   - `Clem-Saints`: et præessent diei ac nocti, et dividerent lucem ac tenebras. Et vidit Deus quod esset bonum.
   - `Amiatinus (A)`: et praeessent diei ac nocti et diuiderent lucem ac tenebras et uidit deus quod esset bonum
+  - `VulgHetzenauer (1906)`: et præessent diei ac nocti, et dividerent lucem ac tenebras. Et vidit Deus quod esset bonum.
+  - `VulgConte (2009)`: et præessent diei ac nocti, et dividerent lucem ac tenebras. Et vidit Deus quod esset bonum.
+  - `VulgSistina (1590)`: et praeessent diei ac nocti, et dividerent lucem ac tenebras. Et vidit Deus quod esset bonum.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 8 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -546,6 +616,9 @@
   - `Clem1598-USFX`: Et factum est vespere et mane, dies quartus.
   - `Clem-Saints`: Et factum est vespere et mane, dies quartus.
   - `Amiatinus (A)`: et factum est uespere et mane dies quartus
+  - `VulgHetzenauer (1906)`: Et factum est vespere et mane, dies quartus.
+  - `VulgConte (2009)`: Et factum est vespere et mane, dies quartus.
+  - `VulgSistina (1590)`: Et factum est vespere et mane, dies quartus.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 4 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -553,6 +626,9 @@
   - `Clem1598-USFX`: Dixit etiam Deus: Producant aquæ reptile animæ viventis, et volatile super terram sub firmamento cæli.
   - `Clem-Saints`: Dixit etiam Deus: Producant aquæ reptile animæ viventis, et volatile super terram sub firmamento cæli.
   - `Amiatinus (A)`: Dixit etiam deus producant aquae reptile animae uiuentis et uolatile super terram sub firmamento caeli
+  - `VulgHetzenauer (1906)`: Dixit etiam Deus: Producant aquæ reptile animæ viventis, et volatile super terram sub firmamento cæli.
+  - `VulgConte (2009)`: Dixit etiam Deus: Producant aquæ reptile animæ viventis, et volatile super terram sub firmamento cæli.
+  - `VulgSistina (1590)`: Dixit etiam Deus: Producant aquae reptile animae viventis, et volatile super terram sub firmamento caeli.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 7 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation)).
 
 ### Verse 21 (Confidence: `28.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -560,6 +636,9 @@
   - `Clem1598-USFX`: Creavitque Deus cete grandia, et omnem animam viventem atque motabilem, quam produxerant aquæ in species suas, et omne volatile secundum genus suum. Et vidit Deus quod esset bonum.
   - `Clem-Saints`: Creavitque Deus cete grandia, et omnem animam viventem atque motabilem, quam produxerant aquæ in species suas, et omne volatile secundum genus suum. Et vidit Deus quod esset bonum.
   - `Amiatinus (A)`: creauitque deus coeta grandia et omnem animam uiuentem atque mutabilem quam produxerant aquae in species suas et omne uolatile secundum genus suum et uidit deus quod esset bonum
+  - `VulgHetzenauer (1906)`: Creavitque Deus Cete grandia, et omnem animam viventem atque motabilem, quam produxerant aquæ in species suas, et omne volatile secundum genus suum. Et vidit Deus quod esset bonum.
+  - `VulgConte (2009)`: Creavitque Deus cete grandia, et omnem animam viventem atque motabilem, quam produxerant aquæ in species suas, et omne volatile secundum genus suum. Et vidit Deus quod esset bonum.
+  - `VulgSistina (1590)`: Creavitque Deus Cete grandia, et omnem animam viventem atque motabilem, quam produxerant aquae in species suas, et omne volatile secundum genus suum. Et vidit Deus quod esset bonum.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'coeta' [Amiatinus (A)] (weight 0.97, confidence 53%) over cete (Clem1598-USFX, Clem-Saints). [Lexical, morphological, or word-order variant] Adopted 'mutabilem' [Amiatinus (A)] (weight 0.97, confidence 53%) over motabilem (Clem1598-USFX, Clem-Saints). Also normalised 12 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -568,6 +647,9 @@
   - `Clem1598-USFX`: Benedixitque eis, dicens: Crescite, et multiplicamini, et replete aquas maris: avesque multiplicentur super terram.
   - `Clem-Saints`: Benedixitque eis, dicens: Crescite, et multiplicamini, et replete aquas maris: avesque multiplicentur super terram.
   - `Amiatinus (A)`: benedixitque eis dicens crescite et multiplicamini et replete aquas maris auesque multiplicentur super terram
+  - `VulgHetzenauer (1906)`: Benedixitque eis, dicens: Crescite, et multiplicamini, et replete aquas maris: avesque multiplicentur super terram.
+  - `VulgConte (2009)`: Benedixitque eis, dicens: Crescite, et multiplicamini, et replete aquas maris: avesque multiplicentur super terram.
+  - `VulgSistina (1590)`: Benedixitque eis, dicens: Crescite, et multiplicamini, et replete aquas maris: avesque multiplicentur super terram.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 8 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -575,6 +657,9 @@
   - `Clem1598-USFX`: Et factum est vespere et mane, dies quintus.
   - `Clem-Saints`: Et factum est vespere et mane, dies quintus.
   - `Amiatinus (A)`: et factum est uespere et mane dies quintus
+  - `VulgHetzenauer (1906)`: Et factum est vespere et mane, dies quintus.
+  - `VulgConte (2009)`: Et factum est vespere et mane, dies quintus.
+  - `VulgSistina (1590)`: Et factum est vespere et mane, dies quintus.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 4 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 24 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -582,6 +667,9 @@
   - `Clem1598-USFX`: Dixit quoque Deus: Producat terra animam viventem in genere suo, jumenta, et reptilia, et bestias terræ secundum species suas. Factumque est ita.
   - `Clem-Saints`: Dixit quoque Deus: Producat terra animam viventem in genere suo, jumenta, et reptilia, et bestias terræ secundum species suas. Factumque est ita.
   - `Amiatinus (A)`: Dixit quoque deus producat terra animam uiuentem in genere suo iumenta et reptilia et bestias terrae secundum species suas factumque est ita
+  - `VulgHetzenauer (1906)`: Dixit quoque Deus: Producat terra animam viventem in genere suo, iumenta, et reptilia, et bestias terræ secundum species suas. Factumque est ita.
+  - `VulgConte (2009)`: Dixit quoque Deus: Producat terra animam viventem in genere suo, iumenta, et reptilia, et bestias terræ secundum species suas. Factumque est ita.
+  - `VulgSistina (1590)`: Dixit quoque Deus: Producat terra animam viventem in genere suo, iumenta, et reptilia, et bestias terrae secundum species suas. Factumque est ita.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 10 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 25 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -589,6 +677,9 @@
   - `Clem1598-USFX`: Et fecit Deus bestias terræ juxta species suas, et jumenta, et omne reptile terræ in genere suo. Et vidit Deus quod esset bonum,
   - `Clem-Saints`: Et fecit Deus bestias terræ juxta species suas, et jumenta, et omne reptile terræ in genere suo. Et vidit Deus quod esset bonum,
   - `Amiatinus (A)`: et fecit deus bestias terrae iuxta species suas et iumenta et omne reptile terrae in genere suo et uidit deus quod esset bonum
+  - `VulgHetzenauer (1906)`: Et fecit Deus bestias terræ iuxta species suas, et iumenta, et omne reptile terræ in genere suo. Et vidit Deus quod esset bonum,
+  - `VulgConte (2009)`: Et fecit Deus bestias terræ iuxta species suas, et iumenta, et omne reptile terræ in genere suo. Et vidit Deus quod esset bonum.
+  - `VulgSistina (1590)`: Et fecit Deus bestias terrae iuxta species suas, et iumenta, et omne reptile terrae in genere suo. Et vidit Deus quod esset bonum,
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 12 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 26 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -596,6 +687,9 @@
   - `Clem1598-USFX`: et ait: Faciamus hominem ad imaginem et similitudinem nostram: et præsit piscibus maris, et volatilibus cæli, et bestiis, universæque terræ, omnique reptili, quod movetur in terra.
   - `Clem-Saints`: et ait: Faciamus hominem ad imaginem et similitudinem nostram: et præsit piscibus maris, et volatilibus cæli, et bestiis, universæque terræ, omnique reptili, quod movetur in terra.
   - `Amiatinus (A)`: et ait faciamus hominem ad imaginem et similitudinem nostram et praesit piscibus maris et uolatilibus caeli et bestiis uniuersaeque terrae omnique reptili quod mouetur in terra
+  - `VulgHetzenauer (1906)`: et ait: Faciamus Hominem ad imaginem, et similitudinem nostram: et præsit piscibus maris, et volatilibus cæli, et bestiis, universæque terræ, omnique reptili, quod movetur in terra.
+  - `VulgConte (2009)`: Et ait: Faciamus Hominem ad imaginem, et similitudinem nostram: et præsit piscibus maris, et volatilibus cæli, et bestiis, universæque terræ, omnique reptili, quod movetur in terra.
+  - `VulgSistina (1590)`: et ait: Faciamus Hominem ad imaginem, et similitudinem nostram: et praesit piscibus maris, et volatilibus caeli, et bestiis, universaeque terrae, omnique reptili, quod movetur in terra.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 13 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 27 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -603,6 +697,9 @@
   - `Clem1598-USFX`: Et creavit Deus hominem ad imaginem suam: ad imaginem Dei creavit illum, masculum et feminam creavit eos.
   - `Clem-Saints`: Et creavit Deus hominem ad imaginem suam: ad imaginem Dei creavit illum, masculum et feminam creavit eos.
   - `Amiatinus (A)`: et creauit deus hominem ad imaginem suam ad imaginem dei creauit illum masculum et feminam creauit eos
+  - `VulgHetzenauer (1906)`: Et creavit Deus hominem ad imaginem suam: ad imaginem Dei creavit illum, masculum et feminam creavit eos.
+  - `VulgConte (2009)`: Et creavit Deus hominem ad imaginem suam: ad imaginem Dei creavit illum, masculum et feminam creavit eos.
+  - `VulgSistina (1590)`: Et creavit Deus hominem ad imaginem et similitudinem suam: ad imaginem Dei creavit illum, masculum et feminam creavit eos.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 9 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 28 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -610,6 +707,9 @@
   - `Clem1598-USFX`: Benedixitque illis Deus, et ait: Crescite et multiplicamini, et replete terram, et subjicite eam, et dominamini piscibus maris, et volatilibus cæli, et universis animantibus, quæ moventur super terram.
   - `Clem-Saints`: Benedixitque illis Deus, et ait: Crescite et multiplicamini, et replete terram, et subjicite eam, et dominamini piscibus maris, et volatilibus cæli, et universis animantibus, quæ moventur super terram.
   - `Amiatinus (A)`: benedixitque illis deus et ait crescite et multiplicamini et replete terram et subicite eam et dominamini piscibus maris et uolatilibus caeli et uniuersis animantibus quae mouentur super terram
+  - `VulgHetzenauer (1906)`: Benedixitque illis Deus, et ait: Crescite et multiplicamini, et replete terram, et subiicite eam, et dominamini piscibus maris, et volatilibus cæli, et universis animantibus, quæ moventur super terram.
+  - `VulgConte (2009)`: Benedixitque illis Deus, et ait: Crescite et multiplicamini, et replete terram, et subiicite eam, et dominamini piscibus maris, et volatilibus cæli, et universis animantibus, quæ moventur super terram.
+  - `VulgSistina (1590)`: Benedixitque illis Deus, et ait: Crescite et multiplicamini, et replete terram, et subiicite eam, et dominamini piscibus maris, et volatilibus caeli, et universis animantibus, quae moventur super terram.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 16 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type); Punctuation / spacing difference only).
 
 ### Verse 29 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -617,6 +717,9 @@
   - `Clem1598-USFX`: Dixitque Deus: Ecce dedi vobis omnem herbam afferentem semen super terram, et universa ligna quæ habent in semetipsis sementem generis sui, ut sint vobis in escam:
   - `Clem-Saints`: Dixitque Deus: Ecce dedi vobis omnem herbam afferentem semen super terram, et universa ligna quæ habent in semetipsis sementem generis sui, ut sint vobis in escam:
   - `Amiatinus (A)`: dixitque deus ecce dedi uobis omnem herbam afferentem semen super terram et uniuersa ligna quae habent in semet ipsis […] generis sui ut sint uobis in escam
+  - `VulgHetzenauer (1906)`: Dixitque Deus: Ecce dedi vobis omnem herbam afferentem semen super terram, et universa ligna quæ habent in semetipsis sementem generis sui, ut sint vobis in escam:
+  - `VulgConte (2009)`: Dixitque Deus: Ecce dedi vobis omnem herbam afferentem semen super terram, et universa ligna quæ habent in semetipsis sementem generis sui, ut sint vobis in escam:
+  - `VulgSistina (1590)`: Dixitque Deus: Ecce dedi vobis omnem herbam afferentem semen super terram, et universa ligna quae habent in semetipsis sementem generis sui, ut sint vobis in escam:
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'semet' [Amiatinus (A)] (weight 0.97, confidence 53%) over semetipsis (Clem1598-USFX, Clem-Saints). Also normalised 10 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -625,6 +728,9 @@
   - `Clem1598-USFX`: et cunctis animantibus terræ, omnique volucri cæli, et universis quæ moventur in terra, et in quibus est anima vivens, ut habeant ad vescendum. Et factum est ita.
   - `Clem-Saints`: et cunctis animantibus terræ, omnique volucri cæli, et universis quæ moventur in terra, et in quibus est anima vivens, ut habeant ad vescendum. Et factum est ita.
   - `Amiatinus (A)`: et cunctis animantibus terrae omnique uolucri caeli et uniuersis quae mouentur in terra et in quibus est anima uiuens ut habeant ad uescendum et factum est ita
+  - `VulgHetzenauer (1906)`: et cunctis animantibus terræ, omnique volucri cæli, et universis quæ moventur in terra, et in quibus est anima vivens, ut habeant ad vescendum. Et factum est ita.
+  - `VulgConte (2009)`: et cunctis animantibus terræ, omnique volucri cæli, et universis quæ moventur in terra, et in quibus est anima vivens, ut habeant ad vescendum. Et factum est ita.
+  - `VulgSistina (1590)`: et cunctis animantibus terrae, omnique volucri caeli, et universis quae moventur in terra, et in quibus est anima vivens, ut habeant ad vescendum. Et factum est ita.
 - **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints, Amiatinus (A). Normalised 11 surface variation(s) (Latin orthographic convention (u/v, i/j, æ/ae, capitalisation); Punctuation / spacing difference only).
 
 ### Verse 31 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -632,5 +738,8 @@
   - `Clem1598-USFX`: Viditque Deus cuncta quæ fecerat, et erant valde bona. Et factum est vespere et mane, dies sextus.
   - `Clem-Saints`: Viditque Deus cuncta quæ fecerat, et erant valde bona. Et factum est vespere et mane, dies sextus.
   - `Amiatinus (A)`: uiditque deus cuncta quae fecit et erant ualde bona et factum est uespere et mane dies sextus
+  - `VulgHetzenauer (1906)`: Viditque Deus cuncta quæ fecerat: et erant valde bona. Et factum est vespere et mane, dies sextus.
+  - `VulgConte (2009)`: Viditque Deus cuncta quæ fecerat: et erant valde bona. Et factum est vespere et mane, dies sextus.
+  - `VulgSistina (1590)`: Viditque Deus cuncta quae fecerat: et erant valde bona. Et factum est vespere et mane, dies sextus.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'fecit' [Amiatinus (A)] (weight 0.97, confidence 53%) over fecerat (Clem1598-USFX, Clem-Saints). Also normalised 9 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).

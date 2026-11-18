@@ -7,7 +7,7 @@
   "usfm_code": "GEN",
   "chapter": 7,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:09:57Z",
+  "updated_at": "2026-11-18T03:16:03Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -35,6 +35,29 @@
       "license": "CC BY-SA 4.0 (Digital Latin Library transcription)"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 61650,
@@ -45,10 +68,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Dixitque Dominus ad eum: Ingredere tu et omnis domus tua in arcam: te enim vidi justum coram me in generatione hac.",
         "Clem-Saints": "Dixitque Dominus ad eum: Ingredere tu et omnis domus tua in arcam: te enim vidi justum coram me in generatione hac.",
-        "Amiatinus (A)": "dixitque dominus ad eum ingredere tu et omnis domus tua arcam te enim uidi iustum coram me in generatione hac"
+        "Amiatinus (A)": "dixitque dominus ad eum ingredere tu et omnis domus tua arcam te enim uidi iustum coram me in generatione hac",
+        "VulgHetzenauer (1906)": "Dixitque Dominus ad eum: Ingredere tu, et omnis domus tua in arcam: te enim vidi iustum coram me in generatione hac.",
+        "VulgConte (2009)": "Dixitque Dominus ad eum: Ingredere tu, et omnis domus tua in arcam: te enim vidi iustum coram me in generatione hac.",
+        "VulgSistina (1590)": "Dixitque Dominus ad eum: Ingredere tu, et omnis domus tua in arcam: te enim vidi iustum coram me in generatione hac."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 10,
@@ -62,7 +93,10 @@
               "adopt_text": "in",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -208,10 +242,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Ex omnibus animantibus mundis tolle septena et septena, masculum et feminam: de animantibus vero immundis duo et duo, masculum et feminam.",
         "Clem-Saints": "Ex omnibus animantibus mundis tolle septena et septena, masculum et feminam: de animantibus vero immundis duo et duo, masculum et feminam.",
-        "Amiatinus (A)": "ex omnibus animantibus mundis tolle septena septena masculum et feminam de animantibus uero non mundis duo duo masculum et feminam"
+        "Amiatinus (A)": "ex omnibus animantibus mundis tolle septena septena masculum et feminam de animantibus uero non mundis duo duo masculum et feminam",
+        "VulgHetzenauer (1906)": "Ex omnibus animantibus mundis tolle septena et septena, masculum et feminam: de animantibus vero immundis duo et duo, masculum et feminam.",
+        "VulgConte (2009)": "Ex omnibus animantibus mundis tolle septena et septena, masculum et feminam: de animantibus vero immundis duo et duo, masculum et feminam.",
+        "VulgSistina (1590)": "Ex omnibus animantibus mundis tolle septena et septena, masculum et feminam: de animantibus vero immundis duo et duo, masculum et feminam."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -225,7 +267,10 @@
               "adopt_text": "et",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -269,7 +314,10 @@
               "adopt_text": "immundis duo et",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -393,10 +441,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Sed et de volatilibus cæli septena et septena, masculum et feminam: ut salvetur semen super faciem universæ terræ.",
         "Clem-Saints": "Sed et de volatilibus cæli septena et septena, masculum et feminam: ut salvetur semen super faciem universæ terræ.",
-        "Amiatinus (A)": "sed et de uolatilibus caeli septena septena masculum et feminam ut saluetur semen super faciem uniuersae terrae"
+        "Amiatinus (A)": "sed et de uolatilibus caeli septena septena masculum et feminam ut saluetur semen super faciem uniuersae terrae",
+        "VulgHetzenauer (1906)": "Sed et de volatilibus cæli septena et septena, masculum et feminam: ut salvetur semen super faciem universæ terræ.",
+        "VulgConte (2009)": "Sed et de volatilibus cæli septena et septena, masculum et feminam: ut salvetur semen super faciem universæ terræ.",
+        "VulgSistina (1590)": "Sed et de volatilibus caeli septena et septena, masculum et feminam: ut salvetur semen super faciem universae terrae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -410,7 +466,10 @@
               "adopt_text": "et",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -556,10 +615,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Adhuc enim, et post dies septem ego pluam super terram quadraginta diebus et quadraginta noctibus: et delebo omnem substantiam, quam feci, de superficie terræ.",
         "Clem-Saints": "Adhuc enim, et post dies septem ego pluam super terram quadraginta diebus et quadraginta noctibus: et delebo omnem substantiam, quam feci, de superficie terræ.",
-        "Amiatinus (A)": "adhuc enim et post dies septem ego pluam super terram quadraginta diebus et quadraginta noctibus et delebo omnem substantiam quam feci de superficie terrae"
+        "Amiatinus (A)": "adhuc enim et post dies septem ego pluam super terram quadraginta diebus et quadraginta noctibus et delebo omnem substantiam quam feci de superficie terrae",
+        "VulgHetzenauer (1906)": "Adhuc enim, et post dies septem ego pluam super terram quadraginta diebus et quadraginta noctibus: et delebo omnem substantiam, quam feci, de superficie terræ.",
+        "VulgConte (2009)": "Adhuc enim, et post dies septem ego pluam super terram quadraginta diebus et quadraginta noctibus: et delebo omnem substantiam, quam feci, de superficie terræ.",
+        "VulgSistina (1590)": "Adhuc enim, et post dies septem ego pluam super terram quadraginta diebus et quadraginta noctibus: et delebo omnem substantiam, quam feci, de superficie terrae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -643,10 +710,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Fecit ergo Noë omnia quæ mandaverat ei Dominus.",
         "Clem-Saints": "Fecit ergo Noë omnia quæ mandaverat ei Dominus.",
-        "Amiatinus (A)": "fecit ergo noe omnia quae praeceperat […] dominus illi"
+        "Amiatinus (A)": "fecit ergo noe omnia quae praeceperat […] dominus illi",
+        "VulgHetzenauer (1906)": "Fecit ergo Noe omnia, quæ mandaverat ei Dominus.",
+        "VulgConte (2009)": "Fecit ergo Noe omnia, quæ mandaverat ei Dominus.",
+        "VulgSistina (1590)": "Fecit ergo Noe omnia, quae mandaverat ei Dominus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 5,
@@ -660,7 +735,10 @@
               "adopt_text": "mandaverat",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -704,7 +782,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -806,10 +887,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Eratque sexcentorum annorum quando diluvii aquæ inundaverunt super terram.",
         "Clem-Saints": "Eratque sexcentorum annorum quando diluvii aquæ inundaverunt super terram.",
-        "Amiatinus (A)": "eratque sescentorum annorum quando diluuii aquae inundauerunt super terram"
+        "Amiatinus (A)": "eratque sescentorum annorum quando diluuii aquae inundauerunt super terram",
+        "VulgHetzenauer (1906)": "Eratque sexcentorum annorum quando diluvii aquæ inundaverunt super terram.",
+        "VulgConte (2009)": "Eratque sexcentorum annorum quando diluvii aquæ inundaverunt super terram.",
+        "VulgSistina (1590)": "Eratque sexcentorum annorum quando diluvii aquae inundaverunt super terram."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -893,10 +982,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et ingressus est Noë et filii ejus, uxor ejus et uxores filiorum ejus cum eo in arcam propter aquas diluvii.",
         "Clem-Saints": "Et ingressus est Noë et filii ejus, uxor ejus et uxores filiorum ejus cum eo in arcam propter aquas diluvii.",
-        "Amiatinus (A)": "et ingressus est noe et filii eius uxor eius et uxores filiorum illius cum eo in arcam propter aquas diluuii"
+        "Amiatinus (A)": "et ingressus est noe et filii eius uxor eius et uxores filiorum illius cum eo in arcam propter aquas diluuii",
+        "VulgHetzenauer (1906)": "Et ingressus est Noe et filii eius, uxor eius et uxores filiorum eius cum eo in arcam propter aquas diluvii.",
+        "VulgConte (2009)": "Et ingressus est Noe et filii eius, uxor eius et uxores filiorum eius cum eo in arcam propter aquas diluvii.",
+        "VulgSistina (1590)": "Et ingressus est Noe et filii eius, uxor eius et uxores filiorum eius cum eo in arcam propter aquas diluvii."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 12,
@@ -910,7 +1007,10 @@
               "adopt_text": "ejus",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1023,10 +1123,18 @@
       "witness_readings": {
         "Clem1598-USFX": "De animantibus quoque mundis et immundis, et de volucribus, et ex omni quod movetur super terram,",
         "Clem-Saints": "De animantibus quoque mundis et immundis, et de volucribus, et ex omni quod movetur super terram,",
-        "Amiatinus (A)": "de animantibus quoque mundis et inmundis et de uolucribus et ex omni quod mouetur super terram"
+        "Amiatinus (A)": "de animantibus quoque mundis et inmundis et de uolucribus et ex omni quod mouetur super terram",
+        "VulgHetzenauer (1906)": "De animantibus quoque mundis et immundis, et de volucribus, et ex omni, quod movetur super terram,",
+        "VulgConte (2009)": "De animantibus quoque mundis et immundis, et de volucribus, et ex omni, quod movetur super terram,",
+        "VulgSistina (1590)": "De animantibus quoque mundis et immundis, et de volucribus, et ex omni, quod movetur super terram,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1099,10 +1207,18 @@
       "witness_readings": {
         "Clem1598-USFX": "duo et duo ingressa sunt ad Noë in arcam, masculus et femina, sicut præceperat Dominus Noë.",
         "Clem-Saints": "duo et duo ingressa sunt ad Noë in arcam, masculus et femina, sicut præceperat Dominus Noë.",
-        "Amiatinus (A)": "duo et duo ingressa sunt ad noe in arcam masculus et femina sicut praeceperat dominus noe"
+        "Amiatinus (A)": "duo et duo ingressa sunt ad noe in arcam masculus et femina sicut praeceperat dominus noe",
+        "VulgHetzenauer (1906)": "duo et duo ingressa sunt ad Noe in arcam, masculus et femina, sicut præceperat Dominus Noe.",
+        "VulgConte (2009)": "duo et duo ingressa sunt ad Noe in arcam, masculus et femina, sicut præceperat Dominus Noe.",
+        "VulgSistina (1590)": "duo et duo ingressa sunt ad Noe in arcam, masculus et femina, sicut praeceperat Dominus Noe."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1186,10 +1302,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Cumque transissent septem dies, aquæ diluvii inundaverunt super terram.",
         "Clem-Saints": "Cumque transissent septem dies, aquæ diluvii inundaverunt super terram.",
-        "Amiatinus (A)": "cumque transissent septem dies aquae diluuii inundauerunt […] terram"
+        "Amiatinus (A)": "cumque transissent septem dies aquae diluuii inundauerunt […] terram",
+        "VulgHetzenauer (1906)": "Cumque transissent septem dies, aquæ diluvii inundaverunt super terram.",
+        "VulgConte (2009)": "Cumque transissent septem dies, aquæ diluvii inundaverunt super terram.",
+        "VulgSistina (1590)": "Cumque transissent septem dies, aquae diluvii inundaverunt super terram."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1273,10 +1397,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Anno sexcentesimo vitæ Noë, mense secundo, septimodecimo die mensis, rupti sunt omnes fontes abyssi magnæ, et cataractæ cæli apertæ sunt:",
         "Clem-Saints": "Anno sexcentesimo vitæ Noë, mense secundo, septimodecimo die mensis, rupti sunt omnes fontes abyssi magnæ, et cataractæ cæli apertæ sunt:",
-        "Amiatinus (A)": "anno sescentesimo uitae noe mense secundo septimodecimo die mensis rupti sunt omnes fontes abyssi magnae et cataractae caeli apertae sunt"
+        "Amiatinus (A)": "anno sescentesimo uitae noe mense secundo septimodecimo die mensis rupti sunt omnes fontes abyssi magnae et cataractae caeli apertae sunt",
+        "VulgHetzenauer (1906)": "Anno sexcentesimo vitæ Noe, mense secundo, septimodecimo die mensis, rupti sunt omnes fontes abyssi magnæ, et cataractæ cæli apertæ sunt:",
+        "VulgConte (2009)": "Anno sexcentesimo vitæ Noe, mense secundo, septimodecimo die mensis, rupti sunt omnes fontes abyssi magnæ, et cataractæ cæli apertæ sunt:",
+        "VulgSistina (1590)": "Anno sexcentesimo vitae Noe, mense secundo, septimodecimo die mensis, rupti sunt omnes fontes abyssi magnae, et cataractae caeli apertae sunt:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1415,10 +1547,18 @@
       "witness_readings": {
         "Clem1598-USFX": "et facta est pluvia super terram quadraginta diebus et quadraginta noctibus.",
         "Clem-Saints": "et facta est pluvia super terram quadraginta diebus et quadraginta noctibus.",
-        "Amiatinus (A)": "et facta est pluuia super terram quadraginta diebus et quadraginta noctibus"
+        "Amiatinus (A)": "et facta est pluuia super terram quadraginta diebus et quadraginta noctibus",
+        "VulgHetzenauer (1906)": "et facta est pluvia super terram quadraginta diebus et quadraginta noctibus.",
+        "VulgConte (2009)": "et facta est pluvia super terram quadraginta diebus et quadraginta noctibus.",
+        "VulgSistina (1590)": "et facta est pluvia super terram quadraginta diebus et quadraginta noctibus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1458,10 +1598,18 @@
       "witness_readings": {
         "Clem1598-USFX": "In articulo diei illius ingressus est Noë, et Sem, et Cham, et Japheth filii ejus; uxor illius, et tres uxores filiorum ejus cum eis in arcam:",
         "Clem-Saints": "In articulo diei illius ingressus est Noë, et Sem, et Cham, et Japheth filii ejus; uxor illius, et tres uxores filiorum ejus cum eis in arcam:",
-        "Amiatinus (A)": "in articulo diei illius ingressus est noe et sem et ham et iafeth filii eius uxor illius et tres uxores filiorum eius cum eis in arcam"
+        "Amiatinus (A)": "in articulo diei illius ingressus est noe et sem et ham et iafeth filii eius uxor illius et tres uxores filiorum eius cum eis in arcam",
+        "VulgHetzenauer (1906)": "In articulo diei illius ingressus est Noe, et Sem, et Cham, et Iapheth filii eius: uxor illius, et tres uxores filiorum eius cum eis in arcam:",
+        "VulgConte (2009)": "In articulo diei illius ingressus est Noe, et Sem, et Cham, et Iapheth filii eius: uxor illius, et tres uxores filiorum eius cum eis in arcam:",
+        "VulgSistina (1590)": "In articulo diei illius ingressus est Noe, et Sem, et Cham, et Iapheth filii eius: uxor illius, et uxores filiorum eius cum eis in arcam:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 10,
@@ -1475,7 +1623,10 @@
               "adopt_text": "Cham",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1504,6 +1655,35 @@
             }
           ],
           "lemma_key": "ham",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "tres",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 18,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "tres",
           "confidence": 0.529,
           "credited_witnesses": []
         }
@@ -1621,10 +1801,18 @@
       "witness_readings": {
         "Clem1598-USFX": "ipsi et omne animal secundum genus suum, universaque jumenta in genere suo, et omne quod movetur super terram in genere suo, cunctumque volatile secundum genus suum, universæ aves, omnesque volucres,",
         "Clem-Saints": "ipsi et omne animal secundum genus suum, universaque jumenta in genere suo, et omne quod movetur super terram in genere suo, cunctumque volatile secundum genus suum, universæ aves, omnesque volucres,",
-        "Amiatinus (A)": "ipsi et omne animal secundum genus suum uniuersaque iumenta in genus suum et omne quod mouetur super terram in genere suo cunctumque uolatile secundum genus suum uniuersae aues omnesque uolucres"
+        "Amiatinus (A)": "ipsi et omne animal secundum genus suum uniuersaque iumenta in genus suum et omne quod mouetur super terram in genere suo cunctumque uolatile secundum genus suum uniuersae aues omnesque uolucres",
+        "VulgHetzenauer (1906)": "ipsi et omne animal secundum genus suum, universaque iumenta in genere suo, et omne quod movetur super terram in genere suo, cunctumque volatile secundum genus suum, universæ aves, omnesque volucres",
+        "VulgConte (2009)": "ipsi et omne animal secundum genus suum, universaque iumenta in genere suo, et omne quod movetur super terram in genere suo, cunctumque volatile secundum genus suum, universæ aves, omnesque volucres",
+        "VulgSistina (1590)": "ipsi et omne animal secundum genus suum, universaque iumenta in genere suo, et omne quod movetur super terram in genere suo, cunctumque volatile secundum genus suum, universae aves, omnesque volucres"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 10,
@@ -1638,7 +1826,10 @@
               "adopt_text": "genere suo",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1806,10 +1997,18 @@
       "witness_readings": {
         "Clem1598-USFX": "ingressæ sunt ad Noë in arcam, bina et bina ex omni carne, in qua erat spiritus vitæ.",
         "Clem-Saints": "ingressæ sunt ad Noë in arcam, bina et bina ex omni carne, in qua erat spiritus vitæ.",
-        "Amiatinus (A)": "ingressae sunt ad noe in arcam bina et bina ex omni carne in qua erat spiritus uitae"
+        "Amiatinus (A)": "ingressae sunt ad noe in arcam bina et bina ex omni carne in qua erat spiritus uitae",
+        "VulgHetzenauer (1906)": "ingressæ sunt ad Noe in arcam, bina et bina ex omni carne, in qua erat spiritus vitæ.",
+        "VulgConte (2009)": "ingressæ sunt ad Noe in arcam, bina et bina ex omni carne, in qua erat spiritus vitæ.",
+        "VulgSistina (1590)": "ingressae sunt ad Noe in arcam, bina et bina ex omni carne, in qua erat spiritus vitae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1882,10 +2081,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et quæ ingressa sunt, masculus et femina ex omni carne introierunt, sicut præceperat ei Deus: et inclusit eum Dominus deforis.",
         "Clem-Saints": "Et quæ ingressa sunt, masculus et femina ex omni carne introierunt, sicut præceperat ei Deus: et inclusit eum Dominus deforis.",
-        "Amiatinus (A)": "et quae ingressa sunt masculus et femina ex omni carne introierunt sicut praeceperat ei deus et inclusit eum dominus de foris"
+        "Amiatinus (A)": "et quae ingressa sunt masculus et femina ex omni carne introierunt sicut praeceperat ei deus et inclusit eum dominus de foris",
+        "VulgHetzenauer (1906)": "Et quæ ingressa sunt, masculus et femina ex omni carne introierunt, sicut præceperat ei Deus: et inclusit eum Dominus deforis.",
+        "VulgConte (2009)": "Et quæ ingressa sunt, masculus et femina ex omni carne introierunt, sicut præceperat ei Deus: et inclusit eum Dominus deforis.",
+        "VulgSistina (1590)": "Et quae ingressa sunt, masculus et femina ex omni carne introierunt, sicut praeceperat ei Deus: et inclusit eum Dominus deforis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1991,10 +2198,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Factumque est diluvium quadraginta diebus super terram: et multiplicatæ sunt aquæ, et elevaverunt arcam in sublime a terra.",
         "Clem-Saints": "Factumque est diluvium quadraginta diebus super terram: et multiplicatæ sunt aquæ, et elevaverunt arcam in sublime a terra.",
-        "Amiatinus (A)": "factumque est diluuium quadraginta diebus super terram et multiplicatae sunt aquae et eleuauerunt arcam in sublime a terra"
+        "Amiatinus (A)": "factumque est diluuium quadraginta diebus super terram et multiplicatae sunt aquae et eleuauerunt arcam in sublime a terra",
+        "VulgHetzenauer (1906)": "Factumque est diluvium quadraginta diebus super terram: et multiplicatæ sunt aquæ, et elevaverunt arcam in sublime a terra.",
+        "VulgConte (2009)": "Factumque est diluvium quadraginta diebus super terram: et multiplicatæ sunt aquæ, et elevaverunt arcam in sublime a terra.",
+        "VulgSistina (1590)": "Factumque est diluvium quadraginta diebus super terram: et multiplicatae sunt aquae, et elevaverunt arcam in sublime a terra."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2089,10 +2304,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Vehementer enim inundaverunt, et omnia repleverunt in superficie terræ: porro arca ferebatur super aquas.",
         "Clem-Saints": "Vehementer enim inundaverunt, et omnia repleverunt in superficie terræ: porro arca ferebatur super aquas.",
-        "Amiatinus (A)": "uehementer inundauerunt et omnia repleuerunt in superficie terrae porro arca ferebatur super aquas"
+        "Amiatinus (A)": "uehementer inundauerunt et omnia repleuerunt in superficie terrae porro arca ferebatur super aquas",
+        "VulgHetzenauer (1906)": "Vehementer enim inundaverunt: et omnia repleverunt in superficie terræ: porro arca ferebatur super aquas.",
+        "VulgConte (2009)": "Vehementer enim inundaverunt: et omnia repleverunt in superficie terræ: porro arca ferebatur super aquas.",
+        "VulgSistina (1590)": "Vehementer enim inundaverunt: et omnia repleverunt in superficie terrae: porro arca ferebatur super aquas."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 1,
@@ -2106,7 +2329,10 @@
               "adopt_text": "enim",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2219,10 +2445,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et aquæ prævaluerunt nimis super terram: opertique sunt omnes montes excelsi sub universo cælo.",
         "Clem-Saints": "Et aquæ prævaluerunt nimis super terram: opertique sunt omnes montes excelsi sub universo cælo.",
-        "Amiatinus (A)": "et aquae praeualuerunt nimis super terram opertique sunt omnes montes excelsi sub uniuerso caelo"
+        "Amiatinus (A)": "et aquae praeualuerunt nimis super terram opertique sunt omnes montes excelsi sub uniuerso caelo",
+        "VulgHetzenauer (1906)": "Et aquæ prævaluerunt nimis super terram: opertique sunt omnes montes excelsi sub universo cælo.",
+        "VulgConte (2009)": "Et aquæ prævaluerunt nimis super terram: opertique sunt omnes montes excelsi sub universo cælo.",
+        "VulgSistina (1590)": "Et aquae praevaluerunt nimis super terram: opertique sunt omnes montes excelsi sub universo caelo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2306,10 +2540,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Quindecim cubitis altior fuit aqua super montes, quos operuerat.",
         "Clem-Saints": "Quindecim cubitis altior fuit aqua super montes, quos operuerat.",
-        "Amiatinus (A)": "quindecim cubitis altior fuit aqua super montes quos operuerat"
+        "Amiatinus (A)": "quindecim cubitis altior fuit aqua super montes quos operuerat",
+        "VulgHetzenauer (1906)": "Quindecim cubitis altior fuit aqua super montes, quos operuerat.",
+        "VulgConte (2009)": "Quindecim cubitis altior fuit aqua super montes, quos operuerat.",
+        "VulgSistina (1590)": "Quindecim cubitis altior fuit aqua super montes, quos operuerat."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2360,11 +2602,78 @@
       "witness_readings": {
         "Clem1598-USFX": "Consumptaque est omnis caro quæ movebatur super terram, volucrum, animantium, bestiarum, omniumque reptilium, quæ reptant super terram: universi homines,",
         "Clem-Saints": "Consumptaque est omnis caro quæ movebatur super terram, volucrum, animantium, bestiarum, omniumque reptilium, quæ reptant super terram: universi homines,",
-        "Amiatinus (A)": "consumptaque est omnis caro quae mouebatur super terram uolucrum animantium bestiarum omniumque reptilium quae reptant super terram uniuersi homines"
+        "Amiatinus (A)": "consumptaque est omnis caro quae mouebatur super terram uolucrum animantium bestiarum omniumque reptilium quae reptant super terram uniuersi homines",
+        "VulgHetzenauer (1906)": "Consumptaque est omnis caro quæ movebatur super terram, volucrum, animantium, bestiarum, omniumque reptilium, quæ reptant super terram: universi homines,",
+        "VulgConte (2009)": "Consumptaque est omnis caro quæ movebatur super terram, volucrum, animantium, bestiarum, omniumque reptilium, quæ reptant super terram: universi homines,",
+        "VulgSistina (1590)": "Consumptaque est omnis caro quae movebatur super terram, volucrum, bestiarum, omniumque reptilium, quae reptant super terram: animantiumque omnium universi homines,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "animantium,",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 9,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "animantium",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "animantiumque omnium",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 17,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -2513,10 +2822,18 @@
       "witness_readings": {
         "Clem1598-USFX": "et cuncta, in quibus spiraculum vitæ est in terra, mortua sunt.",
         "Clem-Saints": "et cuncta, in quibus spiraculum vitæ est in terra, mortua sunt.",
-        "Amiatinus (A)": "et cuncta in quibus spiraculum uitae est in terra mortua sunt"
+        "Amiatinus (A)": "et cuncta in quibus spiraculum uitae est in terra mortua sunt",
+        "VulgHetzenauer (1906)": "et cuncta, in quibus spiraculum vitæ est in terra, mortua sunt.",
+        "VulgConte (2009)": "et cuncta, in quibus spiraculum vitæ est in terra, mortua sunt.",
+        "VulgSistina (1590)": "et cuncta, in quibus spiraculum vitae est in terra, mortua sunt."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2578,11 +2895,49 @@
       "witness_readings": {
         "Clem1598-USFX": "Et delevit omnem substantiam quæ erat super terram, ab homine usque ad pecus, tam reptile quam volucres cæli: et deleta sunt de terra. Remansit autem solus Noë, et qui cum eo erant in arca.",
         "Clem-Saints": "Et delevit omnem substantiam quæ erat super terram, ab homine usque ad pecus, tam reptile quam volucres cæli: et deleta sunt de terra. Remansit autem solus Noë, et qui cum eo erant in arca.",
-        "Amiatinus (A)": "et delebit omnem substantiam quae erat super terram ab homine usque ad pecus tam reptile quam uolucres caeli et deleta sunt de terra remansit autem solus noe et qui cum eo erant in arca"
+        "Amiatinus (A)": "et delebit omnem substantiam quae erat super terram ab homine usque ad pecus tam reptile quam uolucres caeli et deleta sunt de terra remansit autem solus noe et qui cum eo erant in arca",
+        "VulgHetzenauer (1906)": "Et delevit omnem substantiam, quæ erat super terram, ab homine usque ad pecus, tam reptile quam volucres cæli: et deleta sunt de terra: remansit autem solus Noe, et qui cum eo erant in arca.",
+        "VulgConte (2009)": "Et delevit omnem substantiam, quæ erat super terram, ab homine usque ad pecus, tam reptile quam volucres cæli: et deleta sunt de terra: remansit autem solus Noe, et qui cum eo erant in arca.",
+        "VulgSistina (1590)": "Et delevit omnem substantiam, quae erat super terram, ab homine usque ad pecus, tam reptile quam volucres caeli: deleta sunt de terra: remansit autem solus Noe, et qui cum eo erant in arca."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "et",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 18,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "et",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -2720,10 +3075,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Obtinueruntque aquæ terram centum quinquaginta diebus.",
         "Clem-Saints": "Obtinueruntque aquæ terram centum quinquaginta diebus.",
-        "Amiatinus (A)": "obtinueruntque aquae terras centum quinquaginta diebus"
+        "Amiatinus (A)": "obtinueruntque aquae terras centum quinquaginta diebus",
+        "VulgHetzenauer (1906)": "Obtinueruntque aquæ terram centum quinquaginta diebus.",
+        "VulgConte (2009)": "Obtinueruntque aquæ terram centum quinquaginta diebus.",
+        "VulgSistina (1590)": "Obtinueruntque aquae terram centum quinquaginta diebus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 2,
@@ -2737,7 +3100,10 @@
               "adopt_text": "terram",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }

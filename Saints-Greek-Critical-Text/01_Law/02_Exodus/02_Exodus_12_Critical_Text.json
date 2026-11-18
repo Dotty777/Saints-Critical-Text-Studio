@@ -7,8 +7,8 @@
   "usfm_code": "EXO",
   "chapter": 12,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T19:10:53Z",
-  "versification": "Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content.",
+  "updated_at": "2026-11-18T03:08:23Z",
+  "versification": "Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62.",
   "versification_anchor": "Sixtine/Brenton",
   "orthographic_base": "Swete-Amicarelli",
   "versification_notes": [
@@ -104,7 +104,39 @@
     "Swete (B/A/א): 13:19 kept in its own chapter (stronger match to its own reference verse)",
     "Swete (B/A/א): 13:20 kept in its own chapter (stronger match to its own reference verse)",
     "Swete (B/A/א): 13:21 kept in its own chapter (stronger match to its own reference verse)",
-    "Swete (B/A/א): 13:22 kept in its own chapter (stronger match to its own reference verse)"
+    "Swete (B/A/א): 13:22 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 11:1 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 11:2 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 11:3 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 11:4 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 11:5 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 11:6 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 11:7 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 11:8 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 11:9 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 11:10 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:1 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:2 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:3 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:4 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:5 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:6 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:7 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:8 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:9 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:10 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:11 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:12 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:13 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:14 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:15 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:16 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:17 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:18 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:19 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:20 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:21 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 13:22 kept in its own chapter (stronger match to its own reference verse)"
   ],
   "admitted_witnesses": [
     {
@@ -136,6 +168,15 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "LXX-Orthodox (Οʹ)",
+      "title": "Orthodox Ecclesiastical Septuagint (Η Παλαιά Διαθήκη κατά τους Εβδομήκοντα)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 5896,
@@ -147,10 +188,14 @@
         "Swete-Amicarelli": "Εἶπεν δὲ Κύριος πρὸς Μωυσῆν καὶ Ἀαρὼν ἐν γῇ Αἰγύπτου λέγων",
         "1st1K-LXX": "Εἶπεν δὲ κύριος πρὸς Μωυσῆν καὶ Ἀαρὼν ἐν γῇ Αἰγύπτου λέγων",
         "Swete (B/A/א)": "Εἶπεν δὲ κύριος πρὸς Μωυσῆν καὶ Ἀαρὼν ἐν γῇ Αἰγύπτου λέγων",
-        "Sixtine/Brenton": "Εἶπε δὲ Κύριος πρὸς Μευσῆν καὶ Ἀαρὼν ἐν γῇ Αἰγύπτου, λέγων,"
+        "Sixtine/Brenton": "Εἶπε δὲ Κύριος πρὸς Μευσῆν καὶ Ἀαρὼν ἐν γῇ Αἰγύπτου, λέγων,",
+        "LXX-Orthodox (Οʹ)": "ΕΙΠΕ δὲ Κύριος πρὸς Μωυσῆν καὶ Ἀαρὼν ἐν γῇ Αἰγύπτου λέγων."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 4,
@@ -158,7 +203,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "LXX-Orthodox (Οʹ)"
           ],
           "variants": [
             {
@@ -178,7 +224,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -243,6 +289,17 @@
             "Sixtine/Brenton"
           ],
           "reason": "Punctuation / spacing difference only"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Εἶπεν / ΕΙΠΕ"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'Μωυσῆν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Μευσῆν (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).",
@@ -269,10 +326,14 @@
         "Swete-Amicarelli": "Ὁ μὴν οὗτος ὑμῖν ἀρχὴ μηνῶν, πρῶτός ἐστιν ὑμῖν ἐν τοῖς μησὶν τοῦ ἐνιαυτοῦ.",
         "1st1K-LXX": "῾Ο μὴν οὗτος ὑμῖν ἀρχὴ μηνῶν, πρῶτός ἐστιν ὑμῖν ἐν τοῖς μησὶν τοῦ ἐνιαυτοῦ.",
         "Swete (B/A/א)": "῾Ο μὴν οὗτος ὑμῖν ἀρχὴ μηνῶν, πρῶτός ἐστιν ὑμῖν ἐν τοῖς μησὶν τοῦ ἐνιαυτοῦ.",
-        "Sixtine/Brenton": "ὁ μὴν οὗτος ὑμῖν ἀρχὴ μηνῶν· πρῶτός ἐστιν ὑμῖν ἐν τοῖς μησὶ τοῦ ἐνιαυτοῦ."
+        "Sixtine/Brenton": "ὁ μὴν οὗτος ὑμῖν ἀρχὴ μηνῶν· πρῶτός ἐστιν ὑμῖν ἐν τοῖς μησὶ τοῦ ἐνιαυτοῦ.",
+        "LXX-Orthodox (Οʹ)": "ὁ μὴν οὗτος ὑμῖν ἀρχὴ μηνῶν, πρῶτός ἐστιν ὑμῖν ἐν τοῖς μησὶ τοῦ ἐνιαυτοῦ."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -310,6 +371,17 @@
             "Sixtine/Brenton"
           ],
           "reason": "Euphonic movable-nu (-ν) variation"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "μησὶν / μησὶ"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).",
@@ -327,10 +399,14 @@
         "Swete-Amicarelli": "λάλησον πρὸς πᾶσαν συναγωγὴν υἱῶν Ἰσραὴλ λέγων Τῇ δεκάτῃ τοῦ μηνὸς τούτου λαβέτωσαν ἕκαστος πρόβατον κατ᾽ οἴκους πατριῶν, ἕκαστος πρόβατον κατ᾽ οἰκίαν.",
         "1st1K-LXX": "λήλησον πρὸς πᾶσαν συναγωγὴν υἱῶν Ἰσραὴλ λέγων τῇ δεκάτῃ τοῦ μηνὸς τούτου λαβέτωσαν ἕκαστος πρόβατον κατ’ οἴκους πατριῶν, ἕκαστος πρόβατον κατ’ οἰκίαν.",
         "Swete (B/A/א)": "λήλησον πρὸς πᾶσαν συναγωγὴν υἱῶν Ἰσραὴλ λέγων τῇ δεκάτῃ τοῦ μηνὸς τούτου λαβέτωσαν ἕκαστος πρόβατον κατ’ οἴκους πατριῶν, ἕκαστος πρόβατον κατ’ οἰκίαν.",
-        "Sixtine/Brenton": "Λάλησον πρὸς πᾶσαν συναγωγὴν υἱῶν Ἰσραὴλ, λέγων, τῇ δεκάτῃ τοῦ μηνὸς τούτου λαβέτωσαν ἕκαστος πρόβατον κατʼ οἴκους πατριῶν, ἕκαστος πρόβατον κατʼ οἰκίαν."
+        "Sixtine/Brenton": "Λάλησον πρὸς πᾶσαν συναγωγὴν υἱῶν Ἰσραὴλ, λέγων, τῇ δεκάτῃ τοῦ μηνὸς τούτου λαβέτωσαν ἕκαστος πρόβατον κατʼ οἴκους πατριῶν, ἕκαστος πρόβατον κατʼ οἰκίαν.",
+        "LXX-Orthodox (Οʹ)": "λάλησον πρὸς πᾶσαν συναγωγὴν υἱῶν Ἰσραὴλ λέγων· τῇ δεκάτῃ τοῦ μηνὸς τούτου λαβέτωσαν ἕκαστος πρόβατον κατ᾿ οἴκους πατριῶν, ἕκαστος πρόβατον κατ᾿ οἰκίαν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -424,10 +500,14 @@
         "Swete-Amicarelli": "ἐὰν δὲ ὀλιγοστοὶ ὦσιν οἱ ἐν τῇ οἰκίᾳ ὥστε μὴ εἶναι ἱκανοὺς εἰς πρόβατον, συλλήμψεται μεθ᾽ ἑαυτοῦ τὸν γείτονα τὸν πλησίον αὐτοῦ· κατὰ ἀριθμὸν ψυχῶν ἕκαστος τὸ ἀρκοῦν αὐτῷ συναριθμήσεται εἰς πρόβατον.",
         "1st1K-LXX": "ἐὰν δὲ ὀλιγοστοὶ ὦσιν οἱ ἐν τῆ οἰκίᾳ ὥσ·τε μὴ εἶναι ἱκανοὺς εἰς πρόβατον, συλλήμψεται μεθ’ ἑαυτοῦ τὸν γείτονα τὸν πλησίον αὐτοῦ· κατὰ ἀριθμὸν ψυχῶν ἕκαστος τὸ ἀρκοῦν αὐτῷ συναριθμήσεται εἰς πρόβατον.",
         "Swete (B/A/א)": "ἐὰν δὲ ὀλιγοστοὶ ὦσιν οἱ ἐν τῆ οἰκίᾳ ὥσ·τε μὴ εἶναι ἱκανοὺς εἰς πρόβατον, συλλήμψεται μεθ’ ἑαυτοῦ τὸν γείτονα τὸν πλησίον αὐτοῦ· κατὰ ἀριθμὸν ψυχῶν ἕκαστος τὸ ἀρκοῦν αὐτῷ συναριθμήσεται εἰς πρόβατον.",
-        "Sixtine/Brenton": "Ἐὰν δὲ ὀλιγοστοὶ ὦσιν ἐν τῇ οἰκίᾳ, ὥστε μὴ εἶναι ἱκανοὺς εἰς πρόβατον, συλλήψεται μεθʼ ἑαυτοῦ τὸν γείτονα τὸν πλησίον αὐτοῦ· κατὰ ἀριθμὸν ψυχῶν, ἕκαστος τὸ ἀρκοῦν αὐτῷ συναριθμήσεται εἰς πρόβατον."
+        "Sixtine/Brenton": "Ἐὰν δὲ ὀλιγοστοὶ ὦσιν ἐν τῇ οἰκίᾳ, ὥστε μὴ εἶναι ἱκανοὺς εἰς πρόβατον, συλλήψεται μεθʼ ἑαυτοῦ τὸν γείτονα τὸν πλησίον αὐτοῦ· κατὰ ἀριθμὸν ψυχῶν, ἕκαστος τὸ ἀρκοῦν αὐτῷ συναριθμήσεται εἰς πρόβατον.",
+        "LXX-Orthodox (Οʹ)": "ἐὰν δὲ ὀλιγοστοὶ ὦσιν ἐν τῇ οἰκίᾳ, ὥστε μὴ εἶναι ἱκανοὺς εἰς πρόβατον, συλλήψεται μεθ᾿ ἑαυτοῦ τὸν γείτονα τὸν πλησίον αὐτοῦ κατὰ ἀριθμὸν ψυχῶν· ἕκαστος τὸ ἀρκοῦν αὐτῷ συναριθμήσεται εἰς πρόβατον."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 4,
@@ -442,7 +522,8 @@
               "reading": "om.",
               "adopt_text": "",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -455,7 +536,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -557,6 +638,17 @@
             "Sixtine/Brenton"
           ],
           "reason": "Punctuation / spacing difference only"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "συλλήμψεται / συλλήψεται"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Nasal spelling (λημψ- / ληψ-)"
         }
       ],
       "rationale": "[Omission in some witnesses] Adopted 'οἱ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). Also normalised 7 orthographic/surface variation(s).",
@@ -583,10 +675,14 @@
         "Swete-Amicarelli": "πρόβατον τέλειον ἄρσεν ἐνιαύσιον ἔσται ὑμῖν· ἀπὸ τῶν ἀρνῶν καὶ τῶν ἐρίφων λήμψεσθε.",
         "1st1K-LXX": "πρόβατον τέλειον ἄρσεν ἐνιαύσιον ἔσται ὑμῖν· ἀπὸ τῶν ἀρνῶν καὶ τῶν ἐρίφων λήμψεσθε.",
         "Swete (B/A/א)": "πρόβατον τέλειον ἄρσεν ἐνιαύσιον ἔσται ὑμῖν· ἀπὸ τῶν ἀρνῶν καὶ τῶν ἐρίφων λήμψεσθε.",
-        "Sixtine/Brenton": "Πρόβατον τέλειον, ἄρσεν, ἐνιαύσιον ἔσται ὑμῖν· ἀπὸ τῶν ἀρνῶν καὶ τῶν ἐρίφων λὴψεσθε."
+        "Sixtine/Brenton": "Πρόβατον τέλειον, ἄρσεν, ἐνιαύσιον ἔσται ὑμῖν· ἀπὸ τῶν ἀρνῶν καὶ τῶν ἐρίφων λὴψεσθε.",
+        "LXX-Orthodox (Οʹ)": "πρόβατον τέλειον, ἄρσεν, ἐνιαύσιον ἔσται ὑμῖν· ἀπὸ τῶν ἀρνῶν καὶ τῶν ἐρίφων λήψεσθε."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -632,6 +728,17 @@
             "Sixtine/Brenton"
           ],
           "reason": "Nasal spelling (λημψ- / ληψ-)"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "λήμψεσθε. / λήψεσθε."
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Nasal spelling (λημψ- / ληψ-)"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 4 surface variation(s) (Accentuation / capitalisation / breathing convention; Nasal spelling (λημψ- / ληψ-); Punctuation / spacing difference only).",
@@ -649,10 +756,14 @@
         "Swete-Amicarelli": "καὶ ἔσται ὑμῖν διατετηρημένον ἕως τῆς τεσσαρεσκαιδεκάτης τοῦ μηνὸς τούτου, καὶ σφάξουσιν αὐτὸ πᾶν τὸ πλῆθος συναγωγῆς υἱῶν Ἰσραὴλ πρὸς ἑσπέραν.",
         "1st1K-LXX": "καὶ ἔσται ὑμῖν διατετηρημένον ἕως τῆς τεσσαρεσκαιδεκάτης τοῦ μηνὸς τούτου, καὶ σφάξουσιν αὐτὸ πᾶν τὸ πλῆθος συναγωγῆς υἱῶν Ἰσραὴλ πρὸς ἑσπέραν.",
         "Swete (B/A/א)": "καὶ ἔσται ὑμῖν διατετηρημένον ἕως τῆς τεσσαρεσκαιδεκάτης τοῦ μηνὸς τούτου, καὶ σφάξουσιν αὐτὸ πᾶν τὸ πλῆθος συναγωγῆς υἱῶν Ἰσραὴλ πρὸς ἑσπέραν.",
-        "Sixtine/Brenton": "Καὶ ἔσται ὑμῖν διατετηρημένον ἕως τῆς τεσσαρεσκαιδεκάτης τοῦ μηνὸς τούτου· καὶ σφάξουσιν αὐτὸ πᾶν τὸ πλῆθος συναγωγῆς υἱῶν Ἰσραὴλ πρὸς ἑσπέραν."
+        "Sixtine/Brenton": "Καὶ ἔσται ὑμῖν διατετηρημένον ἕως τῆς τεσσαρεσκαιδεκάτης τοῦ μηνὸς τούτου· καὶ σφάξουσιν αὐτὸ πᾶν τὸ πλῆθος συναγωγῆς υἱῶν Ἰσραὴλ πρὸς ἑσπέραν.",
+        "LXX-Orthodox (Οʹ)": "καὶ ἔσται ὑμῖν διατετηρημένον ἕως τῆς τεσσαρεσκαιδεκάτης τοῦ μηνὸς τούτου, καὶ σφάξουσιν αὐτὸ πᾶν τὸ πλῆθος συναγωγῆς υἱῶν Ἰσραὴλ πρὸς ἑσπέραν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -693,10 +804,14 @@
         "Swete-Amicarelli": "καὶ λήμψονται ἀπὸ τοῦ αἵματος καὶ θήσουσιν ἐπὶ τῶν δύο σταθμῶν καὶ ἐπὶ τὴν φλιὰν ἐν τοῖς οἴκοις ἐν οἷς ἐὰν φάγωσιν αὐτὰ ἐν αὐτοῖς.",
         "1st1K-LXX": "καὶ λήμψονται ἀπὸ τοῦ αἵματος, καὶ θήσουσιν ἐπὶ τῶν δύο στακαι θμῶν καὶ ἐπὶ τὴν φλιὰν ἐν τοῖς οἴκοις ἐν οἷς ἐᾶ ἐν αὐτοῖς.",
         "Swete (B/A/א)": "καὶ λήμψονται ἀπὸ τοῦ αἵματος, καὶ θήσουσιν ἐπὶ τῶν δύο στακαι θμῶν καὶ ἐπὶ τὴν φλιὰν ἐν τοῖς οἴκοις ἐν οἷς ἐᾶ ἐν αὐτοῖς.",
-        "Sixtine/Brenton": "Καὶ λήψονται ἀπὸ τοῦ αἵματος, καὶ θήσουσιν ἐπὶ τῶν δύο σταθμῶν καὶ ἐπὶ τὴν φλιὰν, ἐν τοῖς οἴκοις ἐν οἷς ἐὰν φάγωσιν αὐτὰ ἐν αὐτοῖς."
+        "Sixtine/Brenton": "Καὶ λήψονται ἀπὸ τοῦ αἵματος, καὶ θήσουσιν ἐπὶ τῶν δύο σταθμῶν καὶ ἐπὶ τὴν φλιὰν, ἐν τοῖς οἴκοις ἐν οἷς ἐὰν φάγωσιν αὐτὰ ἐν αὐτοῖς.",
+        "LXX-Orthodox (Οʹ)": "καὶ λήψονται ἀπὸ τοῦ αἵματος καὶ θήσουσιν ἐπὶ τῶν δύο σταθμῶν καὶ ἐπὶ τὴν φλιὰν ἐν τοῖς οἴκοις, ἐν οἷς ἐὰν φάγωσιν αὐτὰ ἐν αὐτοῖς,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -768,6 +883,17 @@
             "Swete (B/A/א)"
           ],
           "reason": "Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "λήμψονται / λήψονται"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Nasal spelling (λημψ- / ληψ-)"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 6 surface variation(s) (Accentuation / capitalisation / breathing convention; Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant; Nasal spelling (λημψ- / ληψ-); Punctuation / spacing difference only).",
@@ -785,10 +911,14 @@
         "Swete-Amicarelli": "καὶ φάγονται τὰ κρέα τῇ νυκτὶ ταύτῃ ὀπτὰ πυρί, καὶ ἄζυμα ἐπὶ πικρίδων ἔδονται.",
         "1st1K-LXX": "καὶ φάγονται τὰ κρέα τῇ νυκτὶ ταύτῃ ὀπτὰ πυρί, καὶ ἄζυμα ἐπὶ πικρίδων ἔδονται.",
         "Swete (B/A/א)": "καὶ φάγονται τὰ κρέα τῇ νυκτὶ ταύτῃ ὀπτὰ πυρί, καὶ ἄζυμα ἐπὶ πικρίδων ἔδονται.",
-        "Sixtine/Brenton": "Καὶ φάγονται τὰ κρέα τῇ νυκτὶ ταύτῃ ὀπτὰ πυρὶ, καὶ ἄζυμα ἐπὶ πικρίδων ἔδονται."
+        "Sixtine/Brenton": "Καὶ φάγονται τὰ κρέα τῇ νυκτὶ ταύτῃ ὀπτὰ πυρὶ, καὶ ἄζυμα ἐπὶ πικρίδων ἔδονται.",
+        "LXX-Orthodox (Οʹ)": "καὶ φάγονται τὰ κρέα τῇ νυκτὶ ταύτῃ· ὀπτὰ πυρὶ καὶ ἄζυμα ἐπὶ πικρίδων ἔδονται."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -829,10 +959,14 @@
         "Swete-Amicarelli": "οὐκ ἔδεσθε ἀπ᾽ αὐτῶν ὠμὸν οὐδὲ ἡψημένον ἐν ὕδατι ἀλλ᾽ ἢ ὀπτὰ πυρί, κεφαλὴν σὺν τοῖς ποσὶν καὶ τοῖς ἐνδοσθίοις.",
         "1st1K-LXX": "οὐκ ἔδεσθε ἀπ’ αὐτῶν ὠμὸν οὐδὲ ἡψημένον ἐν ὕδατι ἀλλ’ ἢ ὀπτὰ πυρί, κεφαλὴν σὺν τοῖς ποσὶν καὶ τοῖς ἐνδοσθίοις.",
         "Swete (B/A/א)": "οὐκ ἔδεσθε ἀπ’ αὐτῶν ὠμὸν οὐδὲ ἡψημένον ἐν ὕδατι ἀλλ’ ἢ ὀπτὰ πυρί, κεφαλὴν σὺν τοῖς ποσὶν καὶ τοῖς ἐνδοσθίοις.",
-        "Sixtine/Brenton": "Οὐκ ἔδεσθε ἀπʼ αὐτῶν ὠμὸν, οὐδὲ ἡψημένον ἐν ὕδατι, ἀλλʼ ἢ ὀπτὰ πυρὶ, κεφαλὴν σὺν τοῖς ποσὶ καὶ τοῖς ἐνδοσθίοις."
+        "Sixtine/Brenton": "Οὐκ ἔδεσθε ἀπʼ αὐτῶν ὠμὸν, οὐδὲ ἡψημένον ἐν ὕδατι, ἀλλʼ ἢ ὀπτὰ πυρὶ, κεφαλὴν σὺν τοῖς ποσὶ καὶ τοῖς ἐνδοσθίοις.",
+        "LXX-Orthodox (Οʹ)": "οὐκ ἔδεσθε ἀπ᾿ αὐτῶν ὠμὸν οὐδὲ ἡψημένον ἐν ὕδατι, ἀλλ᾿ ἢ ὀπτὰ πυρί, κεφαλὴν σὺν τοῖς ποσὶ καὶ τοῖς ἐνδοσθίοις."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -917,6 +1051,17 @@
             "Sixtine/Brenton"
           ],
           "reason": "Euphonic movable-nu (-ν) variation"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ποσὶν / ποσὶ"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 7 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).",
@@ -934,11 +1079,43 @@
         "Swete-Amicarelli": "οὐκ ἀπολείψεται ἀπ᾽ αὐτοῦ ἕως πρωί· καὶ ὀστοῦν οὐ συντρίψεται ἀπ᾽ αὐτοῦ· τὰ δὲ καταλιπόμενα ἀπ᾽ αὐτοῦ ἕως πρωὶ ἐν πυρὶ κατακαύσετε",
         "1st1K-LXX": "οὐκ ἀπολείψεται ἀπ’ αὐτοῦ ἕως πρωί, καὶ ὀστοῦν οὐ συντρίψεται ἀπ’ αὐτοῦ· τὰ δὲ καταλιπόμενα ἀπ’ αὐτοῦ ἕως ἐν πυρὶ κατακαύσετε.",
         "Swete (B/A/א)": "οὐκ ἀπολείψεται ἀπ’ αὐτοῦ ἕως πρωί, καὶ ὀστοῦν οὐ συντρίψεται ἀπ’ αὐτοῦ· τὰ δὲ καταλιπόμενα ἀπ’ αὐτοῦ ἕως ἐν πυρὶ κατακαύσετε.",
-        "Sixtine/Brenton": "Οὐκ ἀπολείψεται ἀπʼ αὐτοῦ ἕως πρωΐ· καὶ ὀστοῦν οὐ συντρίψετε ἀπʼ αὐτοῦ· τὰ δὲ καταλειπόμενα ἀπʼ αὐτοῦ ἕως πρωῒ ἐν πυρὶ κατακαύσετε."
+        "Sixtine/Brenton": "Οὐκ ἀπολείψεται ἀπʼ αὐτοῦ ἕως πρωΐ· καὶ ὀστοῦν οὐ συντρίψετε ἀπʼ αὐτοῦ· τὰ δὲ καταλειπόμενα ἀπʼ αὐτοῦ ἕως πρωῒ ἐν πυρὶ κατακαύσετε.",
+        "LXX-Orthodox (Οʹ)": "οὐκ ἀπολείψετε ἀπ᾿ αὐτοῦ ἕως πρωΐ καὶ ὀστοῦν οὐ συντρίψετε ἀπ᾿ αὐτοῦ· τὰ δὲ καταλειπόμενα ἀπ᾿ αὐτοῦ ἕως πρωΐ ἐν πυρὶ κατακαύσετε."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "ἀπολείψεται",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli"
+          ],
+          "variants": [
+            {
+              "reading": "ἀπολείψετε",
+              "witnesses": [
+                "LXX-Orthodox (Οʹ)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 1,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "απολειψεται",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
         {
           "slot_index": 9,
           "lemma": "συντρίψεται",
@@ -952,7 +1129,8 @@
               "reading": "συντρίψετε",
               "adopt_text": "συντρίψετε",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -965,7 +1143,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1085,6 +1263,17 @@
             "Swete (B/A/א)"
           ],
           "reason": "Punctuation / spacing difference only"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "καταλιπόμενα / καταλειπόμενα"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'συντρίψεται' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over συντρίψετε (Sixtine/Brenton). Also normalised 8 orthographic/surface variation(s).",
@@ -1111,10 +1300,14 @@
         "Swete-Amicarelli": "οὕτως δὲ φάγεσθε αὐτό· αἱ ὀσφύες ὑμῶν περιεζωσμέναι, καὶ τὰ ὑποδήματα ἐν τοῖς ποσὶν ὑμῶν, καὶ αἱ βακτηρίαι ἐν ταῖς χερσὶν ὑμῶν· καὶ ἔδεσθε αὐτὸ μετὰ σπουδῆς· πάσχα ἐστὶν Κυρίῳ.",
         "1st1K-LXX": "οὕτως δὲ φάγεσθε αὐτό· αἱ ὀσφύες ὑμῶν περιεζωσμέναι, καὶ τὰ ὑποδήματα ἐν τοῖς ποσὶν ὑμῶν, καὶ αἱ βακτηρίαι ἐν ταῖς χερσὶν ὑμῶν, καὶ ἔδεσθε αὐτὸ μετὰ σπουδῆς· πάσχα ἐστὶν Κυρίῳ.",
         "Swete (B/A/א)": "οὕτως δὲ φάγεσθε αὐτό· αἱ ὀσφύες ὑμῶν περιεζωσμέναι, καὶ τὰ ὑποδήματα ἐν τοῖς ποσὶν ὑμῶν, καὶ αἱ βακτηρίαι ἐν ταῖς χερσὶν ὑμῶν, καὶ ἔδεσθε αὐτὸ μετὰ σπουδῆς· πάσχα ἐστὶν Κυρίῳ.",
-        "Sixtine/Brenton": "Οὕτω δὲ φάγεσθε αὐτό· αἱ ὀσφύες ὑμῶν περιεζωσμέναι, καὶ τὰ ὑποδήματα ἐν τοῖς ποσὶν ὑμῶν, καὶ αἱ βακτηρίαι ἐν ταῖς χερσὶν ὑμῶν· καὶ ἔδεσθε αὐτὸ μετὰ σπουδῆς· Πάσχα ἐστὶ Κυρίῳ."
+        "Sixtine/Brenton": "Οὕτω δὲ φάγεσθε αὐτό· αἱ ὀσφύες ὑμῶν περιεζωσμέναι, καὶ τὰ ὑποδήματα ἐν τοῖς ποσὶν ὑμῶν, καὶ αἱ βακτηρίαι ἐν ταῖς χερσὶν ὑμῶν· καὶ ἔδεσθε αὐτὸ μετὰ σπουδῆς· Πάσχα ἐστὶ Κυρίῳ.",
+        "LXX-Orthodox (Οʹ)": "οὕτω δὲ φάγεσθε αὐτό· αἱ ὀσφύες ὑμῶν περιεζωσμέναι, καὶ τὰ ὑποδήματα ἐν τοῖς ποσὶν ὑμῶν, καὶ αἱ βακτηρίαι ἐν ταῖς χερσὶν ὑμῶν· καὶ ἔδεσθε αὐτὸ μετὰ σπουδῆς· πάσχα ἐστὶ Κυρίῳ."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1161,6 +1354,28 @@
             "Sixtine/Brenton"
           ],
           "reason": "Euphonic movable-nu (-ν) variation"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "οὕτως / οὕτω"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Movable final sigma (οὕτω/οὕτως type)"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἐστὶν / ἐστὶ"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 4 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Movable final sigma (οὕτω/οὕτως type); Punctuation / spacing difference only).",
@@ -1178,10 +1393,14 @@
         "Swete-Amicarelli": "καὶ ἐλεύσομαι ἐν γῇ Αἰγύπτῳ ἐν τῇ νυκτὶ ταύτῃ καὶ πατάξω πᾶν πρωτότοκον ἐν γῇ Αἰγύπτῳ ἀπὸ ἀνθρώπου ἕως κτήνους, καὶ ἐν πᾶσι τοῖς θεοῖς τῶν Αἰγυπτίων ποιήσω τὴν ἐκδίκησιν· ἐγὼ Κύριος.",
         "1st1K-LXX": "καὶ ἐλεύσομαι ἐν γῇ Αἰγύπτῳ ἐν τῇ νυκτὶ ταύτῃ, καὶ πατάξω πᾶν πρωτότοκον ἐν γῇ Αἰγύπτῳ ἀπὸ ἀνθρώπου ἕως κτήνους, καὶ ἐν πᾶσι τοῖς θεοῖς τῶν Αἰγυπτίων ποιήσω τὴν ἐκδίκησιν· ἐγὼ Κύριος.",
         "Swete (B/A/א)": "καὶ ἐλεύσομαι ἐν γῇ Αἰγύπτῳ ἐν τῇ νυκτὶ ταύτῃ, καὶ πατάξω πᾶν πρωτότοκον ἐν γῇ Αἰγύπτῳ ἀπὸ ἀνθρώπου ἕως κτήνους, καὶ ἐν πᾶσι τοῖς θεοῖς τῶν Αἰγυπτίων ποιήσω τὴν ἐκδίκησιν· ἐγὼ Κύριος.",
-        "Sixtine/Brenton": "Καὶ διελεύσομαι ἐν γῇ Αἰγύπτῳ ἐν τῇ νυκτὶ ταύτῃ, καὶ πατάξω πᾶν πρωτότοκον ἐν γῇ Αἰγύπτῳ ἀπὸ ἀνθρώπου ἕως κτήνους· καὶ ἐν πᾶσι τοῖς θεοῖς τῶν Αἰγυπτίων ποιήσω τὴν ἐκδίκησιν· ἐγὼ Κύριος."
+        "Sixtine/Brenton": "Καὶ διελεύσομαι ἐν γῇ Αἰγύπτῳ ἐν τῇ νυκτὶ ταύτῃ, καὶ πατάξω πᾶν πρωτότοκον ἐν γῇ Αἰγύπτῳ ἀπὸ ἀνθρώπου ἕως κτήνους· καὶ ἐν πᾶσι τοῖς θεοῖς τῶν Αἰγυπτίων ποιήσω τὴν ἐκδίκησιν· ἐγὼ Κύριος.",
+        "LXX-Orthodox (Οʹ)": "καί διελεύσομαι ἐν γῇ Αἰγύπτῳ ἐν τῇ νυκτὶ ταύτῃ καὶ πατάξω πᾶν πρωτότοκον ἐν γῇ Αἰγύπτῳ ἀπὸ ἀνθρώπου ἕως κτήνους καὶ ἐν πᾶσι τοῖς θεοῖς τῶν Αἰγυπτίων ποιήσω τὴν ἐκδίκησιν· ἐγὼ Κύριος."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 1,
@@ -1196,7 +1415,8 @@
               "reading": "διελεύσομαι",
               "adopt_text": "διελεύσομαι",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -1209,7 +1429,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1290,10 +1510,14 @@
         "Swete-Amicarelli": "καὶ ἔσται τὸ αἷμα ὑμῖν ἐν σημείῳ ἐπὶ τῶν οἰκιῶν ἐν αἷς ὑμεῖς ἐστὲ ἐκεῖ· καὶ ὄψομαι τὸ αἷμα, καὶ σκεπάσω ὑμᾶς, καὶ οὐκ ἔσται ἐν ὑμῖν πληγὴ τοῦ ἐκτριβῆναι ὅταν παίω ἐν γῇ Αἰγύπτῳ.",
         "1st1K-LXX": "καὶ ἱστᾶι τὸ αἷμα ὑμῖν ἐν σημείῳ ἐπὶ τῶν οἰκιῶν ἐν αἷς ὑμεῖς ἐστὲ ἐκεῖ· καὶ ὄψομαι τὸ αἷμα, καὶ σκεπάσω ὑμᾶς, καὶ οὐκ ἔσται ἐν ὑμῖν πληγὴ τοῦ ἐκτριφθῆναι ὅταν παίω ἐν γῇ Αἰγύπτῳ.",
         "Swete (B/A/א)": "καὶ ἱστᾶι τὸ αἷμα ὑμῖν ἐν σημείῳ ἐπὶ τῶν οἰκιῶν ἐν αἷς ὑμεῖς ἐστὲ ἐκεῖ· καὶ ὄψομαι τὸ αἷμα, καὶ σκεπάσω ὑμᾶς, καὶ οὐκ ἔσται ἐν ὑμῖν πληγὴ τοῦ ἐκτριφθῆναι ὅταν παίω ἐν γῇ Αἰγύπτῳ.",
-        "Sixtine/Brenton": "Καὶ ἔσται τὸ αἷμα ὑμῖν ἐν σημείῳ ἐπὶ τῶν οἰκιῶν, ἐν αἷς ὑμεῖς ἔστε ἐκεῖ· καὶ ὄψομαι τὸ αἷμα, καὶ σκεπάσω ὑμᾶς, καὶ οὐκ ἔσται ἐν ὑμῖν πληγὴ τοῦ ἐκτριβῆναι ὅταν παίω ἐν γῇ Αἰγύπτῳ."
+        "Sixtine/Brenton": "Καὶ ἔσται τὸ αἷμα ὑμῖν ἐν σημείῳ ἐπὶ τῶν οἰκιῶν, ἐν αἷς ὑμεῖς ἔστε ἐκεῖ· καὶ ὄψομαι τὸ αἷμα, καὶ σκεπάσω ὑμᾶς, καὶ οὐκ ἔσται ἐν ὑμῖν πληγὴ τοῦ ἐκτριβῆναι ὅταν παίω ἐν γῇ Αἰγύπτῳ.",
+        "LXX-Orthodox (Οʹ)": "καὶ ἔσται τὸ αἷμα ὑμῖν ἐν σημείῳ ἐπὶ τῶν οἰκιῶν, ἐν αἷς ὑμεῖς ἐστε ἐκεῖ, καὶ ὄψομαι τὸ αἷμα καὶ σκεπάσω ὑμᾶς, καὶ οὐκ ἔσται ἐν ὑμῖν πληγὴ τοῦ ἐκτριβῆναι, ὅταν παίω ἐν γῇ Αἰγύπτῳ."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1369,10 +1593,14 @@
         "Swete-Amicarelli": "καὶ ἔσται ἡ ἡμέρα ὑμῖν αὕτη μνημόσυνον, καὶ ἑορτάσετε αὐτὴν ἑορτὴν Κυρίῳ εἰς πάσας τὰς γενεὰς ὑμῶν· νόμιμον αἰώνιον ἑορτάσετε αὐτήν.",
         "1st1K-LXX": "καὶ ἱστᾶι ἡ ἡμέρα ὑμῖν αὕτη μνημόσυνον, καὶ ἑορτάσετε αὐτὴν ἑορτὴν κυρίῳ εἰς πάσας τὰς γενεὰς ὑμῶν· νόμιμον αἰώνιον ἑορτάσετε αὐτήν.",
         "Swete (B/A/א)": "καὶ ἱστᾶι ἡ ἡμέρα ὑμῖν αὕτη μνημόσυνον, καὶ ἑορτάσετε αὐτὴν ἑορτὴν κυρίῳ εἰς πάσας τὰς γενεὰς ὑμῶν· νόμιμον αἰώνιον ἑορτάσετε αὐτήν.",
-        "Sixtine/Brenton": "Καὶ ἔσται ἡ ἡμέρα ὑμῖν αὕτη μνημόσυνον, καὶ ἑορτάσετε αὐτὴν ἑορτὴν Κυρίῳ εἰς πάσας τὰς γενεὰς ὑμῶν· νόμιμον αἰώνιον ἑορτάσετε αὐτήν."
+        "Sixtine/Brenton": "Καὶ ἔσται ἡ ἡμέρα ὑμῖν αὕτη μνημόσυνον, καὶ ἑορτάσετε αὐτὴν ἑορτὴν Κυρίῳ εἰς πάσας τὰς γενεὰς ὑμῶν· νόμιμον αἰώνιον ἑορτάσετε αὐτήν.",
+        "LXX-Orthodox (Οʹ)": "καὶ ἔσται ἡ ἡμέρα ὑμῖν αὕτη μνημόσυνον· καὶ ἑορτάσετε αὐτὴν ἑορτὴν Κυρίῳ εἰς πάσας τὰς γενεὰς ὑμῶν· νόμιμον αἰώνιον ἑορτάσετε αὐτήν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1426,10 +1654,14 @@
         "Swete-Amicarelli": "ἑπτὰ ἡμέρας ἄζυμα ἔδεσθε, ἀπὸ δὲ τῆς ἡμέρας τῆς πρώτης ἀφανιεῖτε ζύμην ἐκ τῶν οἰκιῶν ὑμῶν· πᾶς ὃς ἂν φάγῃ ζύμην, ἐξολεθρευθήσεται ἡ ψυχὴ ἐκείνη ἐξ Ἰσραήλ, ἀπὸ τῆς ἡμέρας τῆς πρώτης ἕως τῆς ἡμέρας τῆς ἑβδόμης.",
         "1st1K-LXX": "ἑπτὰ ἡμέρας ἄζυμα ἔδεσθε, ἀπὸ δὲ τῆς ἡμέρας τῆς πρώτης ἀφανιεῖτε ζύμην ἐκ τῶν οἰκιῶν ὑμῶν· πᾶς ὃς ἂν φάγῃ ζύμην, ἐξολεθρευθήσεται ἡ ψυχὴ ἐκείνη ἐξ Ἰσραήλ, ἀπὸ τῆς ἡμέρας τῆς πρώτης ἕως τῆς ἡμέας τῆς ἑβδόμης.",
         "Swete (B/A/א)": "ἑπτὰ ἡμέρας ἄζυμα ἔδεσθε, ἀπὸ δὲ τῆς ἡμέρας τῆς πρώτης ἀφανιεῖτε ζύμην ἐκ τῶν οἰκιῶν ὑμῶν· πᾶς ὃς ἂν φάγῃ ζύμην, ἐξολεθρευθήσεται ἡ ψυχὴ ἐκείνη ἐξ Ἰσραήλ, ἀπὸ τῆς ἡμέρας τῆς πρώτης ἕως τῆς ἡμέας τῆς ἑβδόμης.",
-        "Sixtine/Brenton": "Ἑπτὰ ἡμέρας ἄζυμα ἔδεσθε· ἀπὸ δὲ τῆς ἡμέρας τῆς πρώτης, ἀφανιεῖτε ζύμην ἐκ τῶν οἰκιῶν ὑμῶν· πᾶς ὃς ἂν φάγῃ ζύμην, ἐξολοθρευθήσεται ἡ ψυχὴ ἐκείνη ἐξ Ἰσραήλ, ἀπὸ τῆς ἡμέρας τῆς πρώτης ἕως τῆς ἡμέρας τῆς ἑβδόμης."
+        "Sixtine/Brenton": "Ἑπτὰ ἡμέρας ἄζυμα ἔδεσθε· ἀπὸ δὲ τῆς ἡμέρας τῆς πρώτης, ἀφανιεῖτε ζύμην ἐκ τῶν οἰκιῶν ὑμῶν· πᾶς ὃς ἂν φάγῃ ζύμην, ἐξολοθρευθήσεται ἡ ψυχὴ ἐκείνη ἐξ Ἰσραήλ, ἀπὸ τῆς ἡμέρας τῆς πρώτης ἕως τῆς ἡμέρας τῆς ἑβδόμης.",
+        "LXX-Orthodox (Οʹ)": "ἑπτὰ ἡμέρας ἄζυμα ἔδεσθε, ἀπὸ δὲ τῆς ἡμέρας τῆς πρώτης ἀφανιεῖτε ζύμην ἐκ τῶν οἰκιῶν ὑμῶν· πᾶς ὃς ἂν φάγῃ ζύμην, ἐξολοθρευθήσεται ἡ ψυχὴ ἐκείνη ἐξ Ἰσραὴλ ἀπὸ τῆς ἡμέρας τῆς πρώτης ἕως τῆς ἡμέρας τῆς ἑβδόμης."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 21,
@@ -1444,7 +1676,8 @@
               "reading": "ἐξολοθρευθήσεται",
               "adopt_text": "ἐξολοθρευθήσεται",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -1457,7 +1690,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1548,10 +1781,14 @@
         "Swete-Amicarelli": "καὶ ἡ ἡμέρα ἡ πρώτη κληθήσεται ἁγία, καὶ ἡ ἡμέρα ἡ ἑβδόμη κλητὴ ἁγία ἔσται ὑμῖν· πᾶν ἔργον λατρευτὸν οὐ ποιήσετε ἐν αὐταῖς, πλὴν ὅσα ποιηθήσεται πάσῃ ψυχῇ, τοῦτο μόνον ποιηθήσεται ὑμῖν.",
         "1st1K-LXX": "καὶ ἡ ἡμέρα ἡ πρώτη κληθήσεται ἁγία, καὶ ἡ ἡμέρα ἡ ἑβδόμη κλητὴ ἁγία ἔσται ὑμῖν· πᾶν ἔργον λατρευτὸν οὐ ποιήσετε ἐν αὐταῖς, πλὴν ὅσα ποιηθήσεται πάσῃ ψυχῇ, τοῦτο μόνον ποιηθήσεται ὑμῖν.",
         "Swete (B/A/א)": "καὶ ἡ ἡμέρα ἡ πρώτη κληθήσεται ἁγία, καὶ ἡ ἡμέρα ἡ ἑβδόμη κλητὴ ἁγία ἔσται ὑμῖν· πᾶν ἔργον λατρευτὸν οὐ ποιήσετε ἐν αὐταῖς, πλὴν ὅσα ποιηθήσεται πάσῃ ψυχῇ, τοῦτο μόνον ποιηθήσεται ὑμῖν.",
-        "Sixtine/Brenton": "Καὶ ἡ ἡμέρα ἡ πρώτη, κληθήσεται ἁγία· καὶ ἡ ἡμέρα ἡ ἑβδόμη, κλητὴ ἁγία ἔσται ὑμῖν· πᾶν ἔργον λατρευτὸν οὐ ποιήσετε ἐν αὐταῖς, πλὴν ὅσα ποιηθήσεται πάσῃ ψυχῇ, τοῦτο μόνον ποιηθήσεται ὑμῖν."
+        "Sixtine/Brenton": "Καὶ ἡ ἡμέρα ἡ πρώτη, κληθήσεται ἁγία· καὶ ἡ ἡμέρα ἡ ἑβδόμη, κλητὴ ἁγία ἔσται ὑμῖν· πᾶν ἔργον λατρευτὸν οὐ ποιήσετε ἐν αὐταῖς, πλὴν ὅσα ποιηθήσεται πάσῃ ψυχῇ, τοῦτο μόνον ποιηθήσεται ὑμῖν.",
+        "LXX-Orthodox (Οʹ)": "καὶ ἡ ἡμέρα ἡ πρώτη κληθήσεται ἁγία, καὶ ἡ ἡμέρα ἡ ἑβδόμη κλητὴ ἁγία ἔσται ὑμῖν· πᾶν ἔργον λατρευτὸν οὐ ποιήσετε ἐν αὐταῖς, πλὴν ὅσα ποιηθήσεται πάσῃ ψυχῇ, τοῦτο μόνον ποιηθήσεται ὑμῖν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1614,10 +1851,14 @@
         "Swete-Amicarelli": "καὶ φυλάξετε τὴν ἐντολὴν ταύτην· ἐν γὰρ τῇ ἡμέρᾳ ταύτῃ ἐξάξω τὴν δύναμιν ὑμῶν ἐκ γῆς Αἰγύπτου, καὶ ποιήσετε τὴν ἡμέραν ταύτην εἰς γενεὰς ὑμῶν νόμιμον αἰώνιον·",
         "1st1K-LXX": "καὶ φυλάξετε τὴν ἐντολὴν ταύτην· ἐν γὰρ τῇ ἡμέρᾳ ταύτῃ ἐξάξω τὴν δύναμιν ὑμῶν ἐκ γῆς Αἰγύπτου, καὶ ποιήσετε τὴν ἡμέραν ταύτην εἰς γενεὰς ὑμῶν νόμιμον αἰώνιον·",
         "Swete (B/A/א)": "καὶ φυλάξετε τὴν ἐντολὴν ταύτην· ἐν γὰρ τῇ ἡμέρᾳ ταύτῃ ἐξάξω τὴν δύναμιν ὑμῶν ἐκ γῆς Αἰγύπτου, καὶ ποιήσετε τὴν ἡμέραν ταύτην εἰς γενεὰς ὑμῶν νόμιμον αἰώνιον·",
-        "Sixtine/Brenton": "Καὶ φυλάξετε τὴν ἐντολὴν ταύτην· ἐν γὰρ τῇ ἡμέρᾳ ταύτῃ ἐξάξω τὴν δύναμιν ὑμῶν ἐκ γῆς Αἰγύπτου, καὶ ποιήσετε τὴν ἡμέραν ταύτην εἰς γενεὰς ὑμῶν νόμιμον αἰώνιον,"
+        "Sixtine/Brenton": "Καὶ φυλάξετε τὴν ἐντολὴν ταύτην· ἐν γὰρ τῇ ἡμέρᾳ ταύτῃ ἐξάξω τὴν δύναμιν ὑμῶν ἐκ γῆς Αἰγύπτου, καὶ ποιήσετε τὴν ἡμέραν ταύτην εἰς γενεὰς ὑμῶν νόμιμον αἰώνιον,",
+        "LXX-Orthodox (Οʹ)": "καὶ φυλάξετε τὴν ἐντολὴν ταύτην· ἐν γὰρ τῇ ἡμέρᾳ ταύτῃ ἐξάξω τὴν δύναμιν ὑμῶν ἐκ γῆς Αἰγύπτου, καὶ ποιήσετε τὴν ἡμέραν ταύτην εἰς γενεὰς ὑμῶν νόμιμον αἰώνιον."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1658,10 +1899,14 @@
         "Swete-Amicarelli": "ἐναρχομένου τῇ τεσσαρεσκαιδεκάτῃ ἡμέρᾳ τοῦ μηνὸς τοῦ πρώτου ἀφ᾽ ἑσπέρας ἔδεσθε ἄζυμα, ἕως ἡμέρας μιᾶς καὶ εἰκάδος τοῦ μηνὸς ἕως ἑσπέρας.",
         "1st1K-LXX": "ἀναρχομένου τῇ τεσσαρεσκαιδεκάτῃ ἡμέρᾳ τοῦ μηνὸς τοῦ πρώτου ἀφ’ ἑσπέρας ἔδεσθε ἄζυμα ἕως ἡμέρας μιᾶς καὶ εἰκάδος τοῦ μηνὸς ἴως ἑσπέρας.",
         "Swete (B/A/א)": "ἀναρχομένου τῇ τεσσαρεσκαιδεκάτῃ ἡμέρᾳ τοῦ μηνὸς τοῦ πρώτου ἀφ’ ἑσπέρας ἔδεσθε ἄζυμα ἕως ἡμέρας μιᾶς καὶ εἰκάδος τοῦ μηνὸς ἴως ἑσπέρας.",
-        "Sixtine/Brenton": "ἐναρχόμενοι τῇ τεσσαρεσκαιδεκάτῃ ἡμέρᾳ τοῦ μηνὸς τοῦ πρώτου, ἀφʼ ἑσπέρας ἔδεσθε ἄζυμα, ἕως ἡμέρας μίας καὶ εἰκάδος τοῦ μηνὸς, ἕως ἑσπέρας."
+        "Sixtine/Brenton": "ἐναρχόμενοι τῇ τεσσαρεσκαιδεκάτῃ ἡμέρᾳ τοῦ μηνὸς τοῦ πρώτου, ἀφʼ ἑσπέρας ἔδεσθε ἄζυμα, ἕως ἡμέρας μίας καὶ εἰκάδος τοῦ μηνὸς, ἕως ἑσπέρας.",
+        "LXX-Orthodox (Οʹ)": "ἐναρχόμενοι τῇ τεσσαρεσκαιδεκάτῃ ἡμέρᾳ τοῦ μηνὸς τοῦ πρώτου ἀφ᾿ ἑσπέρας ἔδεσθε ἄζυμα ἕως ἡμέρας μιᾶς καὶ εἰκάδος τοῦ μηνός, ἕως ἑσπέρας."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 0,
@@ -1674,7 +1919,8 @@
               "reading": "ἐναρχόμενοι",
               "adopt_text": "ἐναρχόμενοι",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -1687,7 +1933,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1816,10 +2062,14 @@
         "Swete-Amicarelli": "ἑπτὰ ἡμέρας ζύμη οὐχ εὑρεθήσεται ἐν ταῖς οἰκίαις ὑμῶν· πᾶς ὃς ἂν φάγῃ ζυμωτόν, ἐξολεθρευθήσεται ἡ ψυχὴ ἐκείνη ἐκ συναγωγῆς Ἰσραήλ, ἔν τε τοῖς γιώραις καὶ αὐτόχθοσιν τῆς γῆς·",
         "1st1K-LXX": "ἑπτὰ ἡμέρας ζύμη οὐχ εὑρεθήσεται ἐν ταῖς οἰκίαις ὑμῶν· πᾶς ὃς ἄν φάγῃ ζυμωτόν, ἐξολεθρευθήσεται ἡ ψυχὴ ἐκείνη ἐκ συναγωγῆς Ἰσραήλ, ἔν τε τοῖς γιώραις καὶ αὐτόχθοσιν τῆς γῆς·",
         "Swete (B/A/א)": "ἑπτὰ ἡμέρας ζύμη οὐχ εὑρεθήσεται ἐν ταῖς οἰκίαις ὑμῶν· πᾶς ὃς ἄν φάγῃ ζυμωτόν, ἐξολεθρευθήσεται ἡ ψυχὴ ἐκείνη ἐκ συναγωγῆς Ἰσραήλ, ἔν τε τοῖς γιώραις καὶ αὐτόχθοσιν τῆς γῆς·",
-        "Sixtine/Brenton": "Ἑπτὰ ἡμέρας ζύμη οὐχ εὑρεθήσεται ἐν ταῖς οἰκιαῖς ὑμῶν· πᾶς ὃς ἂν φάγῃ ζυμωτὸν, ἐξολοθρευθήσεται ἡ ψυχὴ ἐκείνη ἐκ συναγωγῆς Ἰσραήλ· ἔν τε τοῖς γειώραις, καὶ αὐτόχθοσι τῆς γῆς."
+        "Sixtine/Brenton": "Ἑπτὰ ἡμέρας ζύμη οὐχ εὑρεθήσεται ἐν ταῖς οἰκιαῖς ὑμῶν· πᾶς ὃς ἂν φάγῃ ζυμωτὸν, ἐξολοθρευθήσεται ἡ ψυχὴ ἐκείνη ἐκ συναγωγῆς Ἰσραήλ· ἔν τε τοῖς γειώραις, καὶ αὐτόχθοσι τῆς γῆς.",
+        "LXX-Orthodox (Οʹ)": "ἑπτὰ ἡμέρας ζύμη οὐχ εὑρεθήσεται ἐν ταῖς οἰκίαις ὑμῶν· πᾶς ὃς ἂν φάγῃ ζυμωτόν, ἐξολοθρευθήσεται ἡ ψυχὴ ἐκείνη ἐκ συναγωγῆς Ἰσραήλ, ἔν τε τοῖς γειώραις καὶ αὐτόχθοσι τῆς γῆς·"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 14,
@@ -1834,7 +2084,8 @@
               "reading": "ἐξολοθρευθήσεται",
               "adopt_text": "ἐξολοθρευθήσεται",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -1847,7 +2098,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -1956,6 +2207,28 @@
             "Sixtine/Brenton"
           ],
           "reason": "Punctuation / spacing difference only"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "γιώραις / γειώραις"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "αὐτόχθοσιν / αὐτόχθοσι"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'ἐξολεθρευθήσεται' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἐξολοθρευθήσεται (Sixtine/Brenton). Also normalised 8 orthographic/surface variation(s).",
@@ -1982,10 +2255,14 @@
         "Swete-Amicarelli": "πᾶν ζυμωτὸν οὐκ ἔδεσθε, ἐν παντὶ δὲ κατοικητηρίῳ ὑμῶν ἔδεσθε ἄζυμα.",
         "1st1K-LXX": "πᾶν ζυμωτὸν οὐκ ἴδεσθε, ἐν παντὶ ’δε κατοικητηρίῳ ὑμῶν ἔδεσθε ἄζυμα.",
         "Swete (B/A/א)": "πᾶν ζυμωτὸν οὐκ ἴδεσθε, ἐν παντὶ ’δε κατοικητηρίῳ ὑμῶν ἔδεσθε ἄζυμα.",
-        "Sixtine/Brenton": "Πᾶν ζυμωτὸν οὐκ ἔδεσθε, ἐν παντὶ δὲ κατοικητηρίῳ ὑμῶν ἔδεσθε ἄζυμα."
+        "Sixtine/Brenton": "Πᾶν ζυμωτὸν οὐκ ἔδεσθε, ἐν παντὶ δὲ κατοικητηρίῳ ὑμῶν ἔδεσθε ἄζυμα.",
+        "LXX-Orthodox (Οʹ)": "πᾶν ζυμωτὸν οὐκ ἔδεσθε, ἐν παντὶ δὲ κατοικητηρίῳ ὑμῶν ἔδεσθε ἄζυμα."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2039,10 +2316,14 @@
         "Swete-Amicarelli": "Ἐκάλεσεν δὲ Μωυσῆς πᾶσαν γερουσίαν υἱῶν Ἰσραὴλ καὶ εἶπεν πρὸς αὐτούς Ἀπελθόντες λάβετε ὑμῖν ἑαυτοῖς πρόβατον κατὰ συγγενίαν ὑμῶν, καὶ θύσετε τὸ πάσχα.",
         "1st1K-LXX": "Ἐκάλεσεν δὲ Μωυσῆς πᾶσαν γερουσίαν υἱῶν Ἰσραὴλ καὶ εἶπεν πρὸς αὐτούς Ἀπελθόντες λάβετε ὑμῖν ἑαυτοῖς πρόβατον κατὰ συγγενίαν ὑμῶν, καὶ θύσετε τὸ πόσχα.",
         "Swete (B/A/א)": "Ἐκάλεσεν δὲ Μωυσῆς πᾶσαν γερουσίαν υἱῶν Ἰσραὴλ καὶ εἶπεν πρὸς αὐτούς Ἀπελθόντες λάβετε ὑμῖν ἑαυτοῖς πρόβατον κατὰ συγγενίαν ὑμῶν, καὶ θύσετε τὸ πόσχα.",
-        "Sixtine/Brenton": "Ἐκάλεσε δὲ Μωυσῆς πᾶσαν γερουσίαν υἱῶν Ἰσραὴλ, καὶ εἶπε πρὸς αὐτοὺς, ἀπελθόντες λάβετε ὑμῖν αὐτοῖς πρόβατον κατὰ συγγενείας ὑμῶν, καὶ θύσατε τὸ πάσχα."
+        "Sixtine/Brenton": "Ἐκάλεσε δὲ Μωυσῆς πᾶσαν γερουσίαν υἱῶν Ἰσραὴλ, καὶ εἶπε πρὸς αὐτοὺς, ἀπελθόντες λάβετε ὑμῖν αὐτοῖς πρόβατον κατὰ συγγενείας ὑμῶν, καὶ θύσατε τὸ πάσχα.",
+        "LXX-Orthodox (Οʹ)": "Ἐκάλεσε δὲ Μωυσῆς πᾶσαν γερουσίαν υἱῶν Ἰσραὴλ καὶ εἶπε πρὸς αὐτούς· ἀπελθόντες λάβετε ὑμῖν αὐτοῖς πρόβατον κατὰ συγγενείας ὑμῶν καὶ θύσατε τὸ πάσχα."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 14,
@@ -2057,7 +2338,8 @@
               "reading": "αὐτοῖς",
               "adopt_text": "αὐτοῖς",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -2070,7 +2352,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2102,7 +2384,8 @@
               "reading": "συγγενείας",
               "adopt_text": "συγγενείας",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -2115,7 +2398,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2147,7 +2430,8 @@
               "reading": "θύσατε",
               "adopt_text": "θύσατε",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -2160,7 +2444,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2247,6 +2531,18 @@
             "Swete (B/A/א)"
           ],
           "reason": "Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Ἐκάλεσεν / Ἐκάλεσε",
+            "εἶπεν / εἶπε"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'ἑαυτοῖς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over αὐτοῖς (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'συγγενίαν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over συγγενείας (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'θύσετε' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over θύσατε (Sixtine/Brenton). Also normalised 6 orthographic/surface variation(s).",
@@ -2273,10 +2569,14 @@
         "Swete-Amicarelli": "λήμψεσθε δὲ δέσμην ὑσσώπου, καὶ βάψαντες ἀπὸ τοῦ αἵματος τοῦ παρά τὴν θύραν καθίξετε τῆς φλιᾶς καὶ ἐπ᾽ ἀμφοτέρων τῶν σταθμῶν, ἀπὸ τοῦ αἵματος ὅ ἐστιν παρὰ τὴν θύραν· ὑμεῖς δὲ οὐκ ἐξελεύσεσθε ἕκαστος τὴν θύραν τοῦ οἴκου αὐτοῦ ἕως πρωί.",
         "1st1K-LXX": "λήμΨεσθε δὲ δέσμην ὑσσώπου, καὶ βάψαντες ἀπὸ τοῦ αἵματος τοῦ παρὰ τὴν θύραν καθίξετε τῆς φλιᾶς καὶ ἐπ’ ἀμφοτέρων τῶν ἀπὸ τοῦ αἵματος ὅ ἐστιν παρὰ τὴν θύραν· ὑμεῖς δὲ οὐκ ἐξ ἕκαστος τὴν θύραν τοῦ οἴκου αὐτοῦ ἕως πρωί.",
         "Swete (B/A/א)": "λήμΨεσθε δὲ δέσμην ὑσσώπου, καὶ βάψαντες ἀπὸ τοῦ αἵματος τοῦ παρὰ τὴν θύραν καθίξετε τῆς φλιᾶς καὶ ἐπ’ ἀμφοτέρων τῶν ἀπὸ τοῦ αἵματος ὅ ἐστιν παρὰ τὴν θύραν· ὑμεῖς δὲ οὐκ ἐξ ἕκαστος τὴν θύραν τοῦ οἴκου αὐτοῦ ἕως πρωί.",
-        "Sixtine/Brenton": "Λήψεσθε δὲ δέσμην ὑσσώπου, καὶ βάψαντες ἀπὸ τοῦ αἵματος τοῦ παρὰ τὴν θύραν, καθίξετε τῆς φλιᾶς, καὶ ἐπʼ ἀμφοτέρων τῶν σταθμῶν, ἀπὸ τοῦ αἵματος ὅ ἐστι παρὰ τὴν θύραν· ὑμεῖς δὲ οὐκ ἐξελεύσεσθε ἕκαστος τὴν θύραν τοῦ οἴκου αὐτοῦ ἕως πρωΐ."
+        "Sixtine/Brenton": "Λήψεσθε δὲ δέσμην ὑσσώπου, καὶ βάψαντες ἀπὸ τοῦ αἵματος τοῦ παρὰ τὴν θύραν, καθίξετε τῆς φλιᾶς, καὶ ἐπʼ ἀμφοτέρων τῶν σταθμῶν, ἀπὸ τοῦ αἵματος ὅ ἐστι παρὰ τὴν θύραν· ὑμεῖς δὲ οὐκ ἐξελεύσεσθε ἕκαστος τὴν θύραν τοῦ οἴκου αὐτοῦ ἕως πρωΐ.",
+        "LXX-Orthodox (Οʹ)": "λήψεσθε δὲ δέσμην ὑσσώπου, καὶ βάψαντες ἀπὸ τοῦ αἵματος τοῦ παρὰ τὴν θύραν καθίξετε τῆς φλιᾶς καὶ ἐπ᾿ ἀμφοτέρων τῶν σταθμῶν ἀπὸ τοῦ αἵματος, ὅ ἐστι παρὰ τὴν θύραν· ὑμεῖς δὲ οὐκ ἐξελεύσεσθε ἕκαστος τὴν θύραν τοῦ οἴκου αὐτοῦ ἕως πρωΐ."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2385,6 +2685,28 @@
             "Sixtine/Brenton"
           ],
           "reason": "Accent or breathing differs between accented editions (editorial interpretation)"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "λήμψεσθε / λήψεσθε"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Nasal spelling (λημψ- / ληψ-)"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἐστιν / ἐστι"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 9 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant; Euphonic movable-nu (-ν) variation; Nasal spelling (λημψ- / ληψ-); Punctuation / spacing difference only).",
@@ -2402,10 +2724,14 @@
         "Swete-Amicarelli": "καὶ παρελεύσεται Κύριος πατάξαι τοὺς Αἰγυπτίους, καὶ ὄψεται τὸ αἷμα ἐπὶ τῆς φλιᾶς καὶ ἐπ᾽ ἀμφοτέρων τῶν σταθμῶν· καὶ παρελεύσεται Κύριος τὴν θύραν, καὶ οὐκ ἀφήσει τὸν ὀλεθρεύοντα εἰσελθεῖν εἰς τὰς οἰκίας ὑμῶν πατάξαι.",
         "1st1K-LXX": "καὶ παρελεύσεται Κύριος πατάξαι τοὺς Αἰγυπτίους, καὶ ὄψεται τὸ αἷμα ἐπὶ τῆς φλιᾶς καὶ ἐπ’ ἀμφοτέρων τῶν σταθμῶν· καὶ παρελεύσεται κύριος τὴν θύραν, καὶ οὐκ ἀφήσει τὸν ὀλεθρεύοντα εἰσελθεῖν εἰς τὰς οἰκίας ὑμῶν πατάξαι.",
         "Swete (B/A/א)": "καὶ παρελεύσεται Κύριος πατάξαι τοὺς Αἰγυπτίους, καὶ ὄψεται τὸ αἷμα ἐπὶ τῆς φλιᾶς καὶ ἐπ’ ἀμφοτέρων τῶν σταθμῶν· καὶ παρελεύσεται κύριος τὴν θύραν, καὶ οὐκ ἀφήσει τὸν ὀλεθρεύοντα εἰσελθεῖν εἰς τὰς οἰκίας ὑμῶν πατάξαι.",
-        "Sixtine/Brenton": "Καὶ παρελεύσεται Κύριος πατάξαι τοὺς Αἰγυπτίους, καὶ ὄψεται τὸ αἷμα ἐπὶ τῆς φλιᾶς, καὶ ἐπʼ ἀμφοτέρων τῶν σταθμῶν· καὶ παρελεύσεται Κύριος τὴν θύραν, καὶ οὐκ ἀφήσει τὸν ὀλοθρεύοντα εἰσελθεῖν εἰς τὰς οἰκίας ὑμῶν πατάξαι."
+        "Sixtine/Brenton": "Καὶ παρελεύσεται Κύριος πατάξαι τοὺς Αἰγυπτίους, καὶ ὄψεται τὸ αἷμα ἐπὶ τῆς φλιᾶς, καὶ ἐπʼ ἀμφοτέρων τῶν σταθμῶν· καὶ παρελεύσεται Κύριος τὴν θύραν, καὶ οὐκ ἀφήσει τὸν ὀλοθρεύοντα εἰσελθεῖν εἰς τὰς οἰκίας ὑμῶν πατάξαι.",
+        "LXX-Orthodox (Οʹ)": "καὶ παρελεύσεται Κύριος πατάξαι τοὺς Αἰγυπτίους καὶ ὄψεται τὸ αἷμα ἐπὶ τῆς φλιᾶς καὶ ἐπ᾿ ἀμφοτέρων τῶν σταθμῶν, καὶ παρελεύσεται Κύριος τὴν θύραν καὶ οὐκ ἀφήσει τὸν ὀλοθρεύοντα εἰσελθεῖν εἰς τὰς οἰκίας ὑμῶν πατάξαι."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 27,
@@ -2420,7 +2746,8 @@
               "reading": "ὀλοθρεύοντα",
               "adopt_text": "ὀλοθρεύοντα",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -2433,7 +2760,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2527,10 +2854,14 @@
         "Swete-Amicarelli": "καὶ φυλάξεσθε τὸ ῥῆμα τοῦτο νόμιμον σεαυτῷ καὶ τοῖς υἱοῖς σου ἕως αἰῶνος.",
         "1st1K-LXX": "καὶ φυλάξεσθε τὸ ῥῆμα τοῦτο νόμιμον σεαυτῷ καὶ τοῖς υἱοῖς σου ἕως αἰῶνος.",
         "Swete (B/A/א)": "καὶ φυλάξεσθε τὸ ῥῆμα τοῦτο νόμιμον σεαυτῷ καὶ τοῖς υἱοῖς σου ἕως αἰῶνος.",
-        "Sixtine/Brenton": "Καὶ φυλάξασθε τὸ ῥῆμα τοῦτο νόμιμον σεαυτῷ, καὶ τοῖς υἱοῖς σου, ἕως αἰῶνος."
+        "Sixtine/Brenton": "Καὶ φυλάξασθε τὸ ῥῆμα τοῦτο νόμιμον σεαυτῷ, καὶ τοῖς υἱοῖς σου, ἕως αἰῶνος.",
+        "LXX-Orthodox (Οʹ)": "καὶ φυλάξασθε τὸ ρῆμα τοῦτο νόμιμον σεαυτῷ, καὶ τοῖς υἱοῖς σου ἕως αἰῶνος."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 1,
@@ -2545,7 +2876,8 @@
               "reading": "φυλάξασθε",
               "adopt_text": "φυλάξασθε",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -2558,7 +2890,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2637,10 +2969,14 @@
         "Swete-Amicarelli": "ἐὰν δὲ εἰσέλθητε εἰς τὴν γῆν ἣν ἂν δῷ Κύριος ὑμῖν καθότι ἐλάλησεν, φυλάξεσθε τὴν λατρίαν ταύτην·",
         "1st1K-LXX": "ἐὰν δὲ εἰσέλθητε εἰς τὴν γῆν ἣν ἢν δῷ κύριος ὑμῖν καθότι ἐλάλησεν, φυλάξεσθε τὴν λατρίαν ταύτην·",
         "Swete (B/A/א)": "ἐὰν δὲ εἰσέλθητε εἰς τὴν γῆν ἣν ἢν δῷ κύριος ὑμῖν καθότι ἐλάλησεν, φυλάξεσθε τὴν λατρίαν ταύτην·",
-        "Sixtine/Brenton": "Ἐὰν δὲ εἰσέλθητε εἰς τὴν γῆν, ἣν ἂν δῷ Κύριος ὑμῖν, καθότι ἐλάλησε, φυλάξασθε τὴν λατρείαν ταύτην."
+        "Sixtine/Brenton": "Ἐὰν δὲ εἰσέλθητε εἰς τὴν γῆν, ἣν ἂν δῷ Κύριος ὑμῖν, καθότι ἐλάλησε, φυλάξασθε τὴν λατρείαν ταύτην.",
+        "LXX-Orthodox (Οʹ)": "ἐὰν δὲ εἰσέλθητε εἰς τὴν γῆν, ἣν ἂν δῷ Κύριος ὑμῖν, καθότι ἐλάλησε, φυλάξασθε τὴν λατρείαν ταύτην."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 13,
@@ -2655,7 +2991,8 @@
               "reading": "φυλάξασθε",
               "adopt_text": "φυλάξασθε",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -2668,7 +3005,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2778,6 +3115,17 @@
             "Sixtine/Brenton"
           ],
           "reason": "Punctuation / spacing difference only"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "λατρίαν / λατρείαν"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'φυλάξεσθε' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over φυλάξασθε (Sixtine/Brenton). Also normalised 8 orthographic/surface variation(s).",
@@ -2804,10 +3152,14 @@
         "Swete-Amicarelli": "καὶ ἔσται ἐὰν λέγωσιν πρὸς ὑμᾶς υἱοὶ ὑμῶν Τίς ἡ λατρία αὕτη;",
         "1st1K-LXX": "καὶ ἔσται ἐὰν λέγωσιν πρὸς ὑμᾶς υἱοὶ ὑμῶν τίς ἡ λάτρια αὕτη;",
         "Swete (B/A/א)": "καὶ ἔσται ἐὰν λέγωσιν πρὸς ὑμᾶς υἱοὶ ὑμῶν τίς ἡ λάτρια αὕτη;",
-        "Sixtine/Brenton": "Καὶ ἐσται ἐὰν λέγωσι πρὸς ὑμᾶς οἱ υἱοὶ ὑμῶν, τίς ἡ λατρεία αὕτη;"
+        "Sixtine/Brenton": "Καὶ ἐσται ἐὰν λέγωσι πρὸς ὑμᾶς οἱ υἱοὶ ὑμῶν, τίς ἡ λατρεία αὕτη;",
+        "LXX-Orthodox (Οʹ)": "καὶ ἔσται ἐὰν λέγωσι πρὸς ὑμᾶς οἱ υἱοὶ ὑμῶν· τίς ἡ λατρεία αὕτη;"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -2822,7 +3174,8 @@
               "reading": "οἱ",
               "adopt_text": "οἱ",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -2835,7 +3188,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -2926,6 +3279,28 @@
             "Swete (B/A/א)"
           ],
           "reason": "Koine/Uncial itacistic spelling (ει / ι equivalence)"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "λέγωσιν / λέγωσι"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "λατρία / λατρεία"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "[Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over οἱ (Sixtine/Brenton). Also normalised 6 orthographic/surface variation(s).",
@@ -2952,10 +3327,14 @@
         "Swete-Amicarelli": "καὶ ἐρεῖτε αὐτοῖς Θυσία τὸ πάσχα τοῦτο Κυρίῳ, ὡς ἐσκέπασεν τοὺς οἴκους τῶν υἱῶν Ἰσραὴλ ἐν Αἰγύπτῳ, ἡνίκα ἐπάταξεν τοὺς Αἰγυπτίους, τοὺς δὲ οἴκους ἡμῶν ἐρρύσατο. καὶ κύψας ὁ λαὸς προσεκύνησεν.",
         "1st1K-LXX": "καὶ ἐρεῖτε αὐτοῖς Θυσία τὸ τοῦτο κυρίῳ, ὡς ἐσκέπασεν τοὺς οἴκους τῶν υἱῶν Ἰσραὴλ ἐν ἡνίκα ἐπάταξεν τοὺς Αἰγυπτίους, τοὺς δὲ οἴκους ἡμῶν ἐρρύσατο. καὶ κύψας ὁ λαὸς προσεκύνησεν.",
         "Swete (B/A/א)": "καὶ ἐρεῖτε αὐτοῖς Θυσία τὸ τοῦτο κυρίῳ, ὡς ἐσκέπασεν τοὺς οἴκους τῶν υἱῶν Ἰσραὴλ ἐν ἡνίκα ἐπάταξεν τοὺς Αἰγυπτίους, τοὺς δὲ οἴκους ἡμῶν ἐρρύσατο. καὶ κύψας ὁ λαὸς προσεκύνησεν.",
-        "Sixtine/Brenton": "Καὶ ἐρεῖτε αὐτοῖς, θυσία τὸ πάσχα τοῦτο Κυρίῳ, ὡς ἐσκέπασε τοὺς οἴκους τῶν υἱῶν Ἰσραὴλ ἐν Αἰγύπτῳ, ἡνίκα ἐπάταξε τοὺς Αἰγυπτίους, τοὺς δὲ οἴκους ἡμῶν ἐῤῥύσατο· καὶ κύψας ὁ λαὸς προσεκύνησε."
+        "Sixtine/Brenton": "Καὶ ἐρεῖτε αὐτοῖς, θυσία τὸ πάσχα τοῦτο Κυρίῳ, ὡς ἐσκέπασε τοὺς οἴκους τῶν υἱῶν Ἰσραὴλ ἐν Αἰγύπτῳ, ἡνίκα ἐπάταξε τοὺς Αἰγυπτίους, τοὺς δὲ οἴκους ἡμῶν ἐῤῥύσατο· καὶ κύψας ὁ λαὸς προσεκύνησε.",
+        "LXX-Orthodox (Οʹ)": "καὶ ἐρεῖτε αὐτοῖς· θυσία τὸ πάσχα τοῦτο Κυρίῳ, ὡς ἐσκέπασε τοὺς οἴκους τῶν υἱῶν Ἰσραὴλ ἐν Αἰγύπτῳ, ἡνίκα ἐπάταξε τοὺς Αἰγυπτίους, τοὺς δὲ οἴκους ἡμῶν ἐρρύσατο. καὶ κύψας ὁ λαὸς προσεκύνησε."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3070,6 +3449,19 @@
             "Sixtine/Brenton"
           ],
           "reason": "Euphonic movable-nu (-ν) variation"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἐσκέπασεν / ἐσκέπασε",
+            "ἐπάταξεν / ἐπάταξε",
+            "προσεκύνησεν. / προσεκύνησε."
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 10 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).",
@@ -3087,10 +3479,14 @@
         "Swete-Amicarelli": "καὶ ἀπελθόντες ἐποίησαν οἱ υἱοὶ Ἰσραὴλ καθὰ ἐνετείλατο Κύριος τῷ Μωσῇ, οὕτως ἐποίησαν.",
         "1st1K-LXX": "καὶ ἀπελθόντες ἐποίησαν οἱ υἱοὶ Ἰσραὴλ καθὰ ἐνετείλατο κύριος τῷ Μωσῇ, οὕτως ἐποίησαν.",
         "Swete (B/A/א)": "καὶ ἀπελθόντες ἐποίησαν οἱ υἱοὶ Ἰσραὴλ καθὰ ἐνετείλατο κύριος τῷ Μωσῇ, οὕτως ἐποίησαν.",
-        "Sixtine/Brenton": "Καὶ ἀπελθόντες ἐποίησαν οἱ υἱοὶ Ἰσραὴλ, καθὰ ἐνετείλατο Κύριος τῷ Μωυσῇ καὶ Ἀαρῶν, οὕτως ἐποίησαν."
+        "Sixtine/Brenton": "Καὶ ἀπελθόντες ἐποίησαν οἱ υἱοὶ Ἰσραὴλ, καθὰ ἐνετείλατο Κύριος τῷ Μωυσῇ καὶ Ἀαρῶν, οὕτως ἐποίησαν.",
+        "LXX-Orthodox (Οʹ)": "καὶ ἀπελθόντες ἐποίησαν οἱ υἱοὶ Ἰσραὴλ καθὰ ἐνετείλατο Κύριος τῷ Μωυσῇ καὶ Ἀαρών, οὕτως ἐποίησαν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 10,
@@ -3105,7 +3501,8 @@
               "reading": "Μωυσῇ καὶ Ἀαρῶν",
               "adopt_text": "Μωυσῇ καὶ Ἀαρῶν",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -3118,7 +3515,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3198,10 +3595,14 @@
         "Swete-Amicarelli": "Ἐγενήθη δὲ μεσούσης τῆς νυκτὸς καὶ Κύριος ἐπάταξεν πᾶν πρωτότοκον ἐν γῇ Αἰγύπτῳ, ἀπὸ πρωτοτόκου Φαραὼ τοῦ καθημένου ἐπὶ τοῦ θρόνου ἕως πρωτοτόκου τῆς αἰχμαλωτίδος τῆς ἐν τῷ λάκκῳ, καὶ ἕως πρωτοτόκου παντὸς κτήνους.",
         "1st1K-LXX": "Ἐγενήθη δὲ μεσούσης τῆς νυκτὸς καὶ Κύριος ἐπάταξεν πᾶν πρωτότοκον ἐν γῇ Αἰγύπτῳ, ἀπὸ πρωτοτόκου Φαραὼ τοῦ καθημένου ἐπὶ τοῦ θρόνου ἕως πρωτοτόκου τῆς αἰχμαλωτίδος τῆς ἐν τῷ λάκκῳ, καὶ ἕως πρωτοτόκου παντὸς κτήνους.",
         "Swete (B/A/א)": "Ἐγενήθη δὲ μεσούσης τῆς νυκτὸς καὶ Κύριος ἐπάταξεν πᾶν πρωτότοκον ἐν γῇ Αἰγύπτῳ, ἀπὸ πρωτοτόκου Φαραὼ τοῦ καθημένου ἐπὶ τοῦ θρόνου ἕως πρωτοτόκου τῆς αἰχμαλωτίδος τῆς ἐν τῷ λάκκῳ, καὶ ἕως πρωτοτόκου παντὸς κτήνους.",
-        "Sixtine/Brenton": "Ἐγενήθη δὲ μεσούσης τῆς νυκτὸς, καὶ Κύριος ἐπάταξε πᾶν πρωτότοκον ἐν γῇ Αἰγύπτῳ, ἀπὸ πρωτοτόκου Φαραὼ τοῦ καθημένου ἐπὶ τοῦ θρόνου, ἕως πρωτοτόκου τῆς αἰχμαλωτίδος τῆς ἐν τῷ λάκκῳ, καὶ ἕως πρωτοτόκου παντὸς κτήνους."
+        "Sixtine/Brenton": "Ἐγενήθη δὲ μεσούσης τῆς νυκτὸς, καὶ Κύριος ἐπάταξε πᾶν πρωτότοκον ἐν γῇ Αἰγύπτῳ, ἀπὸ πρωτοτόκου Φαραὼ τοῦ καθημένου ἐπὶ τοῦ θρόνου, ἕως πρωτοτόκου τῆς αἰχμαλωτίδος τῆς ἐν τῷ λάκκῳ, καὶ ἕως πρωτοτόκου παντὸς κτήνους.",
+        "LXX-Orthodox (Οʹ)": "Ἐγενήθη δὲ μεσούσης τῆς νυκτὸς καὶ Κύριος ἐπάταξε πᾶν πρωτότοκον ἐν γῇ Αἰγύπτῳ, ἀπὸ πρωτοτόκου Φαραὼ τοῦ καθημένου ἐπὶ τοῦ θρόνου ἕως πρωτοτόκου τῆς αἰχμαλωτίδος τῆς ἐν τῷ λάκκῳ καὶ ἕως πρωτοτόκου παντὸς κτήνους."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3236,6 +3637,17 @@
             "Sixtine/Brenton"
           ],
           "reason": "Punctuation / spacing difference only"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἐπάταξεν / ἐπάταξε"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).",
@@ -3253,10 +3665,14 @@
         "Swete-Amicarelli": "καὶ ἀναστὰς Φαραὼ νυκτὸς καὶ οἱ θεράποντες αὐτοῦ καὶ πάντες οἱ Αἰγύπτιοι, καὶ ἐγενήθη κραυγὴ μεγάλη ἐν πάσῃ γῇ Αἰγύπτῳ· οὐ γὰρ ἦν οἰκία ἐν ᾗ οὐκ ἦν ἐν αὐτῇ τεθνηκώς.",
         "1st1K-LXX": "καὶ ἀναστὰς Φαραὼ νυκτὸς καὶ οἱ θεράποντες αὐτοῦ καὶ πάντες οἱ Αἰγύπτιοι, καὶ ἐγενήθη κραυγὴ μεγάλη ἐν πάση γῇ Αἰγύπτῳ· οὐ γὰρ ἦν οἰκία ἐν ᾗ οὐκ ἦν ἐν αὐτῇ τεθνηκώς.",
         "Swete (B/A/א)": "καὶ ἀναστὰς Φαραὼ νυκτὸς καὶ οἱ θεράποντες αὐτοῦ καὶ πάντες οἱ Αἰγύπτιοι, καὶ ἐγενήθη κραυγὴ μεγάλη ἐν πάση γῇ Αἰγύπτῳ· οὐ γὰρ ἦν οἰκία ἐν ᾗ οὐκ ἦν ἐν αὐτῇ τεθνηκώς.",
-        "Sixtine/Brenton": "Καὶ ἀναστὰς Φαραὼ νυκτὸς, καὶ οἱ θεράποντες αὐτοῦ, καὶ πάντες οἱ Αἰγύπτιοι, καὶ ἔγενήθη κραυγὴ μεγάλη ἐν πάσῃ γῇ Αἰγύπτῳ· οὐ γὰρ ἦν οἰκία, ἐν ᾗ οὐκ ἦν ἐν αὐτῇ τεθνηκώς."
+        "Sixtine/Brenton": "Καὶ ἀναστὰς Φαραὼ νυκτὸς, καὶ οἱ θεράποντες αὐτοῦ, καὶ πάντες οἱ Αἰγύπτιοι, καὶ ἔγενήθη κραυγὴ μεγάλη ἐν πάσῃ γῇ Αἰγύπτῳ· οὐ γὰρ ἦν οἰκία, ἐν ᾗ οὐκ ἦν ἐν αὐτῇ τεθνηκώς.",
+        "LXX-Orthodox (Οʹ)": "καὶ ἀναστὰς Φαραὼ νυκτὸς καὶ οἱ θεράποντες αὐτοῦ καὶ πάντες οἱ Αἰγύπτιοι καὶ ἐγενήθη κραυγή μεγάλη ἐν πάσῃ γῇ Αἰγύπτῳ· οὐ γὰρ ἦν οἰκία, ἐν ᾗ οὐκ ἦν ἐν αὐτῇ τεθνηκώς."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3342,11 +3758,44 @@
         "Swete-Amicarelli": "καὶ ἐκάλεσεν Φαραὼ Μωυσῆν καὶ Ἀαρὼν νυκτὸς καὶ εἶπεν αὐτοῖς Ἀνάστητε καὶ ἐξέλθατε ἐκ τοῦ λαοῦ μου, καὶ ὑμεῖς καὶ οἱ υἱοὶ Ἰσραήλ· βαδίζετε καὶ λατρεύσατε Κυρίῳ τῷ θεῷ ὑμῶν καθὰ λέγετε·",
         "1st1K-LXX": "καὶ ἐκάλεσεν Φαραὼ Μωυσῆν καὶ Ἀαρὼν νυκτὸς καὶ εἶπεν αὐτοῖς Ἀνάστητε καὶ ἐξέλθατε ἐκ τοῦ λαοῦ μου, καὶ ὑμεῖς καὶ οἱ υἱοὶ Ἰσραήλ· βαδίζετε καὶ λατρεύσατε Κυρίῳ τῷ θεῷ ὑμῶν καθὰ F λέγετε·",
         "Swete (B/A/א)": "καὶ ἐκάλεσεν Φαραὼ Μωυσῆν καὶ Ἀαρὼν νυκτὸς καὶ εἶπεν αὐτοῖς Ἀνάστητε καὶ ἐξέλθατε ἐκ τοῦ λαοῦ μου, καὶ ὑμεῖς καὶ οἱ υἱοὶ Ἰσραήλ· βαδίζετε καὶ λατρεύσατε Κυρίῳ τῷ θεῷ ὑμῶν καθὰ F λέγετε·",
-        "Sixtine/Brenton": "Καὶ ἐκάλεσε Φαραὼ Μωυσῆν καὶ Ἀαρὼν νυκτὸς, καὶ εἶπεν αὐτοῖς, ἀνάστητε, καὶ ἐξέλθατε ἐκ τοῦ λαοῦ μου, καὶ ὑμεῖς, καὶ οἱ υἱοὶ Ἰσραήλ· βαδίζετε καὶ λατρεύσατε Κυρίῳ τῷ Θεῷ ὑμῶν, καθὰ λέγετε."
+        "Sixtine/Brenton": "Καὶ ἐκάλεσε Φαραὼ Μωυσῆν καὶ Ἀαρὼν νυκτὸς, καὶ εἶπεν αὐτοῖς, ἀνάστητε, καὶ ἐξέλθατε ἐκ τοῦ λαοῦ μου, καὶ ὑμεῖς, καὶ οἱ υἱοὶ Ἰσραήλ· βαδίζετε καὶ λατρεύσατε Κυρίῳ τῷ Θεῷ ὑμῶν, καθὰ λέγετε.",
+        "LXX-Orthodox (Οʹ)": "καὶ ἐκάλεσε Φαραὼ Μωυσῆν καὶ Ἀαρὼν νυκτὸς καὶ εἶπεν αὐτοῖς· ἀνάστητε καὶ ἐξέλθετε ἐκ τοῦ λαοῦ μου καὶ ὑμεῖς καὶ οἱ υἱοὶ Ἰσραήλ· βαδίζετε καὶ λατρεύσατε Κυρίῳ τῷ Θεῷ ὑμῶν, καθὰ λέγετε·"
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "ἐξέλθατε",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli"
+          ],
+          "variants": [
+            {
+              "reading": "ἐξέλθετε",
+              "witnesses": [
+                "LXX-Orthodox (Οʹ)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 12,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "εξελθατε",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -3458,6 +3907,17 @@
             "Sixtine/Brenton"
           ],
           "reason": "Punctuation / spacing difference only"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἐκάλεσεν / ἐκάλεσε"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 10 surface variation(s) (Accentuation / capitalisation / breathing convention; Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).",
@@ -3475,18 +3935,51 @@
         "Swete-Amicarelli": "καὶ τὰ πρόβατα καὶ τοὺς βόας ὑμῶν ἀναλαβόντες πορεύεσθε, εὐλογήσατε δὴ κἀμέ.",
         "1st1K-LXX": "καὶ τὰ πρόβατα καὶ τοὺς βόας ὑμῶν ἀναλαβόντες πορεύεσθε, εὐλογήσατε δὴ κἀμέ.",
         "Swete (B/A/א)": "καὶ τὰ πρόβατα καὶ τοὺς βόας ὑμῶν ἀναλαβόντες πορεύεσθε, εὐλογήσατε δὴ κἀμέ.",
-        "Sixtine/Brenton": "Καὶ τὰ πρόβατα καὶ τοὺς βόας ὑμῶν ἀναλαβόντες πορεύεσθε· εὐλογήσατε δὴ κᾀμέ."
+        "Sixtine/Brenton": "Καὶ τὰ πρόβατα καὶ τοὺς βόας ὑμῶν ἀναλαβόντες πορεύεσθε· εὐλογήσατε δὴ κᾀμέ.",
+        "LXX-Orthodox (Οʹ)": "καὶ τὰ πρόβατα καὶ τοὺς βόας ὑμῶν ἀναλαβόντες πορεύεσθε, εὐλογήσατε δὲ κἀμέ."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "δὴ",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli"
+          ],
+          "variants": [
+            {
+              "reading": "δὲ",
+              "witnesses": [
+                "LXX-Orthodox (Οʹ)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 10,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "δη",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
         {
           "slot_index": 11,
           "lemma": "κἀμέ",
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "LXX-Orthodox (Οʹ)"
           ],
           "variants": [
             {
@@ -3506,7 +3999,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3574,10 +4067,14 @@
         "Swete-Amicarelli": "καὶ κατεβιάζοντο οἱ Αἰγύπτιοι τὸν λαὸν σπουδῇ ἐκβαλεῖν αὐτοὺς ἐκ τῆς γῆς· εἶπαν γὰρ ὅτι Πάντες ἡμεῖς ἀποθνήσκομεν.",
         "1st1K-LXX": "καὶ κατεβιάζοντο οἱ Αἰγύπτιοι τὸν λαὸν σπουδῇ ἐκβαλεῖν αὐτοὺς ἐκ τῆς γῆς· εἶπαν γὰρ ὅτι πάντες ἡμεῖς ἀποθνήσκομεν.",
         "Swete (B/A/א)": "καὶ κατεβιάζοντο οἱ Αἰγύπτιοι τὸν λαὸν σπουδῇ ἐκβαλεῖν αὐτοὺς ἐκ τῆς γῆς· εἶπαν γὰρ ὅτι πάντες ἡμεῖς ἀποθνήσκομεν.",
-        "Sixtine/Brenton": "Καὶ κατεβιάζοντο οἱ Αἰγύπτιοι τὸν λαὸν σπουδῇ ἐκβαλεῖν αὐτοὺς ἐν τῆς γῆς· εἶπαν γὰρ, ὅτι πάντες ἡμεῖς ἀποθνήσκομεν."
+        "Sixtine/Brenton": "Καὶ κατεβιάζοντο οἱ Αἰγύπτιοι τὸν λαὸν σπουδῇ ἐκβαλεῖν αὐτοὺς ἐν τῆς γῆς· εἶπαν γὰρ, ὅτι πάντες ἡμεῖς ἀποθνήσκομεν.",
+        "LXX-Orthodox (Οʹ)": "καὶ κατεβιάζοντο οἱ Αἰγύπτιοι τὸν λαὸν σπουδῇ ἐκβαλεῖν αὐτοὺς ἐκ τῆς γῆς· εἶπαν γάρ, ὅτι πάντες ἡμεῖς ἀποθνήσκομεν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 9,
@@ -3585,7 +4082,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "LXX-Orthodox (Οʹ)"
           ],
           "variants": [
             {
@@ -3605,7 +4103,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3686,10 +4184,14 @@
         "Swete-Amicarelli": "ἀνέλαβεν δὲ ὁ λαὸς τὸ σταῖς πρὸ τοῦ ζυμωθῆναι, τὰ φυράματα αὐτῶν ἐνδεδεμένα ἐν τοῖς ἱματίοις αὐτῶν ἐπὶ τῶν ὤμων.",
         "1st1K-LXX": "ἀνέλαβεν δὲ ὁ λαὸς τὸ σταῖς πρὸ τοῦ ζυμωθῆναι, τὰ φυράματα αὐτῶν ἐνδεδεμένα ἐν τοῖς ἱματίοις αὐτῶν ἐπὶ τῶν",
         "Swete (B/A/א)": "ἀνέλαβεν δὲ ὁ λαὸς τὸ σταῖς πρὸ τοῦ ζυμωθῆναι, τὰ φυράματα αὐτῶν ἐνδεδεμένα ἐν τοῖς ἱματίοις αὐτῶν ἐπὶ τῶν",
-        "Sixtine/Brenton": "Ἀνέλαβε δὲ ὁ λαὸς τὸ σταῖς αὐτῶν, πρὸ τοῦ ζυμωθῆναι τὰ φυράματα αὐτῶν, ἐνδεδεμένα ἐν τοῖς ἱματίοις αὐτῶν ἐπὶ τῶν ὤμαν."
+        "Sixtine/Brenton": "Ἀνέλαβε δὲ ὁ λαὸς τὸ σταῖς αὐτῶν, πρὸ τοῦ ζυμωθῆναι τὰ φυράματα αὐτῶν, ἐνδεδεμένα ἐν τοῖς ἱματίοις αὐτῶν ἐπὶ τῶν ὤμαν.",
+        "LXX-Orthodox (Οʹ)": "ἀνέλαβε δὲ ὁ λαὸς τὸ σταῖς αὐτῶν πρὸ τοῦ ζυμωθῆναι τὰ φυράματα αὐτῶν ἐνδεδεμένα ἐν τοῖς ἱματίοις αὐτῶν ἐπὶ τῶν ὤμων."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -3704,7 +4206,8 @@
               "reading": "αὐτῶν",
               "adopt_text": "αὐτῶν",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -3717,7 +4220,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3740,7 +4243,8 @@
           "slot_index": 20,
           "lemma": "ὤμων",
           "lemma_witnesses": [
-            "Swete-Amicarelli"
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
           ],
           "variants": [
             {
@@ -3760,7 +4264,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -3825,6 +4329,17 @@
             "Swete (B/A/א)"
           ],
           "reason": "Encoding difference between digital copies of the same printed edition (a gap in one copy where the other copies and another edition have the words); not counted as a variant"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἀνέλαβεν / ἀνέλαβε"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "[Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over αὐτῶν (Sixtine/Brenton). [Omission in some witnesses] Adopted 'ὤμων' [Swete-Amicarelli] (weight 0.93, confidence 53%) over ὤμαν (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).",
@@ -3851,10 +4366,14 @@
         "Swete-Amicarelli": "οἱ δὲ υἱοὶ Ἰσραὴλ ἐποίησαν καθὰ συνέταξεν αὐτοῖς Μωυσῆς, καὶ ᾔτησαν παρὰ τῶν Αἰγυπτίων σκεύη ἀργυρᾶ καὶ χρυσᾶ καὶ ἱματισμόν.",
         "1st1K-LXX": "οἱ δὲ υἱοὶ Ἰσραὴλ ἐποίησαν καθὰ συνέταξεν αὐτοῖς Μωυσῆς, καὶ ᾔτησαν παρὰ τῶν Αἰγυπτίων σκεύη ἀργυρᾶ καὶ χρυσᾶ καὶ ἱματισ μόν.",
         "Swete (B/A/א)": "οἱ δὲ υἱοὶ Ἰσραὴλ ἐποίησαν καθὰ συνέταξεν αὐτοῖς Μωυσῆς, καὶ ᾔτησαν παρὰ τῶν Αἰγυπτίων σκεύη ἀργυρᾶ καὶ χρυσᾶ καὶ ἱματισ μόν.",
-        "Sixtine/Brenton": "Οἱ δὲ υἱοὶ Ἰσραὴλ ἐποίησαν, καθὰ συνέταξεν αὐτοῖς Μωυσῆς, καὶ ᾔτησαν παρὰ τῶν Αἰγυπτίων σκεύη ἀργυρᾶ καὶ χρυσᾶ καὶ ἱματισμόν."
+        "Sixtine/Brenton": "Οἱ δὲ υἱοὶ Ἰσραὴλ ἐποίησαν, καθὰ συνέταξεν αὐτοῖς Μωυσῆς, καὶ ᾔτησαν παρὰ τῶν Αἰγυπτίων σκεύη ἀργυρᾶ καὶ χρυσᾶ καὶ ἱματισμόν.",
+        "LXX-Orthodox (Οʹ)": "οἱ δὲ υἱοὶ Ἰσραὴλ ἐποίησαν καθὰ συνέταξεν αὐτοῖς Μωυσῆς, καὶ ᾔτησαν παρὰ τῶν Αἰγυπτίων σκεύη ἀργυρᾶ καὶ χρυσᾶ καὶ ἱματισμόν·"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3907,10 +4426,14 @@
         "Swete-Amicarelli": "καὶ ἔδωκεν Κύριος τὴν χάριν τῷ λαῷ αὐτοῦ ἐναντίον τῶν Αἰγυπτίων, καὶ ἔχρησαν αὐτοῖς· καὶ ἐσκύλευσαν τοὺς Αἰγυπτίους.",
         "1st1K-LXX": "καὶ ἔδωκεν κύριος τὴν χάριν τῷ λαῷ αὐτοῦ ἐναντίον τῶν Αἰγυπτίων, καὶ ἔχρησαν αὐτοῖς· καὶ ἐσκύλευσαν τοὺς Αἰγυπτίους.",
         "Swete (B/A/א)": "καὶ ἔδωκεν κύριος τὴν χάριν τῷ λαῷ αὐτοῦ ἐναντίον τῶν Αἰγυπτίων, καὶ ἔχρησαν αὐτοῖς· καὶ ἐσκύλευσαν τοὺς Αἰγυπτίους.",
-        "Sixtine/Brenton": "Καὶ ἔδωκε Κύριος τὴν χάριν τῷ λαῷ αὐτοῦ ἐναντίον τῶν Αἰγυπτίων, καὶ ἔχρησαν αὐτοῖς· καὶ ἐσκύλευσαν τοὺς Αἰγυπτίους."
+        "Sixtine/Brenton": "Καὶ ἔδωκε Κύριος τὴν χάριν τῷ λαῷ αὐτοῦ ἐναντίον τῶν Αἰγυπτίων, καὶ ἔχρησαν αὐτοῖς· καὶ ἐσκύλευσαν τοὺς Αἰγυπτίους.",
+        "LXX-Orthodox (Οʹ)": "καὶ ἔδωκε Κύριος τὴν χάριν τῷ λαῷ αὐτοῦ ἐναντίον τῶν Αἰγυπτίων, καὶ ἔχρησαν αὐτοῖς· καὶ ἐσκύλευσαν τοὺς Αἰγυπτίους."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3946,6 +4469,17 @@
             "Swete (B/A/א)"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἔδωκεν / ἔδωκε"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation).",
@@ -3963,10 +4497,14 @@
         "Swete-Amicarelli": "Ἀπάραντες δὲ οἱ υἱοὶ Ἰσραὴλ ἐκ Ῥαμεσσὴ εἰς Σοκχώθα εἰς ἑξακοσίας χιλιάδας πεζῶν οἱ ἄνδρες, πλὴν τῆς ἀποσκευῆς·",
         "1st1K-LXX": "Ἀπάραντες δὲ οἱ υἱοὶ Ἰσραὴλ ἐκ Ῥαμεσσὴ εἰς Σοκχώθα εἰς πεζῶν οἱ ἄνδρες, πλὴν τῆς ἀποσκευῆς·",
         "Swete (B/A/א)": "Ἀπάραντες δὲ οἱ υἱοὶ Ἰσραὴλ ἐκ Ῥαμεσσὴ εἰς Σοκχώθα εἰς πεζῶν οἱ ἄνδρες, πλὴν τῆς ἀποσκευῆς·",
-        "Sixtine/Brenton": "Ἀπάραντες δὲ υἱοὶ Ἰσραὴλ ἐκ Ῥαμεσσῆ εἰς Σοκχὼθ εἰς ἑξακοσίας χιλιάδας πεζῶν, οἱ ἄνδρες, πλὴν τῆς ἀποσκευῆς."
+        "Sixtine/Brenton": "Ἀπάραντες δὲ υἱοὶ Ἰσραὴλ ἐκ Ῥαμεσσῆ εἰς Σοκχὼθ εἰς ἑξακοσίας χιλιάδας πεζῶν, οἱ ἄνδρες, πλὴν τῆς ἀποσκευῆς.",
+        "LXX-Orthodox (Οʹ)": "Ἀπάραντες δὲ οἱ υἱοὶ Ἰσραὴλ ἐκ Ραμεσσῆ εἰς Σοκχώθ εἰς ἑξακοσίας χιλιάδας πεζῶν, οἱ ἄνδρες, πλὴν τῆς ἀποσκευῆς,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 2,
@@ -3974,7 +4512,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "LXX-Orthodox (Οʹ)"
           ],
           "variants": [
             {
@@ -3994,7 +4533,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4026,7 +4565,8 @@
               "reading": "Σοκχὼθ",
               "adopt_text": "Σοκχὼθ",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -4039,7 +4579,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4130,10 +4670,14 @@
         "Swete-Amicarelli": "καὶ ἐπίμικτος πολὺς συνανέβη αὐτοῖς, καὶ πρόβατα καὶ βόες καὶ κτήνη πολλὰ σφόδρα.",
         "1st1K-LXX": "καὶ νανέβη αὑτοῖς, καὶ πρόβάτα καὶ βόες καὶ κτήνη πολλὰ σφόδρα.",
         "Swete (B/A/א)": "καὶ νανέβη αὑτοῖς, καὶ πρόβάτα καὶ βόες καὶ κτήνη πολλὰ σφόδρα.",
-        "Sixtine/Brenton": "Καὶ ἐπίμικτος πολὺς συνανέβη αὐτοῖς, καὶ πρόβατα, καὶ βόες, καὶ κτήνη πολλὰ σφόδρα."
+        "Sixtine/Brenton": "Καὶ ἐπίμικτος πολὺς συνανέβη αὐτοῖς, καὶ πρόβατα, καὶ βόες, καὶ κτήνη πολλὰ σφόδρα.",
+        "LXX-Orthodox (Οʹ)": "καὶ ἐπίμικτος πολὺς συνανέβη αὐτοῖς καὶ πρόβατα καὶ βόες καὶ κτήνη πολλὰ σφόδρα."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -4210,10 +4754,14 @@
         "Swete-Amicarelli": "καὶ ἔπεψαν τὸ σταῖς ὃ ἐξήνεγκαν ἐξ Αἰγύπτου ἐνκρυφίας ἀζύμους, οὐ γὰρ ἐζυμώθη· ἐξέβαλον γὰρ αὐτοὺς οἱ Αἰγύπτιοι, καὶ οὐκ ἠδυνήθησαν ἐπιμεῖναι, οὐδὲ ἐπισιτισμὸν ἐποίησαν ἑαυτοῖς εἰς τὴν ὁδόν.",
         "1st1K-LXX": "καὶ ἔπεψαν τὸ σταῖς ὃ ἐξήνεγκαν ἐξ Αἰγύπτου ἐνκρυφίας ἀζύμους, οὐ γὰρ ἐζυμώθη· ἐξέβαλον γὰρ αὐτοὺς οἱ Αἰγύπτιοι, καὶ οὐκ ἠδυνήθησαν ἐπιμεῖναι, οὐδὲ ἐπισιτισμὸν ἐποίησαν ἑαυτοῖς εἰς τὴν ὁδόν.",
         "Swete (B/A/א)": "καὶ ἔπεψαν τὸ σταῖς ὃ ἐξήνεγκαν ἐξ Αἰγύπτου ἐνκρυφίας ἀζύμους, οὐ γὰρ ἐζυμώθη· ἐξέβαλον γὰρ αὐτοὺς οἱ Αἰγύπτιοι, καὶ οὐκ ἠδυνήθησαν ἐπιμεῖναι, οὐδὲ ἐπισιτισμὸν ἐποίησαν ἑαυτοῖς εἰς τὴν ὁδόν.",
-        "Sixtine/Brenton": "Καὶ ἔπεψαν τὸ σταῖς ὃ ἐξήνεγκαν ἐξ Αἰγύπτου, ἐγκρυφίας ἀζύμους, οὐ γὰρ ἐζυμώθη· ἐξέβαλον γὰρ αὐτοὺς οἱ Αἰγύπτιοι, καὶ οὐκ ἠδυνήθησαν ἐπιμεῖναι, οὐδὲ ἐπισιτισμὸν ἐποίησαν ἑαυτοῖς εἰς τὴν ὁδόν."
+        "Sixtine/Brenton": "Καὶ ἔπεψαν τὸ σταῖς ὃ ἐξήνεγκαν ἐξ Αἰγύπτου, ἐγκρυφίας ἀζύμους, οὐ γὰρ ἐζυμώθη· ἐξέβαλον γὰρ αὐτοὺς οἱ Αἰγύπτιοι, καὶ οὐκ ἠδυνήθησαν ἐπιμεῖναι, οὐδὲ ἐπισιτισμὸν ἐποίησαν ἑαυτοῖς εἰς τὴν ὁδόν.",
+        "LXX-Orthodox (Οʹ)": "καὶ ἔπεψαν τὸ σταῖς, ὃ ἐξήνεγκαν ἐξ Αἰγύπτου, ἐγκρυφίας ἀζύμους· οὐ γὰρ ἐζυμώθη· ἐξέβαλον γὰρ αὐτοὺς οἱ Αἰγύπτιοι, καὶ οὐκ ἠδυνήθησαν ἐπιμεῖναι οὐδὲ ἐπισιτισμὸν ἐποίησαν ἑαυτοῖς εἰς τὴν ὁδόν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -4248,6 +4796,17 @@
             "Sixtine/Brenton"
           ],
           "reason": "Prefix assimilation spelling (συνπ-/συμπ-, ἐνκ-/ἐγκ- type)"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἐνκρυφίας / ἐγκρυφίας"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Prefix assimilation spelling (συνπ-/συμπ-, ἐνκ-/ἐγκ- type)"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Prefix assimilation spelling (συνπ-/συμπ-, ἐνκ-/ἐγκ- type); Punctuation / spacing difference only).",
@@ -4265,10 +4824,14 @@
         "Swete-Amicarelli": "Ἡ δὲ κατοίκησις τῶν υἱῶν Ἰσραὴλ ἣν κατῴκησαν ἐν γῇ Αἰγύπτῳ καὶ ἐν γῇ Χανάαν ἔτη τετρακόσια τριάκοντα πέντε·",
         "1st1K-LXX": "Ἡ δὲ κατοίκησις τῶν υἱῶν Ἰσραὴλ ἣν κατῴκησαν ἐν γῇ Αἰγύπτῳ καὶ ἐν γῇ Χανάαν ἔτη τετρακόσια τριάκοντα πέντε·",
         "Swete (B/A/א)": "Ἡ δὲ κατοίκησις τῶν υἱῶν Ἰσραὴλ ἣν κατῴκησαν ἐν γῇ Αἰγύπτῳ καὶ ἐν γῇ Χανάαν ἔτη τετρακόσια τριάκοντα πέντε·",
-        "Sixtine/Brenton": "Ἡ δὲ κατοίκησις τῶν υἱῶν Ἰσραὴλ, ἣν κατῴκησαν ἐν γῇ Αἰγύπτῳ καὶ ἐν γῇ Χαναὰν, ἔτη τετρακόσια τριάκοντα."
+        "Sixtine/Brenton": "Ἡ δὲ κατοίκησις τῶν υἱῶν Ἰσραὴλ, ἣν κατῴκησαν ἐν γῇ Αἰγύπτῳ καὶ ἐν γῇ Χαναὰν, ἔτη τετρακόσια τριάκοντα.",
+        "LXX-Orthodox (Οʹ)": "ἡ δὲ κατοίκησις τῶν υἱῶν Ἰσραήλ, ἣν κατῴκησαν ἐν γῇ Αἰγύπτῳ καὶ ἐν γῇ Χαναάν, ἔτη τετρακόσια τριάκοντα."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 18,
@@ -4283,7 +4846,8 @@
               "reading": "om.",
               "adopt_text": "",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -4296,7 +4860,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4375,10 +4939,14 @@
         "Swete-Amicarelli": "καὶ ἐγένετο μετὰ τὰ τετρακόσια τριάκοντα πέντε ἔτη ἐξῆλθεν πᾶσα ἡ δύναμις Κυρίου ἐκ γῆς Αἰγύπτου νυκτός.",
         "1st1K-LXX": "καὶ ἐγένετο μετὰ τὰ τετρακόσια τριάκοντα πέντε ἣ ἐξῆλθεν πᾶσα ἡ δύναμις κυρίου ἐκ γῆς Αἰγύπτου νυκτός.",
         "Swete (B/A/א)": "καὶ ἐγένετο μετὰ τὰ τετρακόσια τριάκοντα πέντε ἣ ἐξῆλθεν πᾶσα ἡ δύναμις κυρίου ἐκ γῆς Αἰγύπτου νυκτός.",
-        "Sixtine/Brenton": "Καὶ ἐγένετο μετὰ τὰ τετρακόσια τριάκοντα ἔτη, ἐξῆλθε πᾶσα ἡ δύναμις Κυρίου ἐκ γῆς Αἰγύπτου νυκτός."
+        "Sixtine/Brenton": "Καὶ ἐγένετο μετὰ τὰ τετρακόσια τριάκοντα ἔτη, ἐξῆλθε πᾶσα ἡ δύναμις Κυρίου ἐκ γῆς Αἰγύπτου νυκτός.",
+        "LXX-Orthodox (Οʹ)": "καὶ ἐγένετο μετὰ τὰ τετρακόσια τριάκοντα ἔτη, ἐξῆλθε πᾶσα ἡ δύναμις Κυρίου ἐκ γῆς Αἰγύπτου νυκτός."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -4393,7 +4961,8 @@
               "reading": "om.",
               "adopt_text": "",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -4406,7 +4975,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4472,6 +5041,17 @@
             "Swete (B/A/א)"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἐξῆλθεν / ἐξῆλθε"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "[Omission in some witnesses] Adopted 'πέντε' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).",
@@ -4498,10 +5078,14 @@
         "Swete-Amicarelli": "προφυλακή ἐστιν τῷ κυρίῳ ὥστε ἐξαγαγεῖν αὐτοὺς ἐκ γῆς Αἰγύπτου· ἐκείνη ἡ νὺξ αὕτη προφυλακὴ Κυρίῳ, ὥστε πᾶσι τοῖς υἱοῖς Ἰσραὴλ εἶναι εἰς γενεὰς αὐτῶν.",
         "1st1K-LXX": "προφυλακή ἐστιν τῷ κυρίῳ ὥστε ἐξαγαγεῖν αὐτοὺς ἐκ γῆς Αἰγύπτου· ἐκείνη ἡ νὺξ αὕτη προφυλακὴ Κυρίῳ, ὥστε πᾶσι τοῖς υἱοῖς Ἰσραὴλ εἶναι εἰς γενεὰς αὐτῶν.",
         "Swete (B/A/א)": "προφυλακή ἐστιν τῷ κυρίῳ ὥστε ἐξαγαγεῖν αὐτοὺς ἐκ γῆς Αἰγύπτου· ἐκείνη ἡ νὺξ αὕτη προφυλακὴ Κυρίῳ, ὥστε πᾶσι τοῖς υἱοῖς Ἰσραὴλ εἶναι εἰς γενεὰς αὐτῶν.",
-        "Sixtine/Brenton": "Προφυλακή ἐστι τῷ Κυρίῳ, ὥστε ἐξαγαγεῖν αὐτοὺς ἐκ γῆς Αἰγύπτου· ἐκείνη ἡ νὺξ αὕτη, προφυλακὴ Κυρίῳ, ὥστε πᾶσι τοῖς υἱοῖς Ἰσραὴλ εἶναι εἰς γενεὰς αὐτῶν."
+        "Sixtine/Brenton": "Προφυλακή ἐστι τῷ Κυρίῳ, ὥστε ἐξαγαγεῖν αὐτοὺς ἐκ γῆς Αἰγύπτου· ἐκείνη ἡ νὺξ αὕτη, προφυλακὴ Κυρίῳ, ὥστε πᾶσι τοῖς υἱοῖς Ἰσραὴλ εἶναι εἰς γενεὰς αὐτῶν.",
+        "LXX-Orthodox (Οʹ)": "προφυλακή ἐστι τῷ Κυρίῳ, ὥστε ἐξαγαγεῖν αὐτοὺς ἐκ γῆς Αἰγύπτου· ἐκείνη ἡ νὺξ αὕτη προφυλακὴ Κυρίῳ, ὥστε πᾶσι τοῖς υἱοῖς Ἰσραὴλ εἶναι εἰς γενεὰς αὐτῶν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -4547,6 +5131,17 @@
             "Sixtine/Brenton"
           ],
           "reason": "Punctuation / spacing difference only"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἐστιν / ἐστι"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 4 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).",
@@ -4564,10 +5159,14 @@
         "Swete-Amicarelli": "Εἶπεν δὲ Κύριος πρὸς Μωυσῆν καὶ Ἀαρὼν λέγων Οὗτος ὁ νόμος τοῦ πάσχα· πᾶς ἀλλογενὴς οὐκ ἔδεται ἀπ᾽ αὐτοῦ·",
         "1st1K-LXX": "Εἶπεν δὲ κύριος πρὸς Μωυσῆν καὶ Ἀαρὼν λέγων Οὗτος ὁ νόμος τοῦ πάσχα· πᾶς ἀλλογενὴς οὐκ ἔδεται ἀπ’ αὐτοῦ·",
         "Swete (B/A/א)": "Εἶπεν δὲ κύριος πρὸς Μωυσῆν καὶ Ἀαρὼν λέγων Οὗτος ὁ νόμος τοῦ πάσχα· πᾶς ἀλλογενὴς οὐκ ἔδεται ἀπ’ αὐτοῦ·",
-        "Sixtine/Brenton": "Εἶπε δὲ Κύριος πρὸς Μωυσῆν καὶ Ἀαρὼν, οὗτος ὁ νόμος τοῦ πάσχα· πᾶς ἀλλογενὴς οὐκ ἔδεται ἀπʼ αὐτοῦ·"
+        "Sixtine/Brenton": "Εἶπε δὲ Κύριος πρὸς Μωυσῆν καὶ Ἀαρὼν, οὗτος ὁ νόμος τοῦ πάσχα· πᾶς ἀλλογενὴς οὐκ ἔδεται ἀπʼ αὐτοῦ·",
+        "LXX-Orthodox (Οʹ)": "Εἶπε δὲ Κύριος πρὸς Μωυσῆν καὶ Ἀαρών· οὗτος ὁ νόμος τοῦ πάσχα· πᾶς ἀλλογενὴς οὐκ ἔδεται ἀπ᾿ αὐτοῦ·"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 7,
@@ -4582,7 +5181,8 @@
               "reading": "om.",
               "adopt_text": "",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -4595,7 +5195,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4674,6 +5274,17 @@
             "Swete (B/A/א)"
           ],
           "reason": "Punctuation / spacing difference only"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Εἶπεν / Εἶπε"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "[Omission in some witnesses] Adopted 'λέγων' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). Also normalised 5 orthographic/surface variation(s).",
@@ -4700,10 +5311,14 @@
         "Swete-Amicarelli": "καὶ πᾶν οἰκέτην ἢ ἀργυρώνητον περιτεμεῖς αὐτόν, καὶ τότε φάγεται ἀπ᾽ αὐτοῦ·",
         "1st1K-LXX": "καὶ πᾶν οἰκέτην ἢ ἀργυρώνητον περιτεμεις αὐτόν, καὶ τότε ἀπ’ αὐτοῦ·",
         "Swete (B/A/א)": "καὶ πᾶν οἰκέτην ἢ ἀργυρώνητον περιτεμεις αὐτόν, καὶ τότε ἀπ’ αὐτοῦ·",
-        "Sixtine/Brenton": "Καὶ πάντα οἰκέτην ἢ ἀργυρώνητον περιτεμεῖς αὐτόν· καὶ τότε φάγεται ἀπʼ αὐτοῦ."
+        "Sixtine/Brenton": "Καὶ πάντα οἰκέτην ἢ ἀργυρώνητον περιτεμεῖς αὐτόν· καὶ τότε φάγεται ἀπʼ αὐτοῦ.",
+        "LXX-Orthodox (Οʹ)": "καὶ πάντα οἰκέτην ἢ ἀργυρώνητον περιτεμεῖς αὐτόν, καὶ τότε φάγεται ἀπ᾿ αὐτοῦ·"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [
         {
           "slot_index": 1,
@@ -4718,7 +5333,8 @@
               "reading": "πάντα",
               "adopt_text": "πάντα",
               "witnesses": [
-                "Sixtine/Brenton"
+                "Sixtine/Brenton",
+                "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
             }
@@ -4731,7 +5347,7 @@
           "analysis": [
             {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).",
+              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
               "favours": "neither",
               "reading": "",
               "key": "",
@@ -4848,10 +5464,14 @@
         "Swete-Amicarelli": "πάροικος ἢ μισθωτὸς οὐκ ἔδεται ἀπ᾽ αὐτοῦ.",
         "1st1K-LXX": "πάροικος ἢ μισθωτὸς οὐκ ἔδεται ἀπ’ αὐτοῦ.",
         "Swete (B/A/א)": "πάροικος ἢ μισθωτὸς οὐκ ἔδεται ἀπ’ αὐτοῦ.",
-        "Sixtine/Brenton": "Πάροικος ἢ μισθωτὸς οὐκ ἔδεται ἀπʼ αὐτοῦ."
+        "Sixtine/Brenton": "Πάροικος ἢ μισθωτὸς οὐκ ἔδεται ἀπʼ αὐτοῦ.",
+        "LXX-Orthodox (Οʹ)": "πάροικος ἢ μισθωτὸς οὐκ ἔδεται ἀπ᾿ αὐτοῦ."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -4895,10 +5515,14 @@
         "Swete-Amicarelli": "ἐν οἰκίᾳ μιᾷ βρωθήσεται, καὶ οὐκ ἐξοίσετε ἐκ τῆς οἰκίας τῶν κρεῶν ἔξω, καὶ ὀστοῦν οὐ συντρίψετε ἀπ᾽ αὐτοῦ.",
         "1st1K-LXX": "ἐν οἰκίᾳ μιᾷ βρωθήσεται, καὶ οὐκ ἐξοίσετε ἐκ τῆς οἰκίας τῶν κρεῶν ἵξω, καὶ ὀστοῦν οὐ συντρίψετε ἀπ’ αὐτοῦ.",
         "Swete (B/A/א)": "ἐν οἰκίᾳ μιᾷ βρωθήσεται, καὶ οὐκ ἐξοίσετε ἐκ τῆς οἰκίας τῶν κρεῶν ἵξω, καὶ ὀστοῦν οὐ συντρίψετε ἀπ’ αὐτοῦ.",
-        "Sixtine/Brenton": "Ἐν οἰκίᾳ μιᾷ βρωθήσεται, καὶ οὐκ ἐξοίσετε ἐκ τῆς οἰκίας τῶν κρεῶν ἔξω· καὶ ὀστοῦν οὐ συντρίψετε ἀπʼ αὐτοῦ."
+        "Sixtine/Brenton": "Ἐν οἰκίᾳ μιᾷ βρωθήσεται, καὶ οὐκ ἐξοίσετε ἐκ τῆς οἰκίας τῶν κρεῶν ἔξω· καὶ ὀστοῦν οὐ συντρίψετε ἀπʼ αὐτοῦ.",
+        "LXX-Orthodox (Οʹ)": "ἐν οἰκίᾳ μιᾷ βρωθήσεται, καὶ οὐκ ἐξοίσετε ἐκ τῆς οἰκίας τῶν κρεῶν ἔξω· καὶ ὀστοῦν οὐ συντρίψετε ἀπ᾿ αὐτοῦ."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -4954,10 +5578,14 @@
         "Swete-Amicarelli": "πᾶσα συναγωγὴ υἱῶν Ἰσραὴλ ποιήσει αὐτό.",
         "1st1K-LXX": "πᾶσα συναγωγὴ υἱῶν Ἰσραὴλ ποιήσει αὐτό.",
         "Swete (B/A/א)": "πᾶσα συναγωγὴ υἱῶν Ἰσραὴλ ποιήσει αὐτό.",
-        "Sixtine/Brenton": "Πᾶσα συναγωγὴ υἱῶν Ἰσραὴλ ποιήσει αὐτό."
+        "Sixtine/Brenton": "Πᾶσα συναγωγὴ υἱῶν Ἰσραὴλ ποιήσει αὐτό.",
+        "LXX-Orthodox (Οʹ)": "πᾶσα συναγωγὴ υἱῶν Ἰσραὴλ ποιήσει αὐτό."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -4987,10 +5615,14 @@
         "Swete-Amicarelli": "ἐὰν δέ τις προσέλθῃ πρὸς ὑμᾶς προσήλυτος ποιῆσαι τὸ πάσχα Κυρίῳ, περιτεμεῖς αὐτοῦ πᾶν ἀρσενικόν· καὶ τότε προσελεύσεται ποιῆσαι αὐτό, καὶ ἔσται ὥσπερ καὶ ὁ αὐτόχθων τῆς γῆς· πᾶς ἀπερίτμητος οὐκ ἔδεται ἀπ᾽ αὐτοῦ.",
         "1st1K-LXX": "ἐὰν δέ τις προσέλθῃ πρὸς ὑμᾶς προσήλντος ποιῆσαι τὸ πάσχα κυρίῳ, περιτεμεῖς αὐτοῦ πᾶν ἀρσενικόν· καὶ τότε προσελεύιματιοις σεται ποιῆσαι αὐτό, καὶ ἔσται ὥσπερ καὶ ὁ αὐτόχθων τῆς γῆς· πᾶς ἀπερίτμητος οὐκ ἔδεται ἀπ’ αὐτοῦ.",
         "Swete (B/A/א)": "ἐὰν δέ τις προσέλθῃ πρὸς ὑμᾶς προσήλντος ποιῆσαι τὸ πάσχα κυρίῳ, περιτεμεῖς αὐτοῦ πᾶν ἀρσενικόν· καὶ τότε προσελεύιματιοις σεται ποιῆσαι αὐτό, καὶ ἔσται ὥσπερ καὶ ὁ αὐτόχθων τῆς γῆς· πᾶς ἀπερίτμητος οὐκ ἔδεται ἀπ’ αὐτοῦ.",
-        "Sixtine/Brenton": "Ἐὰν δέ τις προσέλθῃ πρὸς ὑμᾶς προσήλυτος ποιῆσαι τὸ πάσχα Κυρίῳ, περιτεμεῖς αὐτοῦ πᾶν ἀρσενικόν, καὶ τότε προσελεύσεται ποιῆσαι αὐτό· καὶ ἔσται ὥσπερ καὶ ὁ αὐτόχθων τῆς γῆς· πᾶς ἀπερίτμητος οὐκ ἔδεται ἀπʼ αὐτοῦ."
+        "Sixtine/Brenton": "Ἐὰν δέ τις προσέλθῃ πρὸς ὑμᾶς προσήλυτος ποιῆσαι τὸ πάσχα Κυρίῳ, περιτεμεῖς αὐτοῦ πᾶν ἀρσενικόν, καὶ τότε προσελεύσεται ποιῆσαι αὐτό· καὶ ἔσται ὥσπερ καὶ ὁ αὐτόχθων τῆς γῆς· πᾶς ἀπερίτμητος οὐκ ἔδεται ἀπʼ αὐτοῦ.",
+        "LXX-Orthodox (Οʹ)": "ἐὰν δέ τις προσέλθῃ πρὸς ὑμᾶς προσήλυτος ποιῆσαι τὸ πάσχα Κυρίῳ, περιτεμεῖς αὐτοῦ πᾶν ἀρσενικόν, καὶ τότε προσελεύσεται ποιῆσαι αὐτὸ καὶ ἔσται ὥσπερ καὶ ὁ αὐτόχθων τῆς γῆς· πᾶς ἀπερίτμητος οὐκ ἔδεται ἀπ᾿ αὐτοῦ."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -5092,10 +5724,14 @@
         "Swete-Amicarelli": "νόμος εἷς ἔσται τῷ ἐνχωρίῳ καὶ τῷ προσελθόντι προσηλύτῳ ἐν ὑμῖν.",
         "1st1K-LXX": "νόμος εἷς ἔσται τῷ ἐνχωρίῳ καὶ τῷ προσελθόντι π ροσηλύτῳ ἐν ὑμὶν.",
         "Swete (B/A/א)": "νόμος εἷς ἔσται τῷ ἐνχωρίῳ καὶ τῷ προσελθόντι π ροσηλύτῳ ἐν ὑμὶν.",
-        "Sixtine/Brenton": "Νόμος εἷς ἔσται τῷ ἐγχωρίῳ, καὶ τῷ προσελθόντι προσηλύτῳ ἐν ὑμῖν."
+        "Sixtine/Brenton": "Νόμος εἷς ἔσται τῷ ἐγχωρίῳ, καὶ τῷ προσελθόντι προσηλύτῳ ἐν ὑμῖν.",
+        "LXX-Orthodox (Οʹ)": "νόμος εἷς ἔσται τῷ ἐγχωρίῳ καὶ τῷ προσελθόντι προσηλύτῳ ἐν ὑμῖν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -5143,6 +5779,17 @@
             "Swete (B/A/א)"
           ],
           "reason": "Accent or breathing differs between accented editions (editorial interpretation)"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἐνχωρίῳ / ἐγχωρίῳ"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Prefix assimilation spelling (συνπ-/συμπ-, ἐνκ-/ἐγκ- type)"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 4 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Prefix assimilation spelling (συνπ-/συμπ-, ἐνκ-/ἐγκ- type); Word division differs (same letters written as one word or two)).",
@@ -5160,10 +5807,14 @@
         "Swete-Amicarelli": "καὶ ἐποίησαν οἱ υἱοὶ Ἰσραὴλ καθὰ ἐνετείλατο Κύριος τῷ Μωυσῇ καὶ Ἀαρὼν πρὸς αὐτούς, οὕτως ἐποίησαν.",
         "1st1K-LXX": "καὶ ἐποίησαν οἱ υἱοὶ 'Ισ ραὴλ καθὰ ἐνετείλατο κύριος τῷ Μωυσῇ καὶ Ἀαρὼν πρὸς αὐτούς, οὕτως ἐποίησαν.",
         "Swete (B/A/א)": "καὶ ἐποίησαν οἱ υἱοὶ 'Ισ ραὴλ καθὰ ἐνετείλατο κύριος τῷ Μωυσῇ καὶ Ἀαρὼν πρὸς αὐτούς, οὕτως ἐποίησαν.",
-        "Sixtine/Brenton": "Καὶ ἐποίησαν οἱ υἱοὶ Ἰσραὴλ καθὰ ἐνετείλατο Κύριος τῷ Μωυσῇ καὶ Ἀαρὼν πρὸς αὐτούς, οὕτως ἐποίησαν."
+        "Sixtine/Brenton": "Καὶ ἐποίησαν οἱ υἱοὶ Ἰσραὴλ καθὰ ἐνετείλατο Κύριος τῷ Μωυσῇ καὶ Ἀαρὼν πρὸς αὐτούς, οὕτως ἐποίησαν.",
+        "LXX-Orthodox (Οʹ)": "καὶ ἐποίησαν οἱ υἱοὶ Ἰσραὴλ καθὰ ἐνετείλατο Κύριος τῷ Μωυσῇ καὶ Ἀαρὼν πρὸς αὐτούς, οὕτως ἐποίησαν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -5217,10 +5868,14 @@
         "Swete-Amicarelli": "καὶ ἐγένετο ἐν τῇ ἡμέρᾳ ἐκείνῃ ἐξήγαγεν Κύριος τοὺς υἱοὺς Ἰσραὴλ ἐκ γῆς Αἰγύπτου σὺν δυνάμει αὐτῶν.",
         "1st1K-LXX": "καὶ ἐγένετο ἐν τῇ ἡμέρᾳ ἐκείνῃ ἐξήγαγεν κύριος τοὺς υἱοὺς 'Ισραὴλ ἐκ γῆς Αἰγύπτου σὺν δυνάμει αὐτῶν.",
         "Swete (B/A/א)": "καὶ ἐγένετο ἐν τῇ ἡμέρᾳ ἐκείνῃ ἐξήγαγεν κύριος τοὺς υἱοὺς 'Ισραὴλ ἐκ γῆς Αἰγύπτου σὺν δυνάμει αὐτῶν.",
-        "Sixtine/Brenton": "Καὶ ἐγένετο ἐν τῇ ἡμέρᾳ ἐκείνῃ, ἐξήγαγε Κύριος τοὺς υἱοὺς Ἰσραὴλ ἐκ γῆς Αἰγύπτου σὺν δυνάμει αὐτῶν."
+        "Sixtine/Brenton": "Καὶ ἐγένετο ἐν τῇ ἡμέρᾳ ἐκείνῃ, ἐξήγαγε Κύριος τοὺς υἱοὺς Ἰσραὴλ ἐκ γῆς Αἰγύπτου σὺν δυνάμει αὐτῶν.",
+        "LXX-Orthodox (Οʹ)": "καὶ ἐγένετο ἐν τῇ ἡμέρᾳ ἐκείνῃ, ἐξήγαγε Κύριος τοὺς υἱοὺς Ἰσραὴλ ἐκ γῆς Αἰγύπτου σὺν δυνάμει αὐτῶν."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "LXX-Orthodox (Οʹ)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -5279,6 +5934,17 @@
             "Swete (B/A/א)"
           ],
           "reason": "Accent or breathing differs between accented editions (editorial interpretation)"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ἐξήγαγεν / ἐξήγαγε"
+          ],
+          "witnesses": [
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 5 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).",

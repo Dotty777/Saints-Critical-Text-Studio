@@ -17,6 +17,14 @@ _OCR_COPIES = {
 }
 _SWETE_COPIES = dict(_OCR_COPIES, **{"grk-swete-csv": "swete_csv"})
 _ANCHOR_COPIES = {"grk-brenton-sixtine": "brenton_usfm"}  # the numbering anchor: numbering repairs only
+# Digital files that leave out text their printed edition has: the gap is marked lost ("…"), so it is not
+# recorded as the edition's omission. (witness id, parser kind) -> [(book, chapter, verse, exact opening, what is lost)]
+_FILE_GAPS = {
+    ("lat-vulg-hetzenauer", "scrollmapper_csv"): [("lamentations", 1, 1, "Aleph Quomodo sedet",
+                                                    "Jerome's prologue 'Et factum est, postquam in captivitatem …'")],
+    ("lat-vulg-conte", "scrollmapper_csv"): [("lamentations", 1, 1, "Aleph Quomodo sedet",
+                                               "Jerome's prologue 'Et factum est, postquam in captivitatem …'")],
+}
 _CSV = ("grk-swete-csv",)
 _OCR = tuple(_OCR_COPIES)
 _ALL = _CSV + _OCR
@@ -274,6 +282,18 @@ Content-based alignment still handles the erroneous source number 88:84.
 Each repair checks the exact recorded text first, so applying it twice changes nothing.
 """
     wid = str(witness["id"])
+    gaps = _FILE_GAPS.get((wid, witness["parser_kind"]), [])
+    if gaps:
+        result, notes = chapters, {}
+        for book, ch, v, opening, lost in gaps:
+            text = result.get(ch, {}).get(v, "") if book == book_slug else ""
+            if text.startswith(opening):
+                result = _copy_chapter(result, chapters, ch)
+                result[ch][v] = f"{LACUNA_MARK} {text}"
+                notes.setdefault(ch, []).append(
+                    f"Source file gap, {ch}:{v}: the file leaves out {lost}, which the printed edition has; marked "
+                    "lost (…), so it is not recorded as the edition's omission. Original file unchanged.")
+        return result, notes
     if dict(_SWETE_COPIES, **_ANCHOR_COPIES).get(wid) != witness["parser_kind"]:
         return chapters, {}
     notes: Dict[int, List[str]] = {}

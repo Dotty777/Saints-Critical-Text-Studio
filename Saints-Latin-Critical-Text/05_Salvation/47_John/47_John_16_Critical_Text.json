@@ -7,7 +7,7 @@
   "usfm_code": "JHN",
   "chapter": 16,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:11:43Z",
+  "updated_at": "2026-11-18T03:18:34Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -28,6 +28,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 91566,
@@ -37,10 +60,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hæc locutus sum vobis, ut non scandalizemini.",
-        "Clem-Saints": "Hæc locutus sum vobis, ut non scandalizemini."
+        "Clem-Saints": "Hæc locutus sum vobis, ut non scandalizemini.",
+        "VulgHetzenauer (1906)": "Hæc locutus sum vobis, ut non scandalizemini.",
+        "VulgConte (2009)": "Hæc locutus sum vobis, ut non scandalizemini.",
+        "VulgSistina (1590)": "Haec locutus sum vobis, ut non scandalizemini."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -56,10 +87,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Absque synagogis facient vos: sed venit hora, ut omnis qui interficit vos arbitretur obsequium se præstare Deo.",
-        "Clem-Saints": "Absque synagogis facient vos: sed venit hora, ut omnis qui interficit vos arbitretur obsequium se præstare Deo."
+        "Clem-Saints": "Absque synagogis facient vos: sed venit hora, ut omnis qui interficit vos arbitretur obsequium se præstare Deo.",
+        "VulgHetzenauer (1906)": "Absque synagogis facient vos: sed venit hora, ut omnis, qui interficit vos, arbitretur obsequium se præstare Deo.",
+        "VulgConte (2009)": "Absque synagogis facient vos: sed venit hora, ut omnis, qui interficit vos, arbitretur obsequium se præstare Deo.",
+        "VulgSistina (1590)": "Absque synagogis facient vos: sed venit hora, ut omnis, qui interficit vos, arbitretur obsequium se praestare Deo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -75,10 +114,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et hæc facient vobis, quia non noverunt Patrem, neque me.",
-        "Clem-Saints": "Et hæc facient vobis, quia non noverunt Patrem, neque me."
+        "Clem-Saints": "Et hæc facient vobis, quia non noverunt Patrem, neque me.",
+        "VulgHetzenauer (1906)": "et hæc facient vobis, quia non noverunt Patrem, neque me.",
+        "VulgConte (2009)": "Et hæc facient vobis, quia non noverunt Patrem, neque me.",
+        "VulgSistina (1590)": "et haec facient vobis, quia non noverunt Patrem, neque me."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -94,11 +141,48 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Sed hæc locutus sum vobis, ut cum venerit hora eorum, reminiscamini quia ego dixi vobis.",
-        "Clem-Saints": "Sed hæc locutus sum vobis, ut cum venerit hora eorum, reminiscamini quia ego dixi vobis."
+        "Clem-Saints": "Sed hæc locutus sum vobis, ut cum venerit hora eorum, reminiscamini quia ego dixi vobis.",
+        "VulgHetzenauer (1906)": "Sed hæc locutus sum vobis: ut cum venerit hora eorum reminiscamini, quia ego dixi vobis.",
+        "VulgConte (2009)": "Sed hæc locutus sum vobis: ut cum venerit hora eorum reminiscamini, quia ego dixi vobis.",
+        "VulgSistina (1590)": "Sed haec locutus sum vobis: ut cum venerit hora reminiscamini, quia ego dixi vobis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "eorum,",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 9,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "eorum",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -113,10 +197,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hæc autem vobis ab initio non dixi, quia vobiscum eram. Et nunc vado ad eum qui misit me; et nemo ex vobis interrogat me: Quo vadis?",
-        "Clem-Saints": "Hæc autem vobis ab initio non dixi, quia vobiscum eram. Et nunc vado ad eum qui misit me; et nemo ex vobis interrogat me: Quo vadis?"
+        "Clem-Saints": "Hæc autem vobis ab initio non dixi, quia vobiscum eram. Et nunc vado ad eum qui misit me; et nemo ex vobis interrogat me: Quo vadis?",
+        "VulgHetzenauer (1906)": "Hæc autem vobis ab initio non dixi, quia vobiscum eram: Et nunc vado ad eum, qui misit me; et nemo ex vobis interrogat me, Quo vadis?",
+        "VulgConte (2009)": "Hæc autem vobis ab initio non dixi, quia vobiscum eram: Et nunc vado ad eum, qui misit me; et nemo ex vobis interrogat me, Quo vadis?",
+        "VulgSistina (1590)": "Haec autem vobis ab initio non dixi, quia vobiscum eram: Et nunc vado ad eum, qui misit me; et nemo ex vobis interrogat me, Quo vadis?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -132,10 +224,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "sed quia hæc locutus sum vobis, tristitia implevit cor vestrum.",
-        "Clem-Saints": "sed quia hæc locutus sum vobis, tristitia implevit cor vestrum."
+        "Clem-Saints": "sed quia hæc locutus sum vobis, tristitia implevit cor vestrum.",
+        "VulgHetzenauer (1906)": "Sed quia hæc locutus sum vobis, tristitia implevit cor vestrum.",
+        "VulgConte (2009)": "Sed quia hæc locutus sum vobis, tristitia implevit cor vestrum.",
+        "VulgSistina (1590)": "Sed quia haec locutus sum vobis, tristitia implevit cor vestrum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -151,10 +251,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Sed ego veritatem dico vobis: expedit vobis ut ego vadam: si enim non abiero, Paraclitus non veniet ad vos; si autem abiero, mittam eum ad vos.",
-        "Clem-Saints": "Sed ego veritatem dico vobis: expedit vobis ut ego vadam: si enim non abiero, Paraclitus non veniet ad vos; si autem abiero, mittam eum ad vos."
+        "Clem-Saints": "Sed ego veritatem dico vobis: expedit vobis ut ego vadam: si enim non abiero, Paraclitus non veniet ad vos; si autem abiero, mittam eum ad vos.",
+        "VulgHetzenauer (1906)": "Sed ego veritatem dico vobis: expedit vobis ut ego vadam: si enim non abiero, Paraclitus non veniet ad vos: si autem abiero, mittam eum ad vos.",
+        "VulgConte (2009)": "Sed ego veritatem dico vobis: expedit vobis ut ego vadam: si enim non abiero, Paraclitus non veniet ad vos: si autem abiero, mittam eum ad vos.",
+        "VulgSistina (1590)": "Sed ego veritatem dico vobis: expedit vobis ut ego vadam: si enim non abiero, Paraclitus non veniet ad vos: si autem abiero, mittam eum ad vos."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -170,10 +278,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et cum venerit ille, arguet mundum de peccato, et de justitia, et de judicio.",
-        "Clem-Saints": "Et cum venerit ille, arguet mundum de peccato, et de justitia, et de judicio."
+        "Clem-Saints": "Et cum venerit ille, arguet mundum de peccato, et de justitia, et de judicio.",
+        "VulgHetzenauer (1906)": "Et cum venerit ille, arguet mundum de peccato, et de iustitia, et de iudicio.",
+        "VulgConte (2009)": "Et cum venerit ille, arguet mundum de peccato, et de iustitia, et de iudicio.",
+        "VulgSistina (1590)": "Et cum venerit ille, arguet mundum de peccato, et de iustitia, et de iudicio."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -189,10 +305,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "De peccato quidem, quia non crediderunt in me.",
-        "Clem-Saints": "De peccato quidem, quia non crediderunt in me."
+        "Clem-Saints": "De peccato quidem, quia non crediderunt in me.",
+        "VulgHetzenauer (1906)": "de peccato quidem: quia non crediderunt in me.",
+        "VulgConte (2009)": "De peccato quidem: quia non crediderunt in me.",
+        "VulgSistina (1590)": "de peccato quidem: quia non crediderunt in me."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -208,10 +332,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "De justitia vero, quia ad Patrem vado, et jam non videbitis me.",
-        "Clem-Saints": "De justitia vero, quia ad Patrem vado, et jam non videbitis me."
+        "Clem-Saints": "De justitia vero, quia ad Patrem vado, et jam non videbitis me.",
+        "VulgHetzenauer (1906)": "de iustitia vero: quia ad Patrem vado: et iam non videbitis me:",
+        "VulgConte (2009)": "De iustitia vero: quia ad Patrem vado: et iam non videbitis me:",
+        "VulgSistina (1590)": "de iustitia vero: quia ad Patrem vado: et iam non videbitis me:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -227,10 +359,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "De judicio autem, quia princeps hujus mundi jam judicatus est.",
-        "Clem-Saints": "De judicio autem, quia princeps hujus mundi jam judicatus est."
+        "Clem-Saints": "De judicio autem, quia princeps hujus mundi jam judicatus est.",
+        "VulgHetzenauer (1906)": "De iudicio autem: quia princeps huius mundi iam iudicatus est.",
+        "VulgConte (2009)": "De iudicio autem: quia princeps huius mundi iam iudicatus est.",
+        "VulgSistina (1590)": "De iudicio autem: quia princeps huius mundi iam iudicatus est."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -246,10 +386,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Adhuc multa habeo vobis dicere, sed non potestis portare modo.",
-        "Clem-Saints": "Adhuc multa habeo vobis dicere, sed non potestis portare modo."
+        "Clem-Saints": "Adhuc multa habeo vobis dicere, sed non potestis portare modo.",
+        "VulgHetzenauer (1906)": "Adhuc multa habeo vobis dicere: sed non potestis portare modo.",
+        "VulgConte (2009)": "Adhuc multa habeo vobis dicere: sed non potestis portare modo.",
+        "VulgSistina (1590)": "Adhuc multa habeo vobis dicere: sed non potestis portare modo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -265,12 +413,36 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Cum autem venerit ille Spiritus veritatis, docebit vos omnem veritatem: non enim loquetur a semetipso, sed quæcumque audiet loquetur, et quæ ventura sunt annuntiabit vobis.",
-        "Clem-Saints": "Cum autem venerit ille Spiritus veritatis, docebit vos omnem veritatem: non enim loquetur a semetipso, sed quæcumque audiet loquetur, et quæ ventura sunt annuntiabit vobis."
+        "Clem-Saints": "Cum autem venerit ille Spiritus veritatis, docebit vos omnem veritatem: non enim loquetur a semetipso, sed quæcumque audiet loquetur, et quæ ventura sunt annuntiabit vobis.",
+        "VulgHetzenauer (1906)": "Cum autem venerit ille Spiritus veritatis, docebit vos omnem veritatem. non enim loquetur a semetipso: sed quæcumque audiet loquetur, et quæ ventura sunt annunciabit vobis.",
+        "VulgConte (2009)": "Cum autem venerit ille Spiritus veritatis, docebit vos omnem veritatem. Non enim loquetur a semetipso: sed quæcumque audiet loquetur, et quæ ventura sunt annunciabit vobis.",
+        "VulgSistina (1590)": "Cum autem venerit ille Spiritus veritatis, docebit vos omnem veritatem. non enim loquetur a semetipso: sed quaecumque audiet loquetur, et quae ventura sunt annunciabit vobis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "annuntiabit / annunciabit",
+            "annuntiabit / annunciabit",
+            "annuntiabit / annunciabit"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -284,12 +456,36 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Ille me clarificabit, quia de meo accipiet, et annuntiabit vobis.",
-        "Clem-Saints": "Ille me clarificabit, quia de meo accipiet, et annuntiabit vobis."
+        "Clem-Saints": "Ille me clarificabit, quia de meo accipiet, et annuntiabit vobis.",
+        "VulgHetzenauer (1906)": "Ille me clarificabit: quia de meo accipiet, et annunciabit vobis.",
+        "VulgConte (2009)": "Ille me clarificabit: quia de meo accipiet, et annunciabit vobis.",
+        "VulgSistina (1590)": "Ille me clarificabit: quia de meo accipiet, et annunciabit vobis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "annuntiabit / annunciabit",
+            "annuntiabit / annunciabit",
+            "annuntiabit / annunciabit"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -303,12 +499,36 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Omnia quæcumque habet Pater, mea sunt. Propterea dixi: quia de meo accipiet, et annuntiabit vobis.",
-        "Clem-Saints": "Omnia quæcumque habet Pater, mea sunt. Propterea dixi: quia de meo accipiet, et annuntiabit vobis."
+        "Clem-Saints": "Omnia quæcumque habet Pater, mea sunt. Propterea dixi: quia de meo accipiet, et annuntiabit vobis.",
+        "VulgHetzenauer (1906)": "Omnia quæcumque habet Pater, mea sunt. Propterea dixi: quia de meo accipiet, et annunciabit vobis.",
+        "VulgConte (2009)": "Omnia quæcumque habet Pater, mea sunt. Propterea dixi: quia de meo accipiet, et annunciabit vobis.",
+        "VulgSistina (1590)": "Omnia quaecumque habet Pater, mea sunt. Propterea dixi: quia de meo accipiet, et annunciabit vobis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "annuntiabit / annunciabit",
+            "annuntiabit / annunciabit",
+            "annuntiabit / annunciabit"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -322,10 +542,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Modicum, et jam non videbitis me; et iterum modicum, et videbitis me: quia vado ad Patrem.",
-        "Clem-Saints": "Modicum, et jam non videbitis me; et iterum modicum, et videbitis me: quia vado ad Patrem."
+        "Clem-Saints": "Modicum, et jam non videbitis me; et iterum modicum, et videbitis me: quia vado ad Patrem.",
+        "VulgHetzenauer (1906)": "Modicum, et iam non videbitis me: et iterum modicum, et videbitis me: quia vado ad Patrem.",
+        "VulgConte (2009)": "Modicum, et iam non videbitis me: et iterum modicum, et videbitis me: quia vado ad Patrem.",
+        "VulgSistina (1590)": "Modicum, et iam non videbitis me: et iterum modicum, et videbitis me: quia vado ad Patrem."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -341,10 +569,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Dixerunt ergo ex discipulis ejus ad invicem: Quid est hoc quod dicit nobis: Modicum, et non videbitis me; et iterum modicum, et videbitis me, et quia vado ad Patrem?",
-        "Clem-Saints": "Dixerunt ergo ex discipulis ejus ad invicem: Quid est hoc quod dicit nobis: Modicum, et non videbitis me; et iterum modicum, et videbitis me, et quia vado ad Patrem?"
+        "Clem-Saints": "Dixerunt ergo ex discipulis ejus ad invicem: Quid est hoc quod dicit nobis: Modicum, et non videbitis me; et iterum modicum, et videbitis me, et quia vado ad Patrem?",
+        "VulgHetzenauer (1906)": "Dixerunt ergo ex discipulis eius ad invicem: Quid est hoc, quod dicit nobis: Modicum, et non videbitis me: et iterum modicum, et videbitis me, et quia vado ad Patrem?",
+        "VulgConte (2009)": "Dixerunt ergo ex discipulis eius ad invicem: Quid est hoc, quod dicit nobis: Modicum, et non videbitis me: et iterum modicum, et videbitis me, et quia vado ad Patrem?",
+        "VulgSistina (1590)": "Dixerunt ergo ex discipulis eius ad invicem: Quid est hoc, quod dicit nobis: Modicum, et non videbitis me: et iterum modicum, et videbitis me, et quia vado ad Patrem?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -360,10 +596,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Dicebant ergo: Quid est hoc quod dicit: Modicum? nescimus quid loquitur.",
-        "Clem-Saints": "Dicebant ergo: Quid est hoc quod dicit: Modicum? nescimus quid loquitur."
+        "Clem-Saints": "Dicebant ergo: Quid est hoc quod dicit: Modicum? nescimus quid loquitur.",
+        "VulgHetzenauer (1906)": "Dicebant ergo: Quid est hoc, quod dicit, Modicum? nescimus quid loquitur.",
+        "VulgConte (2009)": "Dicebant ergo: Quid est hoc, quod dicit, Modicum? nescimus quid loquitur.",
+        "VulgSistina (1590)": "Dicebant ergo: Quid est hoc, quod dicit, Modicum? nescimus quid loquitur."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -379,10 +623,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Cognovit autem Jesus, quia volebant eum interrogare, et dixit eis: De hoc quæritis inter vos quia dixi: Modicum, et non videbitis me; et iterum modicum, et videbitis me.",
-        "Clem-Saints": "Cognovit autem Jesus, quia volebant eum interrogare, et dixit eis: De hoc quæritis inter vos quia dixi: Modicum, et non videbitis me; et iterum modicum, et videbitis me."
+        "Clem-Saints": "Cognovit autem Jesus, quia volebant eum interrogare, et dixit eis: De hoc quæritis inter vos quia dixi: Modicum, et non videbitis me; et iterum modicum, et videbitis me.",
+        "VulgHetzenauer (1906)": "Cognovit autem Iesus, quia volebant eum interrogare, et dixit eis: De hoc quæritis inter vos quia dixi, Modicum, et non videbitis me: et iterum modicum, et videbitis me.",
+        "VulgConte (2009)": "Cognovit autem Iesus, quia volebant eum interrogare, et dixit eis: De hoc quæritis inter vos quia dixi, Modicum, et non videbitis me: et iterum modicum, et videbitis me.",
+        "VulgSistina (1590)": "Cognovit autem Iesus, quia volebant eum interrogare, et dixit eis: De hoc quaeritis inter vos quia dixi, Modicum, et non videbitis me: et iterum modicum, et videbitis me."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -398,10 +650,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Amen, amen dico vobis: quia plorabitis, et flebitis vos, mundus autem gaudebit; vos autem contristabimini, sed tristitia vestra vertetur in gaudium.",
-        "Clem-Saints": "Amen, amen dico vobis: quia plorabitis, et flebitis vos, mundus autem gaudebit; vos autem contristabimini, sed tristitia vestra vertetur in gaudium."
+        "Clem-Saints": "Amen, amen dico vobis: quia plorabitis, et flebitis vos, mundus autem gaudebit; vos autem contristabimini, sed tristitia vestra vertetur in gaudium.",
+        "VulgHetzenauer (1906)": "Amen, amen dico vobis: quia plorabitis, et flebitis vos, mundus autem gaudebit: vos autem contristabimini, sed tristitia vestra vertetur in gaudium.",
+        "VulgConte (2009)": "Amen, amen dico vobis: quia plorabitis, et flebitis vos, mundus autem gaudebit: vos autem contristabimini, sed tristitia vestra vertetur in gaudium.",
+        "VulgSistina (1590)": "Amen, amen dico vobis: quia plorabitis, et flebitis vos, mundus autem gaudebit: vos autem contristabimini, sed tristitia vestra vertetur in gaudium."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -417,10 +677,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Mulier cum parit, tristitiam habet, quia venit hora ejus; cum autem pepererit puerum, jam non meminit pressuræ propter gaudium, quia natus est homo in mundum.",
-        "Clem-Saints": "Mulier cum parit, tristitiam habet, quia venit hora ejus; cum autem pepererit puerum, jam non meminit pressuræ propter gaudium, quia natus est homo in mundum."
+        "Clem-Saints": "Mulier cum parit, tristitiam habet, quia venit hora ejus; cum autem pepererit puerum, jam non meminit pressuræ propter gaudium, quia natus est homo in mundum.",
+        "VulgHetzenauer (1906)": "Mulier cum parit, tristitiam habet, quia venit hora eius: cum autem pepererit puerum, iam non meminit pressuræ propter gaudium: quia natus est homo in mundum.",
+        "VulgConte (2009)": "Mulier cum parit, tristitiam habet, quia venit hora eius: cum autem pepererit puerum, iam non meminit pressuræ propter gaudium: quia natus est homo in mundum.",
+        "VulgSistina (1590)": "Mulier cum parit, tristitiam habet, quia venit hora eius: cum autem pepererit puerum, iam non meminit pressurae propter gaudium: quia natus est homo in mundum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -436,10 +704,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et vos igitur nunc quidem tristitiam habetis, iterum autem videbo vos, et gaudebit cor vestrum: et gaudium vestrum nemo tollet a vobis.",
-        "Clem-Saints": "Et vos igitur nunc quidem tristitiam habetis, iterum autem videbo vos, et gaudebit cor vestrum: et gaudium vestrum nemo tollet a vobis."
+        "Clem-Saints": "Et vos igitur nunc quidem tristitiam habetis, iterum autem videbo vos, et gaudebit cor vestrum: et gaudium vestrum nemo tollet a vobis.",
+        "VulgHetzenauer (1906)": "Et vos igitur nunc quidem tristitiam habetis, iterum autem videbo vos, et gaudebit cor vestrum: et gaudium vestrum nemo tollet a vobis.",
+        "VulgConte (2009)": "Et vos igitur nunc quidem tristitiam habetis, iterum autem videbo vos, et gaudebit cor vestrum: et gaudium vestrum nemo tollet a vobis.",
+        "VulgSistina (1590)": "Et vos igitur nunc quidem tristitiam habetis, iterum autem videbo vos, et gaudebit cor vestrum: et gaudium vestrum nemo tollet a vobis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -455,12 +731,36 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et in illo die me non rogabitis quidquam. Amen, amen dico vobis: si quid petieritis Patrem in nomine meo, dabit vobis.",
-        "Clem-Saints": "Et in illo die me non rogabitis quidquam. Amen, amen dico vobis: si quid petieritis Patrem in nomine meo, dabit vobis."
+        "Clem-Saints": "Et in illo die me non rogabitis quidquam. Amen, amen dico vobis: si quid petieritis Patrem in nomine meo, dabit vobis.",
+        "VulgHetzenauer (1906)": "Et in illo die me non rogabitis quidquam. Amen, amen dico vobis: siquid petieritis Patrem in nomine meo, dabit vobis.",
+        "VulgConte (2009)": "Et in illo die me non rogabitis quidquam. Amen, amen dico vobis: siquid petieritis Patrem in nomine meo, dabit vobis.",
+        "VulgSistina (1590)": "Et in illo die me non rogabitis quidquam. Amen, amen dico vobis: siquid petieritis Patrem in nomine meo, dabit vobis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "si quid / siquid",
+            "si quid / siquid",
+            "si quid / siquid"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -474,10 +774,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Usque modo non petistis quidquam in nomine meo: petite, et accipietis, ut gaudium vestrum sit plenum.",
-        "Clem-Saints": "Usque modo non petistis quidquam in nomine meo: petite, et accipietis, ut gaudium vestrum sit plenum."
+        "Clem-Saints": "Usque modo non petistis quidquam in nomine meo: petite, et accipietis, ut gaudium vestrum sit plenum.",
+        "VulgHetzenauer (1906)": "Usque modo non petistis quidquam in nomine meo: Petite, et accipietis, ut gaudium vestrum sit plenum.",
+        "VulgConte (2009)": "Usque modo non petistis quidquam in nomine meo: Petite, et accipietis, ut gaudium vestrum sit plenum.",
+        "VulgSistina (1590)": "Usque modo non petistis quidquam in nomine meo: Petite, et accipietis, ut gaudium vestrum sit plenum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -493,12 +801,36 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hæc in proverbiis locutus sum vobis. Venit hora cum jam non in proverbiis loquar vobis, sed palam de Patre annuntiabo vobis:",
-        "Clem-Saints": "Hæc in proverbiis locutus sum vobis. Venit hora cum jam non in proverbiis loquar vobis, sed palam de Patre annuntiabo vobis:"
+        "Clem-Saints": "Hæc in proverbiis locutus sum vobis. Venit hora cum jam non in proverbiis loquar vobis, sed palam de Patre annuntiabo vobis:",
+        "VulgHetzenauer (1906)": "Hæc in proverbiis locutus sum vobis. Venit hora cum iam non in proverbiis loquar vobis, sed palam de Patre annunciabo vobis.",
+        "VulgConte (2009)": "Hæc in proverbiis locutus sum vobis. Venit hora cum iam non in proverbiis loquar vobis, sed palam de Patre annunciabo vobis.",
+        "VulgSistina (1590)": "Haec in proverbiis locutus sum vobis. Venit hora cum iam non in proverbiis loquar vobis, sed palam de Patre annunciabo vobis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "annuntiabo / annunciabo",
+            "annuntiabo / annunciabo",
+            "annuntiabo / annunciabo"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -512,10 +844,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "in illo die in nomine meo petetis: et non dico vobis quia ego rogabo Patrem de vobis:",
-        "Clem-Saints": "in illo die in nomine meo petetis: et non dico vobis quia ego rogabo Patrem de vobis:"
+        "Clem-Saints": "in illo die in nomine meo petetis: et non dico vobis quia ego rogabo Patrem de vobis:",
+        "VulgHetzenauer (1906)": "in illo die in nomine meo petetis: et non dico vobis quia ego rogabo Patrem de vobis:",
+        "VulgConte (2009)": "In illo die in nomine meo petetis: et non dico vobis quia ego rogabo Patrem de vobis:",
+        "VulgSistina (1590)": "in illo die in nomine meo petetis: et non dico vobis quia ego rogabo Patrem de vobis:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -531,10 +871,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "ipse enim Pater amat vos, quia vos me amastis, et credidistis, quia ego a Deo exivi.",
-        "Clem-Saints": "ipse enim Pater amat vos, quia vos me amastis, et credidistis, quia ego a Deo exivi."
+        "Clem-Saints": "ipse enim Pater amat vos, quia vos me amastis, et credidistis, quia ego a Deo exivi.",
+        "VulgHetzenauer (1906)": "Ipse enim Pater amat vos, quia vos me amastis, et credidistis, quia ego a Deo exivi.",
+        "VulgConte (2009)": "Ipse enim Pater amat vos, quia vos me amastis, et credidistis, quia ego a Deo exivi.",
+        "VulgSistina (1590)": "Ipse enim Pater amat vos, quia vos me amastis, et credidistis, quia ego a Deo exivi."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -550,10 +898,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Exivi a Patre, et veni in mundum: iterum relinquo mundum, et vado ad Patrem.",
-        "Clem-Saints": "Exivi a Patre, et veni in mundum: iterum relinquo mundum, et vado ad Patrem."
+        "Clem-Saints": "Exivi a Patre, et veni in mundum: iterum relinquo mundum, et vado ad Patrem.",
+        "VulgHetzenauer (1906)": "Exivi a Patre, et veni in mundum: iterum relinquo mundum, et vado ad Patrem.",
+        "VulgConte (2009)": "Exivi a Patre, et veni in mundum: iterum relinquo mundum, et vado ad Patrem.",
+        "VulgSistina (1590)": "Exivi a Patre, et veni in mundum: iterum relinquo mundum, et vado ad Patrem."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -569,10 +925,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Dicunt ei discipuli ejus: Ecce nunc palam loqueris, et proverbium nullum dicis:",
-        "Clem-Saints": "Dicunt ei discipuli ejus: Ecce nunc palam loqueris, et proverbium nullum dicis:"
+        "Clem-Saints": "Dicunt ei discipuli ejus: Ecce nunc palam loqueris, et proverbium nullum dicis:",
+        "VulgHetzenauer (1906)": "Dicunt ei discipuli eius: Ecce nunc palam loqueris, et proverbium nullum dicis.",
+        "VulgConte (2009)": "Dicunt ei discipuli eius: Ecce nunc palam loqueris, et proverbium nullum dicis.",
+        "VulgSistina (1590)": "Dicunt ei discipuli eius: Ecce nunc palam loqueris, et proverbium nullum dicis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -588,10 +952,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "nunc scimus quia scis omnia, et non opus est tibi ut quis te interroget: in hoc credimus quia a Deo existi.",
-        "Clem-Saints": "nunc scimus quia scis omnia, et non opus est tibi ut quis te interroget: in hoc credimus quia a Deo existi."
+        "Clem-Saints": "nunc scimus quia scis omnia, et non opus est tibi ut quis te interroget: in hoc credimus quia a Deo existi.",
+        "VulgHetzenauer (1906)": "nunc scimus quia scis omnia, et non opus est tibi ut quis te interroget: in hoc credimus quia a Deo existi.",
+        "VulgConte (2009)": "Nunc scimus quia scis omnia, et non opus est tibi ut quis te interroget: in hoc credimus quia a Deo existi.",
+        "VulgSistina (1590)": "nunc scimus quia scis omnia, et non opus est tibi ut quis te interroget: in hoc credimus quia a Deo existi."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -607,10 +979,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Respondit eis Jesus: Modo creditis?",
-        "Clem-Saints": "Respondit eis Jesus: Modo creditis?"
+        "Clem-Saints": "Respondit eis Jesus: Modo creditis?",
+        "VulgHetzenauer (1906)": "Respondit eis Iesus: Modo creditis?",
+        "VulgConte (2009)": "Respondit eis Iesus: Modo creditis?",
+        "VulgSistina (1590)": "Respondit eis Iesus: Modo creditis?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -626,10 +1006,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "ecce venit hora, et jam venit, ut dispergamini unusquisque in propria, et me solum relinquatis: et non sum solus, quia Pater mecum est.",
-        "Clem-Saints": "ecce venit hora, et jam venit, ut dispergamini unusquisque in propria, et me solum relinquatis: et non sum solus, quia Pater mecum est."
+        "Clem-Saints": "ecce venit hora, et jam venit, ut dispergamini unusquisque in propria, et me solum relinquatis: et non sum solus, quia Pater mecum est.",
+        "VulgHetzenauer (1906)": "Ecce venit hora, et iam venit, ut dispergamini unusquisque in propria, et me solum relinquatis: et non sum solus, quia Pater mecum est.",
+        "VulgConte (2009)": "Ecce venit hora, et iam venit, ut dispergamini unusquisque in propria, et me solum relinquatis: et non sum solus, quia Pater mecum est.",
+        "VulgSistina (1590)": "Ecce venit hora, et iam venit, ut dispergamini unusquisque in propria, et me solum relinquatis: et non sum solus, quia Pater mecum est."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -645,10 +1033,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hæc locutus sum vobis, ut in me pacem habeatis. In mundo pressuram habebitis: sed confidite, ego vici mundum.",
-        "Clem-Saints": "Hæc locutus sum vobis, ut in me pacem habeatis. In mundo pressuram habebitis: sed confidite, ego vici mundum."
+        "Clem-Saints": "Hæc locutus sum vobis, ut in me pacem habeatis. In mundo pressuram habebitis: sed confidite, ego vici mundum.",
+        "VulgHetzenauer (1906)": "Hæc locutus sum vobis, ut in me pacem habeatis. In mundo pressuram habebitis: sed confidite, ego vici mundum.",
+        "VulgConte (2009)": "Hæc locutus sum vobis, ut in me pacem habeatis. In mundo pressuram habebitis: sed confidite, ego vici mundum.",
+        "VulgSistina (1590)": "Haec locutus sum vobis, ut in me pacem habeatis. In mundo pressuram habebitis: sed confidite, ego vici mundum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",

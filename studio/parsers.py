@@ -86,6 +86,8 @@ def clear_caches() -> None:
     _mam_index.cache_clear()
     _usfx_index.cache_clear()
     _swete_csv_index.cache_clear()
+    _scrivener_json_index.cache_clear()
+    _scrollmapper_csv_index.cache_clear()
 
 
 def _split_2esdras(book: BookSpec, chapters: BookText, offset: int) -> BookText:
@@ -178,6 +180,16 @@ def _load_book_cached(kind: str, path_str: str, _mtime: int, book: BookSpec) -> 
         return _parse_latin_saints_json(base_path / book.slug / "verses.json")
     if kind == "amiatinus_tei":
         return _parse_amiatinus_tei(base_path, book)
+    if kind == "ebible_usfm_dir":
+        return _parse_ebible_usfm_dir(base_path, book)
+    if kind == "ebible_hebrew_usfm_dir":
+        return _parse_ebible_hebrew_usfm_dir(base_path, book)
+    if kind == "scrivener_json":
+        return _scrivener_json_index(*_mtime_key(base_path)).get(book.usfm_code, {})
+    if kind == "letteris_utf8":
+        return _parse_letteris_book(base_path, book)
+    if kind == "scrollmapper_csv":
+        return _scrollmapper_csv_index(*_mtime_key(base_path)).get(book.usfm_code, {})
     if kind == "custom_auto":
         return parse_custom_witness_book(base_path, book)
     return {}
@@ -1089,6 +1101,208 @@ def _parse_amiatinus_tei(fp: Path, book: BookSpec) -> BookText:
         text = _render_amiatinus_fragment(raw[start: (end if end != -1 else len(raw))])
         if text:
             out.setdefault(int(m.group(1)), {})[int(m.group(2))] = text
+    return out
+
+
+# ---------------------------------------------------------------------------
+# Majority / Ecclesiastical & Received Text Suites (Greek, Hebrew, Latin)
+# ---------------------------------------------------------------------------
+
+_USFM_CODE_FALLBACKS: Dict[str, Tuple[str, ...]] = {
+    "EZR": ("EZR", "2ES"),
+    "EST": ("EST", "ESG"),
+    "DAN": ("DAN", "DAG"),
+}
+
+
+def _find_ebible_usfm(base_dir: Path, usfm_code: str) -> Optional[Path]:
+    if not base_dir.is_dir():
+        return None
+    for code in _USFM_CODE_FALLBACKS.get(usfm_code, (usfm_code,)):
+        matches = sorted(base_dir.glob(f"*-{code}*.usfm"))
+        if matches:
+            return matches[0]
+    return None
+
+
+# Numbering apparatus printed inside the verse text of the Orthodox Septuagint files: cross-references to
+# another chapter division ("(Κεφ. ΛΘ 1)", "(Μασ. Ι, 6)"), lettered verse labels the parser leaves in the
+# text ("12α", "22ε"), and a verse number given in running text inside a parenthesis ("… κληρονομεῖν.
+# (10 οἱ Ὀμμὶν …" = Deut 2:10, whose \v marker is missing).
+_EBIBLE_CROSS_NUMBER = re.compile(r"\((?:Κεφ|Μασ)\.[^()]{0,40}\)\.?")
+_EBIBLE_LETTER_LABEL = re.compile(r"(?<!\S)\d+[α-ω](?!\S)")
+_EBIBLE_INLINE_VERSE = re.compile(r"\((\d+) ")
+
+
+_EBIBLE_DIGITS = re.compile(r"\d+(?:[·.:,]\d+)*[α-ω]?")  # 3 Kgdms 2:35's "35·1" … "35·14", stray numbers
+
+
+def _strip_ebible_digits(text: str) -> str:
+    """Greek text writes numbers as words or letter numerals: any digits left are numbering labels."""
+    return norm_ws(_EBIBLE_DIGITS.sub(" ", text))
+
+
+def _clean_ebible_numbering(chapters: BookText) -> BookText:
+    out: BookText = {}
+    for ch, verses in chapters.items():
+        new: Dict[int, str] = {}
+        for v in sorted(verses):
+            text = norm_ws(_EBIBLE_LETTER_LABEL.sub(" ", _EBIBLE_CROSS_NUMBER.sub(" ", verses[v])))
+            m = _EBIBLE_INLINE_VERSE.search(text)
+            n = int(m.group(1)) if m else 0
+            if m and n == v + 1 and n not in verses:
+                new[v] = _strip_ebible_digits(text[: m.start()])
+                new[n] = _strip_ebible_digits(text[m.end():])
+            elif text:
+                new[v] = _strip_ebible_digits(text)
+        out[ch] = {v: t for v, t in new.items() if t}
+    return out
+
+
+def _parse_ebible_usfm_dir(base_dir: Path, book: BookSpec) -> BookText:
+    """Parse an eBible/Haiola USFM folder (TCGNT, Patriarchal 1904, Boyd TR, Orthodox LXX)."""
+    fp = _find_ebible_usfm(base_dir, book.usfm_code)
+    if not fp:
+        return {}
+    chapters = _clean_ebible_numbering(parse_usfm_book(fp, drop_square_brackets=True))
+    # If an edition marks doubtful interpolations with ⟦ … ⟧ (e.g. Antoniades 1904 in 1 John 5:7–8),
+    # resolve them by the same rule as SBLGNT.
+    if any(DOUBTFUL_OPEN in txt or DOUBTFUL_CLOSE in txt for vv in chapters.values() for txt in vv.values()):
+        ordered = [(ch, v, txt) for ch in sorted(chapters) for v, txt in sorted(chapters[ch].items())]
+        return _apply_doubtful_brackets(ordered, DOUBTFUL_OPEN, DOUBTFUL_CLOSE)
+    return chapters
+
+
+# Pre-Unicode-5.0 Hebrew files place holam (\u05B9) + optional cantillation BEFORE vav (\u05D5) in
+# holam-male words (תְהֹ֑ום, אֹ֑ור). Re-order onto vav (\u05D5\u05B9) to match MAM and WLC.
+_LEGACY_HOLAM_VAV = re.compile(
+    r"([\u0591-\u05AF\u05B0-\u05B8\u05BA-\u05BD\u05BF\u05C1\u05C2\u05C7]*)"
+    r"\u05B9([\u0591-\u05AF\u05BD]*)\u05D5(?![\u05B0-\u05BC\u05C7])"
+)
+
+
+def _normalize_legacy_hebrew_verse(raw: str) -> str:
+    s = raw.replace("\u05AF", "").replace("\xa0", " ")
+    s = _LEGACY_HOLAM_VAV.sub(lambda m: m.group(1) + m.group(2) + "\u05D5\u05B9", s)
+    return norm_ws(_strip_hebrew_layout(s))
+
+
+def _parse_ebible_hebrew_usfm_dir(base_dir: Path, book: BookSpec) -> BookText:
+    """Parse Ben Chayyim / Masoretic Majority USFM files, normalizing holam-vav order."""
+    fp = _find_ebible_usfm(base_dir, book.usfm_code)
+    if not fp:
+        return {}
+    raw_book = parse_usfm_book(fp, drop_square_brackets=True)
+    out: BookText = {}
+    for ch, vv in raw_book.items():
+        cleaned_vv = {v: _normalize_legacy_hebrew_verse(txt) for v, txt in vv.items()}
+        cleaned_vv = {v: t for v, t in cleaned_vv.items() if t}
+        if cleaned_vv:
+            out[ch] = cleaned_vv
+    return out
+
+
+@functools.lru_cache(maxsize=2)
+def _scrivener_json_index(path_str: str, _mtime: int) -> Dict[str, BookText]:
+    """Scrivener 1894 polytonic Textus Receptus flat JSON (gnt.flat.json) → {usfm: {ch: {v: text}}}."""
+    fp = Path(path_str)
+    if not fp.exists():
+        return {}
+    data = json.loads(read_text(fp))
+    out: Dict[str, BookText] = {}
+    for row in data:
+        usfm = OSIS_TO_USFM.get(str(row.get("book_name_osis", "")))
+        ch, v = row.get("chapter"), row.get("verse")
+        txt = norm_ws(str(row.get("greek_text") or ""))
+        if usfm and isinstance(ch, int) and isinstance(v, int) and txt:
+            out.setdefault(usfm, {}).setdefault(ch, {})[v] = txt
+    return out
+
+
+_LETTERIS_BOOK_FILES: Dict[str, str] = {
+    "GEN": "Genesis.utf8_txt", "EXO": "Exodus.utf8_txt", "LEV": "Leviticus.utf8_txt",
+    "NUM": "Numbers.utf8_txt", "DEU": "Deuteronomy.utf8_txt", "JOS": "Joshua.utf8_txt",
+    "JDG": "Judges.utf8_txt", "RUT": "Ruth.utf8_txt", "1SA": "1Samuel.utf8_txt",
+    "2SA": "2Samuel.utf8_txt", "1KI": "1Kings.utf8_txt", "2KI": "2Kings.utf8_txt",
+    "1CH": "1Chronicles.utf8_txt", "2CH": "2Chronicles.utf8_txt", "EZR": "Ezra.utf8_txt",
+    "NEH": "Nehemiah.utf8_txt", "EST": "Esther.utf8_txt", "JOB": "Job.utf8_txt",
+    "PSA": "Psalms.utf8_txt", "PRO": "Proverbs.utf8_txt", "ECC": "Ecclesiastes.utf8_txt",
+    "SNG": "Sos.utf8_txt", "ISA": "Isaiah.utf8_txt", "JER": "Jeremiah.utf8_txt",
+    "LAM": "Lamentations.utf8_txt", "EZK": "Ezekiel.utf8_txt", "DAN": "Daniel.utf8_txt",
+    "HOS": "Hosea.utf8_txt", "JOL": "Joel.utf8_txt", "AMO": "Amos.utf8_txt",
+    "OBA": "Obadiah.utf8_txt", "JON": "Jonah.utf8_txt", "MIC": "Micah.utf8_txt",
+    "NAM": "Nahum.utf8_txt", "HAB": "Habakkuk.utf8_txt", "ZEP": "Zephaniah.utf8_txt",
+    "HAG": "Haggai.utf8_txt", "ZEC": "Zechariah.utf8_txt", "MAL": "Malachi.utf8_txt",
+}
+
+
+def _parse_letteris_book(base_dir: Path, book: BookSpec) -> BookText:
+    """Meir Halevi Letteris 1852/1866 Masoretic Hebrew Bible UTF-8 TSV files."""
+    fname = _LETTERIS_BOOK_FILES.get(book.usfm_code)
+    if not fname:
+        return {}
+    fp = base_dir / fname
+    if not fp.exists():
+        return {}
+    out: BookText = {}
+    for line in read_text(fp).lstrip("\ufeff").splitlines():
+        cols = line.split("\t")
+        if len(cols) >= 6 and cols[1].isdigit() and cols[2].isdigit():
+            txt = _normalize_legacy_hebrew_verse(cols[5])
+            if txt:
+                ch, v = int(cols[1]), int(cols[2])
+                prev = out.get(ch, {}).get(v)
+                out.setdefault(ch, {})[v] = f"{prev} {txt}" if prev else txt
+    return out
+
+
+_SCROLLMAPPER_BOOK_TO_USFM: Dict[str, str] = {
+    "Genesis": "GEN", "Exodus": "EXO", "Leviticus": "LEV", "Numbers": "NUM", "Deuteronomy": "DEU",
+    "Joshua": "JOS", "Judges": "JDG", "Ruth": "RUT", "I Samuel": "1SA", "II Samuel": "2SA",
+    "I Kings": "1KI", "II Kings": "2KI", "I Chronicles": "1CH", "II Chronicles": "2CH",
+    "Ezra": "EZR", "Nehemiah": "NEH", "Esther": "EST", "Job": "JOB", "Psalms": "PSA",
+    "Proverbs": "PRO", "Ecclesiastes": "ECC", "Song of Solomon": "SNG", "Wisdom": "WIS",
+    "Sirach": "SIR", "Isaiah": "ISA", "Jeremiah": "JER", "Lamentations": "LAM", "Ezekiel": "EZK",
+    "Daniel": "DAN", "Hosea": "HOS", "Joel": "JOL", "Amos": "AMO", "Obadiah": "OBA",
+    "Jonah": "JON", "Micah": "MIC", "Nahum": "NAM", "Habakkuk": "HAB", "Zephaniah": "ZEP",
+    "Haggai": "HAG", "Zechariah": "ZEC", "Malachi": "MAL",
+    "I Maccabees": "1MA", "II Maccabees": "2MA",
+    "Matthew": "MAT", "Mark": "MRK", "Luke": "LUK", "John": "JHN", "Acts": "ACT",
+    "Romans": "ROM", "I Corinthians": "1CO", "II Corinthians": "2CO", "Galatians": "GAL",
+    "Ephesians": "EPH", "Philippians": "PHP", "Colossians": "COL",
+    "I Thessalonians": "1TH", "II Thessalonians": "2TH", "I Timothy": "1TI", "II Timothy": "2TI",
+    "Titus": "TIT", "Philemon": "PHM", "Hebrews": "HEB", "James": "JAS",
+    "I Peter": "1PE", "II Peter": "2PE", "I John": "1JN", "II John": "2JN", "III John": "3JN",
+    "Jude": "JUD", "Revelation of John": "REV",
+}
+
+_LATIN_LAM_ACROSTIC = re.compile(
+    r"^(?:ALEPH|BETH|GHIMEL|GIMEL|DALETH|HE|VAU|ZAIN|HETH|TETH|IOD|JOD|CAPH|LAMED|MEM|NUN|"
+    r"SAMECH|AIN|PHE|SADE|COPH|RES|SIN|SEN|THAU)\.?\s+",
+    re.IGNORECASE,
+)
+
+
+@functools.lru_cache(maxsize=6)
+def _scrollmapper_csv_index(path_str: str, _mtime: int) -> Dict[str, BookText]:
+    """Parse a Book,Chapter,Verse,Text CSV Vulgate edition (Hetzenauer, Conte, Sistina)."""
+    fp = Path(path_str)
+    if not fp.exists():
+        return {}
+    out: Dict[str, BookText] = {}
+    with fp.open(encoding="utf-8", errors="replace", newline="") as f:
+        for row in csv.DictReader(f):
+            usfm = _SCROLLMAPPER_BOOK_TO_USFM.get(str(row.get("Book") or "").strip())
+            if not usfm:
+                continue
+            ch_s, v_s = str(row.get("Chapter") or ""), str(row.get("Verse") or "")
+            if not (ch_s.isdigit() and v_s.isdigit()):
+                continue
+            txt = norm_ws(str(row.get("Text") or ""))
+            if usfm == "LAM":
+                txt = _LATIN_LAM_ACROSTIC.sub(lambda m: m.group(0).rstrip(". ").capitalize() + " ", txt)
+            if txt:
+                out.setdefault(usfm, {}).setdefault(int(ch_s), {})[int(v_s)] = txt
     return out
 
 

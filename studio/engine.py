@@ -26,6 +26,7 @@ from .catalog import (
     VERSIFICATION_ANCHORS,
     WITNESS_BOOK_EXCLUSIONS,
     BookSpec,
+    is_apparatus_only,
     get_books_for_language,
     stream_of,
 )
@@ -45,6 +46,7 @@ from .db import get_conn, init_db, utc_now
 from .exporter import ensure_repository_scaffold, export_chapter_files, sync_chapter_to_gdrive
 from .lexicon import get_lexicon
 from .source_repairs import coverage_gap_detail, repair_documented_imports
+from .apparatus_witnesses import record_apparatus_witnesses
 from .parsers import (
     DOUBTFUL_CLOSE,
     DOUBTFUL_OPEN,
@@ -673,10 +675,13 @@ class CriticalTextEngine:
             for w in admitted if (str(w["id"]), book.slug) in WITNESS_BOOK_EXCLUSIONS
         ]
         admitted = [w for w in admitted if (str(w["id"]), book.slug) not in WITNESS_BOOK_EXCLUSIONS]
+        # Apparatus-only editions are re-aligned like every witness but kept out of the vote (catalog.APPARATUS_ONLY).
+        apparatus_only = [w for w in admitted if is_apparatus_only(w)]
+        admitted = [w for w in admitted if not is_apparatus_only(w)]
 
-        book_texts = {str(w["siglum"]): load_book_from_witness(w, book) for w in admitted}
+        book_texts = {str(w["siglum"]): load_book_from_witness(w, book) for w in admitted + apparatus_only}
         source_notes = []
-        for w in admitted:
+        for w in admitted + apparatus_only:
             sig = str(w["siglum"])
             book_texts[sig], repairs = repair_documented_imports(w, book.slug, book_texts[sig])
             source_notes.extend(f"{sig}: {note}" for note in repairs.get(chapter, []))
@@ -698,9 +703,12 @@ class CriticalTextEngine:
 
         mapped_by_sig: Dict[str, Dict[int, str]] = {}
         moved_by_sig: Dict[str, Dict[int, str]] = {}
+        appar_by_sig: Dict[str, Dict[int, str]] = {}
+        appar_moved: Dict[str, Dict[int, str]] = {}
+        appar_meta: List[Dict[str, Any]] = []
         versification_notes: List[str] = list(exclusion_notes) + source_notes
         active_meta: List[Dict[str, Any]] = []
-        for w in admitted:
+        for w in admitted + apparatus_only:
             sig = str(w["siglum"])
             chapters = book_texts[sig]
             if sig == anchor_sig:
@@ -735,13 +743,18 @@ class CriticalTextEngine:
                 versification_notes.extend(f"{sig}: {n}" for n in notes)
                 if not (lang == "greek" and book.testament == "NT"):
                     versification_notes.extend(f"{sig}: {n}" for n in _trim_overlong(mapped, reference, book_texts[anchor_sig], chapter, lang))
-                versification_notes.extend(f"{sig}: {n}" for n in _resolve_break_lacunae(mapped, moved, chapters, reference, chapter, lang))
+                if not is_apparatus_only(w):  # an apparatus witness's "…" marks only a documented file gap
+                    versification_notes.extend(f"{sig}: {n}" for n in _resolve_break_lacunae(mapped, moved, chapters, reference, chapter, lang))
                 if lang == "greek" and book.testament != "NT":  # an OCR artefact of the Swete files
                     versification_notes.extend(f"{sig}: {n}" for n in _drop_duplicated_tails(mapped, reference, lang))
                 if moved:
                     sample = ", ".join(f"{v}←{r}" for v, r in sorted(moved.items())[:6])
                     versification_notes.append(f"{sig}: {len(moved)} verse(s) re-aligned by content ({sample}{'…' if len(moved) > 6 else ''})")
-            if mapped:
+            if mapped and is_apparatus_only(w):
+                appar_by_sig[sig] = mapped
+                appar_moved[sig] = moved
+                appar_meta.append(w)
+            elif mapped:
                 mapped_by_sig[sig] = mapped
                 moved_by_sig[sig] = moved
                 active_meta.append(w)
@@ -753,7 +766,8 @@ class CriticalTextEngine:
         )
         base_sig = str(base["siglum"]) if base else ""
 
-        lexicon = get_lexicon(lang, [w for w in self.list_witnesses(lang) if w["status"] == "ADMITTED"])
+        lexicon = get_lexicon(lang, [w for w in self.list_witnesses(lang)
+                                     if w["status"] == "ADMITTED" and not is_apparatus_only(w)])
         weights = {str(w["siglum"]): float(w["weight"]) for w in active_meta}
         families = {str(w["siglum"]): witness_family(w) for w in active_meta}
         ext_app = load_sblgnt_apparatus(book.sbl_code, chapter) if lang == "greek" and book.testament == "NT" else {}
@@ -761,6 +775,14 @@ class CriticalTextEngine:
         all_verse_nums = sorted({v for m in mapped_by_sig.values() for v in m})
         meta_by_sig = {str(w["siglum"]): w for w in active_meta}
         self._mark_silent_editions(mapped_by_sig, meta_by_sig, all_verse_nums, versification_notes, book_texts, chapter)
+        self._mark_silent_editions(appar_by_sig, {str(w["siglum"]): w for w in appar_meta}, all_verse_nums,
+                                   versification_notes, book_texts, chapter)
+        for sig, m in appar_by_sig.items():
+            extra = sorted(u for u, t in m.items() if t and u not in all_verse_nums)
+            if extra:
+                versification_notes.append(
+                    f"{sig}: has verse(s) {', '.join(map(str, extra))} that no voting edition prints here "
+                    "(an apparatus witness: not printed)")
         single_stream_notes = self._versification_duplicates(
             lang, book, chapter, mapped_by_sig, book_texts, families, all_verse_nums, versification_notes, anchor_sig)
         collated = []
@@ -786,6 +808,8 @@ class CriticalTextEngine:
             cv.lexicon = lexicon
             cv.testament = book.testament
             cv.single_stream = single_stream_notes.get(v, "")
+            cv.apparatus_texts = {s: m[v] for s, m in appar_by_sig.items() if v in m}
+            cv.apparatus_refs = {s: appar_moved[s][v] for s in cv.apparatus_texts if v in appar_moved.get(s, {})}
             collated.append(cv)
 
         return {
@@ -793,6 +817,7 @@ class CriticalTextEngine:
             "language": lang,
             "collated": collated,
             "admitted": active_meta,
+            "apparatus_witnesses": appar_meta,
             "quarantined": quarantined,
             "anchor_siglum": anchor_sig,
             "base_siglum": base_sig,
@@ -846,11 +871,15 @@ class CriticalTextEngine:
             fams = {families.get(s, s) for s in having}
             streams = {stream_of(s) for s in having}
             nt = lang == "greek" and book.testament == "NT"
-            if (len(streams) if nt else len(fams)) != 1:
+            if nt:
+                if len(streams) != 1:
+                    continue
+            elif len(fams) != 1 and anchor_sig in having:
                 continue
             others = [s for s in mapped_by_sig if s not in having]
             if not others:
                 continue
+            search_others = [anchor_sig] if (not nt and len(fams) > 1 and anchor_sig in others) else others
             text = _strip_doubtful(mapped_by_sig[having[0]][v])
             keys = _keyset(text, lang)
             fam_members = [s for s in mapped_by_sig if families.get(s) in fams and s not in having]
@@ -869,7 +898,7 @@ class CriticalTextEngine:
             if len(keys) < 3 and not (stale_copy and len(fam_members) >= 2):
                 continue
             best: Optional[Tuple[float, int, str, str]] = None
-            for o in others:
+            for o in search_others:
                 for c, verses in book_texts.get(o, {}).items():
                     for u, t in verses.items():
                         if not t or (c, u) == (chapter, v):
@@ -940,10 +969,13 @@ class CriticalTextEngine:
             brain.set_context(
                 book_slug=book.slug,
                 testament=book.testament,
-                witnesses=[w for w in self.list_witnesses(lang) if w["status"] == "ADMITTED" and _in_scope(w, book)],
+                witnesses=[w for w in self.list_witnesses(lang)
+                           if w["status"] == "ADMITTED" and _in_scope(w, book) and not is_apparatus_only(w)],
                 families={str(w["siglum"]): witness_family(w) for w in col["admitted"]},
             )
         adjudications = brain.adjudicate_chapter(lang, book.title, chapter, collated_list)
+        for cv, adj in zip(collated_list, adjudications):
+            record_apparatus_witnesses(cv, adj, lang)
 
         now = utc_now()
         with get_conn() as conn:
@@ -991,18 +1023,21 @@ class CriticalTextEngine:
             new_verses = set()
             for cv, adj in zip(collated_list, adjudications):
                 new_verses.add(adj.verse)
+                appar_present = {s: t for s, t in cv.apparatus_texts.items() if t != VERSE_ABSENT}
                 common = {
                     "verse": adj.verse,
-                    "witness_readings": cv.witness_texts,
-                    "absent_witnesses": cv.absent_witnesses,
-                    "witness_refs": cv.witness_refs,
+                    "witness_readings": dict(cv.witness_texts, **appar_present),
+                    "absent_witnesses": cv.absent_witnesses + sorted(s for s, t in cv.apparatus_texts.items() if t == VERSE_ABSENT),
+                    "witness_refs": dict(cv.witness_refs, **cv.apparatus_refs),
+                    "apparatus_witnesses": sorted(cv.apparatus_texts),
                     "apparatus": [asdict(x) for x in adj.apparatus],
                     "disregarded": [asdict(x) for x in adj.disregarded],
                     "analysis": list(adj.analysis),
                     "needs_review": bool(adj.needs_review),
                 }
                 analysis_json = json.dumps(common["analysis"], ensure_ascii=False)
-                stored_readings = {"texts": cv.witness_texts, "absent": cv.absent_witnesses, "refs": cv.witness_refs}
+                stored_readings = {"texts": common["witness_readings"], "absent": common["absent_witnesses"],
+                                   "refs": common["witness_refs"], "apparatus_witnesses": common["apparatus_witnesses"]}
                 if adj.verse in locked_by_verse:
                     lr = locked_by_verse[adj.verse]
                     # A human has decided this verse: the machine's review flag no longer applies.
@@ -1073,6 +1108,7 @@ class CriticalTextEngine:
             book=book,
             chapter=chapter,
             admitted_witnesses=col["admitted"],
+            apparatus_witnesses=col.get("apparatus_witnesses", []),
             quarantined_witnesses=col["quarantined"],
             verse_rows=saved["verses"],
             model_used=saved["model_used"],
@@ -1101,8 +1137,9 @@ class CriticalTextEngine:
             readings = json.loads(r["witness_readings_json"])
             if isinstance(readings, dict) and "texts" in readings and isinstance(readings["texts"], dict):
                 texts, absent, refs = readings["texts"], readings.get("absent", []), readings.get("refs", {})
+                appar = readings.get("apparatus_witnesses", [])
             else:  # rows written before the versification-aware engine
-                texts, absent, refs = readings, [], {}
+                texts, absent, refs, appar = readings, [], {}, []
             verses_out.append(
                 {
                     "id": r["id"],
@@ -1113,6 +1150,7 @@ class CriticalTextEngine:
                     "witness_readings": texts,
                     "absent_witnesses": absent,
                     "witness_refs": refs,
+                    "apparatus_witnesses": appar,
                     "apparatus": json.loads(r["apparatus_json"]),
                     "disregarded": json.loads(r["disregarded_json"]),
                     "rationale": r["rationale"],

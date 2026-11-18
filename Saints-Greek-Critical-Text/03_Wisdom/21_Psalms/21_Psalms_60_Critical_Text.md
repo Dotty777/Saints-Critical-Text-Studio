@@ -1,8 +1,8 @@
 # Psalms 60 — Saints Greek Critical Text
 
-**Division:** `03_Wisdom` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T19:13:29Z`
+**Division:** `03_Wisdom` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:11:25Z`
 
-**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
+**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -17,6 +17,13 @@
 | **1st1K-LXX** | First1KGreek Septuagint EpiDoc TEI-XML (tlg0527) | Tier 1 | `0.92` | CC BY-SA 4.0 | Diplomatic Uncial TEI-XML with Marginal Witness Sigla |
 | **Swete (B/A/א)** | Swete Septuagint Diplomatic Uncial Text (Cambridge 1909–1930) | Tier 1 | `0.90` | Public Domain / CC BY-SA 4.0 | Diplomatic Uncial (Codex Vaticanus B; Alexandrinus A in Gen 1:1–46:28a) |
 | **Sixtine/Brenton** | Sixtine-Vaticanus Septuagint (1587 / Brenton 1851 USFM) | Tier 2 | `0.84` | Public Domain | Sixtine Ecclesiastical & Vaticanus Printed Tradition |
+
+### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
+
+| Siglum | Witness Title | Tier | License | Text-Type |
+| :--- | :--- | :---: | :--- | :--- |
+| **LXX-Orthodox (Οʹ)** | Orthodox Ecclesiastical Septuagint (Η Παλαιά Διαθήκη κατά τους Εβδομήκοντα) | Tier 3 | Public Domain | Greek Orthodox Ecclesiastical / Majority Septuagint |
 
 ### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
 | Source | Status | Reason Excluded from Open Critical Text |
@@ -98,6 +105,33 @@
 - Swete (B/A/א): 61:11 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 61:12 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 61:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 59:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 59:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 59:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 59:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 59:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 59:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 59:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 59:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 59:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 59:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 59:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 59:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 59:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 59:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 61:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 61:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 61:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 61:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 61:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 61:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 61:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 61:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 61:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 61:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 61:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 61:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 61:13 kept in its own chapter (stronger match to its own reference verse)
 
 ---
 
@@ -122,17 +156,17 @@
 - *Disregarded Surface Variant:* kept `Δαυίδ.` over `Δαυείδ.` (1st1K-LXX, Swete (B/A/א), Swete-Amicarelli) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### Psalms 60:2
-- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ὁ Θεὸς** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ὁ Θεὸς** Sixtine/Brenton LXX-Orthodox (Οʹ) *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `τῆς προσευχῆς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τῇ προσευχῇ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `τῆς προσευχῆς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τῇ προσευχῇ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `δεήσεώς` over `δεήσεως` (1st1K-LXX, Swete (B/A/א)) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### Psalms 60:3
-- **Apparatus:** `ὡδήγησάς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ὁδήγησάς** Sixtine/Brenton *(inflection or spelling (same stem))*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ὡδήγησάς` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) **]** **ὁδήγησάς** Sixtine/Brenton *(inflection or spelling (same stem))*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `ἀπὸ` over `Ἀπὸ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἐκέκραξα,` over `ἐκέκραξα.` (1st1K-LXX, Swete (B/A/א)) — *Punctuation / spacing difference only*
@@ -142,25 +176,28 @@
 - *Disregarded Surface Variant:* kept `μου,` over `μου.` (1st1K-LXX, Swete (B/A/א)) — *Punctuation / spacing difference only*
 
 ### Psalms 60:5
-- **Apparatus:** `διάψαλμα` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **om.** Sixtine/Brenton *(word-order transposition)*
+- **Apparatus:** `διάψαλμα` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **om.** Sixtine/Brenton LXX-Orthodox (Οʹ) *(word-order transposition)*
   - *variant type: transposition:* Units 'διάψαλμα' and 'om.' together form one word-order variant (Sixtine/Brenton transpose).
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **διάψαλμα** Sixtine/Brenton *(word-order transposition)*
+- **Apparatus:** `σκέπῃ` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **σκέπει** LXX-Orthodox (Οʹ)
+- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **διάψαλμα** Sixtine/Brenton LXX-Orthodox (Οʹ) *(word-order transposition)*
   - *variant type: transposition:* Units 'διάψαλμα' and 'om.' together form one word-order variant (Sixtine/Brenton transpose).
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `παροικήσω` over `Παροικήσω` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `σου.` over `σου·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### Psalms 60:6
+- **Apparatus:** `προσευχῶν` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **εὐχῶν** LXX-Orthodox (Οʹ)
 - *Disregarded Surface Variant:* kept `ὅτι` over `Ὅτι` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `σύ,` over `σὺ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `θεός,` over `Θεὸς` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Psalms 60:7
-- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τὰ** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `om.` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **τοῦ** LXX-Orthodox (Οʹ)
+- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **τὰ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `ἡμέρας` over `Ἡμέρας` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἐφ᾽` over `ἐφʼ` (1st1K-LXX, Sixtine/Brenton, Swete (B/A/א)) — *Punctuation / spacing difference only*
@@ -168,13 +205,14 @@
 - *Disregarded Surface Variant:* kept `αὐτοῦ,` over `αὐτοῦ` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### Psalms 60:8
+- **Apparatus:** `αὐτῶν;` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **om.** LXX-Orthodox (Οʹ)
 - *Disregarded Surface Variant:* kept `διαμενεῖ` over `Διαμενεῖ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `θεοῦ·` over `Θεοῦ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `αὐτῶν;` over `αὐτῶν` (1st1K-LXX, Swete (B/A/א)) — *Punctuation / spacing difference only*
 
 ### Psalms 60:9
-- **Apparatus:** `ψαλῶ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ψαγῶ** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ψαλῶ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) **]** **ψαγῶ** Sixtine/Brenton *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `οὕτως` over `Οὕτως` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ὀνόματί` over `ἀνόματί` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
@@ -189,6 +227,7 @@
   - `1st1K-LXX`: Εἰς τὸ τέλος, ἐν ὔμνοις· τῷ Δαυείδ.
   - `Swete (B/A/א)`: Εἰς τὸ τέλος, ἐν ὔμνοις· τῷ Δαυείδ.
   - `Sixtine/Brenton`: Εἰς τὸ τέλος, ἐν ὕμνοις τῷ Δαυίδ.
+  - `LXX-Orthodox (Οʹ)`: Εἰς τὸ τέλος, ἐν ὕμνοις· τῷ Δαυΐδ.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 2 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Koine/Uncial itacistic spelling (ει / ι equivalence)).
 
 ### Verse 2 (Confidence: `28.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -197,6 +236,7 @@
   - `1st1K-LXX`: Εἰσάκουσον τῆς δεήσεως μου, πρόσχες τῆς προσευχῆς μου.
   - `Swete (B/A/א)`: Εἰσάκουσον τῆς δεήσεως μου, πρόσχες τῆς προσευχῆς μου.
   - `Sixtine/Brenton`: Εἰσάκουσον ὁ Θεὸς τῆς δεήσεώς μου, πρόσχες τῇ προσευχῇ μου.
+  - `LXX-Orthodox (Οʹ)`: ΕΙΣΑΚΟΥΣΟΝ, ὁ Θεός, τῆς δεήσεώς μου, πρόσχες τῇ προσευχῇ μου.
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ὁ Θεὸς (Sixtine/Brenton). [Variation unit spanning several words] Adopted 'τῆς προσευχῆς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over τῇ προσευχῇ (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -206,6 +246,7 @@
   - `1st1K-LXX`: ἀπὸ τῶν περάτων τῆς γῆς πρὸς σὲ ἐκέκραξα. ἐν τῷ ἀκηδιάσαι τὴν καρδίαν μου. ἐν πέτρᾳ ὕψωσάς με, ὡδήγησάς με,
   - `Swete (B/A/א)`: ἀπὸ τῶν περάτων τῆς γῆς πρὸς σὲ ἐκέκραξα. ἐν τῷ ἀκηδιάσαι τὴν καρδίαν μου. ἐν πέτρᾳ ὕψωσάς με, ὡδήγησάς με,
   - `Sixtine/Brenton`: Ἀπὸ τῶν περάτων τῆς γῆς πρὸς σὲ ἐκέκραξα, ἐν τῷ ἀκηδιάσαι τὴν καρδίαν μου, ἐν πέτρᾳ ὕψωσάς με, ὁδήγησάς με,
+  - `LXX-Orthodox (Οʹ)`: ἀπὸ τῶν περάτων τῆς γῆς πρὸς σὲ ἐκέκραξα ἐν τῷ ἀκηδιάσαι τὴν καρδίαν μου· ἐν πέτρᾳ ὕψωσάς με, ὡδήγησάς με,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'ὡδήγησάς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ὁδήγησάς (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -215,6 +256,7 @@
   - `1st1K-LXX`: ὅτι ἐγενήθης ἐλπίς μου. πύργος ἰσχύος ἀπὸ προσώπου ἐχθροῦ.
   - `Swete (B/A/א)`: ὅτι ἐγενήθης ἐλπίς μου. πύργος ἰσχύος ἀπὸ προσώπου ἐχθροῦ.
   - `Sixtine/Brenton`: ὅτι ἐγενήθης ἐλπίς μου, πύργος ἰσχύος ἀπὸ προσώπου ἐχθροῦ.
+  - `LXX-Orthodox (Οʹ)`: ὅτι ἐγενήθης ἐλπίς μου, πύργος ἰσχύος ἀπὸ προσώπου ἐχθροῦ.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 1 surface variation(s) (Punctuation / spacing difference only).
 
 ### Verse 5 (Confidence: `28.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -223,6 +265,7 @@
   - `1st1K-LXX`: παροικήσω ἐν τῷ σκηνώματί σου εἰς τοὺς αἰῶνας, διάψαλμα. σκεπασθήσομαι ἐν σκέπῃ τῶν πτερύγων σου.
   - `Swete (B/A/א)`: παροικήσω ἐν τῷ σκηνώματί σου εἰς τοὺς αἰῶνας, διάψαλμα. σκεπασθήσομαι ἐν σκέπῃ τῶν πτερύγων σου.
   - `Sixtine/Brenton`: Παροικήσω ἐν τῷ σκηνώματί σου εἰς τοὺς αἰῶνας, σκεπασθήσομαι ἐν σκέπῃ τῶν πτερύγων σου· διάψαλμα.
+  - `LXX-Orthodox (Οʹ)`: παροικήσω ἐν τῷ σκηνώματί σου εἰς τοὺς αἰῶνας, σκεπασθήσομαι ἐν σκέπει τῶν πτερύγων σου. (διάψαλμα).
 - **Philological Rationale:** [Omission in some witnesses] Adopted 'διάψαλμα' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over διάψαλμα (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -232,6 +275,7 @@
   - `1st1K-LXX`: ὅτι σύ, ὁ θεός, εἰσήκουσας τῶν προσευχῶν μου, ἔδωκας κληρονομίαν τοῖς φοβουμένοις τὸ ὄνομά σου.
   - `Swete (B/A/א)`: ὅτι σύ, ὁ θεός, εἰσήκουσας τῶν προσευχῶν μου, ἔδωκας κληρονομίαν τοῖς φοβουμένοις τὸ ὄνομά σου.
   - `Sixtine/Brenton`: Ὅτι σὺ ὁ Θεὸς εἰσήκουσας τῶν προσευχῶν μου, ἔδωκας κληρονομίαν τοῖς φοβουμένοις τὸ ὄνομά σου.
+  - `LXX-Orthodox (Οʹ)`: ὅτι σύ, ὁ Θεός, εἰσήκουσας τῶν εὐχῶν μου, ἔδωκας κληρονομίαν τοῖς φοβουμένοις τὸ ὄνομά σου.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention).
 
 ### Verse 7 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -240,6 +284,7 @@
   - `1st1K-LXX`: ἡμέρας ἐφʼ ἡμέρας βασιλέως προσθήσεις ἔτη αὐτοῦ, ἕως ἡμέρας γενεᾶς καὶ γενεᾶς.
   - `Swete (B/A/א)`: ἡμέρας ἐφʼ ἡμέρας βασιλέως προσθήσεις ἔτη αὐτοῦ, ἕως ἡμέρας γενεᾶς καὶ γενεᾶς.
   - `Sixtine/Brenton`: Ἡμέρας ἐφʼ ἡμέρας βασιλέως προσθήσεις, τὰ ἔτη αὐτοῦ ἕως ἡμέρας γενεᾶς καὶ γενεᾶς.
+  - `LXX-Orthodox (Οʹ)`: ἡμέρας ἐφ᾿ ἡμέρας τοῦ βασιλέως προσθήσεις, τὰ ἔτη αὐτοῦ ἕως ἡμέρας γενεᾶς καὶ γενεᾶς.
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over τὰ (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -249,6 +294,7 @@
   - `1st1K-LXX`: διαμενεῖ εἰς τὸν αἰῶνα ἐνώπιον τοῦ θεοῦ· ἔλεος καὶ ἀλήθειαν αὐτοῦ τίς ἐκζητήσει αὐτῶν
   - `Swete (B/A/א)`: διαμενεῖ εἰς τὸν αἰῶνα ἐνώπιον τοῦ θεοῦ· ἔλεος καὶ ἀλήθειαν αὐτοῦ τίς ἐκζητήσει αὐτῶν
   - `Sixtine/Brenton`: Διαμενεῖ εἰς τὸν αἰῶνα ἐνώπιον τοῦ Θεοῦ, ἔλεος καὶ ἀλήθειαν αὐτοῦ τίς ἐκζητήσει αὐτῶν;
+  - `LXX-Orthodox (Οʹ)`: διαμενεῖ εἰς τὸν αἰῶνα ἐνώπιον τοῦ Θεοῦ· ἔλεος καὶ ἀλήθειαν αὐτοῦ τίς ἐκζητήσει;
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only).
 
 ### Verse 9 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -257,5 +303,6 @@
   - `1st1K-LXX`: οὕτως ψαλῶ τῷ ἀνόματί σου εἰς τὸν αἰῶνα τοῦ αἰῶνος, τοῦ ἀποδοῦναί με τὰς εὐχάς μου ἡμέραν ἐξ ἡμέρας.
   - `Swete (B/A/א)`: οὕτως ψαλῶ τῷ ἀνόματί σου εἰς τὸν αἰῶνα τοῦ αἰῶνος, τοῦ ἀποδοῦναί με τὰς εὐχάς μου ἡμέραν ἐξ ἡμέρας.
   - `Sixtine/Brenton`: Οὕτως ψαγῶ τῷ ὀνόματί σου εἰς τὸν αἰῶνα τοῦ αἰῶνος, τοῦ ἀποδοῦναί με τὰς εὐχάς μου ἡμέραν ἐξ ἡμέρας.
+  - `LXX-Orthodox (Οʹ)`: οὕτως ψαλῶ τῷ ὀνόματί σου εἰς τὸν αἰῶνα τοῦ αἰῶνος τοῦ ἀποδοῦναί με τὰς εὐχάς μου ἡμέραν ἐξ ἡμέρας.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'ψαλῶ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ψαγῶ (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).

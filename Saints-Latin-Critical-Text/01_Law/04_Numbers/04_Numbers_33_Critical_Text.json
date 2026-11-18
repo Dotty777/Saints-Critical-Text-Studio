@@ -7,7 +7,7 @@
   "usfm_code": "NUM",
   "chapter": 33,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:10:13Z",
+  "updated_at": "2026-11-18T03:16:24Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -28,6 +28,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 66186,
@@ -37,10 +60,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hæ sunt mansiones filiorum Israël, qui egressi sunt de Ægypto per turmas suas in manu Moysi et Aaron,",
-        "Clem-Saints": "Hæ sunt mansiones filiorum Israël, qui egressi sunt de Ægypto per turmas suas in manu Moysi et Aaron,"
+        "Clem-Saints": "Hæ sunt mansiones filiorum Israël, qui egressi sunt de Ægypto per turmas suas in manu Moysi et Aaron,",
+        "VulgHetzenauer (1906)": "Hæ sunt mansiones filiorum Israel, qui egressi sunt de Ægypto per turmas suas in manu Moysi et Aaron,",
+        "VulgConte (2009)": "Hæ sunt mansiones filiorum Israel, qui egressi sunt de Ægypto per turmas suas in manu Moysi et Aaron,",
+        "VulgSistina (1590)": "Hae sunt mansiones filiorum Israel, qui egressi sunt de Aegypto per turmas suas in manu Moysi et Aaron,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -56,10 +87,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "quas descripsit Moyses juxta castrorum loca, quæ Domini jussione mutabant.",
-        "Clem-Saints": "quas descripsit Moyses juxta castrorum loca, quæ Domini jussione mutabant."
+        "Clem-Saints": "quas descripsit Moyses juxta castrorum loca, quæ Domini jussione mutabant.",
+        "VulgHetzenauer (1906)": "quas descripsit Moyses iuxta castrorum loca, quæ Domini iussione mutabant.",
+        "VulgConte (2009)": "quas descripsit Moyses iuxta castrorum loca, quæ Domini iussione mutabant.",
+        "VulgSistina (1590)": "quas descripsit Moyses iuxta castrorum loca, quae Domini iussione mutabant."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -75,11 +114,48 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Profecti igitur de Ramesse mense primo, quintadecima die mensis primi, altera die Phase, filii Israël in manu excelsa, videntibus cunctis Ægyptiis,",
-        "Clem-Saints": "Profecti igitur de Ramesse mense primo, quintadecima die mensis primi, altera die Phase, filii Israël in manu excelsa, videntibus cunctis Ægyptiis,"
+        "Clem-Saints": "Profecti igitur de Ramesse mense primo, quintadecima die mensis primi, altera die Phase, filii Israël in manu excelsa, videntibus cunctis Ægyptiis,",
+        "VulgHetzenauer (1906)": "Profecti igitur de Ramesse mense primo, quintadecima die mensis primi, altera die Phase filii Israel in manu excelsa videntibus cunctis Ægyptiis,",
+        "VulgConte (2009)": "Profecti igitur de Ramesse mense primo, quintadecima die mensis primi, altera die Phase filii Israel in manu excelsa videntibus cunctis Ægyptiis,",
+        "VulgSistina (1590)": "Profecti igitur de Ramesse mense primo, quintadecima die mensis primi, fecerunt altera die Phase filii Israel in manu excelsa videntibus cunctis Aegyptiis,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "fecerunt",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 10,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -94,10 +170,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et sepelientibus primogenitos, quos percusserat Dominus (nam et in diis eorum exercuerat ultionem),",
-        "Clem-Saints": "et sepelientibus primogenitos, quos percusserat Dominus (nam et in diis eorum exercuerat ultionem),"
+        "Clem-Saints": "et sepelientibus primogenitos, quos percusserat Dominus (nam et in diis eorum exercuerat ultionem),",
+        "VulgHetzenauer (1906)": "et sepelientibus primogenitos, quos percusserat Dominus (nam et in diis eorum exercuerat ultionem)",
+        "VulgConte (2009)": "et sepelientibus primogenitos, quos percusserat Dominus (nam et in diis eorum exercuerat ultionem)",
+        "VulgSistina (1590)": "et sepelientibus primogenitos, quos percusserat Dominus (nam et in diis eorum exercuerat ultionem)"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -113,10 +197,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "castrametati sunt in Soccoth.",
-        "Clem-Saints": "castrametati sunt in Soccoth."
+        "Clem-Saints": "castrametati sunt in Soccoth.",
+        "VulgHetzenauer (1906)": "castrametati sunt in Soccoth.",
+        "VulgConte (2009)": "castrametati sunt in Soccoth.",
+        "VulgSistina (1590)": "castrametati sunt in Soccoth."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -132,10 +224,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et de Soccoth venerunt in Etham, quæ est in extremis finibus solitudinis.",
-        "Clem-Saints": "Et de Soccoth venerunt in Etham, quæ est in extremis finibus solitudinis."
+        "Clem-Saints": "Et de Soccoth venerunt in Etham, quæ est in extremis finibus solitudinis.",
+        "VulgHetzenauer (1906)": "Et de Soccoth venerunt in Etham, quæ est in extremis finibus solitudinis.",
+        "VulgConte (2009)": "Et de Soccoth venerunt in Etham, quæ est in extremis finibus solitudinis.",
+        "VulgSistina (1590)": "Et de Soccoth venerunt in Etham, quae est in extremis finibus solitudinis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -151,10 +251,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Inde egressi venerunt contra Phihahiroth, quæ respicit Beelsephon, et castrametati sunt ante Magdalum.",
-        "Clem-Saints": "Inde egressi venerunt contra Phihahiroth, quæ respicit Beelsephon, et castrametati sunt ante Magdalum."
+        "Clem-Saints": "Inde egressi venerunt contra Phihahiroth, quæ respicit Beelsephon, et castrametati sunt ante Magdalum.",
+        "VulgHetzenauer (1906)": "Inde egressi venerunt contra Phihahiroth, quæ respicit Beelsephon, et castrametati sunt ante Magdalum.",
+        "VulgConte (2009)": "Inde egressi venerunt contra Phihahiroth, quæ respicit Beelsephon, et castrametati sunt ante Magdalum.",
+        "VulgSistina (1590)": "Inde egressi venerunt contra Phihahiroth, quae respicit Beelsephon, et castrametati sunt ante Magdalum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -170,10 +278,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Profectique de Phihahiroth, transierunt per medium mare in solitudinem: et ambulantes tribus diebus per desertum Etham, castrametati sunt in Mara.",
-        "Clem-Saints": "Profectique de Phihahiroth, transierunt per medium mare in solitudinem: et ambulantes tribus diebus per desertum Etham, castrametati sunt in Mara."
+        "Clem-Saints": "Profectique de Phihahiroth, transierunt per medium mare in solitudinem: et ambulantes tribus diebus per desertum Etham, castrametati sunt in Mara.",
+        "VulgHetzenauer (1906)": "Profectique de Phihahiroth, transierunt per medium mare in solitudinem: et ambulantes tribus diebus per desertum Etham, castrametati sunt in Mara.",
+        "VulgConte (2009)": "Profectique de Phihahiroth, transierunt per medium Mare in solitudinem: et ambulantes tribus diebus per desertum Etham, castrametati sunt in Mara.",
+        "VulgSistina (1590)": "Profectique de Phihahiroth, transierunt per medium mare in solitudinem: et ambulantes tribus diebus per desertum Etham, castrametati sunt in Mara."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -189,10 +305,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Profectique de Mara, venerunt in Elim, ubi erant duodecim fontes aquarum, et palmæ septuaginta: ibique castrametati sunt.",
-        "Clem-Saints": "Profectique de Mara, venerunt in Elim, ubi erant duodecim fontes aquarum, et palmæ septuaginta: ibique castrametati sunt."
+        "Clem-Saints": "Profectique de Mara, venerunt in Elim, ubi erant duodecim fontes aquarum, et palmæ septuaginta: ibique castrametati sunt.",
+        "VulgHetzenauer (1906)": "Profectique de Mara venerunt in Elim, ubi erant duodecim fontes aquarum, et palmæ septuaginta: ibique castrametati sunt.",
+        "VulgConte (2009)": "Profectique de Mara venerunt in Elim, ubi erant duodecim fontes aquarum, et palmæ septuaginta: ibique castrametati sunt.",
+        "VulgSistina (1590)": "Profectique de Mara venerunt in Elim, ubi erant duodecim fontes aquarum, et palmae septuaginta: ibique castrametati sunt."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -208,10 +332,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Sed et inde egressi, fixerunt tentoria super mare Rubrum. Profectique de mari Rubro,",
-        "Clem-Saints": "Sed et inde egressi, fixerunt tentoria super mare Rubrum. Profectique de mari Rubro,"
+        "Clem-Saints": "Sed et inde egressi, fixerunt tentoria super mare Rubrum. Profectique de mari Rubro,",
+        "VulgHetzenauer (1906)": "Sed et inde egressi, fixerunt tentoria super Mare rubrum. Profectique de Mari rubro,",
+        "VulgConte (2009)": "Sed et inde egressi, fixerunt tentoria super Mare Rubrum. Profectique de Mari Rubro,",
+        "VulgSistina (1590)": "Sed et inde egressi, fixerunt tentoria super Mare rubrum. Profectique de Mari rubro,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -227,10 +359,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "castrametati sunt in deserto Sin.",
-        "Clem-Saints": "castrametati sunt in deserto Sin."
+        "Clem-Saints": "castrametati sunt in deserto Sin.",
+        "VulgHetzenauer (1906)": "castrametati sunt in deserto Sin.",
+        "VulgConte (2009)": "castrametati sunt in deserto Sin.",
+        "VulgSistina (1590)": "castrametati sunt in deserto Sin."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -246,10 +386,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Unde egressi, venerunt in Daphca.",
-        "Clem-Saints": "Unde egressi, venerunt in Daphca."
+        "Clem-Saints": "Unde egressi, venerunt in Daphca.",
+        "VulgHetzenauer (1906)": "Unde egressi, venerunt in Daphca.",
+        "VulgConte (2009)": "Unde egressi, venerunt in Daphca.",
+        "VulgSistina (1590)": "Unde egressi, venerunt in Daphca."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -265,10 +413,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Profectique de Daphca, castrametati sunt in Alus.",
-        "Clem-Saints": "Profectique de Daphca, castrametati sunt in Alus."
+        "Clem-Saints": "Profectique de Daphca, castrametati sunt in Alus.",
+        "VulgHetzenauer (1906)": "Profectique de Daphca, castrametati sunt in Alus.",
+        "VulgConte (2009)": "Profectique de Daphca, castrametati sunt in Alus.",
+        "VulgSistina (1590)": "Profectique de Daphca, castrametati sunt in Alus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -284,11 +440,76 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Egressique de Alus, in Raphidim fixere tentoria, ubi populo defuit aqua ad bibendum.",
-        "Clem-Saints": "Egressique de Alus, in Raphidim fixere tentoria, ubi populo defuit aqua ad bibendum."
+        "Clem-Saints": "Egressique de Alus, in Raphidim fixere tentoria, ubi populo defuit aqua ad bibendum.",
+        "VulgHetzenauer (1906)": "Egressique de Alus, in Raphidim fixere tentoria, ubi populo defuit aqua ad bibendum.",
+        "VulgConte (2009)": "Egressique de Alus, fixere tentoria in Raphidim, ubi populo defuit aqua ad bibendum.",
+        "VulgSistina (1590)": "Egressique de Alus, in Raphidim fixere tentoria, ubi populo defuit aqua ad bibendum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "fixere tentoria",
+              "witnesses": [
+                "VulgConte (2009)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 3,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "fixere tentoria,",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "VulgConte (2009)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 5,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "fixere tentoria",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -303,10 +524,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Profectique de Raphidim, castrametati sunt in deserto Sinai.",
-        "Clem-Saints": "Profectique de Raphidim, castrametati sunt in deserto Sinai."
+        "Clem-Saints": "Profectique de Raphidim, castrametati sunt in deserto Sinai.",
+        "VulgHetzenauer (1906)": "Profectique de Raphidim, castrametati sunt in deserto Sinai.",
+        "VulgConte (2009)": "Profectique de Raphidim, castrametati sunt in deserto Sinai.",
+        "VulgSistina (1590)": "Profectique de Raphidim, castrametati sunt in deserto Sinai."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -322,10 +551,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Sed et de solitudine Sinai egressi, venerunt ad sepulchra concupiscentiæ.",
-        "Clem-Saints": "Sed et de solitudine Sinai egressi, venerunt ad sepulchra concupiscentiæ."
+        "Clem-Saints": "Sed et de solitudine Sinai egressi, venerunt ad sepulchra concupiscentiæ.",
+        "VulgHetzenauer (1906)": "Sed et de solitudine Sinai egressi, venerunt ad sepulchra concupiscentiæ.",
+        "VulgConte (2009)": "Sed et de solitudine Sinai egressi, venerunt ad sepulchra concupiscentiæ.",
+        "VulgSistina (1590)": "Sed et de solitudine Sinai egressi, venerunt ad sepulchra concupiscentiae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -341,10 +578,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Profectique de sepulchris concupiscentiæ, castrametati sunt in Haseroth.",
-        "Clem-Saints": "Profectique de sepulchris concupiscentiæ, castrametati sunt in Haseroth."
+        "Clem-Saints": "Profectique de sepulchris concupiscentiæ, castrametati sunt in Haseroth.",
+        "VulgHetzenauer (1906)": "Profectique de sepulchris concupiscentiæ, castrametati sunt in Haseroth.",
+        "VulgConte (2009)": "Profectique de sepulchris concupiscentiæ, castrametati sunt in Haseroth.",
+        "VulgSistina (1590)": "Profectique de sepulchris concupiscentiae, castrametati sunt in Haseroth."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -360,10 +605,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et de Haseroth venerunt in Rethma.",
-        "Clem-Saints": "Et de Haseroth venerunt in Rethma."
+        "Clem-Saints": "Et de Haseroth venerunt in Rethma.",
+        "VulgHetzenauer (1906)": "Et de Haseroth venerunt in Rethma.",
+        "VulgConte (2009)": "Et de Haseroth venerunt in Rethma.",
+        "VulgSistina (1590)": "Et de Haseroth venerunt in Rethma."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -379,10 +632,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Profectique de Rethma, castrametati sunt in Remmomphares.",
-        "Clem-Saints": "Profectique de Rethma, castrametati sunt in Remmomphares."
+        "Clem-Saints": "Profectique de Rethma, castrametati sunt in Remmomphares.",
+        "VulgHetzenauer (1906)": "Profectique de Rethma, castrametati sunt in Remmomphares.",
+        "VulgConte (2009)": "Profectique de Rethma, castrametati sunt in Remmomphares.",
+        "VulgSistina (1590)": "Profectique de Rethma, castrametati sunt in Remmomphares."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -398,10 +659,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Unde egressi venerunt in Lebna.",
-        "Clem-Saints": "Unde egressi venerunt in Lebna."
+        "Clem-Saints": "Unde egressi venerunt in Lebna.",
+        "VulgHetzenauer (1906)": "Unde egressi venerunt in Lebna.",
+        "VulgConte (2009)": "Unde egressi venerunt in Lebna.",
+        "VulgSistina (1590)": "Unde egressi venerunt in Lebna."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -417,10 +686,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "De Lebna castrametati sunt in Ressa.",
-        "Clem-Saints": "De Lebna castrametati sunt in Ressa."
+        "Clem-Saints": "De Lebna castrametati sunt in Ressa.",
+        "VulgHetzenauer (1906)": "De Lebna castrametati sunt in Ressa.",
+        "VulgConte (2009)": "De Lebna castrametati sunt in Ressa.",
+        "VulgSistina (1590)": "De Lebna castrametati sunt in Ressa."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -436,10 +713,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Egressique de Ressa, venerunt in Ceelatha.",
-        "Clem-Saints": "Egressique de Ressa, venerunt in Ceelatha."
+        "Clem-Saints": "Egressique de Ressa, venerunt in Ceelatha.",
+        "VulgHetzenauer (1906)": "Egressique de Ressa, venerunt in Ceelatha.",
+        "VulgConte (2009)": "Egressique de Ressa, venerunt in Ceelatha.",
+        "VulgSistina (1590)": "Egressique de Ressa, venerunt in Ceelatha."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -455,10 +740,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Unde profecti, castrametati sunt in monte Sepher.",
-        "Clem-Saints": "Unde profecti, castrametati sunt in monte Sepher."
+        "Clem-Saints": "Unde profecti, castrametati sunt in monte Sepher.",
+        "VulgHetzenauer (1906)": "Unde profecti castrametati sunt in monte Sepher.",
+        "VulgConte (2009)": "Unde profecti castrametati sunt in monte Sepher.",
+        "VulgSistina (1590)": "Unde profecti castrametati sunt in monte Sepher."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -474,10 +767,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Egressi de monte Sepher, venerunt in Arada.",
-        "Clem-Saints": "Egressi de monte Sepher, venerunt in Arada."
+        "Clem-Saints": "Egressi de monte Sepher, venerunt in Arada.",
+        "VulgHetzenauer (1906)": "Egressi de monte Sepher, venerunt in Arada.",
+        "VulgConte (2009)": "Egressi de monte Sepher, venerunt in Arada.",
+        "VulgSistina (1590)": "Egressi de monte Sepher, venerunt in Arada."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -493,10 +794,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Inde proficiscentes, castrametati sunt in Maceloth.",
-        "Clem-Saints": "Inde proficiscentes, castrametati sunt in Maceloth."
+        "Clem-Saints": "Inde proficiscentes, castrametati sunt in Maceloth.",
+        "VulgHetzenauer (1906)": "Inde proficiscentes, castrametati sunt in Maceloth.",
+        "VulgConte (2009)": "Inde proficiscentes, castrametati sunt in Maceloth.",
+        "VulgSistina (1590)": "Inde proficiscentes, castrametati sunt in Maceloth."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -512,10 +821,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Profectique de Maceloth, venerunt in Thahath.",
-        "Clem-Saints": "Profectique de Maceloth, venerunt in Thahath."
+        "Clem-Saints": "Profectique de Maceloth, venerunt in Thahath.",
+        "VulgHetzenauer (1906)": "Profectique de Maceloth, venerunt in Thahath.",
+        "VulgConte (2009)": "Profectique de Maceloth, venerunt in Thahath.",
+        "VulgSistina (1590)": "Profectique de Maceloth, venerunt in Thahath."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -531,10 +848,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "De Thahath, castrametati sunt in Thare.",
-        "Clem-Saints": "De Thahath, castrametati sunt in Thare."
+        "Clem-Saints": "De Thahath, castrametati sunt in Thare.",
+        "VulgHetzenauer (1906)": "De Thahath castrametati sunt in Thare.",
+        "VulgConte (2009)": "De Thahath castrametati sunt in Thare,",
+        "VulgSistina (1590)": "De Thahath castrametati sunt in Thare."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -550,10 +875,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Unde egressi, fixere tentoria in Methca.",
-        "Clem-Saints": "Unde egressi, fixere tentoria in Methca."
+        "Clem-Saints": "Unde egressi, fixere tentoria in Methca.",
+        "VulgHetzenauer (1906)": "Unde egressi, fixere tentoria in Methca.",
+        "VulgConte (2009)": "Unde egressi, fixere tentoria in Methca.",
+        "VulgSistina (1590)": "Unde egressi, fixere tentoria in Methca."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -569,10 +902,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et de Methca, castrametati sunt in Hesmona.",
-        "Clem-Saints": "Et de Methca, castrametati sunt in Hesmona."
+        "Clem-Saints": "Et de Methca, castrametati sunt in Hesmona.",
+        "VulgHetzenauer (1906)": "Et de Methca castrametati sunt in Hesmona.",
+        "VulgConte (2009)": "Et de Methca castrametati sunt in Hesmona.",
+        "VulgSistina (1590)": "Et de Methca castrametati sunt in Hesmona."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -588,10 +929,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Profectique de Hesmona, venerunt in Moseroth.",
-        "Clem-Saints": "Profectique de Hesmona, venerunt in Moseroth."
+        "Clem-Saints": "Profectique de Hesmona, venerunt in Moseroth.",
+        "VulgHetzenauer (1906)": "Profectique de Hesmona, venerunt in Moseroth.",
+        "VulgConte (2009)": "Profectique de Hesmona, venerunt in Moseroth.",
+        "VulgSistina (1590)": "Profectique de Hesmona, venerunt in Moseroth."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -607,10 +956,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et de Moseroth, castrametati sunt in Benejaacan.",
-        "Clem-Saints": "Et de Moseroth, castrametati sunt in Benejaacan."
+        "Clem-Saints": "Et de Moseroth, castrametati sunt in Benejaacan.",
+        "VulgHetzenauer (1906)": "Et de Moseroth castrametati sunt in Beneiaacan.",
+        "VulgConte (2009)": "Et de Moseroth castrametati sunt in Beneiaacan.",
+        "VulgSistina (1590)": "Et de Moseroth castrametati sunt in Beneiaacan."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -626,10 +983,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Profectique de Benejaacan, venerunt in montem Gadgad.",
-        "Clem-Saints": "Profectique de Benejaacan, venerunt in montem Gadgad."
+        "Clem-Saints": "Profectique de Benejaacan, venerunt in montem Gadgad.",
+        "VulgHetzenauer (1906)": "Profectique de Beneiaacan, venerunt in montem Gadgad.",
+        "VulgConte (2009)": "Profectique de Beneiaacan, venerunt in montem Gadgad.",
+        "VulgSistina (1590)": "Profectique de Beneiaacan, venerunt in montem Gadgad."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -645,10 +1010,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Unde profecti, castrametati sunt in Jetebatha.",
-        "Clem-Saints": "Unde profecti, castrametati sunt in Jetebatha."
+        "Clem-Saints": "Unde profecti, castrametati sunt in Jetebatha.",
+        "VulgHetzenauer (1906)": "Unde profecti, castrametati sunt in Ietebatha.",
+        "VulgConte (2009)": "Unde profecti, castrametati sunt in Ietebatha.",
+        "VulgSistina (1590)": "Unde profecti, castrametati sunt in Ietebatha."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -664,10 +1037,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et de Jetebatha venerunt in Hebrona.",
-        "Clem-Saints": "Et de Jetebatha venerunt in Hebrona."
+        "Clem-Saints": "Et de Jetebatha venerunt in Hebrona.",
+        "VulgHetzenauer (1906)": "Et de Ietebatha venerunt in Hebrona.",
+        "VulgConte (2009)": "Et de Ietebatha venerunt in Hebrona.",
+        "VulgSistina (1590)": "Et de Ietebatha venerunt in Hebrona."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -683,10 +1064,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Egressique de Hebrona, castrametati sunt in Asiongaber.",
-        "Clem-Saints": "Egressique de Hebrona, castrametati sunt in Asiongaber."
+        "Clem-Saints": "Egressique de Hebrona, castrametati sunt in Asiongaber.",
+        "VulgHetzenauer (1906)": "Egressique de Hebrona, castrametati sunt in Asiongaber.",
+        "VulgConte (2009)": "Egressique de Hebrona, castrametati sunt in Asiongaber.",
+        "VulgSistina (1590)": "Egressique de Hebrona, castrametati sunt in Asiongaber."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -702,10 +1091,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Inde profecti, venerunt in desertum Sin, hæc est Cades.",
-        "Clem-Saints": "Inde profecti, venerunt in desertum Sin, hæc est Cades."
+        "Clem-Saints": "Inde profecti, venerunt in desertum Sin, hæc est Cades.",
+        "VulgHetzenauer (1906)": "Inde profecti, venerunt in desertum Sin, hæc est Cades.",
+        "VulgConte (2009)": "Inde profecti, venerunt in desertum Sin, hæc est Cades.",
+        "VulgSistina (1590)": "Inde profecti, venerunt in desertum Sin, haec est Cades."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -721,10 +1118,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Egressique de Cades, castrametati sunt in monte Hor, in extremis finibus terræ Edom.",
-        "Clem-Saints": "Egressique de Cades, castrametati sunt in monte Hor, in extremis finibus terræ Edom."
+        "Clem-Saints": "Egressique de Cades, castrametati sunt in monte Hor, in extremis finibus terræ Edom.",
+        "VulgHetzenauer (1906)": "Egressique de Cades, castrametati sunt in monte Hor, in extremis finibus Terræ Edom.",
+        "VulgConte (2009)": "Egressique de Cades, castrametati sunt in monte Hor, in extremis finibus Terræ Edom.",
+        "VulgSistina (1590)": "Egressique de Cades, castrametati sunt in monte Hor, in extremis finibus Terrae Edom."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -740,10 +1145,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Ascenditque Aaron sacerdos in montem Hor jubente Domino: et ibi mortuus est anno quadragesimo egressionis filiorum Israël ex Ægypto, mense quinto, prima die mensis,",
-        "Clem-Saints": "Ascenditque Aaron sacerdos in montem Hor jubente Domino: et ibi mortuus est anno quadragesimo egressionis filiorum Israël ex Ægypto, mense quinto, prima die mensis,"
+        "Clem-Saints": "Ascenditque Aaron sacerdos in montem Hor jubente Domino: et ibi mortuus est anno quadragesimo egressionis filiorum Israël ex Ægypto, mense quinto, prima die mensis,",
+        "VulgHetzenauer (1906)": "Ascenditque Aaron sacerdos in montem Hor iubente Domino: et ibi mortuus est anno quadragesimo egressionis filiorum Israel ex Ægypto, mense quinto, prima die mensis,",
+        "VulgConte (2009)": "Ascenditque Aaron sacerdos in montem Hor iubente Domino: et ibi mortuus est anno quadragesimo egressionis filiorum Israel ex Ægypto, mense quinto, prima die mensis,",
+        "VulgSistina (1590)": "Ascenditque Aaron sacerdos in montem Hor iubente Domino: et ibi mortuus est anno quadragesimo egressionis filiorum Israel ex Aegypto, mense quinto, prima die mensis,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -759,10 +1172,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "cum esset annorum centum viginti trium.",
-        "Clem-Saints": "cum esset annorum centum viginti trium."
+        "Clem-Saints": "cum esset annorum centum viginti trium.",
+        "VulgHetzenauer (1906)": "cum esset annorum centum viginti trium.",
+        "VulgConte (2009)": "cum esset annorum centum viginti trium.",
+        "VulgSistina (1590)": "cum esset annorum centum viginti trium."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -778,10 +1199,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Audivitque Chananæus rex Arad, qui habitabat ad meridiem, in terram Chanaan venisse filios Israël.",
-        "Clem-Saints": "Audivitque Chananæus rex Arad, qui habitabat ad meridiem, in terram Chanaan venisse filios Israël."
+        "Clem-Saints": "Audivitque Chananæus rex Arad, qui habitabat ad meridiem, in terram Chanaan venisse filios Israël.",
+        "VulgHetzenauer (1906)": "Audivitque Chananæus rex Arad, qui habitabat ad meridiem, in Terram Chanaan venisse filios Israel.",
+        "VulgConte (2009)": "Audivitque Chananæus rex Arad, qui habitabat ad meridiem, in Terram Chanaan venisse filios Israel.",
+        "VulgSistina (1590)": "Audivitque Chananaeus rex Arad, qui habitabat ad meridiem, in Terram Chanaan venisse filios Israel."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -797,10 +1226,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et profecti de monte Hor, castrametati sunt in Salmona.",
-        "Clem-Saints": "Et profecti de monte Hor, castrametati sunt in Salmona."
+        "Clem-Saints": "Et profecti de monte Hor, castrametati sunt in Salmona.",
+        "VulgHetzenauer (1906)": "Et profecti de monte Hor, castrametati sunt in Salmona.",
+        "VulgConte (2009)": "Et profecti de monte Hor, castrametati sunt in Salmona.",
+        "VulgSistina (1590)": "Et profecti de monte Hor, castrametati sunt in Salmona."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -816,10 +1253,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Unde egressi, venerunt in Phunon.",
-        "Clem-Saints": "Unde egressi, venerunt in Phunon."
+        "Clem-Saints": "Unde egressi, venerunt in Phunon.",
+        "VulgHetzenauer (1906)": "Unde egressi, venerunt in Phunon.",
+        "VulgConte (2009)": "Unde egressi, venerunt in Phunon.",
+        "VulgSistina (1590)": "Unde egressi, venerunt in Phunon."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -835,10 +1280,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Profectique de Phunon, castrametati sunt in Oboth.",
-        "Clem-Saints": "Profectique de Phunon, castrametati sunt in Oboth."
+        "Clem-Saints": "Profectique de Phunon, castrametati sunt in Oboth.",
+        "VulgHetzenauer (1906)": "Profectique de Phunon, castrametati sunt in Oboth.",
+        "VulgConte (2009)": "Profectique de Phunon, castrametati sunt in Oboth.",
+        "VulgSistina (1590)": "Profectique de Phunon, castrametati sunt in Oboth."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -854,12 +1307,32 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et de Oboth venerunt in Ijeabarim, quæ est in finibus Moabitarum.",
-        "Clem-Saints": "Et de Oboth venerunt in Ijeabarim, quæ est in finibus Moabitarum."
+        "Clem-Saints": "Et de Oboth venerunt in Ijeabarim, quæ est in finibus Moabitarum.",
+        "VulgHetzenauer (1906)": "Et de Oboth, venerunt in Iieabarim, quæ est in finibus Moabitarum.",
+        "VulgConte (2009)": "Et de Oboth, venerunt in Iieabarim, quæ est in finibus Moabitarum.",
+        "VulgSistina (1590)": "Et de Oboth, venerunt in Ieabarim, quae est in finibus Moabitarum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Ijeabarim, / Ieabarim,"
+          ],
+          "witnesses": [
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -873,12 +1346,32 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Profectique de Ijeabarim, fixere tentoria in Dibongad.",
-        "Clem-Saints": "Profectique de Ijeabarim, fixere tentoria in Dibongad."
+        "Clem-Saints": "Profectique de Ijeabarim, fixere tentoria in Dibongad.",
+        "VulgHetzenauer (1906)": "Profectique de Iieabarim, fixere tentoria in Dibongad.",
+        "VulgConte (2009)": "Profectique de Iieabarim, fixere tentoria in Dibongad.",
+        "VulgSistina (1590)": "Profectique de Ieabarim, fixere tentoria in Dibongad."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Ijeabarim, / Ieabarim,"
+          ],
+          "witnesses": [
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -892,10 +1385,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Unde egressi, castrametati sunt in Helmondeblathaim.",
-        "Clem-Saints": "Unde egressi, castrametati sunt in Helmondeblathaim."
+        "Clem-Saints": "Unde egressi, castrametati sunt in Helmondeblathaim.",
+        "VulgHetzenauer (1906)": "Unde egressi, castrametati sunt in Helmondeblathaim.",
+        "VulgConte (2009)": "Unde egressi, castrametati sunt in Helmondeblathaim.",
+        "VulgSistina (1590)": "Unde egressi, castrametati sunt in Helmondeblathaim."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -911,10 +1412,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Egressique de Helmondeblathaim, venerunt ad montes Abarim contra Nabo.",
-        "Clem-Saints": "Egressique de Helmondeblathaim, venerunt ad montes Abarim contra Nabo."
+        "Clem-Saints": "Egressique de Helmondeblathaim, venerunt ad montes Abarim contra Nabo.",
+        "VulgHetzenauer (1906)": "Egressique de Helmondeblathaim, venerunt ad montes Abarim contra Nabo.",
+        "VulgConte (2009)": "Egressique de Helmondeblathaim, venerunt ad montes Abarim contra Nabo.",
+        "VulgSistina (1590)": "Egressique de Helmondeblathaim, venerunt ad montes Abarim contra Nabo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -930,10 +1439,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Profectique de montibus Abarim, transierunt ad campestria Moab, supra Jordanem, contra Jericho.",
-        "Clem-Saints": "Profectique de montibus Abarim, transierunt ad campestria Moab, supra Jordanem, contra Jericho."
+        "Clem-Saints": "Profectique de montibus Abarim, transierunt ad campestria Moab, supra Jordanem, contra Jericho.",
+        "VulgHetzenauer (1906)": "Profectique de montibus Abarim, transierunt ad campestria Moab, supra Iordanem contra Iericho.",
+        "VulgConte (2009)": "Profectique de montibus Abarim, transierunt ad campestria Moab, supra Iordanem contra Iericho.",
+        "VulgSistina (1590)": "Profectique de montibus Abarim, transierunt ad campestria Moab, supra Iordanem contra Iericho."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -949,10 +1466,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Ibique castrametati sunt de Bethsimoth usque ad Abelsatim in planioribus locis Moabitarum.",
-        "Clem-Saints": "Ibique castrametati sunt de Bethsimoth usque ad Abelsatim in planioribus locis Moabitarum."
+        "Clem-Saints": "Ibique castrametati sunt de Bethsimoth usque ad Abelsatim in planioribus locis Moabitarum.",
+        "VulgHetzenauer (1906)": "Ibique castrametati sunt de Bethsimoth usque ad Abelsatim in planioribus locis Moabitarum,",
+        "VulgConte (2009)": "Ibique castrametati sunt de Bethsimoth usque ad Abelsatim in planioribus locis Moabitarum,",
+        "VulgSistina (1590)": "Ibique castrametati sunt de Bethsimoth usque ad Abelsatim in planioribus locis Moabitarum,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -968,10 +1493,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Ubi locutus est Dominus ad Moysen:",
-        "Clem-Saints": "Ubi locutus est Dominus ad Moysen:"
+        "Clem-Saints": "Ubi locutus est Dominus ad Moysen:",
+        "VulgHetzenauer (1906)": "ubi locutus est Dominus ad Moysen:",
+        "VulgConte (2009)": "ubi locutus est Dominus ad Moysen:",
+        "VulgSistina (1590)": "ubi locutus est Dominus ad Moysen:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -987,10 +1520,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Præcipe filiis Israël, et dic ad eos: Quando transieritis Jordanem, intrantes terram Chanaan,",
-        "Clem-Saints": "Præcipe filiis Israël, et dic ad eos: Quando transieritis Jordanem, intrantes terram Chanaan,"
+        "Clem-Saints": "Præcipe filiis Israël, et dic ad eos: Quando transieritis Jordanem, intrantes terram Chanaan,",
+        "VulgHetzenauer (1906)": "Præcipe filiis Israel, et dic ad eos: Quando transieritis Iordanem, intrantes Terram Chanaan,",
+        "VulgConte (2009)": "Præcipe filiis Israel, et dic ad eos: Quando transieritis Iordanem, intrantes Terram Chanaan,",
+        "VulgSistina (1590)": "Praecipe filiis Israel, et dic ad eos: Quando transieritis Iordanem, intrantes Terram Chanaan,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -1006,10 +1547,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "disperdite cunctos habitatores terræ illius: confringite titulos, et statuas comminuite, atque omnia excelsa vastate,",
-        "Clem-Saints": "disperdite cunctos habitatores terræ illius: confringite titulos, et statuas comminuite, atque omnia excelsa vastate,"
+        "Clem-Saints": "disperdite cunctos habitatores terræ illius: confringite titulos, et statuas comminuite, atque omnia excelsa vastate,",
+        "VulgHetzenauer (1906)": "disperdite cunctos habitatores Terræ illius: confringite titulos, et statuas comminuite, atque omnia excelsa vastate,",
+        "VulgConte (2009)": "disperdite cunctos habitatores Terræ illius: confringite titulos, et statuas comminuite, atque omnia excelsa vastate,",
+        "VulgSistina (1590)": "disperdite cunctos habitatores Terrae illius: confringite titulos, et statuas comminuite, atque omnia excelsa vastate,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -1025,10 +1574,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "mundantes terram, et habitantes in ea. Ego enim dedi vobis illam in possessionem,",
-        "Clem-Saints": "mundantes terram, et habitantes in ea. Ego enim dedi vobis illam in possessionem,"
+        "Clem-Saints": "mundantes terram, et habitantes in ea. Ego enim dedi vobis illam in possessionem,",
+        "VulgHetzenauer (1906)": "mundantes terram, et habitantes in ea. ego enim dedi vobis illam in possessionem,",
+        "VulgConte (2009)": "mundantes terram, et habitantes in ea. Ego enim dedi vobis illam in possessionem,",
+        "VulgSistina (1590)": "mundantes terram, et habitantes in ea. ego enim dedi vobis illam in possessionem,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -1044,12 +1601,65 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "quam dividetis vobis sorte. Pluribus dabitis latiorem, et paucis angustiorem. Singulis ut sors ceciderit, ita tribuetur hæreditas. Per tribus et familias possessio dividetur.",
-        "Clem-Saints": "quam dividetis vobis sorte. Pluribus dabitis latiorem, et paucis angustiorem. Singulis ut sors ceciderit, ita tribuetur hæreditas. Per tribus et familias possessio dividetur."
+        "Clem-Saints": "quam dividetis vobis sorte. Pluribus dabitis latiorem, et paucis angustiorem. Singulis ut sors ceciderit, ita tribuetur hæreditas. Per tribus et familias possessio dividetur.",
+        "VulgHetzenauer (1906)": "quam dividetis vobis sorte. Pluribus dabitis latiorem, et paucis angustiorem. Singulis ut sors ceciderit, ita tribuetur hereditas. Per tribus et familias possessio dividetur.",
+        "VulgConte (2009)": "quam dividetis vobis sorte. Pluribus dabitis latiorem, et paucis angustiorem. Singulis ut sors ceciderit, ita tribuetur hereditas. Per tribus et familias possessio dividetur.",
+        "VulgSistina (1590)": "quam dividetis vobis sorte. Pluribus dabitis latiorem, et paucioribus angustiorem. Singulis ut sors ceciderit, ita tribuetur hereditas. Per tribus et familias possessio dividetur."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
-      "disregarded": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "paucis",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "paucioribus",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 8,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "paucis",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "hæreditas. / hereditas.",
+            "hæreditas. / hereditas.",
+            "hæreditas. / hereditas."
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -1063,10 +1673,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Sin autem nolueritis interficere habitatores terræ: qui remanserint, erunt vobis quasi clavi in oculis, et lanceæ in lateribus, et adversabuntur vobis in terra habitationis vestræ:",
-        "Clem-Saints": "Sin autem nolueritis interficere habitatores terræ: qui remanserint, erunt vobis quasi clavi in oculis, et lanceæ in lateribus, et adversabuntur vobis in terra habitationis vestræ:"
+        "Clem-Saints": "Sin autem nolueritis interficere habitatores terræ: qui remanserint, erunt vobis quasi clavi in oculis, et lanceæ in lateribus, et adversabuntur vobis in terra habitationis vestræ:",
+        "VulgHetzenauer (1906)": "Sin autem nolueritis interficere habitatores Terræ: qui remanserint, erunt vobis quasi clavi in oculis, et lanceæ in lateribus, et adversabuntur vobis in Terra habitationis vestræ:",
+        "VulgConte (2009)": "Sin autem nolueritis interficere habitatores Terræ: qui remanserint, erunt vobis quasi clavi in oculis, et lanceæ in lateribus, et adversabuntur vobis in Terra habitationis vestræ:",
+        "VulgSistina (1590)": "Sin autem nolueritis interficere habitatores Terrae: qui remanserint, erunt vobis quasi clavi in oculis, et lanceae in lateribus, et adversabuntur vobis in Terra habitationis vestrae:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -1082,10 +1700,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et quidquid illis cogitaveram facere, vobis faciam.",
-        "Clem-Saints": "et quidquid illis cogitaveram facere, vobis faciam."
+        "Clem-Saints": "et quidquid illis cogitaveram facere, vobis faciam.",
+        "VulgHetzenauer (1906)": "et quidquid illis cogitaveram facere, vobis faciam.",
+        "VulgConte (2009)": "et quidquid illis cogitaveram facere, vobis faciam.",
+        "VulgSistina (1590)": "et quidquid illis cogitaveram facere, vobis faciam."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",

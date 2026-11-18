@@ -1,8 +1,8 @@
 # Sirach 33 — Saints Greek Critical Text
 
-**Division:** `03_Wisdom` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T19:14:00Z`
+**Division:** `03_Wisdom` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:11:59Z`
 
-**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
+**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -17,6 +17,13 @@
 | **1st1K-LXX** | First1KGreek Septuagint EpiDoc TEI-XML (tlg0527) | Tier 1 | `0.92` | CC BY-SA 4.0 | Diplomatic Uncial TEI-XML with Marginal Witness Sigla |
 | **Swete (B/A/א)** | Swete Septuagint Diplomatic Uncial Text (Cambridge 1909–1930) | Tier 1 | `0.90` | Public Domain / CC BY-SA 4.0 | Diplomatic Uncial (Codex Vaticanus B; Alexandrinus A in Gen 1:1–46:28a) |
 | **Sixtine/Brenton** | Sixtine-Vaticanus Septuagint (1587 / Brenton 1851 USFM) | Tier 2 | `0.84` | Public Domain | Sixtine Ecclesiastical & Vaticanus Printed Tradition |
+
+### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
+
+| Siglum | Witness Title | Tier | License | Text-Type |
+| :--- | :--- | :---: | :--- | :--- |
+| **LXX-Orthodox (Οʹ)** | Orthodox Ecclesiastical Septuagint (Η Παλαιά Διαθήκη κατά τους Εβδομήκοντα) | Tier 3 | Public Domain | Greek Orthodox Ecclesiastical / Majority Septuagint |
 
 ### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
 | Source | Status | Reason Excluded from Open Critical Text |
@@ -750,6 +757,216 @@
 - Swete (B/A/א): 33:12 not collated (no verse of the reference matches its wording)
 - Swete (B/A/א): verse 12 also carried the anchor's 30:24 (a different chapter); trimmed to its own part
 - Swete (B/A/א): 12 verse(s) re-aligned by content (1←36:1, 2←36:2, 3←36:3, 4←36:4, 5←36:5, 6←36:6…)
+- LXX-Orthodox (Οʹ): 27:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:23 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:26 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:27 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:28 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:29 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 27:30 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:23 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 28:26 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:26 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:27 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 29:28 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:23 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 30:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 33:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:23 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:26 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:27 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:28 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:29 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:30 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 37:31 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:23 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:26 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:27 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:28 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:29 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:30 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:31 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:32 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 38:33 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:23 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:26 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:27 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:28 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:29 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:30 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:31 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:32 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:33 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:34 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 39:35 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 33:11 not collated (wording does not match the reference verse)
+- LXX-Orthodox (Οʹ): 33:2 not collated (no verse of the reference matches its wording)
+- LXX-Orthodox (Οʹ): 33:3 not collated (no verse of the reference matches its wording)
+- LXX-Orthodox (Οʹ): 33:4 not collated (no verse of the reference matches its wording)
+- LXX-Orthodox (Οʹ): 33:5 not collated (no verse of the reference matches its wording)
+- LXX-Orthodox (Οʹ): 33:6 not collated (no verse of the reference matches its wording)
+- LXX-Orthodox (Οʹ): 33:7 not collated (no verse of the reference matches its wording)
+- LXX-Orthodox (Οʹ): 33:8 not collated (no verse of the reference matches its wording)
+- LXX-Orthodox (Οʹ): 33:9 not collated (no verse of the reference matches its wording)
+- LXX-Orthodox (Οʹ): 33:10 not collated (no verse of the reference matches its wording)
+- LXX-Orthodox (Οʹ): 33:12 not collated (no verse of the reference matches its wording)
+- LXX-Orthodox (Οʹ): 10 verse(s) re-aligned by content (2←36:1, 3←36:2, 4←36:3, 5←36:4, 6←36:5, 7←36:6…)
+- LXX-Orthodox (Οʹ): has verse(s) 17, 18, 19, 20, 21, 22, 23, 24 that no voting edition prints here (an apparatus witness: not printed)
 - 1st1K-LXX, Swete (B/A/א): verse 13 left out as a versification/conversion duplicate (Swete-Amicarelli prints these words at 36:13)
 - 1st1K-LXX, Swete (B/A/א): verse 14 left out as a versification/conversion duplicate (Swete-Amicarelli prints these words at 36:14)
 - 1st1K-LXX, Swete (B/A/א): verse 15 left out as a versification/conversion duplicate (Swete-Amicarelli prints these words at 36:15)
@@ -794,13 +1011,13 @@
 
 ### Sirach 33:1
 - **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **καὶ ἐπίβλεψον** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `θεὸς` over `Θεὸς` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Sirach 33:2
-- **Apparatus:** `καὶ ἐπίβλεψον` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **om.** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `καὶ ἐπίβλεψον` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) **]** **om.** Sixtine/Brenton *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `ἔθνη·` over `ἔθνη.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
@@ -817,13 +1034,16 @@
 - *Disregarded Surface Variant:* kept `θεὸς` over `Θεὸς` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `πλὴν` over `πλήν` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `σοῦ,` over `σου` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `ἔστιν / ἔστι` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Sirach 33:6
+- **Apparatus:** `om.` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **δόξασον χεῖρα καὶ βραχίονα δεξιόν·** LXX-Orthodox (Οʹ)
 - *Disregarded Surface Variant:* kept `ἐγκαίνισον` over `Ἐγκαίνισον` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `σημεῖα` over `σημεῖα,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `θαυμάσια,` over `θαυμάσια·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### Sirach 33:7
+- **Apparatus:** `δόξασον χεῖρα καὶ βραχίονα δεξιόν·` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **om.** LXX-Orthodox (Οʹ)
 - *Disregarded Surface Variant:* kept `θυμὸν` over `θυμὸν,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `ὀργήν` over `ἀργήν` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 - *Disregarded Surface Variant:* kept `ἀντίδικον` over `ἀντίδικον,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
@@ -833,8 +1053,8 @@
 - *Disregarded Surface Variant:* kept `καιρὸν` over `καιρὸν,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### Sirach 33:9
-- **Apparatus:** `ἀδικοῦντες` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **κακοῦντες** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ἀδικοῦντες` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **κακοῦντες** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `ἐν` over `Ἐν` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ὀργῇ` over `ἀργῇ` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
@@ -846,6 +1066,7 @@
 - *Disregarded Surface Variant:* kept `λεγόντων` over `λεγόντων,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `Οὐκ` over `οὐκ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἔστιν` over `ἔστι` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `ἔστιν / ἔστι` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Sirach 33:11
 - *Disregarded Surface Variant:* kept `σύναγε` over `Σύναγε` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
@@ -853,6 +1074,7 @@
 
 ### Sirach 33:12
 - *Disregarded Surface Variant:* kept `λαμπρὰ` over `Λαμπρὰ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `ἐδέσμασιν / ἐδέσμασι` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ---
 
@@ -873,6 +1095,7 @@
   - `1st1K-LXX` *(numbered 36:2 in this witness)*: καὶ ἐπίβλεψον, καὶ ἐπίβαλε τὸν φόβον σου ἐπὶ πάντα τὰ ἔθνη·
   - `Swete (B/A/א)` *(numbered 36:2 in this witness)*: καὶ ἐπίβλεψον, καὶ ἐπίβαλε τὸν φόβον σου ἐπὶ πάντα τὰ ἔθνη·
   - `Sixtine/Brenton`: καὶ ἐπίβαλε τὸν φόβον σου ἐπὶ πάντα τὰ ἔθνη.
+  - `LXX-Orthodox (Οʹ)` *(numbered 36:1 in this witness)*: ΕΛΕΗΣΟΝ ἡμᾶς, δέσποτα ὁ Θεὸς πάντων, καὶ ἐπίβλεψον καὶ ἐπίβαλε τὸν φόβον σου ἐπὶ πάντα τὰ ἔθνη·
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'καὶ ἐπίβλεψον' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). Versification: 1st1K-LXX numbers this verse 36:2; Swete (B/A/א) numbers this verse 36:2 (re-aligned by content). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -882,6 +1105,7 @@
   - `1st1K-LXX` *(numbered 36:3 in this witness)*: ἔπαρον τὴν χεῖρά σου ἐπὶ ἔθνη ἀλλότρια, καὶ ἰδέτωσαν τὴν δυναστείαν σου.
   - `Swete (B/A/א)` *(numbered 36:3 in this witness)*: ἔπαρον τὴν χεῖρά σου ἐπὶ ἔθνη ἀλλότρια, καὶ ἰδέτωσαν τὴν δυναστείαν σου.
   - `Sixtine/Brenton`: Ἔπαρον τὴν χεῖρά σου ἐπὶ ἔθνη ἀλλότρια, καὶ ἰδέτωσαν τὴν δυναστείαν σου.
+  - `LXX-Orthodox (Οʹ)` *(numbered 36:2 in this witness)*: ἔπαρον τὴν χεῖρά σου ἐπὶ ἔθνη ἀλλότρια, καὶ ἰδέτωσαν τὴν δυναστείαν σου.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 1 surface variation(s) (Accentuation / capitalisation / breathing convention). Versification: 1st1K-LXX numbers this verse 36:3; Swete (B/A/א) numbers this verse 36:3 (re-aligned by content).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -890,6 +1114,7 @@
   - `1st1K-LXX` *(numbered 36:4 in this witness)*: ὥσπερ ἐνώπιον αὐτῶν ἡγιάσθης ἐν ἡμίν, οὕτως ἐνώπιον ἡμῶν μεγαλυνθείης ἐν αὐτοῖς·
   - `Swete (B/A/א)` *(numbered 36:4 in this witness)*: ὥσπερ ἐνώπιον αὐτῶν ἡγιάσθης ἐν ἡμίν, οὕτως ἐνώπιον ἡμῶν μεγαλυνθείης ἐν αὐτοῖς·
   - `Sixtine/Brenton`: Ὥσπερ ἐνώπιον αὐτῶν ἡγιάσθης ἐν ἡμῖν, οὕτως ἐνώπιον ἡμῶν μεγαλυνθείης ἐν αὐτοῖς·
+  - `LXX-Orthodox (Οʹ)` *(numbered 36:3 in this witness)*: ὥσπερ ἐνώπιον αὐτῶν ἡγιάσθης ἐν ἡμῖν, οὕτως ἐνώπιον ἡμῶν μεγαλυνθείης ἐν αὐτοῖς·
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 2 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention). Versification: 1st1K-LXX numbers this verse 36:4; Swete (B/A/א) numbers this verse 36:4 (re-aligned by content).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -898,6 +1123,7 @@
   - `1st1K-LXX` *(numbered 36:5 in this witness)*: καὶ ἐπιγνώτωσάν σε καθάπερ καὶ ἡμεῖς ἐπέγνωμεν, ὅτι οὐκ ἔστιν θεὸς πλὴν σοῦ, Κύριε.
   - `Swete (B/A/א)` *(numbered 36:5 in this witness)*: καὶ ἐπιγνώτωσάν σε καθάπερ καὶ ἡμεῖς ἐπέγνωμεν, ὅτι οὐκ ἔστιν θεὸς πλὴν σοῦ, Κύριε.
   - `Sixtine/Brenton`: Καὶ ἐπιγνώτωσάν σε καθάπερ καὶ ἡμεῖς ἐπέγνωμεν, ὅτι οὐκ ἔστι Θεὸς πλήν σου Κύριε.
+  - `LXX-Orthodox (Οʹ)` *(numbered 36:4 in this witness)*: καὶ ἐπιγνώτωσάν σε, καθάπερ καὶ ἡμεῖς ἐπέγνωμεν, ὅτι οὐκ ἔστι Θεὸς πλὴν σοῦ, Κύριε.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 5 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation). Versification: 1st1K-LXX numbers this verse 36:5; Swete (B/A/א) numbers this verse 36:5 (re-aligned by content).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -906,6 +1132,7 @@
   - `1st1K-LXX` *(numbered 36:6 in this witness)*: ἐγκαίνισον σημεῖα καὶ ἀλλοίωσον θαυμάσια,
   - `Swete (B/A/א)` *(numbered 36:6 in this witness)*: ἐγκαίνισον σημεῖα καὶ ἀλλοίωσον θαυμάσια,
   - `Sixtine/Brenton`: Ἐγκαίνισον σημεῖα, καὶ ἀλλοίωσον θαυμάσια·
+  - `LXX-Orthodox (Οʹ)` *(numbered 36:5 in this witness)*: ἐγκαίνισον σημεῖα καὶ ἀλλοίωσον θαυμάσια, δόξασον χεῖρα καὶ βραχίονα δεξιόν·
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 36:6; Swete (B/A/א) numbers this verse 36:6 (re-aligned by content).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -914,6 +1141,7 @@
   - `1st1K-LXX` *(numbered 36:7 in this witness)*: δόξασον χεῖρα καὶ βραχίονα δεξιόν· ἔγειρον θυμὸν καὶ ἔκχεον ἀργήν, ἔξαρον ἀντίδικον καὶ ἔκτριψον ἐχθρόν.
   - `Swete (B/A/א)` *(numbered 36:7 in this witness)*: δόξασον χεῖρα καὶ βραχίονα δεξιόν· ἔγειρον θυμὸν καὶ ἔκχεον ἀργήν, ἔξαρον ἀντίδικον καὶ ἔκτριψον ἐχθρόν.
   - `Sixtine/Brenton`: δόξασον χεῖρα καὶ βραχίονα δεξιόν· ἔγειρον θυμὸν, καὶ ἔκχεον ὀργήν· ἔξαρον ἀντίδικον, καὶ ἔκτριψον ἐχθρόν.
+  - `LXX-Orthodox (Οʹ)` *(numbered 36:6 in this witness)*: ἔγειρον θυμὸν καὶ ἔκχεον ὀργήν, ἔξαρον ἀντίδικον καὶ ἔκτριψον ἐχθρόν.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 36:7; Swete (B/A/א) numbers this verse 36:7; Swete-Amicarelli numbers this verse 33:8 (re-aligned by content).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -922,6 +1150,7 @@
   - `1st1K-LXX` *(numbered 36:10 in this witness)*: σπεῦσον καιρὸν καὶ μνήσθητι ὁρκισμοῦ, καὶ ἐκδιηγησάσθωσαν τὰ μεγαλεῖά σου.
   - `Swete (B/A/א)` *(numbered 36:10 in this witness)*: σπεῦσον καιρὸν καὶ μνήσθητι ὁρκισμοῦ, καὶ ἐκδιηγησάσθωσαν τὰ μεγαλεῖά σου.
   - `Sixtine/Brenton`: Σπεῦσον καιρὸν, καὶ μνήσθητι ὁρκισμοῦ, καὶ ἐκδιηγησάσθωσαν τὰ μεγαλεῖά σου.
+  - `LXX-Orthodox (Οʹ)` *(numbered 36:7 in this witness)*: σπεῦσον καιρὸν καὶ μνήσθητι ὁρκισμοῦ, καὶ ἐκδιηγησάσθωσαν τὰ μεγαλεῖά σου.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 2 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 36:10; Swete (B/A/א) numbers this verse 36:10; Swete-Amicarelli numbers this verse 33:10 (re-aligned by content).
 
 ### Verse 9 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -930,6 +1159,7 @@
   - `1st1K-LXX` *(numbered 36:11 in this witness)*: ἐν ἀργῇ πυρὸς καταβρωθήτω ὁ σωζόμενος, καὶ οἱ ἀδικοῦντες τὸν λαόν σου εῦροισαν ἀπώλειαν.
   - `Swete (B/A/א)` *(numbered 36:11 in this witness)*: ἐν ἀργῇ πυρὸς καταβρωθήτω ὁ σωζόμενος, καὶ οἱ ἀδικοῦντες τὸν λαόν σου εῦροισαν ἀπώλειαν.
   - `Sixtine/Brenton`: Ἐν ὀργῇ πυρὸς καταβρωθήτω ὁ σωζόμενος, καὶ οἱ κακοῦντες τὸν λαόν σου εὕροισαν ἀπώλειαν.
+  - `LXX-Orthodox (Οʹ)` *(numbered 36:8 in this witness)*: ἐν ὀργῇ πυρὸς καταβρωθήτω ὁ σῳζόμενος, καὶ οἱ κακοῦντες τὸν λαόν σου εὕροισαν ἀπώλειαν.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'ἀδικοῦντες' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over κακοῦντες (Sixtine/Brenton). Versification: 1st1K-LXX numbers this verse 36:11; Swete (B/A/א) numbers this verse 36:11; Swete-Amicarelli numbers this verse 33:11 (re-aligned by content). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -939,6 +1169,7 @@
   - `1st1K-LXX` *(numbered 36:12 in this witness)*: σύντριψον κεφαλὰς ἀρχόντων ἐχθρῶν, λεγόντων Οὐκ ἔστιν πλὴν ἡμῶν.
   - `Swete (B/A/א)` *(numbered 36:12 in this witness)*: σύντριψον κεφαλὰς ἀρχόντων ἐχθρῶν, λεγόντων Οὐκ ἔστιν πλὴν ἡμῶν.
   - `Sixtine/Brenton`: Σύντριψον κεφαλὰς ἀρχόντων ἐχθρῶν λεγόντων, οὐκ ἔστι πλὴν ἡμῶν.
+  - `LXX-Orthodox (Οʹ)` *(numbered 36:9 in this witness)*: σύντριψον κεφαλὰς ἀρχόντων ἐχθρῶν λεγόντων· οὐκ ἔστι πλὴν ἡμῶν.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 5 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 36:12; Swete (B/A/א) numbers this verse 36:12; Swete-Amicarelli numbers this verse 33:12 (re-aligned by content).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -955,4 +1186,5 @@
   - `1st1K-LXX` *(numbered 30:24 in this witness)*: λαμπρὰ καρδία καὶ ἀγαθὴ ἐπὶ ἐδέσμασιν τῶν βρωμάτων αὐτῆς ἐπιμελήσεται.
   - `Swete (B/A/א)` *(numbered 30:24 in this witness)*: λαμπρὰ καρδία καὶ ἀγαθὴ ἐπὶ ἐδέσμασιν τῶν βρωμάτων αὐτῆς ἐπιμελήσεται.
   - `Sixtine/Brenton`: Λαμπρὰ καρδία καὶ ἀγαθὴ ἐπὶ ἐδέσμασιν τῶν βρωμάτων αὐτῆς ἐπιμελήσεται.
+  - `LXX-Orthodox (Οʹ)` *(numbered 30:25 in this witness)*: λαμπρὰ καρδία καὶ ἀγαθὴ ἐπὶ ἐδέσμασι τῶν βρωμάτων αὐτῆς ἐπιμελήσεται.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 1 surface variation(s) (Accentuation / capitalisation / breathing convention). Versification: 1st1K-LXX numbers this verse 30:24; Swete (B/A/א) numbers this verse 30:24; Swete-Amicarelli numbers this verse 30:24 (re-aligned by content).

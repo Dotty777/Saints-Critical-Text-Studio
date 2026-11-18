@@ -7,7 +7,7 @@
   "usfm_code": "ISA",
   "chapter": 11,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:11:10Z",
+  "updated_at": "2026-11-18T03:17:42Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -28,6 +28,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 82821,
@@ -37,10 +60,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et egredietur virga de radice Jesse, et flos de radice ejus ascendet.",
-        "Clem-Saints": "Et egredietur virga de radice Jesse, et flos de radice ejus ascendet."
+        "Clem-Saints": "Et egredietur virga de radice Jesse, et flos de radice ejus ascendet.",
+        "VulgHetzenauer (1906)": "Et egredietur virga de radice Iesse, et flos de radice eius ascendet.",
+        "VulgConte (2009)": "Et egredietur virga de radice Iesse, et flos de radice eius ascendet.",
+        "VulgSistina (1590)": "Et egredietur virga de radice Iesse, et flos de radice eius ascendet."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -56,10 +87,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et requiescet super eum spiritus Domini: spiritus sapientiæ et intellectus, spiritus consilii et fortitudinis, spiritus scientiæ et pietatis;",
-        "Clem-Saints": "Et requiescet super eum spiritus Domini: spiritus sapientiæ et intellectus, spiritus consilii et fortitudinis, spiritus scientiæ et pietatis;"
+        "Clem-Saints": "Et requiescet super eum spiritus Domini: spiritus sapientiæ et intellectus, spiritus consilii et fortitudinis, spiritus scientiæ et pietatis;",
+        "VulgHetzenauer (1906)": "Et requiescet super eum spiritus Domini: spiritus sapientiæ, et intellectus, spiritus consilii, et fortitudinis, spiritus scientiæ, et pietatis,",
+        "VulgConte (2009)": "Et requiescet super eum spiritus Domini: spiritus sapientiæ, et intellectus, spiritus consilii, et fortitudinis, spiritus scientiæ, et pietatis,",
+        "VulgSistina (1590)": "Et requiescet super eum spiritus Domini: spiritus sapientiae, et intellectus, spiritus consilii, et fortitudinis, spiritus scientiae, et pietatis,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -75,10 +114,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et replebit eum spiritus timoris Domini. Non secundum visionem oculorum judicabit, neque secundum auditum aurium arguet;",
-        "Clem-Saints": "et replebit eum spiritus timoris Domini. Non secundum visionem oculorum judicabit, neque secundum auditum aurium arguet;"
+        "Clem-Saints": "et replebit eum spiritus timoris Domini. Non secundum visionem oculorum judicabit, neque secundum auditum aurium arguet;",
+        "VulgHetzenauer (1906)": "et replebit eum spiritus timoris Domini: non secundum visionem oculorum iudicabit, neque secundum auditum aurium arguet:",
+        "VulgConte (2009)": "et replebit eum spiritus timoris Domini: non secundum visionem oculorum iudicabit, neque secundum auditum aurium arguet:",
+        "VulgSistina (1590)": "et replebit eum spiritus timoris Domini: non secundum visionem oculorum iudicabit, neque secundum auditum aurium arguet:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -94,10 +141,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "sed judicabit in justitia pauperes, et arguet in æquitate pro mansuetis terræ; et percutiet terram virga oris sui, et spiritu labiorum suorum interficiet impium.",
-        "Clem-Saints": "sed judicabit in justitia pauperes, et arguet in æquitate pro mansuetis terræ; et percutiet terram virga oris sui, et spiritu labiorum suorum interficiet impium."
+        "Clem-Saints": "sed judicabit in justitia pauperes, et arguet in æquitate pro mansuetis terræ; et percutiet terram virga oris sui, et spiritu labiorum suorum interficiet impium.",
+        "VulgHetzenauer (1906)": "sed iudicabit in iustitia pauperes, et arguet in æquitate pro mansuetis terræ: et percutiet terram virga oris sui, et spiritu labiorum suorum interficiet impium.",
+        "VulgConte (2009)": "sed iudicabit in iustitia pauperes, et arguet in æquitate pro mansuetis terræ: et percutiet terram virga oris sui, et spiritu labiorum suorum interficiet impium.",
+        "VulgSistina (1590)": "sed iudicabit in iustitia pauperes, et arguet in aequitate pro mansuetis terrae: et percutiet terram virga oris sui, et spiritu labiorum suorum interficiet impium."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -113,10 +168,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et erit justitia cingulum lumborum ejus, et fides cinctorium renum ejus.",
-        "Clem-Saints": "Et erit justitia cingulum lumborum ejus, et fides cinctorium renum ejus."
+        "Clem-Saints": "Et erit justitia cingulum lumborum ejus, et fides cinctorium renum ejus.",
+        "VulgHetzenauer (1906)": "Et erit iustitia cingulum lumborum eius: et fides cinctorium renum eius.",
+        "VulgConte (2009)": "Et erit iustitia cingulum lumborum eius: et fides cinctorium renum eius.",
+        "VulgSistina (1590)": "Et erit iustitia cingulum lumborum eius: et fides cinctorium renum eius."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -132,12 +195,36 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Habitabit lupus cum agno, et pardus cum hædo accubabit; vitulus, et leo, et ovis, simul morabuntur, et puer parvulus minabit eos.",
-        "Clem-Saints": "Habitabit lupus cum agno, et pardus cum hædo accubabit; vitulus, et leo, et ovis, simul morabuntur, et puer parvulus minabit eos."
+        "Clem-Saints": "Habitabit lupus cum agno, et pardus cum hædo accubabit; vitulus, et leo, et ovis, simul morabuntur, et puer parvulus minabit eos.",
+        "VulgHetzenauer (1906)": "Habitabit lupus cum agno: et pardus cum hœdo accubabit: vitulus et leo, et ovis simul morabuntur, et puer parvulus minabit eos.",
+        "VulgConte (2009)": "Habitabit lupus cum agno: et pardus cum hœdo accubabit: vitulus et leo, et ovis simul morabuntur, et puer parvulus minabit eos.",
+        "VulgSistina (1590)": "Habitabit lupus cum agno: et pardus cum hoedo accubabit: vitulus et leo, et ovis simul morabuntur, et puer parvulus minabit eos."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "hædo / hœdo",
+            "hædo / hœdo",
+            "hædo / hoedo"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -151,10 +238,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Vitulus et ursus pascentur, simul requiescent catuli eorum; et leo quasi bos comedet paleas.",
-        "Clem-Saints": "Vitulus et ursus pascentur, simul requiescent catuli eorum; et leo quasi bos comedet paleas."
+        "Clem-Saints": "Vitulus et ursus pascentur, simul requiescent catuli eorum; et leo quasi bos comedet paleas.",
+        "VulgHetzenauer (1906)": "Vitulus, et ursus pascentur: simul requiescent catuli eorum: et leo quasi bos comedet paleas.",
+        "VulgConte (2009)": "Vitulus, et ursus pascentur: simul requiescent catuli eorum: et leo quasi bos comedet paleas.",
+        "VulgSistina (1590)": "Vitulus, et ursus pascentur: simul requiescent catuli eorum: et leo quasi bos comedet paleas."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -170,10 +265,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et delectabitur infans ab ubere super foramine aspidis; et in caverna reguli qui ablactatus fuerit manum suam mittet.",
-        "Clem-Saints": "Et delectabitur infans ab ubere super foramine aspidis; et in caverna reguli qui ablactatus fuerit manum suam mittet."
+        "Clem-Saints": "Et delectabitur infans ab ubere super foramine aspidis; et in caverna reguli qui ablactatus fuerit manum suam mittet.",
+        "VulgHetzenauer (1906)": "Et delectabitur infans ab ubere super foramine aspidis: et in caverna reguli, qui ablactatus fuerit, manum suam mittet.",
+        "VulgConte (2009)": "Et delectabitur infans ab ubere super foramine aspidis: et in caverna reguli, qui ablactatus fuerit, manum suam mittet.",
+        "VulgSistina (1590)": "Et delectabitur infans ab ubere super foramine aspidis: et in caverna reguli, qui ablactatus fuerit, manum suam mittet."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -189,10 +292,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Non nocebunt, et non occident in universo monte sancto meo, quia repleta est terra scientia Domini, sicut aquæ maris operientes.",
-        "Clem-Saints": "Non nocebunt, et non occident in universo monte sancto meo, quia repleta est terra scientia Domini, sicut aquæ maris operientes."
+        "Clem-Saints": "Non nocebunt, et non occident in universo monte sancto meo, quia repleta est terra scientia Domini, sicut aquæ maris operientes.",
+        "VulgHetzenauer (1906)": "Non nocebunt, et non occident in universo monte sancto meo: quia repleta est terra scientia Domini, sicut aquæ maris operientes.",
+        "VulgConte (2009)": "Non nocebunt, et non occident in universo monte sancto meo: quia repleta est terra scientia Domini, sicut aquæ maris operientes.",
+        "VulgSistina (1590)": "Non nocebunt, et non occident in universo monte sancto meo: quia repleta est terra scientia Domini, sicut aquae maris operientes."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -208,10 +319,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "In die illa radix Jesse, qui stat in signum populorum, ipsum gentes deprecabuntur, et erit sepulchrum ejus gloriosum.",
-        "Clem-Saints": "In die illa radix Jesse, qui stat in signum populorum, ipsum gentes deprecabuntur, et erit sepulchrum ejus gloriosum."
+        "Clem-Saints": "In die illa radix Jesse, qui stat in signum populorum, ipsum gentes deprecabuntur, et erit sepulchrum ejus gloriosum.",
+        "VulgHetzenauer (1906)": "In die illa radix Iesse, qui stat in signum populorum, ipsum gentes deprecabuntur, et erit sepulchrum eius gloriosum.",
+        "VulgConte (2009)": "In die illa radix Iesse, qui stat in signum populorum, ipsum Gentes deprecabuntur, et erit sepulchrum eius gloriosum.",
+        "VulgSistina (1590)": "In die illa radix Iesse, qui stat in signum populorum, ipsum gentes deprecabuntur, et erit sepulchrum eius gloriosum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -227,10 +346,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et erit in die illa: adjiciet Dominus secundo manum suam ad possidendum residuum populi sui, quod relinquetur ab Assyriis, et ab Ægypto, et a Phetros, et ab Æthiopia, et ab Ælam, et a Sennaar, et ab Emath, et ab insulis maris.",
-        "Clem-Saints": "Et erit in die illa: adjiciet Dominus secundo manum suam ad possidendum residuum populi sui, quod relinquetur ab Assyriis, et ab Ægypto, et a Phetros, et ab Æthiopia, et ab Ælam, et a Sennaar, et ab Emath, et ab insulis maris."
+        "Clem-Saints": "Et erit in die illa: adjiciet Dominus secundo manum suam ad possidendum residuum populi sui, quod relinquetur ab Assyriis, et ab Ægypto, et a Phetros, et ab Æthiopia, et ab Ælam, et a Sennaar, et ab Emath, et ab insulis maris.",
+        "VulgHetzenauer (1906)": "Et erit in die illa: Adiiciet Dominus secundo manum suam ad possidendum residuum populi sui, quod relinquetur ab Assyriis, et ab Ægypto, et a Phetros, et ab Æthiopia, et ab Ælam, et a Sennaar, et ab Emath, et ab insulis maris.",
+        "VulgConte (2009)": "Et erit in die illa: Adiiciet Dominus secundo manum suam ad possidendum residuum populi sui, quod relinquetur ab Assyriis, et ab Ægypto, et a Phetros, et ab Æthiopia, et ab Ælam, et a Sennaar, et ab Emath, et ab insulis maris.",
+        "VulgSistina (1590)": "Et erit in die illa: Adiiciet Dominus secundo manum suam ad possidendum residuum populi sui, quod relinquetur ab Assyriis, et ab Aegypto, et a Phetros, et ab Aethiopia, et ab Aelam, et a Sennaar, et ab Emath, et ab insulis maris."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -246,12 +373,32 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et levabit signum in nationes, et congregabit profugos Israël, et dispersos Juda colliget a quatuor plagis terræ.",
-        "Clem-Saints": "Et levabit signum in nationes, et congregabit profugos Israël, et dispersos Juda colliget a quatuor plagis terræ."
+        "Clem-Saints": "Et levabit signum in nationes, et congregabit profugos Israël, et dispersos Juda colliget a quatuor plagis terræ.",
+        "VulgHetzenauer (1906)": "Et levabit signum in nationes, et congregabit profugos Israel, et dispersos Iuda colliget a quatuor plagis terræ.",
+        "VulgConte (2009)": "Et levabit signum in nationes, et congregabit profugos Israel, et dispersos Iuda colliget a quatuor plagis terræ.",
+        "VulgSistina (1590)": "Et levabit signum in nationes, et congregabit profugos Israel, et dispersos Iuda colliget a quattuor plagis terrae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "quatuor / quattuor"
+          ],
+          "witnesses": [
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -265,10 +412,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et auferetur zelus Ephraim, et hostes Juda peribunt; Ephraim non æmulabitur Judam, et Judas non pugnabit contra Ephraim.",
-        "Clem-Saints": "Et auferetur zelus Ephraim, et hostes Juda peribunt; Ephraim non æmulabitur Judam, et Judas non pugnabit contra Ephraim."
+        "Clem-Saints": "Et auferetur zelus Ephraim, et hostes Juda peribunt; Ephraim non æmulabitur Judam, et Judas non pugnabit contra Ephraim.",
+        "VulgHetzenauer (1906)": "Et auferetur zelus Ephraim, et hostes Iuda peribunt: Ephraim non æmulabitur Iudam, et Iudas non pugnabit contra Ephraim.",
+        "VulgConte (2009)": "Et auferetur zelus Ephraim, et hostes Iuda peribunt: Ephraim non æmulabitur Iudam, et Iudas non pugnabit contra Ephraim.",
+        "VulgSistina (1590)": "Et auferetur zelus Ephraim, et hostes Iuda peribunt: Ephraim non aemulabitur Iudam, et Iudas non pugnabit contra Ephraim."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -284,10 +439,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et volabunt in humeros Philisthiim per mare, simul prædabuntur filios orientis; Idumæa et Moab præceptum manus eorum, et filii Ammon obedientes erunt.",
-        "Clem-Saints": "Et volabunt in humeros Philisthiim per mare, simul prædabuntur filios orientis; Idumæa et Moab præceptum manus eorum, et filii Ammon obedientes erunt."
+        "Clem-Saints": "Et volabunt in humeros Philisthiim per mare, simul prædabuntur filios orientis; Idumæa et Moab præceptum manus eorum, et filii Ammon obedientes erunt.",
+        "VulgHetzenauer (1906)": "Et volabunt in humeros Philisthiim per mare, simul prædabuntur filios Orientis: Idumæa et Moab præceptum manus eorum, et filii Ammon obedientes erunt.",
+        "VulgConte (2009)": "Et volabunt in humeros Philisthiim per mare, simul prædabuntur filios Orientis: Idumæa et Moab præceptum manus eorum, et filii Ammon obedientes erunt.",
+        "VulgSistina (1590)": "Et volabunt in humeros Philisthiim per mare, simul praedabuntur filios Orientis: Idumaea et Moab praeceptum manus eorum, et filii Ammon obedientes erunt."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -303,10 +466,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et desolabit Dominus linguam maris Ægypti, et levabit manum suam super flumen in fortitudine spiritus sui; et percutiet eum in septem rivis, ita ut transeant per eum calceati.",
-        "Clem-Saints": "Et desolabit Dominus linguam maris Ægypti, et levabit manum suam super flumen in fortitudine spiritus sui; et percutiet eum in septem rivis, ita ut transeant per eum calceati."
+        "Clem-Saints": "Et desolabit Dominus linguam maris Ægypti, et levabit manum suam super flumen in fortitudine spiritus sui; et percutiet eum in septem rivis, ita ut transeant per eum calceati.",
+        "VulgHetzenauer (1906)": "Et desolabit Dominus linguam maris Ægypti, et levabit manum suam super flumen in fortitudine spiritus sui: et percutiet eum in septem rivis, ita ut transeant per eum calceati.",
+        "VulgConte (2009)": "Et desolabit Dominus linguam maris Ægypti, et levabit manum suam super flumen in fortitudine spiritus sui: et percutiet eum in septem rivis, ita ut transeant per eum calceati.",
+        "VulgSistina (1590)": "Et desolabit Dominus linguam maris Aegypti, et levabit manum suam super flumen in fortitudine spiritus sui: et percutiet eum in septem rivis, ita ut transeant per eum calceati."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -322,10 +493,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et erit via residuo populo meo qui relinquetur ab Assyriis, sicut fuit Israëli in die illa qua ascendit de terra Ægypti.",
-        "Clem-Saints": "Et erit via residuo populo meo qui relinquetur ab Assyriis, sicut fuit Israëli in die illa qua ascendit de terra Ægypti."
+        "Clem-Saints": "Et erit via residuo populo meo qui relinquetur ab Assyriis, sicut fuit Israëli in die illa qua ascendit de terra Ægypti.",
+        "VulgHetzenauer (1906)": "Et erit via residuo populo meo, qui relinquetur ab Assyriis: sicut fuit Israeli in die illa, qua ascendit de Terra Ægypti.",
+        "VulgConte (2009)": "Et erit via residuo populo meo, qui relinquetur ab Assyriis: sicut fuit Israeli in die illa, qua ascendit de Terra Ægypti.",
+        "VulgSistina (1590)": "Et erit via residuo populo meo, qui relinquetur ab Assyriis: sicut fuit Israeli in die illa, qua ascendit de Terra Aegypti."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",

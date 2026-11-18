@@ -7,7 +7,7 @@
   "usfm_code": "EZK",
   "chapter": 18,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:11:23Z",
+  "updated_at": "2026-11-18T03:18:07Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -28,6 +28,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 85598,
@@ -37,10 +60,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et factus est sermo Domini ad me, dicens:",
-        "Clem-Saints": "Et factus est sermo Domini ad me, dicens:"
+        "Clem-Saints": "Et factus est sermo Domini ad me, dicens:",
+        "VulgHetzenauer (1906)": "Et factus est sermo Domini ad me, dicens:",
+        "VulgConte (2009)": "Et factus est sermo Domini ad me, dicens:",
+        "VulgSistina (1590)": "Et factus est sermo Domini ad me, dicens:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -56,10 +87,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Quid est quod inter vos parabolam vertitis in proverbium istud in terra Israël, dicentes: Patres comederunt uvam acerbam, et dentes filiorum obstupescunt?",
-        "Clem-Saints": "Quid est quod inter vos parabolam vertitis in proverbium istud in terra Israël, dicentes: Patres comederunt uvam acerbam, et dentes filiorum obstupescunt?"
+        "Clem-Saints": "Quid est quod inter vos parabolam vertitis in proverbium istud in terra Israël, dicentes: Patres comederunt uvam acerbam, et dentes filiorum obstupescunt?",
+        "VulgHetzenauer (1906)": "Quid est quod inter vos parabolam vertitis in proverbium istud in terra Israel, dicentes: Patres comederunt uvam acerbam, et dentes filiorum obstupescunt?",
+        "VulgConte (2009)": "Quid est quod inter vos parabolam vertitis in proverbium istud in terra Israel, dicentes: Patres comederunt uvam acerbam, et dentes filiorum obstupescunt?",
+        "VulgSistina (1590)": "Quid est quod inter vos parabolam vertitis in proverbium istud in terra Israel, dicentes: Patres comederunt uvam acerbam, et dentes filiorum obstupescunt?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -75,10 +114,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Vivo ego, dicit Dominus Deus, si erit ultra vobis parabola hæc in proverbium in Israël.",
-        "Clem-Saints": "Vivo ego, dicit Dominus Deus, si erit ultra vobis parabola hæc in proverbium in Israël."
+        "Clem-Saints": "Vivo ego, dicit Dominus Deus, si erit ultra vobis parabola hæc in proverbium in Israël.",
+        "VulgHetzenauer (1906)": "Vivo ego, dicit Dominus Deus, si erit ultra vobis parabola hæc in proverbium in Israel.",
+        "VulgConte (2009)": "Vivo ego, dicit Dominus Deus, si erit ultra vobis parabola hæc in proverbium in Israel.",
+        "VulgSistina (1590)": "Vivo ego, dicit Dominus Deus, si erit ultra vobis parabola haec in proverbium in Israel."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -94,10 +141,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Ecce omnes animæ meæ sunt: ut anima patris, ita et anima filii mea est: anima quæ peccaverit, ipsa morietur.",
-        "Clem-Saints": "Ecce omnes animæ meæ sunt: ut anima patris, ita et anima filii mea est: anima quæ peccaverit, ipsa morietur."
+        "Clem-Saints": "Ecce omnes animæ meæ sunt: ut anima patris, ita et anima filii mea est: anima quæ peccaverit, ipsa morietur.",
+        "VulgHetzenauer (1906)": "Ecce omnes animæ, meæ sunt: ut anima patris, ita et anima filii mea est: anima, quæ peccaverit, ipsa morietur.",
+        "VulgConte (2009)": "Ecce omnes animæ, meæ sunt: ut anima patris, ita et anima filii mea est: anima, quæ peccaverit, ipsa morietur.",
+        "VulgSistina (1590)": "Ecce omnes animae, meae sunt: ut anima patris, ita et anima filii mea est: anima, quae peccaverit, ipsa morietur."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -113,10 +168,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et vir si fuerit justus, et fecerit judicium et justitiam,",
-        "Clem-Saints": "Et vir si fuerit justus, et fecerit judicium et justitiam,"
+        "Clem-Saints": "Et vir si fuerit justus, et fecerit judicium et justitiam,",
+        "VulgHetzenauer (1906)": "Et vir si fuerit iustus, et fecerit iudicium, et iustitiam,",
+        "VulgConte (2009)": "Et vir si fuerit iustus, et fecerit iudicium, et iustitiam,",
+        "VulgSistina (1590)": "Et vir si fuerit iustus, et fecerit iudicium, et iustitiam,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -132,10 +195,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "in montibus non comederit, et oculos suos non levaverit ad idola domus Israël: et uxorem proximi sui non violaverit, et ad mulierem menstruatam non accesserit:",
-        "Clem-Saints": "in montibus non comederit, et oculos suos non levaverit ad idola domus Israël: et uxorem proximi sui non violaverit, et ad mulierem menstruatam non accesserit:"
+        "Clem-Saints": "in montibus non comederit, et oculos suos non levaverit ad idola domus Israël: et uxorem proximi sui non violaverit, et ad mulierem menstruatam non accesserit:",
+        "VulgHetzenauer (1906)": "in montibus non comederit, et oculos suos non levaverit ad idola domus Israel: et uxorem proximi sui non violaverit, et ad mulierem menstruatam non accesserit:",
+        "VulgConte (2009)": "in montibus non comederit, et oculos suos non levaverit ad idola domus Israel: et uxorem proximi sui non violaverit, et ad mulierem menstruatam non accesserit:",
+        "VulgSistina (1590)": "in montibus non comederit, et oculos suos non levaverit ad idola domus Israel: et uxorem proximi sui non violaverit, et ad mulierem menstruatam non accesserit:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -151,10 +222,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et hominem non contristaverit, pignus debitori reddiderit, per vim nihil rapuerit: panem suum esurienti dederit, et nudum operuerit vestimento:",
-        "Clem-Saints": "et hominem non contristaverit, pignus debitori reddiderit, per vim nihil rapuerit: panem suum esurienti dederit, et nudum operuerit vestimento:"
+        "Clem-Saints": "et hominem non contristaverit, pignus debitori reddiderit, per vim nihil rapuerit: panem suum esurienti dederit, et nudum operuerit vestimento:",
+        "VulgHetzenauer (1906)": "et hominem non contristaverit: pignus debitori reddiderit, per vim nihil rapuerit: panem suum esurienti dederit, et nudum operuerit vestimento:",
+        "VulgConte (2009)": "et hominem non contristaverit: pignus debitori reddiderit, per vim nihil rapuerit: panem suum esurienti dederit, et nudum operuerit vestimento:",
+        "VulgSistina (1590)": "et hominem non contristaverit: pignus debitori reddiderit, per vim nihil rapuerit: panem suum esurienti dederit, et nudum operuerit vestimento:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -170,10 +249,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "ad usuram non commodaverit, et amplius non acceperit: ab iniquitate averterit manum suam, et judicium verum fecerit inter virum et virum:",
-        "Clem-Saints": "ad usuram non commodaverit, et amplius non acceperit: ab iniquitate averterit manum suam, et judicium verum fecerit inter virum et virum:"
+        "Clem-Saints": "ad usuram non commodaverit, et amplius non acceperit: ab iniquitate averterit manum suam, et judicium verum fecerit inter virum et virum:",
+        "VulgHetzenauer (1906)": "ad usuram non commodaverit, et amplius non acceperit: ab iniquitate averterit manum suam, et iudicium verum fecerit inter virum et virum:",
+        "VulgConte (2009)": "ad usuram non commodaverit, et amplius non acceperit: ab iniquitate averterit manum suam, et iudicium verum fecerit inter virum et virum:",
+        "VulgSistina (1590)": "ad usuram non commodaverit, et amplius non acceperit: ab iniquitate averterit manum suam, et iudicium verum fecerit inter virum et virum:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -189,10 +276,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "in præceptis meis ambulaverit, et judicia mea custodierit, ut faciat veritatem: hic justus est; vita vivet, ait Dominus Deus.",
-        "Clem-Saints": "in præceptis meis ambulaverit, et judicia mea custodierit, ut faciat veritatem: hic justus est; vita vivet, ait Dominus Deus."
+        "Clem-Saints": "in præceptis meis ambulaverit, et judicia mea custodierit, ut faciat veritatem: hic justus est; vita vivet, ait Dominus Deus.",
+        "VulgHetzenauer (1906)": "in præceptis meis ambulaverit, et iudicia mea custodierit ut faciat veritatem: hic iustus est, vita vivet, ait Dominus Deus.",
+        "VulgConte (2009)": "in præceptis meis ambulaverit, et iudicia mea custodierit ut faciat veritatem: hic iustus est, vita vivet, ait Dominus Deus.",
+        "VulgSistina (1590)": "in praeceptis meis ambulaverit, et iudicia mea custodierit ut faciat veritatem: hic iustus est, vita vivet, ait Dominus Deus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -208,10 +303,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Quod si genuerit filium latronem, effundentem sanguinem, et fecerit unum de istis:",
-        "Clem-Saints": "Quod si genuerit filium latronem, effundentem sanguinem, et fecerit unum de istis:"
+        "Clem-Saints": "Quod si genuerit filium latronem, effundentem sanguinem, et fecerit unum de istis:",
+        "VulgHetzenauer (1906)": "Quod si genuerit filium latronem effundentem sanguinem, et fecerit unum de istis:",
+        "VulgConte (2009)": "Quod si genuerit filium latronem effundentem sanguinem, et fecerit unum de istis:",
+        "VulgSistina (1590)": "Quod si genuerit filium latronem effundentem sanguinem, et fecerit unum de istis:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -227,10 +330,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et hæc quidem omnia non facientem, sed in montibus comedentem, et uxorem proximi sui polluentem:",
-        "Clem-Saints": "et hæc quidem omnia non facientem, sed in montibus comedentem, et uxorem proximi sui polluentem:"
+        "Clem-Saints": "et hæc quidem omnia non facientem, sed in montibus comedentem, et uxorem proximi sui polluentem:",
+        "VulgHetzenauer (1906)": "et hæc quidem omnia non facientem, sed in montibus comedentem, et uxorem proximi sui polluentem:",
+        "VulgConte (2009)": "et hæc quidem omnia non facientem, sed in montibus comedentem, et uxorem proximi sui polluentem:",
+        "VulgSistina (1590)": "et haec quidem omnia non facientem, sed in montibus comedentem, et uxorem proximi sui polluentem:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -246,10 +357,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "egenum et pauperem contristantem, rapientem rapinas, pignus non reddentem, et ad idola levantem oculos suos, abominationem facientem:",
-        "Clem-Saints": "egenum et pauperem contristantem, rapientem rapinas, pignus non reddentem, et ad idola levantem oculos suos, abominationem facientem:"
+        "Clem-Saints": "egenum et pauperem contristantem, rapientem rapinas, pignus non reddentem, et ad idola levantem oculos suos, abominationem facientem:",
+        "VulgHetzenauer (1906)": "egenum, et pauperem contristantem, rapientem rapinas, pignus non reddentem, et ad idola levantem oculos suos, abominationem facientem:",
+        "VulgConte (2009)": "egenum, et pauperem contristantem, rapientem rapinas, pignus non reddentem, et ad idola levantem oculos suos, abominationem facientem:",
+        "VulgSistina (1590)": "egenum, et pauperem contristantem, rapientem rapinas, pignus non reddentem, et ad idola levantem oculos suos, abominationem facientem:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -265,10 +384,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "ad usuram dantem, et amplius accipientem: numquid vivet? Non vivet: cum universa hæc detestanda fecerit, morte morietur; sanguis ejus in ipso erit.",
-        "Clem-Saints": "ad usuram dantem, et amplius accipientem: numquid vivet? Non vivet: cum universa hæc detestanda fecerit, morte morietur; sanguis ejus in ipso erit."
+        "Clem-Saints": "ad usuram dantem, et amplius accipientem: numquid vivet? Non vivet: cum universa hæc detestanda fecerit, morte morietur; sanguis ejus in ipso erit.",
+        "VulgHetzenauer (1906)": "ad usuram dantem, et amplius accipientem: numquid vivet? non vivet. cum universa hæc detestanda fecerit, morte morietur, sanguis eius in ipso erit.",
+        "VulgConte (2009)": "ad usuram dantem, et amplius accipientem: numquid vivet? Non vivet. Cum universa hæc detestanda fecerit, morte morietur, sanguis eius in ipso erit.",
+        "VulgSistina (1590)": "ad usuram dantem, et amplius accipientem: numquid vivet? non vivet. cum universa haec detestanda fecerit, morte morietur, sanguis eius in ipso erit."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -284,10 +411,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Quod si genuerit filium, qui videns omnia peccata patris sui quæ fecit, timuerit, et non fecerit simile eis:",
-        "Clem-Saints": "Quod si genuerit filium, qui videns omnia peccata patris sui quæ fecit, timuerit, et non fecerit simile eis:"
+        "Clem-Saints": "Quod si genuerit filium, qui videns omnia peccata patris sui quæ fecit, timuerit, et non fecerit simile eis:",
+        "VulgHetzenauer (1906)": "Quod si genuerit filium, qui videns omnia peccata patris sui, quæ fecit, timuerit, et non fecerit simile eis:",
+        "VulgConte (2009)": "Quod si genuerit filium, qui videns omnia peccata patris sui, quæ fecit, timuerit, et non fecerit simile eis:",
+        "VulgSistina (1590)": "Quod si genuerit filium, qui videns omnia peccata patris sui, quae fecit, timuerit, et non fecerit simile eis:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -303,10 +438,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "super montes non comederit, et oculos suos non levaverit ad idola domus Israël, et uxorem proximi sui non violaverit:",
-        "Clem-Saints": "super montes non comederit, et oculos suos non levaverit ad idola domus Israël, et uxorem proximi sui non violaverit:"
+        "Clem-Saints": "super montes non comederit, et oculos suos non levaverit ad idola domus Israël, et uxorem proximi sui non violaverit:",
+        "VulgHetzenauer (1906)": "super montes non comederit, et oculos suos non levaverit ad idola domus Israel, et uxorem proximi sui non violaverit:",
+        "VulgConte (2009)": "super montes non comederit, et oculos suos non levaverit ad idola domus Israel, et uxorem proximi sui non violaverit:",
+        "VulgSistina (1590)": "super montes non comederit, et oculos suos non levaverit ad idola domus Israel, et uxorem proximi sui non violaverit:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -322,10 +465,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et virum non contristaverit, pignus non retinuerit, et rapinam non rapuerit: panem suum esurienti dederit, et nudum operuerit vestimento:",
-        "Clem-Saints": "et virum non contristaverit, pignus non retinuerit, et rapinam non rapuerit: panem suum esurienti dederit, et nudum operuerit vestimento:"
+        "Clem-Saints": "et virum non contristaverit, pignus non retinuerit, et rapinam non rapuerit: panem suum esurienti dederit, et nudum operuerit vestimento:",
+        "VulgHetzenauer (1906)": "et virum non contristaverit, pignus non retinuerit, et rapinam non rapuerit, panem suum esurienti dederit, et nudum operuerit vestimento:",
+        "VulgConte (2009)": "et virum non contristaverit, pignus non retinuerit, et rapinam non rapuerit, panem suum esurienti dederit, et nudum operuerit vestimento:",
+        "VulgSistina (1590)": "et virum non contristaverit, pignus non retinuerit, et rapinam non rapuerit, panem suum esurienti dederit, et nudum operuerit vestimento:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -341,10 +492,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "a pauperis injuria averterit manum suam, usuram et superabundantiam non acceperit, judicia mea fecerit, in præceptis meis ambulaverit: hic non morietur in iniquitate patris sui, sed vita vivet.",
-        "Clem-Saints": "a pauperis injuria averterit manum suam, usuram et superabundantiam non acceperit, judicia mea fecerit, in præceptis meis ambulaverit: hic non morietur in iniquitate patris sui, sed vita vivet."
+        "Clem-Saints": "a pauperis injuria averterit manum suam, usuram et superabundantiam non acceperit, judicia mea fecerit, in præceptis meis ambulaverit: hic non morietur in iniquitate patris sui, sed vita vivet.",
+        "VulgHetzenauer (1906)": "a pauperis iniuria averterit manum suam, usuram et superabundantiam non acceperit, iudicia mea fecerit, in præceptis meis ambulaverit: hic non morietur in iniquitate patris sui, sed vita vivet.",
+        "VulgConte (2009)": "a pauperis iniuria averterit manum suam, usuram et superabundantiam non acceperit, iudicia mea fecerit, in præceptis meis ambulaverit: hic non morietur in iniquitate patris sui, sed vita vivet.",
+        "VulgSistina (1590)": "a pauperis iniuria averterit manum suam, usuram et superabundantiam non acceperit, iudicia mea fecerit, in praeceptis meis ambulaverit: hic non morietur in iniquitate patris sui, sed vita vivet."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -360,10 +519,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Pater ejus, quia calumniatus est, et vim fecit fratri, et malum operatus est in medio populi sui, ecce mortuus est in iniquitate sua.",
-        "Clem-Saints": "Pater ejus, quia calumniatus est, et vim fecit fratri, et malum operatus est in medio populi sui, ecce mortuus est in iniquitate sua."
+        "Clem-Saints": "Pater ejus, quia calumniatus est, et vim fecit fratri, et malum operatus est in medio populi sui, ecce mortuus est in iniquitate sua.",
+        "VulgHetzenauer (1906)": "Pater eius quia calumniatus est, et vim fecit fratri, et malum operatus est in medio populi sui, ecce mortuus est in iniquitate sua.",
+        "VulgConte (2009)": "Pater eius quia calumniatus est, et vim fecit fratri, et malum operatus est in medio populi sui, ecce mortuus est in iniquitate sua.",
+        "VulgSistina (1590)": "Pater eius quia calumniatus est, et vim fecit fratri, et malum operatus est in medio populi sui, ecce mortuus est in iniquitate sua."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -379,12 +546,32 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et dicitis: Quare non portavit filius iniquitatem patris? Videlicet quia filius judicium et justitiam operatus est, omnia præcepta mea custodivit, et fecit illa, vivet vita.",
-        "Clem-Saints": "Et dicitis: Quare non portavit filius iniquitatem patris? Videlicet quia filius judicium et justitiam operatus est, omnia præcepta mea custodivit, et fecit illa, vivet vita."
+        "Clem-Saints": "Et dicitis: Quare non portavit filius iniquitatem patris? Videlicet quia filius judicium et justitiam operatus est, omnia præcepta mea custodivit, et fecit illa, vivet vita.",
+        "VulgHetzenauer (1906)": "Et dicitis: Quare non portavit filius iniquitatem patris? Videlicet, quia filius iudicium, et iustitiam operatus est, omnia præcepta mea custodivit, et fecit illa, vivet vita.",
+        "VulgConte (2009)": "Et dicitis: Quare non portavit filius iniquitatem patris? Videlicet, quia filius iudicium, et iustitiam operatus est, omnia præcepta mea custodivit, et fecit illa, vivet vita.",
+        "VulgSistina (1590)": "Et dicitis: Quare non portabit filius iniquitatem patris? Videlicet, quia filius iudicium, et iustitiam operatus est, omnia praecepta mea custodivit, et fecit illa, vivet vita."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "portavit / portabit"
+          ],
+          "witnesses": [
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: b/u interchange (betacism); the Clementine spelling is printed — check the tense where it differs (delebit / delevit)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -398,10 +585,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Anima quæ peccaverit, ipsa morietur: filius non portabit iniquitatem patris, et pater non portabit iniquitatem filii: justitia justi super eum erit, et impietas impii erit super eum.",
-        "Clem-Saints": "Anima quæ peccaverit, ipsa morietur: filius non portabit iniquitatem patris, et pater non portabit iniquitatem filii: justitia justi super eum erit, et impietas impii erit super eum."
+        "Clem-Saints": "Anima quæ peccaverit, ipsa morietur: filius non portabit iniquitatem patris, et pater non portabit iniquitatem filii: justitia justi super eum erit, et impietas impii erit super eum.",
+        "VulgHetzenauer (1906)": "Anima quæ peccaverit, ipsa morietur: filius non portabit iniquitatem patris, et pater non portabit iniquitatem filii: iustitia iusti super eum erit, et impietas impii erit super eum.",
+        "VulgConte (2009)": "Anima quæ peccaverit, ipsa morietur: filius non portabit iniquitatem patris, et pater non portabit iniquitatem filii: iustitia iusti super eum erit, et impietas impii erit super eum.",
+        "VulgSistina (1590)": "Anima quae peccaverit, ipsa morietur: filius non portabit iniquitatem patris, et pater non portabit iniquitatem filii: iustitia iusti super eum erit, et impietas impii erit super eum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -417,10 +612,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Si autem impius egerit pœnitentiam ab omnibus peccatis suis quæ operatus est, et custodierit omnia præcepta mea, et fecerit judicium et justitiam, vita vivet, et non morietur.",
-        "Clem-Saints": "Si autem impius egerit pœnitentiam ab omnibus peccatis suis quæ operatus est, et custodierit omnia præcepta mea, et fecerit judicium et justitiam, vita vivet, et non morietur."
+        "Clem-Saints": "Si autem impius egerit pœnitentiam ab omnibus peccatis suis quæ operatus est, et custodierit omnia præcepta mea, et fecerit judicium et justitiam, vita vivet, et non morietur.",
+        "VulgHetzenauer (1906)": "Si autem impius egerit pœnitentiam ab omnibus peccatis suis, quæ operatus est, et custodierit omnia præcepta mea, et fecerit iudicium, et iustitiam: vita vivet, et non morietur.",
+        "VulgConte (2009)": "Si autem impius egerit pœnitentiam ab omnibus peccatis suis, quæ operatus est, et custodierit omnia præcepta mea, et fecerit iudicium, et iustitiam: vita vivet, et non morietur.",
+        "VulgSistina (1590)": "Si autem impius egerit poenitentiam ab omnibus peccatis suis, quae operatus est, et custodierit omnia praecepta mea, et fecerit iudicium, et iustitiam: vita vivet, et non morietur."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -436,10 +639,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Omnium iniquitatum ejus quas operatus est, non recordabor: in justitia sua quam operatus est, vivet.",
-        "Clem-Saints": "Omnium iniquitatum ejus quas operatus est, non recordabor: in justitia sua quam operatus est, vivet."
+        "Clem-Saints": "Omnium iniquitatum ejus quas operatus est, non recordabor: in justitia sua quam operatus est, vivet.",
+        "VulgHetzenauer (1906)": "Omnium iniquitatum eius, quas operatus est, non recordabor: in iustitia sua, quam operatus est, vivet.",
+        "VulgConte (2009)": "Omnium iniquitatum eius, quas operatus est, non recordabor: in iustitia sua, quam operatus est, vivet.",
+        "VulgSistina (1590)": "Omnium iniquitatum eius, quas operatus est, non recordabor: in iustitia sua, quam operatus est, vivet."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -455,10 +666,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Numquid voluntatis meæ est mors impii, dicit Dominus Deus, et non ut convertatur a viis suis, et vivat?",
-        "Clem-Saints": "Numquid voluntatis meæ est mors impii, dicit Dominus Deus, et non ut convertatur a viis suis, et vivat?"
+        "Clem-Saints": "Numquid voluntatis meæ est mors impii, dicit Dominus Deus, et non ut convertatur a viis suis, et vivat?",
+        "VulgHetzenauer (1906)": "Numquid voluntatis meæ est mors impii, dicit Dominus Deus, et non ut convertatur a viis suis, et vivat?",
+        "VulgConte (2009)": "Numquid voluntatis meæ est mors impii, dicit Dominus Deus, et non ut convertatur a viis suis, et vivat?",
+        "VulgSistina (1590)": "Numquid voluntatis meae est mors impii, dicit Dominus Deus, et non ut convertatur a viis suis, et vivat?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -474,10 +693,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Si autem averterit se justus a justitia sua, et fecerit iniquitatem secundum omnes abominationes quas operari solet impius, numquid vivet? Omnes justitiæ ejus quas fecerat, non recordabuntur: in prævaricatione qua prævaricatus est, et in peccato suo quod peccavit, in ipsis morietur.",
-        "Clem-Saints": "Si autem averterit se justus a justitia sua, et fecerit iniquitatem secundum omnes abominationes quas operari solet impius, numquid vivet? Omnes justitiæ ejus quas fecerat, non recordabuntur: in prævaricatione qua prævaricatus est, et in peccato suo quod peccavit, in ipsis morietur."
+        "Clem-Saints": "Si autem averterit se justus a justitia sua, et fecerit iniquitatem secundum omnes abominationes quas operari solet impius, numquid vivet? Omnes justitiæ ejus quas fecerat, non recordabuntur: in prævaricatione qua prævaricatus est, et in peccato suo quod peccavit, in ipsis morietur.",
+        "VulgHetzenauer (1906)": "Si autem averterit se iustus a iustitia sua, et fecerit iniquitatem secundum omnes abominationes, quas operari solet impius, numquid vivet? omnes iustitiæ eius, quas fecerat, non recordabuntur: in prævaricatione, qua prævaricatus est, et in peccato suo, quod peccavit, in ipsis morietur.",
+        "VulgConte (2009)": "Si autem averterit se iustus a iustitia sua, et fecerit iniquitatem secundum omnes abominationes, quas operari solet impius, numquid vivet? Omnes iustitiæ eius, quas fecerat, non recordabuntur: in prævaricatione, qua prævaricatus est, et in peccato suo, quod peccavit, in ipsis morietur.",
+        "VulgSistina (1590)": "Si autem averterit se iustus a iustitia sua, et fecerit iniquitatem secundum omnes abominationes, quas operari solet impius, numquid vivet? omnes iustitiae eius, quas fecerat, non recordabuntur: in praevaricatione, qua praevaricatus est, et in peccato suo, quod peccavit, in ipsis morietur."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -493,10 +720,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et dixistis: Non est æqua via Domini! Audite ergo, domus Israël: numquid via mea non est æqua, et non magis viæ vestræ pravæ sunt?",
-        "Clem-Saints": "Et dixistis: Non est æqua via Domini! Audite ergo, domus Israël: numquid via mea non est æqua, et non magis viæ vestræ pravæ sunt?"
+        "Clem-Saints": "Et dixistis: Non est æqua via Domini! Audite ergo, domus Israël: numquid via mea non est æqua, et non magis viæ vestræ pravæ sunt?",
+        "VulgHetzenauer (1906)": "Et dixistis: Non est æqua via Domini. Audite ergo domus Israel: Numquid via mea non est æqua, et non magis viæ vestræ pravæ sunt?",
+        "VulgConte (2009)": "Et dixistis: Non est æqua via Domini. Audite ergo domus Israel: Numquid via mea non est æqua, et non magis viæ vestræ pravæ sunt?",
+        "VulgSistina (1590)": "Et dixistis: Non est aequa via Domini. Audite ergo domus Israel: Numquid via mea non est aequa, et non magis viae vestrae pravae sunt?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -512,10 +747,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Cum enim averterit se justus a justitia sua, et fecerit iniquitatem, morietur in eis: in injustitia quam operatus est morietur.",
-        "Clem-Saints": "Cum enim averterit se justus a justitia sua, et fecerit iniquitatem, morietur in eis: in injustitia quam operatus est morietur."
+        "Clem-Saints": "Cum enim averterit se justus a justitia sua, et fecerit iniquitatem, morietur in eis: in injustitia quam operatus est morietur.",
+        "VulgHetzenauer (1906)": "Cum enim averterit se iustus a iustitia sua, et fecerit iniquitatem, morietur in eis: in iniustitia, quam operatus est, morietur.",
+        "VulgConte (2009)": "Cum enim averterit se iustus a iustitia sua, et fecerit iniquitatem, morietur in eis: in iniustitia, quam operatus est, morietur.",
+        "VulgSistina (1590)": "Cum enim averterit se iustus a iustitia sua, et fecerit iniquitatem, morietur in eis: in iniustitia, quam operatus est, morietur."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -531,10 +774,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et cum averterit se impius ab impietate sua quam operatus est, et fecerit judicium et justitiam, ipse animam suam vivificabit:",
-        "Clem-Saints": "Et cum averterit se impius ab impietate sua quam operatus est, et fecerit judicium et justitiam, ipse animam suam vivificabit:"
+        "Clem-Saints": "Et cum averterit se impius ab impietate sua quam operatus est, et fecerit judicium et justitiam, ipse animam suam vivificabit:",
+        "VulgHetzenauer (1906)": "Et cum averterit se impius ab impietate sua, quam operatus est, et fecerit iudicium, et iustitiam: ipse animam suam vivificabit.",
+        "VulgConte (2009)": "Et cum averterit se impius ab impietate sua, quam operatus est, et fecerit iudicium, et iustitiam: ipse animam suam vivificabit.",
+        "VulgSistina (1590)": "Et cum averterit se impius ab impietate sua, quam operatus est, et fecerit iudicium, et iustitiam: ipse animam suam vivificabit."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -550,10 +801,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "considerans enim, et avertens se ab omnibus iniquitatibus suis quas operatus est, vita vivet, et non morietur.",
-        "Clem-Saints": "considerans enim, et avertens se ab omnibus iniquitatibus suis quas operatus est, vita vivet, et non morietur."
+        "Clem-Saints": "considerans enim, et avertens se ab omnibus iniquitatibus suis quas operatus est, vita vivet, et non morietur.",
+        "VulgHetzenauer (1906)": "Considerans enim, et avertens se ab omnibus iniquitatibus suis, quas operatus est, vita vivet, et non morietur.",
+        "VulgConte (2009)": "Considerans enim, et avertens se ab omnibus iniquitatibus suis, quas operatus est, vita vivet, et non morietur.",
+        "VulgSistina (1590)": "Considerans enim, et avertens se ab omnibus iniquitatibus suis, quas operatus est, vita vivet, et non morietur."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -569,10 +828,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et dicunt filii Israël: Non est æqua via Domini! Numquid viæ meæ non sunt æquæ, domus Israël, et non magis viæ vestræ pravæ?",
-        "Clem-Saints": "Et dicunt filii Israël: Non est æqua via Domini! Numquid viæ meæ non sunt æquæ, domus Israël, et non magis viæ vestræ pravæ?"
+        "Clem-Saints": "Et dicunt filii Israël: Non est æqua via Domini! Numquid viæ meæ non sunt æquæ, domus Israël, et non magis viæ vestræ pravæ?",
+        "VulgHetzenauer (1906)": "Et dicunt filii Israel: Non est æqua via Domini. Numquid viæ meæ non sunt æquæ, domus Israel, et non magis viæ vestræ pravæ?",
+        "VulgConte (2009)": "Et dicunt filii Israel: Non est æqua via Domini. Numquid viæ meæ non sunt æquæ, domus Israel, et non magis viæ vestræ pravæ?",
+        "VulgSistina (1590)": "Et dicunt filii Israel: Non est aequa via Domini. Numquid viae meae non sunt aequae, domus Israel, et non magis viae vestrae pravae?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -588,10 +855,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Idcirco unumquemque juxta vias suas judicabo, domus Israël, ait Dominus Deus. Convertimini, et agite pœnitentiam ab omnibus iniquitatibus vestris, et non erit vobis in ruinam iniquitas.",
-        "Clem-Saints": "Idcirco unumquemque juxta vias suas judicabo, domus Israël, ait Dominus Deus. Convertimini, et agite pœnitentiam ab omnibus iniquitatibus vestris, et non erit vobis in ruinam iniquitas."
+        "Clem-Saints": "Idcirco unumquemque juxta vias suas judicabo, domus Israël, ait Dominus Deus. Convertimini, et agite pœnitentiam ab omnibus iniquitatibus vestris, et non erit vobis in ruinam iniquitas.",
+        "VulgHetzenauer (1906)": "Idcirco unumquemque iuxta vias suas iudicabo domus Israel, ait Dominus Deus. Convertimini, et agite pœnitentiam ab omnibus iniquitatibus vestris: et non erit vobis in ruinam iniquitas.",
+        "VulgConte (2009)": "Idcirco unumquemque iuxta vias suas iudicabo domus Israel, ait Dominus Deus. Convertimini, et agite pœnitentiam ab omnibus iniquitatibus vestris: et non erit vobis in ruinam iniquitas.",
+        "VulgSistina (1590)": "Idcirco unumquemque iuxta vias suas iudicabo domus Israel, ait Dominus Deus. Convertimini, et agite poenitentiam ab omnibus iniquitatibus vestris: et non erit vobis in ruinam iniquitas."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -607,10 +882,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Projicite a vobis omnes prævaricationes vestras in quibus prævaricati estis, et facite vobis cor novum, et spiritum novum: et quare moriemini, domus Israël?",
-        "Clem-Saints": "Projicite a vobis omnes prævaricationes vestras in quibus prævaricati estis, et facite vobis cor novum, et spiritum novum: et quare moriemini, domus Israël?"
+        "Clem-Saints": "Projicite a vobis omnes prævaricationes vestras in quibus prævaricati estis, et facite vobis cor novum, et spiritum novum: et quare moriemini, domus Israël?",
+        "VulgHetzenauer (1906)": "Proiicite a vobis omnes prævaricationes vestras, in quibus prævaricati estis, et facite vobis cor novum, et spiritum novum: et quare moriemini domus Israel?",
+        "VulgConte (2009)": "Proiicite a vobis omnes prævaricationes vestras, in quibus prævaricati estis, et facite vobis cor novum, et spiritum novum: et quare moriemini domus Israel?",
+        "VulgSistina (1590)": "Proiicite a vobis omnes praevaricationes vestras, in quibus praevaricati estis, et facite vobis cor novum, et spiritum novum: et quare moriemini domus Israel?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -626,10 +909,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Quia nolo mortem morientis, dicit Dominus Deus: revertimini, et vivite.",
-        "Clem-Saints": "Quia nolo mortem morientis, dicit Dominus Deus: revertimini, et vivite."
+        "Clem-Saints": "Quia nolo mortem morientis, dicit Dominus Deus: revertimini, et vivite.",
+        "VulgHetzenauer (1906)": "Quia nolo mortem morientis, dicit Dominus Deus, revertimini, et vivite.",
+        "VulgConte (2009)": "Quia nolo mortem morientis, dicit Dominus Deus, revertimini, et vivite.",
+        "VulgSistina (1590)": "Quia nolo mortem morientis, dicit Dominus Deus, revertimini, et vivite."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",

@@ -1,6 +1,6 @@
 # Numbers 07 — Saints Latin Critical Text
 
-**Division:** `01_Law` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T15:10:11Z`
+**Division:** `01_Law` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:16:21Z`
 
 **Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
@@ -13,8 +13,22 @@
 ### Admitted Collation Witnesses (Open-Source Tiers 1–4)
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
-| **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Vulgate |
+| **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
+
+### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
+
+| Siglum | Witness Title | Tier | License | Text-Type |
+| :--- | :--- | :---: | :--- | :--- |
+| **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
+| **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
+| **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
+
+### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
+| Source | Status | Reason Excluded from Open Critical Text |
+| :--- | :---: | :--- |
+| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
 
 ---
 
@@ -114,7 +128,24 @@
 
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
-*No substantive or orthographic variants detected across admitted witnesses in this chapter.*
+### Numbers 7:2
+- **Apparatus:** `præfectique` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **praefecti** VulgSistina (1590)
+
+### Numbers 7:7
+- *Disregarded Surface Variant:* kept `(adopted text)` over `quatuor / quattuor`, `quatuor / quattuor`, `quatuor / quattuor` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Numbers 7:8
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Quatuor / Quattuor`, `Quatuor / quattuor`, `Quatuor / quattuor` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Numbers 7:25
+- **Apparatus:** `simila` Clem-Saints Clem1598-USFX **]** **similia** VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590)
+
+### Numbers 7:84
+- **Apparatus:** `dedicatione` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **dedicationem** VulgSistina (1590)
+
+### Numbers 7:88
+- **Apparatus:** `dedicatione` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **dedicationem** VulgSistina (1590)
+- *Disregarded Surface Variant:* kept `(adopted text)` over `quatuor, / quattuor,`, `quatuor, / quattuor,`, `quatuor, / quattuor,` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -124,532 +155,799 @@
 - **Critical Text:** Factum est autem in die qua complevit Moyses tabernaculum, et erexit illud, unxitque et sanctificavit cum omnibus vasis suis, altare similiter et omnia vasa ejus:
   - `Clem1598-USFX`: Factum est autem in die qua complevit Moyses tabernaculum, et erexit illud, unxitque et sanctificavit cum omnibus vasis suis, altare similiter et omnia vasa ejus:
   - `Clem-Saints`: Factum est autem in die qua complevit Moyses tabernaculum, et erexit illud, unxitque et sanctificavit cum omnibus vasis suis, altare similiter et omnia vasa ejus:
+  - `VulgHetzenauer (1906)`: Factum est autem in die qua complevit Moyses tabernaculum, et erexit illud: unxitque et sanctificavit cum omnibus vasis suis, altare similiter et omnia vasa eius.
+  - `VulgConte (2009)`: Factum est autem in die qua complevit Moyses tabernaculum, et erexit illud: unxitque et sanctificavit cum omnibus vasis suis, altare similiter et omnia vasa eius:
+  - `VulgSistina (1590)`: Factum est autem in die qua complevit Moyses tabernaculum, et erexit illud: unxitque et sanctificavit cum omnibus vasis suis, altare similiter et omnia vasa eius.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** obtulerunt principes Israël et capita familiarum, qui erant per singulas tribus, præfectique eorum, qui numerati fuerant,
   - `Clem1598-USFX`: obtulerunt principes Israël et capita familiarum, qui erant per singulas tribus, præfectique eorum, qui numerati fuerant,
   - `Clem-Saints`: obtulerunt principes Israël et capita familiarum, qui erant per singulas tribus, præfectique eorum, qui numerati fuerant,
+  - `VulgHetzenauer (1906)`: Obtulerunt principes Israel et capita familiarum, qui erant per singulas tribus, præfectique eorum, qui numerati fuerant,
+  - `VulgConte (2009)`: obtulerunt principes Israel et capita familiarum, qui erant per singulas tribus, præfectique eorum, qui numerati fuerant,
+  - `VulgSistina (1590)`: Obtulerunt principes Israel et capita familiarum, qui erant per singulas tribus, praefecti eorum, qui numerati fuerant,
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** munera coram Domino sex plaustra tecta cum duodecim bobus. Unum plaustrum obtulere duo duces, et unum bovem singuli, obtuleruntque ea in conspectu tabernaculi.
   - `Clem1598-USFX`: munera coram Domino sex plaustra tecta cum duodecim bobus. Unum plaustrum obtulere duo duces, et unum bovem singuli, obtuleruntque ea in conspectu tabernaculi.
   - `Clem-Saints`: munera coram Domino sex plaustra tecta cum duodecim bobus. Unum plaustrum obtulere duo duces, et unum bovem singuli, obtuleruntque ea in conspectu tabernaculi.
+  - `VulgHetzenauer (1906)`: munera coram Domino sex plaustra tecta cum duodecim bobus. Unum plaustrum obtulere duo duces, et unum bovem singuli, obtuleruntque ea in conspectu tabernaculi.
+  - `VulgConte (2009)`: munera coram Domino sex plaustra tecta cum duodecim bobus. Unum plaustrum obtulere duo duces, et unum bovem singuli, obtuleruntque ea in conspectu tabernaculi.
+  - `VulgSistina (1590)`: munera coram Domino sex plaustra tecta cum duodecim bobus. Unum plaustrum obtulere duo duces, et unum bovem singuli, obtuleruntque ea in conspectu tabernaculi.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ait autem Dominus ad Moysen:
   - `Clem1598-USFX`: Ait autem Dominus ad Moysen:
   - `Clem-Saints`: Ait autem Dominus ad Moysen:
+  - `VulgHetzenauer (1906)`: Ait autem Dominus ad Moysen:
+  - `VulgConte (2009)`: Ait autem Dominus ad Moysen:
+  - `VulgSistina (1590)`: Ait autem Dominus ad Moysen:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Suscipe ab eis ut serviant in ministerio tabernaculi, et trades ea Levitis juxta ordinem ministerii sui.
   - `Clem1598-USFX`: Suscipe ab eis ut serviant in ministerio tabernaculi, et trades ea Levitis juxta ordinem ministerii sui.
   - `Clem-Saints`: Suscipe ab eis ut serviant in ministerio tabernaculi, et trades ea Levitis juxta ordinem ministerii sui.
+  - `VulgHetzenauer (1906)`: Suscipe ab eis ut serviant in ministerio tabernaculi, et trades ea Levitis iuxta ordinem ministerii sui.
+  - `VulgConte (2009)`: Suscipe ab eis ut serviant in ministerio tabernaculi, et trades ea Levitis iuxta ordinem ministerii sui.
+  - `VulgSistina (1590)`: Suscipe ab eis ut serviant in ministerio tabernaculi, et trades ea Levitis iuxta ordinem ministerii sui.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Itaque cum suscepisset Moyses plaustra et boves, tradidit eos Levitis.
   - `Clem1598-USFX`: Itaque cum suscepisset Moyses plaustra et boves, tradidit eos Levitis.
   - `Clem-Saints`: Itaque cum suscepisset Moyses plaustra et boves, tradidit eos Levitis.
+  - `VulgHetzenauer (1906)`: Itaque cum suscepisset Moyses plaustra et boves, tradidit eos Levitis.
+  - `VulgConte (2009)`: Itaque cum suscepisset Moyses plaustra et boves, tradidit eos Levitis.
+  - `VulgSistina (1590)`: Itaque cum suscepisset Moyses plaustra et boves, tradidit eos Levitis.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Duo plaustra et quatuor boves dedit filiis Gerson, juxta id quod habebant necessarium.
   - `Clem1598-USFX`: Duo plaustra et quatuor boves dedit filiis Gerson, juxta id quod habebant necessarium.
   - `Clem-Saints`: Duo plaustra et quatuor boves dedit filiis Gerson, juxta id quod habebant necessarium.
+  - `VulgHetzenauer (1906)`: Duo plaustra et quattuor boves dedit filiis Gerson, iuxta id quod habebant necessarium.
+  - `VulgConte (2009)`: Duo plaustra et quattuor boves dedit filiis Gerson, iuxta id quod habebant necessarium.
+  - `VulgSistina (1590)`: Duo plaustra et quattuor boves dedit filiis Gerson, iuxta id quod habebant necessarium.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quatuor alia plaustra et octo boves dedit filiis Merari secundum officia et cultum suum, sub manu Ithamar filii Aaron sacerdotis.
   - `Clem1598-USFX`: Quatuor alia plaustra et octo boves dedit filiis Merari secundum officia et cultum suum, sub manu Ithamar filii Aaron sacerdotis.
   - `Clem-Saints`: Quatuor alia plaustra et octo boves dedit filiis Merari secundum officia et cultum suum, sub manu Ithamar filii Aaron sacerdotis.
+  - `VulgHetzenauer (1906)`: quattuor alia plaustra, et octo boves dedit filiis Merari secundum officia et cultum suum, sub manu Ithamar filii Aaron sacerdotis.
+  - `VulgConte (2009)`: Quattuor alia plaustra, et octo boves dedit filiis Merari secundum officia et cultum suum, sub manu Ithamar filii Aaron sacerdotis.
+  - `VulgSistina (1590)`: quattuor alia plaustra, et octo boves dedit filiis Merari secundum officia et cultum suum, sub manu Ithamar filii Aaron sacerdotis.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Filiis autem Caath non dedit plaustra et boves: quia in sanctuario serviunt, et onera propriis portant humeris.
   - `Clem1598-USFX`: Filiis autem Caath non dedit plaustra et boves: quia in sanctuario serviunt, et onera propriis portant humeris.
   - `Clem-Saints`: Filiis autem Caath non dedit plaustra et boves: quia in sanctuario serviunt, et onera propriis portant humeris.
+  - `VulgHetzenauer (1906)`: filiis autem Caath non dedit plaustra et boves: quia in Sanctuario serviunt, et onera propriis portant humeris.
+  - `VulgConte (2009)`: Filiis autem Caath non dedit plaustra et boves: quia in Sanctuario serviunt, et onera propriis portant humeris.
+  - `VulgSistina (1590)`: filiis autem Caath non dedit plaustra et boves: quia in Sanctuario serviunt, et onera propriis portant humeris.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Igitur obtulerunt duces in dedicationem altaris, die qua unctum est, oblationem suam ante altare.
   - `Clem1598-USFX`: Igitur obtulerunt duces in dedicationem altaris, die qua unctum est, oblationem suam ante altare.
   - `Clem-Saints`: Igitur obtulerunt duces in dedicationem altaris, die qua unctum est, oblationem suam ante altare.
+  - `VulgHetzenauer (1906)`: Igitur obtulerunt duces in dedicationem altaris, die qua unctum est, oblationem suam ante altare.
+  - `VulgConte (2009)`: Igitur obtulerunt duces in dedicationem altaris, die qua unctum est, oblationem suam ante altare.
+  - `VulgSistina (1590)`: Igitur obtulerunt duces in dedicationem altaris, die qua unctum est, oblationem suam ante altare.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dixitque Dominus ad Moysen: Singuli duces per singulos dies offerant munera in dedicationem altaris.
   - `Clem1598-USFX`: Dixitque Dominus ad Moysen: Singuli duces per singulos dies offerant munera in dedicationem altaris.
   - `Clem-Saints`: Dixitque Dominus ad Moysen: Singuli duces per singulos dies offerant munera in dedicationem altaris.
+  - `VulgHetzenauer (1906)`: Dixitque Dominus ad Moysen: Singuli duces per singulos dies offerant munera in dedicationem altaris.
+  - `VulgConte (2009)`: Dixitque Dominus ad Moysen: Singuli duces per singulos dies offerant munera in dedicationem altaris.
+  - `VulgSistina (1590)`: Dixitque Dominus ad Moysen: Singuli duces per singulos dies offerant munera in dedicationem altaris.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Primo die obtulit oblationem suam Nahasson filius Aminadab de tribu Juda:
   - `Clem1598-USFX`: Primo die obtulit oblationem suam Nahasson filius Aminadab de tribu Juda:
   - `Clem-Saints`: Primo die obtulit oblationem suam Nahasson filius Aminadab de tribu Juda:
+  - `VulgHetzenauer (1906)`: Primo die obtulit oblationem suam Nahasson filius Aminadab de tribu Iuda:
+  - `VulgConte (2009)`: Primo die obtulit oblationem suam Nahasson filius Aminadab de tribu Iuda:
+  - `VulgSistina (1590)`: Primo die obtulit oblationem suam Nahasson filius Aminadab de tribu Iuda:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** fueruntque in ea acetabulum argenteum pondo centum triginta siclorum, phiala argentea habens septuaginta siclos, juxta pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificium:
   - `Clem1598-USFX`: fueruntque in ea acetabulum argenteum pondo centum triginta siclorum, phiala argentea habens septuaginta siclos, juxta pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificium:
   - `Clem-Saints`: fueruntque in ea acetabulum argenteum pondo centum triginta siclorum, phiala argentea habens septuaginta siclos, juxta pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificium:
+  - `VulgHetzenauer (1906)`: fueruntque in ea acetabulum argenteum pondo centum triginta siclorum, phiala argentea habens septuaginta siclos iuxta pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificium:
+  - `VulgConte (2009)`: fueruntque in ea acetabulum argenteum pondo centum triginta siclorum, phiala argentea habens septuaginta siclos iuxta pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificium:
+  - `VulgSistina (1590)`: fueruntque in ea acetabulum argenteum pondo centum triginta siclorum, phiala argentea habens septuaginta siclos iuxta pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificium:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** mortariolum ex decem siclis aureis plenum incenso:
   - `Clem1598-USFX`: mortariolum ex decem siclis aureis plenum incenso:
   - `Clem-Saints`: mortariolum ex decem siclis aureis plenum incenso:
+  - `VulgHetzenauer (1906)`: mortariolum ex decem siclis aureis plenum incenso:
+  - `VulgConte (2009)`: mortariolum ex decem siclis aureis plenum incenso:
+  - `VulgSistina (1590)`: mortariolum ex decem siclis aureis plenum incenso:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem1598-USFX`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem-Saints`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgHetzenauer (1906)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgConte (2009)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgSistina (1590)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** hircumque pro peccato:
   - `Clem1598-USFX`: hircumque pro peccato:
   - `Clem-Saints`: hircumque pro peccato:
+  - `VulgHetzenauer (1906)`: hircumque pro peccato:
+  - `VulgConte (2009)`: hircumque pro peccato:
+  - `VulgSistina (1590)`: hircumque pro peccato:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc est oblatio Nahasson filii Aminadab.
   - `Clem1598-USFX`: et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc est oblatio Nahasson filii Aminadab.
   - `Clem-Saints`: et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc est oblatio Nahasson filii Aminadab.
+  - `VulgHetzenauer (1906)`: et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. hæc est oblatio Nahasson filii Aminadab.
+  - `VulgConte (2009)`: et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc est oblatio Nahasson filii Aminadab.
+  - `VulgSistina (1590)`: et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. haec est oblatio Nahasson filii Aminadab.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Secundo die obtulit Nathanaël filius Suar, dux de tribu Issachar,
   - `Clem1598-USFX`: Secundo die obtulit Nathanaël filius Suar, dux de tribu Issachar,
   - `Clem-Saints`: Secundo die obtulit Nathanaël filius Suar, dux de tribu Issachar,
+  - `VulgHetzenauer (1906)`: Secundo die obtulit Nathanael filius Suar, dux de tribu Issachar,
+  - `VulgConte (2009)`: Secundo die obtulit Nathanael filius Suar, dux de tribu Issachar,
+  - `VulgSistina (1590)`: Secundo die obtulit Nathanael filius Suar, dux de tribu Issachar,
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, juxta pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificium:
   - `Clem1598-USFX`: acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, juxta pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificium:
   - `Clem-Saints`: acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, juxta pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificium:
+  - `VulgHetzenauer (1906)`: acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, iuxta pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificium:
+  - `VulgConte (2009)`: acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, iuxta pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificium:
+  - `VulgSistina (1590)`: acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, iuxta pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificium:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** mortariolum aureum habens decem siclos plenum incenso:
   - `Clem1598-USFX`: mortariolum aureum habens decem siclos plenum incenso:
   - `Clem-Saints`: mortariolum aureum habens decem siclos plenum incenso:
+  - `VulgHetzenauer (1906)`: mortariolum aureum habens decem siclos plenum incenso:
+  - `VulgConte (2009)`: mortariolum aureum habens decem siclos plenum incenso:
+  - `VulgSistina (1590)`: mortariolum aureum habens decem siclos plenum incenso:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem1598-USFX`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem-Saints`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgHetzenauer (1906)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgConte (2009)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgSistina (1590)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** hircumque pro peccato:
   - `Clem1598-USFX`: hircumque pro peccato:
   - `Clem-Saints`: hircumque pro peccato:
+  - `VulgHetzenauer (1906)`: hircumque pro peccato:
+  - `VulgConte (2009)`: hircumque pro peccato:
+  - `VulgSistina (1590)`: hircumque pro peccato:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Nathanaël filii Suar.
   - `Clem1598-USFX`: et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Nathanaël filii Suar.
   - `Clem-Saints`: et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Nathanaël filii Suar.
+  - `VulgHetzenauer (1906)`: et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. hæc fuit oblatio Nathanael filii Suar.
+  - `VulgConte (2009)`: et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Nathanael filii Suar.
+  - `VulgSistina (1590)`: et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. haec fuit oblatio Nathanael filii Suar.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 24 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tertio die princeps filiorum Zabulon, Eliab filius Helon,
   - `Clem1598-USFX`: Tertio die princeps filiorum Zabulon, Eliab filius Helon,
   - `Clem-Saints`: Tertio die princeps filiorum Zabulon, Eliab filius Helon,
+  - `VulgHetzenauer (1906)`: Tertio die princeps filiorum Zabulon Eliab filius Helon,
+  - `VulgConte (2009)`: Tertio die princeps filiorum Zabulon Eliab filius Helon,
+  - `VulgSistina (1590)`: Tertio die princeps filiorum Zabulon Eliab filius Helon,
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 25 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificium:
   - `Clem1598-USFX`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificium:
   - `Clem-Saints`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificium:
+  - `VulgHetzenauer (1906)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum similia conspersa oleo in sacrificium:
+  - `VulgConte (2009)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum similia conspersa oleo in sacrificium:
+  - `VulgSistina (1590)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum similia conspersa oleo in sacrificium:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 26 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem1598-USFX`: mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem-Saints`: mortariolum aureum appendens decem siclos, plenum incenso:
+  - `VulgHetzenauer (1906)`: mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgConte (2009)`: mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgSistina (1590)`: mortariolum aureum appendens decem siclos plenum incenso:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 27 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem1598-USFX`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem-Saints`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgHetzenauer (1906)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgConte (2009)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgSistina (1590)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 28 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** hircumque pro peccato:
   - `Clem1598-USFX`: hircumque pro peccato:
   - `Clem-Saints`: hircumque pro peccato:
+  - `VulgHetzenauer (1906)`: hircumque pro peccato:
+  - `VulgConte (2009)`: hircumque pro peccato:
+  - `VulgSistina (1590)`: hircumque pro peccato:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 29 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc est oblatio Eliab filii Helon.
   - `Clem1598-USFX`: et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc est oblatio Eliab filii Helon.
   - `Clem-Saints`: et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc est oblatio Eliab filii Helon.
+  - `VulgHetzenauer (1906)`: et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. hæc est oblatio Eliab filii Helon.
+  - `VulgConte (2009)`: et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc est oblatio Eliab filii Helon.
+  - `VulgSistina (1590)`: et in sacrificio pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. haec est oblatio Eliab filii Helon.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 30 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Die quarto princeps filiorum Ruben, Elisur filius Sedeur,
   - `Clem1598-USFX`: Die quarto princeps filiorum Ruben, Elisur filius Sedeur,
   - `Clem-Saints`: Die quarto princeps filiorum Ruben, Elisur filius Sedeur,
+  - `VulgHetzenauer (1906)`: Die quarto princeps filiorum Ruben, Elisur filius Sedeur,
+  - `VulgConte (2009)`: Die quarto princeps filiorum Ruben, Elisur filius Sedeur,
+  - `VulgSistina (1590)`: Die quarto princeps filiorum Ruben, Elisur filius Sedeur,
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 31 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem1598-USFX`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem-Saints`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgHetzenauer (1906)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgConte (2009)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgSistina (1590)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 32 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem1598-USFX`: mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem-Saints`: mortariolum aureum appendens decem siclos, plenum incenso:
+  - `VulgHetzenauer (1906)`: mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgConte (2009)`: mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgSistina (1590)`: mortariolum aureum appendens decem siclos plenum incenso:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 33 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem1598-USFX`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem-Saints`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgHetzenauer (1906)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgConte (2009)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgSistina (1590)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 34 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** hircumque pro peccato:
   - `Clem1598-USFX`: hircumque pro peccato:
   - `Clem-Saints`: hircumque pro peccato:
+  - `VulgHetzenauer (1906)`: hircumque pro peccato:
+  - `VulgConte (2009)`: hircumque pro peccato:
+  - `VulgSistina (1590)`: hircumque pro peccato:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 35 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Elisur filii Sedeur.
   - `Clem1598-USFX`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Elisur filii Sedeur.
   - `Clem-Saints`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Elisur filii Sedeur.
+  - `VulgHetzenauer (1906)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. hæc fuit oblatio Elisur filii Sedeur.
+  - `VulgConte (2009)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Elisur filii Sedeur.
+  - `VulgSistina (1590)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. haec fuit oblatio Elisur filii Sedeur.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 36 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Die quinto princeps filiorum Simeon, Salamiel filius Surisaddai,
   - `Clem1598-USFX`: Die quinto princeps filiorum Simeon, Salamiel filius Surisaddai,
   - `Clem-Saints`: Die quinto princeps filiorum Simeon, Salamiel filius Surisaddai,
+  - `VulgHetzenauer (1906)`: Die quinto princeps filiorum Simeon Salamiel filius Surisaddai
+  - `VulgConte (2009)`: Die quinto princeps filiorum Simeon Salamiel filius Surisaddai
+  - `VulgSistina (1590)`: Die quinto princeps filiorum Simeon Salamiel filius Surisaddai
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 37 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem1598-USFX`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem-Saints`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgHetzenauer (1906)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgConte (2009)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgSistina (1590)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 38 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem1598-USFX`: mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem-Saints`: mortariolum aureum appendens decem siclos, plenum incenso:
+  - `VulgHetzenauer (1906)`: mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgConte (2009)`: mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgSistina (1590)`: mortariolum aureum appendens decem siclos plenum incenso:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 39 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem1598-USFX`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem-Saints`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgHetzenauer (1906)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgConte (2009)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgSistina (1590)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 40 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** hircumque pro peccato:
   - `Clem1598-USFX`: hircumque pro peccato:
   - `Clem-Saints`: hircumque pro peccato:
+  - `VulgHetzenauer (1906)`: hircumque pro peccato:
+  - `VulgConte (2009)`: hircumque pro peccato:
+  - `VulgSistina (1590)`: hircumque pro peccato:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 41 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Salamiel filii Surisaddai.
   - `Clem1598-USFX`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Salamiel filii Surisaddai.
   - `Clem-Saints`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Salamiel filii Surisaddai.
+  - `VulgHetzenauer (1906)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. hæc fuit oblatio Salamiel filii Surisaddai.
+  - `VulgConte (2009)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Salamiel filii Surisaddai.
+  - `VulgSistina (1590)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. haec fuit oblatio Salamiel filii Surisaddai.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 42 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Die sexto princeps filiorum Gad, Eliasaph filius Duel,
   - `Clem1598-USFX`: Die sexto princeps filiorum Gad, Eliasaph filius Duel,
   - `Clem-Saints`: Die sexto princeps filiorum Gad, Eliasaph filius Duel,
+  - `VulgHetzenauer (1906)`: Die sexto princeps filiorum Gad, Eliasaph filius Duel
+  - `VulgConte (2009)`: Die sexto princeps filiorum Gad, Eliasaph filius Duel
+  - `VulgSistina (1590)`: Die sexto princeps filiorum Gad, Eliasaph filius Duel
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 43 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem1598-USFX`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem-Saints`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgHetzenauer (1906)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgConte (2009)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgSistina (1590)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 44 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem1598-USFX`: mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem-Saints`: mortariolum aureum appendens decem siclos, plenum incenso:
+  - `VulgHetzenauer (1906)`: mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgConte (2009)`: mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgSistina (1590)`: mortariolum aureum appendens decem siclos plenum incenso:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 45 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem1598-USFX`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem-Saints`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgHetzenauer (1906)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgConte (2009)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgSistina (1590)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 46 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** hircumque pro peccato:
   - `Clem1598-USFX`: hircumque pro peccato:
   - `Clem-Saints`: hircumque pro peccato:
+  - `VulgHetzenauer (1906)`: hircumque pro peccato:
+  - `VulgConte (2009)`: hircumque pro peccato:
+  - `VulgSistina (1590)`: hircumque pro peccato:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 47 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Eliasaph filii Duel.
   - `Clem1598-USFX`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Eliasaph filii Duel.
   - `Clem-Saints`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Eliasaph filii Duel.
+  - `VulgHetzenauer (1906)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. hæc fuit oblatio Eliasaph filii Duel.
+  - `VulgConte (2009)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Eliasaph filii Duel.
+  - `VulgSistina (1590)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. haec fuit oblatio Eliasaph filii Duel.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 48 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Die septimo princeps filiorum Ephraim, Elisama filius Ammiud,
   - `Clem1598-USFX`: Die septimo princeps filiorum Ephraim, Elisama filius Ammiud,
   - `Clem-Saints`: Die septimo princeps filiorum Ephraim, Elisama filius Ammiud,
+  - `VulgHetzenauer (1906)`: Die septimo princeps filiorum Ephraim, Elisama filius Ammiud
+  - `VulgConte (2009)`: Die septimo princeps filiorum Ephraim, Elisama filius Ammiud
+  - `VulgSistina (1590)`: Die septimo princeps filiorum Ephraim, Elisama filius Ammiud
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 49 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem1598-USFX`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem-Saints`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgHetzenauer (1906)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgConte (2009)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgSistina (1590)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 50 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem1598-USFX`: mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem-Saints`: mortariolum aureum appendens decem siclos, plenum incenso:
+  - `VulgHetzenauer (1906)`: mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgConte (2009)`: mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgSistina (1590)`: mortariolum aureum appendens decem siclos plenum incenso:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 51 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem1598-USFX`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem-Saints`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgHetzenauer (1906)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgConte (2009)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgSistina (1590)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 52 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** hircumque pro peccato:
   - `Clem1598-USFX`: hircumque pro peccato:
   - `Clem-Saints`: hircumque pro peccato:
+  - `VulgHetzenauer (1906)`: hircumque pro peccato:
+  - `VulgConte (2009)`: hircumque pro peccato:
+  - `VulgSistina (1590)`: hircumque pro peccato:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 53 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Elisama filii Ammiud.
   - `Clem1598-USFX`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Elisama filii Ammiud.
   - `Clem-Saints`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Elisama filii Ammiud.
+  - `VulgHetzenauer (1906)`: et in hostias pacificorum, boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. hæc fuit oblatio Elisama filii Ammiud.
+  - `VulgConte (2009)`: et in hostias pacificorum, boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Elisama filii Ammiud.
+  - `VulgSistina (1590)`: et in hostias pacificorum, boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. haec fuit oblatio Elisama filii Ammiud.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 54 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Die octavo, princeps filiorum Manasse, Gamaliel filius Phadassur,
   - `Clem1598-USFX`: Die octavo, princeps filiorum Manasse, Gamaliel filius Phadassur,
   - `Clem-Saints`: Die octavo, princeps filiorum Manasse, Gamaliel filius Phadassur,
+  - `VulgHetzenauer (1906)`: Die octavo, princeps filiorum Manasse, Gamaliel filius Phadassur,
+  - `VulgConte (2009)`: Die octavo, princeps filiorum Manasse, Gamaliel filius Phadassur,
+  - `VulgSistina (1590)`: Die octavo, princeps filiorum Manasse, Gamaliel filius Phadassur,
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 55 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem1598-USFX`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem-Saints`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgHetzenauer (1906)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgConte (2009)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgSistina (1590)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 56 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem1598-USFX`: mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem-Saints`: mortariolum aureum appendens decem siclos, plenum incenso:
+  - `VulgHetzenauer (1906)`: mortariolum aureum appendens decem siclos, plenum incenso:
+  - `VulgConte (2009)`: mortariolum aureum appendens decem siclos, plenum incenso:
+  - `VulgSistina (1590)`: mortariolum aureum appendens decem siclos, plenum incenso:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 57 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem1598-USFX`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem-Saints`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgHetzenauer (1906)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgConte (2009)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgSistina (1590)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 58 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** hircumque pro peccato:
   - `Clem1598-USFX`: hircumque pro peccato:
   - `Clem-Saints`: hircumque pro peccato:
+  - `VulgHetzenauer (1906)`: hircumque pro peccato:
+  - `VulgConte (2009)`: hircumque pro peccato:
+  - `VulgSistina (1590)`: hircumque pro peccato:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 59 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Gamaliel filii Phadassur.
   - `Clem1598-USFX`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Gamaliel filii Phadassur.
   - `Clem-Saints`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Gamaliel filii Phadassur.
+  - `VulgHetzenauer (1906)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. hæc fuit oblatio Gamaliel filii Phadassur.
+  - `VulgConte (2009)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Gamaliel filii Phadassur.
+  - `VulgSistina (1590)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. haec fuit oblatio Gamaliel filii Phadassur.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 60 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Die nono princeps filiorum Benjamin, Abidan filius Gedeonis,
   - `Clem1598-USFX`: Die nono princeps filiorum Benjamin, Abidan filius Gedeonis,
   - `Clem-Saints`: Die nono princeps filiorum Benjamin, Abidan filius Gedeonis,
+  - `VulgHetzenauer (1906)`: Die nono princeps filiorum Beniamin, Abidan filius Gedeonis,
+  - `VulgConte (2009)`: Die nono princeps filiorum Beniamin, Abidan filius Gedeonis,
+  - `VulgSistina (1590)`: Die nono princeps filiorum Beniamin, Abidan filius Gedeonis,
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 61 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem1598-USFX`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem-Saints`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgHetzenauer (1906)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgConte (2009)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgSistina (1590)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 62 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem1598-USFX`: et mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem-Saints`: et mortariolum aureum appendens decem siclos, plenum incenso:
+  - `VulgHetzenauer (1906)`: et mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgConte (2009)`: et mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgSistina (1590)`: et mortariolum aureum appendens decem siclos plenum incenso:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 63 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem1598-USFX`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem-Saints`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgHetzenauer (1906)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgConte (2009)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgSistina (1590)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 64 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** hircumque pro peccato:
   - `Clem1598-USFX`: hircumque pro peccato:
   - `Clem-Saints`: hircumque pro peccato:
+  - `VulgHetzenauer (1906)`: hircumque pro peccato:
+  - `VulgConte (2009)`: hircumque pro peccato:
+  - `VulgSistina (1590)`: hircumque pro peccato:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 65 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Abidan filii Gedeonis.
   - `Clem1598-USFX`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Abidan filii Gedeonis.
   - `Clem-Saints`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Abidan filii Gedeonis.
+  - `VulgHetzenauer (1906)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. hæc fuit oblatio Abidan filii Gedeonis.
+  - `VulgConte (2009)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Abidan filii Gedeonis.
+  - `VulgSistina (1590)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. haec fuit oblatio Abidan filii Gedeonis.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 66 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Die decimo princeps filiorum Dan, Ahiezer filius Ammisaddai,
   - `Clem1598-USFX`: Die decimo princeps filiorum Dan, Ahiezer filius Ammisaddai,
   - `Clem-Saints`: Die decimo princeps filiorum Dan, Ahiezer filius Ammisaddai,
+  - `VulgHetzenauer (1906)`: Die decimo princeps filiorum Dan, Ahiezer filius Ammisaddai
+  - `VulgConte (2009)`: Die decimo princeps filiorum Dan, Ahiezer filius Ammisaddai
+  - `VulgSistina (1590)`: Die decimo princeps filiorum Dan, Ahiezer filius Ammisaddai
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 67 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem1598-USFX`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem-Saints`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgHetzenauer (1906)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgConte (2009)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgSistina (1590)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 68 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem1598-USFX`: mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem-Saints`: mortariolum aureum appendens decem siclos, plenum incenso:
+  - `VulgHetzenauer (1906)`: mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgConte (2009)`: mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgSistina (1590)`: mortariolum aureum appendens decem siclos plenum incenso:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 69 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem1598-USFX`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem-Saints`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgHetzenauer (1906)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgConte (2009)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgSistina (1590)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 70 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** hircumque pro peccato:
   - `Clem1598-USFX`: hircumque pro peccato:
   - `Clem-Saints`: hircumque pro peccato:
+  - `VulgHetzenauer (1906)`: hircumque pro peccato:
+  - `VulgConte (2009)`: hircumque pro peccato:
+  - `VulgSistina (1590)`: hircumque pro peccato:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 71 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Ahiezer filii Ammisaddai.
   - `Clem1598-USFX`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Ahiezer filii Ammisaddai.
   - `Clem-Saints`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Ahiezer filii Ammisaddai.
+  - `VulgHetzenauer (1906)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. hæc fuit oblatio Ahiezer filii Ammisaddai.
+  - `VulgConte (2009)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Ahiezer filii Ammisaddai.
+  - `VulgSistina (1590)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. haec fuit oblatio Ahiezer filii Ammisaddai.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 72 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Die undecimo princeps filiorum Aser, Phegiel filius Ochran,
   - `Clem1598-USFX`: Die undecimo princeps filiorum Aser, Phegiel filius Ochran,
   - `Clem-Saints`: Die undecimo princeps filiorum Aser, Phegiel filius Ochran,
+  - `VulgHetzenauer (1906)`: Die undecimo princeps filiorum Aser, Phegiel filius Ochran
+  - `VulgConte (2009)`: Die undecimo princeps filiorum Aser, Phegiel filius Ochran
+  - `VulgSistina (1590)`: Die undecimo princeps filiorum Aser, Phegiel filius Ochran
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 73 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem1598-USFX`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
   - `Clem-Saints`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgHetzenauer (1906)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgConte (2009)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
+  - `VulgSistina (1590)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila conspersa oleo in sacrificum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 74 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem1598-USFX`: mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem-Saints`: mortariolum aureum appendens decem siclos, plenum incenso:
+  - `VulgHetzenauer (1906)`: mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgConte (2009)`: mortariolum aureum appendens decem siclos plenum incenso:
+  - `VulgSistina (1590)`: mortariolum aureum appendens decem siclos plenum incenso:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 75 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem1598-USFX`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem-Saints`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgHetzenauer (1906)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgConte (2009)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgSistina (1590)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 76 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** hircumque pro peccato:
   - `Clem1598-USFX`: hircumque pro peccato:
   - `Clem-Saints`: hircumque pro peccato:
+  - `VulgHetzenauer (1906)`: hircumque pro peccato:
+  - `VulgConte (2009)`: hircumque pro peccato:
+  - `VulgSistina (1590)`: hircumque pro peccato:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 77 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Phegiel filii Ochran.
   - `Clem1598-USFX`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Phegiel filii Ochran.
   - `Clem-Saints`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Phegiel filii Ochran.
+  - `VulgHetzenauer (1906)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. hæc fuit oblatio Phegiel filii Ochran.
+  - `VulgConte (2009)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Phegiel filii Ochran.
+  - `VulgSistina (1590)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. haec fuit oblatio Phegiel filii Ochran.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 78 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Die duodecimo princeps filiorum Nephthali, Ahira filius Enan,
   - `Clem1598-USFX`: Die duodecimo princeps filiorum Nephthali, Ahira filius Enan,
   - `Clem-Saints`: Die duodecimo princeps filiorum Nephthali, Ahira filius Enan,
+  - `VulgHetzenauer (1906)`: Die duodecimo princeps filiorum Nephthali, Ahira filius Enan
+  - `VulgConte (2009)`: Die duodecimo princeps filiorum Nephthali, Ahira filius Enan
+  - `VulgSistina (1590)`: Die duodecimo princeps filiorum Nephthali, Ahira filius Enan
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 79 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila oleo conspersa in sacrificum:
   - `Clem1598-USFX`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila oleo conspersa in sacrificum:
   - `Clem-Saints`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos, ad pondus sanctuarii, utrumque plenum simila oleo conspersa in sacrificum:
+  - `VulgHetzenauer (1906)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila oleo conspersa in sacrificum:
+  - `VulgConte (2009)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila oleo conspersa in sacrificum:
+  - `VulgSistina (1590)`: obtulit acetabulum argenteum appendens centum triginta siclos, phialam argenteam habentem septuaginta siclos ad pondus Sanctuarii, utrumque plenum simila oleo conspersa in sacrificum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 80 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem1598-USFX`: mortariolum aureum appendens decem siclos, plenum incenso:
   - `Clem-Saints`: mortariolum aureum appendens decem siclos, plenum incenso:
+  - `VulgHetzenauer (1906)`: mortariolum aureum appendens decem siclos, plenum incenso:
+  - `VulgConte (2009)`: mortariolum aureum appendens decem siclos, plenum incenso:
+  - `VulgSistina (1590)`: mortariolum aureum appendens decem siclos, plenum incenso:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 81 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem1598-USFX`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
   - `Clem-Saints`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgHetzenauer (1906)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgConte (2009)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
+  - `VulgSistina (1590)`: bovem de armento, et arietem, et agnum anniculum in holocaustum:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 82 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** hircumque pro peccato:
   - `Clem1598-USFX`: hircumque pro peccato:
   - `Clem-Saints`: hircumque pro peccato:
+  - `VulgHetzenauer (1906)`: hircumque pro peccato:
+  - `VulgConte (2009)`: hircumque pro peccato:
+  - `VulgSistina (1590)`: hircumque pro peccato:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 83 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Ahira filii Enan.
   - `Clem1598-USFX`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Ahira filii Enan.
   - `Clem-Saints`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Ahira filii Enan.
+  - `VulgHetzenauer (1906)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. hæc fuit oblatio Ahira filii Enan.
+  - `VulgConte (2009)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. Hæc fuit oblatio Ahira filii Enan.
+  - `VulgSistina (1590)`: et in hostias pacificorum boves duos, arietes quinque, hircos quinque, agnos anniculos quinque. haec fuit oblatio Ahira filii Enan.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 84 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Hæc in dedicatione altaris oblata sunt a principibus Israël, in die qua consecratum est: acetabula argentea duodecim: phialæ argenteæ duodecim: mortariola aurea duodecim:
   - `Clem1598-USFX`: Hæc in dedicatione altaris oblata sunt a principibus Israël, in die qua consecratum est: acetabula argentea duodecim: phialæ argenteæ duodecim: mortariola aurea duodecim:
   - `Clem-Saints`: Hæc in dedicatione altaris oblata sunt a principibus Israël, in die qua consecratum est: acetabula argentea duodecim: phialæ argenteæ duodecim: mortariola aurea duodecim:
+  - `VulgHetzenauer (1906)`: Hæc in dedicatione altaris oblata sunt a principibus Israel, in die qua consecratum est. acetabula argentea duodecim: phialæ argenteæ duodecim: mortariola aurea duodecim:
+  - `VulgConte (2009)`: Hæc in dedicatione altaris oblata sunt a principibus Israel, in die qua consecratum est: acetabula argentea duodecim: phialæ argenteæ duodecim: mortariola aurea duodecim:
+  - `VulgSistina (1590)`: Haec in dedicationem altaris oblata sunt a principibus Israel, in die qua consecratum est. acetabula argentea duodecim: phialae argenteae duodecim: mortariola aurea duodecim:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 85 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** ita ut centum triginta siclos argenti haberet unum acetabulum, et septuaginta siclos haberet una phiala: id est, in commune vasorum omnium ex argento sicli duo millia quadringenti, pondere sanctuarii:
   - `Clem1598-USFX`: ita ut centum triginta siclos argenti haberet unum acetabulum, et septuaginta siclos haberet una phiala: id est, in commune vasorum omnium ex argento sicli duo millia quadringenti, pondere sanctuarii:
   - `Clem-Saints`: ita ut centum triginta siclos argenti haberet unum acetabulum, et septuaginta siclos haberet una phiala: id est, in commune vasorum omnium ex argento sicli duo millia quadringenti, pondere sanctuarii:
+  - `VulgHetzenauer (1906)`: ita ut centum triginta siclos argenti haberet unum acetabulum, et septuaginta siclos haberet una phiala: id est, in commune vasorum omnium ex argento sicli duo millia quadringenti, pondere Sanctuarii.
+  - `VulgConte (2009)`: ita ut centum triginta siclos argenti haberet unum acetabulum, et septuaginta siclos haberet una phiala: id est, in commune vasorum omnium ex argento sicli duo millia quadringenti, pondere Sanctuarii:
+  - `VulgSistina (1590)`: ita ut centum triginta siclos argenti haberet unum acetabulum, et septuaginta siclos haberet una phiala: id est, in commune vasorum omnium ex argento sicli duo millia quadringenti, pondere Sanctuarii.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 86 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** mortariola aurea duodecim plena incenso, denos siclos appendentia pondere sanctuarii: id est, simul auri sicli centum viginti:
   - `Clem1598-USFX`: mortariola aurea duodecim plena incenso, denos siclos appendentia pondere sanctuarii: id est, simul auri sicli centum viginti:
   - `Clem-Saints`: mortariola aurea duodecim plena incenso, denos siclos appendentia pondere sanctuarii: id est, simul auri sicli centum viginti:
+  - `VulgHetzenauer (1906)`: mortariola aurea duodecim plena incenso denos siclos appendentia pondere Sanctuarii: id est, simul auri sicli centum viginti:
+  - `VulgConte (2009)`: mortariola aurea duodecim plena incenso denos siclos appendentia pondere Sanctuarii: id est, simul auri sicli centum viginti:
+  - `VulgSistina (1590)`: mortariola aurea duodecim plena incenso denos siclos appendentia pondere Sanctuarii: id est, simul auri sicli centum viginti:
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 87 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** boves de armento in holocaustum duodecim, arietes duodecim, agni anniculi duodecim, et libamenta eorum: hirci duodecim pro peccato.
   - `Clem1598-USFX`: boves de armento in holocaustum duodecim, arietes duodecim, agni anniculi duodecim, et libamenta eorum: hirci duodecim pro peccato.
   - `Clem-Saints`: boves de armento in holocaustum duodecim, arietes duodecim, agni anniculi duodecim, et libamenta eorum: hirci duodecim pro peccato.
+  - `VulgHetzenauer (1906)`: boves de armento in holocaustum duodecim, arietes duodecim, agni anniculi duodecim, et libamenta eorum: hirci duodecim pro peccato.
+  - `VulgConte (2009)`: boves de armento in holocaustum duodecim, arietes duodecim, agni anniculi duodecim, et libamenta eorum: hirci duodecim pro peccato.
+  - `VulgSistina (1590)`: boves de armento in holocaustum duodecim, arietes duodecim, agni anniculi duodecim, et libamenta eorum: hirci duodecim pro peccato.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 88 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** In hostias pacificorum, boves viginti quatuor, arietes sexaginta, hirci sexaginta, agni anniculi sexaginta. Hæc oblata sunt in dedicatione altaris, quando unctum est.
   - `Clem1598-USFX`: In hostias pacificorum, boves viginti quatuor, arietes sexaginta, hirci sexaginta, agni anniculi sexaginta. Hæc oblata sunt in dedicatione altaris, quando unctum est.
   - `Clem-Saints`: In hostias pacificorum, boves viginti quatuor, arietes sexaginta, hirci sexaginta, agni anniculi sexaginta. Hæc oblata sunt in dedicatione altaris, quando unctum est.
+  - `VulgHetzenauer (1906)`: In hostias pacificorum, boves viginti quattuor, arietes sexaginta, hirci sexaginta, agni anniculi sexaginta. Hæc oblata sunt in dedicatione altaris, quando unctum est.
+  - `VulgConte (2009)`: In hostias pacificorum, boves viginti quattuor, arietes sexaginta, hirci sexaginta, agni anniculi sexaginta. Hæc oblata sunt in dedicatione altaris, quando unctum est.
+  - `VulgSistina (1590)`: In hostias pacificorum, boves viginti quattuor, arietes sexaginta, hirci sexaginta, agni anniculi sexaginta. Haec oblata sunt in dedicationem altaris, quando unctum est.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 89 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cumque ingrederetur Moyses tabernaculum fœderis, ut consuleret oraculum, audiebat vocem loquentis ad se de propitiatorio quod erat super arcam testimonii inter duos cherubim, unde et loquebatur ei.
   - `Clem1598-USFX`: Cumque ingrederetur Moyses tabernaculum fœderis, ut consuleret oraculum, audiebat vocem loquentis ad se de propitiatorio quod erat super arcam testimonii inter duos cherubim, unde et loquebatur ei.
   - `Clem-Saints`: Cumque ingrederetur Moyses tabernaculum fœderis, ut consuleret oraculum, audiebat vocem loquentis ad se de propitiatorio quod erat super arcam testimonii inter duos cherubim, unde et loquebatur ei.
+  - `VulgHetzenauer (1906)`: Cumque ingrederetur Moyses tabernaculum fœderis, ut consuleret oraculum, audiebat vocem loquentis ad se de propitiatorio quod erat super arcam testimonii inter duos Cherubim, unde et loquebatur ei.
+  - `VulgConte (2009)`: Cumque ingrederetur Moyses tabernaculum fœderis, ut consuleret oraculum, audiebat vocem loquentis ad se de propitiatorio quod erat super arcam testimonii inter duos Cherubim, unde et loquebatur ei.
+  - `VulgSistina (1590)`: Cumque ingrederetur Moyses tabernaculum foederis, ut consuleret oraculum, audiebat vocem loquentis ad se de propitiatorio quod erat super arcam testimonii inter duos Cherubim, unde et loquebatur ei.
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).

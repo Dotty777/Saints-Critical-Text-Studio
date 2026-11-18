@@ -7,7 +7,7 @@
   "usfm_code": "GEN",
   "chapter": 5,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:09:57Z",
+  "updated_at": "2026-11-18T03:16:03Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -35,6 +35,29 @@
       "license": "CC BY-SA 4.0 (Digital Latin Library transcription)"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 61597,
@@ -45,10 +68,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Hic est liber generationis Adam. In die qua creavit Deus hominem, ad similitudinem Dei fecit illum.",
         "Clem-Saints": "Hic est liber generationis Adam. In die qua creavit Deus hominem, ad similitudinem Dei fecit illum.",
-        "Amiatinus (A)": "Hic est liber generationis adam in die qua creauit deus hominem ad similitudinem dei fecit illum"
+        "Amiatinus (A)": "Hic est liber generationis adam in die qua creauit deus hominem ad similitudinem dei fecit illum",
+        "VulgHetzenauer (1906)": "Hic est liber generationis Adam. In die, qua creavit Deus hominem, ad similitudinem Dei fecit illum.",
+        "VulgConte (2009)": "Hic est liber generationis Adam. In die, qua creavit Deus hominem, ad similitudinem Dei fecit illum.",
+        "VulgSistina (1590)": "Hic est liber generationis Adam. In die, qua creavit Deus hominem, ad similitudinem Dei fecit illum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -143,10 +174,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Masculum et feminam creavit eos, et benedixit illis: et vocavit nomen eorum Adam, in die quo creati sunt.",
         "Clem-Saints": "Masculum et feminam creavit eos, et benedixit illis: et vocavit nomen eorum Adam, in die quo creati sunt.",
-        "Amiatinus (A)": "masculum et feminam creauit eos et benedixit illis et uocauit nomen eorum adam in die quo creati sunt"
+        "Amiatinus (A)": "masculum et feminam creauit eos et benedixit illis et uocauit nomen eorum adam in die quo creati sunt",
+        "VulgHetzenauer (1906)": "Masculum et feminam creavit eos, et benedixit illis: et vocavit nomen eorum Adam, in die quo creati sunt.",
+        "VulgConte (2009)": "Masculum et feminam creavit eos, et benedixit illis: et vocavit nomen eorum Adam, in die quo creati sunt.",
+        "VulgSistina (1590)": "Masculum et feminam creavit eos, et benedixit illis: et vocavit nomen eorum Adam, in die quo creati sunt."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -241,10 +280,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Vixit autem Adam centum triginta annis: et genuit ad imaginem et similitudinem suam, vocavitque nomen ejus Seth.",
         "Clem-Saints": "Vixit autem Adam centum triginta annis: et genuit ad imaginem et similitudinem suam, vocavitque nomen ejus Seth.",
-        "Amiatinus (A)": "uixit autem adam cxxx annis et genuit ad similitudinem et imaginem suam uocauitque nomen eius seth"
+        "Amiatinus (A)": "uixit autem adam cxxx annis et genuit ad similitudinem et imaginem suam uocauitque nomen eius seth",
+        "VulgHetzenauer (1906)": "Vixit autem Adam centum triginta annis: et genuit ad imaginem et similitudinem suam, vocavitque nomen eius Seth.",
+        "VulgConte (2009)": "Vixit autem Adam centum triginta annis: et genuit ad imaginem et similitudinem suam, vocavitque nomen eius Seth.",
+        "VulgSistina (1590)": "Vixit autem Adam centum triginta annis: et genuit filium ad imaginem et similitudinem suam, vocavitque nomen eius Seth."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 3,
@@ -258,7 +305,10 @@
               "adopt_text": "centum triginta",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -291,6 +341,35 @@
           "credited_witnesses": []
         },
         {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "filium",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 7,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.28,
+          "credited_witnesses": []
+        },
+        {
           "slot_index": 8,
           "lemma": "similitudinem et imaginem",
           "lemma_witnesses": [
@@ -305,9 +384,18 @@
                 "Clem-Saints"
               ],
               "weight_sum": 0.88
+            },
+            {
+              "reading": "similitudinem",
+              "witnesses": [
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'similitudinem et imaginem' [Amiatinus (A)] (weight 0.97, confidence 53%) over imaginem et similitudinem (Clem1598-USFX, Clem-Saints).",
+          "note": "[Variation unit spanning several words] Adopted 'similitudinem et imaginem' [Amiatinus (A)] (weight 0.97, confidence 53%) over imaginem et similitudinem (Clem1598-USFX, Clem-Saints). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
           "word_index": 8,
           "word_count": 3,
           "kind": "word",
@@ -437,10 +525,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et facti sunt dies Adam, postquam genuit Seth, octingenti anni: genuitque filios et filias.",
         "Clem-Saints": "Et facti sunt dies Adam, postquam genuit Seth, octingenti anni: genuitque filios et filias.",
-        "Amiatinus (A)": "et facti sunt dies adam postquam genuit seth octingenti anni genuitque filios et filias"
+        "Amiatinus (A)": "et facti sunt dies adam postquam genuit seth octingenti anni genuitque filios et filias",
+        "VulgHetzenauer (1906)": "Et facti sunt dies Adam, postquam genuit Seth, octingenti anni: genuitque filios et filias.",
+        "VulgConte (2009)": "Et facti sunt dies Adam, postquam genuit Seth, octingenti anni: genuitque filios et filias.",
+        "VulgSistina (1590)": "Et facti sunt dies Adam, postquam genuit Seth, octingenti anni: genuitque filios et filias."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -513,10 +609,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et factum est omne tempus quod vixit Adam, anni nongenti triginta, et mortuus est.",
         "Clem-Saints": "Et factum est omne tempus quod vixit Adam, anni nongenti triginta, et mortuus est.",
-        "Amiatinus (A)": "et factum est omne tempus quod uixit adam anni dcccc xxx et mortuus est"
+        "Amiatinus (A)": "et factum est omne tempus quod uixit adam anni dcccc xxx et mortuus est",
+        "VulgHetzenauer (1906)": "Et factum est omne tempus quod vixit Adam, anni nongenti triginta, et mortuus est.",
+        "VulgConte (2009)": "Et factum est omne tempus quod vixit Adam, anni nongenti triginta, et mortuus est.",
+        "VulgSistina (1590)": "Et factum est omne tempus quod vixit Adam, anni nongenti triginta, et mortuus est."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 9,
@@ -530,7 +634,10 @@
               "adopt_text": "nongenti triginta",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -632,10 +739,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Vixit quoque Seth centum quinque annis, et genuit Enos.",
         "Clem-Saints": "Vixit quoque Seth centum quinque annis, et genuit Enos.",
-        "Amiatinus (A)": "uixit quoque seth centum quinque annos et genuit enos"
+        "Amiatinus (A)": "uixit quoque seth centum quinque annos et genuit enos",
+        "VulgHetzenauer (1906)": "Vixit quoque Seth centum quinque annis, et genuit Enos.",
+        "VulgConte (2009)": "Vixit quoque Seth centum quinque annis, et genuit Enos.",
+        "VulgSistina (1590)": "Vixit quoque Seth centum quinque annis, et genuit Enos."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 5,
@@ -649,7 +764,10 @@
               "adopt_text": "annis",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -740,10 +858,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Vixitque Seth, postquam genuit Enos, octingentis septem annis, genuitque filios et filias.",
         "Clem-Saints": "Vixitque Seth, postquam genuit Enos, octingentis septem annis, genuitque filios et filias.",
-        "Amiatinus (A)": "uixitque seth postquam genuit enos dccc vii annis genuitque filios et filias"
+        "Amiatinus (A)": "uixitque seth postquam genuit enos dccc vii annis genuitque filios et filias",
+        "VulgHetzenauer (1906)": "Vixitque Seth postquam genuit Enos, octingentis septem annis, genuitque filios et filias.",
+        "VulgConte (2009)": "Vixitque Seth postquam genuit Enos, octingentis septem annis, genuitque filios et filias.",
+        "VulgSistina (1590)": "Vixitque Seth postquam genuit Enos, octingentis septem annis, genuitque filios et filias."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 5,
@@ -757,7 +883,10 @@
               "adopt_text": "octingentis septem",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -870,10 +999,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et facti sunt omnes dies Seth nongentorum duodecim annorum, et mortuus est.",
         "Clem-Saints": "Et facti sunt omnes dies Seth nongentorum duodecim annorum, et mortuus est.",
-        "Amiatinus (A)": "et facti sunt omnes dies seth nongentorum duodecim annorum et mortuus est"
+        "Amiatinus (A)": "et facti sunt omnes dies seth nongentorum duodecim annorum et mortuus est",
+        "VulgHetzenauer (1906)": "Et facti sunt omnes dies Seth nongentorum duodecim annorum, et mortuus est.",
+        "VulgConte (2009)": "Et facti sunt omnes dies Seth nongentorum duodecim annorum, et mortuus est.",
+        "VulgSistina (1590)": "Et facti sunt omnes dies Seth nongentorum duodecim annorum, et mortuus est."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -935,10 +1072,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Vixit vero Enos nonaginta annis, et genuit Cainan.",
         "Clem-Saints": "Vixit vero Enos nonaginta annis, et genuit Cainan.",
-        "Amiatinus (A)": "uixit uero enos nonaginta annis et genuit cainan"
+        "Amiatinus (A)": "uixit uero enos nonaginta annis et genuit cainan",
+        "VulgHetzenauer (1906)": "Vixit vero Enos nonaginta annis, et genuit Cainan.",
+        "VulgConte (2009)": "Vixit vero Enos nonaginta annis, et genuit Cainan.",
+        "VulgSistina (1590)": "Vixit vero Enos nonaginta annis, et genuit Cainan."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1011,10 +1156,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Post cujus ortum vixit octingentis quindecim annis, et genuit filios et filias.",
         "Clem-Saints": "Post cujus ortum vixit octingentis quindecim annis, et genuit filios et filias.",
-        "Amiatinus (A)": "post cuius ortum uixit octingentis quindecim annis et genuit filios et filias"
+        "Amiatinus (A)": "post cuius ortum uixit octingentis quindecim annis et genuit filios et filias",
+        "VulgHetzenauer (1906)": "Post cuius ortum vixit octingentis quindecim annis, et genuit filios, et filias.",
+        "VulgConte (2009)": "Post cuius ortum vixit octingentis quindecim annis, et genuit filios, et filias.",
+        "VulgSistina (1590)": "Post cuius ortum vixit octingentis quindecim annis, et genuit filios, et filias."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1087,10 +1240,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Factique sunt omnes dies Enos nongenti quinque anni, et mortuus est.",
         "Clem-Saints": "Factique sunt omnes dies Enos nongenti quinque anni, et mortuus est.",
-        "Amiatinus (A)": "factique sunt omnes dies enos nongentorum quinque annorum et mortuus est"
+        "Amiatinus (A)": "factique sunt omnes dies enos nongentorum quinque annorum et mortuus est",
+        "VulgHetzenauer (1906)": "Factique sunt omnes dies Enos nongenti quinque anni, et mortuus est.",
+        "VulgConte (2009)": "Factique sunt omnes dies Enos nongenti quinque anni, et mortuus est.",
+        "VulgSistina (1590)": "Factique sunt omnes dies Enos nongenti quinque anni, et mortuus est."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 5,
@@ -1104,7 +1265,10 @@
               "adopt_text": "nongenti quinque anni",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1195,10 +1359,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Vixit quoque Cainan septuaginta annis, et genuit Malaleel.",
         "Clem-Saints": "Vixit quoque Cainan septuaginta annis, et genuit Malaleel.",
-        "Amiatinus (A)": "uixit quoque cainan septuaginta annis et genuit malalehel"
+        "Amiatinus (A)": "uixit quoque cainan septuaginta annis et genuit malalehel",
+        "VulgHetzenauer (1906)": "Vixit quoque Cainan septuaginta annis, et genuit Malaleel.",
+        "VulgConte (2009)": "Vixit quoque Cainan septuaginta annis, et genuit Malaleel.",
+        "VulgSistina (1590)": "Vixit quoque Cainan septuaginta annis, et genuit Malaleel."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1260,10 +1432,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et vixit Cainan, postquam genuit Malaleel, octingentis quadraginta annis, genuitque filios et filias.",
         "Clem-Saints": "Et vixit Cainan, postquam genuit Malaleel, octingentis quadraginta annis, genuitque filios et filias.",
-        "Amiatinus (A)": "et uixit cainan postquam genuit malalehel octingentos quadraginta annos genuitque filios et filias"
+        "Amiatinus (A)": "et uixit cainan postquam genuit malalehel octingentos quadraginta annos genuitque filios et filias",
+        "VulgHetzenauer (1906)": "Et vixit Cainan, postquam genuit Malaleel, octingentis quadraginta annis, genuitque filios et filias.",
+        "VulgConte (2009)": "Et vixit Cainan, postquam genuit Malaleel, octingentis quadraginta annis, genuitque filios et filias.",
+        "VulgSistina (1590)": "Et vixit Cainan, postquam genuit Malaleel, octingentis quadraginta annis, genuitque filios et filias."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -1277,7 +1457,10 @@
               "adopt_text": "octingentis quadraginta annis",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1390,10 +1573,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et facti sunt omnes dies Cainan nongenti decem anni, et mortuus est.",
         "Clem-Saints": "Et facti sunt omnes dies Cainan nongenti decem anni, et mortuus est.",
-        "Amiatinus (A)": "et facti sunt omnes dies cainan dcccc x anni et mortuus est"
+        "Amiatinus (A)": "et facti sunt omnes dies cainan dcccc x anni et mortuus est",
+        "VulgHetzenauer (1906)": "Et facti sunt omnes dies Cainan nongenti decem anni, et mortuus est.",
+        "VulgConte (2009)": "Et facti sunt omnes dies Cainan nongenti decem anni, et mortuus est.",
+        "VulgSistina (1590)": "Et facti sunt omnes dies Cainan nongenti decem anni, et mortuus est."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -1407,7 +1598,10 @@
               "adopt_text": "nongenti decem",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1509,10 +1703,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Vixit autem Malaleel sexaginta quinque annis, et genuit Jared.",
         "Clem-Saints": "Vixit autem Malaleel sexaginta quinque annis, et genuit Jared.",
-        "Amiatinus (A)": "uixit autem malalehel sexaginta quinque annos et genuit iareth"
+        "Amiatinus (A)": "uixit autem malalehel sexaginta quinque annos et genuit iareth",
+        "VulgHetzenauer (1906)": "Vixit autem Malaleel sexaginta quinque annis, et genuit Iared.",
+        "VulgConte (2009)": "Vixit autem Malaleel sexaginta quinque annis, et genuit Iared.",
+        "VulgSistina (1590)": "Vixit autem Malaleel sexaginta quinque annis, et genuit Iared."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 5,
@@ -1526,7 +1728,10 @@
               "adopt_text": "annis",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1570,7 +1775,10 @@
               "adopt_text": "Jared",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1650,10 +1858,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et vixit Malaleel, postquam genuit Jared, octingentis triginta annis, et genuit filios et filias.",
         "Clem-Saints": "Et vixit Malaleel, postquam genuit Jared, octingentis triginta annis, et genuit filios et filias.",
-        "Amiatinus (A)": "et uixit malalehel postquam genuit iareth octingentis triginta annis et genuit filios et filias"
+        "Amiatinus (A)": "et uixit malalehel postquam genuit iareth octingentis triginta annis et genuit filios et filias",
+        "VulgHetzenauer (1906)": "Et vixit Malaleel postquam genuit Iared, octingentis triginta annis: et genuit filios et filias.",
+        "VulgConte (2009)": "Et vixit Malaleel postquam genuit Iared, octingentis triginta annis: et genuit filios et filias.",
+        "VulgSistina (1590)": "Et vixit Malaleel postquam genuit Iared, octingentis triginta annis: et genuit filios et filias."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 5,
@@ -1667,7 +1883,10 @@
               "adopt_text": "Jared",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1780,10 +1999,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et facti sunt omnes dies Malaleel octingenti nonaginta quinque anni, et mortuus est.",
         "Clem-Saints": "Et facti sunt omnes dies Malaleel octingenti nonaginta quinque anni, et mortuus est.",
-        "Amiatinus (A)": "et facti sunt omnes dies malalehel dccc xcv anni et mortuus est"
+        "Amiatinus (A)": "et facti sunt omnes dies malalehel dccc xcv anni et mortuus est",
+        "VulgHetzenauer (1906)": "Et facti sunt omnes dies Malaleel octingenti nonaginta quinque anni, et mortuus est.",
+        "VulgConte (2009)": "Et facti sunt omnes dies Malaleel octingenti nonaginta quinque anni, et mortuus est.",
+        "VulgSistina (1590)": "Et facti sunt omnes dies Malaleel octingenti nonaginta quinque anni, et mortuus est."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -1797,7 +2024,10 @@
               "adopt_text": "octingenti nonaginta quinque",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1899,10 +2129,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Vixitque Jared centum sexaginta duobus annis, et genuit Henoch.",
         "Clem-Saints": "Vixitque Jared centum sexaginta duobus annis, et genuit Henoch.",
-        "Amiatinus (A)": "uixitque iareth centum sexaginta duobus annis et genuit enoch"
+        "Amiatinus (A)": "uixitque iareth centum sexaginta duobus annis et genuit enoch",
+        "VulgHetzenauer (1906)": "Vixitque Iared centum sexaginta duobus annis, et genuit Henoch.",
+        "VulgConte (2009)": "Vixitque Iared centum sexaginta duobus annis, et genuit Henoch.",
+        "VulgSistina (1590)": "Vixitque Iared centum sexaginta duobus annis, et genuit Henoch."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 1,
@@ -1916,7 +2154,10 @@
               "adopt_text": "Jared",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2007,10 +2248,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et vixit Jared, postquam genuit Henoch, octingentis annis, et genuit filios et filias.",
         "Clem-Saints": "Et vixit Jared, postquam genuit Henoch, octingentis annis, et genuit filios et filias.",
-        "Amiatinus (A)": "et uixit iareth postquam genuit enoch octingentos annos et genuit filios et filias"
+        "Amiatinus (A)": "et uixit iareth postquam genuit enoch octingentos annos et genuit filios et filias",
+        "VulgHetzenauer (1906)": "Et vixit Iared, postquam genuit Henoch, octingentis annis, et genuit filios et filias.",
+        "VulgConte (2009)": "Et vixit Iared, postquam genuit Henoch, octingentis annis, et genuit filios et filias.",
+        "VulgSistina (1590)": "Et vixit Iared, postquam genuit Henoch, octingentis annis, et genuit filios et filias."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 2,
@@ -2024,7 +2273,10 @@
               "adopt_text": "Jared",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2068,7 +2320,10 @@
               "adopt_text": "octingentis annis",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2170,10 +2425,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et facti sunt omnes dies Jared nongenti sexaginta duo anni, et mortuus est.",
         "Clem-Saints": "Et facti sunt omnes dies Jared nongenti sexaginta duo anni, et mortuus est.",
-        "Amiatinus (A)": "et facti sunt omnes dies iareth nongenti sexaginta duo anni et mortuus est"
+        "Amiatinus (A)": "et facti sunt omnes dies iareth nongenti sexaginta duo anni et mortuus est",
+        "VulgHetzenauer (1906)": "Et facti sunt omnes dies Iared nongenti sexaginta duo anni, et mortuus est.",
+        "VulgConte (2009)": "Et facti sunt omnes dies Iared nongenti sexaginta duo anni, et mortuus est.",
+        "VulgSistina (1590)": "Et facti sunt omnes dies Iared nongenti sexaginta duo anni, et mortuus est."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 5,
@@ -2187,7 +2450,10 @@
               "adopt_text": "Jared",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2278,10 +2544,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Porro Henoch vixit sexaginta quinque annis, et genuit Mathusalam.",
         "Clem-Saints": "Porro Henoch vixit sexaginta quinque annis, et genuit Mathusalam.",
-        "Amiatinus (A)": "porro enoch uixit sexaginta quinque annis et genuit mathusalam"
+        "Amiatinus (A)": "porro enoch uixit sexaginta quinque annis et genuit mathusalam",
+        "VulgHetzenauer (1906)": "Porro Henoch vixit sexaginta quinque annis, et genuit Mathusalam.",
+        "VulgConte (2009)": "Porro Henoch vixit sexaginta quinque annis, et genuit Mathusalam.",
+        "VulgSistina (1590)": "Porro Henoch vixit sexaginta quinque annis, et genuit Mathusalam."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2354,16 +2628,89 @@
       "witness_readings": {
         "Clem1598-USFX": "Et ambulavit Henoch cum Deo: et vixit, postquam genuit Mathusalam, trecentis annis, et genuit filios et filias.",
         "Clem-Saints": "Et ambulavit Henoch cum Deo: et vixit, postquam genuit Mathusalam, trecentis annis, et genuit filios et filias.",
-        "Amiatinus (A)": "et ambulauit enoch cum deo postquam genuit mathusalam trecentis annis et genuit filios et filias"
+        "Amiatinus (A)": "et ambulauit enoch cum deo postquam genuit mathusalam trecentis annis et genuit filios et filias",
+        "VulgHetzenauer (1906)": "Et ambulavit Henoch cum Deo: et vixit, postquam genuit Mathusalam, trecentis annis, et genuit filios et filias.",
+        "VulgConte (2009)": "Et ambulavit Henoch cum Deo: et vixit, postquam genuit Mathusalam, trecentis annis, et genuit filios et filias.",
+        "VulgSistina (1590)": "Et vixit Henoch postquam genuit Mathusalam, trecentis annis, et genuit filios et filias."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "ambulavit",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "vixit",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 1,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ambulauit",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "cum Deo:",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            },
+            {
+              "reading": "cum Deo: et vixit,",
+              "witnesses": [
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 3,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "cum deo",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
         {
           "slot_index": 5,
           "lemma": "om.",
           "lemma_witnesses": [
-            "Amiatinus (A)"
+            "Amiatinus (A)",
+            "VulgSistina (1590)"
           ],
           "variants": [
             {
@@ -2371,7 +2718,9 @@
               "adopt_text": "et vixit",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)"
               ],
               "weight_sum": 0.88
             }
@@ -2506,10 +2855,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et facti sunt omnes dies Henoch trecenti sexaginta quinque anni.",
         "Clem-Saints": "Et facti sunt omnes dies Henoch trecenti sexaginta quinque anni.",
-        "Amiatinus (A)": "et facti sunt omnes dies enoch trecenti sexaginta quinque anni"
+        "Amiatinus (A)": "et facti sunt omnes dies enoch trecenti sexaginta quinque anni",
+        "VulgHetzenauer (1906)": "Et facti sunt omnes dies Henoch trecenti sexaginta quinque anni.",
+        "VulgConte (2009)": "Et facti sunt omnes dies Henoch trecenti sexaginta quinque anni.",
+        "VulgSistina (1590)": "Et facti sunt omnes dies Henoch trecenti sexaginta quinque anni."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2560,10 +2917,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Ambulavitque cum Deo, et non apparuit: quia tulit eum Deus.",
         "Clem-Saints": "Ambulavitque cum Deo, et non apparuit: quia tulit eum Deus.",
-        "Amiatinus (A)": "ambulauitque cum deo et non apparuit quia tulit eum deus"
+        "Amiatinus (A)": "ambulauitque cum deo et non apparuit quia tulit eum deus",
+        "VulgHetzenauer (1906)": "Ambulavitque cum Deo, et non apparuit: quia tulit eum Deus.",
+        "VulgConte (2009)": "Ambulavitque cum Deo, et non apparuit: quia tulit eum Deus.",
+        "VulgSistina (1590)": "Ambulavitque cum Deo, et non apparuit: quia tulit eum Deus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2625,10 +2990,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Vixit quoque Mathusala centum octoginta septem annis, et genuit Lamech.",
         "Clem-Saints": "Vixit quoque Mathusala centum octoginta septem annis, et genuit Lamech.",
-        "Amiatinus (A)": "uixit quoque mathusalam centum octoginta septem annos et genuit lamech"
+        "Amiatinus (A)": "uixit quoque mathusalam centum octoginta septem annos et genuit lamech",
+        "VulgHetzenauer (1906)": "Vixit quoque Mathusala centum octoginta septem annis, et genuit Lamech.",
+        "VulgConte (2009)": "Vixit quoque Mathusala centum octoginta septem annis, et genuit Lamech.",
+        "VulgSistina (1590)": "Vixit quoque Mathusala centum octoginta septem annis, et genuit Lamech."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 2,
@@ -2642,7 +3015,10 @@
               "adopt_text": "Mathusala",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2686,7 +3062,10 @@
               "adopt_text": "annis",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2766,10 +3145,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et vixit Mathusala, postquam genuit Lamech, septingentis octoginta duobus annis, et genuit filios et filias.",
         "Clem-Saints": "Et vixit Mathusala, postquam genuit Lamech, septingentis octoginta duobus annis, et genuit filios et filias.",
-        "Amiatinus (A)": "et uixit mathusalam postquam genuit lamech septingentos octoginta duos annos et genuit filios et filias"
+        "Amiatinus (A)": "et uixit mathusalam postquam genuit lamech septingentos octoginta duos annos et genuit filios et filias",
+        "VulgHetzenauer (1906)": "Et vixit Mathusala, postquam genuit Lamech, septingentis octoginta duobus annis, et genuit filios et filias.",
+        "VulgConte (2009)": "Et vixit Mathusala, postquam genuit Lamech, septingentis octoginta duobus annis, et genuit filios et filias.",
+        "VulgSistina (1590)": "Et vixit Mathusala, postquam genuit Lamech, septingentis octoginta duobus annis, et genuit filios et filias."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 2,
@@ -2783,7 +3170,10 @@
               "adopt_text": "Mathusala",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2827,7 +3217,10 @@
               "adopt_text": "septingentis octoginta duobus annis",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2929,10 +3322,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et facti sunt omnes dies Mathusala nongenti sexaginta novem anni, et mortuus est.",
         "Clem-Saints": "Et facti sunt omnes dies Mathusala nongenti sexaginta novem anni, et mortuus est.",
-        "Amiatinus (A)": "et facti sunt omnes dies mathusalae nongenti sexaginta nouem anni et mortuus est"
+        "Amiatinus (A)": "et facti sunt omnes dies mathusalae nongenti sexaginta nouem anni et mortuus est",
+        "VulgHetzenauer (1906)": "Et facti sunt omnes dies Mathusala nongenti sexaginta novem anni, et mortuus est.",
+        "VulgConte (2009)": "Et facti sunt omnes dies Mathusala nongenti sexaginta novem anni, et mortuus est.",
+        "VulgSistina (1590)": "Et facti sunt omnes dies Mathusala nongenti sexaginta novem anni, et mortuus est."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 5,
@@ -2946,7 +3347,10 @@
               "adopt_text": "Mathusala",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -3048,10 +3452,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Vixit autem Lamech centum octoginta duobus annis, et genuit filium:",
         "Clem-Saints": "Vixit autem Lamech centum octoginta duobus annis, et genuit filium:",
-        "Amiatinus (A)": "uixit autem lamech centum octoginta duobus annis et genuit filium"
+        "Amiatinus (A)": "uixit autem lamech centum octoginta duobus annis et genuit filium",
+        "VulgHetzenauer (1906)": "Vixit autem Lamech centum octoginta duobus annis, et genuit filium:",
+        "VulgConte (2009)": "Vixit autem Lamech centum octoginta duobus annis, et genuit filium:",
+        "VulgSistina (1590)": "Vixit autem Lamech centum octoginta duobus annis, et genuit filium:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3113,10 +3525,18 @@
       "witness_readings": {
         "Clem1598-USFX": "vocavitque nomen ejus Noë, dicens: Iste consolabitur nos ab operibus et laboribus manuum nostrarum in terra, cui maledixit Dominus.",
         "Clem-Saints": "vocavitque nomen ejus Noë, dicens: Iste consolabitur nos ab operibus et laboribus manuum nostrarum in terra, cui maledixit Dominus.",
-        "Amiatinus (A)": "uocauitque nomen eius noe dicens iste consolabitur nos ab operibus et laboribus manuum nostrarum in terra cui maledixit dominus"
+        "Amiatinus (A)": "uocauitque nomen eius noe dicens iste consolabitur nos ab operibus et laboribus manuum nostrarum in terra cui maledixit dominus",
+        "VulgHetzenauer (1906)": "vocavitque nomen eius Noe, dicens: Iste consolabitur nos ab operibus et laboribus manuum nostrarum in terra, cui maledixit Dominus.",
+        "VulgConte (2009)": "vocavitque nomen eius Noe, dicens: Iste consolabitur nos ab operibus et laboribus manuum nostrarum in terra, cui maledixit Dominus.",
+        "VulgSistina (1590)": "vocavitque nomen eius Noe, dicens: Iste consolabitur nos ab operibus et laboribus manuum nostrarum in terra, cui maledixit Dominus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3211,10 +3631,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Vixitque Lamech, postquam genuit Noë, quingentis nonaginta quinque annis, et genuit filios et filias.",
         "Clem-Saints": "Vixitque Lamech, postquam genuit Noë, quingentis nonaginta quinque annis, et genuit filios et filias.",
-        "Amiatinus (A)": "uixitque lamech postquam genuit noe quingentos nonaginta quinque annos et genuit filios et filias"
+        "Amiatinus (A)": "uixitque lamech postquam genuit noe quingentos nonaginta quinque annos et genuit filios et filias",
+        "VulgHetzenauer (1906)": "Vixitque Lamech, postquam genuit Noe, quingentis nonaginta quinque annis, et genuit filios et filias.",
+        "VulgConte (2009)": "Vixitque Lamech, postquam genuit Noe, quingentis nonaginta quinque annis, et genuit filios et filias.",
+        "VulgSistina (1590)": "Vixitque Lamech, postquam genuit Noe, quingentis nonaginta quinque annis, et genuit filios et filias."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 5,
@@ -3228,7 +3656,10 @@
               "adopt_text": "quingentis",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -3272,7 +3703,10 @@
               "adopt_text": "annis",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -3374,10 +3808,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et facti sunt omnes dies Lamech septingenti septuaginta septem anni, et mortuus est. Noë vero cum quingentorum esset annorum, genuit Sem, Cham et Japheth.",
         "Clem-Saints": "Et facti sunt omnes dies Lamech septingenti septuaginta septem anni, et mortuus est. Noë vero cum quingentorum esset annorum, genuit Sem, Cham et Japheth.",
-        "Amiatinus (A)": "et facti sunt omnes dies lamech septingenti septuaginta septem anni et mortuus est Noe uero cum quingentorum esset annorum genuit sem et ham et iafeth"
+        "Amiatinus (A)": "et facti sunt omnes dies lamech septingenti septuaginta septem anni et mortuus est Noe uero cum quingentorum esset annorum genuit sem et ham et iafeth",
+        "VulgHetzenauer (1906)": "Et facti sunt omnes dies Lamech, septingenti septuaginta septem anni, et mortuus est. Noe vero cum quingentorum esset annorum, genuit Sem, Cham, et Iapheth.",
+        "VulgConte (2009)": "Et facti sunt omnes dies Lamech, septingenti septuaginta septem anni, et mortuus est. Noe vero cum quingentorum esset annorum, genuit Sem, Cham, et Iapheth.",
+        "VulgSistina (1590)": "Et facti sunt omnes dies Lamech, septingenti septuaginta septem anni, et mortuus est. Noe vero cum quingentorum esset annorum, genuit Sem, Cham, et Iapheth."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 21,
@@ -3391,7 +3833,10 @@
               "adopt_text": "Cham et Japheth",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }

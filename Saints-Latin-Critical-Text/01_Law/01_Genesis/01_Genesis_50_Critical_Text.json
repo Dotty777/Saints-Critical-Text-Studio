@@ -7,13 +7,16 @@
   "usfm_code": "GEN",
   "chapter": 50,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:10:03Z",
+  "updated_at": "2026-11-18T03:16:11Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
   "versification_notes": [
     "Clem1598-USFX: 3 verse(s) re-aligned by content (24←50:23, 25←50:24, 26←50:25)",
-    "Amiatinus (A): 3 verse(s) re-aligned by content (24←50:23, 25←50:24, 26←50:25)"
+    "Amiatinus (A): 3 verse(s) re-aligned by content (24←50:23, 25←50:24, 26←50:25)",
+    "VulgHetzenauer (1906): 3 verse(s) re-aligned by content (24←50:23, 25←50:24, 26←50:25)",
+    "VulgConte (2009): 3 verse(s) re-aligned by content (24←50:23, 25←50:24, 26←50:25)",
+    "VulgSistina (1590): 3 verse(s) re-aligned by content (24←50:23, 25←50:24, 26←50:25)"
   ],
   "admitted_witnesses": [
     {
@@ -38,6 +41,29 @@
       "license": "CC BY-SA 4.0 (Digital Latin Library transcription)"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 62996,
@@ -48,10 +74,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Quod cernens Joseph, ruit super faciem patris, flens et deosculans eum.",
         "Clem-Saints": "Quod cernens Joseph, ruit super faciem patris, flens et deosculans eum.",
-        "Amiatinus (A)": "quod cernens ioseph ruit super faciem patris flens et deosculans eum"
+        "Amiatinus (A)": "quod cernens ioseph ruit super faciem patris flens et deosculans eum",
+        "VulgHetzenauer (1906)": "Quod cernens Ioseph, ruit super faciem patris flens et deosculans eum.",
+        "VulgConte (2009)": "Quod cernens Ioseph, ruit super faciem patris flens et deosculans eum.",
+        "VulgSistina (1590)": "Quod cernens Ioseph, ruit super faciem patris flens et deosculans eum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -113,10 +147,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Præcepitque servis suis medicis ut aromatibus condirent patrem.",
         "Clem-Saints": "Præcepitque servis suis medicis ut aromatibus condirent patrem.",
-        "Amiatinus (A)": "praecepitque seruis suis medicis ut aromatibus condirent patrem"
+        "Amiatinus (A)": "praecepitque seruis suis medicis ut aromatibus condirent patrem",
+        "VulgHetzenauer (1906)": "Præcepitque servis suis medicis ut aromatibus condirent patrem.",
+        "VulgConte (2009)": "Præcepitque servis suis medicis ut aromatibus condirent patrem.",
+        "VulgSistina (1590)": "Praecepitque servis suis medicis ut aromatibus condirent patrem."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -167,10 +209,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Quibus jussa explentibus, transierunt quadraginta dies: iste quippe mos erat cadaverum conditorum: flevitque eum Ægyptus septuaginta diebus.",
         "Clem-Saints": "Quibus jussa explentibus, transierunt quadraginta dies: iste quippe mos erat cadaverum conditorum: flevitque eum Ægyptus septuaginta diebus.",
-        "Amiatinus (A)": "quibus iussa explentibus transi erunt quadraginta dies iste quippe mos erat cadauerum conditorum fleuitque eum aegyptus septuaginta […]"
+        "Amiatinus (A)": "quibus iussa explentibus transi erunt quadraginta dies iste quippe mos erat cadauerum conditorum fleuitque eum aegyptus septuaginta […]",
+        "VulgHetzenauer (1906)": "Quibus iussa explentibus, transierunt quadraginta dies: iste quippe mos erat cadaverum conditorum. flevitque eum Ægyptus septuaginta diebus.",
+        "VulgConte (2009)": "Quibus iussa explentibus, transierunt quadraginta dies: iste quippe mos erat cadaverum conditorum. Flevitque eum Ægyptus septuaginta diebus.",
+        "VulgSistina (1590)": "Quibus iussa explentibus, transierunt quadraginta dies: iste quippe mos erat cadaverum conditorum. flevitque eum Aegyptus septuaginta diebus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -287,10 +337,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et expleto planctus tempore, locutus est Joseph ad familiam Pharaonis: Si inveni gratiam in conspectu vestro, loquimini in auribus Pharaonis:",
         "Clem-Saints": "Et expleto planctus tempore, locutus est Joseph ad familiam Pharaonis: Si inveni gratiam in conspectu vestro, loquimini in auribus Pharaonis:",
-        "Amiatinus (A)": "et expleto planctus tempore locutus est ioseph ad familiam pharaonis dicens si inueni gratiam in conspectu uestro loquimini in auribus pharaonis"
+        "Amiatinus (A)": "et expleto planctus tempore locutus est ioseph ad familiam pharaonis dicens si inueni gratiam in conspectu uestro loquimini in auribus pharaonis",
+        "VulgHetzenauer (1906)": "Et expleto planctus tempore, locutus est Ioseph ad familiam Pharaonis: Si inveni gratiam in conspectu vestro, loquimini in auribus Pharaonis:",
+        "VulgConte (2009)": "Et expleto planctus tempore, locutus est Ioseph ad familiam Pharaonis: Si inveni gratiam in conspectu vestro, loquimini in auribus Pharaonis:",
+        "VulgSistina (1590)": "Et expleto planctus tempore, locutus est Ioseph ad familiam Pharaonis: Si inveni gratiam in conspectu vestro, loquimini in auribus Pharaonis:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 10,
@@ -304,7 +362,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -450,10 +511,18 @@
       "witness_readings": {
         "Clem1598-USFX": "eo quod pater meus adjuraverit me dicens: En morior: in sepulchro meo, quod fodi mihi in terra Chanaan, sepelies me. Ascendam igitur, et sepeliam patrem meum, ac revertar.",
         "Clem-Saints": "eo quod pater meus adjuraverit me dicens: En morior: in sepulchro meo, quod fodi mihi in terra Chanaan, sepelies me. Ascendam igitur, et sepeliam patrem meum, ac revertar.",
-        "Amiatinus (A)": "eo quod pater meus adiurauerit me dicens en morior in sepulchro meo quod fodi mihi in terra chanaan sepelies me ascendam igitur ac sepeliam patrem meum ac reuertar"
+        "Amiatinus (A)": "eo quod pater meus adiurauerit me dicens en morior in sepulchro meo quod fodi mihi in terra chanaan sepelies me ascendam igitur ac sepeliam patrem meum ac reuertar",
+        "VulgHetzenauer (1906)": "eo quod pater meus adiuraverit me, dicens: En morior, in sepulchro meo quod fodi mihi in terra Chanaan, sepelies me. Ascendam igitur, et sepeliam patrem meum, ac revertar.",
+        "VulgConte (2009)": "eo quod pater meus adiuraverit me, dicens: En morior, in sepulchro meo quod fodi mihi in terra Chanaan, sepelies me. Ascendam igitur, et sepeliam patrem meum, ac revertar.",
+        "VulgSistina (1590)": "eo quod pater meus adiuraverit me, dicens: En morior, in sepulchro meo quod fodi mihi in terra Chanaan, sepelies me. Ascendam igitur, et sepeliam patrem meum, ac revertar."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 22,
@@ -467,7 +536,10 @@
               "adopt_text": "et",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -646,10 +718,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Dixitque ei Pharao: Ascende, et sepeli patrem tuum sicut adjuratus es.",
         "Clem-Saints": "Dixitque ei Pharao: Ascende, et sepeli patrem tuum sicut adjuratus es.",
-        "Amiatinus (A)": "dixitque ei pharao ascende et sepeli patrem tuum sicut adiuratus es"
+        "Amiatinus (A)": "dixitque ei pharao ascende et sepeli patrem tuum sicut adiuratus es",
+        "VulgHetzenauer (1906)": "Dixitque ei Pharao: Ascende et sepeli patrem tuum sicut adiuratus es.",
+        "VulgConte (2009)": "Dixitque ei Pharao: Ascende et sepeli patrem tuum sicut adiuratus es.",
+        "VulgSistina (1590)": "Dixitque ei Pharao: Ascende et sepeli patrem tuum sicut adiuratus es."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -722,10 +802,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Quo ascendente, ierunt cum eo omnes senes domus Pharaonis, cunctique majores natu terræ Ægypti:",
         "Clem-Saints": "Quo ascendente, ierunt cum eo omnes senes domus Pharaonis, cunctique majores natu terræ Ægypti:",
-        "Amiatinus (A)": "quo ascendente ierunt cum illo omnes senes domus pharaonis cunctique maiores natu terrae aegypti"
+        "Amiatinus (A)": "quo ascendente ierunt cum illo omnes senes domus pharaonis cunctique maiores natu terrae aegypti",
+        "VulgHetzenauer (1906)": "Quo ascendente, ierunt cum eo omnes senes domus Pharaonis, cunctique maiores natu Terræ Ægypti:",
+        "VulgConte (2009)": "Quo ascendente, ierunt cum eo omnes senes domus Pharaonis, cunctique maiores natu Terræ Ægypti:",
+        "VulgSistina (1590)": "Quo ascendente, ierunt cum eo omnes senes domus Pharaonis, cunctique maiores natu Terrae Aegypti:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 4,
@@ -739,7 +827,10 @@
               "adopt_text": "eo",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -863,11 +954,49 @@
       "witness_readings": {
         "Clem1598-USFX": "domus Joseph cum fratribus suis, absque parvulis, et gregibus atque armentis, quæ dereliquerant in terra Gessen.",
         "Clem-Saints": "domus Joseph cum fratribus suis, absque parvulis, et gregibus atque armentis, quæ dereliquerant in terra Gessen.",
-        "Amiatinus (A)": "domus ioseph cum fratribus suis absque paruulis et gregibus atque armentis quae dereliquerant in terra gesen"
+        "Amiatinus (A)": "domus ioseph cum fratribus suis absque paruulis et gregibus atque armentis quae dereliquerant in terra gesen",
+        "VulgHetzenauer (1906)": "domus Ioseph cum fratribus suis, absque parvulis et gregibus, atque armentis quæ dereliquerant in Terra Gessen.",
+        "VulgConte (2009)": "domus Ioseph cum fratribus suis, absque parvulis et gregibus, atque armentis quæ dereliquerant in Terra Gessen.",
+        "VulgSistina (1590)": "domus Ioseph cum fratribus suis, absque parvulis et gregibus, atque armentis quae dereliquerunt in Terra Gessen."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "dereliquerant",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "dereliquerunt",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 12,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "dereliquerant",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 1,
@@ -950,10 +1079,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Habuit quoque in comitatu currus et equites: et facta est turba non modica.",
         "Clem-Saints": "Habuit quoque in comitatu currus et equites: et facta est turba non modica.",
-        "Amiatinus (A)": "habuit quoque in comitatu currus et equites et facta est turba non modica"
+        "Amiatinus (A)": "habuit quoque in comitatu currus et equites et facta est turba non modica",
+        "VulgHetzenauer (1906)": "Habuit quoque in comitatu currus et equites: et facta est turba non modica.",
+        "VulgConte (2009)": "Habuit quoque in comitatu currus et equites: et facta est turba non modica.",
+        "VulgSistina (1590)": "Habuit quoque in comitatu currus et equites: et facta est turba non modica."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1004,11 +1141,49 @@
       "witness_readings": {
         "Clem1598-USFX": "Veneruntque ad Aream Atad, quæ sita est trans Jordanem: ubi celebrantes exequias planctu magno atque vehementi impleverunt septem dies.",
         "Clem-Saints": "Veneruntque ad Aream Atad, quæ sita est trans Jordanem: ubi celebrantes exequias planctu magno atque vehementi impleverunt septem dies.",
-        "Amiatinus (A)": "ueneruntque ad aream […] quae sita est trans iordanem ubi celebrantes exequias planctu magno atque uehementi impleuerunt septem dies"
+        "Amiatinus (A)": "ueneruntque ad aream […] quae sita est trans iordanem ubi celebrantes exequias planctu magno atque uehementi impleuerunt septem dies",
+        "VulgHetzenauer (1906)": "Veneruntque ad Aream Atad, quæ sita est trans Iordanem: ubi celebrantes exequias planctu magno atque vehementi, impleverunt septem dies.",
+        "VulgConte (2009)": "Veneruntque ad Aream Atad, quæ sita est trans Iordanem: ubi celebrantes exequias planctu magno atque vehementi, impleverunt septem dies.",
+        "VulgSistina (1590)": "Veneruntque ad Aream Arad, quae sita est trans Iordanem: ubi celebrantes exequias planctu magno atque vehementi, impleverunt septem dies."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Atad,",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "Arad,",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 3,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "atad",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -1102,10 +1277,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Quod cum vidissent habitatores terræ Chanaan, dixerunt: Planctus magnus est iste Ægyptiis. Et idcirco vocatum est nomen loci illius, Planctus Ægypti.",
         "Clem-Saints": "Quod cum vidissent habitatores terræ Chanaan, dixerunt: Planctus magnus est iste Ægyptiis. Et idcirco vocatum est nomen loci illius, Planctus Ægypti.",
-        "Amiatinus (A)": "quod cum uidissent habitatores terrae chanaan dixerunt Planctus magnus est iste hebraeis et idcirco appellauerunt nomen loci illius planctus aegypti"
+        "Amiatinus (A)": "quod cum uidissent habitatores terrae chanaan dixerunt Planctus magnus est iste hebraeis et idcirco appellauerunt nomen loci illius planctus aegypti",
+        "VulgHetzenauer (1906)": "Quod cum vidissent habitatores Terræ Chanaan, dixerunt: Planctus magnus est iste Ægyptiis. Et idcirco vocatum est nomen loci illius, Planctus Ægypti.",
+        "VulgConte (2009)": "Quod cum vidissent habitatores Terræ Chanaan, dixerunt: Planctus magnus est iste Ægyptiis. Et idcirco vocatum est nomen loci illius, Planctus Ægypti.",
+        "VulgSistina (1590)": "Quod cum vidissent habitatores Terrae Chanaan, dixerunt: Planctus magnus est iste Aegyptiis. Et idcirco vocatum est nomen loci illius, Planctus Aegypti."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 11,
@@ -1119,7 +1302,10 @@
               "adopt_text": "Ægyptiis",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1163,7 +1349,10 @@
               "adopt_text": "vocatum est",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1320,10 +1509,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Fecerunt ergo filii Jacob sicut præceperat eis:",
         "Clem-Saints": "Fecerunt ergo filii Jacob sicut præceperat eis:",
-        "Amiatinus (A)": "fecerunt ergo filii iacob sicut praeceperat eis"
+        "Amiatinus (A)": "fecerunt ergo filii iacob sicut praeceperat eis",
+        "VulgHetzenauer (1906)": "Fecerunt ergo filii Iacob sicut præceperat eis:",
+        "VulgConte (2009)": "Fecerunt ergo filii Iacob sicut præceperat eis:",
+        "VulgSistina (1590)": "Fecerunt ergo filii Iacob sicut praeceperat eis:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1385,10 +1582,18 @@
       "witness_readings": {
         "Clem1598-USFX": "et portantes eum in terram Chanaan, sepelierunt eum in spelunca duplici, quam emerat Abraham cum agro in possessionem sepulchri ab Ephron Hethæo, contra faciem Mambre.",
         "Clem-Saints": "et portantes eum in terram Chanaan, sepelierunt eum in spelunca duplici, quam emerat Abraham cum agro in possessionem sepulchri ab Ephron Hethæo, contra faciem Mambre.",
-        "Amiatinus (A)": "et portantes eum in terram chanaan sepelierunt in spelunca duplici quam emerat abraham cum agro in possessionem sepulchri ab ephron cettheo contra faciem mambrae"
+        "Amiatinus (A)": "et portantes eum in terram chanaan sepelierunt in spelunca duplici quam emerat abraham cum agro in possessionem sepulchri ab ephron cettheo contra faciem mambrae",
+        "VulgHetzenauer (1906)": "Et portantes eum in Terram Chanaan, sepelierunt eum in spelunca duplici, quam emerat Abraham cum agro in possessionem sepulchri ab Ephron Hethæo contra faciem Mambre.",
+        "VulgConte (2009)": "Et portantes eum in Terram Chanaan, sepelierunt eum in spelunca duplici, quam emerat Abraham cum agro in possessionem sepulchri ab Ephron Hethæo contra faciem Mambre.",
+        "VulgSistina (1590)": "Et portantes eum in Terram Chanaan, sepelierunt eum in spelunca duplici, quam emerat Abraham cum agro in possessionem sepulchri ab Ephron Hethaeo contra faciem Mambre."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 7,
@@ -1402,7 +1607,10 @@
               "adopt_text": "eum",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1446,7 +1654,10 @@
               "adopt_text": "Hethæo",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1559,10 +1770,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Reversusque est Joseph in Ægyptum cum fratribus suis, et omni comitatu, sepulto patre.",
         "Clem-Saints": "Reversusque est Joseph in Ægyptum cum fratribus suis, et omni comitatu, sepulto patre.",
-        "Amiatinus (A)": "reuersusque est ioseph in aegyptum cum fratribus suis et omni comitatu sepulto patre"
+        "Amiatinus (A)": "reuersusque est ioseph in aegyptum cum fratribus suis et omni comitatu sepulto patre",
+        "VulgHetzenauer (1906)": "Reversusque est Ioseph in Ægyptum cum fratribus suis, et omni comitatu, sepulto patre.",
+        "VulgConte (2009)": "Reversusque est Ioseph in Ægyptum cum fratribus suis, et omni comitatu, sepulto patre.",
+        "VulgSistina (1590)": "Reversusque est Ioseph in Aegyptum cum fratribus suis, et omni comitatu, sepulto patre."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1646,10 +1865,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Quo mortuo, timentes fratres ejus, et mutuo colloquentes: Ne forte memor sit injuriæ quam passus est, et reddat nobis omne malum quod fecimus,",
         "Clem-Saints": "Quo mortuo, timentes fratres ejus, et mutuo colloquentes: Ne forte memor sit injuriæ quam passus est, et reddat nobis omne malum quod fecimus,",
-        "Amiatinus (A)": "quo mortuo timentes fratres eius et mutuo conloquentes ne forte memor sit iniuriae quam passus est et reddat nobis malum omne quod fecimus"
+        "Amiatinus (A)": "quo mortuo timentes fratres eius et mutuo conloquentes ne forte memor sit iniuriae quam passus est et reddat nobis malum omne quod fecimus",
+        "VulgHetzenauer (1906)": "Quo mortuo, timentes fratres eius, et mutuo colloquentes: Ne forte memor sit iniuriæ quam passus est, et reddat nobis omne malum quod fecimus,",
+        "VulgConte (2009)": "Quo mortuo, timentes fratres eius, et mutuo colloquentes: Ne forte memor sit iniuriæ quam passus est, et reddat nobis omne malum quod fecimus,",
+        "VulgSistina (1590)": "Quo mortuo, timentes fratres eius, et mutuo colloquentes: Ne forte memor sit iniuriae quam passus est, et reddat nobis omne malum quod fecimus,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 19,
@@ -1666,9 +1893,18 @@
                 "Clem-Saints"
               ],
               "weight_sum": 0.88
+            },
+            {
+              "reading": "malum",
+              "witnesses": [
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'malum omne' [Amiatinus (A)] (weight 0.97, confidence 53%) over omne malum (Clem1598-USFX, Clem-Saints).",
+          "note": "[Variation unit spanning several words] Adopted 'malum omne' [Amiatinus (A)] (weight 0.97, confidence 53%) over omne malum (Clem1598-USFX, Clem-Saints). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
           "word_index": 19,
           "word_count": 2,
           "kind": "word",
@@ -1809,10 +2045,18 @@
       "witness_readings": {
         "Clem1598-USFX": "mandaverunt ei dicentes: Pater tuus præcepit nobis antequam moreretur,",
         "Clem-Saints": "mandaverunt ei dicentes: Pater tuus præcepit nobis antequam moreretur,",
-        "Amiatinus (A)": "mandauerunt ei · pater tuus praecepit nobis antequam moreretur"
+        "Amiatinus (A)": "mandauerunt ei · pater tuus praecepit nobis antequam moreretur",
+        "VulgHetzenauer (1906)": "mandaverunt ei dicentes: Pater tuus præcepit nobis antequam moreretur,",
+        "VulgConte (2009)": "mandaverunt ei dicentes: Pater tuus præcepit nobis antequam moreretur,",
+        "VulgSistina (1590)": "mandaverunt ei dicentes: Pater tuus praecepit nobis antequam moreretur,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 2,
@@ -1826,7 +2070,10 @@
               "adopt_text": "dicentes",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1928,11 +2175,78 @@
       "witness_readings": {
         "Clem1598-USFX": "ut hæc tibi verbis illius diceremus: Obsecro ut obliviscaris sceleris fratrum tuorum, et peccati atque malitiæ quam exercuerunt in te: nos quoque oramus ut servis Dei patris tui dimittas iniquitatem hanc. Quibus auditis flevit Joseph.",
         "Clem-Saints": "ut hæc tibi verbis illius diceremus: Obsecro ut obliviscaris sceleris fratrum tuorum, et peccati atque malitiæ quam exercuerunt in te: nos quoque oramus ut servis Dei patris tui dimittas iniquitatem hanc. Quibus auditis flevit Joseph.",
-        "Amiatinus (A)": "ut haec tibi uerbis illius diceremus obsecro ut obliuiscaris sceleris fratrum tuorum et peccati atque malitiae quam exercuerunt in te nos quoque oramus ut seruis dei patris tui dimittas iniquitatem hanc quibus auditis fleuit ioseph"
+        "Amiatinus (A)": "ut haec tibi uerbis illius diceremus obsecro ut obliuiscaris sceleris fratrum tuorum et peccati atque malitiae quam exercuerunt in te nos quoque oramus ut seruis dei patris tui dimittas iniquitatem hanc quibus auditis fleuit ioseph",
+        "VulgHetzenauer (1906)": "ut hæc tibi verbis illius diceremus: Obsecro ut obliviscaris sceleris fratrum tuorum, et peccati atque malitiæ quam exercuerunt in te: nos quoque oramus ut servis Dei patris tui dimittas iniquitatem hanc. Quibus auditis flevit Ioseph.",
+        "VulgConte (2009)": "ut hæc tibi verbis illius diceremus: Obsecro ut obliviscaris sceleris fratrum tuorum, et peccati atque malitiæ quam exercuerunt in te: nos quoque oramus ut servis Dei patris tui dimittas iniquitatem hanc. Quibus auditis flevit Ioseph.",
+        "VulgSistina (1590)": "ut haec tibi verbis illius diceremus: Obsecro ut obliviscaris sceleris fratrum tuorum, et peccati atque malitiae quam exercuerunt in te: nos quoque oramus ut servo Dei patri tuo dimittas iniquitatem hanc. Quibus auditis flevit Ioseph."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "servis",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "servo",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 24,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "seruis",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "patris tui",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "patri tuo",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 26,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "patris tui",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 1,
@@ -2103,10 +2417,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Veneruntque ad eum fratres sui: et proni adorantes in terram, dixerunt: Servi tui sumus.",
         "Clem-Saints": "Veneruntque ad eum fratres sui: et proni adorantes in terram, dixerunt: Servi tui sumus.",
-        "Amiatinus (A)": "ueneruntque ad eum fratres sui et proni in […] adorauerunt et dixerunt serui tui sumus"
+        "Amiatinus (A)": "ueneruntque ad eum fratres sui et proni in […] adorauerunt et dixerunt serui tui sumus",
+        "VulgHetzenauer (1906)": "Veneruntque ad eum fratres sui: et proni adorantes in terram dixerunt: Servi tui sumus.",
+        "VulgConte (2009)": "Veneruntque ad eum fratres sui: et proni adorantes in terram dixerunt: Servi tui sumus.",
+        "VulgSistina (1590)": "Veneruntque ad eum fratres sui: et proni adorantes in terram dixerunt: Servi tui sumus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 7,
@@ -2120,7 +2442,10 @@
               "adopt_text": "adorantes",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2233,10 +2558,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Quibus ille respondit: Nolite timere: num Dei possumus resistere voluntati?",
         "Clem-Saints": "Quibus ille respondit: Nolite timere: num Dei possumus resistere voluntati?",
-        "Amiatinus (A)": "quibus ille respondit nolite metuere num dei possumus rennuere uoluntatem"
+        "Amiatinus (A)": "quibus ille respondit nolite metuere num dei possumus rennuere uoluntatem",
+        "VulgHetzenauer (1906)": "Quibus ille respondit: Nolite timere: num Dei possumus resistere voluntati?",
+        "VulgConte (2009)": "Quibus ille respondit: Nolite timere: num Dei possumus resistere voluntati?",
+        "VulgSistina (1590)": "Quibus ille respondit: Nolite timere: num Dei possumus resistere voluntati?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 4,
@@ -2250,7 +2583,10 @@
               "adopt_text": "timere",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2294,7 +2630,10 @@
               "adopt_text": "resistere voluntati",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2396,10 +2735,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Vos cogitastis de me malum: sed Deus vertit illud in bonum, ut exaltaret me, sicut in præsentiarum cernitis, et salvos faceret multos populos.",
         "Clem-Saints": "Vos cogitastis de me malum: sed Deus vertit illud in bonum, ut exaltaret me, sicut in præsentiarum cernitis, et salvos faceret multos populos.",
-        "Amiatinus (A)": "uos cogitastis de me malum et deus uertit illud in bonum ut exaltaret me sicut inpraesentiarum cernitis et saluos faceret multos populos"
+        "Amiatinus (A)": "uos cogitastis de me malum et deus uertit illud in bonum ut exaltaret me sicut inpraesentiarum cernitis et saluos faceret multos populos",
+        "VulgHetzenauer (1906)": "Vos cogitastis de me malum: sed Deus vertit illud in bonum, ut exaltaret me, sicut in præsentiarum cernitis, et salvos faceret multos populos.",
+        "VulgConte (2009)": "Vos cogitastis de me malum: sed Deus vertit illud in bonum, ut exaltaret me, sicut in præsentiarum cernitis, et salvos faceret multos populos.",
+        "VulgSistina (1590)": "Vos cogitastis de me malum: sed Deus vertit illud in bonum, ut exaltaret me, sicut in praesentiarum cernitis, et salvos faceret multos populos."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 5,
@@ -2413,7 +2760,10 @@
               "adopt_text": "sed",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2581,10 +2931,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Nolite timere: ego pascam vos et parvulos vestros: consolatusque est eos, et blande ac leniter est locutus.",
         "Clem-Saints": "Nolite timere: ego pascam vos et parvulos vestros: consolatusque est eos, et blande ac leniter est locutus.",
-        "Amiatinus (A)": "nolite metuere ego pascam uos et paruulos uestros consolatusque […] eos et blande ac leniter est locutus"
+        "Amiatinus (A)": "nolite metuere ego pascam uos et paruulos uestros consolatusque […] eos et blande ac leniter est locutus",
+        "VulgHetzenauer (1906)": "Nolite timere: ego pascam vos et parvulos vestros. consolatusque est eos, et blande ac leniter est locutus.",
+        "VulgConte (2009)": "Nolite timere: ego pascam vos et parvulos vestros. Consolatusque est eos, et blande ac leniter est locutus.",
+        "VulgSistina (1590)": "Nolite timere: ego pascam vos et parvulos vestros. consolatusque est eos, et blande ac leniter est locutus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 1,
@@ -2598,7 +2956,10 @@
               "adopt_text": "timere",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2722,10 +3083,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et habitavit in Ægypto cum omni domo patris sui: vixitque centum decem annis. Et vidit Ephraim filios usque ad tertiam generationem. Filii quoque Machir filii Manasse nati sunt in genibus Joseph.",
         "Clem-Saints": "Et habitavit in Ægypto cum omni domo patris sui: vixitque centum decem annis. Et vidit Ephraim filios usque ad tertiam generationem. Filii quoque Machir filii Manasse nati sunt in genibus Joseph.",
-        "Amiatinus (A)": "et habitauit in aegypto cum omni domo patris sui Vixitque centum decem annos et uidit ephraim filios usque ad tertiam generationem filii quoque machir filii manasse nati sunt in genibus ioseph"
+        "Amiatinus (A)": "et habitauit in aegypto cum omni domo patris sui Vixitque centum decem annos et uidit ephraim filios usque ad tertiam generationem filii quoque machir filii manasse nati sunt in genibus ioseph",
+        "VulgHetzenauer (1906)": "Et habitavit in Ægypto cum omni domo patris sui: vixitque centum decem annis. Et vidit Ephraim filios usque ad tertiam generationem. Filii quoque Machir filii Manasse nati sunt in genibus Ioseph.",
+        "VulgConte (2009)": "Et habitavit in Ægypto cum omni domo patris sui: vixitque centum decem annis. Et vidit Ephraim filios usque ad tertiam generationem. Filii quoque Machir filii Manasse nati sunt in genibus Ioseph.",
+        "VulgSistina (1590)": "Et habitavit in Aegypto cum omni domo patris sui: vixitque centum decem annis. Et vidit Ephraim filios usque ad tertiam generationem. Filii quoque Machir filii Manasse nati sunt in genibus Ioseph."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 12,
@@ -2739,7 +3108,10 @@
               "adopt_text": "annis",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2940,13 +3312,24 @@
       "witness_readings": {
         "Clem1598-USFX": "Quibus transactis, locutus est fratribus suis: Post mortem meam Deus visitabit vos, et ascendere vos faciet de terra ista ad terram quam juravit Abraham, Isaac et Jacob.",
         "Clem-Saints": "Quibus transactis, locutus est fratribus suis: Post mortem meam Deus visitabit vos, et ascendere vos faciet de terra ista ad terram quam juravit Abraham, Isaac et Jacob.",
-        "Amiatinus (A)": "quibus transactis locutus est fratribus suis post mortem meam deus uisitauit uos et ascendere faciet de terra ista ad terram quam iurauit abraham isaac et iacob"
+        "Amiatinus (A)": "quibus transactis locutus est fratribus suis post mortem meam deus uisitauit uos et ascendere faciet de terra ista ad terram quam iurauit abraham isaac et iacob",
+        "VulgHetzenauer (1906)": "Quibus transactis, locutus est fratribus suis: Post mortem meam Deus visitabit vos, et ascendere vos faciet de terra ista ad terram quam iuravit Abraham, Isaac, et Iacob.",
+        "VulgConte (2009)": "Quibus transactis, locutus est fratribus suis: Post mortem meam Deus visitabit vos, et ascendere vos faciet de terra ista ad terram quam iuravit Abraham, Isaac, et Iacob.",
+        "VulgSistina (1590)": "Quibus transactis, locutus est fratribus suis: Post mortem meam Deus visitabit vos, et ascendere vos faciet de terra ista ad terram quam iuravit Abraham, Isaac, et Iacob."
       },
       "absent_witnesses": [],
       "witness_refs": {
         "Clem1598-USFX": "50:23",
-        "Amiatinus (A)": "50:23"
+        "Amiatinus (A)": "50:23",
+        "VulgHetzenauer (1906)": "50:23",
+        "VulgConte (2009)": "50:23",
+        "VulgSistina (1590)": "50:23"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 14,
@@ -2960,7 +3343,10 @@
               "adopt_text": "vos",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -3139,13 +3525,24 @@
       "witness_readings": {
         "Clem1598-USFX": "Cumque adjurasset eos atque dixisset: Deus visitabit vos, asportate ossa mea vobiscum de loco isto:",
         "Clem-Saints": "Cumque adjurasset eos atque dixisset: Deus visitabit vos, asportate ossa mea vobiscum de loco isto:",
-        "Amiatinus (A)": "cumque adiurasset eos atque dixisset deus uisitauit uos asportate ossa mea uobiscum de loco isto"
+        "Amiatinus (A)": "cumque adiurasset eos atque dixisset deus uisitauit uos asportate ossa mea uobiscum de loco isto",
+        "VulgHetzenauer (1906)": "Cumque adiurasset eos atque dixisset: Deus visitabit vos: asportate ossa mea vobiscum de loco isto:",
+        "VulgConte (2009)": "Cumque adiurasset eos atque dixisset: Deus visitabit vos: asportate ossa mea vobiscum de loco isto:",
+        "VulgSistina (1590)": "Cumque adiurasset eos atque dixisset: Deus visitabit vos: asportate ossa mea vobiscum de loco isto:"
       },
       "absent_witnesses": [],
       "witness_refs": {
         "Clem1598-USFX": "50:24",
-        "Amiatinus (A)": "50:24"
+        "Amiatinus (A)": "50:24",
+        "VulgHetzenauer (1906)": "50:24",
+        "VulgConte (2009)": "50:24",
+        "VulgSistina (1590)": "50:24"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3251,13 +3648,24 @@
       "witness_readings": {
         "Clem1598-USFX": "mortuus est, expletis centum decem vitæ suæ annis. Et conditus aromatibus, repositus est in loculo in Ægypto.",
         "Clem-Saints": "mortuus est, expletis centum decem vitæ suæ annis. Et conditus aromatibus, repositus est in loculo in Ægypto.",
-        "Amiatinus (A)": "mortuus est expletis centum decem uitae suae annis et conditus aromatibus repositus est in loculo in aegypto"
+        "Amiatinus (A)": "mortuus est expletis centum decem uitae suae annis et conditus aromatibus repositus est in loculo in aegypto",
+        "VulgHetzenauer (1906)": "mortuus est, expletis centum decem vitæ suæ annis. Et conditus aromatibus, repositus est in loculo in Ægypto.",
+        "VulgConte (2009)": "mortuus est, expletis centum decem vitæ suæ annis. Et conditus aromatibus, repositus est in loculo in Ægypto.",
+        "VulgSistina (1590)": "mortuus est, expletis centum decem vitae suae annis. Et conditus aromatibus, repositus est in loculo in Aegypto."
       },
       "absent_witnesses": [],
       "witness_refs": {
         "Clem1598-USFX": "50:25",
-        "Amiatinus (A)": "50:25"
+        "Amiatinus (A)": "50:25",
+        "VulgHetzenauer (1906)": "50:25",
+        "VulgConte (2009)": "50:25",
+        "VulgSistina (1590)": "50:25"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {

@@ -7,13 +7,19 @@
   "usfm_code": "PSA",
   "chapter": 129,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:10:56Z",
+  "updated_at": "2026-11-18T03:17:24Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
   "versification_notes": [
     "Clem1598-USFX: 129:6 not collated (no verse of the reference matches its wording)",
-    "Clem1598-USFX: 1 verse(s) re-aligned by content (6←129:5)"
+    "Clem1598-USFX: 1 verse(s) re-aligned by content (6←129:5)",
+    "VulgHetzenauer (1906): 129:6 not collated (no verse of the reference matches its wording)",
+    "VulgHetzenauer (1906): 1 verse(s) re-aligned by content (6←129:5)",
+    "VulgConte (2009): 129:6 not collated (no verse of the reference matches its wording)",
+    "VulgConte (2009): 1 verse(s) re-aligned by content (6←129:5)",
+    "VulgSistina (1590): 129:6 not collated (no verse of the reference matches its wording)",
+    "VulgSistina (1590): 1 verse(s) re-aligned by content (6←129:5)"
   ],
   "admitted_witnesses": [
     {
@@ -31,6 +37,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 79096,
@@ -40,10 +69,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Canticum graduum. De profundis clamavi ad te, Domine;",
-        "Clem-Saints": "Canticum graduum. De profundis clamavi ad te, Domine;"
+        "Clem-Saints": "Canticum graduum. De profundis clamavi ad te, Domine;",
+        "VulgHetzenauer (1906)": "Canticum graduum. De profundis clamavi ad te Domine:",
+        "VulgConte (2009)": "Canticum graduum. De profundis clamavi ad te Domine:",
+        "VulgSistina (1590)": "Canticum graduum. De profundis clamavi ad te Domine:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -59,10 +96,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Domine, exaudi vocem meam. Fiant aures tuæ intendentes in vocem deprecationis meæ.",
-        "Clem-Saints": "Domine, exaudi vocem meam. Fiant aures tuæ intendentes in vocem deprecationis meæ."
+        "Clem-Saints": "Domine, exaudi vocem meam. Fiant aures tuæ intendentes in vocem deprecationis meæ.",
+        "VulgHetzenauer (1906)": "Domine exaudi vocem meam: Fiant aures tuæ intendentes, in vocem deprecationis meæ.",
+        "VulgConte (2009)": "Domine exaudi vocem meam: Fiant aures tuæ intendentes, in vocem deprecationis meæ.",
+        "VulgSistina (1590)": "Domine exaudi vocem meam: Fiant aures tuae intendentes, in vocem deprecationis meae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -78,10 +123,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Si iniquitates observaveris, Domine, Domine, quis sustinebit?",
-        "Clem-Saints": "Si iniquitates observaveris, Domine, Domine, quis sustinebit?"
+        "Clem-Saints": "Si iniquitates observaveris, Domine, Domine, quis sustinebit?",
+        "VulgHetzenauer (1906)": "Si iniquitates observaveris Domine: Domine quis sustinebit?",
+        "VulgConte (2009)": "Si iniquitates observaveris Domine: Domine quis sustinebit?",
+        "VulgSistina (1590)": "Si iniquitates observaveris Domine: Domine quis sustinebit?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -97,10 +150,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Quia apud te propitiatio est; et propter legem tuam sustinui te, Domine. Sustinuit anima mea in verbo ejus:",
-        "Clem-Saints": "Quia apud te propitiatio est; et propter legem tuam sustinui te, Domine. Sustinuit anima mea in verbo ejus:"
+        "Clem-Saints": "Quia apud te propitiatio est; et propter legem tuam sustinui te, Domine. Sustinuit anima mea in verbo ejus:",
+        "VulgHetzenauer (1906)": "Quia apud te propitiatio est: et propter legem tuam sustinui te Domine. Sustinuit anima mea in verbo eius:",
+        "VulgConte (2009)": "Quia apud te propitiatio est: et propter legem tuam sustinui te Domine. Sustinuit anima mea in verbo eius:",
+        "VulgSistina (1590)": "Quia apud te propitiatio est: et propter legem tuam sustinui te Domine. Sustinuit anima mea in verbo eius:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -116,12 +177,23 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "speravit anima mea in Domino.",
-        "Clem-Saints": "speravit anima mea in Domino."
+        "Clem-Saints": "speravit anima mea in Domino.",
+        "VulgHetzenauer (1906)": "speravit anima mea in Domino.",
+        "VulgConte (2009)": "speravit anima mea in Domino.",
+        "VulgSistina (1590)": "speravit anima mea in Domino."
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "129:5"
+        "Clem1598-USFX": "129:5",
+        "VulgHetzenauer (1906)": "129:5",
+        "VulgConte (2009)": "129:5",
+        "VulgSistina (1590)": "129:5"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 129:5 (re-aligned by content).",
@@ -137,10 +209,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Quia apud Dominum misericordia, et copiosa apud eum redemptio.",
-        "Clem-Saints": "Quia apud Dominum misericordia, et copiosa apud eum redemptio."
+        "Clem-Saints": "Quia apud Dominum misericordia, et copiosa apud eum redemptio.",
+        "VulgHetzenauer (1906)": "Quia apud Dominum misericordia: et copiosa apud eum redemptio.",
+        "VulgConte (2009)": "Quia apud Dominum misericordia: et copiosa apud eum redemptio.",
+        "VulgSistina (1590)": "Quia apud Dominum misericordia: et copiosa apud eum redemptio."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -156,10 +236,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et ipse redimet Israël ex omnibus iniquitatibus ejus.",
-        "Clem-Saints": "Et ipse redimet Israël ex omnibus iniquitatibus ejus."
+        "Clem-Saints": "Et ipse redimet Israël ex omnibus iniquitatibus ejus.",
+        "VulgHetzenauer (1906)": "Et ipse redimet Israel, ex omnibus iniquitatibus eius.",
+        "VulgConte (2009)": "Et ipse redimet Israel, ex omnibus iniquitatibus eius.",
+        "VulgSistina (1590)": "Et ipse redimet Israel, ex omnibus iniquitatibus eius."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",

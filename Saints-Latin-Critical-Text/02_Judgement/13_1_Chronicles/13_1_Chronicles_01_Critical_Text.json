@@ -7,7 +7,7 @@
   "usfm_code": "1CH",
   "chapter": 1,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:10:33Z",
+  "updated_at": "2026-11-18T03:16:52Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -28,6 +28,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 71665,
@@ -37,10 +60,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Adam, Seth, Enos,",
-        "Clem-Saints": "Adam , Seth, Enos,"
+        "Clem-Saints": "Adam , Seth, Enos,",
+        "VulgHetzenauer (1906)": "Adam, Seth, Enos,",
+        "VulgConte (2009)": "Adam, Seth, Enos,",
+        "VulgSistina (1590)": "Adam, Seth, Enos,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -68,10 +99,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Cainan, Malaleel, Jared,",
-        "Clem-Saints": "Cainan, Malaleel, Jared,"
+        "Clem-Saints": "Cainan, Malaleel, Jared,",
+        "VulgHetzenauer (1906)": "Cainan, Malaleel, Iared,",
+        "VulgConte (2009)": "Cainan, Malaleel, Iared,",
+        "VulgSistina (1590)": "Cainan, Malaleel, Iared,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -87,10 +126,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Henoch, Mathusale, Lamech,",
-        "Clem-Saints": "Henoch, Mathusale, Lamech,"
+        "Clem-Saints": "Henoch, Mathusale, Lamech,",
+        "VulgHetzenauer (1906)": "Henoch, Mathusale, Lamech,",
+        "VulgConte (2009)": "Henoch, Mathusale, Lamech,",
+        "VulgSistina (1590)": "Henoch, Mathusale, Lamech,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -106,10 +153,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Noë, Sem, Cham, et Japtheth.",
-        "Clem-Saints": "Noë, Sem, Cham, et Japtheth."
+        "Clem-Saints": "Noë, Sem, Cham, et Japtheth.",
+        "VulgHetzenauer (1906)": "Noe, Sem, Cham, et Iaptheth.",
+        "VulgConte (2009)": "Noe, Sem, Cham, et Iaptheth.",
+        "VulgSistina (1590)": "Noe, Sem, Cham, et Iaptheth."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -125,10 +180,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii Japheth: Gomer, et Magog, et Madai, et Javan, Thubal, Mosoch, Thiras.",
-        "Clem-Saints": "Filii Japheth: Gomer, et Magog, et Madai, et Javan, Thubal, Mosoch, Thiras."
+        "Clem-Saints": "Filii Japheth: Gomer, et Magog, et Madai, et Javan, Thubal, Mosoch, Thiras.",
+        "VulgHetzenauer (1906)": "Filii Iapheth: Gomer, et Magog, et Madai, et Iavan, Thubal, Mosoch, Thiras.",
+        "VulgConte (2009)": "Filii Iapheth: Gomer, et Magog, et Madai, et Iavan, Thubal, Mosoch, Thiras.",
+        "VulgSistina (1590)": "Filii Iapheth: Gomer, et Magog, et Madai, et Iavan, Thubal, Mosoch, Thiras."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -144,10 +207,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Porro filii Gomer: Ascenez, et Riphath, et Thogorma.",
-        "Clem-Saints": "Porro filii Gomer: Ascenez, et Riphath, et Thogorma."
+        "Clem-Saints": "Porro filii Gomer: Ascenez, et Riphath, et Thogorma.",
+        "VulgHetzenauer (1906)": "Porro filii Gomer: Ascenez, et Riphath, et Thogorma.",
+        "VulgConte (2009)": "Porro filii Gomer: Ascenez, et Riphath, et Thogorma.",
+        "VulgSistina (1590)": "Porro filii Gomer: Ascenez, et Riphath, et Thogorma."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -163,10 +234,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii autem Javan: Elisa et Tharsis, Cethim et Dodanim.",
-        "Clem-Saints": "Filii autem Javan: Elisa et Tharsis, Cethim et Dodanim."
+        "Clem-Saints": "Filii autem Javan: Elisa et Tharsis, Cethim et Dodanim.",
+        "VulgHetzenauer (1906)": "Filii autem Iavan: Elisa et Tharsis, Cethim et Dodanim.",
+        "VulgConte (2009)": "Filii autem Iavan: Elisa et Tharsis, Cethim et Dodanim.",
+        "VulgSistina (1590)": "Filii autem Iavan: Elisa et Tharsis, Cethim et Dodanim."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -182,10 +261,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii Cham: Chus, et Mesraim, et Phut, et Chanaan.",
-        "Clem-Saints": "Filii Cham: Chus, et Mesraim, et Phut, et Chanaan."
+        "Clem-Saints": "Filii Cham: Chus, et Mesraim, et Phut, et Chanaan.",
+        "VulgHetzenauer (1906)": "Filii Cham: Chus, et Mesraim, et Phut, et Chanaan.",
+        "VulgConte (2009)": "Filii Cham: Chus, et Mesraim, et Phut, et Chanaan.",
+        "VulgSistina (1590)": "Filii Cham: Chus, et Mesraim, et Phut, et Chanaan."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -201,10 +288,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii autem Chus: Saba, et Hevila, Sabatha, et Regma, et Sabathacha. Porro filii Regma: Saba, et Dadan.",
-        "Clem-Saints": "Filii autem Chus: Saba, et Hevila, Sabatha, et Regma, et Sabathacha. Porro filii Regma: Saba, et Dadan."
+        "Clem-Saints": "Filii autem Chus: Saba, et Hevila, Sabatha, et Regma, et Sabathacha. Porro filii Regma: Saba, et Dadan.",
+        "VulgHetzenauer (1906)": "Filii autem Chus: Saba, et Hevila, Sabatha, et Regma, et Sabathacha. Porro filii Regma: Saba, et Dadan.",
+        "VulgConte (2009)": "Filii autem Chus: Saba, et Hevila, Sabatha, et Regma, et Sabathacha. Porro filii Regma: Saba, et Dadan.",
+        "VulgSistina (1590)": "Filii autem Chus: Saba, et Hevila, Sabatha, et Regma, et Sabathacha. Porro filii Regma: Saba, et Dadan."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -220,10 +315,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Chus autem genuit Nemrod: iste cœpit esse potens in terra.",
-        "Clem-Saints": "Chus autem genuit Nemrod: iste cœpit esse potens in terra."
+        "Clem-Saints": "Chus autem genuit Nemrod: iste cœpit esse potens in terra.",
+        "VulgHetzenauer (1906)": "Chus autem genuit Nemrod: iste cœpit esse potens in terra.",
+        "VulgConte (2009)": "Chus autem genuit Nemrod: iste cœpit esse potens in terra.",
+        "VulgSistina (1590)": "Chus autem genuit Nemrod: iste coepit esse potens in terra."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -238,10 +341,18 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "Mesraim vero genuit Ludim, et Anamim, et Laabim, et Nephtuim,"
+        "Clem1598-USFX": "Mesraim vero genuit Ludim, et Anamim, et Laabim, et Nephtuim,",
+        "VulgHetzenauer (1906)": "Mesraim vero genuit Ludim, et Anamim, et Laabim, et Nephtuim,",
+        "VulgConte (2009)": "Mesraim vero genuit Ludim, et Anamim, et Laabim, et Nephtuim,",
+        "VulgSistina (1590)": "Mesraim vero genuit Ludim, et Anamim, et Laabim, et Nephtuim,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
@@ -256,10 +367,18 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "Phetrusim quoque, et Casluim: de quibus egressi sunt Philisthiim, et Caphtorim."
+        "Clem1598-USFX": "Phetrusim quoque, et Casluim: de quibus egressi sunt Philisthiim, et Caphtorim.",
+        "VulgHetzenauer (1906)": "Phetrusim quoque, et Casluim: de quibus egressi sunt Philisthiim, et Caphtorim.",
+        "VulgConte (2009)": "Phetrusim quoque, et Casluim: de quibus egressi sunt Philisthiim, et Caphtorim.",
+        "VulgSistina (1590)": "Phetrusim quoque, et Casluim: de quibus egressi sunt Philisthiim, et Caphtorim."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
@@ -274,10 +393,18 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "Chanaan vero genuit Sidonem primogenitum suum, Hethæum quoque,"
+        "Clem1598-USFX": "Chanaan vero genuit Sidonem primogenitum suum, Hethæum quoque,",
+        "VulgHetzenauer (1906)": "Chanaan vero genuit Sidonem primogenitum suum, Hethæum quoque,",
+        "VulgConte (2009)": "Chanaan vero genuit Sidonem primogenitum suum, Hethæum quoque,",
+        "VulgSistina (1590)": "Chanaan vero genuit Sidonem primogenitum suum, Hethaeum quoque,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
@@ -292,10 +419,18 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "et Jebusæum, et Amorrhæum, et Gergesæum,"
+        "Clem1598-USFX": "et Jebusæum, et Amorrhæum, et Gergesæum,",
+        "VulgHetzenauer (1906)": "et Iebusæum, et Amorrhæum, et Gergesæum,",
+        "VulgConte (2009)": "et Iebusæum, et Amorrhæum, et Gergesæum,",
+        "VulgSistina (1590)": "et Iebusaeum, et Amorrhaeum, et Gergesaeum,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
@@ -310,10 +445,18 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "Hevæumque et Aracæum, et Sinæum."
+        "Clem1598-USFX": "Hevæumque et Aracæum, et Sinæum.",
+        "VulgHetzenauer (1906)": "Hevæumque et Aracæum, et Sinæum.",
+        "VulgConte (2009)": "Hevæumque et Aracæum, et Sinæum.",
+        "VulgSistina (1590)": "Hevaeumque et Aracaeum, et Sinaeum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
@@ -328,10 +471,18 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "Aradium quoque, et Samaræum, et Hamathæum."
+        "Clem1598-USFX": "Aradium quoque, et Samaræum, et Hamathæum.",
+        "VulgHetzenauer (1906)": "Aradium quoque, et Samaræum, et Hamathæum.",
+        "VulgConte (2009)": "Aradium quoque, et Samaræum, et Hamathæum.",
+        "VulgSistina (1590)": "Aradium quoque, et Samaraeum, et Hamathaeum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
@@ -347,10 +498,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii Sem: Ælam, et Assur, et Arphaxad, et Lud, et Aram, et Hus, et Hul, et Gether, et Mosoch.",
-        "Clem-Saints": "Filii Sem: Ælam, et Assur, et Arphaxad, et Lud, et Aram, et Hus, et Hul, et Gether, et Mosoch."
+        "Clem-Saints": "Filii Sem: Ælam, et Assur, et Arphaxad, et Lud, et Aram, et Hus, et Hul, et Gether, et Mosoch.",
+        "VulgHetzenauer (1906)": "Filii Sem: Ælam, et Assur, et Arphaxad, et Lud, et Aram, et Hus, et Hul, et Gether, et Mosoch.",
+        "VulgConte (2009)": "Filii Sem: Ælam, et Assur, et Arphaxad, et Lud, et Aram, et Hus, et Hul, et Gether, et Mosoch.",
+        "VulgSistina (1590)": "Filii Sem: Aelam, et Assur, et Arphaxad, et Lud, et Aram, et Hus, et Hul, et Gether, et Mosoch."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -365,10 +524,18 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "Arphaxad autem genuit Sale, qui et ipse genuit Heber."
+        "Clem1598-USFX": "Arphaxad autem genuit Sale, qui et ipse genuit Heber.",
+        "VulgHetzenauer (1906)": "Arphaxad autem genuit Sale, qui et ipse genuit Heber.",
+        "VulgConte (2009)": "Arphaxad autem genuit Sale, qui et ipse genuit Heber.",
+        "VulgSistina (1590)": "Arphaxad autem genuit Sale, qui et ipse genuit Heber."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
@@ -383,10 +550,18 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "Porro Heber nati sunt duo filii: nomen uni Phaleg, quia in diebus ejus divisa est terra; et nomen fratris ejus Jectan."
+        "Clem1598-USFX": "Porro Heber nati sunt duo filii: nomen uni Phaleg, quia in diebus ejus divisa est terra; et nomen fratris ejus Jectan.",
+        "VulgHetzenauer (1906)": "Porro Heber nati sunt duo filii, nomen uni Phaleg, quia in diebus eius divisa est terra; et nomen fratris eius Iectan.",
+        "VulgConte (2009)": "Porro Heber nati sunt duo filii, nomen uni Phaleg, quia in diebus eius divisa est terra; et nomen fratris eius Iectan.",
+        "VulgSistina (1590)": "Porro Heber nati sunt duo filii, nomen uni Phaleg, quia in diebus eius divisa est terra; et nomen fratris eius Iectan."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
@@ -401,10 +576,18 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "Jectan autem genuit Elmodad, et Saleph, et Asarmoth, et Jare,"
+        "Clem1598-USFX": "Jectan autem genuit Elmodad, et Saleph, et Asarmoth, et Jare,",
+        "VulgHetzenauer (1906)": "Iectan autem genuit Elmodad, et Saleph, et Asarmoth, et Iare,",
+        "VulgConte (2009)": "Iectan autem genuit Elmodad, et Saleph, et Asarmoth, et Iare,",
+        "VulgSistina (1590)": "Iectan autem genuit Elmodad, et Saleph, et Asarmoth, et Iare,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
@@ -419,10 +602,18 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "Adoram quoque, et Huzal, et Decla,"
+        "Clem1598-USFX": "Adoram quoque, et Huzal, et Decla,",
+        "VulgHetzenauer (1906)": "Adoram quoque, et Huzal, et Decla,",
+        "VulgConte (2009)": "Adoram quoque, et Huzal, et Decla,",
+        "VulgSistina (1590)": "Adoram quoque, et Huzal, et Decla,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
@@ -437,10 +628,18 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "Hebal etiam, et Abimaël, et Saba, necnon"
+        "Clem1598-USFX": "Hebal etiam, et Abimaël, et Saba, necnon",
+        "VulgHetzenauer (1906)": "Hebal etiam, et Abimael, et Saba, necnon",
+        "VulgConte (2009)": "Hebal etiam, et Abimael, et Saba, necnon",
+        "VulgSistina (1590)": "Hebal etiam, et Abimael, et Saba, necnon"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
@@ -455,10 +654,18 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "et Ophir, et Hevila, et Jobab: omnes isti filii Jectan."
+        "Clem1598-USFX": "et Ophir, et Hevila, et Jobab: omnes isti filii Jectan.",
+        "VulgHetzenauer (1906)": "et Ophir, et Hevila, et Iobab. omnes isti filii Iectan:",
+        "VulgConte (2009)": "et Ophir, et Hevila, et Iobab. Omnes isti filii Iectan:",
+        "VulgSistina (1590)": "et Ophir, et Hevila, et Iobab. omnes isti filii Iectan:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
@@ -474,10 +681,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Sem, Arphaxad, Sale,",
-        "Clem-Saints": "Sem, Arphaxad, Sale,"
+        "Clem-Saints": "Sem, Arphaxad, Sale,",
+        "VulgHetzenauer (1906)": "Sem, Arphaxad, Sale,",
+        "VulgConte (2009)": "Sem, Arphaxad, Sale,",
+        "VulgSistina (1590)": "Sem, Arphaxad, Sale,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -493,10 +708,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Heber, Phaleg, Ragau,",
-        "Clem-Saints": "Heber, Phaleg, Ragau,"
+        "Clem-Saints": "Heber, Phaleg, Ragau,",
+        "VulgHetzenauer (1906)": "Heber, Phaleg, Ragau,",
+        "VulgConte (2009)": "Heber, Phaleg, Ragau,",
+        "VulgSistina (1590)": "Heber, Phaleg, Ragau,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -512,10 +735,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Serug, Nachor, Thare,",
-        "Clem-Saints": "Serug, Nachor, Thare,"
+        "Clem-Saints": "Serug, Nachor, Thare,",
+        "VulgHetzenauer (1906)": "Serug, Nachor, Thare,",
+        "VulgConte (2009)": "Serug, Nachor, Thare,",
+        "VulgSistina (1590)": "Serug, Nachor, Thare,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -531,10 +762,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Abram: iste est Abraham.",
-        "Clem-Saints": "Abram: iste est Abraham."
+        "Clem-Saints": "Abram: iste est Abraham.",
+        "VulgHetzenauer (1906)": "Abram, iste est Abraham.",
+        "VulgConte (2009)": "Abram, iste est Abraham.",
+        "VulgSistina (1590)": "Abram, iste est Abraham."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -550,12 +789,32 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii autem Abraham, Isaac et Ismahel.",
-        "Clem-Saints": "Filii autem Abraham, Isaac et Ismahel."
+        "Clem-Saints": "Filii autem Abraham, Isaac et Ismahel.",
+        "VulgHetzenauer (1906)": "Filii autem Abraham, Isaac et Ismahel.",
+        "VulgConte (2009)": "Filii autem Abraham, Isaac et Ismael.",
+        "VulgSistina (1590)": "Filii autem Abraham, Isaac et Ismahel."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Ismahel. / Ismael."
+          ],
+          "witnesses": [
+            "VulgConte (2009)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -569,10 +828,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et hæ generationes eorum. Primogenitus Ismahelis, Nabaioth, et Cedar, et Adbeel, et Mabsam,",
-        "Clem-Saints": "Et hæ generationes eorum. Primogenitus Ismahelis, Nabaioth, et Cedar, et Adbeel, et Mabsam,"
+        "Clem-Saints": "Et hæ generationes eorum. Primogenitus Ismahelis, Nabaioth, et Cedar, et Adbeel, et Mabsam,",
+        "VulgHetzenauer (1906)": "Et hæ generationes eorum. Primogenitus Ismahelis, Nabaioth, et Cedar, et Adbeel, et Mabsam,",
+        "VulgConte (2009)": "Et hæ generationes eorum. Primogenitus Ismahelis, Nabaioth, et Cedar, et Adbeel, et Mabsam,",
+        "VulgSistina (1590)": "Et hae generationes eorum. Primogenitus Ismahelis, Nabaioth, et Cedar, et Adbeel, et Mabsam,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -588,10 +855,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et Masma, et Duma, Massa, Hadad, et Thema,",
-        "Clem-Saints": "et Masma, et Duma, Massa, Hadad, et Thema,"
+        "Clem-Saints": "et Masma, et Duma, Massa, Hadad, et Thema,",
+        "VulgHetzenauer (1906)": "et Masma, et Duma, Massa, Hadad, et Thema,",
+        "VulgConte (2009)": "et Masma, et Duma, Massa, Hadad, et Thema,",
+        "VulgSistina (1590)": "et Masma, et Duma, Massa, Hadad, et Thema,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -607,11 +882,48 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Jetur, Naphis, Cedma: hi sunt filii Ismahelis.",
-        "Clem-Saints": "Jetur, Naphis, Cedma: hi sunt filii Ismahelis."
+        "Clem-Saints": "Jetur, Naphis, Cedma: hi sunt filii Ismahelis.",
+        "VulgHetzenauer (1906)": "Ietur, Naphis, Cedma. hi sunt filii Ismahelis.",
+        "VulgConte (2009)": "Ietur, Naphis, Cedma. Hi sunt filii Ismahelis.",
+        "VulgSistina (1590)": "Iachur, Naphis, Cedma. hi sunt filii Ismahelis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Jetur,",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "Iachur,",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 0,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ietur",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -626,10 +938,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii autem Ceturæ concubinæ Abraham, quos genuit: Zamran, Jecsan, Madan, Madian, Jesboc, et Sue. Porro filii Jecsan: Saba, et Dadan. Filii autem Dadan: Assurim, et Latussim, et Laomim.",
-        "Clem-Saints": "Filii autem Ceturæ concubinæ Abraham, quos genuit: Zamran, Jecsan, Madan, Madian, Jesboc, et Sue. Porro filii Jecsan: Saba, et Dadan. Filii autem Dadan: Assurim, et Latussim, et Laomim."
+        "Clem-Saints": "Filii autem Ceturæ concubinæ Abraham, quos genuit: Zamran, Jecsan, Madan, Madian, Jesboc, et Sue. Porro filii Jecsan: Saba, et Dadan. Filii autem Dadan: Assurim, et Latussim, et Laomim.",
+        "VulgHetzenauer (1906)": "Filii autem Ceturæ concubinæ Abraham, quos genuit: Zamran, Iecsan, Madan, Madian, Iesboc, et Sue. Porro filii Iecsan: Saba, et Dadan. Filii autem Dadan: Assurim, et Latussim, et Laomim.",
+        "VulgConte (2009)": "Filii autem Ceturæ concubinæ Abraham, quos genuit: Zamran, Iecsan, Madan, Madian, Iesboc, et Sue. Porro filii Iecsan: Saba, et Dadan. Filii autem Dadan: Assurim, et Latussim, et Laomim.",
+        "VulgSistina (1590)": "Filii autem Ceturae concubinae Abraham, quos genuit: Zamran, Iecsan, Madan, Madian, Iesboc, et Sue. Porro filii Iecsan: Saba, et Dadan. Filii autem Dadan: Assurim, et Latussim, et Laomim."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -645,10 +965,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii autem Madian: Epha, et Epher, et Henoch, et Abida, et Eldaa: omnes hi filii Ceturæ.",
-        "Clem-Saints": "Filii autem Madian: Epha, et Epher, et Henoch, et Abida, et Eldaa: omnes hi filii Ceturæ."
+        "Clem-Saints": "Filii autem Madian: Epha, et Epher, et Henoch, et Abida, et Eldaa: omnes hi filii Ceturæ.",
+        "VulgHetzenauer (1906)": "Filii autem Madian: Epha, et Epher, et Henoch, et Abida, et Eldaa. omnes hi, filii Ceturæ.",
+        "VulgConte (2009)": "Filii autem Madian: Epha, et Epher, et Henoch, et Abida, et Eldaa. Omnes hi, filii Ceturæ.",
+        "VulgSistina (1590)": "Filii autem Madian: Epha, et Epher, et Henoch, et Abida, et Eldaa. omnes hi, filii Ceturae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -664,10 +992,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Genuit autem Abraham Isaac: cujus fuerunt filii Esau, et Israël.",
-        "Clem-Saints": "Genuit autem Abraham Isaac: cujus fuerunt filii Esau, et Israël."
+        "Clem-Saints": "Genuit autem Abraham Isaac: cujus fuerunt filii Esau, et Israël.",
+        "VulgHetzenauer (1906)": "Genuit autem Abraham Isaac: cuius fuerunt filii Esau, et Israel.",
+        "VulgConte (2009)": "Genuit autem Abraham Isaac: cuius fuerunt filii Esau, et Israel.",
+        "VulgSistina (1590)": "Genuit autem Abraham Isaac: cuius fuerunt filii Esau, et Israel."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -683,10 +1019,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii Esau: Eliphaz, Rahuel, Jehus, Ihelom, et Core.",
-        "Clem-Saints": "Filii Esau: Eliphaz, Rahuel, Jehus, Ihelom, et Core."
+        "Clem-Saints": "Filii Esau: Eliphaz, Rahuel, Jehus, Ihelom, et Core.",
+        "VulgHetzenauer (1906)": "Filii Esau: Eliphaz, Rahuel, Iehus, Ihelom, et Core.",
+        "VulgConte (2009)": "Filii Esau: Eliphaz, Rahuel, Iehus, Ihelom, et Core.",
+        "VulgSistina (1590)": "Filii Esau: Eliphaz, Rahuel, Iehus, Ihelom, et Core."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -702,11 +1046,48 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii Eliphaz: Theman, Omar, Sephi, Gathan, Cenez, Thamna, Amalec.",
-        "Clem-Saints": "Filii Eliphaz: Theman, Omar, Sephi, Gathan, Cenez, Thamna, Amalec."
+        "Clem-Saints": "Filii Eliphaz: Theman, Omar, Sephi, Gathan, Cenez, Thamna, Amalec.",
+        "VulgHetzenauer (1906)": "Filii Eliphaz: Theman, Omar, Sephi, Gathan, Cenez, Thamna, Amalec.",
+        "VulgConte (2009)": "Filii Eliphaz: Theman, Omar, Sephi, Gathan, Cenez, et Thamna, Amalec.",
+        "VulgSistina (1590)": "Filii Eliphaz: Theman, Omar, Sephi, Gathan, Cenez, Thamna, Amalec."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "et",
+              "witnesses": [
+                "VulgConte (2009)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 7,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -721,10 +1102,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii Rahuel: Nahath, Zara, Samma, Meza.",
-        "Clem-Saints": "Filii Rahuel: Nahath, Zara, Samma, Meza."
+        "Clem-Saints": "Filii Rahuel: Nahath, Zara, Samma, Meza.",
+        "VulgHetzenauer (1906)": "Filii Rahuel: Nahath, Zara, Samma, Meza.",
+        "VulgConte (2009)": "Filii Rahuel: Nahath, Zara, Samma, Meza.",
+        "VulgSistina (1590)": "Filii Rahuel: Nahath, Zara, Samma, Meza."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -740,11 +1129,48 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii Seir: Lotan, Sobal, Sebeon, Ana, Dison, Eser, Disan.",
-        "Clem-Saints": "Filii Seir: Lotan, Sobal, Sebeon, Ana, Dison, Eser, Disan."
+        "Clem-Saints": "Filii Seir: Lotan, Sobal, Sebeon, Ana, Dison, Eser, Disan.",
+        "VulgHetzenauer (1906)": "Filii Seir: Lotan, Sobal, Sebeon, Ana, Dison, Eser, Disan.",
+        "VulgConte (2009)": "Filii Seir: Lotan, Sobal, Sebeon, Ana, Dison, Eser, Disan.",
+        "VulgSistina (1590)": "Filii Seir: Lotan, Sobal, Sebeon, Ava, Dison, Eser, Disan."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Ana,",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "Ava,",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 5,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ana",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -759,10 +1185,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii Lotan: Hori, Homam. Soror autem Lotan fuit Thamna.",
-        "Clem-Saints": "Filii Lotan: Hori, Homam. Soror autem Lotan fuit Thamna."
+        "Clem-Saints": "Filii Lotan: Hori, Homam. Soror autem Lotan fuit Thamna.",
+        "VulgHetzenauer (1906)": "Filii Lotan: Hori, Homam. Soror autem Lotan fuit Thamna.",
+        "VulgConte (2009)": "Filii Lotan: Hori, Homam. Soror autem Lotan fuit Thamna.",
+        "VulgSistina (1590)": "Filii Lotan: Hori, Homam. Soror autem Lotan fuit Thamna."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -778,10 +1212,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii Sobal: Alian, et Manahath, et Ebal, Sephi et Onam. Filii Sebeon: Aja et Ana. Filii Ana: Dison.",
-        "Clem-Saints": "Filii Sobal: Alian, et Manahath, et Ebal, Sephi et Onam. Filii Sebeon: Aja et Ana. Filii Ana: Dison."
+        "Clem-Saints": "Filii Sobal: Alian, et Manahath, et Ebal, Sephi et Onam. Filii Sebeon: Aja et Ana. Filii Ana: Dison.",
+        "VulgHetzenauer (1906)": "Filii Sobal: Alian, et Manahath, et Ebal, Sephi et Onam. Filii Sebeon: Aia et Ana. Filii Ana: Dison.",
+        "VulgConte (2009)": "Filii Sobal: Alian, et Manahath, et Ebal, Sephi et Onam. Filii Sebeon: Aia et Ana. Filii Ana: Dison.",
+        "VulgSistina (1590)": "Filii Sobal: Alian, et Manahath, et Ebal, Sephi et Onam. Filii Sebeon: Aia et Ana. Filii Ana: Dison."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -797,12 +1239,65 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii Dison: Hamram, et Heseban, et Jethran, et Charan.",
-        "Clem-Saints": "Filii Dison: Hamram, et Heseban, et Jethran, et Charan."
+        "Clem-Saints": "Filii Dison: Hamram, et Heseban, et Jethran, et Charan.",
+        "VulgHetzenauer (1906)": "Filii Dison: Hamram, et Eseban et Iethran, et Charan.",
+        "VulgConte (2009)": "Filii Dison: Hamram, et Eseban et Iethran, et Charan.",
+        "VulgSistina (1590)": "Filii Dison: Hamran, et Eseban et Iethran, et Charan."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
-      "disregarded": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Hamram,",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "Hamran,",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 2,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "hamram",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Heseban, / Eseban",
+            "Heseban, / Eseban",
+            "Heseban, / Eseban"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -816,10 +1311,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii Eser: Balaan, et Zavan, et Jacan. Filii Disan: Hus et Aran.",
-        "Clem-Saints": "Filii Eser: Balaan, et Zavan, et Jacan. Filii Disan: Hus et Aran."
+        "Clem-Saints": "Filii Eser: Balaan, et Zavan, et Jacan. Filii Disan: Hus et Aran.",
+        "VulgHetzenauer (1906)": "Filii Eser: Balaan, et Zavan, et Iacan. Filii Disan: Hus et Aran.",
+        "VulgConte (2009)": "Filii Eser: Balaan, et Zavan, et Iacan. Filii Disan: Hus et Aran.",
+        "VulgSistina (1590)": "Filii Eser: Balaan, et Zavan, et Iacan. Filii Disan: Hus et Aran."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -835,10 +1338,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Isti sunt reges qui imperaverunt in terra Edom, antequam esset rex super filios Israël. Bale filius Beor: et nomen civitatis ejus, Denaba.",
-        "Clem-Saints": "Isti sunt reges qui imperaverunt in terra Edom, antequam esset rex super filios Israël. Bale filius Beor: et nomen civitatis ejus, Denaba."
+        "Clem-Saints": "Isti sunt reges qui imperaverunt in terra Edom, antequam esset rex super filios Israël. Bale filius Beor: et nomen civitatis ejus, Denaba.",
+        "VulgHetzenauer (1906)": "Isti sunt reges, qui imperaverunt in Terra Edom antequam esset rex super filios Israel: Bale filius Beor: et nomen civitatis eius, Denaba.",
+        "VulgConte (2009)": "Isti sunt reges, qui imperaverunt in Terra Edom antequam esset rex super filios Israel: Bale filius Beor: et nomen civitatis eius, Denaba.",
+        "VulgSistina (1590)": "Isti sunt reges, qui imperaverunt in Terra Edom antequam esset rex super filios Israel: Bale filius Beor: et nomen civitatis eius, Denaba."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -854,10 +1365,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Mortuus est autem Bale, et regnavit pro eo Jobab filius Zare de Bosra.",
-        "Clem-Saints": "Mortuus est autem Bale, et regnavit pro eo Jobab filius Zare de Bosra."
+        "Clem-Saints": "Mortuus est autem Bale, et regnavit pro eo Jobab filius Zare de Bosra.",
+        "VulgHetzenauer (1906)": "Mortuus est autem Bale, et regnavit pro eo Iobab filius Zare de Bosra.",
+        "VulgConte (2009)": "Mortuus est autem Bale, et regnavit pro eo Iobab filius Zare de Bosra.",
+        "VulgSistina (1590)": "Mortuus est autem Bale, et regnavit pro eo Iobab filius Zare de Bosra."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -873,10 +1392,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Cumque et Jobab fuisset mortuus, regnavit pro eo Husam de terra Themanorum.",
-        "Clem-Saints": "Cumque et Jobab fuisset mortuus, regnavit pro eo Husam de terra Themanorum."
+        "Clem-Saints": "Cumque et Jobab fuisset mortuus, regnavit pro eo Husam de terra Themanorum.",
+        "VulgHetzenauer (1906)": "Cumque et Iobab fuisset mortuus, regnavit pro eo Husam de Terra Themanorum.",
+        "VulgConte (2009)": "Cumque et Iobab fuisset mortuus, regnavit pro eo Husam de Terra Themanorum.",
+        "VulgSistina (1590)": "Cumque et Iobab fuisset mortuus, regnavit pro eo Husam de Terra Themanorum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -892,10 +1419,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Obiit quoque et Husam, et regnavit pro eo Adad filius Badad, qui percussit Madian in terra Moab: et nomen civitatis ejus Avith.",
-        "Clem-Saints": "Obiit quoque et Husam, et regnavit pro eo Adad filius Badad, qui percussit Madian in terra Moab: et nomen civitatis ejus Avith."
+        "Clem-Saints": "Obiit quoque et Husam, et regnavit pro eo Adad filius Badad, qui percussit Madian in terra Moab: et nomen civitatis ejus Avith.",
+        "VulgHetzenauer (1906)": "Obiit quoque et Husam, et regnavit pro eo Adad filius Badad, qui percussit Madian in Terra Moab: et nomen civitatis eius Avith.",
+        "VulgConte (2009)": "Obiit quoque et Husam, et regnavit pro eo Adad filius Badad, qui percussit Madian in Terra Moab: et nomen civitatis eius Avith.",
+        "VulgSistina (1590)": "Obiit quoque et Husam, et regnavit pro eo Adad filius Badad, qui percussit Madian in Terra Moab: et nomen civitatis eius Avith."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -911,10 +1446,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Cumque et Adad fuisset mortuus, regnavit pro eo Semla de Masreca.",
-        "Clem-Saints": "Cumque et Adad fuisset mortuus, regnavit pro eo Semla de Masreca."
+        "Clem-Saints": "Cumque et Adad fuisset mortuus, regnavit pro eo Semla de Masreca.",
+        "VulgHetzenauer (1906)": "Cumque et Adad fuisset mortuus, regnavit pro eo Semla de Masreca.",
+        "VulgConte (2009)": "Cumque et Adad fuisset mortuus, regnavit pro eo Semla de Masreca.",
+        "VulgSistina (1590)": "Cumque et Adad fuisset mortuus, regnavit pro eo Semla de Masreca."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -930,10 +1473,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Sed et Semla mortuus est, et regnavit pro eo Saul de Rohoboth, quæ juxta amnem sita est.",
-        "Clem-Saints": "Sed et Semla mortuus est, et regnavit pro eo Saul de Rohoboth, quæ juxta amnem sita est."
+        "Clem-Saints": "Sed et Semla mortuus est, et regnavit pro eo Saul de Rohoboth, quæ juxta amnem sita est.",
+        "VulgHetzenauer (1906)": "Sed et Semla mortuus est, et regnavit pro eo Saul de Rohoboth, quæ iuxta amnem sita est.",
+        "VulgConte (2009)": "Sed et Semla mortuus est, et regnavit pro eo Saul de Rohoboth, quæ iuxta amnem sita est.",
+        "VulgSistina (1590)": "Sed et Semla mortuus est, et regnavit pro eo Saul de Rohoboth, quae iuxta amnem sita est."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -949,10 +1500,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Mortuo quoque Saul, regnavit pro eo Balanan filius Achobor.",
-        "Clem-Saints": "Mortuo quoque Saul, regnavit pro eo Balanan filius Achobor."
+        "Clem-Saints": "Mortuo quoque Saul, regnavit pro eo Balanan filius Achobor.",
+        "VulgHetzenauer (1906)": "Mortuo quoque Saul, regnavit pro eo Balanan filius Achobor.",
+        "VulgConte (2009)": "Mortuo quoque Saul, regnavit pro eo Balanan filius Achobor.",
+        "VulgSistina (1590)": "Mortuo quoque Saul, regnavit pro eo Balanan filius Achobor."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -968,10 +1527,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Sed et hic mortuus est, et regnavit pro eo Adad: cujus urbis nomen fuit Phau, et appellata est uxor ejus Meetabel filia Matred filiæ Mezaab.",
-        "Clem-Saints": "Sed et hic mortuus est, et regnavit pro eo Adad: cujus urbis nomen fuit Phau, et appellata est uxor ejus Meetabel filia Matred filiæ Mezaab."
+        "Clem-Saints": "Sed et hic mortuus est, et regnavit pro eo Adad: cujus urbis nomen fuit Phau, et appellata est uxor ejus Meetabel filia Matred filiæ Mezaab.",
+        "VulgHetzenauer (1906)": "Sed et hic mortuus est, et regnavit pro eo Adad: cuius urbis nomen fuit Phau, et appellata est uxor eius Meetabel filia Matred filiæ Mezaab.",
+        "VulgConte (2009)": "Sed et hic mortuus est, et regnavit pro eo Adad: cuius urbis nomen fuit Phau, et appellata est uxor eius Meetabel filia Matred filiæ Mezaab.",
+        "VulgSistina (1590)": "Sed et hic mortuus est, et regnavit pro eo Adad: cuius urbis nomen fuit Phau, et appellata est uxor eius Meetabel filia Matred filiae Mezaab."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -987,10 +1554,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Adad autem mortuo, duces pro regibus in Edom esse cœperunt: dux Thamna, dux Alva, dux Jetheth,",
-        "Clem-Saints": "Adad autem mortuo, duces pro regibus in Edom esse cœperunt: dux Thamna, dux Alva, dux Jetheth,"
+        "Clem-Saints": "Adad autem mortuo, duces pro regibus in Edom esse cœperunt: dux Thamna, dux Alva, dux Jetheth,",
+        "VulgHetzenauer (1906)": "Adad autem mortuo, duces pro regibus in Edom esse cœperunt: dux Thamna, dux Alva, dux Ietheth,",
+        "VulgConte (2009)": "Adad autem mortuo, duces pro regibus in Edom esse cœperunt: dux Thamna, dux Alva, dux Ietheth,",
+        "VulgSistina (1590)": "Adad autem mortuo, duces pro regibus in Edom esse coeperunt: dux Thamna, dux Alva, dux Ietheth,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -1006,10 +1581,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "dux Oolibama, dux Ela, dux Phinon,",
-        "Clem-Saints": "dux Oolibama, dux Ela, dux Phinon,"
+        "Clem-Saints": "dux Oolibama, dux Ela, dux Phinon,",
+        "VulgHetzenauer (1906)": "dux Oolibama, dux Ela, dux Phinon,",
+        "VulgConte (2009)": "dux Oolibama, dux Ela, dux Phinon,",
+        "VulgSistina (1590)": "dux Oolibama, dux Ela, dux Phinon,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -1025,10 +1608,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "dux Cenez, dux Theman, dux Mabsar,",
-        "Clem-Saints": "dux Cenez, dux Theman, dux Mabsar,"
+        "Clem-Saints": "dux Cenez, dux Theman, dux Mabsar,",
+        "VulgHetzenauer (1906)": "dux Cenez, dux Theman, dux Mabsar,",
+        "VulgConte (2009)": "dux Cenez, dux Theman, dux Mabsar,",
+        "VulgSistina (1590)": "dux Cenez, dux Theman, dux Mabsar,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -1044,10 +1635,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "dux Magdiel, dux Hiram: hi duces Edom.",
-        "Clem-Saints": "dux Magdiel, dux Hiram: hi duces Edom."
+        "Clem-Saints": "dux Magdiel, dux Hiram: hi duces Edom.",
+        "VulgHetzenauer (1906)": "dux Magdiel, dux Hiram. hi duces Edom.",
+        "VulgConte (2009)": "dux Magdiel, dux Hiram. Hi duces Edom.",
+        "VulgSistina (1590)": "dux Magdiel, dux Hiram. hi duces Edom."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",

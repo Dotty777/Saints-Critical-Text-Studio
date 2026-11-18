@@ -7,7 +7,7 @@
   "usfm_code": "GEN",
   "chapter": 13,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:09:58Z",
+  "updated_at": "2026-11-18T03:16:04Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -35,6 +35,29 @@
       "license": "CC BY-SA 4.0 (Digital Latin Library transcription)"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 61809,
@@ -45,10 +68,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Ascendit ergo Abram de Ægypto, ipse et uxor ejus, et omnia quæ habebat, et Lot cum eo, ad australem plagam.",
         "Clem-Saints": "Ascendit ergo Abram de Ægypto, ipse et uxor ejus, et omnia quæ habebat, et Lot cum eo, ad australem plagam.",
-        "Amiatinus (A)": "Ascendit ergo abram de aegypto ipse et uxor eius et omnia quae habebat et loth cum eo ad australem plagam"
+        "Amiatinus (A)": "Ascendit ergo abram de aegypto ipse et uxor eius et omnia quae habebat et loth cum eo ad australem plagam",
+        "VulgHetzenauer (1906)": "Ascendit ergo Abram de Ægypto, ipse et uxor eius, et omnia quæ habebat, et Lot cum eo ad australem plagam.",
+        "VulgConte (2009)": "Ascendit ergo Abram de Ægypto, ipse et uxor eius, et omnia quæ habebat, et Lot cum eo ad australem plagam.",
+        "VulgSistina (1590)": "Ascendit ergo Abram de Aegypto, ipse et uxor eius, et omnia quae habebat, et Lot cum eo ad australem plagam."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -154,10 +185,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Erat autem dives valde in possessione auri et argenti.",
         "Clem-Saints": "Erat autem dives valde in possessione auri et argenti.",
-        "Amiatinus (A)": "erat autem diues ualde in possessione argenti et auri"
+        "Amiatinus (A)": "erat autem diues ualde in possessione argenti et auri",
+        "VulgHetzenauer (1906)": "Erat autem dives valde in possessione auri et argenti.",
+        "VulgConte (2009)": "Erat autem dives valde in possessione auri et argenti.",
+        "VulgSistina (1590)": "Erat autem dives valde in possessione auri et argenti."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -174,9 +213,18 @@
                 "Clem-Saints"
               ],
               "weight_sum": 0.88
+            },
+            {
+              "reading": "argenti.",
+              "witnesses": [
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'argenti et auri' [Amiatinus (A)] (weight 0.97, confidence 53%) over auri et argenti (Clem1598-USFX, Clem-Saints).",
+          "note": "[Variation unit spanning several words] Adopted 'argenti et auri' [Amiatinus (A)] (weight 0.97, confidence 53%) over auri et argenti (Clem1598-USFX, Clem-Saints). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
           "word_index": 6,
           "word_count": 3,
           "kind": "word",
@@ -262,10 +310,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Reversusque est per iter, quo venerat, a meridie in Bethel, usque ad locum ubi prius fixerat tabernaculum inter Bethel et Hai,",
         "Clem-Saints": "Reversusque est per iter, quo venerat, a meridie in Bethel, usque ad locum ubi prius fixerat tabernaculum inter Bethel et Hai,",
-        "Amiatinus (A)": "reuersusque est per iter quo uenerat a meridie in bethel usque ad locum ubi prius fixerat tabernaculum inter bethel et ai"
+        "Amiatinus (A)": "reuersusque est per iter quo uenerat a meridie in bethel usque ad locum ubi prius fixerat tabernaculum inter bethel et ai",
+        "VulgHetzenauer (1906)": "Reversusque est per iter, quo venerat, a meridie in Bethel usque ad locum ubi prius fixerat tabernaculum inter Bethel et Hai:",
+        "VulgConte (2009)": "Reversusque est per iter, quo venerat, a meridie in Bethel usque ad locum ubi prius fixerat tabernaculum inter Bethel et Hai:",
+        "VulgSistina (1590)": "Reversusque est per iter, quo venerat, a meridie in Bethel usque ad locum ubi prius fixerat tabernaculum inter Bethel et Hai:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -349,10 +405,18 @@
       "witness_readings": {
         "Clem1598-USFX": "in loco altaris quod fecerat prius: et invocavit ibi nomen Domini.",
         "Clem-Saints": "in loco altaris quod fecerat prius: et invocavit ibi nomen Domini.",
-        "Amiatinus (A)": "in loco altaris quod fecerat prius et inuocauit ibi nomen domini"
+        "Amiatinus (A)": "in loco altaris quod fecerat prius et inuocauit ibi nomen domini",
+        "VulgHetzenauer (1906)": "in loco altaris quod fecerat prius, et invocavit ibi nomen Domini.",
+        "VulgConte (2009)": "in loco altaris quod fecerat prius, et invocavit ibi nomen Domini.",
+        "VulgSistina (1590)": "in loco altaris quod fecerat prius, et invocavit ibi nomen Domini."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -403,10 +467,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Sed et Lot qui erat cum Abram, fuerunt greges ovium, et armenta, et tabernacula.",
         "Clem-Saints": "Sed et Lot qui erat cum Abram, fuerunt greges ovium, et armenta, et tabernacula.",
-        "Amiatinus (A)": "sed et loth qui erat cum abram fuerunt greges ouium et armenta et tabernacula"
+        "Amiatinus (A)": "sed et loth qui erat cum abram fuerunt greges ouium et armenta et tabernacula",
+        "VulgHetzenauer (1906)": "Sed et Lot qui erat cum Abram, fuerunt greges ovium, et armenta, et tabernacula.",
+        "VulgConte (2009)": "Sed et Lot qui erat cum Abram, fuerunt greges ovium, et armenta, et tabernacula.",
+        "VulgSistina (1590)": "Sed et Lot qui erat cum Abram, fuerunt greges ovium, et armenta, et tabernacula."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -490,10 +562,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Nec poterat eos capere terra, ut habitarent simul: erat quippe substantia eorum multa, et nequibant habitare communiter.",
         "Clem-Saints": "Nec poterat eos capere terra, ut habitarent simul: erat quippe substantia eorum multa, et nequibant habitare communiter.",
-        "Amiatinus (A)": "nec poterat eos capere terra ut habitarent simul erat quippe substantia eorum multa et non quibant habitare communiter"
+        "Amiatinus (A)": "nec poterat eos capere terra ut habitarent simul erat quippe substantia eorum multa et non quibant habitare communiter",
+        "VulgHetzenauer (1906)": "Nec poterat eos capere terra, ut habitarent simul: erat quippe substantia eorum multa, et nequibant habitare communiter.",
+        "VulgConte (2009)": "Nec poterat eos capere terra, ut habitarent simul: erat quippe substantia eorum multa, et nequibant habitare communiter.",
+        "VulgSistina (1590)": "Nec poterat eos capere terra, ut habitarent simul: erat quippe substantia eorum multa, et nequibant habitare communiter."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 14,
@@ -507,7 +587,10 @@
               "adopt_text": "nequibant",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -620,10 +703,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Unde et facta est rixa inter pastores gregum Abram et Lot. Eo autem tempore Chananæus et Pherezæus habitabant in terra illa.",
         "Clem-Saints": "Unde et facta est rixa inter pastores gregum Abram et Lot. Eo autem tempore Chananæus et Pherezæus habitabant in terra illa.",
-        "Amiatinus (A)": "unde et facta est rixa inter pastores gregum abram et loth eo autem tempore chananeus et ferezeus habitabant in terra illa"
+        "Amiatinus (A)": "unde et facta est rixa inter pastores gregum abram et loth eo autem tempore chananeus et ferezeus habitabant in terra illa",
+        "VulgHetzenauer (1906)": "Unde et facta est rixa inter pastores gregum Abram et Lot. Eo autem tempore Chananæus et Pherezæus habitabant in terra illa.",
+        "VulgConte (2009)": "Unde et facta est rixa inter pastores gregum Abram et Lot. Eo autem tempore Chananæus et Pherezæus habitabant in terra illa.",
+        "VulgSistina (1590)": "Unde et facta est rixa inter pastores gregum Abram et Lot. Eo autem tempore Chananaeus et Pherezaeus habitabant in terra illa."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -718,10 +809,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Dixit ergo Abram ad Lot: Ne quæso sit jurgium inter me et te, et inter pastores meos et pastores tuos: fratres enim sumus.",
         "Clem-Saints": "Dixit ergo Abram ad Lot: Ne quæso sit jurgium inter me et te, et inter pastores meos et pastores tuos: fratres enim sumus.",
-        "Amiatinus (A)": "dixit ergo abram ad loth ne quaeso sit iurgium inter me et te et inter pastores meos et pastores tuos fratres enim sumus"
+        "Amiatinus (A)": "dixit ergo abram ad loth ne quaeso sit iurgium inter me et te et inter pastores meos et pastores tuos fratres enim sumus",
+        "VulgHetzenauer (1906)": "Dixit ergo Abram ad Lot: Ne quæso sit iurgium inter me et te, et inter pastores meos, et pastores tuos: fratres enim sumus.",
+        "VulgConte (2009)": "Dixit ergo Abram ad Lot: Ne quæso sit iurgium inter me et te, et inter pastores meos, et pastores tuos: fratres enim sumus.",
+        "VulgSistina (1590)": "Dixit ergo Abram ad Lot: Ne quaeso sit iurgium inter me et te, et inter pastores meos, et pastores tuos: fratres enim sumus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -838,10 +937,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Ecce universa terra coram te est: recede a me, obsecro: si ad sinistram ieris, ego dexteram tenebo: si tu dexteram elegeris, ego ad sinistram pergam.",
         "Clem-Saints": "Ecce universa terra coram te est: recede a me, obsecro: si ad sinistram ieris, ego dexteram tenebo: si tu dexteram elegeris, ego ad sinistram pergam.",
-        "Amiatinus (A)": "ecce uniuersa terra coram te est recede a me obsecro si ad sinistram ieris ego ad dexteram tenebo si tu dexteram elegeris ego ad sinistram pergam"
+        "Amiatinus (A)": "ecce uniuersa terra coram te est recede a me obsecro si ad sinistram ieris ego ad dexteram tenebo si tu dexteram elegeris ego ad sinistram pergam",
+        "VulgHetzenauer (1906)": "Ecce universa terra coram te est: recede a me, obsecro: si ad sinistram ieris, ego dexteram tenebo: si tu dexteram elegeris, ego ad sinistram pergam.",
+        "VulgConte (2009)": "Ecce universa terra coram te est: recede a me, obsecro: si ad sinistram ieris, ego dexteram tenebo: si tu dexteram elegeris, ego ad sinistram pergam.",
+        "VulgSistina (1590)": "Ecce universa terra coram te est: recede a me, obsecro: si ad sinistram ieris, ego dexteram tenebo: si tu dexteram elegeris, ego ad sinistram pergam."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 15,
@@ -855,7 +962,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1012,10 +1122,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Elevatis itaque Lot oculis, vidit omnem circa regionem Jordanis, quæ universa irrigabatur antequam subverteret Dominus Sodomam et Gomorrham, sicut paradisus Domini, et sicut Ægyptus venientibus in Segor.",
         "Clem-Saints": "Elevatis itaque Lot oculis, vidit omnem circa regionem Jordanis, quæ universa irrigabatur antequam subverteret Dominus Sodomam et Gomorrham, sicut paradisus Domini, et sicut Ægyptus venientibus in Segor.",
-        "Amiatinus (A)": "eleuatis itaque loth oculis uidit omnem circa regionem iordanis quae uniuersa inrigabatur antequam subuerteret dominus sodomam et gomorram sicut paradisus domini et sicut aegyptus uenientibus in segor"
+        "Amiatinus (A)": "eleuatis itaque loth oculis uidit omnem circa regionem iordanis quae uniuersa inrigabatur antequam subuerteret dominus sodomam et gomorram sicut paradisus domini et sicut aegyptus uenientibus in segor",
+        "VulgHetzenauer (1906)": "Elevatis itaque Lot oculis, vidit omnem circa regionem Iordanis, quæ universa irrigabatur antequam subverteret Dominus Sodomam et Gomorrham, sicut paradisus Domini, et sicut Ægyptus venientibus in Segor.",
+        "VulgConte (2009)": "Elevatis itaque Lot oculis, vidit omnem circa regionem Iordanis, quæ universa irrigabatur antequam subverteret Dominus Sodomam et Gomorrham, sicut Paradisus Domini, et sicut Ægyptus venientibus in Segor.",
+        "VulgSistina (1590)": "Elevatis itaque Lot oculis, vidit omnem circa regionem Iordanis, quae universa irrigabatur antequam subverteret Dominus Sodomam et Gomorrham, sicut paradisus Domini, et sicut Aegyptus venientibus in Segor."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1209,10 +1327,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Elegitque sibi Lot regionem circa Jordanem, et recessit ab oriente: divisique sunt alterutrum a fratre suo.",
         "Clem-Saints": "Elegitque sibi Lot regionem circa Jordanem, et recessit ab oriente: divisique sunt alterutrum a fratre suo.",
-        "Amiatinus (A)": "elegitque sibi loth regionem circa iordanem et recessit ab oriente diuisique sunt alterutrum a fratre suo"
+        "Amiatinus (A)": "elegitque sibi loth regionem circa iordanem et recessit ab oriente diuisique sunt alterutrum a fratre suo",
+        "VulgHetzenauer (1906)": "Elegitque sibi Lot regionem circa Iordanem, et recessit ab Oriente: divisique sunt alterutrum a fratre suo.",
+        "VulgConte (2009)": "Elegitque sibi Lot regionem circa Iordanem, et recessit ab Oriente: divisique sunt alterutrum a fratre suo.",
+        "VulgSistina (1590)": "Elegitque sibi Lot regionem circa Iordanem, et recessit ab Oriente: divisique sunt alterutrum a fratre suo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1296,10 +1422,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Abram habitavit in terra Chanaan; Lot vero moratus est in oppidis, quæ erant circa Jordanem, et habitavit in Sodomis.",
         "Clem-Saints": "Abram habitavit in terra Chanaan; Lot vero moratus est in oppidis, quæ erant circa Jordanem, et habitavit in Sodomis.",
-        "Amiatinus (A)": "abram habitauit in terra chanaan loth moratus est in oppidis quae erant circa iordanem et habitauit in sodomis"
+        "Amiatinus (A)": "abram habitauit in terra chanaan loth moratus est in oppidis quae erant circa iordanem et habitauit in sodomis",
+        "VulgHetzenauer (1906)": "Abram habitavit in terra Chanaan: Lot vero moratus est in oppidis, quæ erant circa Iordanem, et habitavit in Sodomis.",
+        "VulgConte (2009)": "Abram habitavit in terra Chanaan: Lot vero moratus est in oppidis, quæ erant circa Iordanem, et habitavit in Sodomis.",
+        "VulgSistina (1590)": "Abram habitavit in terra Chanaan: Lot vero moratus est in oppidis, quae erant circa Iordanem, et habitavit in Sodomis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -1313,7 +1447,10 @@
               "adopt_text": "vero",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1470,10 +1607,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Homines autem Sodomitæ pessimi erant, et peccatores coram Domino nimis.",
         "Clem-Saints": "Homines autem Sodomitæ pessimi erant, et peccatores coram Domino nimis.",
-        "Amiatinus (A)": "homines autem sodomitae pessimi erant et peccatores coram domino nimis"
+        "Amiatinus (A)": "homines autem sodomitae pessimi erant et peccatores coram domino nimis",
+        "VulgHetzenauer (1906)": "Homines autem Sodomitæ pessimi erant, et peccatores coram Domino nimis.",
+        "VulgConte (2009)": "Homines autem Sodomitæ pessimi erant, et peccatores coram Domino nimis.",
+        "VulgSistina (1590)": "Homines autem Sodomitae pessimi erant, et peccatores coram Domino nimis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1546,10 +1691,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Dixitque Dominus ad Abram, postquam divisus est ab eo Lot: Leva oculos tuos et vide a loco, in quo nunc es, ad aquilonem et meridiem, ad orientem et occidentem.",
         "Clem-Saints": "Dixitque Dominus ad Abram, postquam divisus est ab eo Lot: Leva oculos tuos et vide a loco, in quo nunc es, ad aquilonem et meridiem, ad orientem et occidentem.",
-        "Amiatinus (A)": "dixitque dominus ad abram postquam diuisus est loth ab eo leua oculos tuos et uide a loco in quo nunc es ad aquilonem et ad meridiem ad orientem et ad occidentem"
+        "Amiatinus (A)": "dixitque dominus ad abram postquam diuisus est loth ab eo leua oculos tuos et uide a loco in quo nunc es ad aquilonem et ad meridiem ad orientem et ad occidentem",
+        "VulgHetzenauer (1906)": "Dixitque Dominus ad Abram, postquam divisus est ab eo Lot: Leva oculos tuos, et vide a loco, in quo nunc es, ad aquilonem et meridiem, ad orientem et occidentem.",
+        "VulgConte (2009)": "Dixitque Dominus ad Abram, postquam divisus est ab eo Lot: Leva oculos tuos, et vide a loco, in quo nunc es, ad aquilonem et meridiem, ad orientem et occidentem.",
+        "VulgSistina (1590)": "Dixitque Dominus ad Abram, postquam divisus est ab eo Lot: Leva oculos tuos in directum, et vide a loco, in quo nunc es, ad aquilonem et meridiem, ad orientem et occidentem."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 7,
@@ -1563,7 +1716,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1615,7 +1771,10 @@
               "adopt_text": "Lot",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1656,6 +1815,35 @@
           "credited_witnesses": []
         },
         {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "in directum,",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 13,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.078,
+          "credited_witnesses": []
+        },
+        {
           "slot_index": 25,
           "lemma": "ad",
           "lemma_witnesses": [
@@ -1667,7 +1855,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1711,7 +1902,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1879,10 +2073,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Omnem terram, quam conspicis, tibi dabo, et semini tuo usque in sempiternum.",
         "Clem-Saints": "Omnem terram, quam conspicis, tibi dabo, et semini tuo usque in sempiternum.",
-        "Amiatinus (A)": "omnem terram quam conspicis tibi dabo et semini tuo usque in sempiternum"
+        "Amiatinus (A)": "omnem terram quam conspicis tibi dabo et semini tuo usque in sempiternum",
+        "VulgHetzenauer (1906)": "Omnem terram, quam conspicis, tibi dabo, et semini tuo usque in sempiternum.",
+        "VulgConte (2009)": "Omnem terram, quam conspicis, tibi dabo, et semini tuo usque in sempiternum.",
+        "VulgSistina (1590)": "Omnem terram, quam conspicis, tibi dabo, et semini tuo usque in sempiternum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1955,10 +2157,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Faciamque semen tuum sicut pulverem terræ: si quis potest hominum numerare pulverem terræ, semen quoque tuum numerare poterit.",
         "Clem-Saints": "Faciamque semen tuum sicut pulverem terræ: si quis potest hominum numerare pulverem terræ, semen quoque tuum numerare poterit.",
-        "Amiatinus (A)": "faciamque semen tuum sicut puluerem terrae si quis potest hominum numerare puluerem semen quoque tuum numerare poterit"
+        "Amiatinus (A)": "faciamque semen tuum sicut puluerem terrae si quis potest hominum numerare puluerem semen quoque tuum numerare poterit",
+        "VulgHetzenauer (1906)": "Faciamque semen tuum sicut pulverem terræ: si quis potest hominum numerare pulverem terræ, semen quoque tuum numerare poterit.",
+        "VulgConte (2009)": "Faciamque semen tuum sicut pulverem terræ: si quis potest hominum numerare pulverem terræ, semen quoque tuum numerare poterit.",
+        "VulgSistina (1590)": "Faciamque semen tuum sicut pulverem terrae: si quis potest hominum numerare pulverem terrae, semen quoque tuum numerare poterit."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 12,
@@ -1972,7 +2182,10 @@
               "adopt_text": "terræ",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2085,11 +2298,49 @@
       "witness_readings": {
         "Clem1598-USFX": "Surge, et perambula terram in longitudine et in latitudine sua: quia tibi daturus sum eam.",
         "Clem-Saints": "Surge, et perambula terram in longitudine et in latitudine sua: quia tibi daturus sum eam.",
-        "Amiatinus (A)": "surge et perambula terram in longitudine et in latitudine sua quia tibi daturus sum eam"
+        "Amiatinus (A)": "surge et perambula terram in longitudine et in latitudine sua quia tibi daturus sum eam",
+        "VulgHetzenauer (1906)": "Surge, et perambula terram in longitudine, et in latitudine sua: quia tibi daturus sum eam.",
+        "VulgConte (2009)": "Surge, et perambula terram in longitudine, et in latitudine sua: quia tibi daturus sum eam.",
+        "VulgSistina (1590)": "Surge ergo, et perambula terram in longitudine, et in latitudine sua: quia tibi daturus sum eam."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "ergo,",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 1,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -2139,10 +2390,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Movens igitur tabernaculum suum Abram, venit, et habitavit juxta convallem Mambre, quæ est in Hebron: ædificavitque ibi altare Domino.",
         "Clem-Saints": "Movens igitur tabernaculum suum Abram, venit, et habitavit juxta convallem Mambre, quæ est in Hebron: ædificavitque ibi altare Domino.",
-        "Amiatinus (A)": "Mouens igitur abram tabernaculum suum uenit et habitauit iuxta conuallem mambre quod est in hebron aedificauitque ibi altare domino"
+        "Amiatinus (A)": "Mouens igitur abram tabernaculum suum uenit et habitauit iuxta conuallem mambre quod est in hebron aedificauitque ibi altare domino",
+        "VulgHetzenauer (1906)": "Movens igitur tabernaculum suum Abram, venit et habitavit iuxta convallem Mambre, quæ est in Hebron: ædificavitque ibi altare Domino.",
+        "VulgConte (2009)": "Movens igitur tabernaculum suum Abram, venit et habitavit iuxta convallem Mambre, quæ est in Hebron: ædificavitque ibi altare Domino.",
+        "VulgSistina (1590)": "Movens igitur tabernaculum suum Abram, venit et habitavit iuxta convallem Mambre, quae est in Hebron: aedificavitque ibi altare Domino."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 2,
@@ -2156,7 +2415,10 @@
               "adopt_text": "",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2208,7 +2470,10 @@
               "adopt_text": "Abram",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2260,7 +2525,10 @@
               "adopt_text": "quæ",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }

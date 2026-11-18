@@ -7,7 +7,7 @@
   "usfm_code": "EXO",
   "chapter": 15,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:10:05Z",
+  "updated_at": "2026-11-18T03:16:13Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -28,6 +28,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 63409,
@@ -37,10 +60,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Tunc cecinit Moyses et filii Israël carmen hoc Domino, et dixerunt: Cantemus Domino: gloriose enim magnificatus est, equum et ascensorem dejecit in mare.",
-        "Clem-Saints": "Tunc cecinit Moyses et filii Israël carmen hoc Domino, et dixerunt: Cantemus Domino: gloriose enim magnificatus est, equum et ascensorem dejecit in mare."
+        "Clem-Saints": "Tunc cecinit Moyses et filii Israël carmen hoc Domino, et dixerunt: Cantemus Domino: gloriose enim magnificatus est, equum et ascensorem dejecit in mare.",
+        "VulgHetzenauer (1906)": "Tunc cecinit Moyses et filii Israel carmen hoc Domino, et dixerunt: Cantemus Domino: gloriose enim magnificatus est, equum et ascensorem deiecit in mare.",
+        "VulgConte (2009)": "Tunc cecinit Moyses et filii Israel carmen hoc Domino, et dixerunt: Cantemus Domino: gloriose enim magnificatus est, equum et ascensorem deiecit in mare.",
+        "VulgSistina (1590)": "Tunc cecinit Moyses et filii Israel carmen hoc Domino, et dixerunt: Cantemus Domino: gloriose enim magnificatus est, equum et ascensorem deiecit in mare."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -56,10 +87,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Fortitudo mea, et laus mea Dominus, et factus est mihi in salutem: iste Deus meus, et glorificabo eum: Deus patris mei, et exaltabo eum.",
-        "Clem-Saints": "Fortitudo mea, et laus mea Dominus, et factus est mihi in salutem: iste Deus meus, et glorificabo eum: Deus patris mei, et exaltabo eum."
+        "Clem-Saints": "Fortitudo mea, et laus mea Dominus, et factus est mihi in salutem: iste Deus meus, et glorificabo eum: Deus patris mei, et exaltabo eum.",
+        "VulgHetzenauer (1906)": "Fortitudo mea, et laus mea Dominus, et factus est mihi in salutem: iste Deus meus, et glorificabo eum: Deus patris mei, et exaltabo eum.",
+        "VulgConte (2009)": "Fortitudo mea, et laus mea Dominus, et factus est mihi in salutem: iste Deus meus, et glorificabo eum: Deus patris mei, et exaltabo eum.",
+        "VulgSistina (1590)": "Fortitudo mea, et laus mea Dominus, et factus est mihi in salutem: iste Deus meus, et glorificabo eum: Deus patris mei, et exaltabo eum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -75,10 +114,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Dominus quasi vir pugnator, Omnipotens nomen ejus,",
-        "Clem-Saints": "Dominus quasi vir pugnator, Omnipotens nomen ejus,"
+        "Clem-Saints": "Dominus quasi vir pugnator, Omnipotens nomen ejus,",
+        "VulgHetzenauer (1906)": "Dominus quasi vir pugnator, omnipotens nomen eius.",
+        "VulgConte (2009)": "Dominus quasi vir pugnator, omnipotens nomen eius.",
+        "VulgSistina (1590)": "Dominus quasi vir pugnator, omnipotens nomen eius."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -94,10 +141,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "currus Pharaonis et exercitum ejus projecit in mare: electi principes ejus submersi sunt in mari Rubro.",
-        "Clem-Saints": "currus Pharaonis et exercitum ejus projecit in mare: electi principes ejus submersi sunt in mari Rubro."
+        "Clem-Saints": "currus Pharaonis et exercitum ejus projecit in mare: electi principes ejus submersi sunt in mari Rubro.",
+        "VulgHetzenauer (1906)": "Currus Pharaonis et exercitum eius proiecit in mare: electi principes eius submersi sunt in Mari rubro.",
+        "VulgConte (2009)": "Currus Pharaonis et exercitum eius proiecit in mare: electi principes eius submersi sunt in Mari Rubro.",
+        "VulgSistina (1590)": "Currus Pharaonis et exercitum eius proiecit in mare: electi principes eius submersi sunt in Mari rubro."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -113,10 +168,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Abyssi operuerunt eos; descenderunt in profundum quasi lapis.",
-        "Clem-Saints": "Abyssi operuerunt eos; descenderunt in profundum quasi lapis."
+        "Clem-Saints": "Abyssi operuerunt eos; descenderunt in profundum quasi lapis.",
+        "VulgHetzenauer (1906)": "Abyssi operuerunt eos, descenderunt in profundum quasi lapis.",
+        "VulgConte (2009)": "Abyssi operuerunt eos, descenderunt in profundum quasi lapis.",
+        "VulgSistina (1590)": "Abyssi operuerunt eos, descenderunt in profundum quasi lapis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -132,10 +195,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Dextera tua, Domine, magnificata est in fortitudine: dextera tua, Domine, percussit inimicum.",
-        "Clem-Saints": "Dextera tua, Domine, magnificata est in fortitudine: dextera tua, Domine, percussit inimicum."
+        "Clem-Saints": "Dextera tua, Domine, magnificata est in fortitudine: dextera tua, Domine, percussit inimicum.",
+        "VulgHetzenauer (1906)": "Dextera tua Domine magnificata est in fortitudine: dextera tua, Domine, percussit inimicum.",
+        "VulgConte (2009)": "Dextera tua Domine magnificata est in fortitudine: dextera tua, Domine, percussit inimicum.",
+        "VulgSistina (1590)": "Dextera tua Domine magnificata est in fortitudine: dextera tua, Domine, percussit inimicum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -151,10 +222,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et in multitudine gloriæ tuæ deposuisti adversarios tuos: misisti iram tuam, quæ devoravit eos sicut stipulam.",
-        "Clem-Saints": "Et in multitudine gloriæ tuæ deposuisti adversarios tuos: misisti iram tuam, quæ devoravit eos sicut stipulam."
+        "Clem-Saints": "Et in multitudine gloriæ tuæ deposuisti adversarios tuos: misisti iram tuam, quæ devoravit eos sicut stipulam.",
+        "VulgHetzenauer (1906)": "Et in multitudine gloriæ tuæ deposuisti adversarios tuos: misisti iram tuam, quæ devoravit eos sicut stipulam.",
+        "VulgConte (2009)": "Et in multitudine gloriæ tuæ deposuisti adversarios tuos: misisti iram tuam, quæ devoravit eos sicut stipulam.",
+        "VulgSistina (1590)": "Et in multitudine gloriae tuae deposuisti adversarios tuos: misisti iram tuam, quae devoravit eos sicut stipulam."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -170,10 +249,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et in spiritu furoris tui congregatæ sunt aquæ: stetit unda fluens, congregata sunt abyssi in medio mari.",
-        "Clem-Saints": "Et in spiritu furoris tui congregatæ sunt aquæ: stetit unda fluens, congregata sunt abyssi in medio mari."
+        "Clem-Saints": "Et in spiritu furoris tui congregatæ sunt aquæ: stetit unda fluens, congregata sunt abyssi in medio mari.",
+        "VulgHetzenauer (1906)": "Et in spiritu furoris tui congregatæ sunt aquæ: stetit unda fluens, congregata sunt abyssi in medio mari.",
+        "VulgConte (2009)": "Et in spiritu furoris tui congregatæ sunt aquæ: stetit unda fluens, congregata sunt abyssi in medio mari.",
+        "VulgSistina (1590)": "Et in spiritu furoris tui congregatae sunt aquae: stetit unda fluens, congregata sunt abyssi in medio mari."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -189,10 +276,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Dixit inimicus: Persequar et comprehendam, dividam spolia, implebitur anima mea: evaginabo gladium meum, interficiet eos manus mea.",
-        "Clem-Saints": "Dixit inimicus: Persequar et comprehendam, dividam spolia, implebitur anima mea: evaginabo gladium meum, interficiet eos manus mea."
+        "Clem-Saints": "Dixit inimicus: Persequar et comprehendam, dividam spolia, implebitur anima mea: evaginabo gladium meum, interficiet eos manus mea.",
+        "VulgHetzenauer (1906)": "Dixit inimicus: Persequar et comprehendam, dividam spolia, implebitur anima mea: evaginabo gladium meum, interficiet eos manus mea.",
+        "VulgConte (2009)": "Dixit inimicus: Persequar et comprehendam, dividam spolia, implebitur anima mea: evaginabo gladium meum, interficiet eos manus mea.",
+        "VulgSistina (1590)": "Dixit inimicus: Persequar et comprehendam, dividam spolia, implebitur anima mea: evaginabo gladium meum, interficiet eos manus mea."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -208,10 +303,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Flavit spiritus tuus, et operuit eos mare: submersi sunt quasi plumbum in aquis vehementibus.",
-        "Clem-Saints": "Flavit spiritus tuus, et operuit eos mare: submersi sunt quasi plumbum in aquis vehementibus."
+        "Clem-Saints": "Flavit spiritus tuus, et operuit eos mare: submersi sunt quasi plumbum in aquis vehementibus.",
+        "VulgHetzenauer (1906)": "Flavit spiritus tuus, et operuit eos mare: submersi sunt quasi plumbum in aquis vehementibus.",
+        "VulgConte (2009)": "Flavit spiritus tuus, et operuit eos mare: submersi sunt quasi plumbum in aquis vehementibus.",
+        "VulgSistina (1590)": "Flavit spiritus tuus, et operuit eos mare: submersi sunt quasi plumbum in aquis vehementibus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -227,10 +330,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Quis similis tui in fortibus, Domine? quis similis tui, magnificus in sanctitate, terribilis atque laudabilis, faciens mirabilia?",
-        "Clem-Saints": "Quis similis tui in fortibus, Domine? quis similis tui, magnificus in sanctitate, terribilis atque laudabilis, faciens mirabilia?"
+        "Clem-Saints": "Quis similis tui in fortibus, Domine? quis similis tui, magnificus in sanctitate, terribilis atque laudabilis, faciens mirabilia?",
+        "VulgHetzenauer (1906)": "Quis similis tui in fortibus Domine? quis similis tui, magnificus in sanctitate, terribilis atque laudabilis, faciens mirabilia?",
+        "VulgConte (2009)": "Quis similis tui in fortibus Domine? quis similis tui, magnificus in sanctitate, terribilis atque laudabilis, faciens mirabilia?",
+        "VulgSistina (1590)": "Quis similis tui in fortibus Domine? quis similis tui, magnificus in sanctitate, terribilis atque laudabilis, faciens mirabilia?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -246,10 +357,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Extendisti manum tuam, et devoravit eos terra.",
-        "Clem-Saints": "Extendisti manum tuam, et devoravit eos terra."
+        "Clem-Saints": "Extendisti manum tuam, et devoravit eos terra.",
+        "VulgHetzenauer (1906)": "Extendisti manum tuam, et devoravit eos terra.",
+        "VulgConte (2009)": "Extendisti manum tuam, et devoravit eos terra.",
+        "VulgSistina (1590)": "Extendisti manum tuam, et devoravit eos terra."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -265,10 +384,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Dux fuisti in misericordia tua populo quem redemisti: et portasti eum in fortitudine tua, ad habitaculum sanctum tuum.",
-        "Clem-Saints": "Dux fuisti in misericordia tua populo quem redemisti: et portasti eum in fortitudine tua, ad habitaculum sanctum tuum."
+        "Clem-Saints": "Dux fuisti in misericordia tua populo quem redemisti: et portasti eum in fortitudine tua, ad habitaculum sanctum tuum.",
+        "VulgHetzenauer (1906)": "Dux fuisti in misericordia tua populo quem redemisti: et portasti eum in fortitudine tua, ad habitaculum sanctum tuum.",
+        "VulgConte (2009)": "Dux fuisti in misericordia tua populo quem redemisti: et portasti eum in fortitudine tua, ad habitaculum sanctum tuum.",
+        "VulgSistina (1590)": "Dux fuisti in misericordia tua populo quem redemisti: et portasti eum in fortitudine tua, ad habitaculum sanctum tuum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -284,10 +411,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Ascenderunt populi, et irati sunt: dolores obtinuerunt habitatores Philisthiim.",
-        "Clem-Saints": "Ascenderunt populi, et irati sunt: dolores obtinuerunt habitatores Philisthiim."
+        "Clem-Saints": "Ascenderunt populi, et irati sunt: dolores obtinuerunt habitatores Philisthiim.",
+        "VulgHetzenauer (1906)": "Ascenderunt populi, et irati sunt: dolores obtinuerunt habitatores Philisthiim.",
+        "VulgConte (2009)": "Ascenderunt populi, et irati sunt: dolores obtinuerunt habitatores Philisthiim.",
+        "VulgSistina (1590)": "Ascenderunt populi, et irati sunt: dolores obtinuerunt habitatores Philisthiim."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -303,10 +438,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Tunc conturbati sunt principes Edom, robustos Moab obtinuit tremor: obriguerunt omnes habitatores Chanaan.",
-        "Clem-Saints": "Tunc conturbati sunt principes Edom, robustos Moab obtinuit tremor: obriguerunt omnes habitatores Chanaan."
+        "Clem-Saints": "Tunc conturbati sunt principes Edom, robustos Moab obtinuit tremor: obriguerunt omnes habitatores Chanaan.",
+        "VulgHetzenauer (1906)": "Tunc conturbati sunt principes Edom, robustos Moab obtinuit tremor: obriguerunt omnes habitatores Chanaan.",
+        "VulgConte (2009)": "Tunc conturbati sunt principes Edom, robustos Moab obtinuit tremor: obriguerunt omnes habitatores Chanaan.",
+        "VulgSistina (1590)": "Tunc conturbati sunt principes Edom, robustos Moab obtinuit tremor: obriguerunt omnes habitatores Chanaan."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -322,10 +465,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Irruat super eos formido et pavor, in magnitudine brachii tui: fiant immobiles quasi lapis, donec pertranseat populus tuus, Domine, donec pertranseat populus tuus iste, quem possedisti.",
-        "Clem-Saints": "Irruat super eos formido et pavor, in magnitudine brachii tui: fiant immobiles quasi lapis, donec pertranseat populus tuus, Domine, donec pertranseat populus tuus iste, quem possedisti."
+        "Clem-Saints": "Irruat super eos formido et pavor, in magnitudine brachii tui: fiant immobiles quasi lapis, donec pertranseat populus tuus, Domine, donec pertranseat populus tuus iste, quem possedisti.",
+        "VulgHetzenauer (1906)": "Irruat super eos formido et pavor, in magnitudine brachii tui: fiant immobiles quasi lapis, donec pertranseat populus tuus Domine, donec pertranseat populus tuus iste, quem possedisti.",
+        "VulgConte (2009)": "Irruat super eos formido et pavor, in magnitudine brachii tui: fiant immobiles quasi lapis, donec pertranseat populus tuus Domine, donec pertranseat populus tuus iste, quem possedisti.",
+        "VulgSistina (1590)": "Irruat super eos formido et pavor, in magnitudine brachii tui: fiant immobiles quasi lapis, donec pertranseat populus tuus Domine, donec pertranseat populus tuus iste, quem possedisti."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -341,12 +492,36 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Introduces eos, et plantabis in monte hæreditatis tuæ, firmissimo habitaculo tuo quod operatus es, Domine: sanctuarium tuum, Domine, quod firmaverunt manus tuæ.",
-        "Clem-Saints": "Introduces eos, et plantabis in monte hæreditatis tuæ, firmissimo habitaculo tuo quod operatus es, Domine: sanctuarium tuum, Domine, quod firmaverunt manus tuæ."
+        "Clem-Saints": "Introduces eos, et plantabis in monte hæreditatis tuæ, firmissimo habitaculo tuo quod operatus es, Domine: sanctuarium tuum, Domine, quod firmaverunt manus tuæ.",
+        "VulgHetzenauer (1906)": "Introduces eos, et plantabis in monte hereditatis tuæ, firmissimo habitaculo tuo quod operatus es Domine: sanctuarium tuum Domine, quod firmaverunt manus tuæ.",
+        "VulgConte (2009)": "Introduces eos, et plantabis in monte hereditatis tuæ, firmissimo habitaculo tuo quod operatus es Domine: sanctuarium tuum Domine, quod firmaverunt manus tuæ.",
+        "VulgSistina (1590)": "Introduces eos, et plantabis in monte hereditatis tuae, firmissimo habitaculo tuo quod operatus es Domine: sanctuarium tuum Domine, quod firmaverunt manus tuae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "hæreditatis / hereditatis",
+            "hæreditatis / hereditatis",
+            "hæreditatis / hereditatis"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -360,10 +535,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Dominus regnabit in æternum et ultra.",
-        "Clem-Saints": "Dominus regnabit in æternum et ultra."
+        "Clem-Saints": "Dominus regnabit in æternum et ultra.",
+        "VulgHetzenauer (1906)": "Dominus regnabit in æternum et ultra.",
+        "VulgConte (2009)": "Dominus regnabit in æternum et ultra.",
+        "VulgSistina (1590)": "Dominus regnabit in aeternum et ultra."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -379,10 +562,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Ingressus est enim eques Pharao cum curribus et equitibus ejus in mare: et reduxit super eos Dominus aquas maris: filii autem Israël ambulaverunt per siccum in medio ejus.",
-        "Clem-Saints": "Ingressus est enim eques Pharao cum curribus et equitibus ejus in mare: et reduxit super eos Dominus aquas maris: filii autem Israël ambulaverunt per siccum in medio ejus."
+        "Clem-Saints": "Ingressus est enim eques Pharao cum curribus et equitibus ejus in mare: et reduxit super eos Dominus aquas maris: filii autem Israël ambulaverunt per siccum in medio ejus.",
+        "VulgHetzenauer (1906)": "Ingressus est enim eques Pharao cum curribus et equitibus eius in mare: et reduxit super eos Dominus aquas maris: filii autem Israel ambulaverunt per siccum in medio eius.",
+        "VulgConte (2009)": "Ingressus est enim eques Pharao cum curribus et equitibus eius in mare: et reduxit super eos Dominus aquas maris: filii autem Israel ambulaverunt per siccum in medio eius.",
+        "VulgSistina (1590)": "Ingressus est enim eques Pharao cum curribus et equitibus eius in mare: et reduxit super eos Dominus aquas maris: filii autem Israel ambulaverunt per siccum in medio eius."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -398,10 +589,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Sumpsit ergo Maria prophetissa, soror Aaron, tympanum in manu sua: egressæque sunt omnes mulieres post eam cum tympanis et choris,",
-        "Clem-Saints": "Sumpsit ergo Maria prophetissa, soror Aaron, tympanum in manu sua: egressæque sunt omnes mulieres post eam cum tympanis et choris,"
+        "Clem-Saints": "Sumpsit ergo Maria prophetissa, soror Aaron, tympanum in manu sua: egressæque sunt omnes mulieres post eam cum tympanis et choris,",
+        "VulgHetzenauer (1906)": "Sumpsit ergo Maria prophetissa, soror Aaron, tympanum in manu sua: egressæque sunt omnes mulieres post eam cum tympanis et choris,",
+        "VulgConte (2009)": "Sumpsit ergo Maria prophetissa, soror Aaron, tympanum in manu sua: egressæque sunt omnes mulieres post eam cum tympanis et choris,",
+        "VulgSistina (1590)": "Sumpsit ergo Maria prophetissa, soror Aaron, tympanum in manu sua: egressaeque sunt omnes mulieres post eam cum tympanis et choris,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -417,10 +616,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "quibus præcinebat, dicens: Cantemus Domino, gloriose enim magnificatus est: equum et ascensorem ejus dejecit in mare.",
-        "Clem-Saints": "quibus præcinebat, dicens: Cantemus Domino, gloriose enim magnificatus est: equum et ascensorem ejus dejecit in mare."
+        "Clem-Saints": "quibus præcinebat, dicens: Cantemus Domino, gloriose enim magnificatus est: equum et ascensorem ejus dejecit in mare.",
+        "VulgHetzenauer (1906)": "quibus præcinebat, dicens: Cantemus Domino, gloriose enim magnificatus est, equum et ascensorem eius deiecit in mare.",
+        "VulgConte (2009)": "quibus præcinebat, dicens: Cantemus Domino, gloriose enim magnificatus est, equum et ascensorem eius deiecit in mare.",
+        "VulgSistina (1590)": "quibus praecinebat, dicens: Cantemus Domino, gloriose enim magnificatus est, equum et ascensorem eius deiecit in mare."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -436,10 +643,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Tulit autem Moyses Israël de mari Rubro, et egressi sunt in desertum Sur: ambulaveruntque tribus diebus per solitudinem, et non inveniebant aquam.",
-        "Clem-Saints": "Tulit autem Moyses Israël de mari Rubro, et egressi sunt in desertum Sur: ambulaveruntque tribus diebus per solitudinem, et non inveniebant aquam."
+        "Clem-Saints": "Tulit autem Moyses Israël de mari Rubro, et egressi sunt in desertum Sur: ambulaveruntque tribus diebus per solitudinem, et non inveniebant aquam.",
+        "VulgHetzenauer (1906)": "Tulit autem Moyses Israel de mari rubro, et egressi sunt in desertum Sur: ambulaveruntque tribus diebus per solitudinem, et non inveniebant aquam.",
+        "VulgConte (2009)": "Tulit autem Moyses Israel de Mari Rubro, et egressi sunt in desertum Sur: ambulaveruntque tribus diebus per solitudinem, et non inveniebant aquam.",
+        "VulgSistina (1590)": "Tulit autem Moyses Israel de mari rubro, et egressi sunt in desertum Sur: ambulaveruntque tribus diebus per solitudinem, et non inveniebant aquam."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -455,10 +670,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et venerunt in Mara, nec poterant bibere aquas de Mara, eo quod essent amaræ: unde et congruum loco nomen imposuit, vocans illum Mara, id est, amaritudinem.",
-        "Clem-Saints": "Et venerunt in Mara, nec poterant bibere aquas de Mara, eo quod essent amaræ: unde et congruum loco nomen imposuit, vocans illum Mara, id est, amaritudinem."
+        "Clem-Saints": "Et venerunt in Mara, nec poterant bibere aquas de Mara, eo quod essent amaræ: unde et congruum loco nomen imposuit, vocans illum Mara, id est, amaritudinem.",
+        "VulgHetzenauer (1906)": "Et venerunt in Mara, nec poterant bibere aquas de Mara, eo quod essent amaræ: unde et congruum loco nomen imposuit, vocans illum Mara, id est, amaritudinem.",
+        "VulgConte (2009)": "Et venerunt in Mara, nec poterant bibere aquas de Mara, eo quod essent amaræ: unde et congruum loco nomen imposuit, vocans illum Mara, id est, amaritudinem.",
+        "VulgSistina (1590)": "Et venerunt in Mara, nec poterant bibere aquas de Mara, eo quod essent amarae: unde et congruum loco nomen imposuit, vocans illum Mara, id est, amaritudinem."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -474,10 +697,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et murmuravit populus contra Moysen, dicens: Quid bibemus?",
-        "Clem-Saints": "Et murmuravit populus contra Moysen, dicens: Quid bibemus?"
+        "Clem-Saints": "Et murmuravit populus contra Moysen, dicens: Quid bibemus?",
+        "VulgHetzenauer (1906)": "Et murmuravit populus contra Moysen, dicens: Quid bibemus?",
+        "VulgConte (2009)": "Et murmuravit populus contra Moysen, dicens: Quid bibemus?",
+        "VulgSistina (1590)": "Et murmuravit populus contra Moysen, dicens: Quid bibemus?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -493,10 +724,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "At ille clamavit ad Dominum, qui ostendit ei lignum: quod cum misisset in aquas, in dulcedinem versæ sunt: ibi constituit ei præcepta, atque judicia, et ibi tentavit eum,",
-        "Clem-Saints": "At ille clamavit ad Dominum, qui ostendit ei lignum: quod cum misisset in aquas, in dulcedinem versæ sunt: ibi constituit ei præcepta, atque judicia, et ibi tentavit eum,"
+        "Clem-Saints": "At ille clamavit ad Dominum, qui ostendit ei lignum: quod cum misisset in aquas, in dulcedinem versæ sunt: ibi constituit ei præcepta, atque judicia, et ibi tentavit eum,",
+        "VulgHetzenauer (1906)": "At ille clamavit ad Dominum. qui ostendit ei lignum: quod cum misisset in aquas, in dulcedinem versæ sunt. ibi constituit ei præcepta, atque iudicia, et ibi tentavit eum,",
+        "VulgConte (2009)": "At ille clamavit ad Dominum, qui ostendit ei lignum: quod cum misisset in aquas, in dulcedinem versæ sunt. Ibi constituit ei præcepta, atque iudicia, et ibi tentavit eum,",
+        "VulgSistina (1590)": "At ille clamavit ad Dominum. qui ostendit ei lignum: quod cum misisset in aquas, in dulcedinem versae sunt. ibi constituit ei praecepta, atque iudicia, et ibi tentavit eum,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -512,11 +751,76 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "dicens: Si audieris vocem Domini Dei tui, et quod rectum est coram eo feceris, et obedieris mandatis ejus, custodierisque omnia præcepta illius, cunctum languorem, quem posui in Ægypto, non inducam super te: ego enim Dominus sanator tuus.",
-        "Clem-Saints": "dicens: Si audieris vocem Domini Dei tui, et quod rectum est coram eo feceris, et obedieris mandatis ejus, custodierisque omnia præcepta illius, cunctum languorem, quem posui in Ægypto, non inducam super te: ego enim Dominus sanator tuus."
+        "Clem-Saints": "dicens: Si audieris vocem Domini Dei tui, et quod rectum est coram eo feceris, et obedieris mandatis ejus, custodierisque omnia præcepta illius, cunctum languorem, quem posui in Ægypto, non inducam super te: ego enim Dominus sanator tuus.",
+        "VulgHetzenauer (1906)": "dicens: Si audieris vocem Domini Dei tui, et quod rectum est coram eo feceris, et obedieris mandatis eius, custodierisque omnia præcepta illius, cunctum languorem, quem posui in Ægypto, non inducam super te: ego enim Dominus sanator tuus.",
+        "VulgConte (2009)": "dicens: Si audieris vocem Domini Dei tui, et quod rectum est coram eo feceris, et obedieris mandatis eius, custodierisque omnia præcepta illius, cunctum languorem, quem posui in Ægypto, non inducam super te: ego enim Dominus sanator tuus.",
+        "VulgSistina (1590)": "dicens: Si audieris vocem Domini Dei tui, et quod rectum est coram eo feceris, et obedieris mandatis eius, custodierisque omnia praecepta illius, cunctum languorem, quem posui in Aegypto, non inducam super te: ego enim sum Dominus Deus sanator tuus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "sum",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 34,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "Deus",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 35,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -531,10 +835,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Venerunt autem in Elim filii Israël, ubi erant duodecim fontes aquarum, et septuaginta palmæ: et castrametati sunt juxta aquas.",
-        "Clem-Saints": "Venerunt autem in Elim filii Israël, ubi erant duodecim fontes aquarum, et septuaginta palmæ: et castrametati sunt juxta aquas."
+        "Clem-Saints": "Venerunt autem in Elim filii Israël, ubi erant duodecim fontes aquarum, et septuaginta palmæ: et castrametati sunt juxta aquas.",
+        "VulgHetzenauer (1906)": "Venerunt autem in Elim filii Israel, ubi erant duodecim fontes aquarum, et septuaginta palmæ: et castrametati sunt iuxta aquas.",
+        "VulgConte (2009)": "Venerunt autem in Elim filii Israel, ubi erant duodecim fontes aquarum, et septuaginta palmæ: et castrametati sunt iuxta aquas.",
+        "VulgSistina (1590)": "Venerunt autem in Elim filii Israel, ubi erant duodecim fontes aquarum, et septuaginta palmae: et castrametati sunt iuxta aquas."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",

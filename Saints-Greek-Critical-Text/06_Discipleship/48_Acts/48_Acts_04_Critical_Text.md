@@ -1,8 +1,8 @@
 # Acts 04 — Saints Greek Critical Text
 
-**Division:** `06_Discipleship` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T15:08:03Z`
+**Division:** `06_Discipleship` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:13:47Z`
 
-**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Numbering anchor for this chapter: `SBLGNT`. Spelling and punctuation follow `SBLGNT` where it attests the adopted reading.
+**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62. Numbering anchor for this chapter: `SBLGNT`. Spelling and punctuation follow `SBLGNT` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -21,6 +21,16 @@
 | **TR (KJTR)** | Textus Receptus (CNTR KJTR Collation) | Tier 3 | `0.60` | CC BY 4.0 | Reformation Textus Receptus Tradition |
 | **B (03)** | Codex Vaticanus Direct Transcription (CNTR Early MSS) | Tier 4 | `0.98` | CC BY-SA 4.0 | Premier Alexandrian Uncial |
 | **א (01)** | Codex Sinaiticus Direct Transcription (CNTR Early MSS) | Tier 4 | `0.96` | CC BY-SA 4.0 | Alexandrian / Western Mixed Uncial |
+
+### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
+
+| Siglum | Witness Title | Tier | License | Text-Type |
+| :--- | :--- | :---: | :--- | :--- |
+| **TCGNT (Byz)** | The Text-Critical Greek New Testament: Byzantine Text (Robert Adam Boyd) | Tier 3 | Public Domain | Byzantine Majority Manuscript Collation (TuT / ECM / Hoskier) |
+| **PT1904 (Byz)** | 1904 Ecumenical Patriarchal Greek New Testament (Basileios Antoniades) | Tier 3 | Public Domain | Constantinopolitan Lectionary & Byzantine Ecclesiastical Majority |
+| **TR-Scrivener (1894)** | Scrivener Textus Receptus (Cambridge 1894 Polytonic Edition) | Tier 3 | Public Domain / GPL-3.0 | Beza 1598 / KJV-Underlying Textus Receptus |
+| **TR-Boyd (Elz/Scr/Steph)** | Polytonic Textus Receptus (Stephanus 1550 / Elzevir 1624 / Scrivener 1894) | Tier 3 | Public Domain | Reformation Printed Textus Receptus |
 
 ### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
 | Source | Status | Reason Excluded from Open Critical Text |
@@ -75,7 +85,7 @@
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
 ### Acts 4:1
-- **Apparatus:** `ἱερεῖς` א (01) SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **ἀρχιερεῖς** B (03) SRGNT *(lexical substitution)*
+- **Apparatus:** `ἱερεῖς` א (01) SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **ἀρχιερεῖς** B (03) SRGNT *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts, modern critical editions.
 - *Disregarded Surface Variant:* kept `Λαλούντων` over `λαλουντων`, `λαλούντων` (B (03), BHP, א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `δὲ` over `δε` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -96,7 +106,7 @@
 - *Disregarded Surface Variant:* kept `Σαδδουκαῖοι,` over `σαδδουκαιοι` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:2
-- **Apparatus:** `τὴν ἐκ` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP TR (KJTR) **]** **τῶν** RP2018 (Byz) *(lexical substitution)*
+- **Apparatus:** `τὴν ἐκ` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP TR (KJTR) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **τῶν** RP2018 (Byz) PT1904 (Byz) TCGNT (Byz) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
 - *Disregarded Surface Variant:* kept `διαπονούμενοι` over `διαπονουμενοι`, `Διαπονούμενοι` (B (03), TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `διὰ` over `δια` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -115,7 +125,7 @@
 - *Disregarded Surface Variant:* kept `νεκρῶν,` over `νεκρων` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:3
-- **Apparatus:** `αὔριον` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **γαυριον** א (01) *(lexical substitution)*
+- **Apparatus:** `αὔριον` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **γαυριον** א (01) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
 - *Disregarded Surface Variant:* kept `καὶ` over `και`, `Καὶ` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἐπέβαλον` over `επεβαλον` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -134,9 +144,9 @@
 - *Disregarded Surface Variant:* kept `ἤδη.` over `ηδη` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:4
-- **Apparatus:** `om.` B (03) א (01) SRGNT Nestle1904 BHP **]** **ὁ** SBLGNT RP2018 (Byz) TR (KJTR) *(omission / addition)*
+- **Apparatus:** `om.` B (03) א (01) SRGNT Nestle1904 BHP **]** **ὁ** SBLGNT RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical, modern critical editions.
-- **Apparatus:** `ὡς` B (03) SRGNT SBLGNT Nestle1904 BHP **]** **ὡσεὶ** RP2018 (Byz) TR (KJTR) ; **om.** א (01) *(omission / addition)*
+- **Apparatus:** `ὡς` B (03) SRGNT SBLGNT Nestle1904 BHP **]** **ὡσεὶ** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) ; **om.** א (01) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical, early manuscripts.
 - *Disregarded Surface Variant:* kept `πολλοὶ` over `πολλοι`, `Πολλοὶ` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `δὲ` over `δε` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -154,13 +164,13 @@
 - *Disregarded Surface Variant:* kept `πέντε.` over `πεντε` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:5
-- **Apparatus:** `τοὺς` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **om.** RP2018 (Byz) TR (KJTR) *(omission / addition)*
+- **Apparatus:** `τοὺς` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP PT1904 (Byz) **]** **om.** RP2018 (Byz) TR (KJTR) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `τοὺς` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **om.** RP2018 (Byz) TR (KJTR) *(omission / addition)*
+- **Apparatus:** `τοὺς` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **om.** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `ἐν` B (03) SRGNT SBLGNT Nestle1904 BHP **]** **εἰς** א (01) RP2018 (Byz) TR (KJTR) *(lexical substitution)*
+- **Apparatus:** `ἐν` B (03) SRGNT SBLGNT Nestle1904 BHP **]** **εἰς** א (01) RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical, early manuscripts.
-- **Apparatus:** `Ἰερουσαλήμ` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **ιηλμ̅ (= ιηλμ)** א (01) *(lexical substitution)*
+- **Apparatus:** `Ἰερουσαλήμ` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **ιηλμ̅ (= ιηλμ)** א (01) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
 - *Disregarded Surface Variant:* kept `Ἐγένετο` over `εγενετο`, `ἐγένετο` (B (03), BHP, א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `δὲ` over `δε` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -177,11 +187,11 @@
 - *Disregarded Surface Variant:* kept `γραμματεῖς` over `γραμματεισ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:6
-- **Apparatus:** `Ἅννας ὁ ἀρχιερεὺς καὶ Καϊάφας` B (03) א (01) SRGNT SBLGNT BHP Nestle1904 **]** **Ἄνναν τὸν ἀρχιερέα καὶ Καϊάφαν** RP2018 (Byz) TR (KJTR) *(partial substitution)*
+- **Apparatus:** `Ἅννας ὁ ἀρχιερεὺς καὶ Καϊάφας` B (03) א (01) SRGNT SBLGNT BHP Nestle1904 **]** **Ἄνναν τὸν ἀρχιερέα καὶ Καϊάφαν** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(partial substitution)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `Ἰωάννης` B (03) א (01) SRGNT SBLGNT BHP Nestle1904 **]** **Ἰωάννην** RP2018 (Byz) TR (KJTR) *(proper-name spelling)*
+- **Apparatus:** `Ἰωάννης` B (03) א (01) SRGNT SBLGNT BHP Nestle1904 **]** **Ἰωάννην** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(proper-name spelling)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `Ἀλέξανδρος` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **Ἀλέξανδρον** RP2018 (Byz) TR (KJTR) *(proper-name spelling)*
+- **Apparatus:** `Ἀλέξανδρος` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **Ἀλέξανδρον** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(proper-name spelling)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
 - *Disregarded Surface Variant:* kept `(καὶ` over `και`, `Καὶ` (B (03), TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `καὶ` over `και` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -195,9 +205,9 @@
 - *Disregarded Surface Variant:* kept `ἀρχιερατικοῦ),` over `αρχιερατικου` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:7
-- **Apparatus:** `τῷ` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP TR (KJTR) **]** **om.** RP2018 (Byz) *(omission / addition)*
+- **Apparatus:** `τῷ` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP TR (KJTR) PT1904 (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **om.** RP2018 (Byz) TCGNT (Byz) *(omission / addition)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `ἐποιήσατε τοῦτο ὑμεῖς` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **τουτο ποιειτε υμισ** א (01) *(partial substitution)*
+- **Apparatus:** `ἐποιήσατε τοῦτο ὑμεῖς` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **τουτο ποιειτε υμισ** א (01) *(partial substitution)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
 - *Disregarded Surface Variant:* kept `καὶ` over `και`, `Καὶ` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `στήσαντες` over `στησαντεσ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -214,7 +224,7 @@
 - *Disregarded Surface Variant:* kept `ὀνόματι` over `ονοματι` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:8
-- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **τοῦ Ἰσραήλ** RP2018 (Byz) TR (KJTR) *(omission / addition)*
+- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **τοῦ Ἰσραήλ** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
 - *Disregarded Surface Variant:* kept `τότε` over `τοτε`, `Τότε` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Πέτρος` over `πετροσ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -229,9 +239,10 @@
 - *Disregarded Surface Variant:* kept `λαοῦ` over `λαου` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `καὶ` over `και` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `πρεσβύτεροι,` over `πρεσβυτεροι` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `εἶπεν / εἶπε`, `εἶπεν / εἶπε`, `εἶπεν / εἶπε`, `εἶπεν / εἶπε` (PT1904 (Byz), TCGNT (Byz), TR-Boyd (Elz/Scr/Steph), TR-Scrivener (1894)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Acts 4:9
-- **Apparatus:** `σέσωσται` B (03) SRGNT SBLGNT Nestle1904 BHP TR (KJTR) RP2018 (Byz) **]** **σεσωται** א (01) *(inflection or spelling (same stem))*
+- **Apparatus:** `σέσωσται` B (03) SRGNT SBLGNT Nestle1904 BHP TR (KJTR) RP2018 (Byz) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **σεσωται** א (01) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
 - *Disregarded Surface Variant:* kept `εἰ` over `ει`, `Εἰ` (B (03), TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἡμεῖς` over `ημεισ`, `ημισ` (B (03), א (01)) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
@@ -246,11 +257,11 @@
 - *Disregarded Surface Variant:* kept `οὗτος` over `ουτοσ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:10
-- **Apparatus:** `παντὶ` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **παν** א (01) *(inflection or spelling (same stem))*
+- **Apparatus:** `παντὶ` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **παν** א (01) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
-- **Apparatus:** `Ἰσραὴλ` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **ιστραηλ** B (03) *(lexical substitution)*
+- **Apparatus:** `Ἰσραὴλ` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **ιστραηλ** B (03) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
-- **Apparatus:** `Ναζωραίου` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **ναζοραιου** א (01) *(inflection or spelling (same stem))*
+- **Apparatus:** `Ναζωραίου` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **ναζοραιου** א (01) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
 - *Disregarded Surface Variant:* kept `γνωστὸν` over `γνωστον`, `Γνωστὸν` (B (03), TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἔστω` over `εστω` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -284,7 +295,7 @@
 - *Disregarded Surface Variant:* kept `ὑγιής.` over `υγιησ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:11
-- **Apparatus:** `οἰκοδόμων` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **οἰκοδομούντων** RP2018 (Byz) TR (KJTR) *(inflection or spelling (same stem))*
+- **Apparatus:** `οἰκοδόμων` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **οἰκοδομούντων** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
 - *Disregarded Surface Variant:* kept `οὗτός` over `ουτοσ`, `Οὗτός` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἐστιν` over `εστιν` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -302,17 +313,17 @@
 - *Disregarded Surface Variant:* kept `γωνίας.` over `γωνιασ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:12
-- **Apparatus:** `οὐδὲ` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **οὔτε** RP2018 (Byz) TR (KJTR) *(lexical substitution)*
+- **Apparatus:** `οὐδὲ` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP PT1904 (Byz) **]** **οὔτε** RP2018 (Byz) TR (KJTR) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `om.` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **ετερον** א (01) *(word-order transposition)*
+- **Apparatus:** `om.` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **ετερον** א (01) *(word-order transposition)*
   - *variant type: transposition:* Units 'om.' and 'ἕτερον' together form one word-order variant (א (01) transpose).
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
-- **Apparatus:** `ἕτερον` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **om.** א (01) *(word-order transposition)*
+- **Apparatus:** `ἕτερον` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **om.** א (01) *(word-order transposition)*
   - *variant type: transposition:* Units 'om.' and 'ἕτερον' together form one word-order variant (א (01) transpose).
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
-- **Apparatus:** `ὑπὸ τὸν οὐρανὸν` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP TR (KJTR) **]** **om.** RP2018 (Byz) *(omission / addition)*
+- **Apparatus:** `ὑπὸ τὸν οὐρανὸν` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP TR (KJTR) PT1904 (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **om.** RP2018 (Byz) TCGNT (Byz) *(omission / addition)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `ἡμᾶς` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **υμασ** B (03) *(lexical substitution)*
+- **Apparatus:** `ἡμᾶς` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **υμασ** B (03) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
 - *Disregarded Surface Variant:* kept `καὶ` over `και`, `Καὶ` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `οὐκ` over `ουκ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -359,11 +370,12 @@
 - *Disregarded Surface Variant:* kept `τῷ` over `τω` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ἰησοῦ` over `ιυ̅` (B (03), א (01)) — *Nomen sacrum (contracted sacred name) for the full word*
 - *Disregarded Surface Variant:* kept `ἦσαν,` over `ησαν` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `εἰσιν / εἰσι`, `εἰσιν / εἰσι`, `εἰσιν / εἰσι`, `εἰσιν / εἰσι` (PT1904 (Byz), TCGNT (Byz), TR-Boyd (Elz/Scr/Steph), TR-Scrivener (1894)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Acts 4:14
-- **Apparatus:** `τε` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **δὲ** RP2018 (Byz) TR (KJTR) *(lexical substitution)*
+- **Apparatus:** `τε` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **δὲ** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `τεθεραπευμένον` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **τεθαραπευμενον** B (03) *(inflection or spelling (same stem))*
+- **Apparatus:** `τεθεραπευμένον` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **τεθαραπευμενον** B (03) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
 - *Disregarded Surface Variant:* kept `τὸν` over `τον`, `Τόν`, `τόν`, `Τὸν` (B (03), BHP, Nestle1904, RP2018 (Byz), SBLGNT, SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἄνθρωπον` over `ανθρωπον` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -377,9 +389,9 @@
 - *Disregarded Surface Variant:* kept `ἀντειπεῖν.` over `αντειπειν`, `αντειπιν` (B (03), א (01)) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### Acts 4:15
-- **Apparatus:** `κελεύσαντες` B (03) SRGNT RP2018 (Byz) TR (KJTR) SBLGNT Nestle1904 BHP **]** **κελευσαντοσ** א (01) *(inflection or spelling (same stem))*
+- **Apparatus:** `κελεύσαντες` B (03) SRGNT RP2018 (Byz) TR (KJTR) SBLGNT Nestle1904 BHP PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **κελευσαντοσ** א (01) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
-- **Apparatus:** `συνέβαλλον` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) **]** **συνέβαλον** TR (KJTR) *(inflection or spelling (same stem))*
+- **Apparatus:** `συνέβαλλον` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) PT1904 (Byz) TCGNT (Byz) **]** **συνέβαλον** TR (KJTR) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
 - *Disregarded Surface Variant:* kept `δὲ` over `δε` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `αὐτοὺς` over `αυτουσ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -391,11 +403,11 @@
 - *Disregarded Surface Variant:* kept `ἀλλήλους` over `αλληλουσ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:16
-- **Apparatus:** `ποιήσωμεν` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **ποιήσομεν** RP2018 (Byz) TR (KJTR) *(inflection or spelling (same stem))*
+- **Apparatus:** `ποιήσωμεν` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP TCGNT (Byz) **]** **ποιήσομεν** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `Ἰερουσαλὴμ` B (03) SRGNT SBLGNT BHP TR (KJTR) Nestle1904 RP2018 (Byz) **]** **ιηλμ̅ (= ιηλμ)** א (01) *(lexical substitution)*
+- **Apparatus:** `Ἰερουσαλὴμ` B (03) SRGNT SBLGNT BHP TR (KJTR) Nestle1904 RP2018 (Byz) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **ιηλμ̅ (= ιηλμ)** א (01) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
-- **Apparatus:** `ἀρνεῖσθαι` B (03) SRGNT SBLGNT Nestle1904 BHP א (01) **]** **ἀρνήσασθαι** RP2018 (Byz) TR (KJTR) *(inflection or spelling (same stem))*
+- **Apparatus:** `ἀρνεῖσθαι` B (03) SRGNT SBLGNT Nestle1904 BHP א (01) **]** **ἀρνήσασθαι** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
 - *Disregarded Surface Variant:* kept `λέγοντες·` over `λεγοντεσ`, `Λέγοντες,` (B (03), TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Τί` over `τι`, `“τί` (B (03), BHP, א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -418,11 +430,12 @@
 - *Disregarded Surface Variant:* kept `οὐ` over `ου` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `δυνάμεθα` over `δυναμεθα` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἀρνεῖσθαι` over `αρνεισθαι`, `αρνισθαι` (B (03), א (01)) — *Spelling variant pooled before the vote with the reading 'ἀρνεῖσθαι' (same word, different spelling); whether that reading was adopted is shown in the apparatus*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `γέγονεν / γέγονε`, `πᾶσιν / πᾶσι`, `γέγονεν / γέγονε`, `πᾶσιν / πᾶσι`, `γέγονεν / γέγονε`, `πᾶσιν / πᾶσι`, `γέγονεν / γέγονε`, `πᾶσιν / πᾶσι` (PT1904 (Byz), TCGNT (Byz), TR-Boyd (Elz/Scr/Steph), TR-Scrivener (1894)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Acts 4:17
-- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) **]** **ἀπειλῇ** TR (KJTR) *(omission / addition)*
+- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TCGNT (Byz) **]** **ἀπειλῇ** TR (KJTR) PT1904 (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(omission / addition)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `ἀπειλησώμεθα` B (03) SRGNT SBLGNT Nestle1904 BHP TR (KJTR) א (01) **]** **ἀπειλῇ ἀπειλησόμεθα** RP2018 (Byz) *(lexical substitution)*
+- **Apparatus:** `ἀπειλησώμεθα` B (03) SRGNT SBLGNT Nestle1904 BHP TR (KJTR) א (01) PT1904 (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **ἀπειλῇ ἀπειλησόμεθα** RP2018 (Byz) TCGNT (Byz) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
 - *Disregarded Surface Variant:* kept `ἀλλʼ` over `αλλ`, `Ἀλλʼ`, `Ἀλλ’` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἵνα` over `ινα` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -445,11 +458,11 @@
 - *Disregarded Surface Variant:* kept `ἀνθρώπων.` over `ανθρωπων` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:18
-- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **αὐτοῖς** RP2018 (Byz) TR (KJTR) *(omission / addition)*
+- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **αὐτοῖς** RP2018 (Byz) TR (KJTR) ; **αὐτοῖς τὸ** PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `om.` B (03) א (01) SRGNT Nestle1904 BHP **]** **τὸ** SBLGNT RP2018 (Byz) TR (KJTR) *(omission / addition)*
+- **Apparatus:** `om.` B (03) א (01) SRGNT Nestle1904 BHP **]** **τὸ** SBLGNT RP2018 (Byz) TR (KJTR) ; **αὐτοῖς τὸ** PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical, modern critical editions.
-- **Apparatus:** `τοῦ` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **om.** B (03) *(omission / addition)*
+- **Apparatus:** `τοῦ` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **om.** B (03) *(omission / addition)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
 - *Disregarded Surface Variant:* kept `καὶ` over `και`, `Καὶ` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `καλέσαντες` over `καλεσαντεσ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -466,13 +479,13 @@
 - *Disregarded Surface Variant:* kept `Ἰησοῦ.` over `ιυ̅` (B (03), א (01)) — *Nomen sacrum (contracted sacred name) for the full word*
 
 ### Acts 4:19
-- **Apparatus:** `εἶπον` א (01) SRGNT SBLGNT Nestle1904 BHP **]** **om.** RP2018 (Byz) TR (KJTR) ; **ειπαν** B (03) *(word-order transposition)*
+- **Apparatus:** `εἶπον` א (01) SRGNT SBLGNT Nestle1904 BHP **]** **om.** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) ; **ειπαν** B (03) *(word-order transposition)*
   - *variant type: transposition:* Units 'εἶπον' and 'om.' together form one word-order variant (B (03), RP2018 (Byz), TR (KJTR) transpose).
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical, early manuscripts.
-- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **εἶπον** RP2018 (Byz) TR (KJTR) *(word-order transposition)*
+- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **εἶπον** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(word-order transposition)*
   - *variant type: transposition:* Units 'εἶπον' and 'om.' together form one word-order variant (B (03), RP2018 (Byz), TR (KJTR) transpose).
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `κρίνατε` SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) B (03) **]** **κριναται** א (01) *(inflection or spelling (same stem))*
+- **Apparatus:** `κρίνατε` SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) B (03) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **κριναται** א (01) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
 - *Disregarded Surface Variant:* kept `ὁ` over `ο`, `Ὁ` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `δὲ` over `δε` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -497,9 +510,9 @@
 - *Disregarded Surface Variant:* kept `κρίνατε` over `κρεινατε` (B (03)) — *Spelling variant pooled before the vote with the reading 'κρίνατε' (same word, different spelling); whether that reading was adopted is shown in the apparatus*
 
 ### Acts 4:20
-- **Apparatus:** `δυνάμεθα` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **δυνομεθα** B (03) *(inflection or spelling (same stem))*
+- **Apparatus:** `δυνάμεθα` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **δυνομεθα** B (03) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
-- **Apparatus:** `εἴδαμεν` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **εἴδομεν** RP2018 (Byz) TR (KJTR) *(inflection or spelling (same stem))*
+- **Apparatus:** `εἴδαμεν` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **εἴδομεν** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
 - *Disregarded Surface Variant:* kept `οὐ` over `ου`, `Οὐ` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `γὰρ` over `γαρ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -511,7 +524,7 @@
 - *Disregarded Surface Variant:* kept `λαλεῖν.` over `λαλειν`, `λαλιν` (B (03), א (01)) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### Acts 4:21
-- **Apparatus:** `κολάσωνται` א (01) SRGNT SBLGNT Nestle1904 BHP TR (KJTR) **]** **κολασωσιν** B (03) ; **κολάσονται** RP2018 (Byz) *(inflection or spelling (same stem))*
+- **Apparatus:** `κολάσωνται` א (01) SRGNT SBLGNT Nestle1904 BHP TR (KJTR) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **κολασωσιν** B (03) ; **κολάσονται** RP2018 (Byz) PT1904 (Byz) TCGNT (Byz) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical, early manuscripts.
 - *Disregarded Surface Variant:* kept `οἱ` over `οι`, `Οἱ` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `δὲ` over `δε` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -536,7 +549,7 @@
 - *Disregarded Surface Variant:* kept `γεγονότι·` over `γεγονοτι` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:22
-- **Apparatus:** `γεγόνει` B (03) SRGNT SBLGNT Nestle1904 BHP **]** **ἐγεγόνει** א (01) RP2018 (Byz) TR (KJTR) *(lexical substitution)*
+- **Apparatus:** `γεγόνει` B (03) SRGNT SBLGNT Nestle1904 BHP **]** **ἐγεγόνει** א (01) RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical, early manuscripts.
 - *Disregarded Surface Variant:* kept `ἐτῶν` over `ετων`, `Ἐτῶν` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `γὰρ` over `γαρ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -552,11 +565,12 @@
 - *Disregarded Surface Variant:* kept `τοῦτο` over `τουτο` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `τῆς` over `τησ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἰάσεως.` over `ιασεωσ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `τεσσεράκοντα / τεσσαράκοντα`, `τεσσεράκοντα / τεσσαράκοντα`, `τεσσεράκοντα / τεσσαράκοντα`, `τεσσεράκοντα / τεσσαράκοντα` (PT1904 (Byz), TCGNT (Byz), TR-Boyd (Elz/Scr/Steph), TR-Scrivener (1894)) — *Apparatus witness, not a variant: Number-word spelling convention (τεσσαρ- / τεσσερ-)*
 
 ### Acts 4:23
-- **Apparatus:** `ἀπήγγειλαν` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **ανηγγιλαν** א (01) *(lexical substitution)*
+- **Apparatus:** `ἀπήγγειλαν` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **ανηγγιλαν** א (01) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
-- **Apparatus:** `εἶπαν` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **εἶπον** RP2018 (Byz) TR (KJTR) *(inflection or spelling (same stem))*
+- **Apparatus:** `εἶπαν` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **εἶπον** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
 - *Disregarded Surface Variant:* kept `Ἀπολυθέντες` over `απολυθεντεσ`, `ἀπολυθέντες` (B (03), BHP, א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `δὲ` over `δε` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -575,9 +589,9 @@
 - *Disregarded Surface Variant:* kept `πρεσβύτεροι` over `πρεσβυτεροι` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:24
-- **Apparatus:** `εἶπαν` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **εἶπον** RP2018 (Byz) TR (KJTR) *(inflection or spelling (same stem))*
+- **Apparatus:** `εἶπαν` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **εἶπον** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **ὁ θεὸς** RP2018 (Byz) TR (KJTR) *(omission / addition)*
+- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP PT1904 (Byz) **]** **ὁ θεὸς** RP2018 (Byz) TR (KJTR) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(omission / addition)*
   - *transcriptional: homoeoarcton:* The omission in B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP is explicable by eye-skip between the two occurrences of 'ο' (between such common short words a possibility only; the vote is unchanged).
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
 - *Disregarded Surface Variant:* kept `οἱ` over `οι`, `Οἱ` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -609,11 +623,11 @@
 - *Disregarded Surface Variant:* kept `αὐτοῖς,` over `αυτοισ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:25
-- **Apparatus:** `τοῦ πατρὸς ἡμῶν διὰ πνεύματος ἁγίου` B (03) א (01) SRGNT Nestle1904 BHP SBLGNT **]** **διὰ** RP2018 (Byz) TR (KJTR) *(partial substitution)*
+- **Apparatus:** `τοῦ πατρὸς ἡμῶν διὰ πνεύματος ἁγίου` B (03) א (01) SRGNT Nestle1904 BHP SBLGNT **]** **διὰ** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) ; **τοῦ** TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(partial substitution)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) **]** **τοῦ** TR (KJTR) *(omission / addition)*
+- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **τοῦ** TR (KJTR) *(omission / addition)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `κενά` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **καινα** א (01) *(inflection or spelling (same stem))*
+- **Apparatus:** `κενά` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **καινα** א (01) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
 - *Disregarded Surface Variant:* kept `ὁ` over `ο`, `Ὁ` (B (03), TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `στόματος` over `στοματοσ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -626,6 +640,7 @@
 - *Disregarded Surface Variant:* kept `καὶ` over `και` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `λαοὶ` over `λαοι` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἐμελέτησαν` over `εμελετησαν` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Ἱνατί / ἵνα τί`, `Ἱνατί / Ἵνα τί`, `Ἱνατί / Ἵνα τί` (PT1904 (Byz), TCGNT (Byz), TR-Boyd (Elz/Scr/Steph)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Acts 4:26
 - *Disregarded Surface Variant:* kept `παρέστησαν` over `παρεστησαν`, `Παρέστησαν` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -650,11 +665,11 @@
 - *Disregarded Surface Variant:* kept `αὐτοῦ.` over `αυτου` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:27
-- **Apparatus:** `ἐν τῇ` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **om.** RP2018 (Byz) TR (KJTR) *(omission / addition)*
+- **Apparatus:** `ἐν τῇ` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **om.** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `πόλει` B (03) SRGNT SBLGNT Nestle1904 BHP א (01) **]** **om.** RP2018 (Byz) TR (KJTR) *(omission / addition)*
+- **Apparatus:** `πόλει` B (03) SRGNT SBLGNT Nestle1904 BHP א (01) **]** **om.** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `ταύτῃ` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **om.** RP2018 (Byz) TR (KJTR) *(omission / addition)*
+- **Apparatus:** `ταύτῃ` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **om.** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
 - *Disregarded Surface Variant:* kept `συνήχθησαν` over `συνηχθησαν`, `Συνήχθησαν` (B (03), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `γὰρ` over `γαρ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -678,9 +693,10 @@
 - *Disregarded Surface Variant:* kept `καὶ` over `και` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `λαοῖς` over `λαοισ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ἰσραήλ,` over `ισραηλ`, `ιηλ̅` (B (03), א (01)) — *Nomen sacrum (contracted sacred name) for the full word*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `ἔθνεσιν / ἔθνεσι`, `ἔθνεσιν / ἔθνεσι`, `ἔθνεσιν / ἔθνεσι`, `ἔθνεσιν / ἔθνεσι` (PT1904 (Byz), TCGNT (Byz), TR-Boyd (Elz/Scr/Steph), TR-Scrivener (1894)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Acts 4:28
-- **Apparatus:** `σου` א (01) SRGNT BHP RP2018 (Byz) TR (KJTR) **]** **om.** B (03) SBLGNT Nestle1904 *(omission / addition)*
+- **Apparatus:** `σου` א (01) SRGNT BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **om.** B (03) SBLGNT Nestle1904 *(omission / addition)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts, modern critical editions.
 - *Disregarded Surface Variant:* kept `ποιῆσαι` over `ποιησαι`, `Ποιῆσαι` (B (03), TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ὅσα` over `οσα` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -692,6 +708,7 @@
 - *Disregarded Surface Variant:* kept `βουλὴ` over `βουλη`, `βουλή` (B (03), RP2018 (Byz), TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `προώρισεν` over `προωρισεν` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `γενέσθαι.` over `γενεσθαι` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `προώρισεν / προώρισε`, `προώρισεν / προώρισε`, `προώρισεν / προώρισε`, `προώρισεν / προώρισε` (PT1904 (Byz), TCGNT (Byz), TR-Boyd (Elz/Scr/Steph), TR-Scrivener (1894)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Acts 4:29
 - *Disregarded Surface Variant:* kept `καὶ` over `και`, `Καὶ` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -717,7 +734,7 @@
 - *Disregarded Surface Variant:* kept `σου,` over `σου` (B (03), א (01)) — *Punctuation / spacing difference only*
 
 ### Acts 4:30
-- **Apparatus:** `σου` א (01) SBLGNT BHP RP2018 (Byz) TR (KJTR) **]** **om.** B (03) SRGNT Nestle1904 *(omission / addition)*
+- **Apparatus:** `σου` א (01) SBLGNT BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **om.** B (03) SRGNT Nestle1904 *(omission / addition)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts, modern critical editions.
 - *Disregarded Surface Variant:* kept `ἐν` over `εν`, `Ἐν` (B (03), TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `τῷ` over `τω` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -741,9 +758,9 @@
 - *Disregarded Surface Variant:* kept `Ἰησοῦ.` over `ιυ̅` (B (03), א (01)) — *Nomen sacrum (contracted sacred name) for the full word*
 
 ### Acts 4:31
-- **Apparatus:** `ἅπαντες` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **παντεσ** א (01) *(lexical substitution)*
+- **Apparatus:** `ἅπαντες` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **παντεσ** א (01) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
-- **Apparatus:** `τοῦ ἁγίου πνεύματος` B (03) א (01) SRGNT Nestle1904 BHP SBLGNT **]** **πνεύματος ἁγίου** RP2018 (Byz) TR (KJTR) *(partial substitution)*
+- **Apparatus:** `τοῦ ἁγίου πνεύματος` B (03) א (01) SRGNT Nestle1904 BHP SBLGNT **]** **πνεύματος ἁγίου** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(partial substitution)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
 - *Disregarded Surface Variant:* kept `καὶ` over `και`, `Καὶ` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `δεηθέντων` over `δεηθεντων` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -767,15 +784,15 @@
 - *Disregarded Surface Variant:* kept `παρρησίας.` over `παρρησιασ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:32
-- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **ἡ** RP2018 (Byz) TR (KJTR) *(omission / addition)*
+- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **ἡ** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **ἡ** RP2018 (Byz) TR (KJTR) *(omission / addition)*
+- **Apparatus:** `om.` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **ἡ** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(omission / addition)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `αὐτῷ` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP TR (KJTR) **]** **αὐτῶν** RP2018 (Byz) *(inflection or spelling (same stem))*
+- **Apparatus:** `αὐτῷ` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP TR (KJTR) PT1904 (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **αὐτῶν** RP2018 (Byz) TCGNT (Byz) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `ἔλεγεν` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **ελεγον** B (03) *(inflection or spelling (same stem))*
+- **Apparatus:** `ἔλεγεν` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **ελεγον** B (03) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
-- **Apparatus:** `πάντα` B (03) SRGNT SBLGNT Nestle1904 BHP **]** **ἅπαντα** א (01) RP2018 (Byz) TR (KJTR) *(lexical substitution)*
+- **Apparatus:** `πάντα` B (03) SRGNT SBLGNT Nestle1904 BHP **]** **ἅπαντα** א (01) RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical, early manuscripts.
 - *Disregarded Surface Variant:* kept `Τοῦ` over `του`, `τοῦ` (B (03), BHP, א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `δὲ` over `δε` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -798,19 +815,20 @@
 - *Disregarded Surface Variant:* kept `ἦν` over `ην` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `αὐτοῖς` over `αυτοισ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `κοινά.` over `κοινα` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `οὐδὲ / οὐδ᾿`, `οὐδὲ / οὐδ᾽` (TR-Boyd (Elz/Scr/Steph), TR-Scrivener (1894)) — *Apparatus witness, not a variant: Elision (κατὰ / κατ’ type)*
 
 ### Acts 4:33
-- **Apparatus:** `δυνάμει μεγάλῃ` B (03) SRGNT SBLGNT Nestle1904 BHP **]** **μεγάλῃ δυνάμει** RP2018 (Byz) TR (KJTR) ; **δυναμι μεγαλη** א (01) *(partial substitution)*
+- **Apparatus:** `δυνάμει μεγάλῃ` B (03) SRGNT SBLGNT Nestle1904 BHP **]** **μεγάλῃ δυνάμει** RP2018 (Byz) TR (KJTR) ; **δυναμι μεγαλη** א (01) ; **δυνάμει** PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(partial substitution)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical, early manuscripts.
-- **Apparatus:** `τῆς ἀναστάσεως` א (01) SBLGNT BHP RP2018 (Byz) TR (KJTR) **]** **om.** B (03) SRGNT Nestle1904 *(word-order transposition)*
+- **Apparatus:** `τῆς ἀναστάσεως` א (01) SBLGNT BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **om.** B (03) SRGNT Nestle1904 *(word-order transposition)*
   - *variant type: transposition:* Units 'τῆς ἀναστάσεως' and 'om.' together form one word-order variant (B (03), Nestle1904, SRGNT transpose).
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts, modern critical editions.
-- **Apparatus:** `om.` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **ιυ̅ χυ̅ (= ἰησοῦ χυ)** א (01) *(omission / addition)*
+- **Apparatus:** `om.` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **ιυ̅ χυ̅ (= ἰησοῦ χυ)** א (01) *(omission / addition)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
-- **Apparatus:** `Ἰησοῦ` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **om.** א (01) *(omission / addition)*
+- **Apparatus:** `Ἰησοῦ` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **om.** א (01) *(omission / addition)*
   - *variant type: sacred name or title:* 'Ἰησοῦ' adds a sacred name or title; B (03) supports it, so the usual scribal tendency to expand such names gives no direction here.
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
-- **Apparatus:** `om.` א (01) SBLGNT BHP RP2018 (Byz) TR (KJTR) **]** **τῆς ἀναστάσεως** B (03) SRGNT Nestle1904 *(word-order transposition)*
+- **Apparatus:** `om.` א (01) SBLGNT BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **τῆς ἀναστάσεως** B (03) SRGNT Nestle1904 *(word-order transposition)*
   - *variant type: transposition:* Units 'τῆς ἀναστάσεως' and 'om.' together form one word-order variant (B (03), Nestle1904, SRGNT transpose).
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts, modern critical editions.
 - *Disregarded Surface Variant:* kept `καὶ` over `και`, `Καὶ` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -829,13 +847,13 @@
 - *Disregarded Surface Variant:* kept `αὐτούς.` over `αυτουσ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:34
-- **Apparatus:** `om.` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **ην** B (03) *(word-order transposition)*
+- **Apparatus:** `om.` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **ην** B (03) *(word-order transposition)*
   - *variant type: transposition:* Units 'om.' and 'ἦν' together form one word-order variant (B (03) transpose).
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
-- **Apparatus:** `ἦν` א (01) SRGNT SBLGNT Nestle1904 BHP **]** **ὑπῆρχεν** RP2018 (Byz) TR (KJTR) ; **om.** B (03) *(word-order transposition)*
+- **Apparatus:** `ἦν` א (01) SRGNT SBLGNT Nestle1904 BHP **]** **ὑπῆρχεν** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) ; **om.** B (03) *(word-order transposition)*
   - *variant type: transposition:* Units 'om.' and 'ἦν' together form one word-order variant (B (03) transpose).
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical, early manuscripts.
-- **Apparatus:** `ὑπῆρχον` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **om.** א (01) *(omission / addition)*
+- **Apparatus:** `ὑπῆρχον` B (03) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **om.** א (01) *(omission / addition)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
 - *Disregarded Surface Variant:* kept `οὐδὲ` over `ουδε`, `Οὐδὲ` (B (03), RP2018 (Byz), SRGNT, TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `γὰρ` over `γαρ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -857,8 +875,9 @@
 - *Disregarded Surface Variant:* kept `πιπρασκομένων` over `πιπρασκομενων` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:35
-- **Apparatus:** `διεδίδετο` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **διεδίδοτο** RP2018 (Byz) TR (KJTR) *(inflection or spelling (same stem))*
+- **Apparatus:** `διεδίδετο` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **διεδίδοτο** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
+- **Apparatus:** `καθότι ἄν` B (03) BHP Nestle1904 RP2018 (Byz) SBLGNT SRGNT TR (KJTR) א (01) PT1904 (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **καθό** TCGNT (Byz)
 - *Disregarded Surface Variant:* kept `καὶ` over `και`, `Καὶ` (B (03), TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἐτίθουν` over `ετιθουν` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `παρὰ` over `παρα` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -875,9 +894,10 @@
 - *Disregarded Surface Variant:* kept `εἶχεν.` over `ειχεν` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 
 ### Acts 4:36
-- **Apparatus:** `Ἰωσὴφ` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **Ἰωσῆς** RP2018 (Byz) TR (KJTR) *(proper-name spelling)*
+- **Apparatus:** `Ἰωσὴφ` B (03) א (01) SRGNT SBLGNT Nestle1904 BHP **]** **Ἰωσῆς** RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) *(proper-name spelling)*
   - *external: independent streams:* Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical.
-- **Apparatus:** `μεθερμηνευόμενον` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) **]** **ερμηνευομενον** B (03) *(lexical substitution)*
+- **Apparatus:** `ἀπὸ` B (03) BHP Nestle1904 RP2018 (Byz) SBLGNT SRGNT TR (KJTR) א (01) PT1904 (Byz) TCGNT (Byz) **]** **ὑπὸ** TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894)
+- **Apparatus:** `μεθερμηνευόμενον` א (01) SRGNT SBLGNT Nestle1904 BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **ερμηνευομενον** B (03) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.
 - *Disregarded Surface Variant:* kept `δὲ` over `δε`, `δέ,` (B (03), RP2018 (Byz), TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ὁ` over `ο` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -894,9 +914,10 @@
 - *Disregarded Surface Variant:* kept `Κύπριος` over `κυπριοσ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `τῷ` over `τω` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `γένει,` over `γενει` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `ἐστιν / ἔστι`, `ἐστιν / ἐστι`, `ἐστιν / ἐστι,`, `ἐστιν / ἐστι,` (PT1904 (Byz), TCGNT (Byz), TR-Boyd (Elz/Scr/Steph), TR-Scrivener (1894)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Acts 4:37
-- **Apparatus:** `παρὰ` B (03) SRGNT SBLGNT BHP RP2018 (Byz) TR (KJTR) **]** **πρὸς** א (01) Nestle1904 *(lexical substitution)*
+- **Apparatus:** `παρὰ` B (03) SRGNT SBLGNT BHP RP2018 (Byz) TR (KJTR) PT1904 (Byz) TCGNT (Byz) TR-Boyd (Elz/Scr/Steph) TR-Scrivener (1894) **]** **πρὸς** א (01) Nestle1904 *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts, modern critical editions.
 - *Disregarded Surface Variant:* kept `ὑπάρχοντος` over `υπαρχοντοσ`, `Ὑπάρχοντος` (B (03), TR (KJTR), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `αὐτῷ` over `αυτω` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
@@ -911,6 +932,7 @@
 - *Disregarded Surface Variant:* kept `πόδας` over `ποδασ` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `τῶν` over `των` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἀποστόλων.` over `αποστολων` (B (03), א (01)) — *Accentuation / capitalisation / breathing convention*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `ἤνεγκεν / ἤνεγκε`, `ἔθηκεν / ἔθηκε`, `ἤνεγκεν / ἤνεγκε`, `ἔθηκεν / ἔθηκε`, `ἤνεγκεν / ἤνεγκε`, `ἔθηκεν / ἔθηκε`, `ἤνεγκεν / ἤνεγκε`, `ἔθηκεν / ἔθηκε` (PT1904 (Byz), TCGNT (Byz), TR-Boyd (Elz/Scr/Steph), TR-Scrivener (1894)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ---
 
@@ -926,6 +948,10 @@
   - `TR (KJTR)`: Λαλούντων δὲ αὐτῶν πρὸς τὸν λαόν, ἐπέστησαν αὐτοῖς, οἱ ἱερεῖς, καὶ ὁ στρατηγὸς τοῦ ἱεροῦ, καὶ οἱ Σαδδουκαῖοι,
   - `B (03)`: λαλουντων δε αυτων προσ τον λαον επεστησαν αυτοισ οι αρχιερεισ και ο στρατηγοσ του ιερου και οι σαδδουκαιοι
   - `א (01)`: λαλουντων δε αυτων προσ τον λαον επεστησαν αυτοισ οι ιερεισ και ο στρατηγοσ του ιερου και οι σαδδουκαιοι
+  - `TCGNT (Byz)`: Λαλούντων δὲ αὐτῶν πρὸς τὸν λαὸν ἐπέστησαν αὐτοῖς οἱ ἱερεῖς καὶ ὁ στρατηγὸς τοῦ ἱεροῦ καὶ οἱ Σαδδουκαῖοι,
+  - `PT1904 (Byz)`: Λαλούντων δὲ αὐτῶν πρὸς τὸν λαὸν ἐπέστησαν αὐτοῖς οἱ ἱερεῖς καὶ ὁ στρατηγὸς τοῦ ἱεροῦ καὶ οἱ Σαδδουκαῖοι,
+  - `TR-Scrivener (1894)`: Λαλούντων δὲ αὐτῶν πρὸς τὸν λαόν, ἐπέστησαν αὐτοῖς οἱ ἱερεῖς καὶ ὁ στρατηγὸς τοῦ ἱεροῦ καὶ οἱ Σαδδουκαῖοι,
+  - `TR-Boyd (Elz/Scr/Steph)`: Λαλούντων δὲ αὐτῶν πρὸς τὸν λαόν, ἐπέστησαν αὐτοῖς οἱ ἱερεῖς καὶ ὁ στρατηγὸς τοῦ ἱεροῦ καὶ οἱ Σαδδουκαῖοι,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'ἱερεῖς' [א (01), SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.00, confidence 96%) over ἀρχιερεῖς (B (03), SRGNT). Reference apparatus (SBLGNT): ἱερεῖς Treg NA28 RP ] ἀρχιερεῖς WH Reference apparatus (SBLGNT): ὡς WH Treg NA28 ] ὡσεὶ RP Reference apparatus (SBLGNT): ⸁τοὺς WH Treg NA28 ] – RP Reference apparatus (SBLGNT): ἐν WH Treg NA28 ] εἰς RP Reference apparatus (SBLGNT): ὑπὸ τὸν οὐρανὸν WH Treg NA28 ] – RP Reference apparatus (SBLGNT): ἀρνεῖσθαι WH Treg NA28 ] ἀρνήσασθαι RP Reference apparatus (SBLGNT): πνεύματος ἁγίου WH Treg NA28 ] – RP Reference apparatus (SBLGNT): ψυχὴ WH Treg NA28 ] ἡ ψυχὴ RP Reference apparatus (SBLGNT): αὐτῷ WH Treg NA28 ] αὐτῶν RP Reference apparatus (SBLGNT): πάντα WH ] ἅπαντα Treg NA28 RP Reference apparatus (SBLGNT): τῆς ἀναστάσεως τοῦ κυρίου Ἰησοῦ Treg NA28 RP ] τοῦ κυρίου Ἰησοῦ τῆς ἀναστάσεως WH Also normalised 17 orthographic/surface variation(s).
 - *confidence:* Verse confidence 96% = product of 1 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -939,6 +965,10 @@
   - `TR (KJTR)`: Διαπονούμενοι διὰ τὸ διδάσκειν αὐτοὺς τὸν λαόν, καὶ καταγγέλλειν ἐν τῷ Ἰησοῦ τὴν ἀνάστασιν τὴν ἐκ νεκρῶν.
   - `B (03)`: διαπονουμενοι δια το διδασκειν αυτουσ τον λαον και καταγγελλειν εν τω ιυ̅ την αναστασιν την εκ νεκρων
   - `א (01)`: διαπονουμενοι δια το διδασκειν αυτουσ τον λαον και καταγγελλιν εν τω ιυ̅ την αναστασιν την εκ νεκρων
+  - `TCGNT (Byz)`: διαπονούμενοι διὰ τὸ διδάσκειν αὐτοὺς τὸν λαὸν καὶ καταγγέλλειν ἐν τῷ Ἰησοῦ τὴν ἀνάστασιν τῶν νεκρῶν.
+  - `PT1904 (Byz)`: διαπονούμενοι διὰ τὸ διδάσκειν αὐτοὺς τὸν λαὸν καὶ καταγγέλλειν ἐν τῷ Ἰησοῦ τὴν ἀνάστασιν τῶν νεκρῶν·
+  - `TR-Scrivener (1894)`: διαπονούμενοι διὰ τὸ διδάσκειν αὐτοὺς τὸν λαόν, καὶ καταγγέλλειν ἐν τῷ Ἰησοῦ τὴν ἀνάστασιν τὴν ἐκ νεκρῶν.
+  - `TR-Boyd (Elz/Scr/Steph)`: διαπονούμενοι διὰ τὸ διδάσκειν αὐτοὺς τὸν λαόν, καὶ καταγγέλλειν ἐν τῷ Ἰησοῦ τὴν ἀνάστασιν τὴν ἐκ νεκρῶν.
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'τὴν ἐκ' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP, TR (KJTR)] (weight 6.21, confidence 99%) over τῶν (RP2018 (Byz)). Also normalised 15 orthographic/surface variation(s).
 - *confidence:* Verse confidence 99% = product of 1 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -952,6 +982,10 @@
   - `TR (KJTR)`: Καὶ ἐπέβαλον αὐτοῖς τὰς χεῖρας, καὶ ἔθεντο εἰς τήρησιν εἰς τὴν αὔριον: ἦν γὰρ ἑσπέρα ἤδη.
   - `B (03)`: και επεβαλον αυτοισ τασ χειρασ και εθεντο εισ τηρησιν εισ την αυριον ην γαρ εσπερα ηδη
   - `א (01)`: και επεβαλον αυτοισ τασ χιρασ και εθεντο εισ τηρησιν εισ την γαυριον ην γαρ εσπερα ηδη
+  - `TCGNT (Byz)`: καὶ ἐπέβαλον αὐτοῖς τὰς χεῖρας καὶ ἔθεντο εἰς τήρησιν εἰς τὴν αὔριον· ἦν γὰρ ἑσπέρα ἤδη.
+  - `PT1904 (Byz)`: καὶ ἐπέβαλον αὐτοῖς τὰς χεῖρας καὶ ἔθεντο εἰς τήρησιν εἰς τὴν αὔριον· ἦν γὰρ ἑσπέρα ἤδη.
+  - `TR-Scrivener (1894)`: καὶ ἐπέβαλον αὐτοῖς τὰς χεῖρας, καὶ ἔθεντο εἰς τήρησιν εἰς τὴν αὔριον· ἦν γὰρ ἑσπέρα ἤδη.
+  - `TR-Boyd (Elz/Scr/Steph)`: Καὶ ἐπέβαλον αὐτοῖς τὰς χεῖρας, καὶ ἔθεντο εἰς τήρησιν εἰς τὴν αὔριον· ἦν γὰρ ἑσπέρα ἤδη.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'αὔριον' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.97, confidence 99%) over γαυριον (א (01)). Also normalised 15 orthographic/surface variation(s).
 - *confidence:* Verse confidence 99% = product of 1 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -965,6 +999,10 @@
   - `TR (KJTR)`: Πολλοὶ δὲ τῶν ἀκουσάντων τὸν λόγον ἐπίστευσαν· καὶ ἐγενήθη ὁ ἀριθμὸς τῶν ἀνδρῶν ὡσεὶ χιλιάδες πέντε.
   - `B (03)`: πολλοι δε των ακουσαντων τον λογον επιστευσαν και εγενηθη αριθμοσ των ανδρων ωσ χειλιαδεσ πεντε
   - `א (01)`: πολλοι δε των ακουσαντων τον λογον επιστευσαν και εγενηθη αριθμοσ των ανδρων χιλιαδεσ πεντε
+  - `TCGNT (Byz)`: πολλοὶ δὲ τῶν ἀκουσάντων τὸν λόγον ἐπίστευσαν, καὶ ἐγενήθη ὁ ἀριθμὸς τῶν ἀνδρῶν ὡσεὶ χιλιάδες πέντε.
+  - `PT1904 (Byz)`: πολλοὶ δὲ τῶν ἀκουσάντων τὸν λόγον ἐπίστευσαν, καὶ ἐγενήθη ὁ ἀριθμὸς τῶν ἀνδρῶν ὡσεὶ χιλιάδες πέντε.
+  - `TR-Scrivener (1894)`: πολλοὶ δὲ τῶν ἀκουσάντων τὸν λόγον ἐπίστευσαν· καὶ ἐγενήθη ὁ ἀριθμὸς τῶν ἀνδρῶν ὡσεὶ χιλιάδες πέντε.
+  - `TR-Boyd (Elz/Scr/Steph)`: Πολλοὶ δὲ τῶν ἀκουσάντων τὸν λόγον ἐπίστευσαν· καὶ ἐγενήθη ὁ ἀριθμὸς τῶν ἀνδρῶν ὡσεὶ χιλιάδες πέντε.
 - **Philological Rationale:** [Omission in some witnesses] Adopted 'om.' [B (03), א (01), SRGNT, Nestle1904, BHP] (weight 4.79, confidence 98%) over ὁ (SBLGNT, RP2018 (Byz), TR (KJTR)). [Omission in some witnesses] Adopted 'ὡς' [B (03), SRGNT, SBLGNT, Nestle1904, BHP] (weight 4.65, confidence 99%) over ὡσεὶ (RP2018 (Byz), TR (KJTR)); om. (א (01)). Also normalised 14 orthographic/surface variation(s).
 - *confidence:* Verse confidence 97% = product of 2 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -978,6 +1016,10 @@
   - `TR (KJTR)`: Ἐγένετο δὲ ἐπὶ τὴν αὔριον, συναχθῆναι αὐτῶν τοὺς ἄρχοντας, καὶ πρεσβυτέρους, καὶ γραμματεῖς, εἰς Ἱερουσαλήμ.
   - `B (03)`: εγενετο δε επι την αυριον συναχθηναι αυτων τουσ αρχοντασ και τουσ πρεσβυτερουσ και τουσ γραμματεισ εν ιερουσαλημ
   - `א (01)`: εγενετο δε επι την αυριον συναχθηναι αυτων τουσ αρχοντασ και τουσ πρεσβυτερουσ και τουσ γραμματεισ εισ ιηλμ̅
+  - `TCGNT (Byz)`: Ἐγένετο δὲ ἐπὶ τὴν αὔριον συναχθῆναι αὐτῶν τοὺς ἄρχοντας καὶ πρεσβυτέρους καὶ γραμματεῖς εἰς Ἱερουσαλήμ,
+  - `PT1904 (Byz)`: Ἐγένετο δὲ ἐπὶ τὴν αὔριον συναχθῆναι αὐτῶν τοὺς ἄρχοντας καὶ τοὺς πρεσβυτέρους καὶ γραμματεῖς εἰς Ἱερουσαλήμ,
+  - `TR-Scrivener (1894)`: Ἐγένετο δὲ ἐπὶ τὴν αὔριον συναχθῆναι αὐτῶν τοὺς ἄρχοντας καὶ πρεσβυτέρους καὶ γραμματεῖς εἰς Ἱερουσαλήμ,
+  - `TR-Boyd (Elz/Scr/Steph)`: Ἐγένετο δὲ ἐπὶ τὴν αὔριον συναχθῆναι αὐτῶν τοὺς ἄρχοντας καὶ πρεσβυτέρους καὶ γραμματεῖς εἰς Ἱερουσαλήμ,
 - **Philological Rationale:** [Omission in some witnesses] Adopted 'τοὺς' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over om. (RP2018 (Byz), TR (KJTR)). [Omission in some witnesses] Adopted 'τοὺς' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over om. (RP2018 (Byz), TR (KJTR)). [Lexical, morphological, or word-order variant] Adopted 'ἐν' [B (03), SRGNT, SBLGNT, Nestle1904, BHP] (weight 4.65, confidence 98%) over εἰς (א (01), RP2018 (Byz), TR (KJTR)). [Lexical, morphological, or word-order variant] Adopted 'Ἰερουσαλήμ' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.97, confidence 99%) over ιηλμ̅ (= ιηλμ) (א (01)). Also normalised 13 orthographic/surface variation(s).
 - *confidence:* Verse confidence 95% = product of 4 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -991,6 +1033,10 @@
   - `TR (KJTR)`: Καὶ Ἄνναν τὸν ἀρχιερέα, καὶ Καϊάφαν, καὶ Ἰωάννην, καὶ Ἀλέξανδρον, καὶ ὅσοι ἦσαν ἐκ γένους ἀρχιερατικοῦ,
   - `B (03)`: και αννασ ο αρχιερευσ και καιαφασ και ιωαννησ και αλεξανδροσ και οσοι ησαν εκ γενουσ αρχιερατικου
   - `א (01)`: και αννασ ο αρχιερευσ και καιαφασ και ιωαννησ και αλεξανδροσ και οσοι ησαν εκ γενουσ αρχιερατικου
+  - `TCGNT (Byz)`: καὶ Ἄνναν τὸν ἀρχιερέα καὶ Καϊάφαν καὶ Ἰωάννην καὶ Ἀλέξανδρον καὶ ὅσοι ἦσαν ἐκ γένους ἀρχιερατικοῦ.
+  - `PT1904 (Byz)`: καὶ Ἄνναν τὸν ἀρχιερέα καὶ Καϊάφαν καὶ Ἰωάννην καὶ Ἀλέξανδρον καὶ ὅσοι ἦσαν ἐκ γένους ἀρχιερατικοῦ,
+  - `TR-Scrivener (1894)`: καὶ Ἄνναν τὸν ἀρχιερέα, καὶ Καϊάφαν, καὶ Ἰωάννην, καὶ Ἀλέξανδρον, καὶ ὅσοι ἦσαν ἐκ γένους ἀρχιερατικοῦ.
+  - `TR-Boyd (Elz/Scr/Steph)`: καὶ Ἄνναν τὸν ἀρχιερέα, καὶ Καϊάφαν, καὶ Ἰωάννην, καὶ Ἀλέξανδρον, καὶ ὅσοι ἦσαν ἐκ γένους ἀρχιερατικοῦ.
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Ἅννας ὁ ἀρχιερεὺς καὶ Καϊάφας' [B (03), א (01), SRGNT, SBLGNT, BHP, Nestle1904] (weight 5.61, confidence 99%) over Ἄνναν τὸν ἀρχιερέα καὶ Καϊάφαν (RP2018 (Byz), TR (KJTR)). [Lexical, morphological, or word-order variant] Adopted 'Ἰωάννης' [B (03), א (01), SRGNT, SBLGNT, BHP, Nestle1904] (weight 5.61, confidence 99%) over Ἰωάννην (RP2018 (Byz), TR (KJTR)). [Lexical, morphological, or word-order variant] Adopted 'Ἀλέξανδρος' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over Ἀλέξανδρον (RP2018 (Byz), TR (KJTR)). Also normalised 10 orthographic/surface variation(s).
 - *confidence:* Verse confidence 97% = product of 3 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1004,6 +1050,10 @@
   - `TR (KJTR)`: Καὶ στήσαντες αὐτοὺς ἐν τῷ μέσῳ, ἐπυνθάνοντο, Ἐν ποίᾳ δυνάμει, ἢ ἐν ποίῳ ὀνόματι, ἐποιήσατε τοῦτο ὑμεῖς;
   - `B (03)`: και στησαντεσ αυτουσ εν τω μεσω επυνθανοντο εν ποια δυναμει η εν ποιω ονοματι εποιησατε τουτο υμεισ
   - `א (01)`: και στησαντεσ αυτουσ εν τω μεσω επυνθανοντο εν ποια δυναμι η εν ποιω ονοματι τουτο ποιειτε υμισ
+  - `TCGNT (Byz)`: καὶ στήσαντες αὐτοὺς ἐν μέσῳ ἐπυνθάνοντο, Ἐν ποίᾳ δυνάμει ἢ ἐν ποίῳ ὀνόματι ἐποιήσατε τοῦτο ὑμεῖς;
+  - `PT1904 (Byz)`: καὶ στήσαντες αὐτοὺς ἐν τῷ μέσῳ ἐπυνθάνοντο· ἐν ποίᾳ δυνάμει ἢ ἐν ποίῳ ὀνόματι ἐποιήσατε τοῦτο ὑμεῖς;
+  - `TR-Scrivener (1894)`: καὶ στήσαντες αὐτοὺς ἐν τῷ μέσῳ ἐπυνθάνοντο, Ἐν ποίᾳ δυνάμει ἢ ἐν ποίῳ ὀνόματι ἐποιήσατε τοῦτο ὑμεῖς;
+  - `TR-Boyd (Elz/Scr/Steph)`: Καὶ στήσαντες αὐτοὺς ἐν τῷ μέσῳ ἐπυνθάνοντο, Ἐν ποίᾳ δυνάμει ἢ ἐν ποίῳ ὀνόματι ἐποιήσατε τοῦτο ὑμεῖς;
 - **Philological Rationale:** [Omission in some witnesses] Adopted 'τῷ' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP, TR (KJTR)] (weight 6.21, confidence 99%) over om. (RP2018 (Byz)). [Variation unit spanning several words] Adopted 'ἐποιήσατε τοῦτο ὑμεῖς' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.97, confidence 99%) over τουτο ποιειτε υμισ (א (01)). Also normalised 13 orthographic/surface variation(s).
 - *confidence:* Verse confidence 98% = product of 2 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1017,6 +1067,10 @@
   - `TR (KJTR)`: Τότε Πέτρος, πλησθεὶς Πνεύματος Ἁγίου, εἶπεν πρὸς αὐτούς, Ἄρχοντες τοῦ λαοῦ, καὶ πρεσβύτεροι τοῦ Ἰσραήλ,
   - `B (03)`: τοτε πετροσ πλησθεισ πνευματοσ αγιου ειπεν προσ αυτουσ αρχοντεσ του λαου και πρεσβυτεροι
   - `א (01)`: τοτε πετροσ πλησθισ πνσ̅ αγιου ειπεν προσ αυτουσ αρχοντεσ του λαου και πρεσβυτεροι
+  - `TCGNT (Byz)`: τότε Πέτρος πλησθεὶς Πνεύματος Ἁγίου εἶπε πρὸς αὐτούς, Ἄρχοντες τοῦ λαοῦ καὶ πρεσβύτεροι τοῦ Ἰσραήλ,
+  - `PT1904 (Byz)`: τότε Πέτρος πλησθεὶς Πνεύματος Ἁγίου εἶπε πρὸς αὐτούς· ἄρχοντες τοῦ λαοῦ καὶ πρεσβύτεροι τοῦ Ἰσραήλ,
+  - `TR-Scrivener (1894)`: τότε Πέτρος πλησθεὶς Πνεύματος Ἁγίου εἶπε πρὸς αὐτούς, Ἄρχοντες τοῦ λαοῦ καὶ πρεσβύτεροι τοῦ Ἰσραήλ,
+  - `TR-Boyd (Elz/Scr/Steph)`: Τότε Πέτρος πλησθεὶς πνεύματος ἁγίου εἶπε πρὸς αὐτούς, Ἄρχοντες τοῦ λαοῦ καὶ πρεσβύτεροι τοῦ Ἰσραήλ,
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.73, confidence 99%) over τοῦ Ἰσραήλ (RP2018 (Byz), TR (KJTR)). Also normalised 13 orthographic/surface variation(s).
 - *confidence:* Verse confidence 99% = product of 1 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1030,6 +1084,10 @@
   - `TR (KJTR)`: Εἰ ἡμεῖς σήμερον ἀνακρινόμεθα ἐπὶ εὐεργεσίᾳ ἀνθρώπου ἀσθενοῦς, ἐν τίνι οὗτος σέσωσται·
   - `B (03)`: ει ημεισ σημερον ανακρεινομεθα επι ευεργεσια ανθρωπου ασθενουσ εν τινι ουτοσ σεσωσται
   - `א (01)`: ει ημισ σημερον ανακρινομεθα επι ευεργεσια ανθρωπου ασθενουσ εν τινι ουτοσ σεσωται
+  - `TCGNT (Byz)`: εἰ ἡμεῖς σήμερον ἀνακρινόμεθα ἐπὶ εὐεργεσίᾳ ἀνθρώπου ἀσθενοῦς, ἐν τίνι οὗτος σέσωσται,
+  - `PT1904 (Byz)`: εἰ ἡμεῖς σήμερον ἀνακρινόμεθα ἐπὶ εὐεργεσίᾳ ἀνθρώπου ἀσθενοῦς, ἐν τίνι οὗτος σέσωσται,
+  - `TR-Scrivener (1894)`: εἰ ἡμεῖς σήμερον ἀνακρινόμεθα ἐπὶ εὐεργεσίᾳ ἀνθρώπου ἀσθενοῦς, ἐν τίνι οὗτος σέσωσται·
+  - `TR-Boyd (Elz/Scr/Steph)`: εἰ ἡμεῖς σήμερον ἀνακρινόμεθα ἐπὶ εὐεργεσίᾳ ἀνθρώπου ἀσθενοῦς, ἐν τίνι οὗτος σέσῳσται·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'σέσωσται' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, TR (KJTR), RP2018 (Byz)] (weight 5.97, confidence 99%) over σεσωται (א (01)). Also normalised 11 orthographic/surface variation(s).
 - *confidence:* Verse confidence 99% = product of 1 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1043,6 +1101,10 @@
   - `TR (KJTR)`: Γνωστὸν ἔστω πᾶσιν ὑμῖν, καὶ παντὶ τῷ λαῷ Ἰσραήλ, ὅτι ἐν τῷ ὀνόματι Ἰησοῦ Χριστοῦ τοῦ Ναζωραίου, ὃν ὑμεῖς ἐσταυρώσατε, ὃν ὁ Θεὸς ἤγειρεν ἐκ νεκρῶν, ἐν τούτῳ οὗτος παρέστηκεν ἐνώπιον ὑμῶν ὑγιής.
   - `B (03)`: γνωστον εστω πασιν υμιν και παντι τω λαω ιστραηλ οτι εν τω ονοματι ιυ̅ χυ̅ του ναζωραιου ον υμεισ εσταυρωσατε ον ο θσ̅ ηγειρεν εκ νεκρων εν τουτω ουτοσ παρεστηκεν ενωπιον υμων υγιησ
   - `א (01)`: γνωστον εστω πασιν υμιν και παν τω λαω ισλ̅ οτι εν τω ονοματι ιυ̅ χυ̅ του ναζοραιου ον υμισ εσταυρωσατε ον ο θσ̅ ηγειρεν εκ νεκρων εν τουτω ουτοσ παρεστηκεν ενωπιον υμων υγιησ
+  - `TCGNT (Byz)`: γνωστὸν ἔστω πᾶσιν ὑμῖν καὶ παντὶ τῷ λαῷ Ἰσραὴλ ὅτι ἐν τῷ ὀνόματι Ἰησοῦ Χριστοῦ τοῦ Ναζωραίου, ὃν ὑμεῖς ἐσταυρώσατε, ὃν ὁ Θεὸς ἤγειρεν ἐκ νεκρῶν, ἐν τούτῳ οὗτος παρέστηκεν ἐνώπιον ὑμῶν ὑγιής.
+  - `PT1904 (Byz)`: γνωστὸν ἔστω πᾶσιν ὑμῖν καὶ παντὶ τῷ λαῷ Ἰσραὴλ ὅτι ἐν τῷ ὀνόματι Ἰησοῦ Χριστοῦ τοῦ Ναζωραίου, ὃν ὑμεῖς ἐσταυρώσατε, ὃν ὁ Θεὸς ἤγειρεν ἐκ νεκρῶν, ἐν τούτῳ οὗτος παρέστηκεν ἐνώπιον ὑμῶν ὑγιής.
+  - `TR-Scrivener (1894)`: γνωστὸν ἔστω πᾶσιν ὑμῖν καὶ παντὶ τῷ λαῷ Ἰσραήλ, ὅτι ἐν τῷ ὀνόματι Ἰησοῦ Χριστοῦ τοῦ Ναζωραίου, ὃν ὑμεῖς ἐσταυρώσατε, ὃν ὁ Θεὸς ἤγειρεν ἐκ νεκρῶν, ἐν τούτῳ οὗτος παρέστηκεν ἐνώπιον ὑμῶν ὑγιής.
+  - `TR-Boyd (Elz/Scr/Steph)`: γνωστὸν ἔστω πᾶσιν ὑμῖν καὶ παντὶ τῷ λαῷ Ἰσραήλ, ὅτι ἐν τῷ ὀνόματι Ἰησοῦ Χριστοῦ τοῦ Ναζωραίου, ὃν ὑμεῖς ἐσταυρώσατε, ὃν ὁ Θεὸς ἤγειρεν ἐκ νεκρῶν, ἐν τούτῳ οὗτος παρέστηκεν ἐνώπιον ὑμῶν ὑγιής.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'παντὶ' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.97, confidence 99%) over παν (א (01)). [Lexical, morphological, or word-order variant] Adopted 'Ἰσραὴλ' [א (01), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.95, confidence 99%) over ιστραηλ (B (03)). [Lexical, morphological, or word-order variant] Adopted 'Ναζωραίου' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.97, confidence 99%) over ναζοραιου (א (01)). Also normalised 30 orthographic/surface variation(s).
 - *confidence:* Verse confidence 97% = product of 3 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1056,6 +1118,10 @@
   - `TR (KJTR)`: Οὗτός ἐστιν ὁ λίθος ὁ ἐξουθενηθεὶς ὑφʼ ὑμῶν τῶν οἰκοδομούντων, ὁ γενόμενος εἰς κεφαλὴν γωνίας.
   - `B (03)`: ουτοσ εστιν ο λιθοσ ο εξουθενηθεισ υφ υμων των οικοδομων ο γενομενοσ εισ κεφαλην γωνιασ
   - `א (01)`: ουτοσ εστιν ο λιθοσ ο εξουθενηθισ υφ υμων των οικοδομων ο γενομενοσ εισ κεφαλην γωνιασ
+  - `TCGNT (Byz)`: οὗτός ἐστιν ὁ λίθος ὁ ἐξουθενηθεὶς ὑφ᾽ ὑμῶν τῶν οἰκοδομούντων, ὁ γενόμενος εἰς κεφαλὴν γωνίας.
+  - `PT1904 (Byz)`: οὗτός ἐστιν ὁ λίθος ὁ ἐξουθενηθεὶς ὑφ᾽ ὑμῶν τῶν οἰκοδομούντων, ὁ γενόμενος εἰς κεφαλὴν γωνίας.
+  - `TR-Scrivener (1894)`: οὗτός ἐστιν ὁ λίθος ὁ ἐξουθενηθεὶς ὑφ᾽ ὑμῶν τῶν οἰκοδομούντων, ὁ γενόμενος εἰς κεφαλὴν γωνίας.
+  - `TR-Boyd (Elz/Scr/Steph)`: Οὗτός ἐστιν ὁ λίθος ὁ ἐξουθενηθεὶς ὑφ᾿ ὑμῶν τῶν οἰκοδομούντων, ὁ γενόμενος εἰς κεφαλὴν γωνίας.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'οἰκοδόμων' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over οἰκοδομούντων (RP2018 (Byz), TR (KJTR)). Also normalised 14 orthographic/surface variation(s).
 - *confidence:* Verse confidence 99% = product of 1 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1069,6 +1135,10 @@
   - `TR (KJTR)`: Καὶ οὐκ ἔστιν ἐν ἄλλῳ οὐδενὶ ἡ σωτηρία: οὔτε γὰρ ὄνομά ἐστιν ἕτερον ὑπὸ τὸν οὐρανὸν τὸ δεδομένον ἐν ἀνθρώποις, ἐν ᾧ δεῖ σωθῆναι ἡμᾶς.
   - `B (03)`: και ουκ εστιν εν αλλω ουδενι η σωτηρια ουδε γαρ ονομα εστιν ετερον υπο τον ουρανον το δεδομενον εν ανθρωποισ εν ω δει σωθηναι υμασ
   - `א (01)`: και ουκ εστιν εν αλλω ουδενι η σωτηρια ουδε γαρ ετερον ονομα εστιν υπο τον ουρανον το δεδομενον εν ανθρωποισ εν ω δει σωθηναι ημασ
+  - `TCGNT (Byz)`: καὶ οὐκ ἔστιν ἐν ἄλλῳ οὐδενὶ ἡ σωτηρία, οὔτε γὰρ ὄνομά ἐστιν ἕτερον τὸ δεδομένον ἐν ἀνθρώποις ἐν ᾧ δεῖ σωθῆναι ἡμᾶς.
+  - `PT1904 (Byz)`: καὶ οὐκ ἔστιν ἐν ἄλλῳ οὐδενὶ ἡ σωτηρία· οὐδὲ γὰρ ὄνομά ἐστιν ἕτερον ὑπὸ τὸν οὐρανὸν τὸ δεδομένον ἐν ἀνθρώποις ἐν ᾧ δεῖ σωθῆναι ἡμᾶς.
+  - `TR-Scrivener (1894)`: καὶ οὐκ ἔστιν ἐν ἄλλῳ οὐδενὶ ἡ σωτηρία· οὔτε γὰρ ὄνομά ἐστιν ἕτερον ὑπὸ τὸν οὐρανὸν τὸ δεδομένον ἐν ἀνθρώποις, ἐν ᾧ δεῖ σωθῆναι ἡμᾶς.
+  - `TR-Boyd (Elz/Scr/Steph)`: Καὶ οὐκ ἔστιν ἐν ἄλλῳ οὐδενὶ ἡ σωτηρία· οὔτε γὰρ ὄνομά ἐστιν ἕτερον ὑπὸ τὸν οὐρανὸν τὸ δεδομένον ἐν ἀνθρώποις, ἐν ᾧ δεῖ σωθῆναι ἡμᾶς.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'οὐδὲ' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over οὔτε (RP2018 (Byz), TR (KJTR)). [Addition / omission between witnesses] Adopted 'om.' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 6.09, confidence 99%) over ετερον (א (01)). [Omission in some witnesses] Adopted 'ἕτερον' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.97, confidence 99%) over om. (א (01)). [Variation unit spanning several words] Adopted 'ὑπὸ τὸν οὐρανὸν' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP, TR (KJTR)] (weight 6.21, confidence 99%) over om. (RP2018 (Byz)). [Lexical, morphological, or word-order variant] Adopted 'ἡμᾶς' [א (01), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.95, confidence 99%) over υμασ (B (03)). Also normalised 19 orthographic/surface variation(s).
 - *confidence:* Verse confidence 95% = product of 5 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1082,6 +1152,10 @@
   - `TR (KJTR)`: Θεωροῦντες δὲ τὴν τοῦ Πέτρου παρρησίαν καὶ Ἰωάννου, καὶ καταλαβόμενοι ὅτι ἄνθρωποι ἀγράμματοί εἰσιν καὶ ἰδιῶται, ἐθαύμαζον· ἐπεγίνωσκόν τε αὐτοὺς, ὅτι σὺν τῷ Ἰησοῦ ἦσαν.
   - `B (03)`: θεωρουντεσ δε την του πετρου παρρησιαν και ιωαννου και καταλαβομενοι οτι ανθρωποι αγραμματοι εισιν και ιδιωται εθαυμαζον επεγεινωσκον τε αυτουσ οτι συν τω ιυ̅ ησαν
   - `א (01)`: θεωρουντεσ δε την του πετρου παρρησιαν και ιωαννου και καταλαβομενοι οτι ανθρωποι αγραμματοι εισιν και ιδιωται εθαυμαζον επεγινωσκον τε αυτουσ οτι συν τω ιυ̅ ησαν
+  - `TCGNT (Byz)`: Θεωροῦντες δὲ τὴν τοῦ Πέτρου παρρησίαν καὶ Ἰωάννου, καὶ καταλαβόμενοι ὅτι ἄνθρωποι ἀγράμματοί εἰσι καὶ ἰδιῶται, ἐθαύμαζον, ἐπεγίνωσκόν τε αὐτοὺς ὅτι σὺν τῷ Ἰησοῦ ἦσαν.
+  - `PT1904 (Byz)`: Θεωροῦντες δὲ τὴν τοῦ Πέτρου παρρησίαν καὶ Ἰωάννου, καὶ καταλαβόμενοι ὅτι ἄνθρωποι ἀγράμματοί εἰσι καὶ ἰδιῶται, ἐθαύμαζον, ἐπεγίνωσκόν τε αὐτοὺς ὅτι σὺν τῷ Ἰησοῦ ἦσαν,
+  - `TR-Scrivener (1894)`: Θεωροῦντες δὲ τὴν τοῦ Πέτρου παρρησίαν καὶ Ἰωάννου, καὶ καταλαβόμενοι ὅτι ἄνθρωποι ἀγράμματοί εἰσι καὶ ἰδιῶται, ἐθαύμαζον, ἐπεγίνωσκόν τε αὐτοὺς ὅτι σὺν τῷ Ἰησοῦ ἦσαν.
+  - `TR-Boyd (Elz/Scr/Steph)`: Θεωροῦντες δὲ τὴν τοῦ Πέτρου παρρησίαν καὶ Ἰωάννου, καὶ καταλαβόμενοι ὅτι ἄνθρωποι ἀγράμματοί εἰσι καὶ ἰδιῶται, ἐθαύμαζον, ἐπεγίνωσκόν τε αὐτοὺς ὅτι σὺν τῷ Ἰησοῦ ἦσαν.
 - **Philological Rationale:** Substantively unanimous across SRGNT, SBLGNT, BHP, Nestle1904, RP2018 (Byz), TR (KJTR), B (03), א (01). Normalised 24 surface variation(s) (Accentuation / capitalisation / breathing convention; Koine/Uncial itacistic spelling (ει / ι equivalence); Nomen sacrum (contracted sacred name) for the full word; Single / double consonant spelling (Ἰωάνης / Ἰωάννης type)).
 
 ### Verse 14 (Confidence: `98.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1094,6 +1168,10 @@
   - `TR (KJTR)`: Τὸν δὲ ἄνθρωπον βλέποντες σὺν αὐτοῖς ἑστῶτα τὸν τεθεραπευμένον, οὐδὲν εἶχον ἀντειπεῖν.
   - `B (03)`: τον τε ανθρωπον βλεποντεσ συν αυτοισ εστωτα τον τεθαραπευμενον ουδεν ειχον αντειπειν
   - `א (01)`: τον τε ανθρωπον βλεποντεσ συν αυτοισ εστωτα τον τεθεραπευμενον ουδεν ειχον αντειπιν
+  - `TCGNT (Byz)`: τὸν δὲ ἄνθρωπον βλέποντες σὺν αὐτοῖς ἑστῶτα τὸν τεθεραπευμένον οὐδὲν εἶχον ἀντειπεῖν.
+  - `PT1904 (Byz)`: τὸν δὲ ἄνθρωπον βλέποντες σὺν αὐτοῖς ἑστῶτα τὸν τεθεραπευμένον, οὐδὲν εἶχον ἀντειπεῖν.
+  - `TR-Scrivener (1894)`: τὸν δὲ ἄνθρωπον βλέποντες σὺν αὐτοῖς ἑστῶτα τὸν τεθεραπευμένον, οὐδὲν εἶχον ἀντειπεῖν.
+  - `TR-Boyd (Elz/Scr/Steph)`: Τὸν δὲ ἄνθρωπον βλέποντες σὺν αὐτοῖς ἑστῶτα τὸν τεθεραπευμένον, οὐδὲν εἶχον ἀντειπεῖν.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'τε' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over δὲ (RP2018 (Byz), TR (KJTR)). [Lexical, morphological, or word-order variant] Adopted 'τεθεραπευμένον' [א (01), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.95, confidence 99%) over τεθαραπευμενον (B (03)). Also normalised 10 orthographic/surface variation(s).
 - *confidence:* Verse confidence 98% = product of 2 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1107,6 +1185,10 @@
   - `TR (KJTR)`: Κελεύσαντες δὲ αὐτοὺς ἔξω τοῦ συνεδρίου ἀπελθεῖν, συνέβαλον πρὸς ἀλλήλους,
   - `B (03)`: κελευσαντεσ δε αυτουσ εξω του συνεδριου απελθειν συνεβαλλον προσ αλληλουσ
   - `א (01)`: κελευσαντοσ δε αυτουσ εξω του συνεδριου απελθειν συνεβαλλον προσ αλληλουσ
+  - `TCGNT (Byz)`: κελεύσαντες δὲ αὐτοὺς ἔξω τοῦ συνεδρίου ἀπελθεῖν συνέβαλλον πρὸς ἀλλήλους
+  - `PT1904 (Byz)`: κελεύσαντες δὲ αὐτοὺς ἔξω τοῦ συνεδρίου ἀπελθεῖν, συνέβαλλον πρὸς ἀλλήλους
+  - `TR-Scrivener (1894)`: κελεύσαντες δὲ αὐτοὺς ἔξω τοῦ συνεδρίου ἀπελθεῖν, συνέβαλον πρὸς ἀλλήλους,
+  - `TR-Boyd (Elz/Scr/Steph)`: Κελεύσαντες δὲ αὐτοὺς ἔξω τοῦ συνεδρίου ἀπελθεῖν, συνέβαλον πρὸς ἀλλήλους,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'κελεύσαντες' [B (03), SRGNT, RP2018 (Byz), TR (KJTR), SBLGNT, Nestle1904, BHP] (weight 5.97, confidence 99%) over κελευσαντοσ (א (01)). [Lexical, morphological, or word-order variant] Adopted 'συνέβαλλον' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz)] (weight 6.33, confidence 99%) over συνέβαλον (TR (KJTR)). Also normalised 8 orthographic/surface variation(s).
 - *confidence:* Verse confidence 98% = product of 2 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1120,6 +1202,10 @@
   - `TR (KJTR)`: Λέγοντες, Τί ποιήσομεν τοῖς ἀνθρώποις τούτοις; ὅτι μὲν γὰρ γνωστὸν σημεῖον γέγονεν διʼ αὐτῶν πᾶσιν τοῖς κατοικοῦσιν Ἰερουσαλὴμ φανερόν· καὶ οὐ δυνάμεθα ἀρνήσασθαι.
   - `B (03)`: λεγοντεσ τι ποιησωμεν τοισ ανθρωποισ τουτοισ οτι μεν γαρ γνωστον σημειον γεγονεν δι αυτων πασιν τοισ κατοικουσιν ιερουσαλημ φανερον και ου δυναμεθα αρνεισθαι
   - `א (01)`: λεγοντεσ τι ποιησωμεν τοισ ανθρωποισ τουτοισ οτι μεν γαρ γνωστον σημειον γεγονεν δι αυτων πασι τοισ κατοικουσιν ιηλμ̅ φανερον και ου δυναμεθα αρνισθαι
+  - `TCGNT (Byz)`: λέγοντες, Τί ποιήσωμεν τοῖς ἀνθρώποις τούτοις; ὅτι μὲν γὰρ γνωστὸν σημεῖον γέγονε δι᾽ αὐτῶν πᾶσι τοῖς κατοικοῦσιν Ἱερουσαλὴμ φανερόν, καὶ οὐ δυνάμεθα ἀρνήσασθαι·
+  - `PT1904 (Byz)`: λέγοντες· τί ποιήσομεν τοῖς ἀνθρώποις τούτοις; ὅτι μὲν γὰρ γνωστὸν σημεῖον γέγονε δι᾽ αὐτῶν, πᾶσι τοῖς κατοικοῦσιν Ἱερουσαλὴμ φανερόν, καὶ οὐ δυνάμεθα ἀρνήσασθαι·
+  - `TR-Scrivener (1894)`: λέγοντες, Τί ποιήσομεν τοῖς ἀνθρώποις τούτοις; ὅτι μὲν γὰρ γνωστὸν σημεῖον γέγονε δι᾽ αὐτῶν, πᾶσι τοῖς κατοικοῦσιν Ἱερουσαλὴμ φανερόν, καὶ οὐ δυνάμεθα ἀρνήσασθαι.
+  - `TR-Boyd (Elz/Scr/Steph)`: λέγοντες, Τί ποιήσομεν τοῖς ἀνθρώποις τούτοις; Ὅτι μὲν γὰρ γνωστὸν σημεῖον γέγονε δι᾿ αὐτῶν, πᾶσι τοῖς κατοικοῦσιν Ἱερουσαλὴμ φανερόν, καὶ οὐ δυνάμεθα ἀρνήσασθαι.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'ποιήσωμεν' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over ποιήσομεν (RP2018 (Byz), TR (KJTR)). [Lexical, morphological, or word-order variant] Adopted 'Ἰερουσαλὴμ' [B (03), SRGNT, SBLGNT, BHP, TR (KJTR), Nestle1904, RP2018 (Byz)] (weight 5.97, confidence 99%) over ιηλμ̅ (= ιηλμ) (א (01)). [Lexical, morphological, or word-order variant] Adopted 'ἀρνεῖσθαι' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, א (01)] (weight 5.61, confidence 99%) over ἀρνήσασθαι (RP2018 (Byz), TR (KJTR)). Also normalised 21 orthographic/surface variation(s).
 - *confidence:* Verse confidence 97% = product of 3 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1133,6 +1219,10 @@
   - `TR (KJTR)`: Ἀλλʼ ἵνα μὴ ἐπὶ πλεῖον διανεμηθῇ εἰς τὸν λαόν, ἀπειλῇ ἀπειλησώμεθα αὐτοῖς, μηκέτι λαλεῖν ἐπὶ τῷ ὀνόματι τούτῳ μηδενὶ ἀνθρώπων.
   - `B (03)`: αλλ ινα μη επι πλειον διανεμηθη εισ τον λαον απειλησωμεθα αυτοισ μηκετι λαλειν επι τω ονοματι τουτω μηδενι ανθρωπων
   - `א (01)`: αλλ ινα μη επι πλειον διανεμηθη εισ τον λαον απιλησωμεθα αυτοισ μηκετι λαλιν επι τω ονοματι τουτω μηδενι ανθρωπων
+  - `TCGNT (Byz)`: ἀλλ᾽ ἵνα μὴ ἐπὶ πλεῖον διανεμηθῇ εἰς τὸν λαόν, ἀπειλῇ ἀπειλησόμεθα αὐτοῖς μηκέτι λαλεῖν ἐπὶ τῷ ὀνόματι τούτῳ μηδενὶ ἀνθρώπων.
+  - `PT1904 (Byz)`: ἀλλ᾽ ἵνα μὴ ἐπὶ πλεῖον διανεμηθῇ εἰς τὸν λαόν, ἀπειλῇ ἀπειλησώμεθα αὐτοῖς μηκέτι λαλεῖν ἐπὶ τῷ ὀνόματι τούτῳ μηδενὶ ἀνθρώπων.
+  - `TR-Scrivener (1894)`: ἀλλ᾽ ἵνα μὴ ἐπὶ πλεῖον διανεμηθῇ εἰς τὸν λαόν, ἀπειλῇ ἀπειλησώμεθα αὐτοῖς μηκέτι λαλεῖν ἐπὶ τῷ ὀνόματι τούτῳ μηδενὶ ἀνθρώπων.
+  - `TR-Boyd (Elz/Scr/Steph)`: Ἀλλ᾿ ἵνα μὴ ἐπὶ πλεῖον διανεμηθῇ εἰς τὸν λαόν, ἀπειλῇ ἀπειλησώμεθα αὐτοῖς μηκέτι λαλεῖν ἐπὶ τῷ ὀνόματι τούτῳ μηδενὶ ἀνθρώπων.
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz)] (weight 6.45, confidence 99%) over ἀπειλῇ (TR (KJTR)). [Lexical, morphological, or word-order variant] Adopted 'ἀπειλησώμεθα' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, TR (KJTR), א (01)] (weight 6.21, confidence 99%) over ἀπειλῇ ἀπειλησόμεθα (RP2018 (Byz)). Also normalised 19 orthographic/surface variation(s).
 - *confidence:* Verse confidence 98% = product of 2 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1146,6 +1236,10 @@
   - `TR (KJTR)`: Καὶ καλέσαντες αὐτούς, παρήγγειλαν αὐτοῖς τὸ καθόλου μὴ φθέγγεσθαι μηδὲ διδάσκειν ἐπὶ τῷ ὀνόματι τοῦ Ἰησοῦ.
   - `B (03)`: και καλεσαντεσ αυτουσ παρηγγειλαν καθολου μη φθεγγεσθαι μηδε διδασκειν επι τω ονοματι ιυ̅
   - `א (01)`: και καλεσαντεσ αυτουσ παρηγγιλαν καθολου μη φθεγγεσθαι μηδε διδασκειν επι τω ονοματι του ιυ̅
+  - `TCGNT (Byz)`: καὶ καλέσαντες αὐτοὺς παρήγγειλαν αὐτοῖς τὸ καθόλου μὴ φθέγγεσθαι μηδὲ διδάσκειν ἐπὶ τῷ ὀνόματι τοῦ Ἰησοῦ.
+  - `PT1904 (Byz)`: καὶ καλέσαντες αὐτοὺς παρήγγειλαν αὐτοῖς τὸ καθόλου μὴ φθέγγεσθαι μηδὲ διδάσκειν ἐπὶ τῷ ὀνόματι τοῦ Ἰησοῦ.
+  - `TR-Scrivener (1894)`: καὶ καλέσαντες αὐτούς, παρήγγειλαν αὐτοῖς τὸ καθόλου μὴ φθέγγεσθαι μηδὲ διδάσκειν ἐπὶ τῷ ὀνόματι τοῦ Ἰησοῦ.
+  - `TR-Boyd (Elz/Scr/Steph)`: Καὶ καλέσαντες αὐτούς, παρήγγειλαν αὐτοῖς τὸ καθόλου μὴ φθέγγεσθαι μηδὲ διδάσκειν ἐπὶ τῷ ὀνόματι τοῦ Ἰησοῦ.
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.73, confidence 99%) over αὐτοῖς (RP2018 (Byz), TR (KJTR)). [Omission in some witnesses] Adopted 'om.' [B (03), א (01), SRGNT, Nestle1904, BHP] (weight 4.79, confidence 98%) over τὸ (SBLGNT, RP2018 (Byz), TR (KJTR)). [Omission in some witnesses] Adopted 'τοῦ' [א (01), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.95, confidence 99%) over om. (B (03)). Also normalised 13 orthographic/surface variation(s).
 - *confidence:* Verse confidence 96% = product of 3 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1159,6 +1253,10 @@
   - `TR (KJTR)`: Ὁ δὲ Πέτρος καὶ Ἰωάννης ἀποκριθέντες πρὸς αὐτοὺς εἶπον, Εἰ δίκαιόν ἐστιν ἐνώπιον τοῦ Θεοῦ ὑμῶν ἀκούειν μᾶλλον ἢ τοῦ Θεοῦ, κρίνατε.
   - `B (03)`: ο δε πετροσ και ιωαννησ αποκριθεντεσ ειπαν προσ αυτουσ ει δικαιον εστιν ενωπιον του θυ̅ υμων ακουειν μαλλον η του θυ̅ κρεινατε
   - `א (01)`: ο δε πετροσ και ιωαννησ αποκριθεντεσ ειπον προσ αυτουσ ει δικαιον εστιν ενωπιον του θυ̅ υμων ακουειν μαλλον η του θυ̅ κριναται
+  - `TCGNT (Byz)`: ὁ δὲ Πέτρος καὶ Ἰωάννης ἀποκριθέντες πρὸς αὐτοὺς εἶπον, Εἰ δίκαιόν ἐστιν ἐνώπιον τοῦ Θεοῦ ὑμῶν ἀκούειν μᾶλλον ἢ τοῦ Θεοῦ, κρίνατε·
+  - `PT1904 (Byz)`: ὁ δὲ Πέτρος καὶ Ἰωάννης ἀποκριθέντες πρὸς αὐτοὺς εἶπον· εἰ δίκαιόν ἐστιν ἐνώπιον τοῦ Θεοῦ ὑμῶν ἀκούειν μᾶλλον ἢ τοῦ Θεοῦ, κρίνατε.
+  - `TR-Scrivener (1894)`: ὁ δὲ Πέτρος καὶ Ἰωάννης ἀποκριθέντες πρὸς αὐτοὺς εἶπον, Εἰ δίκαιόν ἐστιν ἐνώπιον τοῦ Θεοῦ ὑμῶν ἀκούειν μᾶλλον ἢ τοῦ Θεοῦ, κρίνατε.
+  - `TR-Boyd (Elz/Scr/Steph)`: Ὁ δὲ Πέτρος καὶ Ἰωάννης ἀποκριθέντες πρὸς αὐτοὺς εἶπον, Εἰ δίκαιόν ἐστιν ἐνώπιον τοῦ Θεοῦ ὑμῶν ἀκούειν μᾶλλον ἢ τοῦ Θεοῦ, κρίνατε.
 - **Philological Rationale:** [Omission in some witnesses] Adopted 'εἶπον' [א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 4.63, confidence 99%) over om. (RP2018 (Byz), TR (KJTR)); ειπαν (B (03)). [Addition / omission between witnesses] Adopted 'om.' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.73, confidence 99%) over εἶπον (RP2018 (Byz), TR (KJTR)). [Lexical, morphological, or word-order variant] Adopted 'κρίνατε' [SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR), B (03)] (weight 5.97, confidence 99%) over κριναται (א (01)). Also normalised 21 orthographic/surface variation(s).
 - *confidence:* Verse confidence 97% = product of 3 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1172,6 +1270,10 @@
   - `TR (KJTR)`: Οὐ δυνάμεθα γὰρ ἡμεῖς ἃ εἴδομεν καὶ ἠκούσαμεν μὴ λαλεῖν.
   - `B (03)`: ου δυνομεθα γαρ ημεισ α ειδαμεν και ηκουσαμεν μη λαλειν
   - `א (01)`: ου δυναμεθα γαρ ημεισ α ειδαμεν και ηκουσαμεν μη λαλιν
+  - `TCGNT (Byz)`: οὐ δυνάμεθα γὰρ ἡμεῖς ἃ εἴδομεν καὶ ἠκούσαμεν μὴ λαλεῖν.
+  - `PT1904 (Byz)`: οὐ δυνάμεθα γὰρ ἡμεῖς ἃ εἴδομεν καὶ ἠκούσαμεν μὴ λαλεῖν.
+  - `TR-Scrivener (1894)`: οὐ δυνάμεθα γὰρ ἡμεῖς, ἃ εἴδομεν καὶ ἠκούσαμεν, μὴ λαλεῖν.
+  - `TR-Boyd (Elz/Scr/Steph)`: Οὐ δυνάμεθα γὰρ ἡμεῖς, ἃ εἴδομεν καὶ ἠκούσαμεν, μὴ λαλεῖν.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'δυνάμεθα' [א (01), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.95, confidence 99%) over δυνομεθα (B (03)). [Lexical, morphological, or word-order variant] Adopted 'εἴδαμεν' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over εἴδομεν (RP2018 (Byz), TR (KJTR)). Also normalised 8 orthographic/surface variation(s).
 - *confidence:* Verse confidence 98% = product of 2 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1185,6 +1287,10 @@
   - `TR (KJTR)`: Οἱ δὲ προσαπειλησάμενοι, ἀπέλυσαν αὐτούς, μηδὲν εὑρίσκοντες τὸ πῶς κολάσωνται αὐτούς, διὰ τὸν λαόν: ὅτι πάντες ἐδόξαζον τὸν Θεὸν ἐπὶ τῷ γεγονότι.
   - `B (03)`: οι δε προσαπειλησαμενοι απελυσαν αυτουσ μηδεν ευρισκοντεσ το πωσ κολασωσιν αυτουσ δια τον λαον οτι παντεσ εδοξαζον τον θν̅ επι τω γεγονοτι
   - `א (01)`: οι δε προσαπιλησαμενοι απελυσαν αυτουσ μηδεν ευρισκοντεσ το πωσ κολασωνται αυτουσ δια τον λαον οτι παντεσ εδοξαζον τον θν̅ επι τω γεγονοτι
+  - `TCGNT (Byz)`: οἱ δὲ προσαπειλησάμενοι ἀπέλυσαν αὐτούς, μηδὲν εὑρίσκοντες τὸ πῶς κολάσονται αὐτούς, διὰ τὸν λαόν, ὅτι πάντες ἐδόξαζον τὸν Θεὸν ἐπὶ τῷ γεγονότι.
+  - `PT1904 (Byz)`: οἱ δὲ προσαπειλησάμενοι ἀπέλυσαν αὐτούς, μηδὲν εὑρίσκοντες τὸ πῶς κολάσονται αὐτούς, διὰ τὸν λαόν, ὅτι πάντες ἐδόξαζον τὸν Θεὸν ἐπὶ τῷ γεγονότι·
+  - `TR-Scrivener (1894)`: οἱ δὲ προσαπειλησάμενοι ἀπέλυσαν αὐτούς, μηδὲν εὑρίσκοντες τὸ πῶς κολάσωνται αὐτούς, διὰ τὸν λαόν, ὅτι πάντες ἐδόξαζον τὸν Θεὸν ἐπὶ τῷ γεγονότι.
+  - `TR-Boyd (Elz/Scr/Steph)`: Οἱ δὲ προσαπειλησάμενοι ἀπέλυσαν αὐτούς, μηδὲν εὑρίσκοντες τὸ πῶς κολάσωνται αὐτούς, διὰ τὸν λαόν, ὅτι πάντες ἐδόξαζον τὸν Θεὸν ἐπὶ τῷ γεγονότι.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'κολάσωνται' [א (01), SRGNT, SBLGNT, Nestle1904, BHP, TR (KJTR)] (weight 5.23, confidence 99%) over κολασωσιν (B (03)); κολάσονται (RP2018 (Byz)). Also normalised 21 orthographic/surface variation(s).
 - *confidence:* Verse confidence 99% = product of 1 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1198,6 +1304,10 @@
   - `TR (KJTR)`: Ἐτῶν γὰρ ἦν πλειόνων τεσσαράκοντα ὁ ἄνθρωπος, ἐφʼ ὃν ἐγεγόνει τὸ σημεῖον τοῦτο τῆς ἰάσεως.
   - `B (03)`: ετων γαρ ην πλειονων τεσσερακοντα ο ανθρωποσ εφ ον γεγονει το σημειον τουτο τησ ιασεωσ
   - `א (01)`: ετων γαρ ην πλειονων τεσσερακοντα ο ανθρωποσ εφ ον εγεγονει το σημιον τουτο τησ ιασεωσ
+  - `TCGNT (Byz)`: ἐτῶν γὰρ ἦν πλειόνων τεσσαράκοντα ὁ ἄνθρωπος ἐφ᾽ ὃν ἐγεγόνει τὸ σημεῖον τοῦτο τῆς ἰάσεως.
+  - `PT1904 (Byz)`: ἐτῶν γὰρ ἦν πλειόνων τεσσαράκοντα ὁ ἄνθρωπος ἐφ᾽ ὃν ἐγεγόνει τὸ σημεῖον τοῦτο τῆς ἰάσεως.
+  - `TR-Scrivener (1894)`: ἐτῶν γὰρ ἦν πλειόνων τεσσαράκοντα ὁ ἄνθρωπος ἐφ᾽ ὃν ἐγεγόνει τὸ σημεῖον τοῦτο τῆς ἰάσεως.
+  - `TR-Boyd (Elz/Scr/Steph)`: Ἐτῶν γὰρ ἦν πλειόνων τεσσαράκοντα ὁ ἄνθρωπος ἐφ᾿ ὃν ἐγεγόνει τὸ σημεῖον τοῦτο τῆς ἰάσεως.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'γεγόνει' [B (03), SRGNT, SBLGNT, Nestle1904, BHP] (weight 4.65, confidence 98%) over ἐγεγόνει (א (01), RP2018 (Byz), TR (KJTR)). Also normalised 14 orthographic/surface variation(s).
 - *confidence:* Verse confidence 98% = product of 1 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1211,6 +1321,10 @@
   - `TR (KJTR)`: Ἀπολυθέντες δὲ, ἦλθον πρὸς τοὺς ἰδίους, καὶ ἀπήγγειλαν ὅσα πρὸς αὐτοὺς οἱ ἀρχιερεῖς καὶ οἱ πρεσβύτεροι εἶπον.
   - `B (03)`: απολυθεντεσ δε ηλθον προσ τουσ ιδιουσ και απηγγειλαν οσα προσ αυτουσ οι αρχιερεισ και οι πρεσβυτεροι ειπαν
   - `א (01)`: απολυθεντεσ δε ηλθον προσ τουσ ιδιουσ και ανηγγιλαν οσα προσ αυτουσ οι αρχιερισ και οι πρεσβυτεροι ειπαν
+  - `TCGNT (Byz)`: Ἀπολυθέντες δὲ ἦλθον πρὸς τοὺς ἰδίους καὶ ἀπήγγειλαν ὅσα πρὸς αὐτοὺς οἱ ἀρχιερεῖς καὶ οἱ πρεσβύτεροι εἶπον.
+  - `PT1904 (Byz)`: Ἀπολυθέντες δὲ ἦλθον πρὸς τοὺς ἰδίους καὶ ἀπήγγειλαν ὅσα πρὸς αὐτοὺς οἱ ἀρχιερεῖς καὶ οἱ πρεσβύτεροι εἶπον.
+  - `TR-Scrivener (1894)`: Ἀπολυθέντες δὲ ἦλθον πρὸς τοὺς ἰδίους, καὶ ἀπήγγειλαν ὅσα πρὸς αὐτοὺς οἱ ἀρχιερεῖς καὶ οἱ πρεσβύτεροι εἶπον.
+  - `TR-Boyd (Elz/Scr/Steph)`: Ἀπολυθέντες δὲ ἦλθον πρὸς τοὺς ἰδίους, καὶ ἀπήγγειλαν ὅσα πρὸς αὐτοὺς οἱ ἀρχιερεῖς καὶ οἱ πρεσβύτεροι εἶπον.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'ἀπήγγειλαν' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.97, confidence 99%) over ανηγγιλαν (א (01)). [Lexical, morphological, or word-order variant] Adopted 'εἶπαν' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over εἶπον (RP2018 (Byz), TR (KJTR)). Also normalised 15 orthographic/surface variation(s).
 - *confidence:* Verse confidence 98% = product of 2 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1224,6 +1338,10 @@
   - `TR (KJTR)`: Οἱ δὲ ἀκούσαντες, ὁμοθυμαδὸν ἦραν φωνὴν πρὸς τὸν Θεόν, καὶ εἶπον, Δέσποτα, σὺ ὁ Θεὸς, ὁ ποιήσας τὸν οὐρανὸν, καὶ τὴν γῆν, καὶ τὴν θάλασσαν, καὶ πάντα τὰ ἐν αὐτοῖς:
   - `B (03)`: οι δε ακουσαντεσ ομοθυμαδον ηραν φωνην προσ τον θν̅ και ειπαν δεσποτα συ ο ποιησασ τον ουρανον και την γην και την θαλασσαν και παντα τα εν αυτοισ
   - `א (01)`: οι δε ακουσαντεσ ομοθυμαδον ηραν φωνην προσ τον θν̅ και ειπαν δεσποτα συ ο ποιησασ τον ουρανον και την γην και την θαλασσαν και παντα τα εν αυτοισ
+  - `TCGNT (Byz)`: οἱ δὲ ἀκούσαντες ὁμοθυμαδὸν ἦραν φωνὴν πρὸς τὸν Θεὸν καὶ εἶπον, δέσποτα, σὺ ὁ Θεὸς ὁ ποιήσας τὸν οὐρανὸν καὶ τὴν γῆν καὶ τὴν θάλασσαν καὶ πάντα τὰ ἐν αὐτοῖς,
+  - `PT1904 (Byz)`: οἱ δὲ ἀκούσαντες ὁμοθυμαδὸν ἦραν φωνὴν πρὸς τὸν Θεὸν καὶ εἶπον· Δέσποτα, σὺ ὁ ποιήσας τὸν οὐρανὸν καὶ τὴν γῆν καὶ τὴν θάλασσαν καὶ πάντα τὰ ἐν αὐτοῖς,
+  - `TR-Scrivener (1894)`: οἱ δὲ ἀκούσαντες ὁμοθυμαδὸν ἦραν φωνὴν πρὸς τὸν Θεόν, καὶ εἶπον, Δέσποτα, σὺ ὁ Θεὸς ὁ ποιήσας τὸν οὐρανὸν καὶ τὴν γῆν καὶ τὴν θάλασσαν καὶ πάντα τὰ ἐν αὐτοῖς·
+  - `TR-Boyd (Elz/Scr/Steph)`: Οἱ δὲ ἀκούσαντες ὁμοθυμαδὸν ἦραν φωνὴν πρὸς τὸν Θεόν, καὶ εἶπον, Δέσποτα, σὺ ὁ Θεὸς ὁ ποιήσας τὸν οὐρανὸν καὶ τὴν γῆν καὶ τὴν θάλασσαν καὶ πάντα τὰ ἐν αὐτοῖς·
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'εἶπαν' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over εἶπον (RP2018 (Byz), TR (KJTR)). [Addition / omission between witnesses] Adopted 'om.' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.73, confidence 99%) over ὁ θεὸς (RP2018 (Byz), TR (KJTR)). Also normalised 27 orthographic/surface variation(s).
 - *confidence:* Verse confidence 98% = product of 2 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1237,6 +1355,10 @@
   - `TR (KJTR)`: Ὁ διὰ στόματος Δαυίδ τοῦ παιδός σου εἰπών, Ἱνα τί ἐφρύαξαν ἔθνη, καὶ λαοὶ ἐμελέτησαν κενά;
   - `B (03)`: ο του πατροσ ημων δια πνευματοσ αγιου στοματοσ δαυειδ παιδοσ σου ειπων ινα τι εφρυαξαν εθνη και λαοι εμελετησαν κενα
   - `א (01)`: ο του πατροσ ημων δια πνσ̅ αγιου στοματοσ δαδ̅ παιδοσ σου ειπων ινα τι εφρυαξαν εθνη και λαοι εμελετησαν καινα
+  - `TCGNT (Byz)`: ὁ διὰ στόματος Δαυὶδ παιδός σου εἰπών, Ἵνα τί ἐφρύαξαν ἔθνη καὶ λαοὶ ἐμελέτησαν κενά;
+  - `PT1904 (Byz)`: ὁ διὰ στόματος Δαυῒδ παιδός σου εἰπών· ἵνα τί ἐφρύαξαν ἔθνη καὶ λαοὶ ἐμελέτησαν κενά;
+  - `TR-Scrivener (1894)`: ὁ διὰ στόματος Δαβὶδ τοῦ παιδός σου εἰπών, Ἱνατί ἐφρύαξαν ἔθνη, καὶ λαοὶ ἐμελέτησαν κενά;
+  - `TR-Boyd (Elz/Scr/Steph)`: ὁ διὰ στόματος Δαβὶδ τοῦ παιδός σου εἰπών, Ἵνα τί ἐφρύαξαν ἔθνη, καὶ λαοὶ ἐμελέτησαν κενά;
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'τοῦ πατρὸς ἡμῶν διὰ πνεύματος ἁγίου' [B (03), א (01), SRGNT, Nestle1904, BHP, SBLGNT] (weight 5.61, confidence 99%) over διὰ (RP2018 (Byz), TR (KJTR)). [Addition / omission between witnesses] Adopted 'om.' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz)] (weight 6.45, confidence 99%) over τοῦ (TR (KJTR)). [Lexical, morphological, or word-order variant] Adopted 'κενά' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.97, confidence 99%) over καινα (א (01)). Also normalised 11 orthographic/surface variation(s).
 - *confidence:* Verse confidence 97% = product of 3 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1250,6 +1372,10 @@
   - `TR (KJTR)`: Παρέστησαν οἱ βασιλεῖς τῆς γῆς, καὶ οἱ ἄρχοντες συνήχθησαν ἐπὶ τὸ αὐτὸ κατὰ τοῦ Κυρίου, καὶ κατὰ τοῦ Χριστοῦ αὐτοῦ.
   - `B (03)`: παρεστησαν οι βασιλεισ τησ γησ και οι αρχοντεσ συνηχθησαν επι το αυτο κατα του κυ̅ και κατα του χυ̅ αυτου
   - `א (01)`: παρεστησαν οι βασιλεισ τησ γησ και οι αρχοντεσ συνηχθησαν επι το αυτο κατα του κυ̅ και κατα του χυ̅ αυτου
+  - `TCGNT (Byz)`: παρέστησαν οἱ βασιλεῖς τῆς γῆς καὶ οἱ ἄρχοντες συνήχθησαν ἐπὶ τὸ αὐτὸ κατὰ τοῦ Κυρίου καὶ κατὰ τοῦ Χριστοῦ αὐτοῦ.
+  - `PT1904 (Byz)`: παρέστησαν οἱ βασιλεῖς τῆς γῆς καὶ οἱ ἄρχοντες συνήχθησαν ἐπὶ τὸ αὐτὸ κατὰ τοῦ Κυρίου καὶ κατὰ τοῦ Χριστοῦ αὐτοῦ.
+  - `TR-Scrivener (1894)`: παρέστησαν οἱ βασιλεῖς τῆς γῆς, καὶ οἱ ἄρχοντες συνήχθησαν ἐπὶ τὸ αὐτὸ κατὰ τοῦ Κυρίου, καὶ κατὰ τοῦ Χριστοῦ αὐτοῦ·
+  - `TR-Boyd (Elz/Scr/Steph)`: Παρέστησαν οἱ βασιλεῖς τῆς γῆς, καὶ οἱ ἄρχοντες συνήχθησαν ἐπὶ τὸ αὐτὸ κατὰ τοῦ Κυρίου, καὶ κατὰ τοῦ Χριστοῦ αὐτοῦ·
 - **Philological Rationale:** Substantively unanimous across SRGNT, SBLGNT, BHP, Nestle1904, RP2018 (Byz), TR (KJTR), B (03), א (01). Normalised 20 surface variation(s) (Accentuation / capitalisation / breathing convention; Nomen sacrum (contracted sacred name) for the full word).
 
 ### Verse 27 (Confidence: `97.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1262,6 +1388,10 @@
   - `TR (KJTR)`: Συνήχθησαν γὰρ, ἐπʼ ἀληθείας ἐπὶ τὸν ἅγιον παῖδά σου Ἰησοῦν, ὃν ἔχρισας, Ἡρῴδης τε, καὶ Πόντιος Πιλάτος, σὺν Ἔθνεσιν, καὶ λαοῖς Ἰσραήλ,
   - `B (03)`: συνηχθησαν γαρ επ αληθειασ εν τη πολει ταυτη επι τον αγιον παιδα σου ιν̅ ον εχρεισασ ηρωδησ τε και ποντιοσ πειλατοσ συν εθνεσιν και λαοισ ισραηλ
   - `א (01)`: συνηχθησαν γαρ επ αληθειασ εν τη πολι ταυτη επι τον αγιον παιδα σου ιν̅ ον εχρισασ ηρωδησ τε και ποντιοσ πιλατοσ συν εθνεσιν και λαοισ ιηλ̅
+  - `TCGNT (Byz)`: συνήχθησαν γὰρ ἐπ᾽ ἀληθείας ἐπὶ τὸν ἅγιον παῖδά σου Ἰησοῦν, ὃν ἔχρισας, Ἡρῴδης τε καὶ Πόντιος Πιλᾶτος σὺν ἔθνεσι καὶ λαοῖς Ἰσραήλ,
+  - `PT1904 (Byz)`: συνήχθησαν γὰρ ἐπ᾽ ἀληθείας ἐπὶ τὸν ἅγιον παῖδά σου Ἰησοῦν, ὃν ἔχρισας, Ἡρῴδης τε καὶ Πόντιος Πιλᾶτος σὺν ἔθνεσι καὶ λαοῖς Ἰσραήλ,
+  - `TR-Scrivener (1894)`: συνήχθησαν γὰρ ἐπ᾽ ἀληθείας ἐπὶ τὸν ἅγιον παῖδά σου Ἰησοῦν, ὃν ἔχρισας, Ἡρώδης τε καὶ Πόντιος Πιλάτος, σὺν ἔθνεσι καὶ λαοῖς Ἰσραήλ,
+  - `TR-Boyd (Elz/Scr/Steph)`: συνήχθησαν γὰρ ἐπ᾿ ἀληθείας ἐπὶ τὸν ἅγιον παῖδά σου Ἰησοῦν, ὃν ἔχρισας, Ἡρῴδης τε καὶ Πόντιος Πιλάτος, σὺν ἔθνεσι καὶ λαοῖς Ἰσραήλ,
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'ἐν τῇ' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over om. (RP2018 (Byz), TR (KJTR)). [Omission in some witnesses] Adopted 'πόλει' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, א (01)] (weight 5.61, confidence 99%) over om. (RP2018 (Byz), TR (KJTR)). [Omission in some witnesses] Adopted 'ταύτῃ' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over om. (RP2018 (Byz), TR (KJTR)). Also normalised 22 orthographic/surface variation(s).
 - *confidence:* Verse confidence 97% = product of 3 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1275,6 +1405,10 @@
   - `TR (KJTR)`: Ποιῆσαι ὅσα ἡ χείρ σου καὶ ἡ βουλή σου προώρισεν γενέσθαι.
   - `B (03)`: ποιησαι οσα η χειρ σου και η βουλη προωρισεν γενεσθαι
   - `א (01)`: ποιησαι οσα η χιρ σου και η βουλη σου προωρισεν γενεσθαι
+  - `TCGNT (Byz)`: ποιῆσαι ὅσα ἡ χείρ σου καὶ ἡ βουλή σου προώρισε γενέσθαι.
+  - `PT1904 (Byz)`: ποιῆσαι ὅσα ἡ χείρ σου καὶ ἡ βουλή σου προώρισε γενέσθαι·
+  - `TR-Scrivener (1894)`: ποιῆσαι ὅσα ἡ χείρ σου καὶ ἡ βουλή σου προώρισε γενέσθαι.
+  - `TR-Boyd (Elz/Scr/Steph)`: ποιῆσαι ὅσα ἡ χείρ σου καὶ ἡ βουλή σου προώρισε γενέσθαι.
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'σου' [א (01), SRGNT, BHP, RP2018 (Byz), TR (KJTR)] (weight 4.11, confidence 71%) over om. (B (03), SBLGNT, Nestle1904). Also normalised 10 orthographic/surface variation(s).
 - *confidence:* Verse confidence 71% = product of 1 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1288,6 +1422,10 @@
   - `TR (KJTR)`: Καὶ τὰ νῦν, Κύριε, ἔπιδε ἐπὶ τὰς ἀπειλὰς αὐτῶν: καὶ δὸς τοῖς δούλοις σου, μετὰ παρρησίας πάσης λαλεῖν τὸν λόγον σου,
   - `B (03)`: και τα νυν κε̅ επιδε επι τασ απειλασ αυτων και δοσ τοισ δουλοισ σου μετα παρρησιασ πασησ λαλειν τον λογον σου
   - `א (01)`: και τα νυν κε̅ επιδε επι τασ απιλασ αυτων και δοσ τοισ δουλοισ σου μετα παρρησιασ πασησ λαλιν τον λογον σου
+  - `TCGNT (Byz)`: καὶ τὰ νῦν, Κύριε, ἔπιδε ἐπὶ τὰς ἀπειλὰς αὐτῶν, καὶ δὸς τοῖς δούλοις σου μετὰ παρρησίας πάσης λαλεῖν τὸν λόγον σου,
+  - `PT1904 (Byz)`: καὶ τὰ νῦν, Κύριε, ἔπιδε ἐπὶ τὰς ἀπειλὰς αὐτῶν, καὶ δὸς τοῖς δούλοις σου μετὰ παρρησίας πάσης λαλεῖν τὸν λόγον σου
+  - `TR-Scrivener (1894)`: καὶ τὰ νῦν, Κύριε, ἔπιδε ἐπὶ τὰς ἀπειλὰς αὐτῶν, καὶ δὸς τοῖς δούλοις σου μετὰ παρρησίας πάσης λαλεῖν τὸν λόγον σου,
+  - `TR-Boyd (Elz/Scr/Steph)`: Καὶ τὰ νῦν, Κύριε, ἔπιδε ἐπὶ τὰς ἀπειλὰς αὐτῶν, καὶ δὸς τοῖς δούλοις σου μετὰ παρρησίας πάσης λαλεῖν τὸν λόγον σου,
 - **Philological Rationale:** Substantively unanimous across SRGNT, SBLGNT, BHP, Nestle1904, RP2018 (Byz), TR (KJTR), B (03), א (01). Normalised 21 surface variation(s) (Accentuation / capitalisation / breathing convention; Koine/Uncial itacistic spelling (ει / ι equivalence); Nomen sacrum (contracted sacred name) for the full word; Punctuation / spacing difference only).
 
 ### Verse 30 (Confidence: `70.4%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1300,6 +1438,10 @@
   - `TR (KJTR)`: Ἐν τῷ τὴν χεῖρά σου ἐκτείνειν σε εἰς ἴασιν· καὶ σημεῖα καὶ τέρατα γίνεσθαι διὰ τοῦ ὀνόματος τοῦ ἁγίου παιδός σου Ἰησοῦ.
   - `B (03)`: εν τω την χειρα εκτεινειν σε εισ ιασιν και σημεια και τερατα γεινεσθαι δια του ονοματοσ του αγιου παιδοσ σου ιυ̅
   - `א (01)`: εν τω την χιρα σου εκτινιν σε ισ ιασιν και σημια και τερατα γεινεσθαι δια του ονοματοσ του αγιου παιδοσ σου ιυ̅
+  - `TCGNT (Byz)`: ἐν τῷ τὴν χεῖρά σου ἐκτείνειν σε εἰς ἴασιν καὶ σημεῖα καὶ τέρατα γίνεσθαι διὰ τοῦ ὀνόματος τοῦ ἁγίου παιδός σου Ἰησοῦ.
+  - `PT1904 (Byz)`: ἐν τῷ τὴν χεῖρά σου ἐκτείνειν σε εἰς ἴασιν καὶ σημεῖα καὶ τέρατα γίνεσθαι διὰ τοῦ ὀνόματος τοῦ ἁγίου παιδός σου Ἰησοῦ.
+  - `TR-Scrivener (1894)`: ἐν τῷ τὴν χεῖρά σου ἐκτείνειν σε εἰς ἴασιν, καὶ σημεῖα καὶ τέρατα γίνεσθαι διὰ τοῦ ὀνόματος τοῦ ἁγίου παιδός σου Ἰησοῦ.
+  - `TR-Boyd (Elz/Scr/Steph)`: ἐν τῷ τὴν χεῖρά σου ἐκτείνειν σε εἰς ἴασιν, καὶ σημεῖα καὶ τέρατα γίνεσθαι διὰ τοῦ ὀνόματος τοῦ ἁγίου παιδός σου Ἰησοῦ.
 - **Philological Rationale:** [Omission in some witnesses] Adopted 'σου' [א (01), SBLGNT, BHP, RP2018 (Byz), TR (KJTR)] (weight 4.10, confidence 70%) over om. (B (03), SRGNT, Nestle1904). Also normalised 20 orthographic/surface variation(s).
 - *confidence:* Verse confidence 70% = product of 1 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1313,6 +1455,10 @@
   - `TR (KJTR)`: Καὶ δεηθέντων αὐτῶν, ἐσαλεύθη ὁ τόπος ἐν ᾧ ἦσαν συνηγμένοι· καὶ ἐπλήσθησαν ἅπαντες Πνεύματος Ἁγίου, καὶ ἐλάλουν τὸν λόγον τοῦ Θεοῦ μετὰ παρρησίας.
   - `B (03)`: και δεηθεντων αυτων εσαλευθη ο τοποσ εν ω ησαν συνηγμενοι και επλησθησαν απαντεσ του αγιου πνευματοσ και ελαλουν τον λογον του θυ̅ μετα παρρησιασ
   - `א (01)`: και δεηθεντων αυτων εσαλευθη ο τοποσ εν ω ησαν συνηγμενοι και επλησθησαν παντεσ του αγιου πνσ̅ και ελαλουν τον λογον του θυ̅ μετα παρρησιασ
+  - `TCGNT (Byz)`: καὶ δεηθέντων αὐτῶν ἐσαλεύθη ὁ τόπος ἐν ᾧ ἦσαν συνηγμένοι, καὶ ἐπλήσθησαν ἅπαντες Πνεύματος Ἁγίου καὶ ἐλάλουν τὸν λόγον τοῦ Θεοῦ μετὰ παρρησίας.
+  - `PT1904 (Byz)`: καὶ δεηθέντων αὐτῶν ἐσαλεύθη ὁ τόπος ἐν ᾧ ἦσαν συνηγμένοι, καὶ ἐπλήσθησαν ἅπαντες Πνεύματος Ἁγίου, καὶ ἐλάλουν τὸν λόγον τοῦ Θεοῦ μετὰ παρρησίας.
+  - `TR-Scrivener (1894)`: καὶ δεηθέντων αὐτῶν ἐσαλεύθη ὁ τόπος ἐν ᾧ ἦσαν συνηγμένοι, καὶ ἐπλήσθησαν ἅπαντες Πνεύματος Ἁγίου, καὶ ἐλάλουν τὸν λόγον τοῦ Θεοῦ μετὰ παρρησίας.
+  - `TR-Boyd (Elz/Scr/Steph)`: Καὶ δεηθέντων αὐτῶν ἐσαλεύθη ὁ τόπος ἐν ᾧ ἦσαν συνηγμένοι, καὶ ἐπλήσθησαν ἅπαντες πνεύματος ἁγίου, καὶ ἐλάλουν τὸν λόγον τοῦ Θεοῦ μετὰ παρρησίας.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'ἅπαντες' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.97, confidence 99%) over παντεσ (א (01)). [Variation unit spanning several words] Adopted 'τοῦ ἁγίου πνεύματος' [B (03), א (01), SRGNT, Nestle1904, BHP, SBLGNT] (weight 5.61, confidence 99%) over πνεύματος ἁγίου (RP2018 (Byz), TR (KJTR)). Also normalised 20 orthographic/surface variation(s).
 - *confidence:* Verse confidence 98% = product of 2 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1326,6 +1472,10 @@
   - `TR (KJTR)`: Τοῦ δὲ πλήθους τῶν πιστευσάντων ἦν ἡ καρδία καὶ ἡ ψυχὴ μία: καὶ οὐδὲ εἷς τι τῶν ὑπαρχόντων αὐτῷ ἔλεγεν ἴδιον εἶναι· ἀλλʼ ἦν αὐτοῖς ἅπαντα κοινά.
   - `B (03)`: του δε πληθουσ των πιστευσαντων ην καρδια και ψυχη μια και ουδε εισ τι των υπαρχοντων αυτω ελεγον ιδιον ειναι αλλ ην αυτοισ παντα κοινα
   - `א (01)`: του δε πληθουσ των πιστευσαντων ην καρδια και ψυχη μια και ουδε εισ τι των υπαρχοντων αυτω ελεγεν ιδιον ειναι αλλ ην αυτοισ απαντα κοινα
+  - `TCGNT (Byz)`: Τοῦ δὲ πλήθους τῶν πιστευσάντων ἦν ἡ καρδία καὶ ἡ ψυχὴ μία, καὶ οὐδὲ εἷς τι τῶν ὑπαρχόντων αὐτῶν ἔλεγεν ἴδιον εἶναι, ἀλλ᾽ ἦν αὐτοῖς ἅπαντα κοινά.
+  - `PT1904 (Byz)`: Τοῦ δὲ πλήθους τῶν πιστευσάντων ἦν ἡ καρδία καὶ ἡ ψυχὴ μία, καὶ οὐδὲ εἷς τι τῶν ὑπαρχόντων αὐτῷ ἔλεγεν ἴδιον εἶναι, ἀλλ᾽ ἦν αὐτοῖς ἅπαντα κοινά.
+  - `TR-Scrivener (1894)`: Τοῦ δὲ πλήθους τῶν πιστευσάντων ἦν ἡ καρδία καὶ ἡ ψυχὴ μία· καὶ οὐδ᾽ εἷς τι τῶν ὑπαρχόντων αὐτῷ ἔλεγεν ἴδιον εἶναι, ἀλλ᾽ ἦν αὐτοῖς ἅπαντα κοινά.
+  - `TR-Boyd (Elz/Scr/Steph)`: Τοῦ δὲ πλήθους τῶν πιστευσάντων ἦν ἡ καρδία καὶ ἡ ψυχὴ μία· καὶ οὐδ᾿ εἷς τι τῶν ὑπαρχόντων αὐτῷ ἔλεγεν ἴδιον εἶναι, ἀλλ᾿ ἦν αὐτοῖς ἅπαντα κοινά.
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.73, confidence 99%) over ἡ (RP2018 (Byz), TR (KJTR)). [Addition / omission between witnesses] Adopted 'om.' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.73, confidence 99%) over ἡ (RP2018 (Byz), TR (KJTR)). [Lexical, morphological, or word-order variant] Adopted 'αὐτῷ' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP, TR (KJTR)] (weight 6.21, confidence 99%) over αὐτῶν (RP2018 (Byz)). [Lexical, morphological, or word-order variant] Adopted 'ἔλεγεν' [א (01), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.95, confidence 99%) over ελεγον (B (03)). [Lexical, morphological, or word-order variant] Adopted 'πάντα' [B (03), SRGNT, SBLGNT, Nestle1904, BHP] (weight 4.65, confidence 98%) over ἅπαντα (א (01), RP2018 (Byz), TR (KJTR)). Also normalised 21 orthographic/surface variation(s).
 - *confidence:* Verse confidence 94% = product of 5 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1339,6 +1489,10 @@
   - `TR (KJTR)`: Καὶ μεγάλῃ δυνάμει ἀπεδίδουν τὸ μαρτύριον οἱ ἀπόστολοι τῆς ἀναστάσεως τοῦ Κυρίου Ἰησοῦ: χάρις τε μεγάλη ἦν ἐπὶ πάντας αὐτούς.
   - `B (03)`: και δυναμει μεγαλη απεδιδουν το μαρτυριον οι αποστολοι του κυ̅ ιυ̅ τησ αναστασεωσ χαρισ τε μεγαλη ην επι παντασ αυτουσ
   - `א (01)`: και δυναμι μεγαλη απεδιδουν το μαρτυριον οι αποστολοι τησ αναστασεωσ ιυ̅ χυ̅ του κυ̅ χαρισ τε μεγαλη ην επι παντασ αυτουσ
+  - `TCGNT (Byz)`: καὶ μεγάλῃ δυνάμει ἀπεδίδουν τὸ μαρτύριον οἱ ἀπόστολοι τῆς ἀναστάσεως τοῦ Κυρίου Ἰησοῦ, χάρις τε μεγάλη ἦν ἐπὶ πάντας αὐτούς.
+  - `PT1904 (Byz)`: καὶ μεγάλῃ δυνάμει ἀπεδίδουν τὸ μαρτύριον οἱ ἀπόστολοι τῆς ἀναστάσεως τοῦ Κυρίου Ἰησοῦ, χάρις τε μεγάλη ἦν ἐπὶ πάντας αὐτούς.
+  - `TR-Scrivener (1894)`: καὶ μεγάλῃ δυνάμει ἀπεδίδουν τὸ μαρτύριον οἱ ἀπόστολοι τῆς ἀναστάσεως τοῦ Κυρίου Ἰησοῦ, χάρις τε μεγάλη ἦν ἐπὶ πάντας αὐτούς.
+  - `TR-Boyd (Elz/Scr/Steph)`: Καὶ μεγάλῃ δυνάμει ἀπεδίδουν τὸ μαρτύριον οἱ ἀπόστολοι τῆς ἀναστάσεως τοῦ Κυρίου Ἰησοῦ, χάρις τε μεγάλη ἦν ἐπὶ πάντας αὐτούς.
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'δυνάμει μεγάλῃ' [B (03), SRGNT, SBLGNT, Nestle1904, BHP] (weight 4.65, confidence 99%) over μεγάλῃ δυνάμει (RP2018 (Byz), TR (KJTR)); δυναμι μεγαλη (א (01)). [Variation unit spanning several words] Adopted 'τῆς ἀναστάσεως' [א (01), SBLGNT, BHP, RP2018 (Byz), TR (KJTR)] (weight 4.10, confidence 70%) over om. (B (03), SRGNT, Nestle1904). [Addition / omission between witnesses] Adopted 'om.' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 6.09, confidence 99%) over ιυ̅ χυ̅ (= ἰησοῦ χυ) (א (01)). [Omission in some witnesses] Adopted 'Ἰησοῦ' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.97, confidence 99%) over om. (א (01)). [Addition / omission between witnesses] Adopted 'om.' [א (01), SBLGNT, BHP, RP2018 (Byz), TR (KJTR)] (weight 4.22, confidence 70%) over τῆς ἀναστάσεως (B (03), SRGNT, Nestle1904). Also normalised 14 orthographic/surface variation(s).
 - *confidence:* Verse confidence 48% = product of 5 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1352,6 +1506,10 @@
   - `TR (KJTR)`: Οὐδὲ γὰρ ἐνδεής τις ὑπῆρχεν ἐν αὐτοῖς: ὅσοι γὰρ κτήτορες χωρίων ἢ οἰκιῶν ὑπῆρχον πωλοῦντες, ἔφερον τὰς τιμὰς τῶν πιπρασκομένων,
   - `B (03)`: ουδε γαρ ενδεησ ην τισ εν αυτοισ οσοι γαρ κτητορεσ χωριων η οικιων υπηρχον πωλουντεσ εφερον τασ τειμασ των πιπρασκομενων
   - `א (01)`: ουδε γαρ ενδεησ τισ ην εν αυτοισ οσοι γαρ κτητορεσ χωριων η οικιων πωλουντεσ εφερον τασ τιμασ των πιπρασκομενων
+  - `TCGNT (Byz)`: οὐδὲ γὰρ ἐνδεής τις ὑπῆρχεν ἐν αὐτοῖς· ὅσοι γὰρ κτήτορες χωρίων ἢ οἰκιῶν ὑπῆρχον, πωλοῦντες ἔφερον τὰς τιμὰς τῶν πιπρασκομένων
+  - `PT1904 (Byz)`: οὐδὲ γὰρ ἐνδεής τις ὑπῆρχεν ἐν αὐτοῖς· ὅσοι γὰρ κτήτορες χωρίων ἢ οἰκιῶν ὑπῆρχον, πωλοῦντες ἔφερον τὰς τιμὰς τῶν πιπρασκομένων
+  - `TR-Scrivener (1894)`: οὐδὲ γὰρ ἐνδεής τις ὑπῆρχεν ἐν αὐτοῖς· ὅσοι γὰρ κτήτορες χωρίων ἢ οἰκιῶν ὑπῆρχον, πωλοῦντες ἔφερον τὰς τιμὰς τῶν πιπρασκομένων,
+  - `TR-Boyd (Elz/Scr/Steph)`: Οὐδὲ γὰρ ἐνδεής τις ὑπῆρχεν ἐν αὐτοῖς· ὅσοι γὰρ κτήτορες χωρίων ἢ οἰκιῶν ὑπῆρχον, πωλοῦντες ἔφερον τὰς τιμὰς τῶν πιπρασκομένων,
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [א (01), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 6.07, confidence 99%) over ην (B (03)). [Omission in some witnesses] Adopted 'ἦν' [א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 4.63, confidence 99%) over ὑπῆρχεν (RP2018 (Byz), TR (KJTR)); om. (B (03)). [Omission in some witnesses] Adopted 'ὑπῆρχον' [B (03), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.97, confidence 99%) over om. (א (01)). Also normalised 18 orthographic/surface variation(s).
 - *confidence:* Verse confidence 97% = product of 3 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1365,6 +1523,10 @@
   - `TR (KJTR)`: Καὶ ἐτίθουν παρὰ τοὺς πόδας τῶν ἀποστόλων: διεδίδοτο δὲ ἑκάστῳ καθότι ἄν τις χρείαν εἶχεν.
   - `B (03)`: και ετιθουν παρα τουσ ποδασ των αποστολων διεδιδετο δε εκαστω καθοτι αν τισ χρειαν ειχεν
   - `א (01)`: και ετιθουν παρα τουσ ποδασ των αποστολων διεδιδετο δε εκαστω καθοτι αν τισ χριαν ειχεν
+  - `TCGNT (Byz)`: καὶ ἐτίθουν παρὰ τοὺς πόδας τῶν ἀποστόλων· διεδίδοτο δὲ ἑκάστῳ καθό τις χρείαν εἶχεν.
+  - `PT1904 (Byz)`: καὶ ἐτίθουν παρὰ τοὺς πόδας τῶν ἀποστόλων· διεδίδοτο δὲ ἑκάστῳ καθότι ἄν τις χρείαν εἶχεν.
+  - `TR-Scrivener (1894)`: καὶ ἐτίθουν παρὰ τοὺς πόδας τῶν ἀποστόλων· διεδίδοτο δὲ ἑκάστῳ καθότι ἄν τις χρείαν εἶχεν.
+  - `TR-Boyd (Elz/Scr/Steph)`: καὶ ἐτίθουν παρὰ τοὺς πόδας τῶν ἀποστόλων· διεδίδοτο δὲ ἑκάστῳ καθότι ἄν τις χρείαν εἶχεν.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'διεδίδετο' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over διεδίδοτο (RP2018 (Byz), TR (KJTR)). Also normalised 14 orthographic/surface variation(s).
 - *confidence:* Verse confidence 99% = product of 1 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1378,6 +1540,10 @@
   - `TR (KJTR)`: Ἰωσῆς δέ, ὁ ἐπικληθεὶς Βαρνάβᾶς ἀπὸ τῶν ἀποστόλων, (ὅ ἐστιν, μεθερμηνευόμενον, υἱὸς παρακλήσεως,) Λευΐτης, Κύπριος τῷ γένει,
   - `B (03)`: ιωσηφ δε ο επικληθεισ βαρναβασ απο των αποστολων ο εστιν ερμηνευομενον υιοσ παρακλησεωσ λευειτησ κυπριοσ τω γενει
   - `א (01)`: ιωσηφ δε ο επικληθεισ βαρναβασ απο των αποστολων ο εστιν μεθερμηνευομενον υιοσ παρακλησεωσ λευιτησ κυπριοσ τω γενει
+  - `TCGNT (Byz)`: Ἰωσῆς δὲ ὁ ἐπικληθεὶς Βαρνάβας ἀπὸ τῶν ἀποστόλων (ὅ ἐστι μεθερμηνευόμενον Υἱὸς παρακλήσεως) Λευΐτης, Κύπριος τῷ γένει,
+  - `PT1904 (Byz)`: Ἰωσῆς δὲ ὁ ἐπικληθεὶς Βαρνάβας ἀπὸ τῶν ἀποστόλων, ὅ ἔστι μεθερμηνευόμενον υἱὸς παρακλήσεως , Λευΐτης, Κύπριος τῷ γένει,
+  - `TR-Scrivener (1894)`: Ἰωσῆς δέ, ὁ ἐπικληθεὶς Βαρνάβας ὑπὸ τῶν ἀποστόλων (ὅ ἐστι, μεθερμηνευόμενον, υἱὸς παρακλήσεως), Λευΐτης, Κύπριος τῷ γένει,
+  - `TR-Boyd (Elz/Scr/Steph)`: Ἰωσῆς δέ, ὁ ἐπικληθεὶς Βαρνάβας ὑπὸ τῶν ἀποστόλων — ὅ ἐστι, μεθερμηνευόμενον, υἱὸς παρακλήσεως — Λευΐτης, Κύπριος τῷ γένει,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Ἰωσὴφ' [B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP] (weight 5.61, confidence 99%) over Ἰωσῆς (RP2018 (Byz), TR (KJTR)). [Lexical, morphological, or word-order variant] Adopted 'μεθερμηνευόμενον' [א (01), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.95, confidence 99%) over ερμηνευομενον (B (03)). Also normalised 15 orthographic/surface variation(s).
 - *confidence:* Verse confidence 98% = product of 2 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).
 
@@ -1391,5 +1557,9 @@
   - `TR (KJTR)`: Ὑπάρχοντος αὐτῷ ἀγροῦ, πωλήσας, ἤνεγκεν τὸ χρῆμα, καὶ ἔθηκεν παρὰ τοὺς πόδας τῶν ἀποστόλων.
   - `B (03)`: υπαρχοντοσ αυτω αγρου πωλησασ ηνεγκεν το χρημα και εθηκεν παρα τουσ ποδασ των αποστολων
   - `א (01)`: υπαρχοντοσ αυτω αγρου πωλησασ ηνεγκεν το χρημα και εθηκεν προσ τουσ ποδασ των αποστολων
+  - `TCGNT (Byz)`: ὑπάρχοντος αὐτῷ ἀγροῦ πωλήσας ἤνεγκε τὸ χρῆμα καὶ ἔθηκε παρὰ τοὺς πόδας τῶν ἀποστόλων.
+  - `PT1904 (Byz)`: ὑπάρχοντος αὐτῷ ἀγροῦ, πωλήσας ἤνεγκε τὸ χρῆμα καὶ ἔθηκε παρὰ τοὺς πόδας τῶν ἀποστόλων.
+  - `TR-Scrivener (1894)`: ὑπάρχοντος αὐτῷ ἀγροῦ, πωλήσας ἤνεγκε τὸ χρῆμα, καὶ ἔθηκε παρὰ τοὺς πόδας τῶν ἀποστόλων.
+  - `TR-Boyd (Elz/Scr/Steph)`: ὑπάρχοντος αὐτῷ ἀγροῦ, πωλήσας ἤνεγκε τὸ χρῆμα, καὶ ἔθηκε παρὰ τοὺς πόδας τῶν ἀποστόλων.
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'παρὰ' [B (03), SRGNT, SBLGNT, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.07, confidence 97%) over πρὸς (א (01), Nestle1904). Also normalised 13 orthographic/surface variation(s).
 - *confidence:* Verse confidence 97% = product of 1 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).

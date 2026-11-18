@@ -7,11 +7,29 @@
   "usfm_code": "EST",
   "chapter": 8,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:10:41Z",
+  "updated_at": "2026-11-18T03:17:04Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
-  "versification_notes": [],
+  "versification_notes": [
+    "VulgConte (2009): 8:1 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:2 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:3 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:4 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:5 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:6 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:7 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:8 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:9 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:10 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:11 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:12 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:13 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:14 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:15 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:16 not collated (wording does not match the reference verse)",
+    "VulgConte (2009): 8:17 not collated (wording does not match the reference verse)"
+  ],
   "admitted_witnesses": [
     {
       "siglum": "Clem1598-USFX",
@@ -28,6 +46,22 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 74223,
@@ -37,10 +71,16 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Die illo dedit rex Assuerus Esther reginæ domum Aman adversarii Judæorum, et Mardochæus ingressus est ante faciem regis. Confessa est enim ei Esther quod esset patruus suus.",
-        "Clem-Saints": "Die illo dedit rex Assuerus Esther reginæ domum Aman adversarii Judæorum, et Mardochæus ingressus est ante faciem regis. Confessa est enim ei Esther quod esset patruus suus."
+        "Clem-Saints": "Die illo dedit rex Assuerus Esther reginæ domum Aman adversarii Judæorum, et Mardochæus ingressus est ante faciem regis. Confessa est enim ei Esther quod esset patruus suus.",
+        "VulgHetzenauer (1906)": "Die illo dedit rex Assuerus Esther reginæ domum Aman adversarii Iudæorum, et Mardochæus ingressus est ante faciem regis. Confessa est enim ei Esther quod esset patruus suus.",
+        "VulgSistina (1590)": "Die illo dedit rex Assuerus Esther reginae domum Aman adversarii Iudaeorum, et Mardochaeus ingressus est ante faciem regis. Confessa est enim ei Esther quod esset patruus suus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -56,10 +96,16 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Tulitque rex annulum, quem ab Aman recipi jusserat, et tradidit Mardochæo. Esther autem constituit Mardochæum super domum suam.",
-        "Clem-Saints": "Tulitque rex annulum, quem ab Aman recipi jusserat, et tradidit Mardochæo. Esther autem constituit Mardochæum super domum suam."
+        "Clem-Saints": "Tulitque rex annulum, quem ab Aman recipi jusserat, et tradidit Mardochæo. Esther autem constituit Mardochæum super domum suam.",
+        "VulgHetzenauer (1906)": "Tulitque rex annulum, quem ab Aman recipi iusserat, et tradidit Mardochæo. Esther autem constituit Mardochæum super domum suam.",
+        "VulgSistina (1590)": "Tulitque rex annulum, quem ab Aman recipi iusserat, et tradidit Mardochaeo. Esther autem constituit Mardochaeum super domum suam."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -75,10 +121,16 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Nec his contenta, procidit ad pedes regis, flevitque, et locuta ad eum oravit ut malitiam Aman Agagitæ, et machinationes ejus pessimas quas excogitaverat contra Judæos, juberet irritas fieri.",
-        "Clem-Saints": "Nec his contenta, procidit ad pedes regis, flevitque, et locuta ad eum oravit ut malitiam Aman Agagitæ, et machinationes ejus pessimas quas excogitaverat contra Judæos, juberet irritas fieri."
+        "Clem-Saints": "Nec his contenta, procidit ad pedes regis, flevitque, et locuta ad eum oravit ut malitiam Aman Agagitæ, et machinationes ejus pessimas quas excogitaverat contra Judæos, juberet irritas fieri.",
+        "VulgHetzenauer (1906)": "Nec his contenta, procidit ad pedes regis, flevitque et locuta ad eum oravit ut malitiam Aman Agagitæ, et machinationes eius pessimas, quas excogitaverat contra Iudæos, iuberet irritas fieri.",
+        "VulgSistina (1590)": "Nec his contenta, procidit ad pedes regis, flevitque et locuta ad eum oravit ut malitiam Aman Agagitae, et machinationes eius pessimas, quas excogitaverat contra Iudaeos, iuberet irritas fieri."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -94,10 +146,16 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "At ille ex more sceptrum aureum protendit manu, quo signum clementiæ monstrabatur: illaque consurgens stetit ante eum,",
-        "Clem-Saints": "At ille ex more sceptrum aureum protendit manu, quo signum clementiæ monstrabatur: illaque consurgens stetit ante eum,"
+        "Clem-Saints": "At ille ex more sceptrum aureum protendit manu, quo signum clementiæ monstrabatur: illaque consurgens stetit ante eum,",
+        "VulgHetzenauer (1906)": "At ille ex more sceptrum aureum protendit manu, quo signum clementiæ monstrabatur: illaque consurgens stetit ante eum,",
+        "VulgSistina (1590)": "At ille ex more sceptrum aureum protendit manu, quo signum clementiae monstrabatur: illaque consurgens stetit ante eum,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -113,10 +171,16 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et ait: Si placet regi, et si inveni gratiam in oculis ejus, et deprecatio mea non ei videtur esse contraria, obsecro ut novis epistolis, veteres Aman litteræ, insidiatoris et hostis Judæorum, quibus eos in cunctis regis provinciis perire præceperat, corrigantur.",
-        "Clem-Saints": "et ait: Si placet regi, et si inveni gratiam in oculis ejus, et deprecatio mea non ei videtur esse contraria, obsecro ut novis epistolis, veteres Aman litteræ, insidiatoris et hostis Judæorum, quibus eos in cunctis regis provinciis perire præceperat, corrigantur."
+        "Clem-Saints": "et ait: Si placet regi, et si inveni gratiam in oculis ejus, et deprecatio mea non ei videtur esse contraria, obsecro ut novis epistolis, veteres Aman litteræ, insidiatoris et hostis Judæorum, quibus eos in cunctis regis provinciis perire præceperat, corrigantur.",
+        "VulgHetzenauer (1906)": "et ait: Si placet regi, et si inveni gratiam in oculis eius, et deprecatio mea non ei videtur esse contraria, obsecro, ut novis epistolis, veteres Aman litteræ, insidiatoris et hostis Iudæorum, quibus eos in cunctis regis provinciis perire præceperat, corrigantur.",
+        "VulgSistina (1590)": "et ait: Si placet regi, et si inveni gratiam in oculis eius, et deprecatio mea non ei videtur esse contraria, obsecro, ut novis epistolis, veteres Aman litterae, insidiatoris et hostis Iudaeorum, quibus eos in cunctis regis provinciis perire praeceperat, corrigantur."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -132,12 +196,32 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Quomodo enim potero sustinere necem et interfectionem populi mei?",
-        "Clem-Saints": "Quomodo enim potero sustinere necem et interfectionem populi mei?"
+        "Clem-Saints": "Quomodo enim potero sustinere necem et interfectionem populi mei?",
+        "VulgHetzenauer (1906)": "Quo modo enim potero sustinere necem et interfectionem populi mei?",
+        "VulgSistina (1590)": "Quo modo enim potero sustinere necem et interfectionem populi mei?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Quomodo / Quo modo",
+            "Quomodo / Quo modo"
+          ],
+          "witnesses": [
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -151,10 +235,16 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Responditque rex Assuerus Esther reginæ, et Mardochæo Judæo: Domum Aman concessi Esther, et ipsum jussi affigi cruci, quia ausus est manum mittere in Judæos.",
-        "Clem-Saints": "Responditque rex Assuerus Esther reginæ, et Mardochæo Judæo: Domum Aman concessi Esther, et ipsum jussi affigi cruci, quia ausus est manum mittere in Judæos."
+        "Clem-Saints": "Responditque rex Assuerus Esther reginæ, et Mardochæo Judæo: Domum Aman concessi Esther, et ipsum jussi affigi cruci, quia ausus est manum mittere in Judæos.",
+        "VulgHetzenauer (1906)": "Responditque rex Assuerus Esther reginæ, et Mardochæo Iudæo: Domum Aman concessi Esther, et ipsum iussi affigi cruci, quia ausus est manum mittere in Iudæos.",
+        "VulgSistina (1590)": "Responditque rex Assuerus Esther reginae, et Mardochaeo Iudaeo: Domum Aman concessi Esther, et ipsum iussi affigi cruci, quia ausus est manum mittere in Iudaeos."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -170,10 +260,16 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Scribite ergo Judæis, sicut vobis placet, regis nomine, signantes litteras annulo meo. Hæc enim consuetudo erat, ut epistolis, quæ ex regis nomine mittebantur et illius annulo signatæ erant, nemo auderet contradicere.",
-        "Clem-Saints": "Scribite ergo Judæis, sicut vobis placet, regis nomine, signantes litteras annulo meo. Hæc enim consuetudo erat, ut epistolis, quæ ex regis nomine mittebantur et illius annulo signatæ erant, nemo auderet contradicere."
+        "Clem-Saints": "Scribite ergo Judæis, sicut vobis placet, regis nomine, signantes litteras annulo meo. Hæc enim consuetudo erat, ut epistolis, quæ ex regis nomine mittebantur et illius annulo signatæ erant, nemo auderet contradicere.",
+        "VulgHetzenauer (1906)": "Scribite ergo Iudæis, sicut vobis placet, regis nomine, signantes litteras annulo meo. Hæc enim consuetudo erat, ut epistolis, quæ ex regis nomine mittebantur, et illius annulo signatæ erant, nemo auderet contradicere.",
+        "VulgSistina (1590)": "Scribite ergo Iudaeis, sicut vobis placet, regis nomine, signantes litteras annulo meo. Haec enim consuetudo erat, ut epistolis, quae ex regis nomine mittebantur, et illius annulo signatae erant, nemo auderet contradicere."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -189,12 +285,32 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Accitisque scribis et librariis regis (erat autem tempus tertii mensis, qui appellatur Siban) vigesima et tertia die illius scriptæ sunt epistolæ, ut Mardochæus voluerat, ad Judæos, et ad principes, procuratoresque et judices, qui centum viginti septem provinciis ab India usque ad Æthiopiam præsidebant: provinciæ atque provinciæ, populo et populo juxta linguas et litteras suas, et Judæis, prout legere poterant et audire.",
-        "Clem-Saints": "Accitisque scribis et librariis regis (erat autem tempus tertii mensis, qui appellatur Siban) vigesima et tertia die illius scriptæ sunt epistolæ, ut Mardochæus voluerat, ad Judæos, et ad principes, procuratoresque et judices, qui centum viginti septem provinciis ab India usque ad Æthiopiam præsidebant: provinciæ atque provinciæ, populo et populo juxta linguas et litteras suas, et Judæis, prout legere poterant et audire."
+        "Clem-Saints": "Accitisque scribis et librariis regis (erat autem tempus tertii mensis, qui appellatur Siban) vigesima et tertia die illius scriptæ sunt epistolæ, ut Mardochæus voluerat, ad Judæos, et ad principes, procuratoresque et judices, qui centum viginti septem provinciis ab India usque ad Æthiopiam præsidebant: provinciæ atque provinciæ, populo et populo juxta linguas et litteras suas, et Judæis, prout legere poterant et audire.",
+        "VulgHetzenauer (1906)": "Accitisque scribis et librariis regis (erat autem tempus tertii mensis, qui appellatur Siban) vigesima et tertia die illius scriptæ sunt epistolæ, ut Mardochæus voluerat, ad Iudæos, et ad principes, procuratoresque et iudices, qui centum vigintiseptem provinciis ab India usque ad Æthiopiam præsidebant: provinciæ atque provinciæ, populo et populo iuxta linguas et litteras suas, et Iudæis, prout legere poterant, et audire.",
+        "VulgSistina (1590)": "Accitisque scribis et librariis regis (erat autem tempus tertii mensis, qui appellatur Siban) vigesima et tertia die illius scriptae sunt epistolae, ut Mardochaeus voluerat, ad Iudaeos, et ad principes, procuratoresque et iudices, qui centum vigintiseptem provinciis ab India usque ad Aethiopiam praesidebant: provinciae atque provinciae, populo et populo iuxta linguas et litteras suas, et Iudaeis, prout legere poterant, et audire."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "viginti septem / vigintiseptem",
+            "viginti septem / vigintiseptem"
+          ],
+          "witnesses": [
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -208,12 +324,32 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Ipsæque epistolæ, quæ regis nomine mittebantur, annulo ipsius obsignatæ sunt, et missæ per veredarios: qui per omnes provincias discurrentes, veteres litteras novis nuntiis prævenirent.",
-        "Clem-Saints": "Ipsæque epistolæ, quæ regis nomine mittebantur, annulo ipsius obsignatæ sunt, et missæ per veredarios: qui per omnes provincias discurrentes, veteres litteras novis nuntiis prævenirent."
+        "Clem-Saints": "Ipsæque epistolæ, quæ regis nomine mittebantur, annulo ipsius obsignatæ sunt, et missæ per veredarios: qui per omnes provincias discurrentes, veteres litteras novis nuntiis prævenirent.",
+        "VulgHetzenauer (1906)": "Ipsæque epistolæ, quæ regis nomine mittebantur, annulo ipsius obsignatæ sunt, et missæ per veredarios: qui per omnes provincias discurrentes, veteres litteras novis nunciis prævenirent.",
+        "VulgSistina (1590)": "Ipsaeque epistolae, quae regis nomine mittebantur, annulo ipsius obsignatae sunt, et missae per veredarios: qui per omnes provincias discurrentes, veteres litteras novis nunciis praevenirent."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "nuntiis / nunciis",
+            "nuntiis / nunciis"
+          ],
+          "witnesses": [
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -227,11 +363,45 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Quibus imperavit rex, ut convenirent Judæos per singulas civitates, et in unum præciperent congregari ut starent pro animabus suis, et omnes inimicos suos cum conjugibus ac liberis et universis domibus, interficerent atque delerent, et spolia eorum diriperent.",
-        "Clem-Saints": "Quibus imperavit rex, ut convenirent Judæos per singulas civitates, et in unum præciperent congregari ut starent pro animabus suis, et omnes inimicos suos cum conjugibus ac liberis et universis domibus, interficerent atque delerent, et spolia eorum diriperent."
+        "Clem-Saints": "Quibus imperavit rex, ut convenirent Judæos per singulas civitates, et in unum præciperent congregari ut starent pro animabus suis, et omnes inimicos suos cum conjugibus ac liberis et universis domibus, interficerent atque delerent, et spolia eorum diriperent.",
+        "VulgHetzenauer (1906)": "Quibus imperavit rex, ut convenirent Iudæos per singulas civitates, et in unum præciperent congregari ut starent pro animabus suis, et omnes inimicos suos cum coniugibus ac liberis et universis domibus, interficerent atque delerent, et spolia eorum diriperent.",
+        "VulgSistina (1590)": "Quibus imperavit rex, ut convenirent Iudaeos per singulas civitates, et in unum praeciperent congregari ut starent pro animabus suis, et omnes inimicos suos cum coniugibus ac liberis et universis domibus, interficerent atque delerent."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "et spolia eorum diriperent.",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 33,
+          "word_count": 4,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "et spolia eorum diriperent",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -246,10 +416,16 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et constituta est per omnes provincias una ultionis dies, id est tertiadecima mensis duodecimi Adar.",
-        "Clem-Saints": "Et constituta est per omnes provincias una ultionis dies, id est tertiadecima mensis duodecimi Adar."
+        "Clem-Saints": "Et constituta est per omnes provincias una ultionis dies, id est tertiadecima mensis duodecimi Adar.",
+        "VulgHetzenauer (1906)": "Et constituta est per omnes provincias una ultionis dies, id est tertiadecima mensis duodecimi Adar.",
+        "VulgSistina (1590)": "Et constituta est per omnes provincias una ultionis dies, id est tertiadecima mensis duodecimi Adar."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -265,10 +441,16 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Summaque epistolæ hæc fuit, ut in omnibus terris ac populis qui regis Assueri subjacebant imperio, notum fieret paratos esse Judæos ad capiendam vindictam de hostibus suis.",
-        "Clem-Saints": "Summaque epistolæ hæc fuit, ut in omnibus terris ac populis qui regis Assueri subjacebant imperio, notum fieret paratos esse Judæos ad capiendam vindictam de hostibus suis."
+        "Clem-Saints": "Summaque epistolæ hæc fuit, ut in omnibus terris ac populis qui regis Assueri subjacebant imperio, notum fieret paratos esse Judæos ad capiendam vindictam de hostibus suis.",
+        "VulgHetzenauer (1906)": "Summaque epistolæ hæc fuit, ut in omnibus terris ac populis, qui regis Assueri subiacebant imperio, notum fieret, paratos esse Iudæos ad capiendam vindictam de hostibus suis.",
+        "VulgSistina (1590)": "Summaque epistolae haec fuit, ut in omnibus terris ac populis, qui regis Assueri subiacebant imperio, notum fieret, paratos esse Iudaeos ad capiendam vindictam de hostibus suis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -284,12 +466,32 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Egressique sunt veredarii celeres nuntia perferentes, et edictum regis pependit in Susan.",
-        "Clem-Saints": "Egressique sunt veredarii celeres nuntia perferentes, et edictum regis pependit in Susan."
+        "Clem-Saints": "Egressique sunt veredarii celeres nuntia perferentes, et edictum regis pependit in Susan.",
+        "VulgHetzenauer (1906)": "Egressique sunt veredarii celeres nuncia perferentes, et edictum regis pependit in Susan.",
+        "VulgSistina (1590)": "Egressique sunt veredarii celeres nuncia perferentes, et edictum regis pependit in Susan."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "nuntia / nuncia",
+            "nuntia / nuncia"
+          ],
+          "witnesses": [
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -303,10 +505,16 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Mardochæus autem de palatio et de conspectu regis egrediens, fulgebat vestibus regiis, hyacinthinis videlicet et æriis, coronam auream portans in capite, et amictus serico pallio atque purpureo. Omnisque civitas exultavit atque lætata est.",
-        "Clem-Saints": "Mardochæus autem de palatio et de conspectu regis egrediens, fulgebat vestibus regiis, hyacinthinis videlicet et æriis, coronam auream portans in capite, et amictus serico pallio atque purpureo. Omnisque civitas exultavit atque lætata est."
+        "Clem-Saints": "Mardochæus autem de palatio et de conspectu regis egrediens, fulgebat vestibus regiis, hyacinthinis videlicet et æriis, coronam auream portans in capite, et amictus serico pallio atque purpureo. Omnisque civitas exultavit atque lætata est.",
+        "VulgHetzenauer (1906)": "Mardochæus autem de palatio, et de conspectu regis egrediens, fulgebat vestibus regiis, hyacinthinis videlicet et aeriis, coronam auream portans in capite, et amictus serico pallio atque purpureo. Omnisque civitas exultavit, atque lætata est.",
+        "VulgSistina (1590)": "Mardochaeus autem de palatio, et de conspectu regis egrediens, fulgebat vestibus regiis, hyacinthinis videlicet et aeriis, coronam auream portans in capite, et amictus serico pallio atque purpureo. Omnisque civitas exultavit, atque laetata est."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -322,10 +530,16 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Judæis autem nova lux oriri visa est, gaudium, honor, et tripudium.",
-        "Clem-Saints": "Judæis autem nova lux oriri visa est, gaudium, honor, et tripudium."
+        "Clem-Saints": "Judæis autem nova lux oriri visa est, gaudium, honor, et tripudium.",
+        "VulgHetzenauer (1906)": "Iudæis autem nova lux oriri visa est, gaudium, honor, et tripudium.",
+        "VulgSistina (1590)": "Iudaeis autem nova lux oriri visa est, gaudium, honor, et tripudium."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -341,12 +555,32 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Apud omnes populos, urbes, atque provincias, quocumque regis jussa veniebant, mira exultatio, epulæ atque convivia, et festus dies: in tantum ut plures alterius gentis et sectæ eorum religioni et cæremoniis jungerentur. Grandis enim cunctos judaici nominis terror invaserat.",
-        "Clem-Saints": "Apud omnes populos, urbes, atque provincias, quocumque regis jussa veniebant, mira exultatio, epulæ atque convivia, et festus dies: in tantum ut plures alterius gentis et sectæ eorum religioni et cæremoniis jungerentur. Grandis enim cunctos judaici nominis terror invaserat."
+        "Clem-Saints": "Apud omnes populos, urbes, atque provincias, quocumque regis jussa veniebant, mira exultatio, epulæ atque convivia, et festus dies: in tantum ut plures alterius gentis et sectæ eorum religioni et cæremoniis jungerentur. Grandis enim cunctos judaici nominis terror invaserat.",
+        "VulgHetzenauer (1906)": "Apud omnes populos, urbes, atque provincias, quocumque regis iussa veniebant, mira exultatio, epulæ atque convivia, et festus dies: in tantum ut plures alterius gentis et sectæ eorum religioni et ceremoniis iungerentur. Grandis enim cunctos Iudaici nominis terror invaserat.",
+        "VulgSistina (1590)": "Apud omnes populos, urbes, atque provincias, quocumque regis iussa veniebant, mira exultatio, epulae atque convivia, et festus dies: in tantum ut plures alterius gentis et sectae eorum religioni et ceremoniis iungerentur. Grandis enim cunctos Iudaici nominis terror invaserat."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "cæremoniis / ceremoniis",
+            "cæremoniis / ceremoniis"
+          ],
+          "witnesses": [
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],

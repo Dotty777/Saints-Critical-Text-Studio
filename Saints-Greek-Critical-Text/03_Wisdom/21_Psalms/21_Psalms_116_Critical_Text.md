@@ -1,8 +1,8 @@
 # Psalms 116 — Saints Greek Critical Text
 
-**Division:** `03_Wisdom` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T19:13:36Z`
+**Division:** `03_Wisdom` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:11:33Z`
 
-**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
+**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -17,6 +17,13 @@
 | **1st1K-LXX** | First1KGreek Septuagint EpiDoc TEI-XML (tlg0527) | Tier 1 | `0.92` | CC BY-SA 4.0 | Diplomatic Uncial TEI-XML with Marginal Witness Sigla |
 | **Swete (B/A/א)** | Swete Septuagint Diplomatic Uncial Text (Cambridge 1909–1930) | Tier 1 | `0.90` | Public Domain / CC BY-SA 4.0 | Diplomatic Uncial (Codex Vaticanus B; Alexandrinus A in Gen 1:1–46:28a) |
 | **Sixtine/Brenton** | Sixtine-Vaticanus Septuagint (1587 / Brenton 1851 USFM) | Tier 2 | `0.84` | Public Domain | Sixtine Ecclesiastical & Vaticanus Printed Tradition |
+
+### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
+
+| Siglum | Witness Title | Tier | License | Text-Type |
+| :--- | :--- | :---: | :--- | :--- |
+| **LXX-Orthodox (Οʹ)** | Orthodox Ecclesiastical Septuagint (Η Παλαιά Διαθήκη κατά τους Εβδομήκοντα) | Tier 3 | Public Domain | Greek Orthodox Ecclesiastical / Majority Septuagint |
 
 ### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
 | Source | Status | Reason Excluded from Open Critical Text |
@@ -119,6 +126,43 @@
 - Swete (B/A/א): 117:27 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 117:28 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 117:29 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 115:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 115:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 115:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 115:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 115:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 115:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 115:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 115:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:23 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:26 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:27 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:28 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 117:29 kept in its own chapter (stronger match to its own reference verse)
 
 ---
 
@@ -133,8 +177,8 @@
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
 ### Psalms 116:1
-- **Apparatus:** `αἰνεσάτωσαν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἐπαινέσατε** Sixtine/Brenton *(lexical substitution)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `αἰνεσάτωσαν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ἐπαινέσατε** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Ἁλληλουιά` over `om.` (Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 - *Disregarded Surface Variant:* kept `κύριον,` over `Κύριον` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
@@ -156,6 +200,7 @@
   - `1st1K-LXX`: Ἀλληλουιά. Αἰνεῖτε τὸν κύριον, πάντα τὰ ἔθνη, αἰνεσάτωσαν αὐτὸυ πάντες οἱ λαοί
   - `Swete (B/A/א)`: Αἰνεῖτε τὸν κύριον, πάντα τὰ ἔθνη, αἰνεσάτωσαν αὐτὸυ πάντες οἱ λαοί
   - `Sixtine/Brenton`: Ἀλληλούϊα. Αἰνεῖτε τὸν Κύριον πάντα τὰ ἔθνη, ἐπαινέσατε αὐτὸν πάντες οἱ λαοί.
+  - `LXX-Orthodox (Οʹ)`: Ἀλληλούϊα. ΑΙΝΕΙΤΕ τὸν Κύριον, πάντα τὰ ἔθνη, ἐπαινέσατε αὐτόν, πάντες οἱ λαοί,
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'αἰνεσάτωσαν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἐπαινέσατε (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -165,6 +210,7 @@
   - `1st1K-LXX`: ὅτι ἐκραταιώθη τὸ ἔλεος αὐτοῦ ἐφʼ ἡμᾶς, καὶ ἡ ἀλήθεια τοῦ κυρίου μένει εἰς τὸν αἰῶνα.
   - `Swete (B/A/א)`: ὅτι ἐκραταιώθη τὸ ἔλεος αὐτοῦ ἐφʼ ἡμᾶς, καὶ ἡ ἀλήθεια τοῦ κυρίου μένει εἰς τὸν αἰῶνα.
   - `Sixtine/Brenton`: Ὅτι ἐκραταιώθη τὸ ἔλεος αὐτοῦ ἐφʼ ἡμᾶς, καὶ ἡ ἀλήθεια τοῦ Κυρίου μένει εἰς τὸν αἰῶνα.
+  - `LXX-Orthodox (Οʹ)`: ὅτι ἐκραταιώθη τὸ ἔλεος αὐτοῦ ἐφ᾿ ἡμᾶς, καὶ ἡ ἀλήθεια τοῦ Κυρίου μένει εἰς τὸν αἰῶνα.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)

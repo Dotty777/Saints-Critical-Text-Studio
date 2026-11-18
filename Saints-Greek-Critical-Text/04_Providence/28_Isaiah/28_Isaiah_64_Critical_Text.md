@@ -1,8 +1,8 @@
 # Isaiah 64 — Saints Greek Critical Text
 
-**Division:** `04_Providence` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-17T19:14:14Z`
+**Division:** `04_Providence` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:12:16Z`
 
-**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
+**Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -16,6 +16,13 @@
 | **Swete-Amicarelli** | Swete Septuagint — Amicarelli transcription (BibleWorks text; LXX-Swete-1930 CSV) | Tier 1 | `0.93` | GPL-3.0 | Diplomatic Uncial (Codex Vaticanus B; Alexandrinus A in Gen 1:1–46:28a) — keyed transcription, not OCR |
 | **1st1K-LXX** | First1KGreek Septuagint EpiDoc TEI-XML (tlg0527) | Tier 1 | `0.92` | CC BY-SA 4.0 | Diplomatic Uncial TEI-XML with Marginal Witness Sigla |
 | **Sixtine/Brenton** | Sixtine-Vaticanus Septuagint (1587 / Brenton 1851 USFM) | Tier 2 | `0.84` | Public Domain | Sixtine Ecclesiastical & Vaticanus Printed Tradition |
+
+### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
+
+| Siglum | Witness Title | Tier | License | Text-Type |
+| :--- | :--- | :---: | :--- | :--- |
+| **LXX-Orthodox (Οʹ)** | Orthodox Ecclesiastical Septuagint (Η Παλαιά Διαθήκη κατά τους Εβδομήκοντα) | Tier 3 | Public Domain | Greek Orthodox Ecclesiastical / Majority Septuagint |
 
 ### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
 | Source | Status | Reason Excluded from Open Critical Text |
@@ -110,6 +117,50 @@
 - 1st1K-LXX: 65:25 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 64:1 not collated (no verse of the reference matches its wording)
 - 1st1K-LXX: 11 verse(s) re-aligned by content (1←64:2, 2←64:3, 3←64:4, 4←64:5, 5←64:6, 6←64:7…)
+- LXX-Orthodox (Οʹ): 63:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 63:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:1 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:2 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:3 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:5 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:6 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:7 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:8 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:9 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:12 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:13 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:14 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:15 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:18 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:19 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:20 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:21 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:23 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:24 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 65:25 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 64:1 not collated (no verse of the reference matches its wording)
+- LXX-Orthodox (Οʹ): 11 verse(s) re-aligned by content (1←64:2, 2←64:3, 3←64:4, 4←64:5, 5←64:6, 6←64:7…)
 
 ---
 
@@ -132,13 +183,15 @@
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
 ### Isaiah 64:1
-- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX **]** **προσώπου** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX **]** **προσώπου** Sixtine/Brenton LXX-Orthodox (Οʹ) *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
+- **Apparatus:** `σου` 1st1K-LXX Sixtine/Brenton Swete-Amicarelli **]** **Κυρίου** LXX-Orthodox (Οʹ)
 
 ### Isaiah 64:2
 - *Disregarded Surface Variant:* kept `ποιῇς` over `ποιῆς` (1st1K-LXX) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 - *Disregarded Surface Variant:* kept `λήμψεται` over `λήψεται` (Sixtine/Brenton) — *Nasal spelling (λημψ- / ληψ-)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `λήμψεται / λήψεται` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Nasal spelling (λημψ- / ληψ-)*
 
 ### Isaiah 64:3
 - *Disregarded Surface Variant:* kept `ἀπὸ` over `Ἀπὸ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
@@ -149,17 +202,19 @@
 - *Disregarded Surface Variant:* kept `σου` over `σου,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### Isaiah 64:4
-- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX **]** **γὰρ** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX **]** **γὰρ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `συναντήσεται` over `Συναντήσεται` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ποιοῦσιν` over `ποιοῦσι` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
 - *Disregarded Surface Variant:* kept `δίκαιον,` over `δί καιον,` (1st1K-LXX) — *Word division differs (same letters written as one word or two)*
 - *Disregarded Surface Variant:* kept `μνησθήσονται.` over `μνησθήσονται·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `διὰ τοῦτο` over `διατοῦτο` (Sixtine/Brenton) — *Word division differs (same letters written as one word or two)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `ποιοῦσιν / ποιοῦσι` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Isaiah 64:5
 - *Disregarded Surface Variant:* kept `ἐξερύημεν` over `ἐξεῤῥύημεν` (Sixtine/Brenton) — *Single / double consonant spelling (Ἰωάνης / Ἰωάννης type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `ἐξερύημεν / ἐξερρύημεν` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Single / double consonant spelling (Ἰωάνης / Ἰωάννης type)*
 
 ### Isaiah 64:6
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
@@ -167,14 +222,15 @@
 - *Disregarded Surface Variant:* kept `ἀφ᾽` over `ἀφʼ` (1st1K-LXX, Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### Isaiah 64:7
-- **Apparatus:** `ἡμεῖς` Swete-Amicarelli 1st1K-LXX **]** **om.** Sixtine/Brenton *(omission / addition)*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine LXX (Brenton).
+- **Apparatus:** `ἡμεῖς` Swete-Amicarelli 1st1K-LXX **]** **om.** Sixtine/Brenton LXX-Orthodox (Οʹ) *(omission / addition)*
+  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `νῦν,` over `νῦν` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `σύ,` over `σὺ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `πάντες` over `πάντες.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### Isaiah 64:8
+- **Apparatus:** `ἡμῖν` 1st1K-LXX Sixtine/Brenton Swete-Amicarelli **]** **ὑμῖν** LXX-Orthodox (Οʹ)
 - *Disregarded Surface Variant:* kept `μὴ` over `Μὴ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Isaiah 64:9
@@ -184,6 +240,7 @@
 - *Disregarded Surface Variant:* kept `ἐγενήθη` over `ἐγενήθη,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `Ἰερουσαλήμ·` over `Ἱερουσαλὴμ` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `κατάραν` over `κατάραν.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Σειών· / Σιὼν` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### Isaiah 64:10
 - *Disregarded Surface Variant:* kept `ὁ` over `Ὁ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
@@ -203,6 +260,7 @@
   - `Swete-Amicarelli` *(numbered 64:2 in this witness)*: ὡς κηρὸς ἀπὸ πυρὸς τήκεται, καὶ κατακαύσει πῦρ τοὺς ὑπεναντίους, καὶ φανερὸν ἔσται τὸ ὄνομά σου ἐν τοῖς ὑπεναντίοις· ἀπὸ προσώπου σου ἔθνη ταραχθήσονται,
   - `1st1K-LXX` *(numbered 64:2 in this witness)*: ὡς κηρὸς ἀπὸ πυρὸς τήκεται, καὶ κατακαύσει πῦρ τοὺς ὑπεναντίους, καὶ φανερὸν ἔσται τὸ ὄνομά σου ἐν τοῖς ὑπεναντίοις· ἀπὸ προσώπου σου ἔθνη ταραχθήσονται,
   - `Sixtine/Brenton`: ὡς κηρὸς ἀπὸ προσώπου πυρὸς τήκεται, καὶ κατακαύσει πῦρ τοὺς ὑπεναντίους, καὶ φανερὸν ἔσται τὸ ὄνομά σου ἐν τοῖς ὑπεναντίοις· ἀπὸ προσώπου σου ἔθνη ταραχθήσονται,
+  - `LXX-Orthodox (Οʹ)` *(numbered 64:2 in this witness)*: ὡς κηρὸς ἀπὸ προσώπου πυρὸς τήκεται, καὶ κατακαύσει πῦρ τοὺς ὑπεναντίους, καὶ φανερὸν ἔσται τὸ ὄνομα Κυρίου ἐν τοῖς ὑπεναντίοις· ἀπὸ προσώπου σου ἔθνη ταραχθήσονται.
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX] (weight 0.93, confidence 53%) over προσώπου (Sixtine/Brenton). Versification: 1st1K-LXX numbers this verse 64:2; Swete-Amicarelli numbers this verse 64:2 (re-aligned by content).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -211,6 +269,7 @@
   - `Swete-Amicarelli` *(numbered 64:3 in this witness)*: ὅταν ποιῇς τὰ ἔνδοξα· τρόμος λήμψεται ἀπὸ σοῦ ὄρη.
   - `1st1K-LXX` *(numbered 64:3 in this witness)*: ὅταν ποιῆς τὰ ἔνδοξα· τρόμος λήμψεται ἀπὸ σοῦ ὄρη.
   - `Sixtine/Brenton`: ὅταν ποιῇς τὰ ἔνδοξα· τρόμος λήψεται ἀπὸ σοῦ ὄρη.
+  - `LXX-Orthodox (Οʹ)` *(numbered 64:3 in this witness)*: ὅταν ποιῇς τὰ ἔνδοξα, τρόμος λήψεται ἀπὸ σοῦ ὄρη.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Sixtine/Brenton. Normalised 2 surface variation(s) (Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant; Nasal spelling (λημψ- / ληψ-)). Versification: 1st1K-LXX numbers this verse 64:3; Swete-Amicarelli numbers this verse 64:3 (re-aligned by content).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -218,6 +277,7 @@
   - `Swete-Amicarelli` *(numbered 64:4 in this witness)*: ἀπὸ τοῦ αἰῶνος οὐκ ἠκούσαμεν οὐδὲ οἱ ὀφθαλμοὶ ἡμῶν εἶδον θεὸν πλὴν σοῦ, καὶ τὰ ἔργα σου ἃ ποιήσεις τοῖς ὑπομένουσιν ἔλεον.
   - `1st1K-LXX` *(numbered 64:4 in this witness)*: ἀπὸ τοῦ αἰῶνος οὐκ ἠκούσαμεν οὐδὲ οἱ ὀφθαλμοὶ ἡμῶν εἶδον θεὸν πλὴν σοῦ, καὶ τὰ ἔργα σου ἃ ποιήσεις τοῖς ὑπομένουσιν ἔλεον.
   - `Sixtine/Brenton`: Ἀπὸ τοῦ αἰῶνος οὐκ ἠκούσαμεν, οὐδὲ οἱ ὀφθαλμοὶ ἡμῶν εἶδον Θεὸν πλήν σου, καὶ τὰ ἔργα σου, ἃ ποιήσεις τοῖς ὑπομένουσιν ἔλεον.
+  - `LXX-Orthodox (Οʹ)` *(numbered 64:4 in this witness)*: ἀπὸ τοῦ αἰῶνος οὐκ ἠκούσαμεν, οὐδὲ οἱ ὀφθαλμοὶ ἡμῶν εἶδον Θεὸν πλὴν σοῦ καὶ τὰ ἔργα σου, ἃ ποιήσεις τοῖς ὑπομένουσιν ἔλεον.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Sixtine/Brenton. Normalised 6 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 64:4; Swete-Amicarelli numbers this verse 64:4 (re-aligned by content).
 
 ### Verse 4 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -225,6 +285,7 @@
   - `Swete-Amicarelli` *(numbered 64:5 in this witness)*: συναντήσεται τοῖς ποιοῦσιν τὸ δίκαιον, καὶ τῶν ὁδῶν σου μνησθήσονται. ἰδοὺ σὺ ὠργίσθης, καὶ ἡμεῖς ἡμάρτομεν· διὰ τοῦτο ἐπλανήθημεν,
   - `1st1K-LXX` *(numbered 64:5 in this witness)*: συναντήσεται τοῖς ποιοῦσιν τὸ δί καιον, καὶ τῶν ὁδῶν σου μνησθήσονται. ἰδοὺ σὺ ὠργίσθης, καὶ ἡμεῖς ἡμάρτομεν· διὰ τοῦτο ἐπλανήθημεν,
   - `Sixtine/Brenton`: Συναντήσεται γὰρ τοῖς ποιοῦσι τὸ δίκαιον, καὶ τῶν ὁδῶν σου μνησθήσονται· ἰδοὺ σὺ ὠργίσθης, καὶ ἡμεῖς ἡμάρτομεν· διατοῦτο ἐπλανήθημεν,
+  - `LXX-Orthodox (Οʹ)` *(numbered 64:5 in this witness)*: συναντήσεται γὰρ τοῖς ποιοῦσι τὸ δίκαιον, καὶ τῶν ὁδῶν σου μνησθήσονται. ἰδοὺ σὺ ὠργίσθης, καὶ ἡμεῖς ἡμάρτομεν· διὰ τοῦτο ἐπλανήθημεν.
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX] (weight 0.93, confidence 53%) over γὰρ (Sixtine/Brenton). Versification: 1st1K-LXX numbers this verse 64:5; Swete-Amicarelli numbers this verse 64:5 (re-aligned by content). Also normalised 5 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -233,6 +294,7 @@
   - `Swete-Amicarelli` *(numbered 64:6 in this witness)*: καὶ ἐγενήθημεν ὡς ἀκάθαρτοι πάντες ἡμεῖς, ὡς ῥάκος ἀποκαθημένης πᾶσα ἡ δικαιοσύνη ἡμῶν· καὶ ἐξερύημεν ὡς φύλλα διὰ τὰς ἀνομίας ἡμῶν· οὕτως ἄνεμος οἴσει ἡμᾶς.
   - `1st1K-LXX` *(numbered 64:6 in this witness)*: καὶ ἐγενήθημεν ὡς ἀκάθαρτοι πάντες ἡμεῖς, ὡς ῥάκος ἀποκαθημένης πᾶσα ἡ δικαιοσύνη ἡμῶν· καὶ ἐξερύημεν ὡς φύλλα διὰ τὰς ἀνομίας ἡμῶν· οὕτως ἄνεμος οἴσει ἡμᾶς.
   - `Sixtine/Brenton`: καὶ ἐγενήθημεν ὡς ἀκάθαρτοι πάντες ἡμεῖς, ὡς ῥάκος ἀποκαθημένης πᾶσα ἡ δικαιοσύνη ἡμῶν· καὶ ἐξεῤῥύημεν ὡς φύλλα διὰ τὰς ἀνομίας ἡμῶν· οὕτως ἄνεμος οἴσει ἡμᾶς.
+  - `LXX-Orthodox (Οʹ)` *(numbered 64:6 in this witness)*: καὶ ἐγενήθημεν ὡς ἀκάθαρτοι πάντες ἡμεῖς, ὡς ράκος ἀποκαθημένης πᾶσα ἡ δικαιοσύνη ἡμῶν· καὶ ἐξερρύημεν ὡς φύλλα διὰ τὰς ἀνομίας ἡμῶν, οὕτως ἄνεμος οἴσει ἡμᾶς.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Sixtine/Brenton. Normalised 1 surface variation(s) (Single / double consonant spelling (Ἰωάνης / Ἰωάννης type)). Versification: 1st1K-LXX numbers this verse 64:6; Swete-Amicarelli numbers this verse 64:6 (re-aligned by content).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -240,6 +302,7 @@
   - `Swete-Amicarelli` *(numbered 64:7 in this witness)*: καὶ οὐκ ἔστιν ὁ ἐπικαλούμενος τὸ ὄνομά σου καὶ ὁ μνησθεὶς ἀντιλαβέσθαι σου· ὅτι ἀπέστρεψας τὸ πρόσωπόν σου ἀφ᾽ ἡμῶν, καὶ παρέδωκας ἡμᾶς διὰ τὰς ἁμαρτίας ἡμῶν.
   - `1st1K-LXX` *(numbered 64:7 in this witness)*: καὶ οὐκ ἔστιν ὁ ἐπικαλούμενος τὸ ὄνομά σου καὶ ὁ μνησθεὶς ἀντιλαβέσθαι σου· ὅτι ἀπέστρεψας τὸ πρόσωπόν σου ἀφʼ ἡμῶν, καὶ παρέδωκας ἡμᾶς διὰ τὰς ἁμαρτίας ἡμῶν.
   - `Sixtine/Brenton`: Καὶ οὐκ ἔστιν ὁ ἐπικαλούμενος τὸ ὄνομά σου, καὶ ὁ μνησθεὶς ἀντιλαβέσθαι σου· ὅτι ἀπέστρεψας τὸ πρόσωπόν σου ἀφʼ ἡμῶν, καὶ παρέδωκας ἡμᾶς διὰ τὰς ἁμαρτίας ἡμῶν.
+  - `LXX-Orthodox (Οʹ)` *(numbered 64:7 in this witness)*: καὶ οὐκ ἔστιν ὁ ἐπικαλούμενος τὸ ὄνομά σου καὶ ὁ μνησθεὶς ἀντιλαβέσθαι σου· ὅτι ἀπέστρεψας τὸ πρόσωπόν σου ἀφ᾿ ἡμῶν καὶ παρέδωκας ἡμᾶς διὰ τὰς ἁμαρτίας ἡμῶν.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 64:7; Swete-Amicarelli numbers this verse 64:7 (re-aligned by content).
 
 ### Verse 7 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -247,6 +310,7 @@
   - `Swete-Amicarelli` *(numbered 64:8 in this witness)*: Καὶ νῦν, Κύριε, πατὴρ ἡμῶν σύ, ἡμεῖς δὲ πηλός, ἔργα τῶν χειρῶν σου πάντες ἡμεῖς.
   - `1st1K-LXX` *(numbered 64:8 in this witness)*: Καὶ νῦν, Κύριε, πατὴρ ἡμῶν σύ, ἡμεῖς δὲ πηλός, ἔργα τῶν χειρῶν σου πάντες ἡμεῖς.
   - `Sixtine/Brenton`: Καὶ νῦν Κύριε, πατὴρ ἡμῶν σὺ, ἡμεῖς δὲ πηλός, ἔργα τῶν χειρῶν σου πάντες.
+  - `LXX-Orthodox (Οʹ)` *(numbered 64:8 in this witness)*: καὶ νῦν, Κύριε, πατὴρ ἡμῶν σύ, ἡμεῖς δὲ πηλός, ἔργα τῶν χειρῶν σου πάντες.
 - **Philological Rationale:** [Omission in some witnesses] Adopted 'ἡμεῖς' [Swete-Amicarelli, 1st1K-LXX] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). Versification: 1st1K-LXX numbers this verse 64:8; Swete-Amicarelli numbers this verse 64:8 (re-aligned by content). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -255,6 +319,7 @@
   - `Swete-Amicarelli` *(numbered 64:9 in this witness)*: μὴ ὀργίζου ἡμῖν σφόδρα, καὶ μὴ ἐν καιρῷ μνησθῇς ἁμαρτιῶν ἡμῶν· καὶ νῦν ἐπίβλεψον, ὅτι λαός σου πάντες ἡμεῖς.
   - `1st1K-LXX` *(numbered 64:9 in this witness)*: μὴ ὀργίζου ἡμῖν σφόδρα, καὶ μὴ ἐν καιρῷ μνησθῇς ἁμαρτιῶν ἡμῶν· καὶ νῦν ἐπίβλεψον, ὅτι λαός σου πάντες ἡμεῖς.
   - `Sixtine/Brenton`: Μὴ ὀργίζου ἡμῖν σφόδρα, καὶ μὴ ἐν καιρῷ μνησθῇς ἁμαρτιῶν ἡμῶν· καὶ νῦν ἐπίβλεψον, ὅτι λαός σου πάντες ἡμεῖς.
+  - `LXX-Orthodox (Οʹ)` *(numbered 64:9 in this witness)*: μὴ ὀργίζου ὑμῖν σφόδρα καὶ μὴ ἐν καιρῷ μνησθῇς ἁμαρτιῶν ἡμῶν. καὶ νῦν ἐπίβλεψον, ὅτι λαός σου πάντες ἡμεῖς.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Sixtine/Brenton. Normalised 1 surface variation(s) (Accentuation / capitalisation / breathing convention). Versification: 1st1K-LXX numbers this verse 64:9; Swete-Amicarelli numbers this verse 64:9 (re-aligned by content).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -262,6 +327,7 @@
   - `Swete-Amicarelli` *(numbered 64:10 in this witness)*: πόλις τοῦ ἁγίου σου ἐγενήθη ἔρημος Σειών· ὡς ἔρημος ἐγενήθη Ἰερουσαλήμ· εἰς κατάραν
   - `1st1K-LXX` *(numbered 64:10 in this witness)*: πόλις τοῦ ἁγίου σου ἐγενήθη ἔρημος Σειών· ὡς ἔρημος ἐγενήθη Ἰερουσαλήμ· εἰς κατάραν
   - `Sixtine/Brenton`: Πόλις τοῦ ἁγίου σου ἐγενήθη ἔρημος, Σιὼν ὡς ἔρημος ἐγενήθη, Ἱερουσαλὴμ εἰς κατάραν.
+  - `LXX-Orthodox (Οʹ)` *(numbered 64:10 in this witness)*: πόλις τοῦ ἁγίου σου ἐγενήθη ἔρημος, Σιὼν ὡς ἔρημος ἐγενήθη, Ἱερουσαλὴμ εἰς κατάραν.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Sixtine/Brenton. Normalised 6 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Koine/Uncial itacistic spelling (ει / ι equivalence); Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 64:10; Swete-Amicarelli numbers this verse 64:10 (re-aligned by content).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -269,6 +335,7 @@
   - `Swete-Amicarelli` *(numbered 64:11 in this witness)*: ὁ οἶκος τὸ ἅγιον ἡμῶν, καὶ ἡ δόξα ἣν εὐλόγησαν οἱ πατέρες ἡμῶν ἐγενήθη πυρίκαυστος, καὶ πάντα ἔνδοξα ἡμῶν συνέπεσε.
   - `1st1K-LXX` *(numbered 64:11 in this witness)*: ὁ οἶκος τὸ ἅγιον ἡμῶν, καὶ ἡ δόξα ἣν εὐλόγησαν οἱ πατέρες ἡμῶν ἐγενήθη πυρίκαυστος, καὶ πάντα ἔνδοξα ἡμῶν συνέπεσε.
   - `Sixtine/Brenton`: Ὁ οἶκος τὸ ἅγιον ἡμῶν, καὶ ἡ δόξα ἣν εὐλόγησαν οἱ πατέρες ἡμῶν, ἑγενήθη πυρίκαυστος, καὶ πάντα ἔνδοξα ἡμῶν συνέπεσε.
+  - `LXX-Orthodox (Οʹ)` *(numbered 64:11 in this witness)*: ὁ οἶκος, τὸ ἅγιον ἡμῶν, καὶ ἡ δόξα, ἣν εὐλόγησαν οἱ πατέρες ἡμῶν, ἐγενήθη πυρίκαυστος, καὶ πάντα ἔνδοξα ἡμῶν συνέπεσε.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Sixtine/Brenton. Normalised 3 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 64:11; Swete-Amicarelli numbers this verse 64:11 (re-aligned by content).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -276,4 +343,5 @@
   - `Swete-Amicarelli` *(numbered 64:12 in this witness)*: καὶ ἐπὶ πᾶσι τούτοις ἀνέσχου, Κύριε, καὶ ἐσιώπησας, καὶ ἐταπείνωσας ἡμᾶς σφόδρα.
   - `1st1K-LXX` *(numbered 64:12 in this witness)*: καὶ ἐπὶ πᾶσι τούτοις ἀνέσχου, Κύριε, καὶ ἐσιώπησας, καὶ ἐταπείνωσας ἡμᾶς σφόδρα.
   - `Sixtine/Brenton`: Καὶ ἐπὶ πᾶσι τούτοις ἀνέσχου Κύριε, καὶ ἐσιώπησας, καὶ ἐταπείνωσας ἡμᾶς σφόδρα.
+  - `LXX-Orthodox (Οʹ)` *(numbered 64:12 in this witness)*: καὶ ἐπὶ πᾶσι τούτοις ἀνέσχου, Κύριε, καὶ ἐσιώπησας καὶ ἐταπείνωσας ἡμᾶς σφόδρα.
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Sixtine/Brenton. Normalised 2 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only). Versification: 1st1K-LXX numbers this verse 64:12; Swete-Amicarelli numbers this verse 64:12 (re-aligned by content).

@@ -7,7 +7,7 @@
   "usfm_code": "NUM",
   "chapter": 4,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:10:10Z",
+  "updated_at": "2026-11-18T03:16:20Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -28,6 +28,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 65191,
@@ -37,10 +60,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Locutusque est Dominus ad Moysen et Aaron, dicens:",
-        "Clem-Saints": "Locutusque est Dominus ad Moysen et Aaron, dicens:"
+        "Clem-Saints": "Locutusque est Dominus ad Moysen et Aaron, dicens:",
+        "VulgHetzenauer (1906)": "Locutusque est Dominus ad Moysen et Aaron, dicens:",
+        "VulgConte (2009)": "Locutusque est Dominus ad Moysen et Aaron, dicens:",
+        "VulgSistina (1590)": "Locutusque est Dominus ad Moysen et Aaron, dicens:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -56,10 +87,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Tolle summam filiorum Caath de medio Levitarum per domos et familias suas,",
-        "Clem-Saints": "Tolle summam filiorum Caath de medio Levitarum per domos et familias suas,"
+        "Clem-Saints": "Tolle summam filiorum Caath de medio Levitarum per domos et familias suas,",
+        "VulgHetzenauer (1906)": "Tolle summam filiorum Caath de medio Levitarum per domos et familias suas,",
+        "VulgConte (2009)": "Tolle summam filiorum Caath de medio Levitarum per domos et familias suas,",
+        "VulgSistina (1590)": "Tolle summam filiorum Caath de medio Levitarum per domos et familias suas,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -75,10 +114,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "a trigesimo anno et supra, usque ad quinquagesimum annum, omnium qui ingrediuntur ut stent et ministrent in tabernaculo fœderis.",
-        "Clem-Saints": "a trigesimo anno et supra, usque ad quinquagesimum annum, omnium qui ingrediuntur ut stent et ministrent in tabernaculo fœderis."
+        "Clem-Saints": "a trigesimo anno et supra, usque ad quinquagesimum annum, omnium qui ingrediuntur ut stent et ministrent in tabernaculo fœderis.",
+        "VulgHetzenauer (1906)": "a trigesimo anno et supra, usque ad quinquagesimum annum, omnium qui ingrediuntur ut stent et ministrent in tabernaculo fœderis.",
+        "VulgConte (2009)": "a trigesimo anno et supra, usque ad quinquagesimum annum, omnium qui ingrediuntur ut stent et ministrent in tabernaculo fœderis.",
+        "VulgSistina (1590)": "a trigesimo anno et supra, usque ad quinquagesimum annum, omnium qui ingrediuntur ut stent et ministrent in tabernaculo foederis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -94,10 +141,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hic est cultus filiorum Caath: tabernaculum fœderis, et Sanctum sanctorum",
-        "Clem-Saints": "Hic est cultus filiorum Caath: tabernaculum fœderis, et Sanctum sanctorum"
+        "Clem-Saints": "Hic est cultus filiorum Caath: tabernaculum fœderis, et Sanctum sanctorum",
+        "VulgHetzenauer (1906)": "Hic est cultus filiorum Caath: Tabernaculum fœderis, et Sanctum sanctorum",
+        "VulgConte (2009)": "Hic est cultus filiorum Caath: Tabernaculum fœderis, et Sanctum sanctorum",
+        "VulgSistina (1590)": "Hic est cultus filiorum Caath: Tabernaculum foederis, et Sanctum sanctorum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -113,10 +168,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "ingredientur Aaron et filii ejus, quando movenda sunt castra, et deponent velum quod pendet ante fores, involventque eo arcam testimonii,",
-        "Clem-Saints": "ingredientur Aaron et filii ejus, quando movenda sunt castra, et deponent velum quod pendet ante fores, involventque eo arcam testimonii,"
+        "Clem-Saints": "ingredientur Aaron et filii ejus, quando movenda sunt castra, et deponent velum quod pendet ante fores, involventque eo arcam testimonii,",
+        "VulgHetzenauer (1906)": "ingredientur Aaron et filii eius, quando movenda sunt castra, et deponent velum quod pendet ante fores, involventque eo arcam testimonii,",
+        "VulgConte (2009)": "ingredientur Aaron et filii eius, quando movenda sunt castra, et deponent velum quod pendet ante fores, involventque eo arcam testimonii,",
+        "VulgSistina (1590)": "ingredientur Aaron et filii eius, quando movenda sunt castra, et deponent velum quod pendet ante fores, involventque eo arcam testimonii,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -132,11 +195,48 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et operient rursum velamine janthinarum pellium, extendentque desuper pallium totum hyacinthinum, et inducent vectes.",
-        "Clem-Saints": "et operient rursum velamine janthinarum pellium, extendentque desuper pallium totum hyacinthinum, et inducent vectes."
+        "Clem-Saints": "et operient rursum velamine janthinarum pellium, extendentque desuper pallium totum hyacinthinum, et inducent vectes.",
+        "VulgHetzenauer (1906)": "et operient rursum velamine ianthinarum pellium, extendentque desuper pallium totum hyacinthinum, et inducent vectes.",
+        "VulgConte (2009)": "et operient rursum velamine ianthinarum pellium, extendentque desuper pallium totum hyacinthinum, et inducent vectes.",
+        "VulgSistina (1590)": "et operient rursum velamen ianthinarum pellium, extendentque desuper pallium totum hyacinthinum, et inducent vectes."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "velamine",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "velamen",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 3,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "uelamine",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -151,10 +251,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Mensam quoque propositionis involvent hyacinthino pallio, et ponent cum ea thuribula et mortariola, cyathos et crateras ad liba fundenda: panes semper in ea erunt:",
-        "Clem-Saints": "Mensam quoque propositionis involvent hyacinthino pallio, et ponent cum ea thuribula et mortariola, cyathos et crateras ad liba fundenda: panes semper in ea erunt:"
+        "Clem-Saints": "Mensam quoque propositionis involvent hyacinthino pallio, et ponent cum ea thuribula et mortariola, cyathos et crateras ad liba fundenda: panes semper in ea erunt:",
+        "VulgHetzenauer (1906)": "Mensam quoque propositionis involvent hyacinthino pallio, et ponent cum ea thuribula et mortariola, cyathos et crateras ad liba fundenda: panes semper in ea erunt:",
+        "VulgConte (2009)": "Mensam quoque propositionis involvent hyacinthino pallio, et ponent cum ea thuribula et mortariola, cyathos et crateras ad liba fundenda: panes semper in ea erunt:",
+        "VulgSistina (1590)": "Mensam quoque propositionis involvent hyacinthino pallio, et ponent cum ea thuribula et mortariola, cyathos et crateras ad liba fundenda: panes semper in ea erunt:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -170,10 +278,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "extendentque desuper pallium coccineum, quod rursum operient velamento janthinarum pellium, et inducent vectes.",
-        "Clem-Saints": "extendentque desuper pallium coccineum, quod rursum operient velamento janthinarum pellium, et inducent vectes."
+        "Clem-Saints": "extendentque desuper pallium coccineum, quod rursum operient velamento janthinarum pellium, et inducent vectes.",
+        "VulgHetzenauer (1906)": "extendentque desuper pallium coccineum, quod rursum operient velamento ianthinarum pellium, et inducent vectes.",
+        "VulgConte (2009)": "extendentque desuper pallium coccineum, quod rursum operient velamento ianthinarum pellium, et inducent vectes.",
+        "VulgSistina (1590)": "extendentque desuper pallium coccineum, quod rursum operient velamento ianthinarum pellium, et inducent vectes."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -189,11 +305,48 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Sument et pallium hyacinthinum, quo operient candelabrum cum lucernis et forcipibus suis et emunctoriis et cunctis vasis olei, quæ ad concinnandas lucernas necessaria sunt:",
-        "Clem-Saints": "Sument et pallium hyacinthinum, quo operient candelabrum cum lucernis et forcipibus suis et emunctoriis et cunctis vasis olei, quæ ad concinnandas lucernas necessaria sunt:"
+        "Clem-Saints": "Sument et pallium hyacinthinum, quo operient candelabrum cum lucernis et forcipibus suis et emunctoriis et cunctis vasis olei, quæ ad concinnandas lucernas necessaria sunt:",
+        "VulgHetzenauer (1906)": "Sument et pallium hyacinthinum quo operient candelabrum cum lucernis et forcipibus suis et emunctoriis et cunctis vasis olei, quæ ad cocinnandas lucernas necessaria sunt:",
+        "VulgConte (2009)": "Sument et pallium hyacinthinum quo operient candelabrum cum lucernis et forcipibus suis et emunctoriis et cunctis vasis olei, quæ ad cocinnandas lucernas necessaria sunt:",
+        "VulgSistina (1590)": "Sument et pallium hyacinthinum quo operient candelabrum cum lucernis et forcipibus suis et emunctoriis et cunctis vasis olei, quae ad concinnandas lucernas necessaria sunt:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "concinnandas",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "cocinnandas",
+              "witnesses": [
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 20,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "concinnandas",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -208,10 +361,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et super omnia ponent operimentum janthinarum pellium, et inducent vectes.",
-        "Clem-Saints": "et super omnia ponent operimentum janthinarum pellium, et inducent vectes."
+        "Clem-Saints": "et super omnia ponent operimentum janthinarum pellium, et inducent vectes.",
+        "VulgHetzenauer (1906)": "et super omnia ponent operimentum ianthinarum pellium, et inducent vectes.",
+        "VulgConte (2009)": "et super omnia ponent operimentum ianthinarum pellium, et inducent vectes.",
+        "VulgSistina (1590)": "et super omnia ponent operimentum ianthinarum pellium, et inducent vectes."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -227,12 +388,36 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Necnon et altare aureum involvent hyacinthino vestimento, et extendent desuper operimentum janthinarum pellium, inducentque vectes.",
-        "Clem-Saints": "Necnon et altare aureum involvent hyacinthino vestimento, et extendent desuper operimentum janthinarum pellium, inducentque vectes."
+        "Clem-Saints": "Necnon et altare aureum involvent hyacinthino vestimento, et extendent desuper operimentum janthinarum pellium, inducentque vectes.",
+        "VulgHetzenauer (1906)": "Nec non et altare aureum involvent hyacinthino vestimento, et extendent desuper operimentum ianthinarum pellium, inducentque vectes.",
+        "VulgConte (2009)": "Nec non et altare aureum involvent hyacinthino vestimento, et extendent desuper operimentum ianthinarum pellium, inducentque vectes.",
+        "VulgSistina (1590)": "Nec non et altare aureum involvent hyacinthino vestimento, et extendent desuper operimentum ianthinarum pellium, inducentque vectes."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Necnon / Nec non",
+            "Necnon / Nec non",
+            "Necnon / Nec non"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -246,10 +431,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Omnia vasa, quibus ministratur in sanctuario, involvent hyacinthino pallio, et extendent desuper operimentum janthinarum pellium, inducentque vectes.",
-        "Clem-Saints": "Omnia vasa, quibus ministratur in sanctuario, involvent hyacinthino pallio, et extendent desuper operimentum janthinarum pellium, inducentque vectes."
+        "Clem-Saints": "Omnia vasa, quibus ministratur in sanctuario, involvent hyacinthino pallio, et extendent desuper operimentum janthinarum pellium, inducentque vectes.",
+        "VulgHetzenauer (1906)": "Omnia vasa, quibus ministratur in Sanctuario, involvent hyacinthino pallio, et extendent desuper operimentum ianthinarum pellium, inducentque vectes.",
+        "VulgConte (2009)": "Omnia vasa, quibus ministratur in Sanctuario, involvent hyacinthino pallio, et extendent desuper operimentum ianthinarum pellium, inducentque vectes.",
+        "VulgSistina (1590)": "Omnia vasa, quibus ministratur in Sanctuario, involvent hyacinthino pallio, et extendent desuper operimentum ianthinarum pellium, inducentque vectes."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -265,10 +458,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Sed et altare mundabunt cinere, et involvent illud purpureo vestimento,",
-        "Clem-Saints": "Sed et altare mundabunt cinere, et involvent illud purpureo vestimento,"
+        "Clem-Saints": "Sed et altare mundabunt cinere, et involvent illud purpureo vestimento,",
+        "VulgHetzenauer (1906)": "Sed et altare mundabunt cinere, et involvent illud purpureo vestimento,",
+        "VulgConte (2009)": "Sed et altare mundabunt cinere, et involvent illud purpureo vestimento,",
+        "VulgSistina (1590)": "Sed et altare mundabunt cinere, et involvent illud purpureo vestimento,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -284,10 +485,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "ponentque cum eo omnia vasa, quibus in ministerio ejus utuntur, id est, ignium receptacula, fuscinulas ac tridentes, uncinos et batilla. Cuncta vasa altaris operient simul velamine janthinarum pellium, et inducent vectes.",
-        "Clem-Saints": "ponentque cum eo omnia vasa, quibus in ministerio ejus utuntur, id est, ignium receptacula, fuscinulas ac tridentes, uncinos et batilla. Cuncta vasa altaris operient simul velamine janthinarum pellium, et inducent vectes."
+        "Clem-Saints": "ponentque cum eo omnia vasa, quibus in ministerio ejus utuntur, id est, ignium receptacula, fuscinulas ac tridentes, uncinos et batilla. Cuncta vasa altaris operient simul velamine janthinarum pellium, et inducent vectes.",
+        "VulgHetzenauer (1906)": "ponentque cum eo omnia vasa, quibus in ministerio eius utuntur, id est, ignium receptacula, fuscinulas ac tridentes, uncinos et batilla. Cuncta vasa altaris operient simul velamine ianthinarum pellium, et inducent vectes.",
+        "VulgConte (2009)": "ponentque cum eo omnia vasa, quibus in ministerio eius utuntur, id est, ignium receptacula, fuscinulas ac tridentes, uncinos et batilla. Cuncta vasa altaris operient simul velamine ianthinarum pellium, et inducent vectes.",
+        "VulgSistina (1590)": "ponentque cum eo omnia vasa, quibus in ministerio eius utuntur, id est, ignium receptacula, fuscinulas ac tridentes, uncinos et batilla. Cuncta vasa altaris operient simul velamine ianthinarum pellium, et inducent vectes."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -303,10 +512,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Cumque involverint Aaron et filii ejus sanctuarium et omnia vasa ejus in commotione castrorum, tunc intrabunt filii Caath ut portent involuta: et non tangent vasa sanctuarii, ne moriantur. Ista sunt onera filiorum Caath in tabernaculo fœderis:",
-        "Clem-Saints": "Cumque involverint Aaron et filii ejus sanctuarium et omnia vasa ejus in commotione castrorum, tunc intrabunt filii Caath ut portent involuta: et non tangent vasa sanctuarii, ne moriantur. Ista sunt onera filiorum Caath in tabernaculo fœderis:"
+        "Clem-Saints": "Cumque involverint Aaron et filii ejus sanctuarium et omnia vasa ejus in commotione castrorum, tunc intrabunt filii Caath ut portent involuta: et non tangent vasa sanctuarii, ne moriantur. Ista sunt onera filiorum Caath in tabernaculo fœderis:",
+        "VulgHetzenauer (1906)": "Cumque involverint Aaron et filii eius Sanctuarium et omnia vasa eius in commotione castrorum, tunc intrabunt filii Caath ut portent involuta: et non tangent vasa Sanctuarii, ne moriantur. Ista sunt onera filiorum Caath in tabernaculo fœderis:",
+        "VulgConte (2009)": "Cumque involverint Aaron et filii eius Sanctuarium et omnia vasa eius in commotione castrorum, tunc intrabunt filii Caath ut portent involuta: et non tangent vasa Sanctuarii, ne moriantur. Ista sunt onera filiorum Caath in tabernaculo fœderis:",
+        "VulgSistina (1590)": "Cumque involverint Aaron et filii eius Sanctuarium et omnia vasa eius in commotione castrorum, tunc intrabunt filii Caath ut portent involuta: et non tangent vasa Sanctuarii, ne moriantur. Ista sunt onera filiorum Caath in tabernaculo foederis:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -322,10 +539,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "super quos erit Eleazar filius Aaron sacerdotis, ad cujus curam pertinet oleum ad concinnandas lucernas, et compositionis incensum, et sacrificium, quod semper offertur, et oleum unctionis, et quidquid ad cultum tabernaculi pertinet, omniumque vasorum, quæ in sanctuario sunt.",
-        "Clem-Saints": "super quos erit Eleazar filius Aaron sacerdotis, ad cujus curam pertinet oleum ad concinnandas lucernas, et compositionis incensum, et sacrificium, quod semper offertur, et oleum unctionis, et quidquid ad cultum tabernaculi pertinet, omniumque vasorum, quæ in sanctuario sunt."
+        "Clem-Saints": "super quos erit Eleazar filius Aaron sacerdotis, ad cujus curam pertinet oleum ad concinnandas lucernas, et compositionis incensum, et sacrificium, quod semper offertur, et oleum unctionis, et quidquid ad cultum tabernaculi pertinet, omniumque vasorum, quæ in sanctuario sunt.",
+        "VulgHetzenauer (1906)": "super quos erit Eleazar filius Aaron sacerdotis, ad cuius curam pertinet oleum ad concinnandas lucernas, et compositionis incensum, et sacrificium, quod semper offertur, et oleum unctionis, et quidquid ad cultum tabernaculi pertinet, omniumque vasorum, quæ in Sanctuario sunt.",
+        "VulgConte (2009)": "super quos erit Eleazar filius Aaron sacerdotis, ad cuius curam pertinet oleum ad concinnandas lucernas, et compositionis incensum, et sacrificium, quod semper offertur, et oleum unctionis, et quidquid ad cultum tabernaculi pertinet, omniumque vasorum, quæ in Sanctuario sunt.",
+        "VulgSistina (1590)": "super quos erit Eleazar filius Aaron sacerdotis, ad cuius curam pertinet oleum ad concinnandas lucernas, et compositionis incensum, et sacrificium, quod semper offertur, et oleum unctionis, et quidquid ad cultum tabernaculi pertinet, omniumque vasorum, quae in Sanctuario sunt."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -341,10 +566,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Locutusque est Dominus ad Moysen et Aaron, dicens:",
-        "Clem-Saints": "Locutusque est Dominus ad Moysen et Aaron, dicens:"
+        "Clem-Saints": "Locutusque est Dominus ad Moysen et Aaron, dicens:",
+        "VulgHetzenauer (1906)": "Locutusque est Dominus ad Moysen, et Aaron, dicens:",
+        "VulgConte (2009)": "Locutusque est Dominus ad Moysen et Aaron, dicens:",
+        "VulgSistina (1590)": "Locutusque est Dominus ad Moysen, et Aaron, dicens:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -360,10 +593,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Nolite perdere populum Caath de medio Levitarum:",
-        "Clem-Saints": "Nolite perdere populum Caath de medio Levitarum:"
+        "Clem-Saints": "Nolite perdere populum Caath de medio Levitarum:",
+        "VulgHetzenauer (1906)": "Nolite perdere populum Caath de medio Levitarum:",
+        "VulgConte (2009)": "Nolite perdere populum Caath de medio Levitarum:",
+        "VulgSistina (1590)": "Nolite perdere populum Caath de medio Levitarum:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -379,10 +620,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "sed hoc facite eis, ut vivant, et non moriantur, si tetigerint Sancta sanctorum. Aaron et filii ejus intrabunt, ipsique disponent opera singulorum, et divident quid portare quis debeat.",
-        "Clem-Saints": "sed hoc facite eis, ut vivant, et non moriantur, si tetigerint Sancta sanctorum. Aaron et filii ejus intrabunt, ipsique disponent opera singulorum, et divident quid portare quis debeat."
+        "Clem-Saints": "sed hoc facite eis, ut vivant, et non moriantur, si tetigerint Sancta sanctorum. Aaron et filii ejus intrabunt, ipsique disponent opera singulorum, et divident quid portare quis debeat.",
+        "VulgHetzenauer (1906)": "sed hoc facite eis, ut vivant, et non moriantur, si tetigerint Sancta sanctorum. Aaron et filii eius intrabunt, ipsique disponent opera singulorum, et divident quid portare quis debeat.",
+        "VulgConte (2009)": "sed hoc facite eis, ut vivant, et non moriantur, si tetigerint Sancta sanctorum. Aaron et filii eius intrabunt, ipsique disponent opera singulorum, et divident quid portare quis debeat.",
+        "VulgSistina (1590)": "sed hoc facite eis, ut vivant, et non moriantur, si tetigerint Sancta sanctorum. Aaron et filii eius intrabunt, ipsique disponent opera singulorum, et divident quid portare quis debeat."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -398,10 +647,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Alii nulla curiositate videant quæ sunt in sanctuario priusquam involvantur, alioquin morientur.",
-        "Clem-Saints": "Alii nulla curiositate videant quæ sunt in sanctuario priusquam involvantur, alioquin morientur."
+        "Clem-Saints": "Alii nulla curiositate videant quæ sunt in sanctuario priusquam involvantur, alioquin morientur.",
+        "VulgHetzenauer (1906)": "Alii nulla curiositate videant quæ sunt in Sanctuario priusquam involvantur, alioquin morientur.",
+        "VulgConte (2009)": "Alii nulla curiositate videant quæ sunt in Sanctuario priusquam involvantur, alioquin morientur.",
+        "VulgSistina (1590)": "Alii nulla curiositate videant quae sunt in Sanctuario priusquam involvantur, alioquin morientur."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -417,10 +674,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Locutusque est Dominus ad Moysen, dicens:",
-        "Clem-Saints": "Locutusque est Dominus ad Moysen, dicens:"
+        "Clem-Saints": "Locutusque est Dominus ad Moysen, dicens:",
+        "VulgHetzenauer (1906)": "Locutusque est Dominus ad Moysen, dicens:",
+        "VulgConte (2009)": "Locutusque est Dominus ad Moysen, dicens:",
+        "VulgSistina (1590)": "Locutusque est Dominus ad Moysen, dicens:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -436,10 +701,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Tolle summam etiam filiorum Gerson per domos ac familias et cognationes suas,",
-        "Clem-Saints": "Tolle summam etiam filiorum Gerson per domos ac familias et cognationes suas,"
+        "Clem-Saints": "Tolle summam etiam filiorum Gerson per domos ac familias et cognationes suas,",
+        "VulgHetzenauer (1906)": "Tolle summam etiam filiorum Gerson per domos ac familias et cognationes suas,",
+        "VulgConte (2009)": "Tolle summam etiam filiorum Gerson per domos ac familias et cognationes suas,",
+        "VulgSistina (1590)": "Tolle summam etiam filiorum Gerson per domos ac familias et cognationes suas,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -455,10 +728,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "a triginta annis et supra, usque ad annos quinquaginta. Numera omnes qui ingrediuntur et ministrant in tabernaculo fœderis.",
-        "Clem-Saints": "a triginta annis et supra, usque ad annos quinquaginta. Numera omnes qui ingrediuntur et ministrant in tabernaculo fœderis."
+        "Clem-Saints": "a triginta annis et supra, usque ad annos quinquaginta. Numera omnes qui ingrediuntur et ministrant in tabernaculo fœderis.",
+        "VulgHetzenauer (1906)": "a triginta annis et supra, usque ad annos quinquaginta. Numera omnes qui ingrediuntur et ministrant in tabernaculo fœderis.",
+        "VulgConte (2009)": "a triginta annis et supra, usque ad annos quinquaginta. Numera omnes qui ingrediuntur et ministrant in tabernaculo fœderis.",
+        "VulgSistina (1590)": "a triginta annis et supra, usque ad annos quinquaginta. Numera omnes qui ingrediuntur et ministrant in tabernaculo foederis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -474,10 +755,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hoc est officium familiæ Gersonitarum,",
-        "Clem-Saints": "Hoc est officium familiæ Gersonitarum,"
+        "Clem-Saints": "Hoc est officium familiæ Gersonitarum,",
+        "VulgHetzenauer (1906)": "Hoc est officium familiæ Gersonitarum,",
+        "VulgConte (2009)": "Hoc est officium familiæ Gersonitarum,",
+        "VulgSistina (1590)": "Hoc est officium familiae Gersonitarum,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -493,10 +782,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "ut portent cortinas tabernaculi et tectum fœderis, operimentum aliud, et super omnia velamen janthinum tentoriumque quod pendet in introitu tabernaculi fœderis,",
-        "Clem-Saints": "ut portent cortinas tabernaculi et tectum fœderis, operimentum aliud, et super omnia velamen janthinum tentoriumque quod pendet in introitu tabernaculi fœderis,"
+        "Clem-Saints": "ut portent cortinas tabernaculi et tectum fœderis, operimentum aliud, et super omnia velamen janthinum tentoriumque quod pendet in introitu tabernaculi fœderis,",
+        "VulgHetzenauer (1906)": "ut portent cortinas tabernaculi et tectum fœderis operimentum aliud, et super omnia velamen ianthinum tentoriumque quod pendet in introitu tabernaculi fœderis,",
+        "VulgConte (2009)": "ut portent cortinas tabernaculi et tectum fœderis operimentum aliud, et super omnia velamen ianthinum tentoriumque quod pendet in introitu tabernaculi fœderis,",
+        "VulgSistina (1590)": "ut portent cortinas tabernaculi et tectum foederis operimentum aliud, et super omnia velamen ianthinum tentoriumque quod pendet in introitu tabernaculi foederis,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -512,10 +809,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "cortinas atrii, et velum in introitu quod est ante tabernaculum. Omnia quæ ad altare pertinent, funiculos, et vasa ministerii,",
-        "Clem-Saints": "cortinas atrii, et velum in introitu quod est ante tabernaculum. Omnia quæ ad altare pertinent, funiculos, et vasa ministerii,"
+        "Clem-Saints": "cortinas atrii, et velum in introitu quod est ante tabernaculum. Omnia quæ ad altare pertinent, funiculos, et vasa ministerii,",
+        "VulgHetzenauer (1906)": "cortinas atrii, et velum in introitu quod est ante tabernaculum. Omnia quæ ad altare pertinent funiculos, et vasa ministerii,",
+        "VulgConte (2009)": "cortinas atrii, et velum in introitu quod est ante tabernaculum. Omnia quæ ad altare pertinent funiculos, et vasa ministerii,",
+        "VulgSistina (1590)": "cortinas atrii, et velum in introitu quod est ante tabernaculum. Omnia quae ad altare pertinent funiculos, et vasa ministerii,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -531,10 +836,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "jubente Aaron et filiis ejus, portabunt filii Gerson: et scient singuli cui debeant oneri mancipari.",
-        "Clem-Saints": "jubente Aaron et filiis ejus, portabunt filii Gerson: et scient singuli cui debeant oneri mancipari."
+        "Clem-Saints": "jubente Aaron et filiis ejus, portabunt filii Gerson: et scient singuli cui debeant oneri mancipari.",
+        "VulgHetzenauer (1906)": "iubente Aaron et filiis eius, portabunt filii Gerson: et scient singuli cui debeant oneri mancipari.",
+        "VulgConte (2009)": "iubente Aaron et filiis eius, portabunt filii Gerson: et scient singuli cui debeant oneri mancipari.",
+        "VulgSistina (1590)": "iubente Aaron et filiis eius, portabunt filii Gerson: et scient singuli cui debeant oneri mancipari."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -550,10 +863,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hic est cultus familiæ Gersonitarum in tabernaculo fœderis, eruntque sub manu Ithamar filii Aaron sacerdotis.",
-        "Clem-Saints": "Hic est cultus familiæ Gersonitarum in tabernaculo fœderis, eruntque sub manu Ithamar filii Aaron sacerdotis."
+        "Clem-Saints": "Hic est cultus familiæ Gersonitarum in tabernaculo fœderis, eruntque sub manu Ithamar filii Aaron sacerdotis.",
+        "VulgHetzenauer (1906)": "Hic est cultus familiæ Gersonitarum in tabernaculo fœderis, eruntque sub manu Ithamar filii Aaron sacerdotis.",
+        "VulgConte (2009)": "Hic est cultus familiæ Gersonitarum in tabernaculo fœderis, eruntque sub manu Ithamar filii Aaron sacerdotis.",
+        "VulgSistina (1590)": "Hic est cultus familiae Gersonitarum in tabernaculo foederis, eruntque sub manu Ithamar filii Aaron sacerdotis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -569,10 +890,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filios quoque Merari per familias et domos patrum suorum recensebis,",
-        "Clem-Saints": "Filios quoque Merari per familias et domos patrum suorum recensebis,"
+        "Clem-Saints": "Filios quoque Merari per familias et domos patrum suorum recensebis,",
+        "VulgHetzenauer (1906)": "Filios quoque Merari per familias et domos patrum suorum recensebis",
+        "VulgConte (2009)": "Filios quoque Merari per familias et domos patrum suorum recensebis",
+        "VulgSistina (1590)": "Filios quoque Merari per familias et domos patrum suorum recensebis"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -588,10 +917,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "a triginta annis et supra, usque ad annos quinquaginta, omnes qui ingrediuntur ad officium ministerii sui et cultum fœderis testimonii.",
-        "Clem-Saints": "a triginta annis et supra, usque ad annos quinquaginta, omnes qui ingrediuntur ad officium ministerii sui et cultum fœderis testimonii."
+        "Clem-Saints": "a triginta annis et supra, usque ad annos quinquaginta, omnes qui ingrediuntur ad officium ministerii sui et cultum fœderis testimonii.",
+        "VulgHetzenauer (1906)": "a triginta annis et supra, usque ad annos quinquaginta, omnes qui ingrediuntur ad officium ministerii sui et cultum fœderis testimonii.",
+        "VulgConte (2009)": "a triginta annis et supra, usque ad annos quinquaginta, omnes qui ingrediuntur ad officium ministerii sui et cultum fœderis testimonii.",
+        "VulgSistina (1590)": "a triginta annis et supra, usque ad annos quinquaginta, omnes qui ingrediuntur ad officium ministerii sui et cultum foederis testimonii."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -607,10 +944,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hæc sunt onera eorum: portabunt tabulas tabernaculi et vectes ejus, columnas ac bases earum,",
-        "Clem-Saints": "Hæc sunt onera eorum: portabunt tabulas tabernaculi et vectes ejus, columnas ac bases earum,"
+        "Clem-Saints": "Hæc sunt onera eorum: portabunt tabulas tabernaculi et vectes ejus, columnas ac bases earum,",
+        "VulgHetzenauer (1906)": "Hæc sunt onera eorum: Portabunt tabulas tabernaculi et vectes eius, columnas ac bases earum,",
+        "VulgConte (2009)": "Hæc sunt onera eorum: Portabunt tabulas tabernaculi et vectes eius, columnas ac bases earum,",
+        "VulgSistina (1590)": "Haec sunt onera eorum: Portabunt tabulas tabernaculi et vectes eius, columnas ac bases earum,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -626,10 +971,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "columnas quoque atrii per circuitum cum basibus et paxillis et funibus suis. Omnia vasa et supellectilem ad numerum accipient, sicque portabunt.",
-        "Clem-Saints": "columnas quoque atrii per circuitum cum basibus et paxillis et funibus suis. Omnia vasa et supellectilem ad numerum accipient, sicque portabunt."
+        "Clem-Saints": "columnas quoque atrii per circuitum cum basibus et paxillis et funibus suis. Omnia vasa et supellectilem ad numerum accipient, sicque portabunt.",
+        "VulgHetzenauer (1906)": "columnas quoque atrii per circuitum cum basibus et paxillis et funibus suis. Omnia vasa et supellectilem ad numerum accipient, sicque portabunt.",
+        "VulgConte (2009)": "columnas quoque atrii per circuitum cum basibus et paxillis et funibus suis. Omnia vasa et supellectilem ad numerum accipient, sicque portabunt.",
+        "VulgSistina (1590)": "columnas quoque atrii per circuitum cum basibus et paxillis et funibus suis. Omnia vasa et supellectilem ad numerum accipient, sicque portabunt."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -645,10 +998,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hoc est officium familiæ Meraritarum et ministerium in tabernaculo fœderis: eruntque sub manu Ithamar filii Aaron sacerdotis.",
-        "Clem-Saints": "Hoc est officium familiæ Meraritarum et ministerium in tabernaculo fœderis: eruntque sub manu Ithamar filii Aaron sacerdotis."
+        "Clem-Saints": "Hoc est officium familiæ Meraritarum et ministerium in tabernaculo fœderis: eruntque sub manu Ithamar filii Aaron sacerdotis.",
+        "VulgHetzenauer (1906)": "Hoc est officium familiæ Meraritarum et ministerium in tabernaculo fœderis: eruntque sub manu Ithamar filii Aaron sacerdotis.",
+        "VulgConte (2009)": "Hoc est officium familiæ Meraritarum et ministerium in tabernaculo fœderis: eruntque sub manu Ithamar filii Aaron sacerdotis.",
+        "VulgSistina (1590)": "Hoc est officium familiae Meraritarum et ministerium in tabernaculo foederis: eruntque sub manu Ithamar filii Aaron sacerdotis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -664,10 +1025,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Recensuerunt igitur Moyses et Aaron et principes synagogæ filios Caath per cognationes et domos patrum suorum,",
-        "Clem-Saints": "Recensuerunt igitur Moyses et Aaron et principes synagogæ filios Caath per cognationes et domos patrum suorum,"
+        "Clem-Saints": "Recensuerunt igitur Moyses et Aaron et principes synagogæ filios Caath per cognationes et domos patrum suorum,",
+        "VulgHetzenauer (1906)": "Recensuerunt igitur Moyses et Aaron et principes synagogæ filios Caath per cognationes et domos patrum suorum",
+        "VulgConte (2009)": "Recensuerunt igitur Moyses et Aaron et principes synagogæ filios Caath per cognationes et domos patrum suorum",
+        "VulgSistina (1590)": "Recensuerunt igitur Moyses et Aaron et principes synagogae filios Caath per cognationes et domos patrum suorum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -683,10 +1052,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "a triginta annis et supra, usque ad annum quinquagesimum, omnes qui ingrediuntur ad ministerium tabernaculi fœderis:",
-        "Clem-Saints": "a triginta annis et supra, usque ad annum quinquagesimum, omnes qui ingrediuntur ad ministerium tabernaculi fœderis:"
+        "Clem-Saints": "a triginta annis et supra, usque ad annum quinquagesimum, omnes qui ingrediuntur ad ministerium tabernaculi fœderis:",
+        "VulgHetzenauer (1906)": "a triginta annis et supra, usque ad annum quinquagesimum, omnes qui ingrediuntur ad ministerium tabernaculi fœderis:",
+        "VulgConte (2009)": "a triginta annis et supra, usque ad annum quinquagesimum, omnes qui ingrediuntur ad ministerium tabernaculi fœderis:",
+        "VulgSistina (1590)": "a triginta annis et supra, usque ad annum quinquagesimum, omnes qui ingrediuntur ad ministerium tabernaculi foederis:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -702,10 +1079,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et inventi sunt duo millia septingenti quinquaginta.",
-        "Clem-Saints": "et inventi sunt duo millia septingenti quinquaginta."
+        "Clem-Saints": "et inventi sunt duo millia septingenti quinquaginta.",
+        "VulgHetzenauer (1906)": "et inventi sunt duo millia septingenti quinquaginta.",
+        "VulgConte (2009)": "et inventi sunt duo millia septingenti quinquaginta.",
+        "VulgSistina (1590)": "et inventi sunt duo millia septingenti quinquaginta."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -721,10 +1106,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hic est numerus populi Caath qui intrant tabernaculum fœderis: hos numeravit Moyses et Aaron juxta sermonem Domini per manum Moysi.",
-        "Clem-Saints": "Hic est numerus populi Caath qui intrant tabernaculum fœderis: hos numeravit Moyses et Aaron juxta sermonem Domini per manum Moysi."
+        "Clem-Saints": "Hic est numerus populi Caath qui intrant tabernaculum fœderis: hos numeravit Moyses et Aaron juxta sermonem Domini per manum Moysi.",
+        "VulgHetzenauer (1906)": "Hic est numerus populi Caath qui intrant tabernaculum fœderis: hos numeravit Moyses et Aaron iuxta sermonem Domini per manum Moysi.",
+        "VulgConte (2009)": "Hic est numerus populi Caath qui intrant tabernaculum fœderis: hos numeravit Moyses et Aaron iuxta sermonem Domini per manum Moysi.",
+        "VulgSistina (1590)": "Hic est numerus populi Caath qui intrant tabernaculum foederis: hos numeravit Moyses et Aaron iuxta sermonem Domini per manum Moysi."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -740,10 +1133,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Numerati sunt et filii Gerson per cognationes et domos patrum suorum,",
-        "Clem-Saints": "Numerati sunt et filii Gerson per cognationes et domos patrum suorum,"
+        "Clem-Saints": "Numerati sunt et filii Gerson per cognationes et domos patrum suorum,",
+        "VulgHetzenauer (1906)": "Numerati sunt et filii Gerson per cognationes et domos patrum suorum,",
+        "VulgConte (2009)": "Numerati sunt et filii Gerson per cognationes et domos patrum suorum,",
+        "VulgSistina (1590)": "Numerati sunt et filii Gerson per cognationes et domos patrum suorum,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -759,10 +1160,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "a triginta annos et supra, usque ad quinquagesimum annum, omnes qui ingrediuntur ut ministrent in tabernaculo fœderis:",
-        "Clem-Saints": "a triginta annos et supra, usque ad quinquagesimum annum, omnes qui ingrediuntur ut ministrent in tabernaculo fœderis:"
+        "Clem-Saints": "a triginta annos et supra, usque ad quinquagesimum annum, omnes qui ingrediuntur ut ministrent in tabernaculo fœderis:",
+        "VulgHetzenauer (1906)": "a triginta annos et supra, usque ad quinquagesimum annum, omnes qui ingrediuntur ut ministrent in tabernaculo fœderis:",
+        "VulgConte (2009)": "a triginta annos et supra, usque ad quinquagesimum annum, omnes qui ingrediuntur ut ministrent in tabernaculo fœderis:",
+        "VulgSistina (1590)": "a triginta annos et supra, usque ad quinquagesimum annum, omnes qui ingrediuntur ut ministrent in tabernaculo foederis:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -778,10 +1187,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et inventi sunt duo millia sexcenti triginta.",
-        "Clem-Saints": "et inventi sunt duo millia sexcenti triginta."
+        "Clem-Saints": "et inventi sunt duo millia sexcenti triginta.",
+        "VulgHetzenauer (1906)": "et inventi sunt duo millia sexcenti triginta.",
+        "VulgConte (2009)": "et inventi sunt duo millia sexcenti triginta.",
+        "VulgSistina (1590)": "et inventi sunt duo millia sexcenti triginta."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -797,10 +1214,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hic est populus Gersonitarum, quos numeraverunt Moyses et Aaron juxta verbum Domini.",
-        "Clem-Saints": "Hic est populus Gersonitarum, quos numeraverunt Moyses et Aaron juxta verbum Domini."
+        "Clem-Saints": "Hic est populus Gersonitarum, quos numeraverunt Moyses et Aaron juxta verbum Domini.",
+        "VulgHetzenauer (1906)": "Hic est populus Gersonitarum, quos numeraverunt Moyses et Aaron iuxta verbum Domini.",
+        "VulgConte (2009)": "Hic est populus Gersonitarum, quos numeraverunt Moyses et Aaron iuxta verbum Domini.",
+        "VulgSistina (1590)": "Hic est populus Gersonitarum, quos numeraverunt Moyses et Aaron iuxta verbum Domini."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -816,10 +1241,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Numerati sunt et filii Merari per cognationes et domos patrum suorum,",
-        "Clem-Saints": "Numerati sunt et filii Merari per cognationes et domos patrum suorum,"
+        "Clem-Saints": "Numerati sunt et filii Merari per cognationes et domos patrum suorum,",
+        "VulgHetzenauer (1906)": "Numerati sunt et filii Merari per cognationes et domos patrum suorum",
+        "VulgConte (2009)": "Numerati sunt et filii Merari per cognationes et domos patrum suorum,",
+        "VulgSistina (1590)": "Numerati sunt et filii Merari per cognationes et domos patrum suorum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -835,10 +1268,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "a triginta annis et supra, usque ad annum quinquagesimum, omnes qui ingrediuntur ad explendos ritus tabernaculi fœderis:",
-        "Clem-Saints": "a triginta annis et supra, usque ad annum quinquagesimum, omnes qui ingrediuntur ad explendos ritus tabernaculi fœderis:"
+        "Clem-Saints": "a triginta annis et supra, usque ad annum quinquagesimum, omnes qui ingrediuntur ad explendos ritus tabernaculi fœderis:",
+        "VulgHetzenauer (1906)": "a triginta annis et supra, usque ad annum quinquagesimum, omnes qui ingrediuntur ad explendos ritus tabernaculi fœderis:",
+        "VulgConte (2009)": "a triginta annis et supra, usque ad annum quinquagesimum, omnes qui ingrediuntur ad explendos ritus tabernaculi fœderis:",
+        "VulgSistina (1590)": "a triginta annis et supra, usque ad annum quinquagesimum, omnes qui ingrediuntur ad explendos ritus tabernaculi foederis:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -854,10 +1295,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et inventi sunt tria millia ducenti.",
-        "Clem-Saints": "et inventi sunt tria millia ducenti."
+        "Clem-Saints": "et inventi sunt tria millia ducenti.",
+        "VulgHetzenauer (1906)": "et inventi sunt tria millia ducenti.",
+        "VulgConte (2009)": "et inventi sunt tria millia ducenti.",
+        "VulgSistina (1590)": "et inventi sunt tria millia ducenti."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -873,10 +1322,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hic est numerus filiorum Merari, quos recensuerunt Moyses et Aaron juxta imperium Domini per manum Moysi.",
-        "Clem-Saints": "Hic est numerus filiorum Merari, quos recensuerunt Moyses et Aaron juxta imperium Domini per manum Moysi."
+        "Clem-Saints": "Hic est numerus filiorum Merari, quos recensuerunt Moyses et Aaron juxta imperium Domini per manum Moysi.",
+        "VulgHetzenauer (1906)": "hic est numerus filiorum Merari, quos recensuerunt Moyses et Aaron iuxta imperium Domini per manum Moysi.",
+        "VulgConte (2009)": "Hic est numerus filiorum Merari, quos recensuerunt Moyses et Aaron iuxta imperium Domini per manum Moysi.",
+        "VulgSistina (1590)": "hic est numerus filiorum Merari, quos recensuerunt Moyses et Aaron iuxta imperium Domini per manum Moysi."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -892,11 +1349,48 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Omnes qui recensiti sunt de Levitis, et quos recenseri fecit ad nomen Moyses et Aaron, et principes Israël per cognationes et domos patrum suorum,",
-        "Clem-Saints": "Omnes qui recensiti sunt de Levitis, et quos recenseri fecit ad nomen Moyses et Aaron, et principes Israël per cognationes et domos patrum suorum,"
+        "Clem-Saints": "Omnes qui recensiti sunt de Levitis, et quos recenseri fecit ad nomen Moyses et Aaron, et principes Israël per cognationes et domos patrum suorum,",
+        "VulgHetzenauer (1906)": "Omnes qui recensiti sunt de Levitis, et quos recenseri fecit ad nomen Moyses et Aaron, et principes Israel per cognationes et domos patrum suorum",
+        "VulgConte (2009)": "Omnes qui recensiti sunt de Levitis, et quos recenseri fecit ad nomen Moyses et Aaron, et principes Israel per cognationes et domos patrum suorum,",
+        "VulgSistina (1590)": "Omnes qui recensiti sunt de Levitis, et quos fecit ad nomen Moyses et Aaron, et principes Israel per cognationes et domos patrum suorum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "recenseri",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 8,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "recenseri",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -911,10 +1405,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "a triginta annis et supra, usque ad annum quinquagesimum, ingredientes ad ministerium tabernaculi, et onera portanda,",
-        "Clem-Saints": "a triginta annis et supra, usque ad annum quinquagesimum, ingredientes ad ministerium tabernaculi, et onera portanda,"
+        "Clem-Saints": "a triginta annis et supra, usque ad annum quinquagesimum, ingredientes ad ministerium tabernaculi, et onera portanda,",
+        "VulgHetzenauer (1906)": "a triginta annis et supra, usque ad annum quinquagesimum, ingredientes ad ministerium tabernaculi, et onera portanda,",
+        "VulgConte (2009)": "a triginta annis et supra, usque ad annum quinquagesimum, ingredientes ad ministerium tabernaculi, et onera portanda,",
+        "VulgSistina (1590)": "a triginta annis et supra, usque ad annum quinquagesimum, ingredientes ad ministerium tabernaculi, et onera portanda,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -930,10 +1432,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "fuerunt simul octo millia quingenti octoginta.",
-        "Clem-Saints": "fuerunt simul octo millia quingenti octoginta."
+        "Clem-Saints": "fuerunt simul octo millia quingenti octoginta.",
+        "VulgHetzenauer (1906)": "fuerunt simul octo millia quingenti octoginta.",
+        "VulgConte (2009)": "fuerunt simul octo millia quingenti octoginta.",
+        "VulgSistina (1590)": "fuerunt simul octo millia quingenti octoginta."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -949,10 +1459,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Juxta verbum Domini recensuit eos Moyses, unumquemque juxta officium et onera sua, sicut præceperat ei Dominus.",
-        "Clem-Saints": "Juxta verbum Domini recensuit eos Moyses, unumquemque juxta officium et onera sua, sicut præceperat ei Dominus."
+        "Clem-Saints": "Juxta verbum Domini recensuit eos Moyses, unumquemque juxta officium et onera sua, sicut præceperat ei Dominus.",
+        "VulgHetzenauer (1906)": "Iuxta verbum Domini recensuit eos Moyses, unumquemque iuxta officium et onera sua, sicut præceperat ei Dominus.",
+        "VulgConte (2009)": "Iuxta verbum Domini recensuit eos Moyses, unumquemque iuxta officium et onera sua, sicut præceperat ei Dominus.",
+        "VulgSistina (1590)": "Iuxta verbum Domini recensuit eos Moyses, unumquemque iuxta officium et onera sua, sicut praeceperat ei Dominus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",

@@ -7,7 +7,7 @@
   "usfm_code": "PSA",
   "chapter": 114,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:10:55Z",
+  "updated_at": "2026-11-18T03:17:23Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -28,6 +28,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 78804,
@@ -37,10 +60,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Alleluja. Dilexi, quoniam exaudiet Dominus vocem orationis meæ.",
-        "Clem-Saints": "Alleluja . Dilexi, quoniam exaudiet Dominus vocem orationis meæ."
+        "Clem-Saints": "Alleluja . Dilexi, quoniam exaudiet Dominus vocem orationis meæ.",
+        "VulgHetzenauer (1906)": "Alleluia. Dilexi, quoniam exaudiet Dominus vocem orationis meæ.",
+        "VulgConte (2009)": "Alleluia. Dilexi, quoniam exaudiet Dominus vocem orationis meæ.",
+        "VulgSistina (1590)": "Alleluia. Dilexi, quoniam exaudiet Dominus vocem orationis meae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -68,10 +99,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Quia inclinavit aurem suam mihi, et in diebus meis invocabo.",
-        "Clem-Saints": "Quia inclinavit aurem suam mihi, et in diebus meis invocabo."
+        "Clem-Saints": "Quia inclinavit aurem suam mihi, et in diebus meis invocabo.",
+        "VulgHetzenauer (1906)": "Quia inclinavit aurem suam mihi: et in diebus meis invocabo.",
+        "VulgConte (2009)": "Quia inclinavit aurem suam mihi: et in diebus meis invocabo.",
+        "VulgSistina (1590)": "Quia inclinavit aurem suam mihi: et in diebus meis invocabo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -87,10 +126,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Circumdederunt me dolores mortis; et pericula inferni invenerunt me. Tribulationem et dolorem inveni,",
-        "Clem-Saints": "Circumdederunt me dolores mortis; et pericula inferni invenerunt me. Tribulationem et dolorem inveni,"
+        "Clem-Saints": "Circumdederunt me dolores mortis; et pericula inferni invenerunt me. Tribulationem et dolorem inveni,",
+        "VulgHetzenauer (1906)": "Circumdederunt me dolores mortis: et pericula inferni invenerunt me. Tribulationem et dolorem inveni:",
+        "VulgConte (2009)": "Circumdederunt me dolores mortis: et pericula inferni invenerunt me. Tribulationem et dolorem inveni:",
+        "VulgSistina (1590)": "Circumdederunt me dolores mortis: et pericula inferni invenerunt me. Tribulationem et dolorem inveni:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -106,10 +153,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et nomen Domini invocavi: o Domine, libera animam meam.",
-        "Clem-Saints": "et nomen Domini invocavi: o Domine, libera animam meam."
+        "Clem-Saints": "et nomen Domini invocavi: o Domine, libera animam meam.",
+        "VulgHetzenauer (1906)": "et nomen Domini invocavi. O Domine libera animam meam:",
+        "VulgConte (2009)": "et nomen Domini invocavi. O Domine libera animam meam:",
+        "VulgSistina (1590)": "et nomen Domini invocavi. O Domine libera animam meam:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -125,10 +180,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Misericors Dominus et justus, et Deus noster miseretur.",
-        "Clem-Saints": "Misericors Dominus et justus, et Deus noster miseretur."
+        "Clem-Saints": "Misericors Dominus et justus, et Deus noster miseretur.",
+        "VulgHetzenauer (1906)": "misericors Dominus, et iustus, et Deus noster miseretur.",
+        "VulgConte (2009)": "misericors Dominus, et iustus: et Deus noster miseretur.",
+        "VulgSistina (1590)": "misericors Dominus, et iustus, et Deus noster miseretur."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -144,10 +207,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Custodiens parvulos Dominus; humiliatus sum, et liberavit me.",
-        "Clem-Saints": "Custodiens parvulos Dominus; humiliatus sum, et liberavit me."
+        "Clem-Saints": "Custodiens parvulos Dominus; humiliatus sum, et liberavit me.",
+        "VulgHetzenauer (1906)": "Custodiens parvulos Dominus: humiliatus sum, et liberavit me.",
+        "VulgConte (2009)": "Custodiens parvulos Dominus: humiliatus sum, et liberavit me.",
+        "VulgSistina (1590)": "Custodiens parvulos Dominus: humiliatus sum, et liberavit me."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -163,10 +234,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Convertere, anima mea, in requiem tuam, quia Dominus benefecit tibi:",
-        "Clem-Saints": "Convertere, anima mea, in requiem tuam, quia Dominus benefecit tibi:"
+        "Clem-Saints": "Convertere, anima mea, in requiem tuam, quia Dominus benefecit tibi:",
+        "VulgHetzenauer (1906)": "Convertere anima mea in requiem tuam: quia Dominus benefecit tibi.",
+        "VulgConte (2009)": "Convertere anima mea in requiem tuam: quia Dominus benefecit tibi.",
+        "VulgSistina (1590)": "Convertere anima mea in requiem tuam: quia Dominus benefecit tibi."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -182,12 +261,36 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "quia eripuit animam meam de morte, oculos meos a lacrimis, pedes meos a lapsu.",
-        "Clem-Saints": "quia eripuit animam meam de morte, oculos meos a lacrimis, pedes meos a lapsu."
+        "Clem-Saints": "quia eripuit animam meam de morte, oculos meos a lacrimis, pedes meos a lapsu.",
+        "VulgHetzenauer (1906)": "Quia eripuit animam meam de morte: oculos meos a lacrymis, pedes meos a lapsu.",
+        "VulgConte (2009)": "Quia eripuit animam meam de morte: oculos meos a lacrymis, pedes meos a lapsu.",
+        "VulgSistina (1590)": "Quia eripuit animam meam de morte: oculos meos a lacrymis, pedes meos a lapsu."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "lacrimis, / lacrymis,",
+            "lacrimis, / lacrymis,",
+            "lacrimis, / lacrymis,"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -201,10 +304,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Placebo Domino in regione vivorum.",
-        "Clem-Saints": "Placebo Domino in regione vivorum."
+        "Clem-Saints": "Placebo Domino in regione vivorum.",
+        "VulgHetzenauer (1906)": "Placebo Domino in regione vivorum.",
+        "VulgConte (2009)": "Placebo Domino in regione vivorum.",
+        "VulgSistina (1590)": "Placebo Domino in regione vivorum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",

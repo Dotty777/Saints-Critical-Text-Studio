@@ -7,7 +7,7 @@
   "usfm_code": "PSA",
   "chapter": 96,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:10:54Z",
+  "updated_at": "2026-11-18T03:17:22Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -28,6 +28,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 78433,
@@ -37,12 +60,93 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Huic David, quando terra ejus restituta est. Dominus regnavit: exsultet terra; lætentur insulæ multæ.",
-        "Clem-Saints": "Huic David, quando terra ejus restituta est. Dominus regnavit: exsultet terra; lætentur insulæ multæ."
+        "Clem-Saints": "Huic David, quando terra ejus restituta est. Dominus regnavit: exsultet terra; lætentur insulæ multæ.",
+        "VulgHetzenauer (1906)": "Huic David, Quando terra eius restituta est. Dominus regnavit, exultet terra: lætentur insulæ multæ.",
+        "VulgConte (2009)": "Huic David, Quando terra eius restituta est. Dominus regnavit, exultet terra: lætentur insulæ multæ.",
+        "VulgSistina (1590)": "Psalmus David, Quando terra eius restituta est ei. Dominus regnavit, exultet terra: laetentur insulae multae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
-      "disregarded": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Huic",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "Psalmus",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 0,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "huic",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "ei.",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 7,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "exsultet / exultet",
+            "exsultet / exultet",
+            "exsultet / exultet"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -56,10 +160,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Nubes et caligo in circuitu ejus; justitia et judicium correctio sedis ejus.",
-        "Clem-Saints": "Nubes et caligo in circuitu ejus; justitia et judicium correctio sedis ejus."
+        "Clem-Saints": "Nubes et caligo in circuitu ejus; justitia et judicium correctio sedis ejus.",
+        "VulgHetzenauer (1906)": "Nubes, et caligo in circuitu eius: iustitia, et iudicium correctio sedis eius.",
+        "VulgConte (2009)": "Nubes, et caligo in circuitu eius: iustitia, et iudicium correctio sedis eius.",
+        "VulgSistina (1590)": "Nubes, et caligo in circuitu eius: iustitia, et iudicium correctio sedis eius."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -75,10 +187,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Ignis ante ipsum præcedet, et inflammabit in circuitu inimicos ejus.",
-        "Clem-Saints": "Ignis ante ipsum præcedet, et inflammabit in circuitu inimicos ejus."
+        "Clem-Saints": "Ignis ante ipsum præcedet, et inflammabit in circuitu inimicos ejus.",
+        "VulgHetzenauer (1906)": "Ignis ante ipsum præcedet, et inflammabit in circuitu inimicos eius.",
+        "VulgConte (2009)": "Ignis ante ipsum præcedet, et inflammabit in circuitu inimicos eius.",
+        "VulgSistina (1590)": "Ignis ante ipsum praecedet, et inflammabit in circuitu inimicos eius."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -94,11 +214,48 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Illuxerunt fulgura ejus orbi terræ; vidit, et commota est terra.",
-        "Clem-Saints": "Illuxerunt fulgura ejus orbi terræ; vidit, et commota est terra."
+        "Clem-Saints": "Illuxerunt fulgura ejus orbi terræ; vidit, et commota est terra.",
+        "VulgHetzenauer (1906)": "Illuxerunt fulgura eius orbi terræ: vidit, et commota est terra.",
+        "VulgConte (2009)": "Illuxerunt fulgura eius orbi terræ: vidit, et commota est terra.",
+        "VulgSistina (1590)": "Alluxerunt fulgura eius orbi terrae: vidit, et commota est terra."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Illuxerunt",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "Alluxerunt",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 0,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "illuxerunt",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -113,10 +270,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Montes sicut cera fluxerunt a facie Domini; a facie Domini omnis terra.",
-        "Clem-Saints": "Montes sicut cera fluxerunt a facie Domini; a facie Domini omnis terra."
+        "Clem-Saints": "Montes sicut cera fluxerunt a facie Domini; a facie Domini omnis terra.",
+        "VulgHetzenauer (1906)": "Montes, sicut cera fluxerunt a facie Domini: a facie Domini omnis terra.",
+        "VulgConte (2009)": "Montes, sicut cera fluxerunt a facie Domini: a facie Domini omnis terra.",
+        "VulgSistina (1590)": "Montes, sicut cera fluxerunt a facie Domini: a facie Domini omnis terra."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -132,12 +297,36 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Annuntiaverunt cæli justitiam ejus, et viderunt omnes populi gloriam ejus.",
-        "Clem-Saints": "Annuntiaverunt cæli justitiam ejus, et viderunt omnes populi gloriam ejus."
+        "Clem-Saints": "Annuntiaverunt cæli justitiam ejus, et viderunt omnes populi gloriam ejus.",
+        "VulgHetzenauer (1906)": "Annunciaverunt cæli iustitiam eius: et viderunt omnes populi gloriam eius.",
+        "VulgConte (2009)": "Annunciaverunt cæli iustitiam eius: et viderunt omnes populi gloriam eius.",
+        "VulgSistina (1590)": "Annunciaverunt caeli iustitiam eius: et viderunt omnes populi gloriam eius."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Annuntiaverunt / Annunciaverunt",
+            "Annuntiaverunt / Annunciaverunt",
+            "Annuntiaverunt / Annunciaverunt"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -151,10 +340,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Confundantur omnes qui adorant sculptilia, et qui gloriantur in simulacris suis. Adorate eum omnes angeli ejus.",
-        "Clem-Saints": "Confundantur omnes qui adorant sculptilia, et qui gloriantur in simulacris suis. Adorate eum omnes angeli ejus."
+        "Clem-Saints": "Confundantur omnes qui adorant sculptilia, et qui gloriantur in simulacris suis. Adorate eum omnes angeli ejus.",
+        "VulgHetzenauer (1906)": "Confundantur omnes, qui adorant sculptilia: et qui gloriantur in simulacris suis. Adorate eum omnes angeli eius:",
+        "VulgConte (2009)": "Confundantur omnes, qui adorant sculptilia: et qui gloriantur in simulacris suis. Adorate eum omnes angeli eius:",
+        "VulgSistina (1590)": "Confundantur omnes, qui adorant sculptilia: et qui gloriantur in simulacris suis. Adorate eum omnes angeli eius:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -170,12 +367,65 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Audivit, et lætata est Sion, et exsultaverunt filiæ Judæ propter judicia tua, Domine.",
-        "Clem-Saints": "Audivit, et lætata est Sion, et exsultaverunt filiæ Judæ propter judicia tua, Domine."
+        "Clem-Saints": "Audivit, et lætata est Sion, et exsultaverunt filiæ Judæ propter judicia tua, Domine.",
+        "VulgHetzenauer (1906)": "audivit, et lætata est Sion. Et exultaverunt filiæ Iudæ, propter iudicia tua Domine:",
+        "VulgConte (2009)": "audivit, et lætata est Sion. Et exultaverunt filiæ Iudæ, propter iudicia tua Domine:",
+        "VulgSistina (1590)": "audivit, et laetata est Sion. Et exultaverunt filiae Iuda, propter iudicia tua Domine:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
-      "disregarded": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Judæ",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "Iuda,",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 8,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "iudae",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "exsultaverunt / exultaverunt",
+            "exsultaverunt / exultaverunt",
+            "exsultaverunt / exultaverunt"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -189,10 +439,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Quoniam tu Dominus altissimus super omnem terram; nimis exaltatus es super omnes deos.",
-        "Clem-Saints": "Quoniam tu Dominus altissimus super omnem terram; nimis exaltatus es super omnes deos."
+        "Clem-Saints": "Quoniam tu Dominus altissimus super omnem terram; nimis exaltatus es super omnes deos.",
+        "VulgHetzenauer (1906)": "Quoniam tu Dominus altissimus super omnem terram: nimis exaltatus es super omnes deos.",
+        "VulgConte (2009)": "Quoniam tu Dominus altissimus super omnem terram: nimis exaltatus es super omnes deos.",
+        "VulgSistina (1590)": "Quoniam tu Dominus altissimus super omnem terram: nimis exaltatus es super omnes deos."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -208,10 +466,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Qui diligitis Dominum, odite malum: custodit Dominus animas sanctorum suorum; de manu peccatoris liberabit eos.",
-        "Clem-Saints": "Qui diligitis Dominum, odite malum: custodit Dominus animas sanctorum suorum; de manu peccatoris liberabit eos."
+        "Clem-Saints": "Qui diligitis Dominum, odite malum: custodit Dominus animas sanctorum suorum; de manu peccatoris liberabit eos.",
+        "VulgHetzenauer (1906)": "Qui diligitis Dominum, odite malum: custodit Dominus animas sanctorum suorum, de manu peccatoris liberabit eos.",
+        "VulgConte (2009)": "Qui diligitis Dominum, odite malum: custodit Dominus animas sanctorum suorum, de manu peccatoris liberabit eos.",
+        "VulgSistina (1590)": "Qui diligitis Dominum, odite malum: custodit Dominus animas sanctorum suorum, de manu peccatoris liberabit eos."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -227,10 +493,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Lux orta est justo, et rectis corde lætitia.",
-        "Clem-Saints": "Lux orta est justo, et rectis corde lætitia."
+        "Clem-Saints": "Lux orta est justo, et rectis corde lætitia.",
+        "VulgHetzenauer (1906)": "Lux orta est iusto, et rectis corde lætitia.",
+        "VulgConte (2009)": "Lux orta est iusto, et rectis corde lætitia.",
+        "VulgSistina (1590)": "Lux orta est iusto, et rectis corde laetitia."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -246,10 +520,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Lætamini, justi, in Domino, et confitemini memoriæ sanctificationis ejus.",
-        "Clem-Saints": "Lætamini, justi, in Domino, et confitemini memoriæ sanctificationis ejus."
+        "Clem-Saints": "Lætamini, justi, in Domino, et confitemini memoriæ sanctificationis ejus.",
+        "VulgHetzenauer (1906)": "Lætamini iusti in Domino: et confitemini memoriæ sanctificationis eius.",
+        "VulgConte (2009)": "Lætamini iusti in Domino: et confitemini memoriæ sanctificationis eius.",
+        "VulgSistina (1590)": "Laetamini iusti in Domino: et confitemini memoriae sanctificationis eius."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",

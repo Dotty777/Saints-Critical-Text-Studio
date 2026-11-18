@@ -73,6 +73,7 @@ def export_chapter_files(
     anchor_siglum: str = "",
     base_siglum: str = "",
     versification_notes: List[str] | None = None,
+    apparatus_witnesses: List[Dict[str, Any]] | None = None,
 ) -> Tuple[Path, Path, Path]:
     """Write Markdown, JSON, and TSV files for a chapter into its canonical 7-division folder."""
     ensure_repository_scaffold()
@@ -111,6 +112,21 @@ def export_chapter_files(
         lines.append(
             f"| **{w['siglum']}** | {w['title']} | Tier {w['tier']} | `{w['weight']:.2f}` | {w['license']} | {w['text_type']} |"
         )
+
+    if apparatus_witnesses:
+        lines.extend(
+            [
+                "",
+                "### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)",
+                "Collated against the adopted text and listed in the apparatus wherever they differ in substance; "
+                "they do not vote on the text.",
+                "",
+                "| Siglum | Witness Title | Tier | License | Text-Type |",
+                "| :--- | :--- | :---: | :--- | :--- |",
+            ]
+        )
+        for w in apparatus_witnesses:
+            lines.append(f"| **{w['siglum']}** | {w['title']} | Tier {w['tier']} | {w['license']} | {w['text_type']} |")
 
     if quarantined_witnesses:
         lines.extend(
@@ -224,6 +240,11 @@ def export_chapter_files(
                 "license": w["license"],
             }
             for w in admitted_witnesses
+        ],
+        "apparatus_witnesses": [
+            {"siglum": w["siglum"], "title": w["title"], "tier": w["tier"], "license": w["license"],
+             "role": "apparatus only (recorded, not voting)"}
+            for w in (apparatus_witnesses or [])
         ],
         "verses": verse_rows,
     }

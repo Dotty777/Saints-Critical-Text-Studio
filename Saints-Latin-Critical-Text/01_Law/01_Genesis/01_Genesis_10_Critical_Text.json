@@ -7,7 +7,7 @@
   "usfm_code": "GEN",
   "chapter": 10,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:09:57Z",
+  "updated_at": "2026-11-18T03:16:03Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -35,6 +35,29 @@
       "license": "CC BY-SA 4.0 (Digital Latin Library transcription)"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 61725,
@@ -45,10 +68,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Hæ sunt generationes filiorum Noë, Sem, Cham et Japheth: natique sunt eis filii post diluvium.",
         "Clem-Saints": "Hæ sunt generationes filiorum Noë, Sem, Cham et Japheth: natique sunt eis filii post diluvium.",
-        "Amiatinus (A)": "Hae generationes filiorum noe sem ham iafeth natique sunt eis filii post diluuium"
+        "Amiatinus (A)": "Hae generationes filiorum noe sem ham iafeth natique sunt eis filii post diluuium",
+        "VulgHetzenauer (1906)": "Hæ sunt generationes filiorum Noe, Sem, Cham, et Iapheth: natique sunt eis filii post diluvium.",
+        "VulgConte (2009)": "Hæ sunt generationes filiorum Noe, Sem, Cham, et Iapheth: natique sunt eis filii post diluvium.",
+        "VulgSistina (1590)": "Hae sunt generationes filiorum Noe, Sem, Cham, et Iapheth: natique sunt eis filii post diluvium."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 1,
@@ -62,7 +93,10 @@
               "adopt_text": "sunt",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -106,7 +140,10 @@
               "adopt_text": "Cham et Japheth",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -208,10 +245,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Filii Japheth: Gomer, et Magog, et Madai, et Javan, et Thubal, et Mosoch, et Thiras.",
         "Clem-Saints": "Filii Japheth: Gomer, et Magog, et Madai, et Javan, et Thubal, et Mosoch, et Thiras.",
-        "Amiatinus (A)": "filii iafeth gomer magog et madai iauan et thubal et mosoch et thiras"
+        "Amiatinus (A)": "filii iafeth gomer magog et madai iauan et thubal et mosoch et thiras",
+        "VulgHetzenauer (1906)": "Filii Iapheth: Gomer, et Magog, et Madai, et Iavan, et Thubal, et Mosoch, et Thiras.",
+        "VulgConte (2009)": "Filii Iapheth: Gomer, et Magog, et Madai, et Iavan, et Thubal, et Mosoch, et Thiras.",
+        "VulgSistina (1590)": "Filii Iapheth: Gomer, et Magog, et Madai, et Iavan, et Thubal, et Mosoch, et Thiras."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 3,
@@ -225,7 +270,10 @@
               "adopt_text": "et",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -269,7 +317,10 @@
               "adopt_text": "et",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -426,10 +477,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Porro filii Gomer: Ascenez et Riphath et Thogorma.",
         "Clem-Saints": "Porro filii Gomer: Ascenez et Riphath et Thogorma.",
-        "Amiatinus (A)": "porro filii gomer […] et rifath et thogorma"
+        "Amiatinus (A)": "porro filii gomer […] et rifath et thogorma",
+        "VulgHetzenauer (1906)": "Porro filii Gomer: Ascenez et Riphath et Thogorma.",
+        "VulgConte (2009)": "Porro filii Gomer: Ascenez et Riphath et Thogorma.",
+        "VulgSistina (1590)": "Porro filii Gomer: Ascenez et Riphath et Thogorma."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -491,10 +550,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Filii autem Javan: Elisa et Tharsis, Cetthim et Dodanim.",
         "Clem-Saints": "Filii autem Javan: Elisa et Tharsis, Cetthim et Dodanim.",
-        "Amiatinus (A)": "filii autem iaban elisa et tharsis cetthim et dodanim"
+        "Amiatinus (A)": "filii autem iaban elisa et tharsis cetthim et dodanim",
+        "VulgHetzenauer (1906)": "Filii autem Iavan: Elisa et Tharsis, Cetthim et Dodanim.",
+        "VulgConte (2009)": "Filii autem Iavan: Elisa et Tharsis, Cetthim et Dodanim.",
+        "VulgSistina (1590)": "Filii autem Iavan: Elisa et Tharsis, Cetthim et Dodanim."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -578,10 +645,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Ab his divisæ sunt insulæ gentium in regionibus suis, unusquisque secundum linguam suam et familias suas in nationibus suis.",
         "Clem-Saints": "Ab his divisæ sunt insulæ gentium in regionibus suis, unusquisque secundum linguam suam et familias suas in nationibus suis.",
-        "Amiatinus (A)": "ab his diuisae sunt insulae gentium in regionibus suis unusquisque secundum linguam et familias in nationibus suis"
+        "Amiatinus (A)": "ab his diuisae sunt insulae gentium in regionibus suis unusquisque secundum linguam et familias in nationibus suis",
+        "VulgHetzenauer (1906)": "Ab his divisæ sunt insulæ gentium in regionibus suis, unusquisque secundum linguam suam et familias suas in nationibus suis.",
+        "VulgConte (2009)": "Ab his divisæ sunt insulæ Gentium in regionibus suis, unusquisque secundum linguam suam et familias suas in nationibus suis.",
+        "VulgSistina (1590)": "Ab his divisae sunt insulae gentium in regionibus suis, unusquisque secundum linguam suam et familias suas in nationibus suis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 12,
@@ -595,7 +670,10 @@
               "adopt_text": "suam",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -639,7 +717,10 @@
               "adopt_text": "suas",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -752,10 +833,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Filii autem Cham: Chus, et Mesraim, et Phuth, et Chanaan.",
         "Clem-Saints": "Filii autem Cham: Chus, et Mesraim, et Phuth, et Chanaan.",
-        "Amiatinus (A)": "filii autem cham chus et mesraim et fut et chanaan"
+        "Amiatinus (A)": "filii autem cham chus et mesraim et fut et chanaan",
+        "VulgHetzenauer (1906)": "Filii autem Cham: Chus, et Mesraim, et Phuth, et Chanaan.",
+        "VulgConte (2009)": "Filii autem Cham: Chus, et Mesraim, et Phuth, et Chanaan.",
+        "VulgSistina (1590)": "Filii autem Cham: Chus, et Mesraim, et Phuth, et Chanaan."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -839,11 +928,48 @@
       "witness_readings": {
         "Clem1598-USFX": "Filii Chus: Saba, et Hevila, et Sabatha, et Regma, et Sabatacha. Filii Regma: Saba et Dadan.",
         "Clem-Saints": "Filii Chus: Saba, et Hevila, et Sabatha, et Regma, et Sabatacha. Filii Regma: Saba et Dadan.",
-        "Amiatinus (A)": "filii chus saba et hebila et sabatha et recma et […] filii recma saba et dadan"
+        "Amiatinus (A)": "filii chus saba et hebila et sabatha et recma et […] filii recma saba et dadan",
+        "VulgHetzenauer (1906)": "Filii Chus: Saba, et Hevila, et Sabatha, et Regma, et Sabatacha. Filii Regma: Saba, et Dadan.",
+        "VulgConte (2009)": "Filii Chus: Saba, et Hevila, et Sabatha, et Regma, et Sabatacha. Filii Regma: Saba, et Dadan.",
+        "VulgSistina (1590)": "Filii autem Chus: Saba, et Hevila, et Sabatha, et Regma, et Sabatacha. Filii Regma: Saba, et Dadan."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "autem",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 1,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.28,
+          "credited_witnesses": []
+        },
         {
           "slot_index": 8,
           "lemma": "Recma",
@@ -856,7 +982,10 @@
               "adopt_text": "Regma",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -900,7 +1029,10 @@
               "adopt_text": "Regma",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1046,10 +1178,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Porro Chus genuit Nemrod: ipse cœpit esse potens in terra,",
         "Clem-Saints": "Porro Chus genuit Nemrod: ipse cœpit esse potens in terra,",
-        "Amiatinus (A)": "porro chus genuit nemrod ipse coepit esse potens in terra"
+        "Amiatinus (A)": "porro chus genuit nemrod ipse coepit esse potens in terra",
+        "VulgHetzenauer (1906)": "Porro Chus genuit Nemrod: ipse cœpit esse potens in terra,",
+        "VulgConte (2009)": "Porro Chus genuit Nemrod: ipse cœpit esse potens in terra,",
+        "VulgSistina (1590)": "Porro Chus genuit Nemrod: ipse coepit esse potens in terra,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1122,10 +1262,18 @@
       "witness_readings": {
         "Clem1598-USFX": "et erat robustus venator coram Domino. Ob hoc exivit proverbium: Quasi Nemrod robustus venator coram Domino.",
         "Clem-Saints": "et erat robustus venator coram Domino. Ob hoc exivit proverbium: Quasi Nemrod robustus venator coram Domino.",
-        "Amiatinus (A)": "et erat robustus uenator coram domino ab hoc exiuit prouerbium quasi nemrod robustus uenator coram domino"
+        "Amiatinus (A)": "et erat robustus uenator coram domino ab hoc exiuit prouerbium quasi nemrod robustus uenator coram domino",
+        "VulgHetzenauer (1906)": "et erat robustus venator coram Domino. Ob hoc exivit proverbium: Quasi Nemrod robustus venator coram Domino.",
+        "VulgConte (2009)": "et erat robustus venator coram Domino. Ob hoc exivit proverbium: Quasi Nemrod robustus venator coram Domino.",
+        "VulgSistina (1590)": "et erat robustus venator coram Domino. Ob hoc exivit proverbium: Quasi Nemrod robustus venator coram Domino."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -1139,7 +1287,10 @@
               "adopt_text": "Ob",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1285,10 +1436,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Fuit autem principium regni ejus Babylon, et Arach et Achad, et Chalanne, in terra Sennaar.",
         "Clem-Saints": "Fuit autem principium regni ejus Babylon, et Arach et Achad, et Chalanne, in terra Sennaar.",
-        "Amiatinus (A)": "fuit autem principium regni eius babylon et arach et […] et chalannae in terra sennaar"
+        "Amiatinus (A)": "fuit autem principium regni eius babylon et arach et […] et chalannae in terra sennaar",
+        "VulgHetzenauer (1906)": "Fuit autem principium regni eius Babylon, et Arach, et Achad, et Chalanne, in terra Sennaar.",
+        "VulgConte (2009)": "Fuit autem principium regni eius Babylon, et Arach, et Achad, et Chalanne, in terra Sennaar.",
+        "VulgSistina (1590)": "Fuit autem principium regni eius Babylon, et Arach, et Achad, et Chalanne, in terra Sennaar."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1372,10 +1531,18 @@
       "witness_readings": {
         "Clem1598-USFX": "De terra illa egressus est Assur, et ædificavit Niniven, et plateas civitatis, et Chale.",
         "Clem-Saints": "De terra illa egressus est Assur, et ædificavit Niniven, et plateas civitatis, et Chale.",
-        "Amiatinus (A)": "de terra illa egressus est assur et aedificauit nineuen et plateas ciuitatis et […]"
+        "Amiatinus (A)": "de terra illa egressus est assur et aedificauit nineuen et plateas ciuitatis et […]",
+        "VulgHetzenauer (1906)": "De terra illa egressus est Assur, et ædificavit Niniven, et plateas civitatis, et Chale.",
+        "VulgConte (2009)": "De terra illa egressus est Assur, et ædificavit Niniven, et plateas civitatis, et Chale.",
+        "VulgSistina (1590)": "De terra illa egressus est Assur, et aedificavit Niniven, et plateas civitatis, et Chale."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 8,
@@ -1389,7 +1556,10 @@
               "adopt_text": "Niniven",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1491,10 +1661,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Resen quoque inter Niniven et Chale: hæc est civitas magna.",
         "Clem-Saints": "Resen quoque inter Niniven et Chale: hæc est civitas magna.",
-        "Amiatinus (A)": "resen quoque inter nineuen et […] haec est ciuitas magna"
+        "Amiatinus (A)": "resen quoque inter nineuen et […] haec est ciuitas magna",
+        "VulgHetzenauer (1906)": "Resen quoque inter Niniven et Chale: hæc est civitas magna.",
+        "VulgConte (2009)": "Resen quoque inter Niniven et Chale: hæc est civitas magna.",
+        "VulgSistina (1590)": "Resen quoque inter Niniven et Chale: haec est civitas magna."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 3,
@@ -1508,7 +1686,10 @@
               "adopt_text": "Niniven",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1610,10 +1791,18 @@
       "witness_readings": {
         "Clem1598-USFX": "At vero Mesraim genuit Ludim, et Anamim et Laabim, Nephthuim,",
         "Clem-Saints": "At vero Mesraim genuit Ludim, et Anamim et Laabim, Nephthuim,",
-        "Amiatinus (A)": "at uero mesraim genuit ludim et anamim et laabim nepthuim"
+        "Amiatinus (A)": "at uero mesraim genuit ludim et anamim et laabim nepthuim",
+        "VulgHetzenauer (1906)": "At vero Mesraim genuit Ludim, et Anamim, et Laabim, Nephthuim,",
+        "VulgConte (2009)": "At vero Mesraim genuit Ludim, et Anamim, et Laabim, Nephthuim,",
+        "VulgSistina (1590)": "At vero Mesraim genuit Ludim, et Anamim, et Laabim, et Nephthuim,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 9,
@@ -1627,12 +1816,21 @@
               "adopt_text": "Nephthuim",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)"
               ],
               "weight_sum": 0.88
+            },
+            {
+              "reading": "et Nephthuim,",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Lexical, morphological, or word-order variant] Adopted 'Nepthuim' [Amiatinus (A)] (weight 0.97, confidence 53%) over Nephthuim (Clem1598-USFX, Clem-Saints).",
+          "note": "[Lexical, morphological, or word-order variant] Adopted 'Nepthuim' [Amiatinus (A)] (weight 0.97, confidence 53%) over Nephthuim (Clem1598-USFX, Clem-Saints). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
           "word_index": 9,
           "word_count": 1,
           "kind": "word",
@@ -1751,10 +1949,18 @@
       "witness_readings": {
         "Clem1598-USFX": "et Phetrusim, et Chasluim: de quibus egressi sunt Philisthiim et Caphtorim.",
         "Clem-Saints": "et Phetrusim, et Chasluim: de quibus egressi sunt Philisthiim et Caphtorim.",
-        "Amiatinus (A)": "et fetrusim et chesluim de quibus egressi sunt philisthim et capthurim"
+        "Amiatinus (A)": "et fetrusim et chesluim de quibus egressi sunt philisthim et capthurim",
+        "VulgHetzenauer (1906)": "et Phetrusim, et Chasluim: de quibus egressi sunt Philisthiim et Caphtorim.",
+        "VulgConte (2009)": "et Phetrusim, et Chasluim: de quibus egressi sunt Philisthiim et Caphtorim.",
+        "VulgSistina (1590)": "et Phetrusim, et Chasluim: de quibus egressi sunt Philisthiim et Caphtorim."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 3,
@@ -1768,7 +1974,10 @@
               "adopt_text": "Chasluim",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1812,7 +2021,10 @@
               "adopt_text": "Caphtorim",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -1892,10 +2104,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Chanaan autem genuit Sidonem primogenitum suum. Hethæum,",
         "Clem-Saints": "Chanaan autem genuit Sidonem primogenitum suum. Hethæum,",
-        "Amiatinus (A)": "chanaan autem genuit sydonem primogenitum suum ettheum"
+        "Amiatinus (A)": "chanaan autem genuit sydonem primogenitum suum ettheum",
+        "VulgHetzenauer (1906)": "Chanaan autem genuit Sidonem primogenitum suum, Hethæum,",
+        "VulgConte (2009)": "Chanaan autem genuit Sidonem primogenitum suum, Hethæum,",
+        "VulgSistina (1590)": "Chanaan autem genuit Sidonem primogenitum suum, Hethaeum,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -1957,11 +2177,49 @@
       "witness_readings": {
         "Clem1598-USFX": "et Jebusæum, et Amorrhæum, Gergesæum,",
         "Clem-Saints": "et Jebusæum, et Amorrhæum, Gergesæum,",
-        "Amiatinus (A)": "et iebuseum et amorreum gergeseum"
+        "Amiatinus (A)": "et iebuseum et amorreum gergeseum",
+        "VulgHetzenauer (1906)": "et Iebusæum, et Amorrhæum, Gergesæum,",
+        "VulgConte (2009)": "et Iebusæum, et Amorrhæum, Gergesæum,",
+        "VulgSistina (1590)": "et Iebusaeum, et Amorrhaeum, et Gergesaeum,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "et",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 4,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 1,
@@ -2011,11 +2269,49 @@
       "witness_readings": {
         "Clem1598-USFX": "Hevæum, et Aracæum: Sinæum,",
         "Clem-Saints": "Hevæum, et Aracæum: Sinæum,",
-        "Amiatinus (A)": "euaeum et araceum sinaeum"
+        "Amiatinus (A)": "euaeum et araceum sinaeum",
+        "VulgHetzenauer (1906)": "Hevæum, et Aracæum: Sinæum,",
+        "VulgConte (2009)": "Hevæum, et Aracæum: Sinæum,",
+        "VulgSistina (1590)": "et Hevaeum, et Aracaeum: Sinaeum,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "et",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 0,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -2065,10 +2361,18 @@
       "witness_readings": {
         "Clem1598-USFX": "et Aradium, Samaræum, et Amathæum: et post hæc disseminati sunt populi Chananæorum.",
         "Clem-Saints": "et Aradium, Samaræum, et Amathæum: et post hæc disseminati sunt populi Chananæorum.",
-        "Amiatinus (A)": "et aradium samariten et amatheum et post haec disseminati sunt populi chananeorum"
+        "Amiatinus (A)": "et aradium samariten et amatheum et post haec disseminati sunt populi chananeorum",
+        "VulgHetzenauer (1906)": "et Aradium, Samaræum et Amathæum: et posthæc disseminati sunt populi Chananæorum.",
+        "VulgConte (2009)": "et Aradium, Samaræum et Amathæum: et post hæc disseminati sunt populi Chananæorum.",
+        "VulgSistina (1590)": "et Aradium, Samaraeum et Amathaeum: et per hos disseminati sunt populi Chananaeorum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 2,
@@ -2082,7 +2386,10 @@
               "adopt_text": "Samaræum",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2111,6 +2418,35 @@
             }
           ],
           "lemma_key": "samariten",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "post hæc",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "per hos",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 6,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "post haec",
           "confidence": 0.529,
           "credited_witnesses": []
         }
@@ -2159,6 +2495,17 @@
             "Amiatinus (A)"
           ],
           "reason": "Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "post hæc / posthæc"
+          ],
+          "witnesses": [
+            "VulgHetzenauer (1906)"
+          ],
+          "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'Samariten' [Amiatinus (A)] (weight 0.97, confidence 53%) over Samaræum (Clem1598-USFX, Clem-Saints). Also normalised 4 orthographic/surface variation(s).",
@@ -2184,11 +2531,48 @@
       "witness_readings": {
         "Clem1598-USFX": "Factique sunt termini Chanaan venientibus a Sidone Geraram usque Gazam, donec ingrediaris Sodomam et Gomorrham, et Adamam, et Seboim usque Lesa.",
         "Clem-Saints": "Factique sunt termini Chanaan venientibus a Sidone Geraram usque Gazam, donec ingrediaris Sodomam et Gomorrham, et Adamam, et Seboim usque Lesa.",
-        "Amiatinus (A)": "factique sunt termini chanaan uenientibus a sidone geraram usque gazam donec ingrediaris sodomam et gomorram et adama et seboim usque lesa"
+        "Amiatinus (A)": "factique sunt termini chanaan uenientibus a sidone geraram usque gazam donec ingrediaris sodomam et gomorram et adama et seboim usque lesa",
+        "VulgHetzenauer (1906)": "Factique sunt termini Chanaan venientibus a Sidone Geraram usque Gazam, donec ingrediaris Sodomam et Gomorrham, et Adamam, et Seboim usque Lesa.",
+        "VulgConte (2009)": "Factique sunt termini Chanaan venientibus a Sidone Geraram usque Gazam, donec ingrediaris Sodomam et Gomorrham, et Adamam, et Seboim usque Lesa.",
+        "VulgSistina (1590)": "Factique sunt termini Chanaan venientibus a Sidone Geraram usque ad Gazam, donec ingrediaris Sodomam et Gomorrham, et Adamam, et Seboim usque Lasa."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "ad",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 9,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
         {
           "slot_index": 16,
           "lemma": "Adama",
@@ -2201,7 +2585,10 @@
               "adopt_text": "Adamam",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2230,6 +2617,35 @@
             }
           ],
           "lemma_key": "adama",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Lesa.",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "Lasa.",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 20,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "lesa",
           "confidence": 0.529,
           "credited_witnesses": []
         }
@@ -2369,10 +2785,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Hi sunt filii Cham in cognationibus, et linguis, et generationibus, terrisque et gentibus suis.",
         "Clem-Saints": "Hi sunt filii Cham in cognationibus, et linguis, et generationibus, terrisque et gentibus suis.",
-        "Amiatinus (A)": "hii filii cham in cognationibus et linguis et generationibus terrisque et gentibus suis"
+        "Amiatinus (A)": "hii filii cham in cognationibus et linguis et generationibus terrisque et gentibus suis",
+        "VulgHetzenauer (1906)": "Hi sunt filii Cham in cognationibus, et linguis, et generationibus, terrisque et gentibus suis.",
+        "VulgConte (2009)": "Hi sunt filii Cham in cognationibus, et linguis, et generationibus, terrisque et gentibus suis.",
+        "VulgSistina (1590)": "Hi sunt filii Cham in cognationibus, et linguis, et generationibus, terrisque et gentibus suis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 1,
@@ -2386,7 +2810,10 @@
               "adopt_text": "sunt",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2510,10 +2937,18 @@
       "witness_readings": {
         "Clem1598-USFX": "De Sem quoque nati sunt, patre omnium filiorum Heber, fratre Japheth majore.",
         "Clem-Saints": "De Sem quoque nati sunt, patre omnium filiorum Heber, fratre Japheth majore.",
-        "Amiatinus (A)": "de sem quoque nati sunt patre omnium filiorum eber fratre iafeth maiore"
+        "Amiatinus (A)": "de sem quoque nati sunt patre omnium filiorum eber fratre iafeth maiore",
+        "VulgHetzenauer (1906)": "De Sem quoque nati sunt, patre omnium filiorum Heber, fratre Iapheth maiore.",
+        "VulgConte (2009)": "De Sem quoque nati sunt, patre omnium filiorum Heber, fratre Iapheth maiore.",
+        "VulgSistina (1590)": "De Sem quoque nati sunt, patre omnium filiorum Heber, fratre Iapheth maiore."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2597,10 +3032,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Filii Sem: Ælam, et Assur, et Arphaxad, et Lud, et Aram.",
         "Clem-Saints": "Filii Sem: Ælam, et Assur, et Arphaxad, et Lud, et Aram.",
-        "Amiatinus (A)": "filii sem aelam et assur et arfaxad et lud et aram"
+        "Amiatinus (A)": "filii sem aelam et assur et arfaxad et lud et aram",
+        "VulgHetzenauer (1906)": "Filii Sem: Ælam et Assur, et Arphaxad, et Lud, et Aram.",
+        "VulgConte (2009)": "Filii Sem: Ælam et Assur, et Arphaxad, et Lud, et Aram.",
+        "VulgSistina (1590)": "Filii Sem: Aelam et Assur, et Arphaxad, et Lud, et Aram."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2695,10 +3138,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Filii Aram: Us, et Hul, et Gether, et Mes.",
         "Clem-Saints": "Filii Aram: Us, et Hul, et Gether, et Mes.",
-        "Amiatinus (A)": "filii aram us et hul et gether et mes"
+        "Amiatinus (A)": "filii aram us et hul et gether et mes",
+        "VulgHetzenauer (1906)": "Filii Aram: Us, et Hul, et Gether, et Mes.",
+        "VulgConte (2009)": "Filii Aram: Us, et Hul, et Gether, et Mes.",
+        "VulgSistina (1590)": "Filii Aram: Us, et Hul, et Gether, et Mes."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -2782,10 +3233,18 @@
       "witness_readings": {
         "Clem1598-USFX": "At vero Arphaxad genuit Sale, de quo ortus est Heber.",
         "Clem-Saints": "At vero Arphaxad genuit Sale, de quo ortus est Heber.",
-        "Amiatinus (A)": "at uero arfaxad genuit sala de quo ortus est eber"
+        "Amiatinus (A)": "at uero arfaxad genuit sala de quo ortus est eber",
+        "VulgHetzenauer (1906)": "At vero Arphaxad genuit Sale, de quo ortus est Heber.",
+        "VulgConte (2009)": "At vero Arphaxad genuit Sale, de quo ortus est Heber.",
+        "VulgSistina (1590)": "At vero Arphaxad genuit Sale, de quo ortus est Heber."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 4,
@@ -2799,7 +3258,10 @@
               "adopt_text": "Sale",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -2901,10 +3363,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Natique sunt Heber filii duo: nomen uni Phaleg, eo quod in diebus ejus divisa sit terra: et nomen fratris ejus Jectan.",
         "Clem-Saints": "Natique sunt Heber filii duo: nomen uni Phaleg, eo quod in diebus ejus divisa sit terra: et nomen fratris ejus Jectan.",
-        "Amiatinus (A)": "natique sunt eber filii duo nomen unius faleg eo quod in diebus eius diuisa sit terra et nomen fratris eius iectan"
+        "Amiatinus (A)": "natique sunt eber filii duo nomen unius faleg eo quod in diebus eius diuisa sit terra et nomen fratris eius iectan",
+        "VulgHetzenauer (1906)": "Natique sunt Heber filii duo: nomen uni Phaleg, eo quod in diebus eius divisa sit terra: et nomen fratris eius Iectan.",
+        "VulgConte (2009)": "Natique sunt Heber filii duo: nomen uni Phaleg, eo quod in diebus eius divisa sit terra: et nomen fratris eius Iectan.",
+        "VulgSistina (1590)": "Natique sunt Heber filii duo: nomen uni Phaleg, eo quod in diebus eius divisa sit terra: et nomen fratris eius Iectan."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 6,
@@ -2918,7 +3388,10 @@
               "adopt_text": "uni",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -3075,10 +3548,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Qui Jectan genuit Elmodad, et Saleph, et Asarmoth, Jare,",
         "Clem-Saints": "Qui Jectan genuit Elmodad, et Saleph, et Asarmoth, Jare,",
-        "Amiatinus (A)": "qui iectan genuit helmodad et saleph et asarmoth iare"
+        "Amiatinus (A)": "qui iectan genuit helmodad et saleph et asarmoth iare",
+        "VulgHetzenauer (1906)": "Qui Iectan genuit Elmodad, et Saleph, et Asarmoth, Iare,",
+        "VulgConte (2009)": "Qui Iectan genuit Elmodad, et Saleph, et Asarmoth, Iare,",
+        "VulgSistina (1590)": "Qui Iectan genuit Elmodad, et Saleph, et Asarmoth, Iare,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3162,10 +3643,18 @@
       "witness_readings": {
         "Clem1598-USFX": "et Aduram, et Uzal, et Decla,",
         "Clem-Saints": "et Aduram, et Uzal, et Decla,",
-        "Amiatinus (A)": "et aduram et uzal decla"
+        "Amiatinus (A)": "et aduram et uzal decla",
+        "VulgHetzenauer (1906)": "et Aduram, et Uzal, et Decla,",
+        "VulgConte (2009)": "et Aduram, et Uzal, et Decla,",
+        "VulgSistina (1590)": "et Aduram, et Uzal, et Decla,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [
         {
           "slot_index": 4,
@@ -3179,7 +3668,10 @@
               "adopt_text": "et",
               "witnesses": [
                 "Clem1598-USFX",
-                "Clem-Saints"
+                "Clem-Saints",
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
               ],
               "weight_sum": 0.88
             }
@@ -3270,10 +3762,18 @@
       "witness_readings": {
         "Clem1598-USFX": "et Ebal, et Abimaël, Saba,",
         "Clem-Saints": "et Ebal, et Abimaël, Saba,",
-        "Amiatinus (A)": "et ebal et abimahel saba"
+        "Amiatinus (A)": "et ebal et abimahel saba",
+        "VulgHetzenauer (1906)": "et Ebal, et Abimael, Saba,",
+        "VulgConte (2009)": "et Ebal, et Abimael, Saba,",
+        "VulgSistina (1590)": "et Ebal, et Abimael, Saba,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3324,10 +3824,18 @@
       "witness_readings": {
         "Clem1598-USFX": "et Ophir, et Hevila, et Jobab: omnes isti, filii Jectan.",
         "Clem-Saints": "et Ophir, et Hevila, et Jobab: omnes isti, filii Jectan.",
-        "Amiatinus (A)": "et ophir et euila et iobab omnes istii filii iectan"
+        "Amiatinus (A)": "et ophir et euila et iobab omnes istii filii iectan",
+        "VulgHetzenauer (1906)": "et Ophir, et Hevila, et Iobab. omnes isti, filii Iectan.",
+        "VulgConte (2009)": "et Ophir, et Hevila, et Iobab. Omnes isti, filii Iectan.",
+        "VulgSistina (1590)": "et Ophir, et Hevila, et Iobab. omnes isti, filii Iectan."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3400,10 +3908,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Et facta est habitatio eorum de Messa pergentibus usque Sephar montem orientalem.",
         "Clem-Saints": "Et facta est habitatio eorum de Messa pergentibus usque Sephar montem orientalem.",
-        "Amiatinus (A)": "et facta est habitatio eorum de messa pergentibus usque sephar montem orientalem"
+        "Amiatinus (A)": "et facta est habitatio eorum de messa pergentibus usque sephar montem orientalem",
+        "VulgHetzenauer (1906)": "Et facta est habitatio eorum de Messa pergentibus usque Sephar montem orientalem.",
+        "VulgConte (2009)": "Et facta est habitatio eorum de Messa pergentibus usque Sephar montem orientalem.",
+        "VulgSistina (1590)": "Et facta est habitatio eorum de Messa pergentibus usque Sephar montem orientalem."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -3465,11 +3981,49 @@
       "witness_readings": {
         "Clem1598-USFX": "Isti filii Sem secundum cognationes, et linguas, et regiones in gentibus suis.",
         "Clem-Saints": "Isti filii Sem secundum cognationes, et linguas, et regiones in gentibus suis.",
-        "Amiatinus (A)": "isti filii sem secundum cognationes et linguas et regiones in gentibus suis"
+        "Amiatinus (A)": "isti filii sem secundum cognationes et linguas et regiones in gentibus suis",
+        "VulgHetzenauer (1906)": "Isti filii Sem secundum cognationes et linguas, et regiones in gentibus suis.",
+        "VulgConte (2009)": "Isti filii Sem secundum cognationes et linguas, et regiones in gentibus suis.",
+        "VulgSistina (1590)": "Isti sunt filii Sem secundum cognationes et linguas, et regiones in gentibus suis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Amiatinus (A)",
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "sunt",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 1,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -3541,10 +4095,18 @@
       "witness_readings": {
         "Clem1598-USFX": "Hæ familiæ Noë juxta populos et nationes suas. Ab his divisæ sunt gentes in terra post diluvium.",
         "Clem-Saints": "Hæ familiæ Noë juxta populos et nationes suas. Ab his divisæ sunt gentes in terra post diluvium.",
-        "Amiatinus (A)": "hae familiae noe iuxta populos et nationes suas ab his diuisae sunt gentes in terra post diluuium"
+        "Amiatinus (A)": "hae familiae noe iuxta populos et nationes suas ab his diuisae sunt gentes in terra post diluuium",
+        "VulgHetzenauer (1906)": "Hæ familiæ Noe iuxta populos et nationes suas. Ab his divisæ sunt gentes in terra post diluvium.",
+        "VulgConte (2009)": "Hæ familiæ Noe iuxta populos et nationes suas. Ab his divisæ sunt gentes in terra post diluvium.",
+        "VulgSistina (1590)": "Hae familiae Noe iuxta populos et nationes suas. Ab his divisae sunt gentes in terra post diluvium."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {

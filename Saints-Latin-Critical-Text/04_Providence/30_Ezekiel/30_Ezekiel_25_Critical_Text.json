@@ -7,7 +7,7 @@
   "usfm_code": "EZK",
   "chapter": 25,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:11:24Z",
+  "updated_at": "2026-11-18T03:18:08Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -28,6 +28,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 85833,
@@ -37,10 +60,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et factus est sermo Domini ad me, dicens:",
-        "Clem-Saints": "Et factus est sermo Domini ad me, dicens:"
+        "Clem-Saints": "Et factus est sermo Domini ad me, dicens:",
+        "VulgHetzenauer (1906)": "Et factus est sermo Domini ad me, dicens:",
+        "VulgConte (2009)": "Et factus est sermo Domini ad me, dicens:",
+        "VulgSistina (1590)": "Et factus est sermo Domini ad me, dicens:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -56,10 +87,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Fili hominis, pone faciem tuam contra filios Ammon, et prophetabis de eis.",
-        "Clem-Saints": "Fili hominis, pone faciem tuam contra filios Ammon, et prophetabis de eis."
+        "Clem-Saints": "Fili hominis, pone faciem tuam contra filios Ammon, et prophetabis de eis.",
+        "VulgHetzenauer (1906)": "Fili hominis pone faciem tuam contra filios Ammon, et prophetabis de eis.",
+        "VulgConte (2009)": "Fili hominis pone faciem tuam contra filios Ammon, et prophetabis de eis.",
+        "VulgSistina (1590)": "Fili hominis pone faciem tuam contra filios Ammon, et prophetabis de eis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -75,10 +114,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et dices filiis Ammon: Audite verbum Domini Dei. Hæc dicit Dominus Deus: Pro eo quod dixisti: Euge, euge, super sanctuarium meum, quia pollutum est; et super terram Israël, quoniam desolata est; et super domum Juda, quoniam ducti sunt in captivitatem:",
-        "Clem-Saints": "Et dices filiis Ammon: Audite verbum Domini Dei. Hæc dicit Dominus Deus: Pro eo quod dixisti: Euge, euge, super sanctuarium meum, quia pollutum est; et super terram Israël, quoniam desolata est; et super domum Juda, quoniam ducti sunt in captivitatem:"
+        "Clem-Saints": "Et dices filiis Ammon: Audite verbum Domini Dei. Hæc dicit Dominus Deus: Pro eo quod dixisti: Euge, euge, super sanctuarium meum, quia pollutum est; et super terram Israël, quoniam desolata est; et super domum Juda, quoniam ducti sunt in captivitatem:",
+        "VulgHetzenauer (1906)": "Et dices filiis Ammon: Audite verbum Domini Dei: Hæc dicit Dominus Deus: Pro eo quod dixisti: Euge, euge super sanctuarium meum, quia pollutum est: et super terram Israel, quoniam desolata est: et super domum Iuda, quoniam ducti sunt in captivitatem:",
+        "VulgConte (2009)": "Et dices filiis Ammon: Audite verbum Domini Dei: Hæc dicit Dominus Deus: Pro eo quod dixisti: Euge, euge super sanctuarium meum, quia pollutum est: et super terram Israel, quoniam desolata est: et super domum Iuda, quoniam ducti sunt in captivitatem:",
+        "VulgSistina (1590)": "Et dices filiis Ammon: Audite verbum Domini Dei: Haec dicit Dominus Deus: Pro eo quod dixisti: Euge, euge super sanctuarium meum, quia pollutum est: et super terram Israel, quoniam desolata est: et super domum Iuda, quoniam ducti sunt in captivitatem:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -94,12 +141,36 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "idcirco ego tradam te filiis orientalibus in hæreditatem: et collocabunt caulas suas in te, et ponent in te tentoria sua: ipsi comedent fruges tuas, et ipsi bibent lac tuum.",
-        "Clem-Saints": "idcirco ego tradam te filiis orientalibus in hæreditatem: et collocabunt caulas suas in te, et ponent in te tentoria sua: ipsi comedent fruges tuas, et ipsi bibent lac tuum."
+        "Clem-Saints": "idcirco ego tradam te filiis orientalibus in hæreditatem: et collocabunt caulas suas in te, et ponent in te tentoria sua: ipsi comedent fruges tuas, et ipsi bibent lac tuum.",
+        "VulgHetzenauer (1906)": "Idcirco ego tradam te filiis orientalibus in hereditatem, et collocabunt caulas suas in te, et ponent in te tentoria sua: ipsi comedent fruges tuas: et ipsi bibent lac tuum.",
+        "VulgConte (2009)": "Idcirco ego tradam te filiis orientalibus in hereditatem, et collocabunt caulas suas in te, et ponent in te tentoria sua: ipsi comedent fruges tuas: et ipsi bibent lac tuum.",
+        "VulgSistina (1590)": "Idcirco ego tradam te filiis orientalibus in hereditatem, et collocabunt caulas suas in te, et ponent in te tentoria sua: ipsi comedent fruges tuas: et ipsi bibent lac tuum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "hæreditatem: / hereditatem,",
+            "hæreditatem: / hereditatem,",
+            "hæreditatem: / hereditatem,"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -113,10 +184,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Daboque Rabbath in habitaculum camelorum, et filios Ammon in cubile pecorum: et scietis quia ego Dominus.",
-        "Clem-Saints": "Daboque Rabbath in habitaculum camelorum, et filios Ammon in cubile pecorum: et scietis quia ego Dominus."
+        "Clem-Saints": "Daboque Rabbath in habitaculum camelorum, et filios Ammon in cubile pecorum: et scietis quia ego Dominus.",
+        "VulgHetzenauer (1906)": "Daboque Rabbath in habitaculum camelorum, et filios Ammon in cubile pecorum: et scietis quia ego Dominus.",
+        "VulgConte (2009)": "Daboque Rabbath in habitaculum camelorum, et filios Ammon in cubile pecorum: et scietis quia ego Dominus.",
+        "VulgSistina (1590)": "Daboque Rabbath in habitaculum camelorum, et filios Ammon in cubile pecorum: et scietis quia ego Dominus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -132,10 +211,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Quia hæc dicit Dominus Deus: Pro eo quod plausisti manu et percussisti pede, et gavisa es ex toto affectu super terram Israël,",
-        "Clem-Saints": "Quia hæc dicit Dominus Deus: Pro eo quod plausisti manu et percussisti pede, et gavisa es ex toto affectu super terram Israël,"
+        "Clem-Saints": "Quia hæc dicit Dominus Deus: Pro eo quod plausisti manu et percussisti pede, et gavisa es ex toto affectu super terram Israël,",
+        "VulgHetzenauer (1906)": "Quia hæc dicit Dominus Deus: Pro eo quod plausisti manu, et percussisti pede, et gavisa es ex toto affectu super terram Israel:",
+        "VulgConte (2009)": "Quia hæc dicit Dominus Deus: Pro eo quod plausisti manu, et percussisti pede, et gavisa es ex toto affectu super terram Israel:",
+        "VulgSistina (1590)": "Quia haec dicit Dominus Deus: Pro eo quod plausisti manu, et percussisti pede, et gavisa es ex toto affectu super terram Israel:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -151,10 +238,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "idcirco ecce ego extendam manum meam super te, et tradam te in direptionem gentium, et interficiam te de populis, et perdam de terris, et conteram: et scies quia ego Dominus.",
-        "Clem-Saints": "idcirco ecce ego extendam manum meam super te, et tradam te in direptionem gentium, et interficiam te de populis, et perdam de terris, et conteram: et scies quia ego Dominus."
+        "Clem-Saints": "idcirco ecce ego extendam manum meam super te, et tradam te in direptionem gentium, et interficiam te de populis, et perdam de terris, et conteram: et scies quia ego Dominus.",
+        "VulgHetzenauer (1906)": "idcirco ecce ego extendam manum meam super te, et tradam te in direptionem Gentium, et interficiam te de populis, et perdam de terris, et conteram: et scies quia ego Dominus.",
+        "VulgConte (2009)": "idcirco ecce ego extendam manum meam super te, et tradam te in direptionem Gentium, et interficiam te de populis, et perdam de terris, et conteram: et scies quia ego Dominus.",
+        "VulgSistina (1590)": "idcirco ecce ego extendam manum meam super te, et tradam te in direptionem Gentium, et interficiam te de populis, et perdam de terris, et conteram: et scies quia ego Dominus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -170,10 +265,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hæc dicit Dominus Deus: Pro eo quod dixerunt Moab et Seir: Ecce sicut omnes gentes, domus Juda:",
-        "Clem-Saints": "Hæc dicit Dominus Deus: Pro eo quod dixerunt Moab et Seir: Ecce sicut omnes gentes, domus Juda:"
+        "Clem-Saints": "Hæc dicit Dominus Deus: Pro eo quod dixerunt Moab et Seir: Ecce sicut omnes gentes, domus Juda:",
+        "VulgHetzenauer (1906)": "Hæc dicit Dominus Deus: Pro eo quod dixerunt Moab, et Seir: Ecce sicut omnes Gentes, domus Iuda:",
+        "VulgConte (2009)": "Hæc dicit Dominus Deus: Pro eo quod dixerunt Moab, et Seir: Ecce sicut omnes Gentes, domus Iuda:",
+        "VulgSistina (1590)": "Haec dicit Dominus Deus: Pro eo quod dixerunt Moab, et Seir: Ecce sicut omnes Gentes, domus Iuda:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -189,10 +292,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "idcirco ecce ego aperiam humerum Moab de civitatibus, de civitatibus, inquam, ejus, et de finibus ejus, inclytas terræ Bethiesimoth, et Beelmeon, et Cariathaim,",
-        "Clem-Saints": "idcirco ecce ego aperiam humerum Moab de civitatibus, de civitatibus, inquam, ejus, et de finibus ejus, inclytas terræ Bethiesimoth, et Beelmeon, et Cariathaim,"
+        "Clem-Saints": "idcirco ecce ego aperiam humerum Moab de civitatibus, de civitatibus, inquam, ejus, et de finibus ejus, inclytas terræ Bethiesimoth, et Beelmeon, et Cariathaim,",
+        "VulgHetzenauer (1906)": "idcirco ecce ego aperiam humerum Moab de civitatibus, de civitatibus, inquam, eius, et de finibus eius inclytas terræ Bethiesimoth, et Beelmeon, et Cariathaim,",
+        "VulgConte (2009)": "idcirco ecce ego aperiam humerum Moab de civitatibus, de civitatibus, inquam, eius, et de finibus eius inclytas terræ Bethiesimoth, et Beelmeon, et Cariathaim,",
+        "VulgSistina (1590)": "idcirco ecce ego aperiam humerum Moab de civitatibus, de civitatibus, inquam, eius, et de finibus eius inclytas terrae Bethiesimoth, et Beelmeon, et Cariathaim,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -208,12 +319,65 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "filiis orientis cum filiis Ammon, et dabo eam in hæreditatem, ut non sit ultra memoria filiorum Ammon in gentibus.",
-        "Clem-Saints": "filiis orientis cum filiis Ammon, et dabo eam in hæreditatem, ut non sit ultra memoria filiorum Ammon in gentibus."
+        "Clem-Saints": "filiis orientis cum filiis Ammon, et dabo eam in hæreditatem, ut non sit ultra memoria filiorum Ammon in gentibus.",
+        "VulgHetzenauer (1906)": "filiis Orientis cum filiis Ammon, et dabo eam in hereditatem: ut non sit ultra memoria filiorum Ammon in Gentibus.",
+        "VulgConte (2009)": "filiis Orientis cum filiis Ammon, et dabo eam in hereditatem: ut non sit ultra memoria filiorum Ammon in Gentibus.",
+        "VulgSistina (1590)": "filios Orientis cum filiis Ammon, et dabo eam in hereditatem: ut non sit ultra memoria filiorum Ammon in Gentibus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
-      "disregarded": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "filiis",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "filios",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 0,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "filiis",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "hæreditatem, / hereditatem:",
+            "hæreditatem, / hereditatem:",
+            "hæreditatem, / hereditatem:"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -227,10 +391,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et in Moab faciam judicia, et scient quia ego Dominus.",
-        "Clem-Saints": "Et in Moab faciam judicia, et scient quia ego Dominus."
+        "Clem-Saints": "Et in Moab faciam judicia, et scient quia ego Dominus.",
+        "VulgHetzenauer (1906)": "Et in Moab faciam iudicia: et scient quia ego Dominus.",
+        "VulgConte (2009)": "Et in Moab faciam iudicia: et scient quia ego Dominus.",
+        "VulgSistina (1590)": "Et in Moab faciam iudicia: et scient quia ego Dominus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -246,10 +418,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hæc dicit Dominus Deus: Pro eo quod fecit Idumæa ultionem ut se vindicaret de filiis Juda, peccavitque delinquens, et vindictam expetivit de eis:",
-        "Clem-Saints": "Hæc dicit Dominus Deus: Pro eo quod fecit Idumæa ultionem ut se vindicaret de filiis Juda, peccavitque delinquens, et vindictam expetivit de eis:"
+        "Clem-Saints": "Hæc dicit Dominus Deus: Pro eo quod fecit Idumæa ultionem ut se vindicaret de filiis Juda, peccavitque delinquens, et vindictam expetivit de eis:",
+        "VulgHetzenauer (1906)": "Hæc dicit Dominus Deus: Pro eo quod fecit Idumæa ultionem ut se vindicaret de filiis Iuda, peccavitque delinquens, et vindictam expetivit de eis;",
+        "VulgConte (2009)": "Hæc dicit Dominus Deus: Pro eo quod fecit Idumæa ultionem ut se vindicaret de filiis Iuda, peccavitque delinquens, et vindictam expetivit de eis;",
+        "VulgSistina (1590)": "Haec dicit Dominus Deus: Pro eo quod fecit Idumaea ultionem ut se vindicaret de filiis Iuda, peccavitque delinquens, et vindictam expetivit de eis;"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -265,10 +445,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "idcirco hæc dicit Dominus Deus: Extendam manum meam super Idumæam, et auferam de ea hominem et jumentum, et faciam eam desertam ab austro: et qui sunt in Dedan, gladio cadent.",
-        "Clem-Saints": "idcirco hæc dicit Dominus Deus: Extendam manum meam super Idumæam, et auferam de ea hominem et jumentum, et faciam eam desertam ab austro: et qui sunt in Dedan, gladio cadent."
+        "Clem-Saints": "idcirco hæc dicit Dominus Deus: Extendam manum meam super Idumæam, et auferam de ea hominem et jumentum, et faciam eam desertam ab austro: et qui sunt in Dedan, gladio cadent.",
+        "VulgHetzenauer (1906)": "idcirco hæc dicit Dominus Deus: Extendam manum meam super Idumæam, et auferam de ea hominem, et iumentum, et faciam eam desertam ab Austro: et qui sunt in Dedan, gladio cadent.",
+        "VulgConte (2009)": "idcirco hæc dicit Dominus Deus: Extendam manum meam super Idumæam, et auferam de ea hominem, et iumentum, et faciam eam desertam ab Austro: et qui sunt in Dedan, gladio cadent.",
+        "VulgSistina (1590)": "idcirco haec dicit Dominus Deus: Extendam manum meam super Idumaeam, et auferam de ea hominem, et iumentum, et faciam eam desertam ab Austro: et qui sunt in Dedan, gladio cadent."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -284,10 +472,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et dabo ultionem meam super Idumæam per manum populi mei Israël: et facient in Edom juxta iram meam et furorem meum, et scient vindictam meam, dicit Dominus Deus.",
-        "Clem-Saints": "Et dabo ultionem meam super Idumæam per manum populi mei Israël: et facient in Edom juxta iram meam et furorem meum, et scient vindictam meam, dicit Dominus Deus."
+        "Clem-Saints": "Et dabo ultionem meam super Idumæam per manum populi mei Israël: et facient in Edom juxta iram meam et furorem meum, et scient vindictam meam, dicit Dominus Deus.",
+        "VulgHetzenauer (1906)": "Et dabo ultionem meam super Idumæam per manum populi mei Israel: et facient in Edom iuxta iram meam, et furorem meum: et scient vindictam meam, dicit Dominus Deus.",
+        "VulgConte (2009)": "Et dabo ultionem meam super Idumæam per manum populi mei Israel: et facient in Edom iuxta iram meam, et furorem meum: et scient vindictam meam, dicit Dominus Deus.",
+        "VulgSistina (1590)": "Et dabo ultionem meam super Idumaeam per manum populi mei Israel: et facient in Edom iuxta iram meam, et furorem meum: et scient vindictam meam, dicit Dominus Deus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -303,10 +499,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hæc dicit Dominus Deus: Pro eo quod fecerunt Palæstini vindictam, et ulti se sunt toto animo, interficientes, et implentes inimicitias veteres,",
-        "Clem-Saints": "Hæc dicit Dominus Deus: Pro eo quod fecerunt Palæstini vindictam, et ulti se sunt toto animo, interficientes, et implentes inimicitias veteres,"
+        "Clem-Saints": "Hæc dicit Dominus Deus: Pro eo quod fecerunt Palæstini vindictam, et ulti se sunt toto animo, interficientes, et implentes inimicitias veteres,",
+        "VulgHetzenauer (1906)": "Hæc dicit Dominus Deus: Pro eo quod fecerunt Palæstini vindictam, et ulti se sunt toto animo, interficientes, et implentes inimicitias veteres:",
+        "VulgConte (2009)": "Hæc dicit Dominus Deus: Pro eo quod fecerunt Palæstini vindictam, et ulti se sunt toto animo, interficientes, et implentes inimicitias veteres:",
+        "VulgSistina (1590)": "Haec dicit Dominus Deus: Pro eo quod fecerunt Palaestini vindictam, et ulti se sunt toto animo, interficientes, et implentes inimicitias veteres:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -322,10 +526,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "propterea hæc dicit Dominus Deus: Ecce ego extendam manum meam super Palæstinos, et interficiam interfectores, et perdam reliquias maritimæ regionis,",
-        "Clem-Saints": "propterea hæc dicit Dominus Deus: Ecce ego extendam manum meam super Palæstinos, et interficiam interfectores, et perdam reliquias maritimæ regionis,"
+        "Clem-Saints": "propterea hæc dicit Dominus Deus: Ecce ego extendam manum meam super Palæstinos, et interficiam interfectores, et perdam reliquias maritimæ regionis,",
+        "VulgHetzenauer (1906)": "propterea hæc dicit Dominus Deus: Ecce ego extendam manum meam super Palæstinos, et interficiam interfectores, et perdam reliquias maritimæ regionis:",
+        "VulgConte (2009)": "propterea hæc dicit Dominus Deus: Ecce ego extendam manum meam super Palæstinos, et interficiam interfectores, et perdam reliquias maritimæ regionis:",
+        "VulgSistina (1590)": "propterea haec dicit Dominus Deus: Ecce ego extendam manum meam super Palaestinos, et interficiam interfectores, et perdam reliquias maritimae regionis:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -341,10 +553,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "faciamque in eis ultiones magnas, arguens in furore: et scient quia ego Dominus, cum dedero vindictam meam super eos.",
-        "Clem-Saints": "faciamque in eis ultiones magnas, arguens in furore: et scient quia ego Dominus, cum dedero vindictam meam super eos."
+        "Clem-Saints": "faciamque in eis ultiones magnas, arguens in furore: et scient quia ego Dominus, cum dedero vindictam meam super eos.",
+        "VulgHetzenauer (1906)": "faciamque in eis ultiones magnas arguens in furore: et scient quia ego Dominus, cum dedero vindictam meam super eos.",
+        "VulgConte (2009)": "faciamque in eis ultiones magnas arguens in furore: et scient quia ego Dominus, cum dedero vindictam meam super eos.",
+        "VulgSistina (1590)": "faciamque in eis ultiones magnas arguens in furore: et scient quia ego Dominus, cum dedero vindictam meam super eos."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",

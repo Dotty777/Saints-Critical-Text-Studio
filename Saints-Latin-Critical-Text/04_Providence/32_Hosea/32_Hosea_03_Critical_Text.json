@@ -7,7 +7,7 @@
   "usfm_code": "HOS",
   "chapter": 3,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:11:28Z",
+  "updated_at": "2026-11-18T03:18:15Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -28,6 +28,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 86975,
@@ -37,10 +60,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et dixit Dominus ad me: Adhuc vade, et dilige mulierem dilectam amico et adulteram, sicut diligit Dominus filios Israël, et ipsi respiciunt ad deos alienos, et diligunt vinacia uvarum.",
-        "Clem-Saints": "Et dixit Dominus ad me: Adhuc vade, et dilige mulierem dilectam amico et adulteram, sicut diligit Dominus filios Israël, et ipsi respiciunt ad deos alienos, et diligunt vinacia uvarum."
+        "Clem-Saints": "Et dixit Dominus ad me: Adhuc vade, et dilige mulierem dilectam amico et adulteram, sicut diligit Dominus filios Israël, et ipsi respiciunt ad deos alienos, et diligunt vinacia uvarum.",
+        "VulgHetzenauer (1906)": "Et dixit Dominus ad me: Adhuc vade, et dilige mulierem dilectam amico et adulteram: sicut diligit Dominus filios Israel, et ipsi respiciunt ad deos alienos, et diligunt vinacia uvarum.",
+        "VulgConte (2009)": "Et dixit Dominus ad me: Adhuc vade, et dilige mulierem dilectam amico et adulteram: sicut diligit Dominus filios Israel, et ipsi respiciunt ad deos alienos, et diligunt vinacia uvarum.",
+        "VulgSistina (1590)": "Et dixit Dominus ad me: Adhuc vade, et dilige mulierem dilectam amico et adulteram: sicut diligit Dominus filios Israel, et ipsi respiciunt ad deos alienos, et diligunt vinacia uvarum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -56,12 +87,36 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et fodi eam mihi quindecim argenteis, et coro hordei, et dimidio coro hordæi.",
-        "Clem-Saints": "Et fodi eam mihi quindecim argenteis, et coro hordei, et dimidio coro hordæi."
+        "Clem-Saints": "Et fodi eam mihi quindecim argenteis, et coro hordei, et dimidio coro hordæi.",
+        "VulgHetzenauer (1906)": "Et fodi eam mihi quindecim argenteis, et coro hordei, et dimidio coro hordei.",
+        "VulgConte (2009)": "Et fodi eam mihi quindecim argenteis, et coro hordei, et dimidio coro hordei.",
+        "VulgSistina (1590)": "Et fodi eam mihi quindecim argenteis, et coro hordei, et dimidio coro hordei."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "hordæi. / hordei.",
+            "hordæi. / hordei.",
+            "hordæi. / hordei."
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -75,12 +130,39 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et dixi ad eam: Dies multos exspectabis me; non fornicaberis, et non eris viro; sed et ego exspectabo te.",
-        "Clem-Saints": "Et dixi ad eam: Dies multos exspectabis me; non fornicaberis, et non eris viro; sed et ego exspectabo te."
+        "Clem-Saints": "Et dixi ad eam: Dies multos exspectabis me; non fornicaberis, et non eris viro; sed et ego exspectabo te.",
+        "VulgHetzenauer (1906)": "Et dixi ad eam: Dies multos expectabis me: non fornicaberis, et non eris viro: sed et ego expectabo te.",
+        "VulgConte (2009)": "Et dixi ad eam: Dies multos expectabis me: non fornicaberis, et non eris viro: sed et ego expectabo te.",
+        "VulgSistina (1590)": "Et dixi ad eam: Dies multos expectabis me: non fornicaberis, et non eris viro: sed et ego expectabo te."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "exspectabis / expectabis",
+            "exspectabo / expectabo",
+            "exspectabis / expectabis",
+            "exspectabo / expectabo",
+            "exspectabis / expectabis",
+            "exspectabo / expectabo"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -94,10 +176,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Quia dies multos sedebunt filii Israël sine rege, et sine principe, et sine sacrificio, et sine altari, et sine ephod, et sine theraphim.",
-        "Clem-Saints": "Quia dies multos sedebunt filii Israël sine rege, et sine principe, et sine sacrificio, et sine altari, et sine ephod, et sine theraphim."
+        "Clem-Saints": "Quia dies multos sedebunt filii Israël sine rege, et sine principe, et sine sacrificio, et sine altari, et sine ephod, et sine theraphim.",
+        "VulgHetzenauer (1906)": "quia dies multos sedebunt filii Israel sine rege, et sine principe, et sine sacrificio, et sine altari, et sine ephod, et sine theraphim.",
+        "VulgConte (2009)": "Quia dies multos sedebunt filii Israel sine rege, et sine principe, et sine sacrificio, et sine altari, et sine ephod, et sine theraphim.",
+        "VulgSistina (1590)": "quia dies multos sedebunt filii Israel sine rege, et sine principe, et sine sacrificio, et sine altari, et sine ephod, et sine theraphim."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -113,10 +203,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et post hæc revertentur filii Israël, et quærent Dominum Deum suum, et David regem suum: et pavebunt ad Dominum, et ad bonum ejus, in novissimo dierum.",
-        "Clem-Saints": "Et post hæc revertentur filii Israël, et quærent Dominum Deum suum, et David regem suum: et pavebunt ad Dominum, et ad bonum ejus, in novissimo dierum."
+        "Clem-Saints": "Et post hæc revertentur filii Israël, et quærent Dominum Deum suum, et David regem suum: et pavebunt ad Dominum, et ad bonum ejus, in novissimo dierum.",
+        "VulgHetzenauer (1906)": "et post hæc revertentur filii Israel, et quærent Dominum Deum suum, et David regem suum: et pavebunt ad Dominum, et ad bonum eius in novissimo dierum.",
+        "VulgConte (2009)": "Et post hæc revertentur filii Israel, et quærent Dominum Deum suum, et David regem suum: et pavebunt ad Dominum, et ad bonum eius in novissimo dierum.",
+        "VulgSistina (1590)": "et post haec revertentur filii Israel, et quaerent Dominum Deum suum, et David regem suum: et pavebunt ad Dominum, et ad bonum eius in novissimo dierum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",

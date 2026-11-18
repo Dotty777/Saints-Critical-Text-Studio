@@ -7,12 +7,15 @@
   "usfm_code": "NEH",
   "chapter": 12,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:10:40Z",
+  "updated_at": "2026-11-18T03:17:03Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
   "versification_notes": [
-    "Clem1598-USFX: 13 verse(s) re-aligned by content (35←12:34, 36←12:35, 37←12:36, 38←12:37, 39←12:38, 40←12:39…)"
+    "Clem1598-USFX: 13 verse(s) re-aligned by content (35←12:34, 36←12:35, 37←12:36, 38←12:37, 39←12:38, 40←12:39…)",
+    "VulgHetzenauer (1906): 13 verse(s) re-aligned by content (35←12:34, 36←12:35, 37←12:36, 38←12:37, 39←12:38, 40←12:39…)",
+    "VulgConte (2009): 13 verse(s) re-aligned by content (35←12:34, 36←12:35, 37←12:36, 38←12:37, 39←12:38, 40←12:39…)",
+    "VulgSistina (1590): 13 verse(s) re-aligned by content (35←12:34, 36←12:35, 37←12:36, 38←12:37, 39←12:38, 40←12:39…)"
   ],
   "admitted_witnesses": [
     {
@@ -30,6 +33,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 74032,
@@ -39,10 +65,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hi sunt autem sacerdotes et Levitæ, qui ascenderunt cum Zorobabel filio Salathiel, et Josue: Saraia, Jeremias, Esdras,",
-        "Clem-Saints": "Hi sunt autem sacerdotes et Levitæ, qui ascenderunt cum Zorobabel filio Salathiel, et Josue: Saraia, Jeremias, Esdras,"
+        "Clem-Saints": "Hi sunt autem sacerdotes et Levitæ, qui ascenderunt cum Zorobabel filio Salathiel, et Josue: Saraia, Jeremias, Esdras,",
+        "VulgHetzenauer (1906)": "Hi sunt autem Sacerdotes et Levitæ, qui ascenderunt cum Zorobabel filio Salathiel, et Iosue: Saraia, Ieremias, Esdras,",
+        "VulgConte (2009)": "Hi sunt autem Sacerdotes et Levitæ, qui ascenderunt cum Zorobabel filio Salathiel, et Iosue: Saraia, Ieremias, Esdras,",
+        "VulgSistina (1590)": "Hi sunt autem Sacerdotes et Levitae, qui ascenderunt cum Zorobabel filio Salathiel, et Iosue: Saraia, Ieremias, Esdras,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -58,10 +92,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Amaria, Melluch, Hattus,",
-        "Clem-Saints": "Amaria, Melluch, Hattus,"
+        "Clem-Saints": "Amaria, Melluch, Hattus,",
+        "VulgHetzenauer (1906)": "Amaria, Melluch, Hattus,",
+        "VulgConte (2009)": "Amaria, Melluch, Hattus,",
+        "VulgSistina (1590)": "Amaria, Melluch, Hattus,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -77,10 +119,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Sebenias, Rheum, Merimuth,",
-        "Clem-Saints": "Sebenias, Rheum, Merimuth,"
+        "Clem-Saints": "Sebenias, Rheum, Merimuth,",
+        "VulgHetzenauer (1906)": "Sebenias, Rheum, Merimuth,",
+        "VulgConte (2009)": "Sebenias, Rheum, Merimuth,",
+        "VulgSistina (1590)": "Sebenias, Rheum, Merimuth,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -95,11 +145,47 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "Addo, Genthon, Abia,"
+        "Clem1598-USFX": "Addo, Genthon, Abia,",
+        "VulgHetzenauer (1906)": "Addo, Genthon, Abia,",
+        "VulgConte (2009)": "Addo, Genthon, Abia,",
+        "VulgSistina (1590)": "Addo, Genthom, Abia,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Genthon,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "Genthom,",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 1,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "genthon",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -113,10 +199,18 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "Miamin, Madia, Belga,"
+        "Clem1598-USFX": "Miamin, Madia, Belga,",
+        "VulgHetzenauer (1906)": "Miamin, Madia, Belga,",
+        "VulgConte (2009)": "Miamin, Madia, Belga,",
+        "VulgSistina (1590)": "Miamin, Madia, Belga,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
@@ -131,10 +225,18 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "Semeia, et Jojarib, Idaia, Sellum, Amoc, Helcias,"
+        "Clem1598-USFX": "Semeia, et Jojarib, Idaia, Sellum, Amoc, Helcias,",
+        "VulgHetzenauer (1906)": "Semeia, et Ioiarib, Idaia, Sellum, Amoc, Helcias,",
+        "VulgConte (2009)": "Semeia, et Ioiarib, Idaia, Sellum, Amoc, Helcias,",
+        "VulgSistina (1590)": "Semeia, et Ioiarib, Idaia, Sellum, Amoc, Helcias,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
@@ -150,10 +252,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Idaia. Isti principes sacerdotum, et fratres eorum in diebus Josue.",
-        "Clem-Saints": "Idaia. Isti principes sacerdotum, et fratres eorum in diebus Josue."
+        "Clem-Saints": "Idaia. Isti principes sacerdotum, et fratres eorum in diebus Josue.",
+        "VulgHetzenauer (1906)": "Idaia. Isti principes Sacerdotum, et fratres eorum in diebus Iosue.",
+        "VulgConte (2009)": "Idaia. Isti principes Sacerdotum, et fratres eorum in diebus Iosue.",
+        "VulgSistina (1590)": "Idaia. Isti principes Sacerdotum, et fratres eorum in diebus Iosue."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -169,10 +279,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Porro Levitæ, Jesua, Bennui, Cedmihel, Sarebia, Juda, Mathanias, super hymnos ipsi et fratres eorum:",
-        "Clem-Saints": "Porro Levitæ, Jesua, Bennui, Cedmihel, Sarebia, Juda, Mathanias, super hymnos ipsi et fratres eorum:"
+        "Clem-Saints": "Porro Levitæ, Jesua, Bennui, Cedmihel, Sarebia, Juda, Mathanias, super hymnos ipsi et fratres eorum:",
+        "VulgHetzenauer (1906)": "Porro Levitæ, Iesua, Bennui, Cedmihel, Sarebia, Iuda, Mathanias, super hymnos ipsi et fratres eorum:",
+        "VulgConte (2009)": "Porro Levitæ, Iesua, Bennui, Cedmihel, Sarebia, Iuda, Mathanias, super hymnos ipsi et fratres eorum:",
+        "VulgSistina (1590)": "Porro Levitae, Iesua, Bennui, Cedmihel, Sarebia, Iuda, Mathanias, super hymnos ipsi et fratres eorum:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -188,10 +306,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et Becbecia atque Hanni, et fratres eorum, unusquisque in officio suo.",
-        "Clem-Saints": "et Becbecia atque Hanni, et fratres eorum, unusquisque in officio suo."
+        "Clem-Saints": "et Becbecia atque Hanni, et fratres eorum, unusquisque in officio suo.",
+        "VulgHetzenauer (1906)": "et Becbecia atque Hanni, et fratres eorum unusquisque in officio suo.",
+        "VulgConte (2009)": "et Becbecia atque Hanni, et fratres eorum unusquisque in officio suo.",
+        "VulgSistina (1590)": "et Becbecia atque Hanni, et fratres eorum unusquisque in officio suo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -207,12 +333,33 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Josue autem genuit Joacim, et Joacim genuit Eliasib, et Eliasib genuit Jojada,",
-        "Clem-Saints": "Josue autem genuit Joacim, et Joacim genuit Eliasib, et Eliasib genuit Jojada,"
+        "Clem-Saints": "Josue autem genuit Joacim, et Joacim genuit Eliasib, et Eliasib genuit Jojada,",
+        "VulgHetzenauer (1906)": "Iosue autem genuit Ioacim, et Ioacim genuit Eliasib, et Eliasib genuit Ioiada,",
+        "VulgConte (2009)": "Iosue autem genuit Ioacim, et Ioacim genuit Eliasib, et Eliasib genuit Ioiada,",
+        "VulgSistina (1590)": "Iosue autem genuit Ioachim, et Ioachim genuit Eliasib, et Eliasib genuit Ioiada,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Joacim, / Ioachim,",
+            "Joacim / Ioachim"
+          ],
+          "witnesses": [
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -226,10 +373,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et Jojada genuit Jonathan, et Jonathan genuit Jeddoa.",
-        "Clem-Saints": "et Jojada genuit Jonathan, et Jonathan genuit Jeddoa."
+        "Clem-Saints": "et Jojada genuit Jonathan, et Jonathan genuit Jeddoa.",
+        "VulgHetzenauer (1906)": "et Ioiada genuit Ionathan, et Ionathan genuit Ieddoa.",
+        "VulgConte (2009)": "et Ioiada genuit Ionathan, et Ionathan genuit Ieddoa.",
+        "VulgSistina (1590)": "et Ioiada genuit Ionathan, et Ionathan genuit Ieddoa."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -245,12 +400,32 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "In diebus autem Joacim erant sacerdotes et principes familiarum: Saraiæ, Maraia: Jeremiæ, Hanania:",
-        "Clem-Saints": "In diebus autem Joacim erant sacerdotes et principes familiarum: Saraiæ, Maraia: Jeremiæ, Hanania:"
+        "Clem-Saints": "In diebus autem Joacim erant sacerdotes et principes familiarum: Saraiæ, Maraia: Jeremiæ, Hanania:",
+        "VulgHetzenauer (1906)": "In diebus autem Ioacim erant Sacerdotes et principes familiarum: Saraiæ, Maraia: Ieremiæ, Hanania:",
+        "VulgConte (2009)": "In diebus autem Ioacim erant Sacerdotes et principes familiarum: Saraiæ, Maraia: Ieremiæ, Hanania:",
+        "VulgSistina (1590)": "In diebus autem Ioachim erant Sacerdotes et principes familiarum: Saraiae, Maraia: Ieremiae, Hanania:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Joacim / Ioachim"
+          ],
+          "witnesses": [
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -264,10 +439,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Esdræ, Mosollam: Amariæ, Johanan:",
-        "Clem-Saints": "Esdræ, Mosollam: Amariæ, Johanan:"
+        "Clem-Saints": "Esdræ, Mosollam: Amariæ, Johanan:",
+        "VulgHetzenauer (1906)": "Esdræ, Mosollam: Amariæ, Iohanan:",
+        "VulgConte (2009)": "Esdræ, Mosollam: Amariæ, Iohanan:",
+        "VulgSistina (1590)": "Esdrae, Mosollam: Amariae, Iohanan:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -283,10 +466,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Milicho, Jonathan: Sebeniæ, Joseph:",
-        "Clem-Saints": "Milicho, Jonathan: Sebeniæ, Joseph:"
+        "Clem-Saints": "Milicho, Jonathan: Sebeniæ, Joseph:",
+        "VulgHetzenauer (1906)": "Milicho, Ionathan, Sebeniæ, Ioseph:",
+        "VulgConte (2009)": "Milicho, Ionathan, Sebeniæ, Ioseph:",
+        "VulgSistina (1590)": "Milicho, Ionathan, Sebeniae, Ioseph:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -302,10 +493,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Haram, Edna: Maraioth, Helci:",
-        "Clem-Saints": "Haram, Edna: Maraioth, Helci:"
+        "Clem-Saints": "Haram, Edna: Maraioth, Helci:",
+        "VulgHetzenauer (1906)": "Haram, Edna: Maraioth, Helci:",
+        "VulgConte (2009)": "Haram, Edna: Maraioth, Helci:",
+        "VulgSistina (1590)": "Haram, Edna: Maraioth, Helci:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -321,10 +520,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Adaiæ, Zacharia: Genthon, Mosollam:",
-        "Clem-Saints": "Adaiæ, Zacharia: Genthon, Mosollam:"
+        "Clem-Saints": "Adaiæ, Zacharia: Genthon, Mosollam:",
+        "VulgHetzenauer (1906)": "Adaiæ, Zacharia, Genthon, Mosollam:",
+        "VulgConte (2009)": "Adaiæ, Zacharia, Genthon, Mosollam:",
+        "VulgSistina (1590)": "Adaiae, Zacharia, Genthon, Mosollam:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -340,10 +547,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Abiæ, Zechri: Miamin et Moadiæ, Phelti:",
-        "Clem-Saints": "Abiæ, Zechri: Miamin et Moadiæ, Phelti:"
+        "Clem-Saints": "Abiæ, Zechri: Miamin et Moadiæ, Phelti:",
+        "VulgHetzenauer (1906)": "Abiæ, Zechri, Miamin et Moadiæ, Phelti:",
+        "VulgConte (2009)": "Abiæ, Zechri, Miamin et Moadiæ, Phelti:",
+        "VulgSistina (1590)": "Abiae, Zechri, Miamin et Moadiae, Phelti:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -359,10 +574,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Belgæ, Sammua: Semaiæ, Jonathan:",
-        "Clem-Saints": "Belgæ, Sammua: Semaiæ, Jonathan:"
+        "Clem-Saints": "Belgæ, Sammua: Semaiæ, Jonathan:",
+        "VulgHetzenauer (1906)": "Belgæ, Sammua: Semaiæ, Ionathan,",
+        "VulgConte (2009)": "Belgæ, Sammua: Semaiæ, Ionathan,",
+        "VulgSistina (1590)": "Belgae, Sammua: Semaiae, Ionathan,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -378,10 +601,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Jojarib, Mathanai: Jodaiæ, Azzi:",
-        "Clem-Saints": "Jojarib, Mathanai: Jodaiæ, Azzi:"
+        "Clem-Saints": "Jojarib, Mathanai: Jodaiæ, Azzi:",
+        "VulgHetzenauer (1906)": "Ioiarib, Mathanai: Iodaiæ, Azzi:",
+        "VulgConte (2009)": "Ioiarib, Mathanai: Iodaiæ, Azzi:",
+        "VulgSistina (1590)": "Ioiarib, Mathanai: Iodaiae, Azzi:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -397,10 +628,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Sellai, Celai: Amoc, Heber:",
-        "Clem-Saints": "Sellai, Celai: Amoc, Heber:"
+        "Clem-Saints": "Sellai, Celai: Amoc, Heber:",
+        "VulgHetzenauer (1906)": "Sellai, Celai: Amoc, Heber:",
+        "VulgConte (2009)": "Sellai, Celai: Amoc, Heber:",
+        "VulgSistina (1590)": "Sellai, Celai: Amoc, Heber:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -416,10 +655,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Helciæ, Hasebia: Idaiæ, Nathanaël.",
-        "Clem-Saints": "Helciæ, Hasebia: Idaiæ, Nathanaël."
+        "Clem-Saints": "Helciæ, Hasebia: Idaiæ, Nathanaël.",
+        "VulgHetzenauer (1906)": "Helciæ, Hasebia: Idaiæ, Nathanael.",
+        "VulgConte (2009)": "Helciæ, Hasebia: Idaiæ, Nathanael.",
+        "VulgSistina (1590)": "Helciae, Hasebia: Idaiae, Nathanael."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -435,10 +682,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Levitæ in diebus Eliasib, et Jojada, et Johanan, et Jeddoa, scripti principes familiarum, et sacerdotes in regno Darii Persæ.",
-        "Clem-Saints": "Levitæ in diebus Eliasib, et Jojada, et Johanan, et Jeddoa, scripti principes familiarum, et sacerdotes in regno Darii Persæ."
+        "Clem-Saints": "Levitæ in diebus Eliasib, et Jojada, et Johanan, et Jeddoa, scripti principes familiarum, et sacerdotes in regno Darii Persæ.",
+        "VulgHetzenauer (1906)": "Levitæ in diebus Eliasib, et Ioiada, et Iohanan, et Ieddoa scripti principes familiarum, et Sacerdotes in regno Darii Persæ.",
+        "VulgConte (2009)": "Levitæ in diebus Eliasib, et Ioiada, et Iohanan, et Ieddoa scripti principes familiarum, et Sacerdotes in regno Darii Persæ.",
+        "VulgSistina (1590)": "Levitae in diebus Eliasib, et Ioiada, et Iohanan, et Ieddoa scripti principes familiarum, et Sacerdotes in regno Darii Persae."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -454,10 +709,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Filii Levi principes familiarum, scripti in libro verborum dierum, et usque ad dies Jonathan, filii Eliasib.",
-        "Clem-Saints": "Filii Levi principes familiarum, scripti in libro verborum dierum, et usque ad dies Jonathan, filii Eliasib."
+        "Clem-Saints": "Filii Levi principes familiarum, scripti in libro verborum dierum, et usque ad dies Jonathan, filii Eliasib.",
+        "VulgHetzenauer (1906)": "Filii Levi principes familiarum, scripti in Libro verborum dierum, et usque ad dies Ionathan, filii Eliasib.",
+        "VulgConte (2009)": "Filii Levi principes familiarum, scripti in Libro verborum dierum, et usque ad dies Ionathan, filii Eliasib.",
+        "VulgSistina (1590)": "Filii Levi principes familiarum, scripti in Libro verborum dierum, et usque ad dies Ionathan, filii Eliasib."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -473,10 +736,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et principes Levitarum, Hasebia, Serebia, et Josue filius Cedmihel: et fratres eorum per vices suas, ut laudarent et confiterentur juxta præceptum David viri Dei, et observarent æque per ordinem.",
-        "Clem-Saints": "Et principes Levitarum, Hasebia, Serebia, et Josue filius Cedmihel: et fratres eorum per vices suas, ut laudarent et confiterentur juxta præceptum David viri Dei, et observarent æque per ordinem."
+        "Clem-Saints": "Et principes Levitarum, Hasebia, Serebia, et Josue filius Cedmihel: et fratres eorum per vices suas, ut laudarent et confiterentur juxta præceptum David viri Dei, et observarent æque per ordinem.",
+        "VulgHetzenauer (1906)": "Et principes Levitarum, Hasebia, Serebia, et Iosue filius Cedmihel: et fratres eorum per vices suas, ut laudarent et confiterentur iuxta præceptum David viri Dei, et observarent æque per ordinem.",
+        "VulgConte (2009)": "Et principes Levitarum, Hasebia, Serebia, et Iosue filius Cedmihel: et fratres eorum per vices suas, ut laudarent et confiterentur iuxta præceptum David viri Dei, et observarent æque per ordinem.",
+        "VulgSistina (1590)": "Et principes Levitarum, Hasebia, Serebia, et Iosue filius Cedmihel: et fratres eorum per vices suas, ut laudarent et confiterentur iuxta praeceptum David viri Dei, et observarent aeque per ordinem."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -492,10 +763,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Mathania, et Becbecia, Obedia, Mosollam, Telmon, Accub, custodes portarum et vestibulorum ante portas.",
-        "Clem-Saints": "Mathania, et Becbecia, Obedia, Mosollam, Telmon, Accub, custodes portarum et vestibulorum ante portas."
+        "Clem-Saints": "Mathania, et Becbecia, Obedia, Mosollam, Telmon, Accub, custodes portarum et vestibulorum ante portas.",
+        "VulgHetzenauer (1906)": "Mathania, et Becbecia, Obedia, Mosollam, Telmon, Accub custodes portarum et vestibulorum ante portas.",
+        "VulgConte (2009)": "Mathania, et Becbecia, Obedia, Mosollam, Telmon, Accub custodes portarum et vestibulorum ante portas.",
+        "VulgSistina (1590)": "Mathania, et Becbecia, Obedia, Mosollam, Telmon, Accub custodes portarum et vestibulorum ante portas."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -511,12 +790,32 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Hi in diebus Joacim filii Josue, filii Josedec, et in diebus Nehemiæ ducis, et Esdræ sacerdotis scribæque.",
-        "Clem-Saints": "Hi in diebus Joacim filii Josue, filii Josedec, et in diebus Nehemiæ ducis, et Esdræ sacerdotis scribæque."
+        "Clem-Saints": "Hi in diebus Joacim filii Josue, filii Josedec, et in diebus Nehemiæ ducis, et Esdræ sacerdotis scribæque.",
+        "VulgHetzenauer (1906)": "Hi in diebus Ioacim filii Iosue, filii Iosedec, et in diebus Nehemiæ ducis, et Esdræ sacerdotis scribæque.",
+        "VulgConte (2009)": "Hi in diebus Ioacim filii Iosue, filii Iosedec, et in diebus Nehemiæ ducis, et Esdræ sacerdotis scribæque.",
+        "VulgSistina (1590)": "Hi in diebus Ioachim filii Iosue, filii Iosedec, et in diebus Nehemiae ducis, et Esdrae sacerdotis scribaeque."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Joacim / Ioachim"
+          ],
+          "witnesses": [
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -530,10 +829,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "In dedicatione autem muri Jerusalem, requisierunt Levitas de omnibus locis suis ut adducerent eos in Jerusalem, et facerent dedicationem et lætitiam in actione gratiarum, et cantico, et in cymbalis, psalteriis, et citharis.",
-        "Clem-Saints": "In dedicatione autem muri Jerusalem, requisierunt Levitas de omnibus locis suis ut adducerent eos in Jerusalem, et facerent dedicationem et lætitiam in actione gratiarum, et cantico, et in cymbalis, psalteriis, et citharis."
+        "Clem-Saints": "In dedicatione autem muri Jerusalem, requisierunt Levitas de omnibus locis suis ut adducerent eos in Jerusalem, et facerent dedicationem et lætitiam in actione gratiarum, et cantico, et in cymbalis, psalteriis, et citharis.",
+        "VulgHetzenauer (1906)": "In dedicatione autem muri Ierusalem requisierunt Levitas de omnibus locis suis ut adducerent eos in Ierusalem, et facerent dedicationem et lætitiam in actione gratiarum, et cantico, et in cymbalis, psalteriis, et citharis.",
+        "VulgConte (2009)": "In dedicatione autem muri Ierusalem requisierunt Levitas de omnibus locis suis ut adducerent eos in Ierusalem, et facerent dedicationem et lætitiam in actione gratiarum, et cantico, et in cymbalis, psalteriis, et citharis.",
+        "VulgSistina (1590)": "In dedicatione autem muri Ierusalem requisierunt Levitas de omnibus locis suis ut adducerent eos in Ierusalem, et facerent dedicationem et laetitiam in actione gratiarum, et cantico, et in cymbalis, psalteriis, et citharis."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -549,10 +856,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Congregati sunt autem filii cantorum de campestribus circa Jerusalem, et de villis Nethuphathi,",
-        "Clem-Saints": "Congregati sunt autem filii cantorum de campestribus circa Jerusalem, et de villis Nethuphathi,"
+        "Clem-Saints": "Congregati sunt autem filii cantorum de campestribus circa Jerusalem, et de villis Nethuphathi,",
+        "VulgHetzenauer (1906)": "Congregati sunt autem filii cantorum de campestribus circa Ierusalem, et de villis Nethuphathi,",
+        "VulgConte (2009)": "Congregati sunt autem filii cantorum de campestribus circa Ierusalem, et de villis Nethuphathi,",
+        "VulgSistina (1590)": "Congregati sunt autem filii cantorum de campestribus circa Ierusalem, et de villis Nethuphathi,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -568,10 +883,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et de domo Galgal, et de regionibus Geba et Azmaveth: quoniam villas ædificaverunt sibi cantores in circuitu Jerusalem.",
-        "Clem-Saints": "et de domo Galgal, et de regionibus Geba et Azmaveth: quoniam villas ædificaverunt sibi cantores in circuitu Jerusalem."
+        "Clem-Saints": "et de domo Galgal, et de regionibus Geba et Azmaveth: quoniam villas ædificaverunt sibi cantores in circuitu Jerusalem.",
+        "VulgHetzenauer (1906)": "et de domo Galgal, et de regionibus Geba et Azmaveth: quoniam villas ædificaverunt sibi cantores in circuitu Ierusalem.",
+        "VulgConte (2009)": "et de domo Galgal, et de regionibus Geba et Azmaveth: quoniam villas ædificaverunt sibi cantores in circuitu Ierusalem.",
+        "VulgSistina (1590)": "et de domo Galgal, et de regionibus Geba et Azmaveth: quoniam villas aedificaverunt sibi cantores in circuitu Ierusalem."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -587,10 +910,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et mundati sunt sacerdotes et Levitæ, et mundaverunt populum, et portas, et murum.",
-        "Clem-Saints": "Et mundati sunt sacerdotes et Levitæ, et mundaverunt populum, et portas, et murum."
+        "Clem-Saints": "Et mundati sunt sacerdotes et Levitæ, et mundaverunt populum, et portas, et murum.",
+        "VulgHetzenauer (1906)": "Et mundati sunt Sacerdotes et Levitæ, et mundaverunt populum, et portas, et murum.",
+        "VulgConte (2009)": "Et mundati sunt Sacerdotes et Levitæ, et mundaverunt populum, et portas, et murum.",
+        "VulgSistina (1590)": "Et mundati sunt Sacerdotes et Levitae, et mundaverunt populum, et portas, et murum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -606,10 +937,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Ascendere autem feci principes Juda super murum, et statui duos magnos choros laudantium. Et ierunt ad dexteram super murum ad portam sterquilinii.",
-        "Clem-Saints": "Ascendere autem feci principes Juda super murum, et statui duos magnos choros laudantium. Et ierunt ad dexteram super murum ad portam sterquilinii."
+        "Clem-Saints": "Ascendere autem feci principes Juda super murum, et statui duos magnos choros laudantium. Et ierunt ad dexteram super murum ad portam sterquilinii.",
+        "VulgHetzenauer (1906)": "Ascendere autem feci principes Iuda super murum, et statui duos magnos choros laudantium. Et ierunt ad dexteram super murum ad portam sterquilinii.",
+        "VulgConte (2009)": "Ascendere autem feci principes Iuda super murum, et statui duos magnos choros laudantium. Et ierunt ad dexteram super murum ad portam sterquilinii.",
+        "VulgSistina (1590)": "Ascendere autem feci principes Iuda super murum, et statui duos magnos choros laudantium. Et ierunt ad dexteram super murum ad portam sterquilinii."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -625,10 +964,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et ivit post eos Osaias, et media pars principum Juda,",
-        "Clem-Saints": "Et ivit post eos Osaias, et media pars principum Juda,"
+        "Clem-Saints": "Et ivit post eos Osaias, et media pars principum Juda,",
+        "VulgHetzenauer (1906)": "Et ivit post eos Osaias, et media pars principum Iuda,",
+        "VulgConte (2009)": "Et ivit post eos Osaias, et media pars principum Iuda,",
+        "VulgSistina (1590)": "Et ivit post eos Osaias, et media pars principum Iuda,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -644,10 +991,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et Azarias, Esdras, et Mosollam, Judas, et Benjamin, et Semeia, et Jeremias.",
-        "Clem-Saints": "et Azarias, Esdras, et Mosollam, Judas, et Benjamin, et Semeia, et Jeremias."
+        "Clem-Saints": "et Azarias, Esdras, et Mosollam, Judas, et Benjamin, et Semeia, et Jeremias.",
+        "VulgHetzenauer (1906)": "et Azarias, Esdras, et Mosollam, Iudas, et Beniamin, et Semeia, et Ieremias.",
+        "VulgConte (2009)": "et Azarias, Esdras, et Mosollam, Iudas, et Beniamin, et Semeia, et Ieremias.",
+        "VulgSistina (1590)": "et Azarias, Esdras, et Mosollam, Iudas, et Beniamin, et Semeia, et Ieremias."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -663,12 +1018,23 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et de filiis sacerdotum in tubis, Zacharias filius Jonathan, filius Semeiæ, filius Mathaniæ, filius Michaiæ, filius Zechur, filius Asaph,",
-        "Clem-Saints": "Et de filiis sacerdotum in tubis, Zacharias filius Jonathan, filius Semeiæ, filius Mathaniæ, filius Michaiæ, filius Zechur, filius Asaph,"
+        "Clem-Saints": "Et de filiis sacerdotum in tubis, Zacharias filius Jonathan, filius Semeiæ, filius Mathaniæ, filius Michaiæ, filius Zechur, filius Asaph,",
+        "VulgHetzenauer (1906)": "Et de filiis sacerdotum in tubis, Zacharias filius Ionathan, filius Semeiæ, filius Mathaniæ, filius Michaiæ, filius Zechur, filius Asaph,",
+        "VulgConte (2009)": "Et de filiis sacerdotum in tubis, Zacharias filius Ionathan, filius Semeiæ, filius Mathaniæ, filius Michaiæ, filius Zechur, filius Asaph,",
+        "VulgSistina (1590)": "Et de filiis sacerdotum in tubis, Zacharias filius Ionathan, filius Semeiae, filius Mathaniae, filius Michaiae, filius Zechur, filius Asaph,"
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "12:34"
+        "Clem1598-USFX": "12:34",
+        "VulgHetzenauer (1906)": "12:34",
+        "VulgConte (2009)": "12:34",
+        "VulgSistina (1590)": "12:34"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 12:34 (re-aligned by content).",
@@ -684,12 +1050,23 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et fratres ejus Semeia, et Azareel, Malalai, Galalai, Maai, Nathanaël, et Judas, et Hanani, in vasis cantici David viri Dei: et Esdras scriba ante eos in porta fontis.",
-        "Clem-Saints": "et fratres ejus Semeia, et Azareel, Malalai, Galalai, Maai, Nathanaël, et Judas, et Hanani, in vasis cantici David viri Dei: et Esdras scriba ante eos in porta fontis."
+        "Clem-Saints": "et fratres ejus Semeia, et Azareel, Malalai, Galalai, Maai, Nathanaël, et Judas, et Hanani, in vasis cantici David viri Dei: et Esdras scriba ante eos in porta fontis.",
+        "VulgHetzenauer (1906)": "et fratres eius Semeia, et Azareel, Malalai, Galalai, Maai, Nathanael, et Iudas, et Hanani, in vasis cantici David viri Dei: et Esdras scriba ante eos in porta Fontis.",
+        "VulgConte (2009)": "et fratres eius Semeia, et Azareel, Malalai, Galalai, Maai, Nathanael, et Iudas, et Hanani, in vasis cantici David viri Dei: et Esdras scriba ante eos in porta Fontis.",
+        "VulgSistina (1590)": "et fratres eius Semeia, et Azareel, Malalai, Galalai, Maai, Nathanael, et Iudas, et Hanani, in vasis cantici David viri Dei: et Esdras scriba ante eos in porta Fontis."
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "12:35"
+        "Clem1598-USFX": "12:35",
+        "VulgHetzenauer (1906)": "12:35",
+        "VulgConte (2009)": "12:35",
+        "VulgSistina (1590)": "12:35"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 12:35 (re-aligned by content).",
@@ -705,12 +1082,23 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et contra eos ascenderunt in gradibus civitatis David in ascensu muri super domum David, et usque ad portam aquarum ad orientem.",
-        "Clem-Saints": "Et contra eos ascenderunt in gradibus civitatis David in ascensu muri super domum David, et usque ad portam aquarum ad orientem."
+        "Clem-Saints": "Et contra eos ascenderunt in gradibus civitatis David in ascensu muri super domum David, et usque ad portam aquarum ad orientem.",
+        "VulgHetzenauer (1906)": "Et contra eos ascenderunt in gradibus civitatis David in ascensu muri super domum David, et usque ad portam Aquarum ad Orientem.",
+        "VulgConte (2009)": "Et contra eos ascenderunt in gradibus civitatis David in ascensu muri super domum David, et usque ad portam Aquarum ad Orientem.",
+        "VulgSistina (1590)": "Et contra eos ascenderunt in gradibus civitatis David in ascensu muri super domum David, et usque ad portam Aquarum ad Orientem."
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "12:36"
+        "Clem1598-USFX": "12:36",
+        "VulgHetzenauer (1906)": "12:36",
+        "VulgConte (2009)": "12:36",
+        "VulgSistina (1590)": "12:36"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 12:36 (re-aligned by content).",
@@ -726,12 +1114,23 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et chorus secundus gratias referentium ibat ex adverso, et ego post eum, et media pars populi super murum, et super turrim furnorum, et usque ad murum latissimum,",
-        "Clem-Saints": "Et chorus secundus gratias referentium ibat ex adverso, et ego post eum, et media pars populi super murum, et super turrim furnorum, et usque ad murum latissimum,"
+        "Clem-Saints": "Et chorus secundus gratias referentium ibat ex adverso, et ego post eum, et media pars populi super murum, et super turrim furnorum, et usque ad murum latissimum,",
+        "VulgHetzenauer (1906)": "Et chorus secundus gratias referentium ibat ex adverso, et ego post eum, et media pars populi super murum et super turrim furnorum, et usque ad murum latissimum,",
+        "VulgConte (2009)": "Et chorus secundus gratias referentium ibat ex adverso, et ego post eum, et media pars populi super murum et super turrim furnorum, et usque ad murum latissimum,",
+        "VulgSistina (1590)": "Et chorus secundus gratias referentium ibat ex adverso, et ego post eum, et media pars populi super murum et super turrim furnorum, et usque ad murum latissimum,"
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "12:37"
+        "Clem1598-USFX": "12:37",
+        "VulgHetzenauer (1906)": "12:37",
+        "VulgConte (2009)": "12:37",
+        "VulgSistina (1590)": "12:37"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 12:37 (re-aligned by content).",
@@ -747,12 +1146,23 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et super portam Ephraim, et super portam antiquam, et super portam piscium et turrim Hananeel, et turrim Emath, et usque ad portam gregis: et steterunt in porta custodiæ,",
-        "Clem-Saints": "et super portam Ephraim, et super portam antiquam, et super portam piscium et turrim Hananeel, et turrim Emath, et usque ad portam gregis: et steterunt in porta custodiæ,"
+        "Clem-Saints": "et super portam Ephraim, et super portam antiquam, et super portam piscium et turrim Hananeel, et turrim Emath, et usque ad portam gregis: et steterunt in porta custodiæ,",
+        "VulgHetzenauer (1906)": "et super portam Ephraim, et super portam antiquam, et super portam piscium et turrim Hananeel, et turrim Emath, et usque ad portam gregis: et steterunt in porta custodiæ,",
+        "VulgConte (2009)": "et super portam Ephraim, et super portam antiquam, et super portam piscium et turrim Hananeel, et turrim Emath, et usque ad portam gregis: et steterunt in porta custodiæ,",
+        "VulgSistina (1590)": "et super portam Ephraim, et super portam antiquam, et super portam piscium et turrim Hananeel, et turrim Emath, et usque ad portam gregis: et steterunt in porta custodiae,"
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "12:38"
+        "Clem1598-USFX": "12:38",
+        "VulgHetzenauer (1906)": "12:38",
+        "VulgConte (2009)": "12:38",
+        "VulgSistina (1590)": "12:38"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 12:38 (re-aligned by content).",
@@ -768,12 +1178,23 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "steteruntque duo chori laudantium in domo Dei, et ego, et dimidia pars magistratuum mecum.",
-        "Clem-Saints": "steteruntque duo chori laudantium in domo Dei, et ego, et dimidia pars magistratuum mecum."
+        "Clem-Saints": "steteruntque duo chori laudantium in domo Dei, et ego, et dimidia pars magistratuum mecum.",
+        "VulgHetzenauer (1906)": "steteruntque duo chori laudantium in domo Dei, et ego, et dimidia pars magistratuum mecum.",
+        "VulgConte (2009)": "steteruntque duo chori laudantium in domo Dei, et ego, et dimidia pars magistratuum mecum.",
+        "VulgSistina (1590)": "steteruntque duo chori laudantium in domo Dei, et ego, et dimidia pars magistratuum mecum."
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "12:39"
+        "Clem1598-USFX": "12:39",
+        "VulgHetzenauer (1906)": "12:39",
+        "VulgConte (2009)": "12:39",
+        "VulgSistina (1590)": "12:39"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 12:39 (re-aligned by content).",
@@ -789,12 +1210,23 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et sacerdotes, Eliachim, Maasia, Miamin, Michea, Elioënai, Zacharia, Hanania in tubis,",
-        "Clem-Saints": "Et sacerdotes, Eliachim, Maasia, Miamin, Michea, Elioënai, Zacharia, Hanania in tubis,"
+        "Clem-Saints": "Et sacerdotes, Eliachim, Maasia, Miamin, Michea, Elioënai, Zacharia, Hanania in tubis,",
+        "VulgHetzenauer (1906)": "Et Sacerdotes, Eliachim, Maasia, Miamin, Michea, Elioenai, Zacharia, Hanania in tubis,",
+        "VulgConte (2009)": "Et Sacerdotes, Eliachim, Maasia, Miamin, Michea, Elioenai, Zacharia, Hanania in tubis,",
+        "VulgSistina (1590)": "Et Sacerdotes, Eliachim, Maasia, Miamin, Michea, Elioenai, Zacharia, Hanania in tubis,"
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "12:40"
+        "Clem1598-USFX": "12:40",
+        "VulgHetzenauer (1906)": "12:40",
+        "VulgConte (2009)": "12:40",
+        "VulgSistina (1590)": "12:40"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 12:40 (re-aligned by content).",
@@ -810,12 +1242,23 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et Maasia, et Semeia, et Eleazar, et Azzi, et Johanan, et Melchia, et Ælam, et Ezer. Et clare cecinerunt cantores, et Jezraia præpositus:",
-        "Clem-Saints": "et Maasia, et Semeia, et Eleazar, et Azzi, et Johanan, et Melchia, et Ælam, et Ezer. Et clare cecinerunt cantores, et Jezraia præpositus:"
+        "Clem-Saints": "et Maasia, et Semeia, et Eleazar, et Azzi, et Johanan, et Melchia, et Ælam, et Ezer. Et clare cecinerunt cantores, et Jezraia præpositus:",
+        "VulgHetzenauer (1906)": "et Maasia, et Semeia, et Eleazar, et Azzi, et Iohanan, et Melchia, et Ælam, et Ezer. Et clare cecinerunt cantores, et Iezraia præpositus:",
+        "VulgConte (2009)": "et Maasia, et Semeia, et Eleazar, et Azzi, et Iohanan, et Melchia, et Ælam, et Ezer. Et clare cecinerunt cantores, et Iezraia præpositus:",
+        "VulgSistina (1590)": "et Maasia, et Semeia, et Eleazar, et Azzi, et Iohanan, et Melchia, et Aelam, et Ezer. Et clare cecinerunt cantores, et Iezraia praepositus:"
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "12:41"
+        "Clem1598-USFX": "12:41",
+        "VulgHetzenauer (1906)": "12:41",
+        "VulgConte (2009)": "12:41",
+        "VulgSistina (1590)": "12:41"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 12:41 (re-aligned by content).",
@@ -831,12 +1274,23 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et immolaverunt in die illa victimas magnas, et lætati sunt: Deus enim lætificaverat eos lætitia magna: sed et uxores eorum et liberi gavisi sunt, et audita est lætitia Jerusalem procul.",
-        "Clem-Saints": "et immolaverunt in die illa victimas magnas, et lætati sunt: Deus enim lætificaverat eos lætitia magna: sed et uxores eorum et liberi gavisi sunt, et audita est lætitia Jerusalem procul."
+        "Clem-Saints": "et immolaverunt in die illa victimas magnas, et lætati sunt: Deus enim lætificaverat eos lætitia magna: sed et uxores eorum et liberi gavisi sunt, et audita est lætitia Jerusalem procul.",
+        "VulgHetzenauer (1906)": "et immolaverunt in die illa victimas magnas, et lætati sunt: Deus enim lætificaverat eos lætitia magna: sed et uxores eorum et liberi gavisi sunt, et audita est lætitia Ierusalem procul.",
+        "VulgConte (2009)": "et immolaverunt in die illa victimas magnas, et lætati sunt: Deus enim lætificaverat eos lætitia magna: sed et uxores eorum et liberi gavisi sunt, et audita est lætitia Ierusalem procul.",
+        "VulgSistina (1590)": "et immolaverunt in die illa victimas magnas, et laetati sunt: Deus enim laetificaverat eos laetitia magna: sed et uxores eorum et liberi gavisi sunt, et audita est laetitia Ierusalem procul."
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "12:42"
+        "Clem1598-USFX": "12:42",
+        "VulgHetzenauer (1906)": "12:42",
+        "VulgConte (2009)": "12:42",
+        "VulgSistina (1590)": "12:42"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 12:42 (re-aligned by content).",
@@ -852,14 +1306,41 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Recensuerunt quoque in die illa viros super gazophylacia thesauri ad libamina, et ad primitias, et ad decimas, ut introferrent per eos principes civitatis in decore gratiarum actionis, sacerdotes et Levitas: quia lætificatus est Juda in sacerdotibus et Levitis adstantibus.",
-        "Clem-Saints": "Recensuerunt quoque in die illa viros super gazophylacia thesauri ad libamina, et ad primitias, et ad decimas, ut introferrent per eos principes civitatis in decore gratiarum actionis, sacerdotes et Levitas: quia lætificatus est Juda in sacerdotibus et Levitis adstantibus."
+        "Clem-Saints": "Recensuerunt quoque in die illa viros super gazophylacia thesauri ad libamina, et ad primitias, et ad decimas, ut introferrent per eos principes civitatis in decore gratiarum actionis, sacerdotes et Levitas: quia lætificatus est Juda in sacerdotibus et Levitis adstantibus.",
+        "VulgHetzenauer (1906)": "Recensuerunt quoque in die illa viros super gazophylacia thesauri ad libamina, et ad primitias, et ad decimas, ut introferrent per eos principes civitatis in decore gratiarum actionis, Sacerdotes et Levitas: quia lætificatus est Iuda in Sacerdotibus et Levitis astantibus.",
+        "VulgConte (2009)": "Recensuerunt quoque in die illa viros super gazophylacia thesauri ad libamina, et ad primitias, et ad decimas, ut introferrent per eos principes civitatis in decore gratiarum actionis, Sacerdotes et Levitas: quia lætificatus est Iuda in Sacerdotibus et Levitis astantibus.",
+        "VulgSistina (1590)": "Recensuerunt quoque in die illa viros super gazophylacia thesauri ad libamina, et ad primitias, et ad decimas, ut introferrent per eos principes civitatis in decore gratiarum actionis, Sacerdotes et Levitas: quia laetificatus est Iuda in Sacerdotibus et Levitis astantibus."
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "12:43"
+        "Clem1598-USFX": "12:43",
+        "VulgHetzenauer (1906)": "12:43",
+        "VulgConte (2009)": "12:43",
+        "VulgSistina (1590)": "12:43"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "adstantibus. / astantibus.",
+            "adstantibus. / astantibus.",
+            "adstantibus. / astantibus."
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 12:43 (re-aligned by content).",
       "human_locked": false,
       "analysis": [],
@@ -873,12 +1354,23 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et custodierunt observationem Dei sui, et observationem expiationis, et cantores, et janitores juxta præceptum David, et Salomonis filii ejus,",
-        "Clem-Saints": "Et custodierunt observationem Dei sui, et observationem expiationis, et cantores, et janitores juxta præceptum David, et Salomonis filii ejus,"
+        "Clem-Saints": "Et custodierunt observationem Dei sui, et observationem expiationis, et cantores, et janitores juxta præceptum David, et Salomonis filii ejus,",
+        "VulgHetzenauer (1906)": "Et custodierunt observationem Dei sui, et observationem expiationis, et cantores, et ianitores iuxta præceptum David, et Salomonis filii eius,",
+        "VulgConte (2009)": "Et custodierunt observationem Dei sui, et observationem expiationis, et cantores, et ianitores iuxta præceptum David, et Salomonis filii eius,",
+        "VulgSistina (1590)": "Et custodierunt observationem Dei sui, et observationem expiationis, et cantores, et ianitores iuxta praeceptum David, et Salomonis filii eius,"
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "12:44"
+        "Clem1598-USFX": "12:44",
+        "VulgHetzenauer (1906)": "12:44",
+        "VulgConte (2009)": "12:44",
+        "VulgSistina (1590)": "12:44"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 12:44 (re-aligned by content).",
@@ -894,12 +1386,23 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "quia in diebus David et Asaph ab exordio erant principes constituti cantorum in carmine laudantium et confitentium Deo.",
-        "Clem-Saints": "quia in diebus David et Asaph ab exordio erant principes constituti cantorum in carmine laudantium et confitentium Deo."
+        "Clem-Saints": "quia in diebus David et Asaph ab exordio erant principes constituti cantorum in carmine laudantium et confitentium Deo.",
+        "VulgHetzenauer (1906)": "quia in diebus David et Asaph ab exordio erant principes constituti cantorum in carmine laudantium, et confitentium Deo.",
+        "VulgConte (2009)": "quia in diebus David et Asaph ab exordio erant principes constituti cantorum in carmine laudantium, et confitentium Deo.",
+        "VulgSistina (1590)": "quia in diebus David et Asaph ab exordio erant principes constituti cantorum in carmine laudantium, et confitentium Deo."
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "12:45"
+        "Clem1598-USFX": "12:45",
+        "VulgHetzenauer (1906)": "12:45",
+        "VulgConte (2009)": "12:45",
+        "VulgSistina (1590)": "12:45"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 12:45 (re-aligned by content).",
@@ -915,12 +1418,23 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et omnis Israël in diebus Zorobabel et in diebus Nehemiæ, dabant partes cantoribus et janitoribus per dies singulos, et sanctificabant Levitas, et Levitæ sanctificabant filios Aaron.",
-        "Clem-Saints": "Et omnis Israël in diebus Zorobabel et in diebus Nehemiæ, dabant partes cantoribus et janitoribus per dies singulos, et sanctificabant Levitas, et Levitæ sanctificabant filios Aaron."
+        "Clem-Saints": "Et omnis Israël in diebus Zorobabel et in diebus Nehemiæ, dabant partes cantoribus et janitoribus per dies singulos, et sanctificabant Levitas, et Levitæ sanctificabant filios Aaron.",
+        "VulgHetzenauer (1906)": "Et omnis Israel, in diebus Zorobabel, et in diebus Nehemiæ dabant partes cantoribus et ianitoribus per dies singulos, et sanctificabant Levitas, et Levitæ sanctificabant filios Aaron.",
+        "VulgConte (2009)": "Et omnis Israel, in diebus Zorobabel, et in diebus Nehemiæ dabant partes cantoribus et ianitoribus per dies singulos, et sanctificabant Levitas, et Levitæ sanctificabant filios Aaron.",
+        "VulgSistina (1590)": "Et omnis Israel, in diebus Zorobabel, et in diebus Nehemiae dabant partes cantoribus et ianitoribus per dies singulos, et sanctificabant Levitas, et Levitae sanctificabant filios Aaron."
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "12:46"
+        "Clem1598-USFX": "12:46",
+        "VulgHetzenauer (1906)": "12:46",
+        "VulgConte (2009)": "12:46",
+        "VulgSistina (1590)": "12:46"
       },
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 12:46 (re-aligned by content).",

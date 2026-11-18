@@ -47,6 +47,11 @@ Two grammar checks catch OCR slips that make another common form, where counts c
 
 **Documented repairs of the Swete copies** (`studio/source_repairs.py`; evidence in `docs/RAHLFS-CHECK-2026-11-17.md`). About 40 known slips are mended at import, each only while the copy reads exactly as recorded, and each logged with the chapter. These include keying slips of the transcription (Σαμονὴλ, a skipped clause in Judg 11:19), words in the OCR copies that follow Rahlfs rather than Swete (3 Kgdms 2:3, 21:25, 21:32), and places where Swete divides verses differently from Brenton (Judg 2:14–15, Song 7:1, Prov 31:26–27, Eccl 7–9, Num 16:36–17:28, Dan 3:77–78, Josh 12:20–22). A wrong word becomes a gap that casts no vote, so the other copies of Swete decide. No word is ever supplied, and the original files are untouched.
 
+**Majority and ecclesiastical editions are apparatus witnesses** (`catalog.APPARATUS_ONLY`, `studio/apparatus_witnesses.py`).
+- **The editions:** the Orthodox Septuagint; Boyd's TCGNT, the 1904 Patriarchal text, and Scrivener's and Boyd's TR in the NT; Ben Chayyim (1525) and Letteris (1852) in Hebrew; Hetzenauer (1906), Conte (2009) and the Sixtine Vulgate (1590) in Latin.
+- **How they are collated:** each is re-aligned to the numbering anchor like every witness. It is then collated against the adopted text and added to every apparatus unit on the side it supports. Where it differs in substance from a text the voting editions agree on, a new unit records its reading. Spelling, accent and pointing differences go to the disregarded log; in Hebrew a unit is made only when the consonants differ or a word is added or missing. A verse only these editions print is noted with the chapter, not printed.
+- **What they never do:** vote, choose a spelling or feed the lexicon. So the edition keeps its basis: Swete's Codex Vaticanus, reasoned eclecticism in the NT (the Byzantine stream keeps its two votes, RP2018 and the TR), MAM's pointing, and the Saints Clementine.
+
 ### AI brains (`studio/brains/`)
 
 - `offline_philological` *(default)* — the deterministic engine described above; no network.

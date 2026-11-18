@@ -7,7 +7,7 @@
   "usfm_code": "PSA",
   "chapter": 110,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:10:55Z",
+  "updated_at": "2026-11-18T03:17:23Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -28,6 +28,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 78749,
@@ -37,10 +60,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Alleluja. Confitebor tibi, Domine, in toto corde meo, in consilio justorum, et congregatione.",
-        "Clem-Saints": "Alleluja . Confitebor tibi, Domine, in toto corde meo, in consilio justorum, et congregatione."
+        "Clem-Saints": "Alleluja . Confitebor tibi, Domine, in toto corde meo, in consilio justorum, et congregatione.",
+        "VulgHetzenauer (1906)": "Alleluia. Confitebor tibi Domine in toto corde meo: in consilio iustorum, et congregatione.",
+        "VulgConte (2009)": "Alleluia. Confitebor tibi Domine in toto corde meo: in consilio iustorum, et congregatione.",
+        "VulgSistina (1590)": "Alleluia. Confitebor tibi Domine in toto corde meo: in consilio iustorum, et congregatione."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [
         {
@@ -68,10 +99,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Magna opera Domini: exquisita in omnes voluntates ejus.",
-        "Clem-Saints": "Magna opera Domini: exquisita in omnes voluntates ejus."
+        "Clem-Saints": "Magna opera Domini: exquisita in omnes voluntates ejus.",
+        "VulgHetzenauer (1906)": "Magna opera Domini: exquisita in omnes voluntates eius.",
+        "VulgConte (2009)": "Magna opera Domini: exquisita in omnes voluntates eius.",
+        "VulgSistina (1590)": "Magna opera Domini: exquisita in omnes voluntates eius."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -87,10 +126,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Confessio et magnificentia opus ejus, et justitia ejus manet in sæculum sæculi.",
-        "Clem-Saints": "Confessio et magnificentia opus ejus, et justitia ejus manet in sæculum sæculi."
+        "Clem-Saints": "Confessio et magnificentia opus ejus, et justitia ejus manet in sæculum sæculi.",
+        "VulgHetzenauer (1906)": "Confessio et magnificentia opus eius: et iustitia eius manet in sæculum sæculi.",
+        "VulgConte (2009)": "Confessio et magnificentia opus eius: et iustitia eius manet in sæculum sæculi.",
+        "VulgSistina (1590)": "Confessio et magnificentia opus eius: et iustitia eius manet in saeculum saeculi."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -106,10 +153,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Memoriam fecit mirabilium suorum, misericors et miserator Dominus.",
-        "Clem-Saints": "Memoriam fecit mirabilium suorum, misericors et miserator Dominus."
+        "Clem-Saints": "Memoriam fecit mirabilium suorum, misericors et miserator Dominus.",
+        "VulgHetzenauer (1906)": "Memoriam fecit mirabilium suorum, misericors et miserator Dominus:",
+        "VulgConte (2009)": "Memoriam fecit mirabilium suorum, misericors et miserator Dominus:",
+        "VulgSistina (1590)": "Memoriam fecit mirabilium suorum, misericors et miserator Dominus:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -125,10 +180,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Escam dedit timentibus se; memor erit in sæculum testamenti sui.",
-        "Clem-Saints": "Escam dedit timentibus se; memor erit in sæculum testamenti sui."
+        "Clem-Saints": "Escam dedit timentibus se; memor erit in sæculum testamenti sui.",
+        "VulgHetzenauer (1906)": "escam dedit timentibus se. Memor erit in sæculum testamenti sui:",
+        "VulgConte (2009)": "escam dedit timentibus se. Memor erit in sæculum testamenti sui:",
+        "VulgSistina (1590)": "escam dedit timentibus se. Memor erit in saeculum testamenti sui:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -144,12 +207,36 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Virtutem operum suorum annuntiabit populo suo,",
-        "Clem-Saints": "Virtutem operum suorum annuntiabit populo suo,"
+        "Clem-Saints": "Virtutem operum suorum annuntiabit populo suo,",
+        "VulgHetzenauer (1906)": "virtutem operum suorum annunciabit populo suo:",
+        "VulgConte (2009)": "virtutem operum suorum annunciabit populo suo:",
+        "VulgSistina (1590)": "virtutem operum suorum annunciabit populo suo:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "annuntiabit / annunciabit",
+            "annuntiabit / annunciabit",
+            "annuntiabit / annunciabit"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -162,12 +249,36 @@
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
-        "Clem1598-USFX": "ut det illis hæreditatem gentium. Opera manuum ejus veritas et judicium."
+        "Clem1598-USFX": "ut det illis hæreditatem gentium. Opera manuum ejus veritas et judicium.",
+        "VulgHetzenauer (1906)": "Ut det illis hereditatem gentium: opera manuum eius veritas, et iudicium.",
+        "VulgConte (2009)": "Ut det illis hereditatem gentium: opera manuum eius veritas, et iudicium.",
+        "VulgSistina (1590)": "Ut det illis hereditatem gentium: opera manuum eius veritas, et iudicium."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "hæreditatem / hereditatem",
+            "hæreditatem / hereditatem",
+            "hæreditatem / hereditatem"
+          ],
+          "witnesses": [
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -181,10 +292,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Fidelia omnia mandata ejus, confirmata in sæculum sæculi, facta in veritate et æquitate.",
-        "Clem-Saints": "Fidelia omnia mandata ejus, confirmata in sæculum sæculi, facta in veritate et æquitate."
+        "Clem-Saints": "Fidelia omnia mandata ejus, confirmata in sæculum sæculi, facta in veritate et æquitate.",
+        "VulgHetzenauer (1906)": "Fidelia omnia mandata eius: confirmata in sæculum sæculi, facta in veritate et æquitate.",
+        "VulgConte (2009)": "Fidelia omnia mandata eius: confirmata in sæculum sæculi, facta in veritate et æquitate.",
+        "VulgSistina (1590)": "Fidelia omnia mandata eius: confirmata in saeculum saeculi, facta in veritate et aequitate."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -200,10 +319,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Redemptionem misit populo suo; mandavit in æternum testamentum suum. Sanctum et terribile nomen ejus.",
-        "Clem-Saints": "Redemptionem misit populo suo; mandavit in æternum testamentum suum. Sanctum et terribile nomen ejus."
+        "Clem-Saints": "Redemptionem misit populo suo; mandavit in æternum testamentum suum. Sanctum et terribile nomen ejus.",
+        "VulgHetzenauer (1906)": "Redemptionem misit populo suo: mandavit in æternum testamentum suum. Sanctum, et terribile nomen eius:",
+        "VulgConte (2009)": "Redemptionem misit populo suo: mandavit in æternum testamentum suum. Sanctum, et terribile nomen eius:",
+        "VulgSistina (1590)": "Redemptionem misit populo suo: mandavit in aeternum testamentum suum. Sanctum, et terribile nomen eius:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -219,10 +346,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Initium sapientiæ timor Domini; intellectus bonus omnibus facientibus eum: laudatio ejus manet in sæculum sæculi.",
-        "Clem-Saints": "Initium sapientiæ timor Domini; intellectus bonus omnibus facientibus eum: laudatio ejus manet in sæculum sæculi."
+        "Clem-Saints": "Initium sapientiæ timor Domini; intellectus bonus omnibus facientibus eum: laudatio ejus manet in sæculum sæculi.",
+        "VulgHetzenauer (1906)": "initium sapientiæ timor Domini. Intellectus bonus omnibus facientibus eum: laudatio eius manet in sæculum sæculi.",
+        "VulgConte (2009)": "initium sapientiæ timor Domini. Intellectus bonus omnibus facientibus eum: laudatio eius manet in sæculum sæculi.",
+        "VulgSistina (1590)": "initium sapientiae timor Domini. Intellectus bonus omnibus facientibus eum: laudatio eius manet in saeculum saeculi."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",

@@ -7,7 +7,7 @@
   "usfm_code": "JOB",
   "chapter": 22,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-17T15:10:47Z",
+  "updated_at": "2026-11-18T03:17:13Z",
   "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
   "versification_anchor": "Clem-Saints",
   "orthographic_base": "Clem1598-USFX",
@@ -28,6 +28,29 @@
       "license": "Public Domain"
     }
   ],
+  "apparatus_witnesses": [
+    {
+      "siglum": "VulgHetzenauer (1906)",
+      "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
+      "tier": 1,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgConte (2009)",
+      "title": "Vulgata Clementina — Conte SacredBible Edition (2009)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "VulgSistina (1590)",
+      "title": "Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590)",
+      "tier": 3,
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    }
+  ],
   "verses": [
     {
       "id": 76285,
@@ -37,10 +60,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Respondens autem Eliphaz Themanites, dixit:",
-        "Clem-Saints": "Respondens autem Eliphaz Themanites, dixit:"
+        "Clem-Saints": "Respondens autem Eliphaz Themanites, dixit:",
+        "VulgHetzenauer (1906)": "Respondens autem Eliphaz Themanites, dixit:",
+        "VulgConte (2009)": "Respondens autem Eliphaz Themanites, dixit:",
+        "VulgSistina (1590)": "Respondens autem Eliphaz Themanites, dixit:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -56,10 +87,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Numquid Deo potest comparari homo, etiam cum perfectæ fuerit scientiæ?",
-        "Clem-Saints": "Numquid Deo potest comparari homo, etiam cum perfectæ fuerit scientiæ?"
+        "Clem-Saints": "Numquid Deo potest comparari homo, etiam cum perfectæ fuerit scientiæ?",
+        "VulgHetzenauer (1906)": "Numquid Deo potest comparari homo, etiam cum perfectæ fuerit scientiæ?",
+        "VulgConte (2009)": "Numquid Deo potest comparari homo, etiam cum perfectæ fuerit scientiæ?",
+        "VulgSistina (1590)": "Numquid Deo potest comparari homo, etiam cum perfectae fuerit scientiae?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -75,11 +114,48 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Quid prodest Deo, si justus fueris? aut quid ei confers, si immaculata fuerit via tua?",
-        "Clem-Saints": "Quid prodest Deo, si justus fueris? aut quid ei confers, si immaculata fuerit via tua?"
+        "Clem-Saints": "Quid prodest Deo, si justus fueris? aut quid ei confers, si immaculata fuerit via tua?",
+        "VulgHetzenauer (1906)": "Qui prodest Deo si iustus fueris? aut quid ei confers si immaculata fuerit via tua?",
+        "VulgConte (2009)": "Qui prodest Deo si iustus fueris? aut quid ei confers si immaculata fuerit via tua?",
+        "VulgSistina (1590)": "Quid prodest Deo si iustus fueris? aut quid ei confers si immaculata fuerit via tua?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
-      "apparatus": [],
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Quid",
+          "lemma_witnesses": [
+            "Clem-Saints",
+            "Clem1598-USFX",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Qui",
+              "witnesses": [
+                "VulgConte (2009)",
+                "VulgHetzenauer (1906)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "word_index": 0,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "quid",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -94,10 +170,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Numquid timens arguet te, et veniet tecum in judicium,",
-        "Clem-Saints": "Numquid timens arguet te, et veniet tecum in judicium,"
+        "Clem-Saints": "Numquid timens arguet te, et veniet tecum in judicium,",
+        "VulgHetzenauer (1906)": "Numquid timens arguet te, et veniet tecum in iudicium,",
+        "VulgConte (2009)": "Numquid timens arguet te, et veniet tecum in iudicium,",
+        "VulgSistina (1590)": "Numquid timens arguet te, et veniet tecum in iudicium,"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -113,10 +197,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "et non propter malitiam tuam plurimam, et infinitas iniquitates tuas?",
-        "Clem-Saints": "et non propter malitiam tuam plurimam, et infinitas iniquitates tuas?"
+        "Clem-Saints": "et non propter malitiam tuam plurimam, et infinitas iniquitates tuas?",
+        "VulgHetzenauer (1906)": "Et non propter malitiam tuam plurimam, et infinitas iniquitates tuas?",
+        "VulgConte (2009)": "Et non propter malitiam tuam plurimam, et infinitas iniquitates tuas?",
+        "VulgSistina (1590)": "Et non propter malitiam tuam plurimam, et infinitas iniquitates tuas?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -132,10 +224,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Abstulisti enim pignus fratrum tuorum sine causa, et nudos spoliasti vestibus.",
-        "Clem-Saints": "Abstulisti enim pignus fratrum tuorum sine causa, et nudos spoliasti vestibus."
+        "Clem-Saints": "Abstulisti enim pignus fratrum tuorum sine causa, et nudos spoliasti vestibus.",
+        "VulgHetzenauer (1906)": "Abstulisti enim pignus fratrum tuorum sine causa, et nudos spoliasti vestibus.",
+        "VulgConte (2009)": "Abstulisti enim pignus fratrum tuorum sine causa, et nudos spoliasti vestibus.",
+        "VulgSistina (1590)": "Abstulisti enim pignus fratrum tuorum sine causa, et nudos spoliasti vestibus."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -151,10 +251,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Aquam lasso non dedisti, et esurienti subtraxisti panem.",
-        "Clem-Saints": "Aquam lasso non dedisti, et esurienti subtraxisti panem."
+        "Clem-Saints": "Aquam lasso non dedisti, et esurienti subtraxisti panem.",
+        "VulgHetzenauer (1906)": "Aquam lasso non dedisti, et esurienti subtraxisti panem.",
+        "VulgConte (2009)": "Aquam lasso non dedisti, et esurienti subtraxisti panem.",
+        "VulgSistina (1590)": "Aquam lasso non dedisti, et esurienti subtraxisti panem."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -170,10 +278,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "In fortitudine brachii tui possidebas terram, et potentissimus obtinebas eam.",
-        "Clem-Saints": "In fortitudine brachii tui possidebas terram, et potentissimus obtinebas eam."
+        "Clem-Saints": "In fortitudine brachii tui possidebas terram, et potentissimus obtinebas eam.",
+        "VulgHetzenauer (1906)": "In fortitudine brachii tui possidebas terram, et potentissimus obtinebas eam.",
+        "VulgConte (2009)": "In fortitudine brachii tui possidebas terram, et potentissimus obtinebas eam.",
+        "VulgSistina (1590)": "In fortitudine brachii tui possidebas terram, et potentissimus obtinebas eam."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -189,10 +305,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Viduas dimisisti vacuas, et lacertos pupillorum comminuisti.",
-        "Clem-Saints": "Viduas dimisisti vacuas, et lacertos pupillorum comminuisti."
+        "Clem-Saints": "Viduas dimisisti vacuas, et lacertos pupillorum comminuisti.",
+        "VulgHetzenauer (1906)": "Viduas dimisisti vacuas, et lacertos pupillorum comminuisti.",
+        "VulgConte (2009)": "Viduas dimisisti vacuas, et lacertos pupillorum comminuisti.",
+        "VulgSistina (1590)": "Viduas dimisisti vacuas, et lacertos pupillorum comminuisti."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -208,10 +332,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Propterea circumdatus es laqueis, et conturbat te formido subita.",
-        "Clem-Saints": "Propterea circumdatus es laqueis, et conturbat te formido subita."
+        "Clem-Saints": "Propterea circumdatus es laqueis, et conturbat te formido subita.",
+        "VulgHetzenauer (1906)": "Propterea circumdatus es laqueis, et conturbat te formido subita.",
+        "VulgConte (2009)": "Propterea circumdatus es laqueis, et conturbat te formido subita.",
+        "VulgSistina (1590)": "Propterea circumdatus es laqueis, et conturbat te formido subita."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -227,10 +359,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et putabas te tenebras non visurum, et impetu aquarum inundantium non oppressum iri?",
-        "Clem-Saints": "Et putabas te tenebras non visurum, et impetu aquarum inundantium non oppressum iri?"
+        "Clem-Saints": "Et putabas te tenebras non visurum, et impetu aquarum inundantium non oppressum iri?",
+        "VulgHetzenauer (1906)": "Et putabas te tenebras non visurum, et impetu aquarum inundantium non oppressum iri?",
+        "VulgConte (2009)": "Et putabas te tenebras non visurum, et impetu aquarum inundantium non oppressum iri?",
+        "VulgSistina (1590)": "Et putabas te tenebras non visurum, et impetu aquarum inundantium non oppressum iri?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -246,10 +386,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "an non cogitas quod Deus excelsior cælo sit, et super stellarum verticem sublimetur?",
-        "Clem-Saints": "an non cogitas quod Deus excelsior cælo sit, et super stellarum verticem sublimetur?"
+        "Clem-Saints": "an non cogitas quod Deus excelsior cælo sit, et super stellarum verticem sublimetur?",
+        "VulgHetzenauer (1906)": "An non cogitas quod Deus excelsior cælo sit, et super stellarum verticem sublimetur?",
+        "VulgConte (2009)": "An non cogitas quod Deus excelsior cælo sit, et super stellarum verticem sublimetur?",
+        "VulgSistina (1590)": "An non cogitas quod Deus excelsior caelo sit, et super stellarum verticem sublimetur?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -265,10 +413,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Et dicis: Quid enim novit Deus? et quasi per caliginem judicat.",
-        "Clem-Saints": "Et dicis: Quid enim novit Deus? et quasi per caliginem judicat."
+        "Clem-Saints": "Et dicis: Quid enim novit Deus? et quasi per caliginem judicat.",
+        "VulgHetzenauer (1906)": "Et dicis: Quid enim novit Deus? et quasi per caliginem iudicat.",
+        "VulgConte (2009)": "Et dicis: Quid enim novit Deus? et quasi per caliginem iudicat,",
+        "VulgSistina (1590)": "Et dicis: Quid enim novit Deus? et quasi per caliginem iudicat."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -284,10 +440,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Nubes latibulum ejus, nec nostra considerat, et circa cardines cæli perambulat.",
-        "Clem-Saints": "Nubes latibulum ejus, nec nostra considerat, et circa cardines cæli perambulat."
+        "Clem-Saints": "Nubes latibulum ejus, nec nostra considerat, et circa cardines cæli perambulat.",
+        "VulgHetzenauer (1906)": "Nubes latibulum eius, nec nostra considerat, et circa cardines cæli perambulat.",
+        "VulgConte (2009)": "Nubes latibulum eius, nec nostra considerat, et circa cardines cæli perambulat.",
+        "VulgSistina (1590)": "Nubes latibulum eius, nec nostra considerat, et circa cardines caeli perambulat."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -303,10 +467,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Numquid semitam sæculorum custodire cupis, quam calcaverunt viri iniqui,",
-        "Clem-Saints": "Numquid semitam sæculorum custodire cupis, quam calcaverunt viri iniqui,"
+        "Clem-Saints": "Numquid semitam sæculorum custodire cupis, quam calcaverunt viri iniqui,",
+        "VulgHetzenauer (1906)": "Numquid semitam sæculorum custodire cupis, quam calcaverunt viri iniqui?",
+        "VulgConte (2009)": "Numquid semitam sæculorum custodire cupis, quam calcaverunt viri iniqui?",
+        "VulgSistina (1590)": "Numquid semitam saeculorum custodire cupis, quam calcaverunt viri iniqui?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -322,10 +494,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "qui sublati sunt ante tempus suum, et fluvius subvertit fundamentum eorum?",
-        "Clem-Saints": "qui sublati sunt ante tempus suum, et fluvius subvertit fundamentum eorum?"
+        "Clem-Saints": "qui sublati sunt ante tempus suum, et fluvius subvertit fundamentum eorum?",
+        "VulgHetzenauer (1906)": "Qui sublati sunt ante tempus suum, et fluvius subvertit fundamentum eorum:",
+        "VulgConte (2009)": "Qui sublati sunt ante tempus suum, et fluvius subvertit fundamentum eorum:",
+        "VulgSistina (1590)": "Qui sublati sunt ante tempus suum, et fluvius subvertit fundamentum eorum:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -341,10 +521,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Qui dicebant Deo: Recede a nobis: et quasi nihil posset facere Omnipotens, æstimabant eum,",
-        "Clem-Saints": "Qui dicebant Deo: Recede a nobis: et quasi nihil posset facere Omnipotens, æstimabant eum,"
+        "Clem-Saints": "Qui dicebant Deo: Recede a nobis: et quasi nihil posset facere Omnipotens, æstimabant eum,",
+        "VulgHetzenauer (1906)": "Qui dicebant Deo: Recede a nobis: et quasi nihil posset facere Omnipotens, æstimabant eum:",
+        "VulgConte (2009)": "Qui dicebant Deo: Recede a nobis: et quasi nihil posset facere Omnipotens, æstimabant eum:",
+        "VulgSistina (1590)": "Qui dicebant Deo: Recede a nobis: et quasi nihil posset facere Omnipotens, aestimabant eum:"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -360,10 +548,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "cum ille implesset domos eorum bonis: quorum sententia procul sit a me.",
-        "Clem-Saints": "cum ille implesset domos eorum bonis: quorum sententia procul sit a me."
+        "Clem-Saints": "cum ille implesset domos eorum bonis: quorum sententia procul sit a me.",
+        "VulgHetzenauer (1906)": "Cum ille implesset domos eorum bonis, quorum sententia procul sit a me.",
+        "VulgConte (2009)": "Cum ille implesset domos eorum bonis, quorum sententia procul sit a me.",
+        "VulgSistina (1590)": "Cum ille implesset domos eorum bonis, quorum sententia procul sit a me."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -379,10 +575,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Videbunt justi, et lætabuntur, et innocens subsannabit eos:",
-        "Clem-Saints": "Videbunt justi, et lætabuntur, et innocens subsannabit eos:"
+        "Clem-Saints": "Videbunt justi, et lætabuntur, et innocens subsannabit eos:",
+        "VulgHetzenauer (1906)": "Videbunt iusti, et lætabuntur, et innocens subsannabit eos.",
+        "VulgConte (2009)": "Videbunt iusti, et lætabuntur, et innocens subsannabit eos.",
+        "VulgSistina (1590)": "Videbunt iusti, et laetabuntur, et innocens subsannabit eos."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -398,10 +602,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "nonne succisa est erectio eorum? et reliquias eorum devoravit ignis?",
-        "Clem-Saints": "nonne succisa est erectio eorum? et reliquias eorum devoravit ignis?"
+        "Clem-Saints": "nonne succisa est erectio eorum? et reliquias eorum devoravit ignis?",
+        "VulgHetzenauer (1906)": "Nonne succisa est erectio eorum, et reliquias eorum devoravit ignis?",
+        "VulgConte (2009)": "Nonne succisa est erectio eorum, et reliquias eorum devoravit ignis?",
+        "VulgSistina (1590)": "Nonne succisa est erectio eorum, et reliquias eorum devoravit ignis?"
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -417,10 +629,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Acquiesce igitur ei, et habeto pacem, et per hæc habebis fructus optimos.",
-        "Clem-Saints": "Acquiesce igitur ei, et habeto pacem, et per hæc habebis fructus optimos."
+        "Clem-Saints": "Acquiesce igitur ei, et habeto pacem, et per hæc habebis fructus optimos.",
+        "VulgHetzenauer (1906)": "Acquiesce igitur ei, et habeto pacem: et per hæc habebis fructus optimos.",
+        "VulgConte (2009)": "Acquiesce igitur ei, et habeto pacem: et per hæc habebis fructus optimos.",
+        "VulgSistina (1590)": "Acquiesce igitur ei, et habeto pacem: et per haec habebis fructus optimos."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -436,10 +656,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Suscipe ex ore illius legem, et pone sermones ejus in corde tuo.",
-        "Clem-Saints": "Suscipe ex ore illius legem, et pone sermones ejus in corde tuo."
+        "Clem-Saints": "Suscipe ex ore illius legem, et pone sermones ejus in corde tuo.",
+        "VulgHetzenauer (1906)": "Suscipe ex ore illius legem, et pone sermones eius in corde tuo.",
+        "VulgConte (2009)": "Suscipe ex ore illius legem, et pone sermones eius in corde tuo.",
+        "VulgSistina (1590)": "Suscipe ex ore illius legem, et pone sermones eius in corde tuo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -455,10 +683,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Si reversus fueris ad Omnipotentem, ædificaberis, et longe facies iniquitatem a tabernaculo tuo.",
-        "Clem-Saints": "Si reversus fueris ad Omnipotentem, ædificaberis, et longe facies iniquitatem a tabernaculo tuo."
+        "Clem-Saints": "Si reversus fueris ad Omnipotentem, ædificaberis, et longe facies iniquitatem a tabernaculo tuo.",
+        "VulgHetzenauer (1906)": "Si reversus fueris ad Omnipotentem, ædificaberis, et longe facies iniquitatem a tabernaculo tuo.",
+        "VulgConte (2009)": "Si reversus fueris ad Omnipotentem, ædificaberis, et longe facies iniquitatem a tabernaculo tuo.",
+        "VulgSistina (1590)": "Si reversus fueris ad Omnipotentem, aedificaberis, et longe facies iniquitatem a tabernaculo tuo."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -474,10 +710,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Dabit pro terra silicem, et pro silice torrentes aureos.",
-        "Clem-Saints": "Dabit pro terra silicem, et pro silice torrentes aureos."
+        "Clem-Saints": "Dabit pro terra silicem, et pro silice torrentes aureos.",
+        "VulgHetzenauer (1906)": "Dabit pro terra silicem, et pro silice torrentes aureos.",
+        "VulgConte (2009)": "Dabit pro terra silicem, et pro silice torrentes aureos.",
+        "VulgSistina (1590)": "Dabit pro terra silicem, et pro silice torrentes aureos."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -493,10 +737,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Eritque Omnipotens contra hostes tuos, et argentum coacervabitur tibi.",
-        "Clem-Saints": "Eritque Omnipotens contra hostes tuos, et argentum coacervabitur tibi."
+        "Clem-Saints": "Eritque Omnipotens contra hostes tuos, et argentum coacervabitur tibi.",
+        "VulgHetzenauer (1906)": "Eritque Omnipotens contra hostes tuos, et argentum coacervabitur tibi.",
+        "VulgConte (2009)": "Eritque Omnipotens contra hostes tuos, et argentum coacervabitur tibi.",
+        "VulgSistina (1590)": "Eritque Omnipotens contra hostes tuos, et argentum coacervabitur tibi."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -512,10 +764,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Tunc super Omnipotentem deliciis afflues, et elevabis ad Deum faciem tuam.",
-        "Clem-Saints": "Tunc super Omnipotentem deliciis afflues, et elevabis ad Deum faciem tuam."
+        "Clem-Saints": "Tunc super Omnipotentem deliciis afflues, et elevabis ad Deum faciem tuam.",
+        "VulgHetzenauer (1906)": "Tunc super Omnipotentem deliciis afflues, et elevabis ad Deum faciem tuam.",
+        "VulgConte (2009)": "Tunc super Omnipotentem deliciis afflues, et elevabis ad Deum faciem tuam.",
+        "VulgSistina (1590)": "Tunc super Omnipotentem deliciis afflues, et elevabis ad Deum faciem tuam."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -531,10 +791,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Rogabis eum, et exaudiet te, et vota tua reddes.",
-        "Clem-Saints": "Rogabis eum, et exaudiet te, et vota tua reddes."
+        "Clem-Saints": "Rogabis eum, et exaudiet te, et vota tua reddes.",
+        "VulgHetzenauer (1906)": "Rogabis eum, et exaudiet te, et vota tua reddes.",
+        "VulgConte (2009)": "Rogabis eum, et exaudiet te, et vota tua reddes.",
+        "VulgSistina (1590)": "Rogabis eum, et exaudiet te, et vota tua reddes."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -550,10 +818,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Decernes rem, et veniet tibi, et in viis tuis splendebit lumen.",
-        "Clem-Saints": "Decernes rem, et veniet tibi, et in viis tuis splendebit lumen."
+        "Clem-Saints": "Decernes rem, et veniet tibi, et in viis tuis splendebit lumen.",
+        "VulgHetzenauer (1906)": "Decernes rem, et veniet tibi, et in viis tuis splendebit lumen.",
+        "VulgConte (2009)": "Decernes rem, et veniet tibi, et in viis tuis splendebit lumen.",
+        "VulgSistina (1590)": "Decernes rem, et veniet tibi, et in viis tuis splendebit lumen."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -569,10 +845,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Qui enim humiliatus fuerit, erit in gloria, et qui inclinaverit oculos, ipse salvabitur.",
-        "Clem-Saints": "Qui enim humiliatus fuerit, erit in gloria, et qui inclinaverit oculos, ipse salvabitur."
+        "Clem-Saints": "Qui enim humiliatus fuerit, erit in gloria, et qui inclinaverit oculos, ipse salvabitur.",
+        "VulgHetzenauer (1906)": "Qui enim humiliatus fuerit, erit in gloria: et qui inclinaverit oculos, ipse salvabitur.",
+        "VulgConte (2009)": "Qui enim humiliatus fuerit, erit in gloria: et qui inclinaverit oculos, ipse salvabitur.",
+        "VulgSistina (1590)": "Qui enim humiliatus fuerit, erit in gloria: et qui inclinaverit oculos, ipse salvabitur."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
@@ -588,10 +872,18 @@
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Clem1598-USFX": "Salvabitur innocens: salvabitur autem in munditia manuum suarum.",
-        "Clem-Saints": "Salvabitur innocens: salvabitur autem in munditia manuum suarum."
+        "Clem-Saints": "Salvabitur innocens: salvabitur autem in munditia manuum suarum.",
+        "VulgHetzenauer (1906)": "Salvabitur innocens, salvabitur autem in munditia manuum suarum.",
+        "VulgConte (2009)": "Salvabitur innocens, salvabitur autem in munditia manuum suarum.",
+        "VulgSistina (1590)": "Salvabitur innocens, salvabitur autem in munditia manuum suarum."
       },
       "absent_witnesses": [],
       "witness_refs": {},
+      "apparatus_witnesses": [
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
       "apparatus": [],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
