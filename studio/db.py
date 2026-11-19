@@ -17,6 +17,7 @@ from .catalog import (
     LATIN_RESEARCH_ROOT,
     LATIN_TRANSLATION_ROOT,
 )
+from .concordance import init_concordance_schema
 from .parsers import resolve_corpus_path
 
 DB_PATH = DATA_DIR / "studio.db"
@@ -132,6 +133,7 @@ def init_db() -> None:
             conn.execute("ALTER TABLE verses ADD COLUMN needs_review INTEGER NOT NULL DEFAULT 0")
         seed_default_witnesses(conn)
         _migrate_in_studio_paths(conn)
+        init_concordance_schema(conn)
 
 
 def _migrate_single_edition_path(raw_path: str, language: str) -> str:

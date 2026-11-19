@@ -42,6 +42,18 @@ from .collator import (
     strip_punct,
     verse_similarity,
 )
+from .concordance import (
+    export_saints_bible_pack,
+    get_concept_visual_graph,
+    get_concordance_dashboard_stats,
+    get_verse_concordance_breakdown,
+    index_saved_critical_texts,
+    list_roots_and_morphemes,
+    search_concordance_concepts,
+    seed_stepbible_and_latin_lexicons,
+    update_alignment_sense_and_lock,
+    upsert_concept_and_sense,
+)
 from .db import get_conn, init_db, utc_now
 from .exporter import ensure_repository_scaffold, export_chapter_files, sync_chapter_to_gdrive
 from .lexicon import get_lexicon
@@ -1324,3 +1336,109 @@ class CriticalTextEngine:
                 (doc_id, url, utc_now(), saved["id"]),
             )
         return doc_id, url
+
+    # ------------------------------------------------------------------
+    # The Saints Concordance (Trilingual Root, Morpheme & Sense Studio)
+    # ------------------------------------------------------------------
+    def get_concordance_stats(self) -> Dict[str, Any]:
+        with get_conn() as conn:
+            return get_concordance_dashboard_stats(conn)
+
+    def search_concordance(
+        self,
+        query: str = "",
+        lang_filter: str = "all",
+        colour_filter: str = "all",
+        limit: int = 250,
+    ) -> List[Dict[str, Any]]:
+        with get_conn() as conn:
+            return search_concordance_concepts(conn, query=query, lang_filter=lang_filter, colour_filter=colour_filter, limit=limit)
+
+    def get_concordance_concept_graph(self, concept_id: int) -> Dict[str, Any]:
+        with get_conn() as conn:
+            return get_concept_visual_graph(conn, int(concept_id))
+
+    def list_concordance_catalog(
+        self,
+        kind: str = "roots",
+        lang_filter: str = "all",
+        query: str = "",
+        limit: int = 300,
+    ) -> List[Dict[str, Any]]:
+        with get_conn() as conn:
+            return list_roots_and_morphemes(conn, kind=kind, lang_filter=lang_filter, query=query, limit=limit)
+
+    def get_verse_concordance(self, book_slug: str, chapter: int, verse: int, language: str = "greek") -> Dict[str, Any]:
+        """``chapter``/``verse`` in the numbering of ``language`` as stored in the Studio."""
+        with get_conn() as conn:
+            return get_verse_concordance_breakdown(
+                conn, book_slug=book_slug, chapter=int(chapter), verse=int(verse), language=language
+            )
+
+    def concordance_verse_in_language(self, language: str, book_slug: str, chapter: int, verse: int) -> List[Tuple[int, int]]:
+        """Saints.Bible chapter:verse -> the same verse in ``language``'s own Studio numbering ([] if none)."""
+        from .lexica import versification
+
+        return list(versification.from_saints(language, book_slug, int(chapter), int(verse)))
+
+    def seed_concordance_lexicons(
+        self,
+        stepbible_root: Optional[Path] = None,
+        include_proper_nouns: bool = False,
+    ) -> Dict[str, Any]:
+        with get_conn() as conn:
+            return seed_stepbible_and_latin_lexicons(conn, stepbible_root=stepbible_root, include_proper_nouns=include_proper_nouns)
+
+    def index_concordance_chapters(
+        self,
+        book_slug: Optional[str] = None,
+        max_chapters: int = 0,
+    ) -> Dict[str, Any]:
+        with get_conn() as conn:
+            return index_saved_critical_texts(conn, book_slug=book_slug, max_chapters=max_chapters)
+
+    def save_concordance_sense(
+        self,
+        concept_slug: str,
+        eng_base_word: str,
+        summary_note: str,
+        sense_offset: int,
+        sense_base_word: str,
+        sense_role: str,
+        usage_nuance: str,
+        theme_colour: Optional[str] = None,
+    ) -> Dict[str, int]:
+        with get_conn() as conn:
+            return upsert_concept_and_sense(
+                conn,
+                concept_slug=concept_slug,
+                eng_base_word=eng_base_word,
+                summary_note=summary_note,
+                sense_offset=int(sense_offset),
+                sense_base_word=sense_base_word,
+                sense_role=sense_role,
+                usage_nuance=usage_nuance,
+                theme_colour=theme_colour,
+            )
+
+    def set_concordance_alignment_sense(
+        self,
+        align_id: int,
+        new_sense_id: int,
+        eng_plural: bool = False,
+        lock: bool = True,
+        rationale: str = "",
+    ) -> None:
+        with get_conn() as conn:
+            update_alignment_sense_and_lock(
+                conn,
+                align_id=int(align_id),
+                new_sense_id=int(new_sense_id),
+                eng_plural=bool(eng_plural),
+                lock=bool(lock),
+                rationale=rationale,
+            )
+
+    def export_concordance_pack(self, out_dir: Optional[Path] = None) -> Dict[str, Any]:
+        with get_conn() as conn:
+            return export_saints_bible_pack(conn, out_dir=out_dir)

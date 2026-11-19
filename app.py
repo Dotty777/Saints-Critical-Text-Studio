@@ -72,12 +72,24 @@ class CriticalTextDesktopApp:
         self.selected_verse_obj: Optional[Dict[str, Any]] = None
         self.books_in_div: List[BookSpec] = []
 
+        # Tab 5 — The Saints Concordance state
+        self.conc_search_var = tk.StringVar(value="")
+        self.conc_lang_var = tk.StringVar(value="all")
+        self.conc_colour_var = tk.StringVar(value="all")
+        self.conc_atom_kind_var = tk.StringVar(value="roots")
+        self.conc_selected_concept_id: Optional[int] = None
+        self.conc_active_sense_id: Optional[int] = None
+        self.conc_loaded_graph: Optional[Dict[str, Any]] = None
+        self.conc_selected_occ: Optional[Dict[str, Any]] = None
+        self._conc_occ_by_iid: Dict[str, Dict[str, Any]] = {}
+
         self._configure_styles()
         self._build_layout()
         self._refresh_divisions_and_books()
         self._refresh_witness_table()
         self._refresh_audit_log()
         self._refresh_library_home()
+        self._refresh_concordance_tab(select_concept_id=1)
         self._load_or_collate_initial()
         self._poll_queue()
 
@@ -117,7 +129,7 @@ class CriticalTextDesktopApp:
         ).pack(anchor="w")
         tk.Label(
             title_box,
-            text="Self-Contained Trilingual Critical Edition Home, Collation Workbench & AI Witness Gatekeeper · 100% Offline",
+            text="Self-Contained Trilingual Critical Edition Home, Collation Workbench, Witness Gatekeeper & Saints Concordance · 100% Offline",
             fg="#94A3B8",
             bg="#0F172A",
             font=("Segoe UI", 9),
@@ -174,7 +186,7 @@ class CriticalTextDesktopApp:
         )
         self.lock_btn.grid(row=0, column=4)
 
-        # === Main 4-Tab Notebook ===
+        # === Main 5-Tab Notebook ===
         self.notebook = ttk.Notebook(self.root)
         self.notebook.pack(fill="both", expand=True, padx=10, pady=(8, 4))
 
@@ -182,16 +194,19 @@ class CriticalTextDesktopApp:
         self.tab_workbench = ttk.Frame(self.notebook)
         self.tab_gatekeeper = ttk.Frame(self.notebook)
         self.tab_settings = ttk.Frame(self.notebook)
+        self.tab_concordance = ttk.Frame(self.notebook)
 
         self.notebook.add(self.tab_home, text="  1 · Saints Critical Text Home (Library)  ")
         self.notebook.add(self.tab_workbench, text="  2 · Collation Workbench  ")
         self.notebook.add(self.tab_gatekeeper, text="  3 · Witness Gatekeeper (Add / Disregard Texts)  ")
         self.notebook.add(self.tab_settings, text="  4 · Audit Log & AI Brain Configuration  ")
+        self.notebook.add(self.tab_concordance, text="  5 · Saints Concordance (Trilingual Root Graph)  ")
 
         self._build_home_tab()
         self._build_workbench_tab()
         self._build_gatekeeper_tab()
         self._build_settings_tab()
+        self._build_concordance_tab()
 
         # === Bottom Status Bar ===
         status_bar = tk.Frame(self.root, bg="#E2E8F0", padx=12, pady=5)
@@ -462,6 +477,11 @@ class CriticalTextDesktopApp:
             text="↺ Unlock Verse",
             command=self._unlock_human_verse,
         ).pack(side="left")
+        ttk.Button(
+            btn_row,
+            text="🔗 Inspect in Concordance",
+            command=self._jump_from_workbench_to_concordance,
+        ).pack(side="right")
 
         # Sub-notebook inside right inspector: Apparatus | Witnesses & Disregarded Noise | Rationale
         insp_nb = ttk.Notebook(right_pane)
@@ -1548,6 +1568,1013 @@ class CriticalTextDesktopApp:
                     row["summary"],
                 ),
             )
+
+    # ------------------------------------------------------------------
+    # TAB 5: THE SAINTS CONCORDANCE (TRILINGUAL ROOT & MORPHEME GRAPH)
+    # ------------------------------------------------------------------
+    _RAINBOW_PALETTE: Dict[str, tuple[str, str, str]] = {
+        "red": ("#E0473A", "#FEF2F2", "#991B1B"),
+        "orange": ("#EE7A1A", "#FFF7ED", "#9A3412"),
+        "yellow": ("#D9A310", "#FEFCE8", "#854D0E"),
+        "green": ("#2E8B57", "#F0FDF4", "#166534"),
+        "blue": ("#3A7BD5", "#EFF6FF", "#1E40AF"),
+        "indigo": ("#4B3FA8", "#EEF2FF", "#3730A3"),
+        "violet": ("#A24BC4", "#FAF5FF", "#6B21A8"),
+    }
+
+    def _build_concordance_tab(self) -> None:
+        # 1. Top Dark Slate Telemetry & Zero-Bloat Compression Banner
+        banner = tk.Frame(self.tab_concordance, bg="#1E293B", padx=14, pady=9)
+        banner.pack(fill="x", padx=8, pady=(8, 6))
+
+        self.conc_banner_title_var = tk.StringVar(
+            value="THE SAINTS CONCORDANCE — lemmas & roots from tagged Hebrew, Greek and Latin editions (Saints.Bible verse numbers)"
+        )
+        self.conc_banner_metrics_var = tk.StringVar(value="Loading Concordance statistics...")
+        self.conc_savings_badge_var = tk.StringVar(value="Pack: not exported yet")
+
+        left_b = tk.Frame(banner, bg="#1E293B")
+        left_b.pack(side="left", fill="x", expand=True)
+        tk.Label(
+            left_b,
+            textvariable=self.conc_banner_title_var,
+            fg="#F8FAFC",
+            bg="#1E293B",
+            font=("Segoe UI Semibold", 11),
+        ).pack(anchor="w")
+        tk.Label(
+            left_b,
+            textvariable=self.conc_banner_metrics_var,
+            fg="#93C5FD",
+            bg="#1E293B",
+            font=("Consolas", 9),
+        ).pack(anchor="w")
+
+        badge = tk.Frame(banner, bg="#0F172A", padx=12, pady=6, highlightthickness=1, highlightbackground="#334155")
+        badge.pack(side="right")
+        tk.Label(
+            badge,
+            textvariable=self.conc_savings_badge_var,
+            fg="#4ADE80",
+            bg="#0F172A",
+            font=("Segoe UI", 9, "bold"),
+        ).pack()
+
+        # 2. Search, Filter & Offline Pipeline Toolbar
+        tbar = ttk.Frame(self.tab_concordance, padding=(8, 2))
+        tbar.pack(fill="x")
+
+        ttk.Label(tbar, text="Search Root / Sense / Strong's:", font=self.font_ui_bold).pack(side="left", padx=(0, 4))
+        self.conc_search_entry = ttk.Entry(tbar, textvariable=self.conc_search_var, width=24, font=self.font_ui)
+        self.conc_search_entry.pack(side="left", padx=(0, 4))
+        self.conc_search_entry.bind("<Return>", lambda _e: self._refresh_concordance_tab())
+
+        ttk.Button(tbar, text="🔍 Search", command=self._refresh_concordance_tab).pack(side="left", padx=(0, 3))
+        ttk.Button(tbar, text="✕", width=3, command=self._clear_concordance_search).pack(side="left", padx=(0, 10))
+
+        ttk.Label(tbar, text="Lang:", font=self.font_ui_bold).pack(side="left", padx=(0, 4))
+        self.conc_lang_combo = ttk.Combobox(
+            tbar,
+            state="readonly",
+            width=12,
+            values=["all", "heb", "arc", "grc", "lat"],
+            textvariable=self.conc_lang_var,
+        )
+        self.conc_lang_combo.pack(side="left", padx=(0, 8))
+        self.conc_lang_combo.bind("<<ComboboxSelected>>", lambda _e: self._refresh_concordance_tab())
+
+        ttk.Label(tbar, text="Theme:", font=self.font_ui_bold).pack(side="left", padx=(0, 4))
+        self.conc_col_combo = ttk.Combobox(
+            tbar,
+            state="readonly",
+            width=15,
+            values=["all", "curated_rainbow", "indigo", "blue", "violet", "yellow", "orange", "green", "red"],
+            textvariable=self.conc_colour_var,
+        )
+        self.conc_col_combo.pack(side="left", padx=(0, 8))
+        self.conc_col_combo.bind("<<ComboboxSelected>>", lambda _e: self._refresh_concordance_tab())
+
+        ttk.Button(
+            tbar,
+            text="📦 Export Saints.Bible Pack",
+            style="Accent.TButton",
+            command=self._run_concordance_export,
+        ).pack(side="right", padx=(4, 0))
+        ttk.Button(
+            tbar,
+            text="➕ Add / Edit Sense",
+            command=self._open_concordance_sense_modal,
+        ).pack(side="right", padx=(4, 0))
+        ttk.Button(
+            tbar,
+            text="🔄 Rebuild All Books",
+            command=self._run_concordance_index_all,
+        ).pack(side="right", padx=(4, 0))
+        ttk.Button(
+            tbar,
+            text="⚡ Index Current Book",
+            command=self._run_concordance_index_current_book,
+        ).pack(side="right", padx=(4, 0))
+
+        # 3. Main Horizontal Split: Left (Concept & Root Browser) | Right (Visual Graph + Aligned Occurrences)
+        main_split = ttk.PanedWindow(self.tab_concordance, orient="horizontal")
+        main_split.pack(fill="both", expand=True, padx=8, pady=(4, 8))
+
+        left_nb = ttk.Notebook(main_split)
+        main_split.add(left_nb, weight=2)
+
+        # Left Tab A: Unified Trilingual Concepts & Sense Offsets
+        tab_concepts = ttk.Frame(left_nb, padding=4)
+        left_nb.add(tab_concepts, text=" Unified Concepts & Senses ")
+
+        self.conc_tree = ttk.Treeview(
+            tab_concepts,
+            columns=("langs", "senses", "hits"),
+            show="tree headings",
+            selectmode="browse",
+        )
+        self.conc_tree.heading("#0", text="Concept Family / Sense Offset")
+        self.conc_tree.heading("langs", text="Streams")
+        self.conc_tree.heading("senses", text="Role / Offsets")
+        self.conc_tree.heading("hits", text="Hits")
+        self.conc_tree.column("#0", width=235, anchor="w")
+        self.conc_tree.column("langs", width=62, anchor="center", stretch=False)
+        self.conc_tree.column("senses", width=110, anchor="w", stretch=False)
+        self.conc_tree.column("hits", width=52, anchor="center", stretch=False)
+
+        for cname, (_hex, pastel, fg_hex) in self._RAINBOW_PALETTE.items():
+            self.conc_tree.tag_configure(f"col_{cname}", background=pastel, foreground=fg_hex, font=self.font_ui_bold)
+        self.conc_tree.tag_configure("concept_plain", font=self.font_ui_bold)
+        self.conc_tree.tag_configure("sense_child", foreground="#334155")
+
+        ct_scroll = ttk.Scrollbar(tab_concepts, orient="vertical", command=self.conc_tree.yview)
+        self.conc_tree.configure(yscrollcommand=ct_scroll.set)
+        self.conc_tree.pack(side="left", fill="both", expand=True)
+        ct_scroll.pack(side="right", fill="y")
+        self.conc_tree.bind("<<TreeviewSelect>>", self._on_conc_tree_selected)
+
+        # Left Tab B: Atomic Roots & Morpheme Algebra
+        tab_atoms = ttk.Frame(left_nb, padding=4)
+        left_nb.add(tab_atoms, text=" Core Roots & Morphemes ")
+
+        atom_bar = ttk.Frame(tab_atoms)
+        atom_bar.pack(fill="x", pady=(0, 4))
+        ttk.Radiobutton(
+            atom_bar,
+            text="Core Etymological Roots",
+            value="roots",
+            variable=self.conc_atom_kind_var,
+            command=self._refresh_concordance_atoms,
+        ).pack(side="left", padx=(0, 10))
+        ttk.Radiobutton(
+            atom_bar,
+            text="Morpheme Algebra",
+            value="morphemes",
+            variable=self.conc_atom_kind_var,
+            command=self._refresh_concordance_atoms,
+        ).pack(side="left")
+
+        self.conc_atom_tree = ttk.Treeview(
+            tab_atoms,
+            columns=("lang", "key", "detail", "count"),
+            show="headings",
+            selectmode="browse",
+        )
+        self.conc_atom_tree.heading("lang", text="Lang")
+        self.conc_atom_tree.heading("key", text="Root / Code")
+        self.conc_atom_tree.heading("detail", text="Core Image / Morpheme Function")
+        self.conc_atom_tree.heading("count", text="Stems")
+        self.conc_atom_tree.column("lang", width=48, anchor="center", stretch=False)
+        self.conc_atom_tree.column("key", width=115, anchor="w", stretch=False)
+        self.conc_atom_tree.column("detail", width=225, anchor="w")
+        self.conc_atom_tree.column("count", width=55, anchor="center", stretch=False)
+
+        at_scroll = ttk.Scrollbar(tab_atoms, orient="vertical", command=self.conc_atom_tree.yview)
+        self.conc_atom_tree.configure(yscrollcommand=at_scroll.set)
+        self.conc_atom_tree.pack(side="left", fill="both", expand=True)
+        at_scroll.pack(side="right", fill="y")
+        self.conc_atom_tree.bind("<Double-1>", self._on_atom_double_clicked)
+
+        # Right Vertical Split: Top (Interactive Visual Decomposition Canvas) | Bottom (Aligned Occurrence Matrix)
+        right_split = ttk.PanedWindow(main_split, orient="vertical")
+        main_split.add(right_split, weight=5)
+
+        graph_frame = ttk.LabelFrame(
+            right_split,
+            text=" Visual Root → Morpheme Recipe → Unified Concept → Contextual Senses (Click a Sense Card to Filter) ",
+            padding=4,
+        )
+        canvas_wrap = tk.Frame(graph_frame, bg="#F8FAFC")
+        canvas_wrap.pack(fill="both", expand=True)
+
+        self.conc_canvas = tk.Canvas(canvas_wrap, bg="#F8FAFC", highlightthickness=0, height=340)
+        cg_scroll = ttk.Scrollbar(canvas_wrap, orient="vertical", command=self.conc_canvas.yview)
+        self.conc_canvas.configure(yscrollcommand=cg_scroll.set)
+        self.conc_canvas.pack(side="left", fill="both", expand=True)
+        cg_scroll.pack(side="right", fill="y")
+        self.conc_canvas.bind("<Configure>", lambda _e: self._draw_concordance_graph())
+        right_split.add(graph_frame, weight=3)
+
+        occ_frame = ttk.LabelFrame(
+            right_split,
+            text=" Trilingual Aligned Occurrences & Sense Curation (Double-Click a Verse to Open in Collation Workbench) ",
+            padding=6,
+        )
+        occ_top = ttk.Frame(occ_frame)
+        occ_top.pack(fill="both", expand=True)
+
+        occ_cols = ("ref", "rendered", "role", "state", "heb", "grc", "lat", "lock")
+        self.conc_occ_tree = ttk.Treeview(occ_top, columns=occ_cols, show="headings", selectmode="browse", height=7)
+        self.conc_occ_tree.heading("ref", text="Verse")
+        self.conc_occ_tree.heading("rendered", text="Saints Word")
+        self.conc_occ_tree.heading("role", text="Sense Role")
+        self.conc_occ_tree.heading("state", text="Stream State")
+        self.conc_occ_tree.heading("heb", text="Hebrew [Root + Morphemes]")
+        self.conc_occ_tree.heading("grc", text="Greek [Root + Morphemes]")
+        self.conc_occ_tree.heading("lat", text="Latin [Root + Morphemes]")
+        self.conc_occ_tree.heading("lock", text="Lock")
+
+        self.conc_occ_tree.column("ref", width=78, anchor="w", stretch=False)
+        self.conc_occ_tree.column("rendered", width=105, anchor="w", stretch=False)
+        self.conc_occ_tree.column("role", width=120, anchor="w", stretch=False)
+        self.conc_occ_tree.column("state", width=95, anchor="center", stretch=False)
+        self.conc_occ_tree.column("heb", width=195, anchor="w")
+        self.conc_occ_tree.column("grc", width=195, anchor="w")
+        self.conc_occ_tree.column("lat", width=195, anchor="w")
+        self.conc_occ_tree.column("lock", width=48, anchor="center", stretch=False)
+
+        self.conc_occ_tree.tag_configure("locked_occ", background="#F0FDF4")
+        self.conc_occ_tree.tag_configure("divergent_occ", background="#FFFBEB")
+
+        ot_scroll = ttk.Scrollbar(occ_top, orient="vertical", command=self.conc_occ_tree.yview)
+        self.conc_occ_tree.configure(yscrollcommand=ot_scroll.set)
+        self.conc_occ_tree.pack(side="left", fill="both", expand=True)
+        ot_scroll.pack(side="right", fill="y")
+        self.conc_occ_tree.bind("<<TreeviewSelect>>", self._on_conc_occ_selected)
+        self.conc_occ_tree.bind("<Double-1>", lambda _e: self._jump_from_concordance_to_workbench())
+
+        # Scholarly Sense Override & Nuance Inspector Bar
+        cur_bar = ttk.Frame(occ_frame, padding=(0, 6, 0, 0))
+        cur_bar.pack(fill="x")
+
+        self.conc_note_var = tk.StringVar(
+            value="Select any Trilingual Concept or Sense Offset above to inspect its shared etymological roots, morpheme formulas, and verse occurrences."
+        )
+        tk.Label(
+            cur_bar,
+            textvariable=self.conc_note_var,
+            fg="#1E293B",
+            bg="#EFF6FF",
+            anchor="w",
+            justify="left",
+            padx=10,
+            pady=5,
+            font=self.font_ui,
+            wraplength=920,
+        ).pack(fill="x", pady=(0, 6))
+
+        edit_strip = ttk.Frame(cur_bar)
+        edit_strip.pack(fill="x")
+        ttk.Label(edit_strip, text="Selected Occurrence Sense:", font=self.font_ui_bold).pack(side="left", padx=(0, 6))
+        self.conc_occ_sense_combo = ttk.Combobox(edit_strip, state="readonly", width=30, font=self.font_ui)
+        self.conc_occ_sense_combo.pack(side="left", padx=(0, 8))
+
+        self.conc_occ_plural_var = tk.BooleanVar(value=False)
+        ttk.Checkbutton(edit_strip, text="Plural (-s / ENG:PL)", variable=self.conc_occ_plural_var).pack(
+            side="left", padx=(0, 8)
+        )
+        self.conc_occ_lock_var = tk.BooleanVar(value=True)
+        ttk.Checkbutton(edit_strip, text="🔒 Human Lock", variable=self.conc_occ_lock_var).pack(side="left", padx=(0, 10))
+
+        ttk.Button(
+            edit_strip,
+            text="✓ Apply Sense to Verse",
+            style="Accent.TButton",
+            command=self._apply_selected_occurrence_sense,
+        ).pack(side="left", padx=(0, 6))
+        ttk.Button(
+            edit_strip,
+            text="↺ Show All Senses in Concept",
+            command=self._clear_active_sense_filter,
+        ).pack(side="left", padx=(0, 6))
+        ttk.Button(
+            edit_strip,
+            text="✎ Open Verse in Workbench",
+            command=self._jump_from_concordance_to_workbench,
+        ).pack(side="right")
+
+        right_split.add(occ_frame, weight=2)
+
+    def _clear_concordance_search(self) -> None:
+        self.conc_search_var.set("")
+        self.conc_lang_var.set("all")
+        self.conc_colour_var.set("all")
+        self._refresh_concordance_tab()
+
+    def _refresh_concordance_telemetry(self) -> None:
+        """Measured figures only (the first build showed a hard-coded '99.1 % bloat eliminated')."""
+        st = self.engine.get_concordance_stats()
+        lemmas = st.get("lemmas_used_by_lang") or {}
+        roots = st.get("roots_used_by_lang") or {}
+        parts = []
+        for lang in ("hebrew", "greek", "latin"):
+            c = (st.get("coverage") or {}).get(lang)
+            if c and c.get("tokens"):
+                pct = 100.0 * c["indexed"] / c["tokens"]
+                parts.append(f"{lang.title()} {c['indexed']:,}/{c['tokens']:,} words ({pct:.0f}%), {c['untagged']:,} untagged")
+        lr = " · ".join(f"{k.upper()} {lemmas.get(k, 0):,}/{roots.get(k, 0):,}" for k in sorted(set(lemmas) | set(roots)))
+        when = f"  |  Built {st['last_build_at']} in {st['last_build_seconds']:.0f} s" if st.get("last_build_at") else ""
+        self.conc_banner_metrics_var.set(
+            (" | ".join(parts) or "Not built yet — click 🔄 Rebuild All Books")
+            + (f"  |  Lemmas/roots in use: {lr}" if lr else "")
+            + f"  |  Hub alignments: {st['total_alignments']:,} ({st['locked_tokens']} 🔒)" + when
+        )
+        if st["exported_gz_bytes"] > 0:
+            self.conc_savings_badge_var.set(f"Pack: {st['exported_gz_bytes'] / 1024.0:,.0f} KB gzip (measured)")
+        else:
+            self.conc_savings_badge_var.set("Pack: not exported yet")
+
+    def _refresh_concordance_tab(self, select_concept_id: Optional[int] = None) -> None:
+        self._refresh_concordance_telemetry()
+        self._refresh_concordance_atoms()
+
+        for item in self.conc_tree.get_children():
+            self.conc_tree.delete(item)
+
+        concepts = self.engine.search_concordance(
+            query=self.conc_search_var.get(),
+            lang_filter=self.conc_lang_var.get(),
+            colour_filter=self.conc_colour_var.get(),
+            limit=250,
+        )
+
+        target_cid = select_concept_id or self.conc_selected_concept_id
+        first_cid: Optional[int] = None
+
+        for c in concepts:
+            cid = int(c["concept_id"])
+            if first_cid is None:
+                first_cid = cid
+            col = c.get("theme_colour")
+            tag = f"col_{col}" if col in self._RAINBOW_PALETTE else "concept_plain"
+            parent_iid = f"c:{cid}"
+            badge = f"[{col.upper()}] " if col else ""
+            self.conc_tree.insert(
+                "",
+                "end",
+                iid=parent_iid,
+                text=f"{badge}{c['eng_base_word']}  ({c['concept_slug']})",
+                values=(f"{c['lang_span']} lang", f"{c['sense_count']} senses", c["hit_count"]),
+                tags=(tag,),
+                open=(cid == target_cid or len(concepts) <= 12),
+            )
+            for s in c.get("senses", []):
+                sid = int(s["sense_id"])
+                self.conc_tree.insert(
+                    parent_iid,
+                    "end",
+                    iid=f"s:{cid}:{sid}",
+                    text=f"  #{s['sense_offset']}  {s['base_word']}",
+                    values=("→", s["sense_role"], s["hit_count"]),
+                    tags=("sense_child",),
+                )
+
+        chosen = target_cid if (target_cid and self.conc_tree.exists(f"c:{target_cid}")) else first_cid
+        if chosen is not None:
+            self.conc_tree.selection_set(f"c:{chosen}")
+            self.conc_tree.see(f"c:{chosen}")
+            self._load_concordance_concept(chosen, active_sense_id=None)
+        else:
+            self.conc_loaded_graph = None
+            self.conc_canvas.delete("all")
+            for item in self.conc_occ_tree.get_children():
+                self.conc_occ_tree.delete(item)
+
+    def _refresh_concordance_atoms(self) -> None:
+        for item in self.conc_atom_tree.get_children():
+            self.conc_atom_tree.delete(item)
+        kind = self.conc_atom_kind_var.get()
+        rows = self.engine.list_concordance_catalog(
+            kind=kind,
+            lang_filter=self.conc_lang_var.get(),
+            query=self.conc_search_var.get(),
+            limit=300,
+        )
+        if kind == "morphemes":
+            self.conc_atom_tree.heading("key", text="Morpheme / Affix")
+            self.conc_atom_tree.heading("detail", text="Slot · Grammatical Function")
+            self.conc_atom_tree.heading("count", text="ID")
+            for r in rows:
+                disp = f"{r['morph_code']} ({r['affix_form']})" if r["affix_form"] != "—" else r["morph_code"]
+                self.conc_atom_tree.insert(
+                    "",
+                    "end",
+                    values=(r["lang"].upper(), disp, f"[{r['morph_slot']}] {r['grammatical_fn']}", r["morph_id"]),
+                )
+        else:
+            self.conc_atom_tree.heading("key", text="Core Root")
+            self.conc_atom_tree.heading("detail", text="Irreducible Core Image")
+            self.conc_atom_tree.heading("count", text="Stems")
+            for r in rows:
+                hno = f"[{r['homograph_no']}]" if int(r["homograph_no"]) > 1 else ""
+                self.conc_atom_tree.insert(
+                    "",
+                    "end",
+                    values=(r["lang"].upper(), f"{r['root_key']}{hno}", r["core_idea"], r["stem_count"]),
+                )
+
+    def _on_atom_double_clicked(self, _event: Any = None) -> None:
+        sel = self.conc_atom_tree.selection()
+        if not sel or self.conc_atom_kind_var.get() != "roots":
+            return
+        vals = self.conc_atom_tree.item(sel[0], "values")
+        if len(vals) >= 2:
+            raw_root = str(vals[1]).split("[")[0].strip()
+            self.conc_search_var.set(raw_root)
+            self._refresh_concordance_tab()
+
+    def _on_conc_tree_selected(self, _event: Any = None) -> None:
+        sel = self.conc_tree.selection()
+        if not sel:
+            return
+        iid = sel[0]
+        if iid.startswith("c:"):
+            cid = int(iid.split(":")[1])
+            self._load_concordance_concept(cid, active_sense_id=None)
+        elif iid.startswith("s:"):
+            _, cid_s, sid_s = iid.split(":")
+            self._load_concordance_concept(int(cid_s), active_sense_id=int(sid_s))
+
+    def _load_concordance_concept(self, concept_id: int, active_sense_id: Optional[int] = None) -> None:
+        self.conc_selected_concept_id = concept_id
+        self.conc_active_sense_id = active_sense_id
+        self.conc_loaded_graph = self.engine.get_concordance_concept_graph(concept_id)
+        tc = self.conc_loaded_graph["concept"]
+        senses = self.conc_loaded_graph["senses"]
+
+        # Populate sense dropdown for scholarly override
+        self._sense_combo_ids = [int(s["sense_id"]) for s in senses]
+        self.conc_occ_sense_combo["values"] = [
+            f"#{s['sense_offset']} {s['base_word']} ({s['sense_role']})" for s in senses
+        ]
+        if senses:
+            self.conc_occ_sense_combo.current(0)
+
+        if active_sense_id is not None:
+            s_match = next((s for s in senses if int(s["sense_id"]) == active_sense_id), None)
+            if s_match:
+                self.conc_note_var.set(
+                    f"[{tc['concept_slug']} · Sense #{s_match['sense_offset']} '{s_match['base_word']}']  "
+                    f"{s_match['usage_nuance']}  —  Base Concept: {tc['summary_note']}"
+                )
+        else:
+            self.conc_note_var.set(f"[{tc['concept_slug']} · Base '{tc['eng_base_word']}']  {tc['summary_note']}")
+
+        self._draw_concordance_graph()
+        self._populate_concordance_occurrences()
+
+    def _clear_active_sense_filter(self) -> None:
+        if self.conc_selected_concept_id is not None:
+            self._load_concordance_concept(self.conc_selected_concept_id, active_sense_id=None)
+
+    def _populate_concordance_occurrences(self) -> None:
+        for item in self.conc_occ_tree.get_children():
+            self.conc_occ_tree.delete(item)
+        self._conc_occ_by_iid.clear()
+        self.conc_selected_occ = None
+        if not self.conc_loaded_graph:
+            return
+
+        active_sid = self.conc_active_sense_id
+        for occ in self.conc_loaded_graph["occurrences"]:
+            if active_sid is not None and int(occ["sense_id"]) != active_sid:
+                continue
+            iid = str(occ.get("occ_key") or f"occ:{occ['align_id']}")
+            self._conc_occ_by_iid[iid] = occ
+            tags = []
+            if occ.get("human_locked"):
+                tags.append("locked_occ")
+            elif occ.get("alignment_state") not in ("unified", "grc_lat_only"):
+                tags.append("divergent_occ")
+            self.conc_occ_tree.insert(
+                "",
+                "end",
+                iid=iid,
+                values=(
+                    occ["saints_ref"],
+                    occ["rendered_word"],
+                    occ["sense_role"],
+                    occ["alignment_state"],
+                    occ["heb_formula"],
+                    occ["grc_formula"],
+                    occ["lat_formula"],
+                    "🔒" if occ.get("human_locked") else "auto",
+                ),
+                tags=tuple(tags),
+            )
+
+    def _on_conc_occ_selected(self, _event: Any = None) -> None:
+        sel = self.conc_occ_tree.selection()
+        if not sel:
+            return
+        occ = self._conc_occ_by_iid.get(sel[0])
+        if not occ:
+            return
+        self.conc_selected_occ = occ
+        sid = int(occ["sense_id"])
+        if hasattr(self, "_sense_combo_ids") and sid in self._sense_combo_ids:
+            self.conc_occ_sense_combo.current(self._sense_combo_ids.index(sid))
+        self.conc_occ_plural_var.set(occ.get("eng_morph_code") == "ENG:PL")
+        # A sense chosen by a person is locked unless they untick the box (the first build pre-set the
+        # box from the row, i.e. unlocked for every machine row, so curations were silently left 'auto').
+        self.conc_occ_lock_var.set(True)
+
+    def _apply_selected_occurrence_sense(self) -> None:
+        if not self.conc_selected_occ or not hasattr(self, "_sense_combo_ids"):
+            messagebox.showinfo("Select Occurrence", "Select a verse row in the Trilingual Occurrences table first.", parent=self.root)
+            return
+        if self.conc_selected_occ.get("align_id") is None:
+            messagebox.showinfo(
+                "Single-language occurrence",
+                "Senses are assigned to the colour-hub alignment units. This row is a single word filed under its "
+                "lemma; open a colour hub to change the sense of an aligned verse.",
+                parent=self.root,
+            )
+            return
+        idx = self.conc_occ_sense_combo.current()
+        if idx < 0 or idx >= len(self._sense_combo_ids):
+            return
+        new_sid = self._sense_combo_ids[idx]
+        align_id = int(self.conc_selected_occ["align_id"])
+        ref = str(self.conc_selected_occ["saints_ref"])  # read before the reload clears the selection
+        self.engine.set_concordance_alignment_sense(
+            align_id=align_id,
+            new_sense_id=new_sid,
+            eng_plural=bool(self.conc_occ_plural_var.get()),
+            lock=bool(self.conc_occ_lock_var.get()),
+            rationale="Updated in Saints Concordance Studio Tab 5",
+        )
+        self._refresh_concordance_telemetry()
+        if self.conc_selected_concept_id is not None:
+            self._load_concordance_concept(self.conc_selected_concept_id, active_sense_id=self.conc_active_sense_id)
+        if self.conc_occ_tree.exists(f"occ:{align_id}"):
+            self.conc_occ_tree.selection_set(f"occ:{align_id}")
+            self.conc_occ_tree.see(f"occ:{align_id}")
+        self.status_var.set(f"Updated Concordance sense for {ref}.")
+
+    def _draw_concordance_graph(self) -> None:
+        """Render the 4-column Trilingual Root -> Morpheme Stem -> Base Concept -> Sense Offset graph."""
+        c = self.conc_canvas
+        c.delete("all")
+        g = self.conc_loaded_graph
+        if not g:
+            c.create_text(
+                280, 140,
+                text="No Concept Selected — Search or pick a Trilingual Concept on the left.",
+                fill="#64748B",
+                font=self.font_ui_bold,
+            )
+            return
+
+        w = max(c.winfo_width(), 860)
+        roots = g["roots"][:10]
+        stems = g["stems"][:12]
+        senses = g["senses"]
+        tc = g["concept"]
+
+        col_name = tc.get("theme_colour") or "indigo"
+        accent_hex, accent_pastel, _ = self._RAINBOW_PALETTE.get(col_name, ("#4B3FA8", "#EEF2FF", "#3730A3"))
+
+        # Column X anchors across responsive canvas width
+        pad_x = 18
+        col1_x = pad_x
+        col1_w = int(w * 0.21)
+        col2_x = int(w * 0.25)
+        col2_w = int(w * 0.23)
+        col3_x = int(w * 0.52)
+        col3_w = int(w * 0.18)
+        col4_x = int(w * 0.74)
+        col4_w = w - col4_x - pad_x
+
+        # Column headers
+        hdr_y = 16
+        for hx, hw, htxt in [
+            (col1_x, col1_w, "1 · CORE ROOTS (HEB / GRC / LAT)"),
+            (col2_x, col2_w, "2 · MORPHEME COMPOSITIONS"),
+            (col3_x, col3_w, "3 · UNIFIED BASE ANCHOR"),
+            (col4_x, col4_w, "4 · CONTEXTUAL SENSES (CLICK)"),
+        ]:
+            c.create_text(hx + hw // 2, hdr_y, text=htxt, fill="#475569", font=("Segoe UI", 8, "bold"))
+
+        top_y = 36
+        root_h, root_gap = 52, 10
+        stem_h, stem_gap = 46, 8
+        sense_h, sense_gap = 52, 9
+
+        total_h = max(
+            320,
+            top_y + len(roots) * (root_h + root_gap) + 24,
+            top_y + len(stems) * (stem_h + stem_gap) + 24,
+            top_y + len(senses) * (sense_h + sense_gap) + 24,
+        )
+        c.configure(scrollregion=(0, 0, w, total_h))
+
+        lang_styles = {
+            "heb": ("#FEF3C7", "#D97706", "#78350F", "HEB"),
+            "arc": ("#FFEDD5", "#EA580C", "#7C2D12", "ARC"),
+            "grc": ("#E0F2FE", "#0284C7", "#0C4A6E", "GRC"),
+            "lat": ("#DCFCE7", "#16A34A", "#14532D", "LAT"),
+        }
+
+        # Precompute node center Y positions
+        root_pos: Dict[int, tuple[int, int]] = {}
+        for i, r in enumerate(roots):
+            ry = top_y + i * (root_h + root_gap)
+            root_pos[int(r["root_id"])] = (col1_x + col1_w, ry + root_h // 2)
+
+        stem_pos: Dict[int, tuple[int, int, int]] = {}
+        for i, st in enumerate(stems):
+            sy = top_y + i * (stem_h + stem_gap)
+            stem_pos[int(st["stem_id"])] = (col2_x, col2_x + col2_w, sy + stem_h // 2)
+
+        hub_h = 108
+        hub_y = max(top_y + 20, (min(total_h, 380) - hub_h) // 2)
+        hub_left = (col3_x, hub_y + hub_h // 2)
+        hub_right = (col3_x + col3_w, hub_y + hub_h // 2)
+
+        sense_pos: Dict[int, tuple[int, int]] = {}
+        for i, s in enumerate(senses):
+            sy = top_y + i * (sense_h + sense_gap)
+            sense_pos[int(s["sense_id"])] = (col4_x, sy + sense_h // 2)
+
+        # Draw smooth cubic Bezier curves behind boxes
+        for st in stems:
+            rid = int(st["root_id"])
+            sid = int(st["stem_id"])
+            if rid in root_pos and sid in stem_pos:
+                x1, y1 = root_pos[rid]
+                x2, _, y2 = stem_pos[sid]
+                mx = (x1 + x2) // 2
+                c.create_line(x1, y1, mx, y1, mx, y2, x2, y2, smooth=True, width=1.6, fill="#94A3B8")
+            if sid in stem_pos:
+                _, sx2, sy2 = stem_pos[sid]
+                hx1, hy1 = hub_left
+                mx = (sx2 + hx1) // 2
+                c.create_line(sx2, sy2, mx, sy2, mx, hy1, hx1, hy1, smooth=True, width=1.6, fill="#94A3B8")
+
+        for s in senses:
+            ssid = int(s["sense_id"])
+            sx1, sy1 = sense_pos[ssid]
+            hx2, hy2 = hub_right
+            mx = (hx2 + sx1) // 2
+            is_active = self.conc_active_sense_id == ssid
+            line_col = accent_hex if (is_active or self.conc_active_sense_id is None) else "#CBD5E1"
+            line_w = 2.8 if is_active else 1.7
+            c.create_line(hx2, hy2, mx, hy2, mx, sy1, sx1, sy1, smooth=True, width=line_w, fill=line_col)
+
+        # Draw Column 1: Core Roots
+        for i, r in enumerate(roots):
+            ry = top_y + i * (root_h + root_gap)
+            bg, bd, fg, badge_lbl = lang_styles.get(str(r["lang"]), ("#F1F5F9", "#64748B", "#0F172A", "ROOT"))
+            c.create_rectangle(col1_x, ry, col1_x + col1_w, ry + root_h, fill=bg, outline=bd, width=1.5)
+            hno = f"[{r['homograph_no']}]" if int(r["homograph_no"]) > 1 else ""
+            c.create_text(
+                col1_x + 8, ry + 15,
+                anchor="w",
+                text=f"{badge_lbl} · {r['root_key']}{hno}",
+                fill=fg,
+                font=("Segoe UI", 10, "bold"),
+            )
+            idea = str(r["core_idea"])
+            if len(idea) > 30:
+                idea = idea[:29] + "…"
+            c.create_text(col1_x + 8, ry + 35, anchor="w", text=idea, fill="#334155", font=("Segoe UI", 8))
+
+        # Draw Column 2: Compositional Stems
+        for i, st in enumerate(stems):
+            sy = top_y + i * (stem_h + stem_gap)
+            _, bd, _, _ = lang_styles.get(str(st["lang"]), ("#FFFFFF", "#64748B", "#0F172A", ""))
+            c.create_rectangle(col2_x, sy, col2_x + col2_w, sy + stem_h, fill="#FFFFFF", outline=bd, width=1.2)
+            strongs_lbl = f" ({st['ext_strongs']})" if st.get("ext_strongs") else ""
+            c.create_text(
+                col2_x + 8, sy + 14,
+                anchor="w",
+                text=f"{st['canonical_stem']}{strongs_lbl}",
+                fill="#0F172A",
+                font=("Palatino Linotype", 10, "bold"),
+            )
+            form_txt = str(st.get("structural_formula") or st["base_gloss"])
+            if len(form_txt) > 32:
+                form_txt = form_txt[:31] + "…"
+            c.create_text(col2_x + 8, sy + 32, anchor="w", text=form_txt, fill="#475569", font=("Consolas", 8))
+
+        # Draw Column 3: Central Unified Concept Hub
+        c.create_rectangle(col3_x, hub_y, col3_x + col3_w, hub_y + hub_h, fill="#0F172A", outline=accent_hex, width=3)
+        c.create_rectangle(col3_x, hub_y, col3_x + col3_w, hub_y + 22, fill=accent_hex, outline=accent_hex)
+        c.create_text(
+            col3_x + col3_w // 2, hub_y + 11,
+            text=f"CONCEPT · {col_name.upper()}",
+            fill="#FFFFFF",
+            font=("Segoe UI", 8, "bold"),
+        )
+        c.create_text(
+            col3_x + col3_w // 2, hub_y + 46,
+            text=str(tc["eng_base_word"]).upper(),
+            fill="#F8FAFC",
+            font=("Segoe UI", 10, "bold"),
+            width=col3_w - 12,
+        )
+        c.create_text(
+            col3_x + col3_w // 2, hub_y + 80,
+            text=f"{len(roots)} roots → {len(senses)} senses\n(Click hub to show all)",
+            fill="#93C5FD",
+            font=("Segoe UI", 8),
+            justify="center",
+        )
+        hub_tag = "hub_reset"
+        r_hit = c.create_rectangle(col3_x, hub_y, col3_x + col3_w, hub_y + hub_h, fill="", outline="", tags=(hub_tag,))
+        c.tag_bind(r_hit, "<Button-1>", lambda _e: self._clear_active_sense_filter())
+
+        # Draw Column 4: Contextual Sense Offset Nodes (Clickable!)
+        for i, s in enumerate(senses):
+            ssid = int(s["sense_id"])
+            sy = top_y + i * (sense_h + sense_gap)
+            is_active = self.conc_active_sense_id == ssid
+            fill_c = accent_pastel if is_active else "#FFFFFF"
+            out_c = accent_hex if is_active else "#94A3B8"
+            out_w = 2.6 if is_active else 1.2
+            stag = f"sense_card_{ssid}"
+            c.create_rectangle(col4_x, sy, col4_x + col4_w, sy + sense_h, fill=fill_c, outline=out_c, width=out_w, tags=(stag,))
+            c.create_text(
+                col4_x + 9, sy + 15,
+                anchor="w",
+                text=f"#{s['sense_offset']}  {s['base_word']}   [{s['hit_count']} hits · {s['varint_byte_len']}B]",
+                fill="#0F172A",
+                font=("Segoe UI", 9, "bold"),
+                tags=(stag,),
+            )
+            nuance = str(s["usage_nuance"])
+            if len(nuance) > 38:
+                nuance = nuance[:37] + "…"
+            c.create_text(
+                col4_x + 9, sy + 35,
+                anchor="w",
+                text=f"{s['sense_role']}: {nuance}",
+                fill="#475569",
+                font=("Segoe UI", 8),
+                tags=(stag,),
+            )
+            c.tag_bind(
+                stag,
+                "<Button-1>",
+                lambda _e, target_sid=ssid: self._load_concordance_concept(
+                    int(self.conc_selected_concept_id or 1),
+                    active_sense_id=(None if self.conc_active_sense_id == target_sid else target_sid),
+                ),
+            )
+
+    # ------------------------------------------------------------------
+    # CONCORDANCE <-> WORKBENCH NAVIGATION & PIPELINE ACTIONS
+    # ------------------------------------------------------------------
+    _STREAM_LANG = {"heb_ot": "hebrew", "grc_ot": "greek", "grc_nt": "greek", "lat_bible": "latin"}
+
+    def _jump_from_concordance_to_workbench(self) -> None:
+        """Open the occurrence's verse in the Workbench, converting the Saints.Bible verse number to the
+        numbering of the language shown (Hebrew MT / Latin column).  Never starts a collation."""
+        occ = self.conc_selected_occ
+        if not occ:
+            return
+        slug = str(occ["book_slug"])
+        if slug not in BOOKS_BY_SLUG:
+            return
+        book = BOOKS_BY_SLUG[slug]
+        s_ch, s_vs = int(occ["chapter"]), int(occ["verse"])
+        lang = self._STREAM_LANG.get(str(occ.get("lang_stream") or ""))
+        if occ.get("align_id") is not None or lang is None:
+            cur = self.current_lang.get()
+            lang = cur if any(b.slug == slug for b in get_books_for_language(cur)) else "greek"
+        targets = self.engine.concordance_verse_in_language(lang, slug, s_ch, s_vs)
+        if not targets:
+            self.status_var.set(f"{book.title} {s_ch}:{s_vs} (Saints.Bible numbering) has no counterpart in the {lang.title()} text.")
+            return
+        ch_num, vs_num = targets[0]
+        if self.current_lang.get() != lang:
+            self.current_lang.set(lang)
+            self.lang_combo.current([code for code, _ in LANG_OPTIONS].index(lang))
+            self._refresh_divisions_and_books()
+            self._refresh_witness_table()
+        div_labels = list(self.div_combo["values"])
+        target_div_lbl = next((d["label"] for d in DIVISIONS if d["id"] == book.division), "")
+        if target_div_lbl in div_labels:
+            self.div_combo.current(div_labels.index(target_div_lbl))
+            self._populate_books_for_current_div()
+        for idx, b in enumerate(self.books_in_div):
+            if b.slug == slug:
+                self.book_combo.current(idx)
+                self.current_book_slug.set(slug)
+                self.ch_spin.configure(to=b.chapters)
+                break
+        self.current_chapter.set(ch_num)
+        self.notebook.select(self.tab_workbench)
+        saved = self.engine.get_saved_chapter(lang, slug, ch_num)
+        if not saved:
+            self.status_var.set(
+                f"{lang.title()} {book.title} {ch_num} is not saved yet — choose it in the Workbench to collate it."
+            )
+            return
+        self._render_chapter(saved)
+        if self.verse_tree.exists(str(vs_num)):
+            self.verse_tree.selection_set(str(vs_num))
+            self.verse_tree.see(str(vs_num))
+            self._on_verse_selected()
+        if (ch_num, vs_num) != (s_ch, s_vs):
+            self.status_var.set(f"Saints.Bible {book.title} {s_ch}:{s_vs} = {lang.title()} {ch_num}:{vs_num}.")
+
+    def _jump_from_workbench_to_concordance(self) -> None:
+        slug = self.current_book_slug.get()
+        lang = self.current_lang.get()
+        ch_num = int(self.current_chapter.get())
+        vs_num = int(self.selected_verse_obj["verse"]) if self.selected_verse_obj else 1
+        info = self.engine.get_verse_concordance(slug, ch_num, vs_num, language=lang)
+        self.notebook.select(self.tab_concordance)
+        if info["tokens"]:
+            cid = int(info["tokens"][0]["concept_id"])
+            sid = int(info["tokens"][0]["sense_id"])
+            self._refresh_concordance_tab(select_concept_id=cid)
+            # after the queued <<TreeviewSelect>> of the refresh, so the sense filter is not reset
+            self.root.after_idle(lambda: self._load_concordance_concept(cid, active_sense_id=sid))
+            self.status_var.set(f"Loaded {info['saints_ref']} in Saints Concordance ({len(info['tokens'])} indexed words in the verse).")
+        else:
+            self.status_var.set(
+                f"No indexed Concordance words for {info['saints_ref']} — click '⚡ Index Current Book' in Tab 5."
+            )
+
+    def _run_conc_job(self, label: str, work: Callable[[], Any], done: Callable[[Any], None]) -> None:
+        """One Concordance build/export at a time; errors are shown, never swallowed."""
+        if getattr(self, "_conc_job_running", False):
+            messagebox.showinfo("Concordance busy", "A Concordance build or export is still running.", parent=self.root)
+            return
+        self._conc_job_running = True
+
+        def _w() -> Any:
+            try:
+                return ("ok", work())
+            except Exception as exc:  # shown below
+                return ("err", exc)
+
+        def _d(res: Any) -> None:
+            self._conc_job_running = False
+            status, val = res
+            if status == "err":
+                self.status_var.set(f"Error during {label}: {val}")
+                messagebox.showerror("Concordance Error", str(val), parent=self.root)
+                return
+            done(val)
+
+        self._run_bg(label, _w, _d)
+
+    @staticmethod
+    def _summarise_build(res: Dict[str, Any]) -> str:
+        lines = []
+        for lang, c in (res.get("languages") or {}).items():
+            tok = int(c.get("tokens", 0)) or 1
+            lines.append(
+                f"• {lang.title()}: {c.get('indexed', 0):,} of {c.get('tokens', 0):,} words indexed "
+                f"({100.0 * c.get('indexed', 0) / tok:.1f}%); {c.get('function_words', 0):,} function words skipped; "
+                f"{c.get('untagged', 0):,} left untagged; {c.get('tokens_in_unmapped_verses', 0):,} in verses without a Saints.Bible counterpart"
+            )
+        lines.append(f"• Colour-hub alignment units: {sum((res.get('alignments') or {}).values()):,}")
+        if res.get("hub_links_missing"):
+            lines.append(f"• Hub members not found: {len(res['hub_links_missing'])}")
+        lines.append(f"• Time: {res.get('seconds', 0)} s")
+        return "\n".join(lines)
+
+    def _run_concordance_index_current_book(self) -> None:
+        slug = self.current_book_slug.get()
+
+        def _work() -> Dict[str, Any]:
+            return self.engine.index_concordance_chapters(book_slug=slug)
+
+        def _done(res: Dict[str, Any]) -> None:
+            self._refresh_concordance_tab(select_concept_id=self.conc_selected_concept_id)
+            self.status_var.set(f"Indexed {BOOKS_BY_SLUG[slug].title} (all three languages) in {res.get('seconds', 0)} s.")
+            messagebox.showinfo(f"Concordance: {BOOKS_BY_SLUG[slug].title}", self._summarise_build(res), parent=self.root)
+
+        self._run_conc_job(f"Indexing {BOOKS_BY_SLUG[slug].title} into the Saints Concordance", _work, _done)
+
+    def _run_concordance_index_all(self) -> None:
+        if not messagebox.askyesno(
+            "Rebuild the whole Concordance",
+            "Tag every saved Hebrew, Greek and Latin chapter with lemmas from the tagged editions, file each word "
+            "under its Saints.Bible verse and rebuild the postings? Senses you set by hand are kept.",
+            parent=self.root,
+        ):
+            return
+
+        def _work() -> Dict[str, Any]:
+            return self.engine.index_concordance_chapters(book_slug=None)
+
+        def _done(res: Dict[str, Any]) -> None:
+            self._refresh_concordance_tab(select_concept_id=self.conc_selected_concept_id)
+            self.status_var.set(f"Concordance rebuilt in {res.get('seconds', 0)} s.")
+            messagebox.showinfo("Saints Concordance rebuilt", self._summarise_build(res), parent=self.root)
+
+        self._run_conc_job("Rebuilding the Saints Concordance", _work, _done)
+
+    def _run_concordance_export(self) -> None:
+        def _work() -> Dict[str, Any]:
+            return self.engine.export_concordance_pack()
+
+        def _done(res: Dict[str, Any]) -> None:
+            self._refresh_concordance_telemetry()
+            m = res.get("measured") or {}
+            lines = []
+            total = 0
+            for lang in ("heb", "grc", "lat"):
+                x = m.get(lang)
+                if x:
+                    total += int(x["gz_bytes"])
+                    lines.append(
+                        f"• saints-concordance-{lang}.json.gz: {x['gz_bytes'] / 1024.0:,.0f} KB — {x['lemmas']:,} lemmas, "
+                        f"{x['roots']:,} roots, {x['indexed_tokens']:,} words (same postings by surface form: "
+                        f"{x['surface_baseline_postings_gz_bytes'] / 1024.0:,.0f} KB)"
+                    )
+            if m.get("hubs"):
+                total += int(m["hubs"]["gz_bytes"])
+                lines.append(f"• saints-concordance-hubs.json.gz: {m['hubs']['gz_bytes'] / 1024.0:,.0f} KB")
+            self.status_var.set(f"Exported Saints Concordance pack ({total / 1024.0:,.0f} KB gzip) -> {res['pack_dir']}")
+            messagebox.showinfo(
+                "Saints Concordance pack exported",
+                f"Output folder:\n{res['pack_dir']}\n\n" + "\n".join(lines)
+                + "\n• saints-concordance-decoder.js, manifest.json (attribution + note of changes), CONCORDANCE_REPORT.md",
+                parent=self.root,
+            )
+
+        self._run_conc_job("Exporting the Saints Concordance pack", _work, _done)
+
+    def _open_concordance_sense_modal(self) -> None:
+        dlg = tk.Toplevel(self.root)
+        dlg.title("Add / Update Trilingual Concept & Contextual Sense Offset")
+        dlg.geometry("600x410")
+        dlg.transient(self.root)
+        dlg.grab_set()
+
+        frm = ttk.Frame(dlg, padding=14)
+        frm.pack(fill="both", expand=True)
+
+        g = self.conc_loaded_graph
+        tc = g["concept"] if g else {}
+        next_off = len(g["senses"]) + 1 if g else 1
+
+        slug_v = tk.StringVar(value=str(tc.get("concept_slug", "ORIGIN_HEAD_START")))
+        base_v = tk.StringVar(value=str(tc.get("eng_base_word", "head / origin")))
+        col_v = tk.StringVar(value=str(tc.get("theme_colour") or ""))  # keep 'no colour' unless the user picks one
+        off_v = tk.IntVar(value=next_off)
+        word_v = tk.StringVar(value="")
+        role_v = tk.StringVar(value="contextual_nuance")
+        nuance_v = tk.StringVar(value="")
+
+        fields = [
+            ("Concept Slug:", ttk.Entry(frm, textvariable=slug_v, width=42)),
+            ("English Core / Base Word:", ttk.Entry(frm, textvariable=base_v, width=42)),
+            ("Saints Rainbow Colour:", ttk.Combobox(frm, textvariable=col_v, state="readonly", width=18,
+                                                    values=["", "red", "orange", "yellow", "green", "blue", "indigo", "violet"])),
+            ("Sense Offset # (1..64):", ttk.Spinbox(frm, from_=1, to=64, textvariable=off_v, width=10)),
+            ("Contextual Saints Word (singular):", ttk.Entry(frm, textvariable=word_v, width=42)),
+            ("Sense Role Tag:", ttk.Entry(frm, textvariable=role_v, width=42)),
+            ("Usage Nuance (shown on tap):", ttk.Entry(frm, textvariable=nuance_v, width=52)),
+        ]
+        for idx, (lbl, wdg) in enumerate(fields):
+            ttk.Label(frm, text=lbl, font=self.font_ui_bold).grid(row=idx, column=0, sticky="w", pady=4, padx=(0, 8))
+            wdg.grid(row=idx, column=1, sticky="w", pady=4)
+
+        ttk.Label(frm, text="Shared Concept Note:", font=self.font_ui_bold).grid(row=7, column=0, sticky="nw", pady=4)
+        note_box = tk.Text(frm, height=4, width=44, wrap="word", font=self.font_ui)
+        note_box.insert("1.0", str(tc.get("summary_note", "Shared meaning across Hebrew, Greek and Latin (the roots differ by language).")))
+        note_box.grid(row=7, column=1, sticky="nsew", pady=4)
+
+        def _save() -> None:
+            if not word_v.get().strip():
+                messagebox.showwarning("Missing Word", "Enter the contextual Saints base word (e.g., 'headwater').", parent=dlg)
+                return
+            out = self.engine.save_concordance_sense(
+                concept_slug=slug_v.get(),
+                eng_base_word=base_v.get(),
+                summary_note=note_box.get("1.0", "end").strip(),
+                sense_offset=int(off_v.get()),
+                sense_base_word=word_v.get(),
+                sense_role=role_v.get(),
+                usage_nuance=nuance_v.get() or f"Contextual usage '{word_v.get().strip()}'",
+                theme_colour=col_v.get() or None,
+            )
+            dlg.destroy()
+            self._refresh_concordance_tab(select_concept_id=out["concept_id"])
+            self._load_concordance_concept(out["concept_id"], active_sense_id=out["sense_id"])
+            self.status_var.set(f"Saved Sense #{off_v.get()} '{word_v.get()}' under {slug_v.get()}.")
+
+        ttk.Button(frm, text="✓ Save Concept & Sense Offset", style="Accent.TButton", command=_save).grid(
+            row=8, column=0, columnspan=2, pady=(12, 0)
+        )
 
 
 def main() -> None:

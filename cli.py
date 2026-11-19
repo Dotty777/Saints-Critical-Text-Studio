@@ -66,6 +66,17 @@ def main() -> int:
     p_gk.add_argument("--license", default="")
     p_gk.add_argument("--file", required=True)
 
+    p_sc = sub.add_parser("concordance", help="Build, search and export The Saints Concordance (lemmas and roots)")
+    p_sc.add_argument("action", choices=["stats", "seed", "index", "search", "export"],
+                      help="seed = rebuild everything; index = rebuild all or --book; search; stats; export")
+    p_sc.add_argument("--query", default="", help="Search term for 'search' (e.g., headwater, beginning, H7225, ἀρχ)")
+    p_sc.add_argument("--book", default="", help="Optional book slug for 'index' (e.g., genesis)")
+    p_sc.add_argument("--max-chapters", type=int, default=0, help="Testing: only the first N chapters per language (0 = all)")
+    p_sc.add_argument("--lang", default="all", help="Language filter for 'search' (heb, arc, grc, lat)")
+    p_sc.add_argument("--limit", type=int, default=25, help="Result limit for 'search'")
+    p_sc.add_argument("--stepbible-dir", default="", help="(ignored; kept for compatibility)")
+    p_sc.add_argument("--out-dir", default="", help="Optional output folder for 'export'")
+
     args = parser.parse_args()
     engine = CriticalTextEngine()
 
@@ -159,6 +170,26 @@ def main() -> int:
                 ensure_ascii=False,
             )
         )
+        return 0
+
+    if args.cmd == "concordance":
+        if args.action == "stats":
+            print(json.dumps(engine.get_concordance_stats(), indent=2, ensure_ascii=False))
+        elif args.action == "seed":
+            sb = Path(args.stepbible_dir) if args.stepbible_dir else None
+            print(json.dumps(engine.seed_concordance_lexicons(stepbible_root=sb), indent=2, ensure_ascii=False))
+        elif args.action == "index":
+            bslug = args.book.strip().lower() or None
+            if bslug and bslug not in BOOKS_BY_SLUG:
+                print(f"Unknown book slug: {bslug!r}", file=sys.stderr)
+                return 2
+            print(json.dumps(engine.index_concordance_chapters(book_slug=bslug, max_chapters=args.max_chapters), indent=2, ensure_ascii=False))
+        elif args.action == "search":
+            res = engine.search_concordance(query=args.query, lang_filter=args.lang, limit=args.limit)
+            print(json.dumps(res, indent=2, ensure_ascii=False))
+        elif args.action == "export":
+            out = Path(args.out_dir) if args.out_dir else None
+            print(json.dumps(engine.export_concordance_pack(out_dir=out), indent=2, ensure_ascii=False))
         return 0
 
     return 0

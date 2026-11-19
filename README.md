@@ -108,6 +108,11 @@ python cli.py status               # list witnesses and gatekeeper statuses
 python cli.py collate --lang greek --book matthew --chapters 1-5
 python cli.py collate --lang hebrew --book genesis --chapters all
 python cli.py gatekeep --lang greek --siglum "P46" --title "Chester Beatty Pauline Papyrus" --scope NT --license "CC BY-SA 4.0" --file path\to\p46.txt
+python cli.py concordance stats    # measured coverage, lemma/root counts and pack size
+python cli.py concordance seed     # rebuild the whole concordance from the tagged editions (same as index without --book)
+python cli.py concordance index    # tag saved chapters with lemmas/roots, filed under Saints.Bible verse numbers (--book genesis)
+python cli.py concordance search --query ἀρχή --lang grc   # search lemmas, roots, glosses, Strong's numbers
+python cli.py concordance export   # Saints-Concordance-Pack/: one .json.gz per language + hubs + decoder + manifest + report
 python -m unittest discover -s tests -v
 ```
 
@@ -148,14 +153,19 @@ The test suite sets `CTS_OUTPUT_ROOT` and `CTS_DATA_DIR` to a temporary folder, 
 
 ```text
 Saints-Critical-Text-Studio/
-├── app.py                          # Tk desktop GUI (1 · Edition Home, 2 · Workbench, 3 · Gatekeeper, 4 · Settings)
-├── cli.py                          # headless CLI (status, library, reexport, collate, gatekeep)
+├── app.py                          # Tk desktop GUI (1 · Edition Home, 2 · Workbench, 3 · Gatekeeper, 4 · Settings, 5 · Saints Concordance)
+├── cli.py                          # headless CLI (status, library, reexport, collate, gatekeep, concordance)
+├── gemini-code-1795017603985.sql   # Gemini's SQL v2.0 sketch of the Concordance schema (reference only; the Python DDL is canonical)
 ├── Launch-Saints-Critical-Text-Studio.vbs
+├── Saints-Concordance-Pack/        # exported website pack (per-language .json.gz, hubs, JS decoder, manifest, report)
 ├── Saints-Greek-Critical-Text/     # Priority 1 Greek Critical Text + Greek research corpora
 ├── Saints-Hebrew-Critical-Text/    # Priority 2 Hebrew Critical Text + Hebrew research corpora
 ├── Saints-Latin-Critical-Text/     # Priority 3 Latin Critical Text + Latin research corpora & saints-latin-column
 ├── studio/
 │   ├── catalog.py          # 70-book canon, paths, versification anchors, edition families
+│   ├── concordance.py      # Concordance schema, queries, curation API, LEB128 delta-varint postings
+│   ├── concordance_gold.py # Concordance build from tagged editions + website pack export
+│   ├── lexica/             # hebrew.py (OSHB+BDB), greek.py (TAGNT, LXX lemmas, Strong's), latin.py (Lewis & Short), versification.py
 │   ├── db.py               # SQLite store and built-in witness catalogue (refreshed on upgrade; human overrides kept)
 │   ├── parsers.py          # witness readers (Swete Clean, Swete CSV transcription, First1K TEI, USFM, CNTR, SBLGNT, Nestle, RP, WLC, MAM, USFX, Saints JSON, Amiatinus TEI, uploads)
 │   ├── collator.py         # word alignment, comparison keys, orthographic rules, verse re-alignment
@@ -163,5 +173,8 @@ Saints-Critical-Text-Studio/
 │   ├── engine.py           # orchestration: load → re-align → collate → adjudicate → persist → export
 │   ├── exporter.py         # Markdown / JSON / TSV (+ optional gdrive CLI sync)
 │   └── brains/             # offline, local-LLM and cloud adjudicators
-└── tests/test_studio.py    # offline unit and corpus regression tests (sandboxed)
+└── tests/
+    ├── test_studio.py      # offline unit and corpus regression tests (sandboxed)
+    ├── test_concordance.py # Concordance accuracy regressions, verse numbering, pack licence hygiene, Tab 5 (sandboxed)
+    └── test_lexica_*.py    # Hebrew, Greek, Latin and versification tagger tests
 ```
