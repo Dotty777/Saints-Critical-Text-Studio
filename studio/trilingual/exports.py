@@ -43,6 +43,25 @@ removes every local-only witness from the records before they leave this module:
 With ``open_only=False`` everything is returned and every witness carries its ``distribution``
 (``open`` / ``local_only``) so a local report can label it.
 
+Known local-only witnesses are recognised by siglum after Unicode (NFC) and whitespace normalisation, so a
+re-spelt copy of a ``KNOWN_TIER5_SIGLA`` entry is not let through.  Anything derived from the Codex Sinaiticus
+Project (siglum containing ``CSP``, e.g. ``א (01) [CSP-OT]``, or a title naming the Codex Sinaiticus Project;
+CC BY-NC-SA) is local-only whatever licence its metadata claims: never open by default.
+
+Books outside the 70-book canon.  Newer local exports can hold books this checkout's catalogue does not know
+(on 5 Dec 2026 the owner's local Studio had Tobit).  Files are identified by the book NAME in the file name
+(``31_Daniel_03_...`` -> ``daniel``), the order number only as a fallback, and a folder whose name is no canon
+book is identified by the ``book_slug`` its first file declares.  A non-canon book is never mixed into a canon
+book: ``books_available`` lists canon books only, ``extra_books`` the others, and ``chapter(lang, 'tobit', 1)``
+reads such a file (``canon=False``) when it exists -- ``missing_data`` / ``book_not_in_studio`` only when the
+export lacks it.  ``verse_inventory`` gives the verse numbers an export actually holds (used by ``mapping`` to
+list verses its pinned versification does not know).
+
+Portable provenance.  Every path a record carries (``ChapterExport.path``, ``VerseRecord.source``,
+``VerseLookup.path``, problem notes, ``info()``) is relative to the exports root with ``/`` separators; error
+details never quote an absolute path; the root itself is described by ``portable_location`` (``.`` for the
+repository, a relative path inside it, else the label ``<external>``).
+
 Records handed out are immutable (mappings are ``MappingProxyType``, lists are tuples) because chapters
 are shared through an LRU cache; ``thaw`` / ``to_dict`` give plain JSON-ready copies.  Nothing is ever
 written.
@@ -53,11 +72,12 @@ from __future__ import annotations
 import json
 import os
 import re
+import unicodedata
 from dataclasses import dataclass, field, replace
 from functools import lru_cache
 from pathlib import Path
 from types import MappingProxyType
-from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
+from typing import Any, Dict, FrozenSet, Iterable, List, Mapping, Optional, Sequence, Set, Tuple
 
 from .. import catalog
 from .refs import (
@@ -99,10 +119,41 @@ _OPEN_RE = re.compile(
 )
 
 
+#: Sigla / titles of witnesses derived from the Codex Sinaiticus Project (CC BY-NC-SA): local-only whatever
+#: their metadata says (``א (01) [CSP-OT]`` is also in ``KNOWN_TIER5_SIGLA``; this catches re-spelt copies).
+_CSP_SIGLUM_RE = re.compile(r"(?<![A-Za-z])CSP(?![A-Za-z])")
+_CSP_TITLE_RE = re.compile(r"codex\s+sinaiticus\s+project", re.IGNORECASE)
+
+#: Label of an exports root / pack folder outside the repository (its absolute path is never serialised).
+EXTERNAL_LOCATION = "<external>"
+
+
 def default_exports_root() -> Path:
     """``$CTS_TRILINGUAL_EXPORTS_ROOT`` when set, else the repository folder (read at call time)."""
     env = os.environ.get(ENV_EXPORTS_ROOT)
     return Path(env) if env else Path(catalog.STUDIO_ROOT)
+
+
+def portable_location(path: Any, base: Any = None) -> str:
+    """A serialisable description of a folder: ``'.'`` for ``base`` itself (default: the repository folder),
+    the relative path with ``/`` separators for a folder inside it, else ``'<external>'`` (an absolute path, a
+    drive letter or a user name never leaves this function)."""
+    base_path = Path(base) if base is not None else Path(catalog.STUDIO_ROOT)
+    try:
+        p = os.path.normcase(os.path.abspath(str(path)))
+        b = os.path.normcase(os.path.abspath(str(base_path)))
+        rel = os.path.relpath(p, b)
+    except (OSError, ValueError):          # e.g. another drive on Windows
+        return EXTERNAL_LOCATION
+    rel = rel.replace("\\", "/")
+    if rel == "." or rel == "":
+        return "."
+    if rel == ".." or rel.startswith("../") or os.path.isabs(rel):
+        return EXTERNAL_LOCATION
+    # relpath of normcased paths is lower-case on Windows: rebuild it from the real path's own tail
+    parts = rel.split("/")
+    real = Path(os.path.abspath(str(path))).parts
+    return "/".join(real[-len(parts):]) if len(real) >= len(parts) else rel
 
 
 def path_is_local_only(path: Any) -> bool:
@@ -111,16 +162,36 @@ def path_is_local_only(path: Any) -> bool:
     return any(marker in text for marker in LOCAL_ONLY_PATH_MARKERS)
 
 
+def normalise_siglum(siglum: Any) -> str:
+    """NFC, runs of white space as one space, stripped (the form sigla are compared in)."""
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFC", str(siglum or ""))).strip()
+
+
+@lru_cache(maxsize=1)
+def _known_local_sigla() -> FrozenSet[str]:
+    from ..exporter import KNOWN_TIER5_SIGLA
+    return frozenset(normalise_siglum(s) for s in KNOWN_TIER5_SIGLA)
+
+
+def is_known_local_siglum(siglum: Any, title: Any = None) -> bool:
+    """True for a siglum of ``KNOWN_TIER5_SIGLA`` (compared after ``normalise_siglum``) and for any witness
+    derived from the Codex Sinaiticus Project (siglum with ``CSP`` as a word, or a title naming the project)."""
+    if siglum:
+        n = normalise_siglum(siglum)
+        if n in _known_local_sigla() or _CSP_SIGLUM_RE.search(n):
+            return True
+    return bool(title) and _CSP_TITLE_RE.search(str(title)) is not None
+
+
 def classify_distribution(licence: Optional[str], tier: Any = None, siglum: Optional[str] = None,
-                          path: Any = None) -> str:
+                          path: Any = None, *, title: Optional[str] = None) -> str:
     """``'open'`` or ``'local_only'`` for one witness / version record (build spec §6).
 
     Local-only when any of: the path is under a quarantine marker; tier >= 5; the siglum is one of the
-    exporter's ``KNOWN_TIER5_SIGLA``; the licence is NonCommercial / NoDerivatives / copyrighted /
+    exporter's ``KNOWN_TIER5_SIGLA`` (after NFC / white-space normalisation) or names the Codex Sinaiticus
+    Project (``CSP``; also a ``title`` naming it); the licence is NonCommercial / NoDerivatives / copyrighted /
     study-only; or the licence is empty or not recognisably an open licence (unknown counts as closed).
     """
-    from ..exporter import KNOWN_TIER5_SIGLA
-
     if path is not None and path_is_local_only(path):
         return DISTRIBUTION_LOCAL
     try:
@@ -128,7 +199,7 @@ def classify_distribution(licence: Optional[str], tier: Any = None, siglum: Opti
             return DISTRIBUTION_LOCAL
     except (TypeError, ValueError):
         pass
-    if siglum and siglum in KNOWN_TIER5_SIGLA:
+    if is_known_local_siglum(siglum, title):
         return DISTRIBUTION_LOCAL
     lic = str(licence or "").strip()
     if not lic or _NON_OPEN_RE.search(lic) or not _OPEN_RE.search(lic):
@@ -230,12 +301,30 @@ class ChapterExport:
     versification_notes: Tuple[str, ...] = ()
     verses: Mapping[int, VerseRecord] = field(default_factory=lambda: MappingProxyType({}))
     problems: Tuple[str, ...] = ()            # rows of the file that could not be used, and why
+    canon: bool = True                        # False: the book is not one of the 70 books (e.g. a local Tobit)
     # Deliberately absent: the gate's exclusion set and how many fields it blanked.  Both are derived from
     # local-only material, which must not reach open outputs even as a name or a count.
 
     @property
     def present(self) -> bool:
         return self.status == PRESENT
+
+    def to_dict(self, include_verses: bool = True) -> Dict[str, Any]:
+        """JSON-ready copy (paths relative to the exports root, ``/`` separators; only what the gate let
+        through)."""
+        out: Dict[str, Any] = {
+            "lang": self.lang, "book": self.book, "chapter": self.chapter, "status": self.status,
+            "reason": self.reason, "path": self.path, "detail": self.detail, "open_only": self.open_only,
+            "canon": self.canon, "meta": thaw(self.meta),
+            "admitted_witnesses": [w.to_dict() for w in self.admitted_witnesses],
+            "apparatus_witnesses": [w.to_dict() for w in self.apparatus_witnesses],
+            "undescribed_sigla": list(self.undescribed_sigla),
+            "versification_notes": list(self.versification_notes), "problems": list(self.problems),
+            "verse_numbers": sorted(self.verses),
+        }
+        if include_verses:
+            out["verses"] = [v.to_dict() for v in self.verses.values()]
+        return out
 
     def witness(self, siglum: str) -> Optional[WitnessInfo]:
         for w in self.admitted_witnesses + self.apparatus_witnesses:
@@ -287,31 +376,126 @@ def _lookup(ch: ChapterExport, verse: int) -> VerseLookup:
 # File index
 # ---------------------------------------------------------------------------------------------------
 
+_FOLDER_RE = re.compile(r"^(?P<order>\d{2,3})_")
+
+
+def _canon_by_name(name: str) -> Optional[Any]:
+    """The canon book a file-name book part names ('Psalms', '1_Samuel', 'Song_of_Songs'), else None."""
+    try:
+        return book_info(name)
+    except KeyError:
+        return None
+
+
+def _canon_by_order(order: int) -> Optional[Any]:
+    try:
+        return book_info(int(order))
+    except (KeyError, ValueError):
+        return None
+
+
+def norm_book_key(book: Any) -> str:
+    """Slug form of a book name that is not in the canon ('Tobit' / 'TOBIT ' -> 'tobit')."""
+    return re.sub(r"[\s_]+", "-", unicodedata.normalize("NFC", str(book)).strip().lower())
+
+
+def _read_payload(path: str) -> Any:
+    with open(path, "r", encoding="utf-8") as fh:
+        return json.load(fh)
+
+
+def _declared_book(path: str) -> Optional[str]:
+    """``book_slug`` declared by a chapter file (None when unreadable or absent)."""
+    try:
+        payload = _read_payload(path)
+    except (OSError, ValueError):
+        return None
+    slug = payload.get("book_slug") if isinstance(payload, dict) else None
+    return str(slug) if slug else None
+
+
+@dataclass(frozen=True)
+class _Scan:
+    canon: Mapping[str, Mapping[int, Tuple[str, ...]]]      # canon slug -> {chapter: candidate paths}
+    extra: Mapping[str, Mapping[int, Tuple[str, ...]]]      # non-canon slug -> {chapter: candidate paths}
+
+
 @lru_cache(maxsize=16)
-def _index(root: str, lang: str) -> Mapping[int, Mapping[int, Tuple[str, ...]]]:
-    """{book order: {chapter: (candidate paths...)}} for one language directory (two levels deep)."""
+def _scan(root: str, lang: str) -> _Scan:
+    """Chapter files of one language directory (two levels deep), keyed by book.
+
+    A file ``<NN>_<Name>_<CC>_Critical_Text.json`` inside a folder whose number is ``NN`` belongs to the canon
+    book its ``Name`` names (the catalogue's folder spelling, title or slug); when ``Name`` names no canon book,
+    the folder's first file says which book it is (``book_slug``): a canon slug files it there, anything else
+    makes it an extra (non-canon) book; an unreadable first file falls back to the order number ``NN`` (if that
+    is a canon order).  The file's own ``book_slug`` is checked again when it is read.
+    """
     base = Path(root) / EXPORT_DIRS[lang]
-    out: Dict[int, Dict[int, List[str]]] = {}
+    canon: Dict[str, Dict[int, List[str]]] = {}
+    extra: Dict[str, Dict[int, List[str]]] = {}
     if not base.is_dir():
-        return MappingProxyType({})
+        return _Scan(MappingProxyType({}), MappingProxyType({}))
     for division in sorted(p for p in base.iterdir() if p.is_dir()):
         for book_dir in sorted(p for p in division.iterdir() if p.is_dir()):
+            fm = _FOLDER_RE.match(book_dir.name)
+            if not fm:
+                continue
+            identity: Dict[str, Tuple[str, str]] = {}      # file-name book part -> ('canon'|'extra', slug)
             for f in sorted(book_dir.iterdir()):
                 m = _FILE_RE.match(f.name)
                 if not m or not f.is_file():
                     continue
-                order, chapter = int(m.group("order")), int(m.group("chapter"))
-                if not book_dir.name.startswith("%02d_" % order):
+                order, chapter, name = int(m.group("order")), int(m.group("chapter")), m.group("name")
+                if int(fm.group("order")) != order:
                     continue  # file filed under another book's folder: not trusted
-                out.setdefault(order, {}).setdefault(chapter, []).append(str(f))
-    return MappingProxyType({o: MappingProxyType({c: tuple(ps) for c, ps in chs.items()})
-                             for o, chs in out.items()})
+                ident = identity.get(name)
+                if ident is None:
+                    b = _canon_by_name(name)
+                    if b is not None:
+                        ident = ("canon", b.slug)
+                    else:
+                        declared = _declared_book(str(f))
+                        if declared and _canon_by_name(declared) is not None:
+                            ident = ("canon", _canon_by_name(declared).slug)
+                        elif declared:
+                            ident = ("extra", norm_book_key(declared))
+                        elif _canon_by_order(order) is not None:
+                            ident = ("canon", _canon_by_order(order).slug)
+                        else:
+                            ident = ("extra", norm_book_key(name))
+                    identity[name] = ident
+                target = canon if ident[0] == "canon" else extra
+                target.setdefault(ident[1], {}).setdefault(chapter, []).append(str(f))
+
+    def freeze(d: Dict[str, Dict[int, List[str]]]) -> Mapping[str, Mapping[int, Tuple[str, ...]]]:
+        return MappingProxyType({k: MappingProxyType({c: tuple(ps) for c, ps in sorted(chs.items())})
+                                 for k, chs in d.items()})
+    return _Scan(freeze(canon), freeze(extra))
+
+
+def _index(root: str, lang: str) -> Mapping[int, Mapping[int, Tuple[str, ...]]]:
+    """{book order: {chapter: (candidate paths...)}} of the canon books (kept for callers of the old index)."""
+    return MappingProxyType({book_info(slug).order: chs for slug, chs in _scan(root, lang).canon.items()})
 
 
 def clear_cache() -> None:
     """Forget cached directory listings and chapters (after the export folders changed)."""
-    _index.cache_clear()
+    _scan.cache_clear()
     _build_chapter.cache_clear()
+    _verse_inventory.cache_clear()
+
+
+def _portable_error(exc: BaseException, path: Any = None, root: Any = None) -> str:
+    """'<ExceptionType>: <message>' without any absolute path (OSError: its strerror only)."""
+    if isinstance(exc, OSError):
+        msg = exc.strerror or ("errno %s" % exc.errno if exc.errno is not None else "")
+    else:
+        msg = str(exc)
+        for p in (path, root):
+            if p:
+                for form in {str(p), str(p).replace("\\", "/"), str(p).replace("/", "\\")}:
+                    msg = msg.replace(form, "<file>" if p is path else "<exports root>")
+    return "%s: %s" % (type(exc).__name__, msg) if msg else type(exc).__name__
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -368,8 +552,9 @@ def _witness_infos(rows: Iterable[Mapping[str, Any]], role: str, path: str) -> L
         except (TypeError, ValueError):
             tier = None
         lic = str(w.get("license") or w.get("licence") or "")
-        out.append(WitnessInfo(sig, str(w.get("title") or ""), tier, lic or "unknown", role,
-                               classify_distribution(lic, tier, sig, path)))
+        title = str(w.get("title") or "")
+        out.append(WitnessInfo(sig, title, tier, lic or "unknown", role,
+                               classify_distribution(lic, tier, sig, path, title=title)))
     return out
 
 
@@ -443,28 +628,41 @@ def _open_gate(payload: Dict[str, Any], local_sigla: Set[str]) -> Tuple[List[Dic
     return rows, notes, excluded, redactions
 
 
+NON_CANON_DETAIL = ("not one of the 70 books of the Saints.Bible canon in this checkout: no pinned versification "
+                    "(its verses are listed by mapping as not_in_pinned_versification)")
+
+
+def _relpath(path: str, root: str) -> str:
+    try:
+        rel = os.path.relpath(path, root)
+    except ValueError:                     # another drive (Windows): keep the file name only
+        rel = os.path.basename(path)
+    return rel.replace("\\", "/")
+
+
 @lru_cache(maxsize=512)
 def _build_chapter(path: str, mtime_ns: int, size: int, root: str, lang: str, book: str, chapter: int,
-                   open_only: bool) -> ChapterExport:
-    rel = os.path.relpath(path, root).replace("\\", "/")
+                   open_only: bool, canon: bool = True) -> ChapterExport:
+    rel = _relpath(path, root)
+    detail_ok = "" if canon else NON_CANON_DETAIL
     local_path = path_is_local_only(rel) or path_is_local_only(path)
     if local_path and open_only:
         return ChapterExport(lang, book, chapter, STATUS_MISSING_DATA, "local_only_source_excluded", rel,
-                             "the file lies under a local-only (Tier 5 / quarantined) path", open_only)
+                             "the file lies under a local-only (Tier 5 / quarantined) path", open_only, canon=canon)
     try:
-        with open(path, "r", encoding="utf-8") as fh:
-            payload = json.load(fh)
+        payload = _read_payload(path)
     except (OSError, ValueError) as exc:
         return ChapterExport(lang, book, chapter, STATUS_MISSING_DATA, "export_unreadable", rel,
-                             "%s: %s" % (type(exc).__name__, exc), open_only)
+                             _portable_error(exc, path, root), open_only, canon=canon)
     if not isinstance(payload, dict):
         return ChapterExport(lang, book, chapter, STATUS_MISSING_DATA, "export_unreadable", rel,
-                             "top level is not an object", open_only)
+                             "top level is not an object", open_only, canon=canon)
     p_book, p_chapter = payload.get("book_slug"), payload.get("chapter")
     p_lang = str(payload.get("language") or lang).lower()
-    if p_book != book or str(p_chapter) != str(chapter) or p_lang != lang:
+    p_book_key = p_book if canon else (norm_book_key(p_book) if p_book else p_book)
+    if p_book_key != book or str(p_chapter) != str(chapter) or p_lang != lang:
         return ChapterExport(lang, book, chapter, STATUS_MISSING_DATA, "export_file_mismatch", rel,
-                             "file says %s %s %s" % (p_lang, p_book, p_chapter), open_only)
+                             "file says %s %s %s" % (p_lang, p_book, p_chapter), open_only, canon=canon)
 
     gate_path = path if local_path else rel
     admitted = _witness_infos(payload.get("admitted_witnesses") or [], "admitted", gate_path)
@@ -500,12 +698,26 @@ def _build_chapter(path: str, mtime_ns: int, size: int, root: str, lang: str, bo
                                          "versification", "versification_anchor", "orthographic_base",
                                          "updated_at", "model_used") if k in payload}
     return ChapterExport(
-        lang=lang, book=book, chapter=chapter, status=PRESENT, reason="ok", path=rel, detail="",
+        lang=lang, book=book, chapter=chapter, status=PRESENT, reason="ok", path=rel, detail=detail_ok,
         open_only=open_only, meta=_freeze(meta), admitted_witnesses=tuple(admitted),
         apparatus_witnesses=tuple(apparatus), undescribed_sigla=undescribed_out,
         versification_notes=tuple(notes), verses=MappingProxyType(dict(sorted(verses.items()))),
-        problems=tuple(problems),
+        problems=tuple(problems), canon=canon,
     )
+
+
+@lru_cache(maxsize=256)
+def _verse_inventory(reader_key: Tuple[str, bool], lang: str, book: str,
+                     signature: Tuple[Tuple[int, str, int, int], ...]) -> Mapping[int, FrozenSet[int]]:
+    """Cached by the chapter files' (chapter, path, mtime_ns, size); computed by ``ExportsReader``."""
+    root, open_only = reader_key
+    rd = ExportsReader(root, open_only=open_only)
+    out: Dict[int, FrozenSet[int]] = {}
+    for chapter, _path, _m, _s in signature:
+        ch = rd.chapter(lang, book, chapter)
+        if ch.present:
+            out[chapter] = frozenset(ch.verses)
+    return MappingProxyType(out)
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -533,69 +745,92 @@ class ExportsReader:
     def language_dir(self, lang: str) -> Path:
         return self.root / EXPORT_DIRS[norm_lang(lang)]
 
-    def chapter_files(self, lang: str, book: str) -> Dict[int, Path]:
-        """{chapter: path} of the export files of one book (the preferred file when there are several)."""
-        lang = norm_lang(lang)
+    def _books(self, lang: str, book: Any) -> Tuple[Optional[Any], str, Mapping[int, Tuple[str, ...]]]:
+        """(canon BookInfo or None, slug, {chapter: candidate paths}) of a book in one language."""
+        scan = _scan(self._root_key(), lang)
         try:
             b = book_info(book)
         except KeyError:
-            return {}  # not one of the 70 books (e.g. Tobit): no file can belong to it
-        cands = _index(self._root_key(), lang).get(b.order, {})
+            key = norm_book_key(book)
+            return None, key, scan.extra.get(key, MappingProxyType({}))
+        return b, b.slug, scan.canon.get(b.slug, MappingProxyType({}))
+
+    def chapter_files(self, lang: str, book: str) -> Dict[int, Path]:
+        """{chapter: path} of the export files of one book (the preferred file when there are several).
+
+        Works for a book outside the canon too (``extra_books``); ``{}`` when the export has no such book.
+        """
+        lang = norm_lang(lang)
+        b, _slug, cands = self._books(lang, book)
         return {c: Path(self._pick(paths, b)) for c, paths in sorted(cands.items())}
 
     @staticmethod
     def _pick(paths: Sequence[str], b: Any) -> str:
         if len(paths) == 1:
             return paths[0]
+        if b is None:
+            return sorted(paths)[0]
         # Prefer the catalogue's own folder and division; otherwise the first in sorted order.
         ranked = sorted(paths, key=lambda p: (Path(p).parent.name != b.folder_name,
                                               Path(p).parent.parent.name != b.division, p))
         return ranked[0]
 
     def books_available(self, lang: str) -> List[str]:
-        """Slugs of the books with at least one export file in ``lang``, in canonical order."""
+        """Slugs of the CANON books with at least one export file in ``lang``, in canonical order (books
+        outside the 70-book canon are listed by ``extra_books``)."""
         lang = norm_lang(lang)
-        idx = _index(self._root_key(), lang)
-        out = []
-        for order in sorted(idx):
-            try:
-                out.append(book_info(order).slug)
-            except KeyError:
-                continue
-        return out
+        return sorted(_scan(self._root_key(), lang).canon, key=lambda slug: book_info(slug).order)
+
+    def extra_books(self, lang: str) -> List[str]:
+        """Slugs (as the files declare them, lower case) of the books in ``lang``'s export that are not in the
+        70-book canon of this checkout (e.g. ``['tobit']`` in a newer local export), sorted."""
+        return sorted(_scan(self._root_key(), norm_lang(lang)).extra)
 
     def chapter(self, lang: str, book: str, chapter: int) -> ChapterExport:
         """The chapter export, or a ``missing_data`` record saying why there is none.
 
-        Reasons: ``book_not_in_studio`` (not one of the 70 books, e.g. Tobit), ``export_root_absent``,
-        ``language_lacks_book`` (the catalogue has no such book in the language and no file exists),
-        ``export_chapter_absent``, ``export_unreadable``, ``export_file_mismatch``,
-        ``local_only_source_excluded`` (open mode only).
+        Reasons: ``book_not_in_studio`` (not one of the 70 books and the export has no such book, e.g. Tobit
+        in the public exports), ``export_root_absent``, ``language_lacks_book`` (the catalogue has no such
+        book in the language and no file exists), ``export_chapter_absent``, ``export_unreadable``,
+        ``export_file_mismatch``, ``local_only_source_excluded`` (open mode only).  A book outside the canon
+        that the export does hold is read like any other (``canon=False``, ``detail`` says why it has no
+        pinned versification).
         """
         lang = norm_lang(lang)
         chapter = int(chapter)
-        try:
-            b = book_info(book)
-        except KeyError:
-            return ChapterExport(lang, str(book), chapter, STATUS_MISSING_DATA, "book_not_in_studio", None,
-                                 "not one of the 70 books of the Saints.Bible canon", self.open_only)
         if not self.language_dir(lang).is_dir():
-            return ChapterExport(lang, b.slug, chapter, STATUS_MISSING_DATA, "export_root_absent", None,
-                                 "no %s under %s" % (EXPORT_DIRS[lang], self.root), self.open_only)
-        paths = _index(self._root_key(), lang).get(b.order, {}).get(chapter)
+            try:
+                slug = book_info(book).slug
+            except KeyError:
+                return ChapterExport(lang, str(book), chapter, STATUS_MISSING_DATA, "book_not_in_studio", None,
+                                     "not one of the 70 books of the Saints.Bible canon", self.open_only,
+                                     canon=False)
+            return ChapterExport(lang, slug, chapter, STATUS_MISSING_DATA, "export_root_absent", None,
+                                 "no %s under the exports root" % EXPORT_DIRS[lang], self.open_only)
+        b, slug, cands = self._books(lang, book)
+        canon = b is not None
+        if not canon and not cands:
+            return ChapterExport(lang, str(book), chapter, STATUS_MISSING_DATA, "book_not_in_studio", None,
+                                 "not one of the 70 books of the Saints.Bible canon", self.open_only, canon=False)
+        paths = cands.get(chapter)
         if not paths:
-            reason = "export_chapter_absent" if b.has(lang) else "language_lacks_book"
-            return ChapterExport(lang, b.slug, chapter, STATUS_MISSING_DATA, reason, None, "", self.open_only)
+            if canon:
+                reason = "export_chapter_absent" if b.has(lang) else "language_lacks_book"
+                detail = ""
+            else:
+                reason, detail = "export_chapter_absent", NON_CANON_DETAIL
+            return ChapterExport(lang, slug, chapter, STATUS_MISSING_DATA, reason, None, detail, self.open_only,
+                                 canon=canon)
         path = self._pick(paths, b)
+        root_key = self._root_key()
         try:
             st = os.stat(path)
         except OSError as exc:
-            return ChapterExport(lang, b.slug, chapter, STATUS_MISSING_DATA, "export_unreadable", None,
-                                 str(exc), self.open_only)
-        ch = _build_chapter(path, st.st_mtime_ns, st.st_size, self._root_key(), lang, b.slug, chapter,
-                            self.open_only)
+            return ChapterExport(lang, slug, chapter, STATUS_MISSING_DATA, "export_unreadable", _relpath(path, root_key),
+                                 _portable_error(exc, path, root_key), self.open_only, canon=canon)
+        ch = _build_chapter(path, st.st_mtime_ns, st.st_size, root_key, lang, slug, chapter, self.open_only, canon)
         if len(paths) > 1:   # never silently: say which other files claimed the same chapter
-            others = [os.path.relpath(p, self._root_key()).replace("\\", "/") for p in paths if p != path]
+            others = [_relpath(p, root_key) for p in paths if p != path]
             ch = replace(ch, problems=ch.problems + ("other files for this chapter ignored: %s" % ", ".join(others),))
         return ch
 
@@ -605,6 +840,35 @@ class ExportsReader:
     def verses(self, lang: str, book: str, refs: Iterable[Sequence[int]]) -> List[VerseLookup]:
         """One lookup per (chapter, verse) ref, in the order given."""
         return [self.verse(lang, book, int(r[0]), int(r[1])) for r in refs]
+
+    def verse_inventory(self, lang: str, book: str) -> Mapping[int, FrozenSet[int]]:
+        """{chapter: frozenset(verse numbers)} that the export of ``book`` in ``lang`` actually holds (chapters
+        whose file the reader cannot use -- absent, unreadable, local-only in open mode -- are left out).
+
+        Cached by the files' (path, mtime, size); the export's own numbering (source-native)."""
+        lang = norm_lang(lang)
+        sig = []
+        for c, p in self.chapter_files(lang, book).items():
+            try:
+                st = os.stat(p)
+                sig.append((c, str(p), int(st.st_mtime_ns), int(st.st_size)))
+            except OSError:
+                sig.append((c, str(p), -1, -1))
+        _b, slug, _c = self._books(lang, book)
+        return _verse_inventory((self._root_key(), self.open_only), lang, slug, tuple(sig))
+
+    def info(self) -> Dict[str, Any]:
+        """Portable description of what this reader reads (no absolute path): the root as
+        ``portable_location`` gives it, the gate mode, and per language the folder and its book counts."""
+        root = self.root
+        langs: Dict[str, Any] = {}
+        for lang in LANGS:
+            d = self.language_dir(lang)
+            present = d.is_dir()
+            langs[lang] = {"dir": EXPORT_DIRS[lang], "present": present,
+                           "canon_books": len(self.books_available(lang)) if present else 0,
+                           "extra_books": self.extra_books(lang) if present else []}
+        return {"exports_root": portable_location(root), "open_only": self.open_only, "languages": langs}
 
 
 def chapter_licence_summary(ch: ChapterExport) -> Dict[str, Any]:
@@ -619,7 +883,8 @@ def chapter_licence_summary(ch: ChapterExport) -> Dict[str, Any]:
 
 __all__ = [
     "ENV_EXPORTS_ROOT", "EXPORT_DIRS", "LOCAL_ONLY_PATH_MARKERS", "PSEUDO_SIGLA",
-    "DISTRIBUTION_OPEN", "DISTRIBUTION_LOCAL", "LANGS",
-    "default_exports_root", "path_is_local_only", "classify_distribution", "thaw", "clear_cache",
+    "DISTRIBUTION_OPEN", "DISTRIBUTION_LOCAL", "LANGS", "EXTERNAL_LOCATION", "NON_CANON_DETAIL",
+    "default_exports_root", "portable_location", "path_is_local_only", "normalise_siglum",
+    "is_known_local_siglum", "classify_distribution", "norm_book_key", "thaw", "clear_cache",
     "WitnessInfo", "VerseRecord", "ChapterExport", "VerseLookup", "ExportsReader", "chapter_licence_summary",
 ]

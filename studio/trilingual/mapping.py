@@ -53,14 +53,41 @@ on the Saints side (the Saints.Bible numbering has no slot for that text).
 ``row_texts(row, reader)`` attaches the export texts of each ref (``exports.ExportsReader``) and refines
 the status with what the files say: an absent chapter file is ``missing_data`` (``export_chapter_absent``
 ...), an absent verse in a present file ``missing_material`` (``verse_absent_in_export``).
+
+Exports newer than the pinned versification (local mode).  ``studio.lexica.versification`` is a pinned
+snapshot: its inventories list the verses of the Studio streams on 18 Nov 2026.  What it does with the books
+newer exports add, checked on 5 Dec 2026 (commit 8cba0d5 tables):
+
+* Latin Daniel 13:1-65 (Susanna) and 14:1-42 (Bel) ARE in the pinned Latin inventory; ``to_saints`` gives ``[]``
+  for all 107 (the Saints.Bible inventory has Daniel 1-12 only: no Susanna, no Bel), so they are ordinary
+  source-only verses (``no_saints_counterpart``, extra-site anchors (13, v) / (14, v)), placed after Saints 12:13;
+* the pinned Greek and Hebrew inventories stop at Daniel 12 (Studio Greek Daniel = Theodotion 1-12), and no
+  inventory (Saints.Bible included) has Tobit, which is not one of the 70 books (``refs.book('tobit')`` raises).
+
+A verse that a language's export holds but its pinned inventory does not know (a Greek Daniel 13-14 in a newer
+local export, any verse of a non-canon book such as Tobit, a verse added inside a known chapter) is never mapped
+by its number and never dropped silently: ``export_only_source_verses(lang, book, reader)`` lists it as a
+source-only row with ``kind`` / ``reason`` ``not_in_pinned_versification`` and status ``uncertain_alignment``
+(``extra_site_anchor`` None: versification's own fallback would file it at the same chapter:verse, which is a
+pairing by number), placed like the other source-only verses (``after_saints``; ``before_saints`` is the first
+Saints target of the next mapped source verse, None at the end of the book).  ``unmapped_source_verses(...,
+reader=reader)`` merges them in source order.  ``row_texts`` then marks a Saints verse that the pinned map
+leaves without counterpart (``missing_material`` / ``no_counterpart``) as ``uncertain_alignment`` /
+``not_in_pinned_versification`` when such a verse lies in the source gap around it (between its
+``after_saints`` and ``before_saints``), and a language the pinned map lacks the book for (``missing_data`` /
+``language_lacks_book``) likewise when the export does hold the book.  ``language_book_status(lang, book,
+reader=reader)`` reports a book the export holds but the pinned tables lack (e.g. Tobit) as
+``uncertain_alignment`` / ``not_in_pinned_versification``, and ``missing_data`` only when the export lacks it.
+With the public exports (8cba0d5) none of this fires: their verse sets equal the pinned inventories.
 """
 
 from __future__ import annotations
 
 from collections import Counter
 from dataclasses import dataclass, field
+from functools import lru_cache
 from types import MappingProxyType
-from typing import Any, Callable, Dict, Iterable, Iterator, List, Mapping, Optional, Sequence, Tuple, Union
+from typing import Any, Callable, Dict, FrozenSet, Iterable, Iterator, List, Mapping, Optional, Sequence, Tuple, Union
 
 from ..lexica import versification as vf
 from .refs import (
@@ -77,6 +104,7 @@ from .refs import (
     is_canon_book,
     norm_lang,
 )
+from .exports import norm_book_key
 
 # Machine-readable reasons ------------------------------------------------------------------------
 REASON_BOOK_NOT_IN_STUDIO = "book_not_in_studio"            # not one of the 70 books (e.g. Tobit)
@@ -90,6 +118,12 @@ REASON_SOURCES_DISAGREE = "mapping_sources_disagree"
 REASON_NO_SAINTS_COUNTERPART = "no_saints_counterpart"
 REASON_DUPLICATE = "duplicate_or_placeholder"
 REASON_EXPORT_PARTIAL = "some_source_verses_absent_in_export"
+REASON_NOT_IN_PINNED = "not_in_pinned_versification"   # the export holds verses the pinned inventory lacks
+
+#: ``UnmappedSourceVerse.kind`` values.
+KIND_SOURCE_ONLY = "source_only"
+KIND_DUPLICATE = "duplicate_or_placeholder"
+KIND_NOT_IN_PINNED = "not_in_pinned_versification"
 
 #: Name under which the Studio's own mapping appears in ``LangMapping.opinions``.
 PRIMARY_OPINION = "versification"
@@ -194,16 +228,19 @@ class UnmappedSourceVerse:
     ref: Ref                               # source-native
     after_saints: Ref                      # (0, 0) = before the first verse of the book
     after_source: Optional[Ref]            # the nearest preceding mapped source verse
-    kind: str                              # 'source_only' | 'duplicate_or_placeholder'
+    kind: str                              # 'source_only' | 'duplicate_or_placeholder' | 'not_in_pinned_versification'
     extra_site_anchor: Optional[Ref]       # studio.db extra-site anchor (subverse 9), None for duplicates
     status: str = STATUS_MISSING_MATERIAL
     reason: str = REASON_NO_SAINTS_COUNTERPART
+    before_saints: Optional[Ref] = None    # first Saints target of the next mapped source verse (None: book end)
+    notes: Tuple[str, ...] = ()
 
     def to_dict(self) -> Dict[str, Any]:
         return {"lang": self.lang, "book": self.book, "ref": list(self.ref), "after_saints": list(self.after_saints),
                 "after_source": list(self.after_source) if self.after_source else None, "kind": self.kind,
                 "extra_site_anchor": list(self.extra_site_anchor) if self.extra_site_anchor else None,
-                "status": self.status, "reason": self.reason}
+                "status": self.status, "reason": self.reason,
+                "before_saints": list(self.before_saints) if self.before_saints else None, "notes": list(self.notes)}
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -215,19 +252,23 @@ def language_has_book(lang: str, book_slug: str) -> bool:
     return book_slug in vf.inventory(norm_lang(lang))
 
 
-def language_book_status(lang: str, book_slug: str) -> Tuple[str, str]:
+def language_book_status(lang: str, book_slug: str, *, reader: Any = None) -> Tuple[str, str]:
     """('present', 'ok') or ('missing_data', reason) for a language and book.
 
     A book outside the 70-book canon (e.g. 'tobit') is ``missing_data`` / ``book_not_in_studio`` in every
-    language: the Studio holds no Tobit, Judith or Baruch at all.
+    language: the public Studio exports hold no Tobit, Judith or Baruch at all.  With a ``reader``
+    (``exports.ExportsReader``) the export's real coverage decides: a book the export holds but the pinned
+    versification lacks (a local Tobit, or a language the pinned tables lack the book for) is
+    ``('uncertain_alignment', 'not_in_pinned_versification')``; ``missing_data`` only when the export lacks it.
     """
     lang = norm_lang(lang)
-    if not is_canon_book(book_slug):
-        return STATUS_MISSING_DATA, REASON_BOOK_NOT_IN_STUDIO
-    slug = book_info(book_slug).slug
-    if not language_has_book(lang, slug):
-        return STATUS_MISSING_DATA, REASON_LANGUAGE_LACKS_BOOK
-    return PRESENT, "ok"
+    canon = is_canon_book(book_slug)
+    slug = book_info(book_slug).slug if canon else norm_book_key(book_slug)
+    if canon and language_has_book(lang, slug):
+        return PRESENT, "ok"
+    if reader is not None and reader.chapter_files(lang, slug):
+        return STATUS_UNCERTAIN, REASON_NOT_IN_PINNED
+    return STATUS_MISSING_DATA, (REASON_LANGUAGE_LACKS_BOOK if canon else REASON_BOOK_NOT_IN_STUDIO)
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -376,15 +417,25 @@ def status_counts(books: Optional[Iterable[str]] = None, **kw: Any) -> Dict[str,
 # Source verses without a Saints counterpart
 # ---------------------------------------------------------------------------------------------------
 
-def unmapped_source_verses(lang: str, book_slug: str) -> List[UnmappedSourceVerse]:
+def unmapped_source_verses(lang: str, book_slug: str, *, reader: Any = None) -> List[UnmappedSourceVerse]:
     """Source verses of ``lang`` with no Saints.Bible counterpart, in source order.
 
     Empty when the language has no such book (see ``language_book_status``).  ``after_saints`` is the
     first Saints target of the nearest preceding mapped source verse ((0, 0) before the first one), as
     in ``studio.concordance_layer``; ``extra_site_anchor`` is where ``studio.db`` files the verse's words
     (subverse 9), ``None`` for confirmed duplicates / placeholders, which are never indexed.
+
+    With ``reader`` (``exports.ExportsReader``), the verses the export holds but the pinned inventory lacks
+    (``export_only_source_verses``) are merged in, in source order; a book outside the canon is then accepted
+    (its verses are all of that kind).  Without a reader a non-canon book raises ``KeyError`` as before.
     """
     lang = norm_lang(lang)
+    if reader is not None:
+        canon = is_canon_book(book_slug)
+        slug = book_info(book_slug).slug if canon else norm_book_key(book_slug)
+        pinned = unmapped_source_verses(lang, slug) if canon else []
+        extra = export_only_source_verses(lang, slug, reader)
+        return sorted(pinned + extra, key=lambda u: u.ref) if extra else pinned
     slug = book_info(book_slug).slug
     if not language_has_book(lang, slug):
         return []
@@ -403,11 +454,76 @@ def unmapped_source_verses(lang: str, book_slug: str) -> List[UnmappedSourceVers
             anchor = vf.to_extra_site_anchor(lang, slug, c, v)
             out.append(UnmappedSourceVerse(
                 lang=lang, book=slug, ref=(c, v), after_saints=last_saints, after_source=last_source,
-                kind="duplicate_or_placeholder" if dup else "source_only",
+                kind=KIND_DUPLICATE if dup else KIND_SOURCE_ONLY,
                 extra_site_anchor=(int(anchor[0]), int(anchor[1])) if anchor else None,
                 reason=REASON_DUPLICATE if dup else REASON_NO_SAINTS_COUNTERPART,
             ))
     return out
+
+
+def _pinned_chapters(lang: str, slug: str) -> Mapping[int, frozenset]:
+    return vf.inventory(lang).get(slug, {})
+
+
+@lru_cache(maxsize=512)
+def _export_only(lang: str, slug: str, held: Tuple[Tuple[int, FrozenSet[int]], ...]) -> Tuple[UnmappedSourceVerse, ...]:
+    pinned = _pinned_chapters(lang, slug)
+    extra = sorted((c, v) for c, vs in held for v in vs if v not in pinned.get(c, ()))
+    if not extra:
+        return ()
+    extra_set = set(extra)
+    canon = is_canon_book(slug)
+    mapped = canon and language_has_book(lang, slug)
+    keys = sorted({(c, v) for c, vs in pinned.items() for v in vs} | extra_set)
+    rows: List[Dict[str, Any]] = []
+    pending: List[int] = []
+    last_saints: Ref = (0, 0)
+    last_source: Optional[Ref] = None
+    for c, v in keys:
+        if (c, v) in extra_set:
+            rows.append({"ref": (c, v), "after_saints": last_saints, "after_source": last_source, "before": None})
+            pending.append(len(rows) - 1)
+            continue
+        targets = vf.to_saints(lang, slug, c, v) if mapped else []
+        if targets:
+            first = (int(targets[0][0]), int(targets[0][1]))
+            for i in pending:
+                rows[i]["before"] = first
+            pending = []
+            last_saints, last_source = first, (c, v)
+    out: List[UnmappedSourceVerse] = []
+    for r in rows:
+        c, v = r["ref"]
+        if not canon:
+            why = "%s is not one of the 70 books of this checkout's canon: no pinned versification" % slug
+        elif not pinned:
+            why = "the pinned %s inventory has no %s" % (lang, slug)
+        elif c not in pinned:
+            why = "the pinned %s inventory of %s has no chapter %d" % (lang, slug, c)
+        else:
+            why = "the pinned %s inventory of %s %d has no verse %d" % (lang, slug, c, v)
+        note = ("the export holds %s %s %d:%d but %s; no Saints.Bible counterpart is assumed and it is never "
+                "paired by its number" % (lang, slug, c, v, why))
+        out.append(UnmappedSourceVerse(
+            lang=lang, book=slug, ref=(c, v), after_saints=r["after_saints"], after_source=r["after_source"],
+            kind=KIND_NOT_IN_PINNED, extra_site_anchor=None, status=STATUS_UNCERTAIN, reason=REASON_NOT_IN_PINNED,
+            before_saints=r["before"], notes=(note,),
+        ))
+    return tuple(out)
+
+
+def export_only_source_verses(lang: str, book_slug: str, reader: Any) -> List[UnmappedSourceVerse]:
+    """Verses ``reader``'s export of ``book_slug`` in ``lang`` holds that the pinned versification inventory
+    does not know, as source-only rows (kind / reason ``not_in_pinned_versification``, status
+    ``uncertain_alignment``, no extra-site anchor), in source order.  Works for books outside the canon (all
+    their verses).  Empty for the public exports (their verse sets equal the inventories).
+    """
+    lang = norm_lang(lang)
+    slug = book_info(book_slug).slug if is_canon_book(book_slug) else norm_book_key(book_slug)
+    held = reader.verse_inventory(lang, slug)
+    if not held:
+        return []
+    return list(_export_only(lang, slug, tuple(sorted(held.items()))))
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -423,6 +539,7 @@ class LangTexts:
     lookups: Tuple[Any, ...]          # exports.VerseLookup per ref, in ref order
     status: str
     reason: str
+    notes: Tuple[str, ...] = ()       # why the status differs from the mapping's (local mode)
 
     @property
     def texts(self) -> List[Tuple[Ref, str]]:
@@ -430,11 +547,31 @@ class LangTexts:
         return [((l.chapter, l.verse), l.text) for l in self.lookups if l.status == PRESENT]
 
     def to_dict(self) -> Dict[str, Any]:
-        return {"lang": self.lang, "status": self.status, "reason": self.reason,
+        return {"lang": self.lang, "status": self.status, "reason": self.reason, "notes": list(self.notes),
                 "mapping": self.mapping.to_dict(), "lookups": [l.to_dict() for l in self.lookups]}
 
 
-def row_texts(row: SaintsRow, reader: Any) -> Dict[str, LangTexts]:
+def _unpinned_refinement(lang: str, row: SaintsRow, m: LangMapping, reader: Any) -> Optional[Tuple[str, str, Tuple[str, ...]]]:
+    """(status, reason, notes) when export verses the pinned inventory lacks could be this verse's counterpart."""
+    if m.status == STATUS_MISSING_DATA and m.reason == REASON_LANGUAGE_LACKS_BOOK:
+        files = reader.chapter_files(lang, row.book)
+        if files:
+            return (STATUS_UNCERTAIN, REASON_NOT_IN_PINNED,
+                    ("the export holds %s %s (%d chapter files) but the pinned versification has no %s %s; none of "
+                     "its verses is paired with Saints %s" % (lang, row.book, len(files), lang, row.book, cv(row.ref)),))
+        return None
+    if m.status == STATUS_MISSING_MATERIAL and m.reason == REASON_NO_COUNTERPART:
+        cands = [u for u in export_only_source_verses(lang, row.book, reader)
+                 if u.after_saints < row.ref and (u.before_saints is None or row.ref < u.before_saints)]
+        if cands:
+            return (STATUS_UNCERTAIN, REASON_NOT_IN_PINNED,
+                    ("the pinned versification gives no %s counterpart, but the export holds %s %s, which the "
+                     "pinned inventory lacks, in the source gap around Saints %s; it may be the counterpart"
+                     % (lang, lang, ", ".join(cv(u.ref) for u in cands), cv(row.ref)),))
+    return None
+
+
+def row_texts(row: SaintsRow, reader: Any, *, pinned_check: bool = True) -> Dict[str, LangTexts]:
     """Attach the export texts (``reader`` is an ``exports.ExportsReader``) to every language of a row.
 
     Status refinement: the mapping's ``missing_data`` and ``missing_material`` stand; otherwise any ref
@@ -442,11 +579,20 @@ def row_texts(row: SaintsRow, reader: Any) -> Dict[str, LangTexts]:
     from the loader); refs all absent from present files make it ``missing_material``
     (``verse_absent_in_export``); some absent make it ``uncertain_alignment``
     (``some_source_verses_absent_in_export``); else the mapping's status is kept.
+
+    Local mode (``pinned_check``, on by default): a ``missing_material`` / ``no_counterpart`` language becomes
+    ``uncertain_alignment`` / ``not_in_pinned_versification`` when the export holds verses the pinned inventory
+    lacks in the source gap around this Saints verse, and a ``missing_data`` / ``language_lacks_book`` language
+    when the export holds the book (module docstring).  Never fires on the public exports.
     """
     out: Dict[str, LangTexts] = {}
     for lang, m in row.langs.items():
         if m.status == STATUS_MISSING_DATA or not m.refs:
-            out[lang] = LangTexts(lang, m, (), m.status, m.reason)
+            refined = _unpinned_refinement(lang, row, m, reader) if pinned_check else None
+            if refined is not None:
+                out[lang] = LangTexts(lang, m, (), refined[0], refined[1], refined[2])
+            else:
+                out[lang] = LangTexts(lang, m, (), m.status, m.reason)
             continue
         lookups = tuple(reader.verses(lang, row.book, m.refs))
         data_gap = [l for l in lookups if l.status == STATUS_MISSING_DATA]
@@ -466,8 +612,9 @@ def row_texts(row: SaintsRow, reader: Any) -> Dict[str, LangTexts]:
 __all__ = [
     "REASON_BOOK_NOT_IN_STUDIO", "REASON_LANGUAGE_LACKS_BOOK", "REASON_NO_COUNTERPART", "REASON_ONE_TO_ONE",
     "REASON_WHOLE_VERSES", "REASON_SHARED", "REASON_SHARED_REVIEWED", "REASON_SOURCES_DISAGREE",
-    "REASON_NO_SAINTS_COUNTERPART", "REASON_DUPLICATE", "REASON_EXPORT_PARTIAL", "PRIMARY_OPINION",
+    "REASON_NO_SAINTS_COUNTERPART", "REASON_DUPLICATE", "REASON_EXPORT_PARTIAL", "REASON_NOT_IN_PINNED",
+    "KIND_SOURCE_ONLY", "KIND_DUPLICATE", "KIND_NOT_IN_PINNED", "PRIMARY_OPINION",
     "REVIEWED_SHARED", "BOOK_NOTES", "LangMapping", "SaintsRow", "UnmappedSourceVerse", "LangTexts",
     "language_has_book", "language_book_status", "saints_row", "chapter_rows", "book_rows", "iter_rows",
-    "status_counts", "unmapped_source_verses", "row_texts",
+    "status_counts", "unmapped_source_verses", "export_only_source_verses", "row_texts",
 ]

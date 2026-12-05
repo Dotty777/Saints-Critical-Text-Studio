@@ -29,6 +29,11 @@ target of a shared source verse may lack lemmas its text really has.  Source ver
 counterpart (extra-site verses) are not in the packs at all.
 
 An absent pack (or an absent language file) is not an error: the loader reports ``missing_data``.
+
+``ConcordancePack.info()`` / ``LanguagePack.info()`` describe the pack for reports with portable provenance only:
+file NAMES, the folder as ``exports.portable_location`` gives it (``Saints-Concordance-Pack`` inside the
+repository, ``<external>`` elsewhere) and the manifest's line-ending independent sha256 (``snapshot``); never an
+absolute path.
 """
 
 from __future__ import annotations
@@ -299,6 +304,13 @@ class LanguagePack:
         """Lemma ids filed under a Saints.Bible verse (content words only)."""
         return self.anchor_lemmas(encode_anchor(book_slug, chapter, verse))
 
+    def info(self) -> Dict[str, Any]:
+        """Portable description (file name only, no folder): status, postings, schema, licence."""
+        return {"lang": self.lang, "code": self.code, "status": self.status, "reason": self.reason,
+                "postings_status": self.postings_status, "postings_reason": self.postings_reason,
+                "file": self.path.name if self.path is not None else None,
+                "schema": self.meta.get("schema"), "licence": self.licence or None}
+
     def measured(self) -> Dict[str, int]:
         """Counts measured by decoding this file (compare with the manifest's ``measured`` block)."""
         pairs = sum(len(self.lemma_anchors(int(k))) for k in self._postings)
@@ -342,6 +354,23 @@ class ConcordancePack:
 
     def verse_lemmas(self, lang: str, book_slug: str, chapter: int, verse: int) -> FrozenSet[int]:
         return self.lang(lang).verse_lemmas(book_slug, chapter, verse)
+
+    def info(self) -> Dict[str, Any]:
+        """Portable provenance of the pack: folder label (``exports.portable_location``), manifest name and its
+        text sha256 (CR LF -> LF; ``snapshot.text_digest_bytes``), and ``LanguagePack.info()`` per language."""
+        from .exports import portable_location
+        from .snapshot import text_digest_bytes
+        mpath = self.pack_dir / "manifest.json"
+        digest = None
+        if self.manifest is not None:
+            try:
+                digest = text_digest_bytes(mpath.read_bytes())
+            except OSError:
+                digest = None
+        return {"pack_dir": portable_location(self.pack_dir),
+                "manifest": "manifest.json" if self.manifest is not None else None,
+                "manifest_sha256": digest, "schema": SCHEMA,
+                "languages": {l: p.info() for l, p in self._langs.items()}}
 
     def verify_against_manifest(self) -> Dict[str, Dict[str, Any]]:
         """Per language: the manifest's measured counts, the decoded counts, and whether they agree.

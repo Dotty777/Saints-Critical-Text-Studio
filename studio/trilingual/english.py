@@ -72,7 +72,8 @@ c365dbd, default parameters, 5 Dec 2026:
 
 * adopted-text content words left unresolved in ``apparatus_translation_impact`` (``adopted_only`` items
   with no lemma): 3,835 of 12,971 with the prefix rule alone -> 1,592 of 12,966 with the statistical
-  lemmatizer (εἶπον, ἦλθεν, ἔσονται now resolve); reading-only items 5,320 of 16,403 -> 4,357 of 16,398;
+  lemmatizer (ἦλθεν -> ἔρχομαι, ἐγένετο -> γίνομαι, ἐρρέθη -> εἶπον now resolve, and ἔλαβεν goes to
+  λαμβάνω, not the prefix rule's ἐλαία); reading-only items 5,320 of 16,403 -> 4,357 of 16,398;
 * ``english_may_follow_rival_reading``: 565 flags before this change (prefix rule, no evidence filter);
   503 with the prefix rule and the evidence filter; 677 with the statistical lemmatizer and the filter
   (193 flags new and 81 gone against the 565).  The filter was added because resolving prepositions and

@@ -39,12 +39,28 @@ matches the Stuttgart (Weber-Gryson) Vulgate, which the project treats as Tier 5
 ``CTS_TRILINGUAL_HEBPS_ACCEPT_PD=1``); ``record.licence_decision`` records which, and why.  The CrossWire
 Peshitta NT (BFBS 1905, Public Domain) is open; its OT files are empty, so OT books are ``missing_data``.
 
+Rights are decided from the edition's *identity and licence evidence* only (``decide_rights``), never from a
+numbering profile: a loader that is told not to apply a profile (``apply_profile=False``) gives the same
+licence, tier and distribution.  Evidence that can establish a licence is the source's own label, an
+applying row of the owner's licence manifest, or an exact known edition identity; labels given by a caller
+or matched by pattern can only restrict.  No evidence -> ``unknown`` -> ``local_only`` with reason
+``unverified_edition``; every local-only record lists its reason codes in
+``licence_decision['local_only_reasons']`` (``RIGHTS_REASONS``).
+
+Paths: serialised records carry portable provenance only: ``source_path`` is relative to the input root (or
+the licence manifest's folder), with forward slashes, and ``source_label`` a display label
+(``<root folder name>/<relative path>``; a root named after the user becomes ``<input>``).  The absolute
+path the record was read from is kept only in the runtime attribute ``local_path`` (``local_path_of``),
+which ``metadata`` / ``summary`` / ``to_dict`` never include.
+
 Export: ``write_records(records, out_dir, open_only=True)`` writes one JSON per record, ``versions-index.json``
 and a product marker ``.trilingual-versions-export.json`` (mode ``open`` | ``local_only``, files and sha256).
 Open and local-only exports never share a directory: an open export refuses a directory marked local-only
 or holding any product JSON whose metadata says local-only (markerless legacy products included), a
-local-only export refuses one marked open, and a repeated export removes only the stale files its own
-previous marker listed (``ExportIsolationError`` names the offending files; nothing is written on refusal).
+local-only export refuses one marked open.  A repeated export removes the stale product files its previous
+marker listed, but only when their sha256 still equals the marker's; any stale product file that cannot be
+removed safely (changed since, or a markerless legacy product) makes the export fail before anything is
+written, asking for a fresh output directory (``ExportIsolationError`` names the offending files).
 
 Each lookup returns ``{text, status, reason, source_refs, ...}`` with status ``aligned``,
 ``missing_material`` (the record covers the book but has no text here), ``missing_data`` (the record does
@@ -182,6 +198,230 @@ def is_local_only(path: Any, licence: Optional[str], tier: Any = None) -> bool:
 
 
 # ---------------------------------------------------------------------------------------------------
+# Rights: licence evidence and the most-restrictive rule (independent of numbering profiles)
+# ---------------------------------------------------------------------------------------------------
+
+#: Reason codes of a local-only decision (``licence_decision['local_only_reasons']``).
+RIGHTS_UNVERIFIED = "unverified_edition"          # no own label, no applying manifest row, no exact known edition
+RIGHTS_MERGED = "merged_version"                  # a composite of several versions (Sefaria 'merged' / 'versions')
+RIGHTS_DIGEST_MISMATCH = "manifest_digest_mismatch"   # a manifest row's pinned sha256 contradicts the file
+RIGHTS_LEFT_OUT = "manifest_left_out"             # the owner's manifest lists the file as left out
+RIGHTS_NOT_KEPT = "not_on_kept_list"              # a manifest with a kept list does not keep the file
+RIGHTS_RESTRICTED_TEXT = "restricted_text"        # a known module whose text the project treats as restricted
+RIGHTS_ALWAYS_LOCAL = "local_only_source_kind"    # a source kind that is never published (Text-Fabric)
+RIGHTS_LICENCE = "licence_label"                  # the winning label is NC / ND / unknown / closed
+RIGHTS_PATH = "path_or_tier"                      # a quarantine path marker or tier >= 5
+RIGHTS_CALLER = "caller_requested_local_only"     # a caller asked for local_only
+RIGHTS_REASONS = (RIGHTS_UNVERIFIED, RIGHTS_MERGED, RIGHTS_DIGEST_MISMATCH, RIGHTS_LEFT_OUT, RIGHTS_NOT_KEPT,
+                  RIGHTS_RESTRICTED_TEXT, RIGHTS_ALWAYS_LOCAL, RIGHTS_LICENCE, RIGHTS_PATH, RIGHTS_CALLER)
+
+_NC_ND_RE = re.compile(r"(\bnc\b|non-?commercial|\bnd\b|no-?deriv)", re.I)
+_CLOSED_RE = re.compile(r"(all rights reserved|proprietary|\bcopyrighted\b)", re.I)
+_SA_RE = re.compile(r"(\bsa\b|share-?alike|\bgfdl\b)", re.I)
+_PD_RE = re.compile(r"(public domain|\bpd\b|\bcc0\b|cc-?zero)", re.I)
+
+
+def licence_rank(licence: Optional[str]) -> int:
+    """How restrictive a label is: 5 closed / copyrighted, 4 NonCommercial or NoDerivatives, 3 unknown or
+    not recognisably open, 2 ShareAlike, 1 other open (Attribution), 0 Public Domain / CC0."""
+    s = (licence or "").strip()
+    if not s or s.lower() == "unknown":
+        return 3
+    if _CLOSED_RE.search(s):
+        return 5
+    if _NC_ND_RE.search(s):
+        return 4
+    if classify_licence(s) == DISTRIBUTION_LOCAL:
+        return 3
+    if _SA_RE.search(s):
+        return 2
+    if _PD_RE.search(s):
+        return 0
+    return 1
+
+
+def decide_licence(labels: Sequence[Dict[str, Any]]) -> Dict[str, Any]:
+    """``{"rule", "labels_seen", "winner", "licence"}``: the most restrictive of ``labels``
+    (``[{"source", "licence", ...}]``; the first of equally restrictive labels wins); no label ->
+    'unknown'.  Every label counts here; ``decide_rights`` separates evidence from restrictions."""
+    seen = []
+    for lab in labels:
+        lic = str(lab.get("licence") or "").strip()
+        if not lic:
+            continue
+        d = dict(lab)
+        d["licence"] = lic
+        d["rank"] = licence_rank(lic)
+        d["verdict"] = classify_licence(lic)
+        seen.append(d)
+    if not seen:
+        seen = [{"source": "no licence label found", "licence": "unknown", "rank": 3,
+                 "verdict": DISTRIBUTION_LOCAL}]
+    win = max(seen, key=lambda d: d["rank"])  # max keeps the first of equal ranks
+    return {"rule": "most restrictive label wins", "labels_seen": seen,
+            "winner": {"source": win["source"], "licence": win["licence"]}, "licence": win["licence"]}
+
+
+def decide_rights(labels: Sequence[Dict[str, Any]], *, tier: Any = None, path: Any = None,
+                  force_local: Sequence[Tuple[str, str]] = ()) -> Dict[str, Any]:
+    """The rights decision of one record, from licence evidence only (never from a numbering profile).
+
+    ``labels``: ``[{"source", "licence", "evidence": bool, ...}]`` in display order.  ``evidence`` True
+    (the default) marks a label that can establish a licence: the source's own label, an applying row of
+    the owner's licence manifest, an exact known edition identity, a known module's recorded rights.
+    ``evidence`` False marks a label that can only restrict (a caller's ``licence=``, a known-table
+    pattern, project policy).  The winner is the most restrictive label seen; with no evidence label at
+    all the licence is ``unknown`` (reason ``unverified_edition``).  ``force_local``: ``(reason code,
+    detail)`` pairs that make the record local-only whatever the labels say.  ``tier`` / ``path`` go
+    through the gate as usual (``classify_licence``).
+
+    Returns ``{"rule", "labels_seen", "winner", "licence", "evidence_labels", "distribution",
+    "local_only_reasons" (codes, in order), "local_only_details" ([{"code", "detail"}])}``."""
+    seen: List[Dict[str, Any]] = []
+    for lab in labels:
+        lic = str(lab.get("licence") or "").strip()
+        if not lic:
+            continue
+        d = dict(lab)
+        d["licence"] = lic
+        d["evidence"] = bool(d.get("evidence", True))
+        d["rank"] = licence_rank(lic)
+        d["verdict"] = classify_licence(lic)
+        seen.append(d)
+    details: List[Dict[str, str]] = []
+
+    def add(code: str, detail: str) -> None:
+        if not any(x["code"] == code and x["detail"] == detail for x in details):
+            details.append({"code": code, "detail": detail})
+
+    n_evidence = sum(1 for d in seen if d["evidence"])
+    if not n_evidence:
+        seen.append({"source": "no licence evidence (no own label, no applying manifest row, no exact known "
+                               "edition identity)", "licence": "unknown", "evidence": False, "rank": 3,
+                     "verdict": DISTRIBUTION_LOCAL, "sentinel": True})
+        add(RIGHTS_UNVERIFIED, "no verifiable licence evidence for this edition; labels from callers or "
+                               "known-table patterns can only restrict")
+    win = max(seen, key=lambda d: d["rank"])  # max keeps the first of equal ranks
+    lic = win["licence"]
+    if not win.get("sentinel") and classify_licence(lic) == DISTRIBUTION_LOCAL:
+        add(RIGHTS_LICENCE, "the most restrictive label, %r from %s, is not open" % (lic, win["source"]))
+    if classify_licence("Public Domain", tier=tier, path=path) == DISTRIBUTION_LOCAL:
+        add(RIGHTS_PATH, "quarantine path marker or tier %s" % (tier,))
+    for code, detail in force_local:
+        add(str(code), str(detail))
+    dist = DISTRIBUTION_LOCAL if details else DISTRIBUTION_OPEN
+    return {"rule": "most restrictive label wins; only evidence labels (own label, applying manifest row, "
+                    "exact known edition) can establish a licence",
+            "labels_seen": seen, "winner": {"source": win["source"], "licence": lic}, "licence": lic,
+            "evidence_labels": n_evidence, "distribution": dist,
+            "local_only_reasons": [x["code"] for x in details], "local_only_details": details}
+
+
+# ---------------------------------------------------------------------------------------------------
+# Portable paths (serialised records never carry an absolute path, drive letter or user name)
+# ---------------------------------------------------------------------------------------------------
+
+#: A file that marks the top of a Studio input tree: ancestor searches (licence manifests) stop there.
+ROOT_MARKER = ".trilingual-root"
+
+
+def _user_names() -> Set[str]:
+    names: Set[str] = set()
+    try:
+        import getpass
+        names.add(getpass.getuser())
+    except Exception:  # noqa: BLE001 - no login name available
+        pass
+    for k in ("USER", "USERNAME", "LOGNAME"):
+        if os.environ.get(k):
+            names.add(os.environ[k])
+    try:
+        names.add(Path.home().name)
+    except (RuntimeError, OSError, KeyError):
+        pass
+    return {n.casefold() for n in names if n and n.strip()}
+
+
+def safe_name(name: str) -> str:
+    """A folder name fit for serialised output: ``<input>`` for an empty name (a drive or filesystem
+    root) or one equal to the user's login / home folder name."""
+    n = str(name or "").strip()
+    if not n or n.casefold() in _user_names() or re.match(r"^[A-Za-z]:$", n):
+        return "<input>"
+    return n
+
+
+def portable_path(path: Any, root: Any = None) -> str:
+    """``path`` relative to ``root`` with forward slashes (the file name when there is no root, or the
+    path is not below it); '' for no path.  Never absolute."""
+    if path is None or str(path) == "":
+        return ""
+    p = Path(path)
+    if root is not None and str(root) != "":
+        try:
+            rel = os.path.relpath(os.path.abspath(str(p)), os.path.abspath(str(root)))
+        except ValueError:                       # another drive (Windows)
+            rel = ""
+        rel_p = Path(rel) if rel else None
+        if rel_p is not None and rel not in (".", "") and not rel_p.is_absolute() and rel_p.parts[0] != "..":
+            return rel_p.as_posix()
+    return p.name or safe_name("")
+
+
+def path_label(path: Any, root: Any = None) -> str:
+    """A display label for ``path``: ``<root folder name>/<path relative to root>`` (root defaults to the
+    path's parent folder); the root name passes ``safe_name``."""
+    if path is None or str(path) == "":
+        return ""
+    p = Path(path)
+    r = Path(root) if root is not None and str(root) != "" else Path(os.path.abspath(str(p))).parent
+    rel = portable_path(p, r)
+    base = safe_name(Path(os.path.abspath(str(r))).name)
+    return "%s/%s" % (base, rel) if rel and rel != base else base
+
+
+#: Absolute local paths in free text: a drive letter, a UNC share, '~/', or a '/' that starts a path.
+_ABS_PATH_RE = re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\/][^\s'\"<>|]*|\\\\[^\s'\"<>|\\/]+[\\/][^\s'\"<>|]*"
+                          r"|(?<![\w.:/\\~-])~[\\/][^\s'\"<>|]*|(?<![\w.:/\\~<>-])/(?=[^\s/])[^\s'\"<>|]*")
+
+
+def scrub_paths(text: Any, replacements: Sequence[Tuple[Any, str]] = ()) -> str:
+    """``text`` with absolute local paths removed: each ``(path, label)`` of ``replacements`` (every
+    spelling: as given, absolute, resolved, forward slashes) becomes its label, and any other absolute path
+    (drive letter, UNC, '~/', '/...') becomes ``<path>/<last component>``."""
+    s = str(text)
+    for path, label in replacements:
+        if path is None or str(path) == "":
+            continue
+        spellings = {str(path), os.path.abspath(str(path))}
+        try:
+            spellings.add(str(Path(path).resolve()))
+        except OSError:
+            pass
+        spellings |= {x.replace("\\", "/") for x in list(spellings)}
+        for sp in sorted(spellings, key=len, reverse=True):
+            if len(sp) > 1:
+                s = s.replace(sp, label)
+
+    def tail(m: "re.Match[str]") -> str:
+        parts = [x for x in re.split(r"[\\/]+", m.group(0).rstrip(".:)")) if x]
+        return "<path>/" + (parts[-1] if parts else "")
+    return _ABS_PATH_RE.sub(tail, s)
+
+
+def local_path_of(record: Any) -> Optional[Path]:
+    """The local file / folder a record was read from (runtime attribute ``local_path``), or None.  For
+    hashing and display on this machine only: never write it into shared output."""
+    lp = getattr(record, "local_path", None)
+    if lp:
+        return Path(lp)
+    sp = getattr(record, "source_path", "") or ""
+    if sp and Path(sp).is_absolute():
+        return Path(sp)
+    return None
+
+
+# ---------------------------------------------------------------------------------------------------
 # Records
 # ---------------------------------------------------------------------------------------------------
 
@@ -239,6 +479,7 @@ class VersionRecord:
     distribution: str
     kind: str
     classification: str = ""              # our classification (e.g. 'arc' for a Targum declared 'he')
+    #: Portable: relative to the input root / licence manifest folder, forward slashes (never absolute).
     source_path: str = ""
     source_url: str = ""
     sha256: Optional[str] = None
@@ -253,6 +494,10 @@ class VersionRecord:
     #: How the licence / distribution was decided: labels seen and the winner (Sefaria), or an owner
     #: opt-in such as 'owner accepted CrossWire PD label' (Vulgate_HebPs), with the reason.
     licence_decision: Dict[str, Any] = field(default_factory=dict)
+    #: Display label of the source: ``<root folder name>/<source_path>`` (portable).
+    source_label: str = ""
+    #: Runtime only: the absolute local path the record was read from (never serialised; ``local_path_of``).
+    local_path: Optional[str] = field(default=None, repr=False, compare=False)
     _cache: Dict[Any, Any] = field(default_factory=dict, repr=False, compare=False)
 
     def _stamp(self) -> Tuple[int, int, int]:
@@ -296,7 +541,7 @@ class VersionRecord:
             "id": self.id, "title": self.title, "language": self.language, "classification": self.classification,
             "script": self.script, "numbering": self.numbering, "licence": self.licence, "tier": self.tier,
             "distribution": self.distribution, "kind": self.kind, "source_path": self.source_path,
-            "source_url": self.source_url, "sha256": self.sha256, "edition": dict(self.edition),
+            "source_label": self.source_label, "source_url": self.source_url, "sha256": self.sha256, "edition": dict(self.edition),
             "books": list(self.books), "section_names": sorted(self.sections), "notes": list(self.notes),
             "verse_count": self.nonempty_count(), "empty_count": len(self.empty_refs),
             "licence_decision": dict(self.licence_decision),
@@ -326,7 +571,8 @@ class VersionRecord:
                 "stored_slots": slots.get("total") if slots else None,
                 "stored_slot_books": slots.get("books") if slots else None,
                 "stored_slot_chapters": slots.get("chapters") if slots else None,
-                "licence_decision": dict(self.licence_decision), "source_path": self.source_path}
+                "licence_decision": dict(self.licence_decision), "source_path": self.source_path,
+                "source_label": self.source_label}
 
     def to_dict(self, include_text: bool = True, include_raw: bool = False) -> Dict[str, Any]:
         d = self.metadata()
@@ -357,28 +603,40 @@ def _chapter_lengths(record: VersionRecord) -> Dict[Tuple[str, int], int]:
 
 def make_record(*, id: str, title: str, language: str, script: str, numbering: str, licence: Optional[str],
                 kind: str, source_path: Any = "", tier: Optional[int] = None, distribution: Optional[str] = None,
-                **kw: Any) -> VersionRecord:
+                input_root: Any = None, source_label: Optional[str] = None, **kw: Any) -> VersionRecord:
     """Build a record with the licence gate applied: tier from the argument, else the path, else
     ``DEFAULT_VERSION_TIER``; distribution is the gate's verdict and can only be made *stricter* by the
-    caller (asking for 'open' on NC material still gives 'local_only')."""
+    caller (asking for 'open' on NC material still gives 'local_only').
+
+    ``source_path`` is the local path read; the record stores it relative to ``input_root`` (default: the
+    path's folder) with forward slashes, a display label (``source_label``, default ``path_label``) and
+    the absolute path in the runtime-only ``local_path``.  The gate sees the full local path."""
     lic = (licence or "").strip() or "unknown"
-    t = tier if tier is not None else tier_from_path(source_path)
+    local = os.path.abspath(str(source_path)) if source_path not in (None, "") else None
+    t = tier if tier is not None else tier_from_path(local)
     if t is None:
         t = DEFAULT_VERSION_TIER
-    gate = classify_licence(lic, tier=t, path=source_path)
+    gate = classify_licence(lic, tier=t, path=local)
     dist = DISTRIBUTION_LOCAL if (gate == DISTRIBUTION_LOCAL or distribution == DISTRIBUTION_LOCAL) else DISTRIBUTION_OPEN
-    return VersionRecord(id=id, title=title, language=language, script=script, numbering=norm_numbering(numbering),
-                         licence=lic, tier=t, distribution=dist, kind=kind, source_path=str(source_path or ""), **kw)
+    rec = VersionRecord(id=id, title=title, language=language, script=script, numbering=norm_numbering(numbering),
+                        licence=lic, tier=t, distribution=dist, kind=kind,
+                        source_path=portable_path(local, input_root) if local else "", **kw)
+    rec.source_label = (source_label if source_label is not None else
+                        (path_label(local, input_root) if local else ""))
+    rec.local_path = local
+    return rec
 
 
 def filter_open(records: Iterable[VersionRecord]) -> List[VersionRecord]:
     """Only records that may go into committed / public output: stored distribution 'open' AND the gate
-    still says open for their licence, tier and path (defence in depth)."""
+    still says open for their licence, tier and every path known (the runtime local path, the label and
+    the portable source path: defence in depth)."""
     out = []
     for r in records:
         if r.distribution != DISTRIBUTION_OPEN:
             continue
-        if classify_licence(r.licence, tier=r.tier, path=r.source_path) != DISTRIBUTION_OPEN:
+        paths = [p for p in (getattr(r, "local_path", None), getattr(r, "source_label", ""), r.source_path) if p]
+        if any(classify_licence(r.licence, tier=r.tier, path=p) != DISTRIBUTION_OPEN for p in paths or [None]):
             continue
         out.append(r)
     return out
@@ -444,6 +702,15 @@ KNOWN_MODULES: Dict[str, Dict[str, Any]] = {
             "checked against the slot text).",
         ],
     },
+}
+
+
+#: Rights of known modules, keyed by module identity (the module name; ``sword.load_record`` also
+#: recognises the pinned ZIP sha256 of ``sword.KNOWN_ZIP_SHA256``).  Read whatever ``apply_profile`` /
+#: ``profile`` say: a numbering profile can never change a distribution (Codex QA, second batch).
+KNOWN_MODULE_RIGHTS: Dict[str, Dict[str, Any]] = {
+    name: {"restricted_text": dict(prof["restricted_text"])}
+    for name, prof in KNOWN_MODULES.items() if prof.get("restricted_text")
 }
 
 
@@ -969,35 +1236,46 @@ class VersionRegistry:
         skipped.  ``inputs`` says, per input, ``loaded`` (with record ids), ``not_given`` or the error.
         A Targum *directory* is read recursively (``sefaria.load_report``): ``inputs['targum_dir']`` also
         holds ``load_report`` (the ``sefaria.LoadReport``: skipped JSON, manifest matches, unmatched rows and
-        files; it names local-only files, so it is for local display only) and ``coverage_complete``."""
+        files; it names local-only files, so it is for local display only) and ``coverage_complete``.
+
+        ``inputs[name]['path']`` is the local path as given (runtime only, for hashing on this machine);
+        ``label`` is its portable name and ``error`` texts have local paths replaced by labels.  Serialise
+        ``inputs_summary()``, never ``inputs`` itself."""
         reg = cls()
         reg.inputs = {}
         reg.tvtms = None
+
+        def err_text(exc: BaseException, path: Any, label: str) -> str:
+            return scrub_paths("%s: %s" % (type(exc).__name__, exc),
+                               [(path, label), (Path(str(path)).parent, "<%s>" % label.split("/")[0])])
 
         def attempt(name: str, path: Any, load: Callable[[], List[VersionRecord]]) -> None:
             if path is None or str(path) == "":
                 reg.inputs[name] = {"status": "not_given"}
                 return
+            label = path_label(path)
             try:
                 recs = load()
             except Exception as exc:  # noqa: BLE001 - reported, or re-raised when strict
                 if strict:
                     raise
-                reg.inputs[name] = {"status": "error", "path": str(path), "error": "%s: %s" % (type(exc).__name__, exc)}
+                reg.inputs[name] = {"status": "error", "path": str(path), "label": label,
+                                    "error": err_text(exc, path, label)}
                 return
             ids = [reg.add(r).id for r in recs]
-            reg.inputs[name] = {"status": "loaded", "path": str(path), "records": ids}
+            reg.inputs[name] = {"status": "loaded", "path": str(path), "label": label, "records": ids}
 
         if tvtms_path:
+            label = path_label(tvtms_path)
             try:
                 reg.tvtms = use_tvtms(tvtms_path)
-                reg.inputs["tvtms_path"] = {"status": "loaded", "path": str(tvtms_path),
+                reg.inputs["tvtms_path"] = {"status": "loaded", "path": str(tvtms_path), "label": label,
                                             "form": reg.tvtms.meta.get("form")}
             except Exception as exc:  # noqa: BLE001
                 if strict:
                     raise
-                reg.inputs["tvtms_path"] = {"status": "error", "path": str(tvtms_path),
-                                            "error": "%s: %s" % (type(exc).__name__, exc)}
+                reg.inputs["tvtms_path"] = {"status": "error", "path": str(tvtms_path), "label": label,
+                                            "error": err_text(exc, tvtms_path, label)}
         else:
             reg.inputs["tvtms_path"] = {"status": "not_given", "using": tvtms_source()}
 
@@ -1024,6 +1302,26 @@ class VersionRegistry:
         for i, x in enumerate(extra or ()):
             attempt("extra[%d]" % i, x, lambda x=x: load_versions(x))
         return reg
+
+    def inputs_summary(self, open_only: bool = True) -> Dict[str, Dict[str, Any]]:
+        """``inputs`` in a form fit for output: per input its status, portable ``label``, the record ids
+        (open records only with ``open_only``), the TVTMS form, ``coverage_complete`` for a Targum
+        directory and the (path-scrubbed) error.  No local path and no ``load_report``; in open mode a
+        local-only record is neither named nor counted."""
+        shown = {r.id for r in self.records(open_only)}
+        out: Dict[str, Dict[str, Any]] = {}
+        for name in sorted(self.inputs):
+            info = self.inputs[name]
+            d: Dict[str, Any] = {"status": info.get("status")}
+            for k in ("label", "form", "using", "error"):
+                if info.get(k) is not None:
+                    d[k] = scrub_paths(info[k]) if isinstance(info[k], str) else info[k]
+            if "records" in info:
+                d["records"] = [rid for rid in info["records"] if rid in shown]
+            if "coverage_complete" in info:
+                d["coverage_complete"] = bool(info["coverage_complete"])
+            out[name] = d
+        return out
 
     @classmethod
     def from_env(cls, environ: Optional[Dict[str, str]] = None, strict: bool = False) -> "VersionRegistry":
@@ -1194,6 +1492,62 @@ def _export_name(record_id: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "_", record_id).strip("_") or "record"
 
 
+def stale_product_files(out_dir: Union[str, Path], rewrite: Sequence[str],
+                        info: Optional[Dict[str, Any]] = None) -> Tuple[List[str], List[Tuple[str, str]]]:
+    """``(removable, unsafe)``: the product files of ``out_dir`` that an export writing ``rewrite`` would
+    leave behind (*stale*): files the previous marker listed, and top-level JSON that looks like a product
+    of this writer (``_looks_like_product``, markerless legacy output included), that this run does not
+    rewrite.  ``removable``: listed in the marker with a sha256 equal to the file's.  ``unsafe``:
+    ``(name, why)`` for every other stale file (changed since the marker, no recorded digest, not listed by
+    any marker, or no marker at all): such a directory cannot take the export (``write_records`` fails)."""
+    out = Path(out_dir)
+    if info is None:
+        marker = read_export_marker(out) if out.is_dir() else None
+        listed = {}
+        for e in (marker or {}).get("files") or []:
+            if isinstance(e, dict) and isinstance(e.get("name"), str):
+                listed[e["name"]] = str(e.get("sha256") or "")
+    else:
+        marker = info.get("previous_marker")
+        listed = dict(info.get("previous_files") or {})
+    now = {n.lower() for n in rewrite} | {EXPORT_MARKER.lower()}
+    removable: List[str] = []
+    unsafe: List[Tuple[str, str]] = []
+    if not out.is_dir():
+        return removable, unsafe
+    seen: Set[str] = set()
+    for name, sha in sorted(listed.items()):
+        if name.lower() in now:
+            continue
+        seen.add(name)
+        p = out / name
+        if "/" in name or "\\" in name or name in ("", ".", ".."):
+            if p.exists():
+                unsafe.append((name, "the marker lists a name that is not a top-level product file"))
+            continue
+        if not p.exists():
+            continue
+        if not p.is_file():
+            unsafe.append((name, "listed in the marker but not a file"))
+        elif not sha:
+            unsafe.append((name, "listed in the marker without a sha256"))
+        elif _sha256_file(p) != sha:
+            unsafe.append((name, "changed since the previous export (sha256 differs from the marker)"))
+        else:
+            removable.append(name)
+    for p in sorted(out.iterdir(), key=lambda q: q.name):
+        if not p.is_file() or not p.name.lower().endswith(".json") or p.name in seen or p.name.lower() in now:
+            continue
+        try:
+            obj = json.loads(p.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            continue
+        if _looks_like_product(obj, p.name):
+            unsafe.append((p.name, ("a product file no export marker lists" if marker is not None else
+                                    "a legacy product file (no export marker: its digest cannot be checked)")))
+    return removable, unsafe
+
+
 def write_records(records: Iterable[VersionRecord], out_dir: Union[str, Path], open_only: bool = True,
                   include_text: bool = True, *, remove_stale: bool = True) -> List[Path]:
     """Write one JSON file per record plus ``versions-index.json`` into an explicit ``out_dir`` (created),
@@ -1201,15 +1555,19 @@ def write_records(records: Iterable[VersionRecord], out_dir: Union[str, Path], o
     written with their sha256).  Returns the paths written (records, index, marker).
 
     With ``open_only`` (default) local-only records are excluded entirely: no file, no metadata, no counts.
+    Records carry portable provenance only (``source_path`` relative, ``source_label``); no local path.
 
     Isolation (``check_export_target``, before anything is written): an open export refuses a directory
     marked ``local_only`` or holding any product JSON whose metadata says local-only (also markerless
     legacy products); a local-only export refuses a directory marked ``open`` (or a markerless open index);
-    neither overwrites a file that no earlier export listed.  Refusal raises ``ExportIsolationError``
-    (a ValueError) naming the files; the directory is left unchanged.  A repeated export in the same mode
-    removes the files its previous marker listed that it does not write again (``remove_stale``), but only
-    when their sha256 still equals the marker's (a file changed since is left in place and named in the
-    new marker's ``left_in_place``); no other file is touched."""
+    neither overwrites a file that no earlier export listed.
+
+    Stale files (``stale_product_files``, also before anything is written): product files of an earlier
+    export that this run does not rewrite are removed only when the previous marker lists them with a
+    sha256 equal to the file's.  If any stale product file cannot be removed safely (changed since, even by
+    one byte; no marker; not listed), or ``remove_stale`` is False while stale files exist, the export
+    fails with ``ExportIsolationError`` naming them and asking for a fresh output directory: it never
+    reports success with stale files present.  Refusal leaves the directory unchanged."""
     out = Path(out_dir)
     recs = list(records)
     chosen = filter_open(recs) if open_only else recs
@@ -1222,7 +1580,32 @@ def write_records(records: Iterable[VersionRecord], out_dir: Union[str, Path], o
             name, n = "%s_%d" % (base, n), n + 1
         used.add(name.lower())
         names.append((name + ".json", r))
-    info = check_export_target(out, open_only=open_only, names=[n for n, _ in names] + [INDEX_NAME])
+    rewrite = [n for n, _ in names] + [INDEX_NAME]
+    info = check_export_target(out, open_only=open_only, names=rewrite)
+    removable, unsafe = stale_product_files(out, rewrite, info)
+    if unsafe:
+        raise ExportIsolationError(
+            "refusing a %s export into %s: %d stale product file(s) from an earlier export would be left "
+            "behind and cannot be removed safely (%s). Use a fresh output directory (nothing was written)"
+            % (info["mode"], out, len(unsafe), "; ".join("%s: %s" % u for u in unsafe)), [n for n, _ in unsafe])
+    if removable and not remove_stale:
+        raise ExportIsolationError(
+            "refusing a %s export into %s with remove_stale=False: %d stale product file(s) would be left "
+            "behind (%s). Use a fresh output directory or allow their removal (nothing was written)"
+            % (info["mode"], out, len(removable), ", ".join(removable)), removable)
+    removed: List[str] = []
+    for name in removable:
+        p = out / name
+        expected = info["previous_files"].get(name, "")
+        try:
+            if _sha256_file(p) != expected:
+                raise ExportIsolationError(
+                    "stale file %s changed during the export; use a fresh output directory" % name, [name])
+            p.unlink()
+        except OSError as exc:
+            raise ExportIsolationError("stale file %s could not be removed (%s); use a fresh output directory"
+                                       % (name, type(exc).__name__), [name])
+        removed.append(name)
     out.mkdir(parents=True, exist_ok=True)
     written: List[Path] = []
     for fname, r in names:
@@ -1232,24 +1615,12 @@ def write_records(records: Iterable[VersionRecord], out_dir: Union[str, Path], o
     index = {"open_only": open_only, "records": [r.metadata() for r in chosen]}
     (out / INDEX_NAME).write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
     written.append(out / INDEX_NAME)
-    now = {p.name for p in written}
-    removed, left = [], []
-    if remove_stale:
-        for name, sha in sorted(info["previous_files"].items()):
-            p = out / name
-            if name in now or "/" in name or "\\" in name or name == EXPORT_MARKER or not p.is_file():
-                continue
-            if sha and _sha256_file(p) == sha:
-                p.unlink()
-                removed.append(name)
-            else:
-                left.append(name)
     marker = {"schema": EXPORT_MARKER_SCHEMA, "mode": info["mode"], "open_only": bool(open_only),
               "writer": "studio.trilingual.versions.registry.write_records",
               "note": ("open export: no local-only record, text or count" if open_only else
                        "LOCAL-ONLY export: holds restricted material; never publish this directory"),
               "files": [{"name": p.name, "sha256": _sha256_file(p)} for p in written],
-              "removed_stale": removed, "left_in_place": left}
+              "removed_stale": removed, "left_in_place": []}
     mp = out / EXPORT_MARKER
     mp.write_text(json.dumps(marker, ensure_ascii=False, indent=1), encoding="utf-8")
     written.append(mp)

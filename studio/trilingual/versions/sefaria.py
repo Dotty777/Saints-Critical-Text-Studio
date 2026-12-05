@@ -554,67 +554,65 @@ def read_manifest(directory: Union[str, Path]) -> Tuple[Dict[str, str], List[str
 
 @lru_cache(maxsize=1)
 def known_licences() -> Tuple[Dict[str, Any], ...]:
-    """The vendored table of known Sefaria licence labels / relabels (entries in match order)."""
+    """The vendored table of known Sefaria editions and licence relabels (entries in table order)."""
     data = json.loads(KNOWN_LICENCES_PATH.read_text(encoding="utf-8"))
     return tuple(data.get("entries", []))
 
 
-def match_known_licence(meta: Mapping[str, Any],
-                        table: Optional[Sequence[Mapping[str, Any]]] = None) -> Optional[Dict[str, Any]]:
-    """The first table entry whose ``match`` patterns (on 'title', 'versionTitle', 'versionSource' ...) all
-    match the file's metadata (case-insensitive); None when none does."""
+#: The fields of a Sefaria edition identity, all three required for a known-edition match.
+IDENTITY_FIELDS = ("title", "versionTitle", "versionSource")
+
+
+def norm_identity(value: Any) -> str:
+    """How identity fields are compared: Unicode NFC, whitespace runs collapsed, ends stripped, case
+    folded.  Nothing else (no URL rewriting, no substring or pattern matching)."""
+    return _SPACE.sub(" ", unicodedata.normalize("NFC", str(value or ""))).strip().casefold()
+
+
+def edition_identity(meta: Mapping[str, Any]) -> Tuple[str, str, str]:
+    """``(title, versionTitle, versionSource)`` of a version file, normalised (``norm_identity``)."""
+    return tuple(norm_identity(meta.get(k)) for k in IDENTITY_FIELDS)  # type: ignore[return-value]
+
+
+def match_known_identity(meta: Mapping[str, Any],
+                         table: Optional[Sequence[Mapping[str, Any]]] = None) -> Optional[Dict[str, Any]]:
+    """The first table entry one of whose ``identity`` triples equals the file's (title AND versionTitle
+    AND versionSource, exact after ``norm_identity``; an empty field never matches), or None.  Only such a
+    verified edition identity counts as licence evidence."""
+    ident = edition_identity(meta)
+    if not all(ident):
+        return None
     for e in (known_licences() if table is None else table):
-        m = e.get("match") or {}
-        if m and all(re.search(pat, str(meta.get(k) or ""), re.I) for k, pat in m.items()):
-            return dict(e)
+        for t in e.get("identity") or ():
+            if isinstance(t, Mapping) and edition_identity(t) == ident:
+                return dict(e)
     return None
 
 
-_NC_ND_RE = re.compile(r"(\bnc\b|non-?commercial|\bnd\b|no-?deriv)", re.I)
-_CLOSED_RE = re.compile(r"(all rights reserved|proprietary|\bcopyrighted\b)", re.I)
-_SA_RE = re.compile(r"(\bsa\b|share-?alike|\bgfdl\b)", re.I)
-_PD_RE = re.compile(r"(public domain|\bpd\b|\bcc0\b|cc-?zero)", re.I)
+def match_known_restrictions(meta: Mapping[str, Any],
+                             table: Optional[Sequence[Mapping[str, Any]]] = None) -> List[Dict[str, Any]]:
+    """Every table entry whose ``restrict`` patterns (legacy entries: ``match``) all match the file's
+    metadata (regular expressions, case-insensitive).  Their labels can only make a record stricter: a
+    pattern match is never licence evidence."""
+    out = []
+    for e in (known_licences() if table is None else table):
+        m = e.get("restrict") if "restrict" in e else e.get("match")
+        if m and all(re.search(pat, str(meta.get(k) or ""), re.I) for k, pat in m.items()):
+            out.append(dict(e))
+    return out
 
 
-def licence_rank(licence: Optional[str]) -> int:
-    """How restrictive a label is: 5 closed / copyrighted, 4 NonCommercial or NoDerivatives, 3 unknown or
-    not recognisably open, 2 ShareAlike, 1 other open (Attribution), 0 Public Domain / CC0."""
-    s = (licence or "").strip()
-    if not s or s.lower() == "unknown":
-        return 3
-    if _CLOSED_RE.search(s):
-        return 5
-    if _NC_ND_RE.search(s):
-        return 4
-    if R.classify_licence(s) == R.DISTRIBUTION_LOCAL:
-        return 3
-    if _SA_RE.search(s):
-        return 2
-    if _PD_RE.search(s):
-        return 0
-    return 1
+def match_known_licence(meta: Mapping[str, Any],
+                        table: Optional[Sequence[Mapping[str, Any]]] = None) -> Optional[Dict[str, Any]]:
+    """The known edition the file *is* (``match_known_identity``: exact title + versionTitle +
+    versionSource), or None.  Pattern entries (``match_known_restrictions``) are not returned here: since
+    the rights fixes of 5 Dec 2026 a title pattern never identifies an edition."""
+    return match_known_identity(meta, table)
 
 
-def decide_licence(labels: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
-    """``{"rule", "labels_seen", "winner", "licence"}``: the most restrictive of ``labels``
-    (``[{"source", "licence", ...}]``; the first of equally restrictive labels wins); no label ->
-    'unknown'."""
-    seen = []
-    for lab in labels:
-        lic = str(lab.get("licence") or "").strip()
-        if not lic:
-            continue
-        d = dict(lab)
-        d["licence"] = lic
-        d["rank"] = licence_rank(lic)
-        d["verdict"] = R.classify_licence(lic)
-        seen.append(d)
-    if not seen:
-        seen = [{"source": "no licence label found", "licence": "unknown", "rank": 3,
-                 "verdict": R.DISTRIBUTION_LOCAL}]
-    win = max(seen, key=lambda d: d["rank"])  # max keeps the first of equal ranks
-    return {"rule": "most restrictive label wins", "labels_seen": seen,
-            "winner": {"source": win["source"], "licence": win["licence"]}, "licence": win["licence"]}
+#: Re-exported from the registry, which decides rights for every loader.
+licence_rank = R.licence_rank
+decide_licence = R.decide_licence
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -711,7 +709,15 @@ def _record_from_json(p: Path, data_bytes: bytes, j: Mapping[str, Any], *, manif
                       known: Optional[Sequence[Mapping[str, Any]]],
                       manifest_labels: Sequence[Mapping[str, Any]] = (),
                       force_local: Optional[str] = None,
-                      provenance: Optional[Dict[str, Any]] = None) -> R.VersionRecord:
+                      provenance: Optional[Dict[str, Any]] = None,
+                      force_reasons: Sequence[Tuple[str, str]] = (),
+                      input_root: Optional[Path] = None) -> R.VersionRecord:
+    """One record from a parsed version file.  Licence labels, in display order: the file's own
+    ``license`` (evidence), ``manifest_labels`` (as given: rows of an applying manifest are evidence), an
+    exact known edition identity (evidence), known-table patterns (restriction only), ``manifest_licence``
+    and ``licence`` from a caller (restriction only).  ``R.decide_rights`` decides; a merged / mixed export
+    is always local-only (``merged_version``); ``force_reasons`` (and the legacy ``force_local`` text)
+    make it local-only too."""
     problem = version_file_problem(j)
     if problem:
         raise ValueError("%s is not a Sefaria version file: %s" % (p.name, problem))
@@ -720,40 +726,60 @@ def _record_from_json(p: Path, data_bytes: bytes, j: Mapping[str, Any], *, manif
     declared = str(j.get("language") or j.get("actualLanguage") or "und")
     work, classification = classify(title, declared)
     file_lic = (str(j.get("license")).strip() if j.get("license") else "")
-    entry = match_known_licence(j, known)
+    entry = match_known_identity(j, known)
+    restrictions = match_known_restrictions(j, known)
     labels: List[Dict[str, Any]] = []
     if file_lic:
-        labels.append({"source": "file 'license' field", "licence": file_lic})
-    if manifest_licence:
-        labels.append({"source": "LICENCE_MANIFEST.json", "licence": manifest_licence})
+        labels.append({"source": "file 'license' field", "licence": file_lic, "evidence": True})
     labels.extend(dict(x) for x in manifest_labels)
     if entry is not None:
-        labels.append({"source": "known licence table (%s): %s" % (KNOWN_LICENCES_PATH.name, entry.get("id")),
-                       "licence": entry.get("licence"), "reason": entry.get("reason", "")})
+        labels.append({"source": "known edition identity (%s): %s" % (KNOWN_LICENCES_PATH.name, entry.get("id")),
+                       "licence": entry.get("licence"), "reason": entry.get("reason", ""), "evidence": True})
+    for e in restrictions:
+        labels.append({"source": "known licence table (%s): %s (pattern; restriction only)"
+                                 % (KNOWN_LICENCES_PATH.name, e.get("id")),
+                       "licence": e.get("licence"), "reason": e.get("reason", ""), "evidence": False})
+    if manifest_licence:
+        labels.append({"source": "caller (manifest_licence=; restriction only)", "licence": manifest_licence,
+                       "evidence": False})
     if licence:
-        labels.append({"source": "caller (licence=)", "licence": licence})
-    decision = decide_licence(labels)
-    flags = list(entry.get("flags") or []) if entry else []
-    decision["flags"] = flags
-    decision["known_entry"] = entry.get("id") if entry else None
-    chosen = decision["licence"]
-    stricter = None
-    notes: List[str] = []
-    for lab in decision["labels_seen"]:
-        if R.classify_licence(lab["licence"], tier=tier, path=p) == R.DISTRIBUTION_LOCAL:
-            stricter = R.DISTRIBUTION_LOCAL
+        labels.append({"source": "caller (licence=; restriction only)", "licence": licence, "evidence": False})
+    merged = vtitle.lower() == "merged" or "versions" in j
+    reasons: List[Tuple[str, str]] = list(force_reasons)
     if force_local:
-        stricter = R.DISTRIBUTION_LOCAL
-        decision["forced_local_only"] = force_local
-        notes.append("local_only: %s" % force_local)
+        reasons.append((R.RIGHTS_NOT_KEPT if "kept list" in force_local else R.RIGHTS_LEFT_OUT, force_local))
+    if merged:
+        reasons.append((R.RIGHTS_MERGED, "a Sefaria 'merged' export (a composite of several versions), not one "
+                                         "edition"))
+    local = os.path.abspath(str(p))
+    decision = R.decide_rights(labels, tier=tier, path=local, force_local=reasons)
+    flags: List[str] = []
+    for e in ([entry] if entry else []) + restrictions:
+        for fl in e.get("flags") or []:
+            if fl not in flags:
+                flags.append(fl)
+    decision["flags"] = flags
+    decision["known_identity_entry"] = entry.get("id") if entry else None
+    decision["known_restriction_entries"] = [e.get("id") for e in restrictions]
+    decision["known_entry"] = entry.get("id") if entry else (restrictions[0].get("id") if restrictions else None)
+    chosen = decision["licence"]
+    notes: List[str] = []
+    forced = [x for x in decision["local_only_details"]
+              if x["code"] not in (R.RIGHTS_LICENCE, R.RIGHTS_PATH, R.RIGHTS_UNVERIFIED)]
+    if forced:
+        decision["forced_local_only"] = forced[0]["detail"]
+    for x in decision["local_only_details"]:
+        if x["code"] != R.RIGHTS_LICENCE:
+            notes.append("local_only (%s): %s" % (x["code"], x["detail"]))
     distinct = sorted({lab["licence"] for lab in decision["labels_seen"]})
     if len(distinct) > 1:
         notes.append("licence: labels disagree (%s); the most restrictive, %r from %s, applies" % (
             "; ".join("%s: %r" % (lab["source"], lab["licence"]) for lab in decision["labels_seen"]),
             chosen, decision["winner"]["source"]))
     if "upstream unclear" in flags:
-        notes.append("licence: upstream unclear (%s)" % (entry.get("reason") if entry else ""))
-    merged = vtitle.lower() == "merged" or "versions" in j
+        why = next((e.get("reason") for e in ([entry] if entry else []) + restrictions
+                    if "upstream unclear" in (e.get("flags") or [])), "")
+        notes.append("licence: upstream unclear (%s)" % why)
     if merged:
         notes.append("Sefaria 'merged' export: a composite of several versions, not one edition")
     script = {"he": "Hebr", "arc": "Hebr", "en": "Latn", "fr": "Latn", "de": "Latn", "es": "Latn"}.get(
@@ -762,13 +788,15 @@ def _record_from_json(p: Path, data_bytes: bytes, j: Mapping[str, Any], *, manif
         id=record_id or "sefaria-%s--%s" % (_slugify(title), _slugify(vtitle)),
         title="%s (%s)" % (title, vtitle) if vtitle else title,
         language=declared, script=script, classification=classification, numbering=numbering,
-        licence=chosen, kind=R.KIND_SEFARIA, source_path=str(p), tier=tier, distribution=stricter,
+        licence=chosen, kind=R.KIND_SEFARIA, source_path=local, tier=tier, distribution=decision["distribution"],
+        input_root=input_root if input_root is not None else p.parent,
         source_url=str(j.get("versionSource") or ""),
         sha256=hashlib.sha256(data_bytes).hexdigest(), notes=notes, licence_decision=decision,
     )
     rec.edition = {k: j[k] for k in _EDITION_KEYS if k in j}
+    row_lic = next((str(x.get("licence")) for x in manifest_labels if x.get("manifest_row_licence")), None)
     rec.edition.update({"file": p.name, "work": work, "declared_language": declared,
-                        "manifest_licence": manifest_licence, "file_licence": file_lic or None,
+                        "manifest_licence": row_lic or manifest_licence, "file_licence": file_lic or None,
                         "known_licence_entry": decision["known_entry"], "merged": merged})
     if provenance is not None:
         rec.edition["relative_path"] = provenance.get("relative_path")

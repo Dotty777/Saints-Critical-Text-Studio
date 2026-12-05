@@ -10,20 +10,32 @@ imported (AGENTS.md invariant 1).  Groups:
 * sources: the pinned metadata (``vendored/english_sources.json``) and the fetch helper, with a fake opener
   (no network);
 * check: ``check_book`` on synthetic chapter exports and a synthetic Greek pack (``trilingual_fixtures``):
-  presence both ways, brackets, numbers, names, apparatus translation impact with DRAFT notes, the rival
-  heuristic, the base-difference tag and the open-licence gate;
+  presence both ways, brackets, numbers (local and ``compare.extract_numbers`` sources), names, apparatus
+  translation impact with DRAFT notes, the rival heuristic, the base-difference tag and the open-licence gate;
+* resolver: the statistical lemmatizer is the default (trained on the synthetic exports), the prefix rule is
+  its fallback (``prefix_fallback``), an explicit resolver wins; a fake lemmatizer pins the order;
+* English licence gate: in open output of a ``local_only`` English, a scan of ``to_dict()`` finds no English
+  word of the source (allowed: JSON keys, pack-side glosses, and the words of the same report computed on an
+  English-free twin of the book, i.e. labels and module text); the scan is shown to catch leaks
+  (``redact_english=False``) and the owner's declaration / a local report includes the fragments;
+* lexical base check (``base_difference_lexical``, off by default): a Psalms 39:7-like synthetic verse with a
+  Hebrew pack and a fake heb-grc bridge, and the apparatus path (Hebrews 10:6);
 * real data (skipped when absent): ``CTS_TRILINGUAL_ENGLISH_DIR`` (``<Book>.txt`` files) and
   ``CTS_TRILINGUAL_ENGLISH_JSON_DIR`` (``<slug>/verses.json``), with the committed chapter exports and pack:
-  Psalms 9/10, Daniel, Jeremiah, Hebrews 10:5.
+  Psalms 9/10, Daniel, Jeremiah, Hebrews 10:5, Psalms 39:7 (lexical check), the open-output scan.  The
+  Greek lemmatizer (about 17 s to train) and the bridge are cached in ``CTS_TRILINGUAL_TEST_CACHE`` when that
+  names a folder outside the repository, else in a temporary folder.
 
 Run:  CTS_TRILINGUAL_ENGLISH_DIR=... python3 -B -m unittest tests.test_trilingual_english -v
 """
 
 from __future__ import annotations
 
+import dataclasses
 import io
 import json
 import os
+import re
 import sys
 import tempfile
 import unittest
@@ -44,6 +56,7 @@ import trilingual_fixtures as fx  # noqa: E402
 
 from studio.trilingual import english as E  # noqa: E402
 from studio.trilingual import exports, pack, refs  # noqa: E402
+from studio.trilingual.lemmatize import Resolution  # noqa: E402
 from studio.lexica import versification as vf  # noqa: E402
 
 
@@ -600,6 +613,117 @@ HEBREWS_SPECIAL = {
 }
 
 
+class _FakeLemmatizer:
+    """Stands in for ``lemmatize.Lemmatizer``: a fixed form table; other forms are 'unseen' unless listed in
+    ``seen`` (then 'seen_in_training_unsupported')."""
+
+    params = {"fake": True}
+
+    def __init__(self, table, seen=(), languages=("greek",)):
+        self.table = dict(table)
+        self.seen = set(seen)
+        self.languages = tuple(languages)
+
+    def resolve_detail(self, lang, token):
+        lid = self.table.get(token)
+        if lid is not None:
+            return Resolution(token, lid, "stat:form:prefix", "form", token, 1.0, 1, "")
+        return Resolution(token, None, "unresolved", None, None,
+                          reason="seen_in_training_unsupported" if token in self.seen else "unseen")
+
+
+class _FakeBridge:
+    """Stands in for ``bridge.Bridge``: fixed Hebrew -> Greek partners."""
+
+    def __init__(self, partners):
+        self.table = {int(k): set(v) for k, v in partners.items()}
+
+    def partners(self, x_lang, x_id, y_lang):
+        if (x_lang, y_lang) != ("hebrew", "greek"):
+            return set()
+        return set(self.table.get(int(x_id), ()))
+
+
+# --- English leak scan -------------------------------------------------------------------------------
+
+_WORD_RE = re.compile(r"[A-Za-z]+")
+_PACK_SIDE_KEYS = frozenset({"gloss", "hebrew_gloss", "adopted_glosses", "translit"})
+_ENUM_KEYS = frozenset({"kind", "reason", "status", "method"})        # module-authored enumerations
+_GLOSS_IN_NOTE = re.compile(r"\[gloss: ([^\]]*)\]")
+
+
+def _words(text):
+    return {w.lower() for w in _WORD_RE.findall(str(text))}
+
+
+def _output_words(obj):
+    """(every word of a JSON-ready value, words of its keys and enumeration values (kind, reason, status,
+    method), words of its pack-side gloss fields)."""
+    every, keys, pack_side = set(), set(), set()
+
+    def walk(o, key):
+        if isinstance(o, dict):
+            for k, v in o.items():
+                keys.update(_words(k))
+                walk(v, str(k))
+        elif isinstance(o, (list, tuple)):
+            for x in o:
+                walk(x, key)
+        elif o is not None:
+            w = _words(o)
+            every.update(w)
+            if key in _PACK_SIDE_KEYS:
+                pack_side.update(w)
+            if key in _ENUM_KEYS:
+                keys.update(w)
+            for g in _GLOSS_IN_NOTE.findall(str(o)):
+                pack_side.update(_words(g))
+
+    walk(obj, "")
+    return every | keys, keys, pack_side
+
+
+def _module_words():
+    """Words of the module's own text constants (rules, labels, notes; not its docstring)."""
+    out = set()
+    for name, val in vars(E).items():
+        if not name.isupper():
+            continue
+        if isinstance(val, str):
+            out |= _words(val)
+        elif name in ("BASE_LABELS", "EXTRA_GLOSSES"):
+            for v in dict(val).values():
+                out |= _words(v)
+    return out
+
+
+def english_free(eb):
+    """The same parsed book with every English word removed (labels, structure and hashes kept)."""
+    base = dict(eb.stated_base) if eb.stated_base else None
+    if base is not None:
+        base["line"] = ""
+    return dataclasses.replace(
+        eb, title_line="", header_lines=tuple("" for _ in eb.header_lines), stated_base=base,
+        headings=tuple("" for _ in eb.headings),
+        verses=tuple(dataclasses.replace(u, text="", heading="") for u in eb.verses),
+        editorial_notes=tuple((a, "") for a, _n in eb.editorial_notes),
+        problems=tuple(re.sub(r"«[^»]*»", "«»", p) for p in eb.problems))
+
+
+def english_leaks(out, source_text, eb, twin_reports):
+    """English words of ``source_text`` found in the report dict ``out`` that are none of: JSON keys and
+    enumeration values (kind / reason / status / method), pack-side gloss words, words of the module's text constants, words of the verse labels, or words of the
+    same report computed on ``english_free(eb)`` (``twin_reports``: those reports)."""
+    every, keys, pack_side = _output_words(out)
+    allowed = keys | pack_side | _module_words()
+    for u in eb.verses:
+        allowed |= _words(u.label)
+    for twin in twin_reports:
+        for d in (twin.to_dict(), twin.to_dict(include_text=True, redact_english=False)):
+            allowed |= _output_words(d)[0]
+    return sorted((_words(source_text) & every) - allowed)
+
+
 class CheckBookSyntheticTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -675,7 +799,8 @@ class CheckBookSyntheticTests(unittest.TestCase):
                 dlines.append("4:4 In the eighteenth year of his reign Nebuchadnezzar said, “I was at peace in my house.”")
             else:
                 dlines.append("4:%d A good word." % v)
-        cls.dan = E.parse_txt("\n".join(dlines) + "\n", "daniel")
+        cls.dan_txt = "\n".join(dlines) + "\n"
+        cls.dan = E.parse_txt(cls.dan_txt, "daniel")
         cls.drep = E.check_book(cls.ctx, "daniel", cls.dan, chapters=[4])
 
     def kinds_at(self, rep, v, c=10):
@@ -788,8 +913,219 @@ class CheckBookSyntheticTests(unittest.TestCase):
         blob = json.dumps(self.rep.to_dict(), ensure_ascii=False)
         self.assertNotIn("A good word", blob)
         self.assertNotIn("Behold, I have come", blob)
-        self.assertEqual(json.loads(blob)["english_distribution"], E.DISTRIBUTION_LOCAL)
-        self.assertIn("A good word", json.dumps(self.rep.to_dict(include_text=True), ensure_ascii=False))
+        d = json.loads(blob)
+        self.assertEqual(d["english_distribution"], E.DISTRIBUTION_LOCAL)
+        self.assertEqual(d["english_fragments"], "withheld")
+        self.assertTrue(self.rep.english_redacted)
+        # open output of a local_only English: include_text is ignored
+        self.assertNotIn("A good word", json.dumps(self.rep.to_dict(include_text=True), ensure_ascii=False))
+        # a local report asks for the text explicitly
+        self.assertIn("A good word", json.dumps(self.rep.to_dict(include_text=True, redact_english=False),
+                                                ensure_ascii=False))
+        self.assertNotIn("A good word", json.dumps(self.rep.to_dict(redact_english=False), ensure_ascii=False))
+
+    # -- English licence gate: no English words in open output --------------------------------------------
+    def _twin(self, eb, chapters, **kw):
+        return E.check_book(self.ctx, eb.book, english_free(eb), chapters=chapters, **kw)
+
+    def test_open_output_has_no_english_words(self):
+        cases = [(self.rep, self.heb_txt, self.heb, [10], {}), (self.drep, self.dan_txt, self.dan, [4], {})]
+        lex = E.check_book(self.ctx, "hebrews", self.heb, chapters=[10], lexical_check=True)
+        self.assertTrue(lex.findings_of("base_difference_lexical"))
+        cases.append((lex, self.heb_txt, self.heb, [10], {"lexical_check": True}))
+        for rep, src, eb, chapters, kw in cases:
+            twin = self._twin(eb, chapters, **kw)
+            for d in (rep.to_dict(), rep.to_dict(include_text=True)):
+                self.assertEqual(d["english_fragments"], "withheld")
+                self.assertEqual(english_leaks(d, src, eb, [twin]), [], eb.book)
+                blob = json.dumps(d, ensure_ascii=False)
+                for line in [eb.title_line] + list(eb.header_lines) + list(eb.headings):
+                    self.assertNotIn(line, blob)
+        d = self.rep.to_dict()
+        eng = d["english"]
+        self.assertEqual((eng["title_line"], eng["header_lines"], eng["headings"]), (None, [], []))
+        self.assertEqual((eng["header_lines_count"], eng["headings_count"]), (2, 1))
+        self.assertEqual(eng["stated_base"], {"id": E.BASE_NA28, "label": E.BASE_LABELS[E.BASE_NA28]})
+        self.assertEqual(eng["date"], "2026-10-15")
+        self.assertEqual(d["base_difference"]["english_base_line"], E.WITHHELD)
+        by = {f["kind"]: f for f in d["findings"]}
+        self.assertEqual(by["name_unmatched"]["detail"]["english_only"], [E.WITHHELD])
+        self.assertEqual([m["english"] for m in by["name_unmatched"]["detail"]["matched"]], [E.WITHHELD])
+        self.assertEqual(by["name_unmatched"]["detail"]["matched"][0]["greek"], "Μωϋσῆς")   # Greek side stays
+        nm = by["number_mismatch"]["detail"]
+        self.assertEqual([(n["value"], n["words"]) for n in nm["english_only"]], [(3, E.WITHHELD)])
+        self.assertEqual([(n["value"], n["words"]) for n in nm["greek_only"]], [(2, "δύο")])
+        self.assertEqual(by["english_may_follow_rival_reading"]["detail"]["rival_gloss_hits"], {"2": [E.WITHHELD]})
+        lx = [f for f in lex.to_dict()["findings"] if f["kind"] == "base_difference_lexical"][0]["detail"]
+        self.assertEqual([(i["english_word"], [m["lemma"] for m in i["matches"]]) for i in lx["items"]],
+                         [(E.WITHHELD, ["ὠτίον"])])
+
+    def test_leak_scan_catches_english_words(self):
+        twin = self._twin(self.heb, [10])
+        leaks = english_leaks(self.rep.to_dict(redact_english=False), self.heb_txt, self.heb, [twin])
+        for w in ("aaron", "three", "provisional", "bespoke"):
+            self.assertIn(w, leaks)
+        leaks = english_leaks(self.rep.to_dict(include_text=True, redact_english=False), self.heb_txt, self.heb,
+                              [twin])
+        self.assertIn("loaves", leaks)
+        self.assertIn("offered", leaks)
+        dtwin = self._twin(self.dan, [4])
+        self.assertIn("eighteenth", english_leaks(self.drep.to_dict(redact_english=False), self.dan_txt, self.dan,
+                                                  [dtwin]))
+
+    def test_owner_declaration_and_local_report_include_fragments(self):
+        heb_open = E.parse_txt(self.heb_txt, "hebrews", source="synthetic", owner_declares_open=True)
+        rep = E.check_book(self.ctx, "hebrews", heb_open, chapters=[10])
+        self.assertFalse(rep.english_redacted)
+        d = rep.to_dict()
+        self.assertEqual((d["english_distribution"], d["english_fragments"]), (E.DISTRIBUTION_OPEN, "included"))
+        by = {f["kind"]: f for f in d["findings"]}
+        self.assertEqual(by["name_unmatched"]["detail"]["english_only"], ["Aaron"])
+        self.assertEqual(by["number_mismatch"]["detail"]["english_only"][0]["words"], "three")
+        self.assertIn("A good word", json.dumps(rep.to_dict(include_text=True), ensure_ascii=False))
+        with mock.patch.dict(os.environ, {E.ENV_ENGLISH_OPEN: "1"}):
+            self.assertEqual(E.parse_txt(self.heb_txt, "hebrews").distribution, E.DISTRIBUTION_OPEN)
+        with mock.patch.dict(os.environ, {E.ENV_ENGLISH_OPEN: ""}):
+            self.assertEqual(E.parse_txt(self.heb_txt, "hebrews").distribution, E.DISTRIBUTION_LOCAL)
+        local = E.EnglishCheckContext(exports.ExportsReader(self.exports_root, open_only=False),
+                                      pack.ConcordancePack(self.pack_dir, langs=("greek",)),
+                                      lemmatizer=self.ctx.statistical)
+        lrep = E.check_book(local, "hebrews", self.heb, chapters=[10])
+        self.assertFalse(lrep.english_redacted)
+        ld = lrep.to_dict()
+        self.assertEqual(ld["english_fragments"], "included")
+        self.assertIn("open_only=False", ld["english_fragments_reason"])
+        self.assertEqual({f["kind"]: f for f in ld["findings"]}["name_unmatched"]["detail"]["english_only"],
+                         ["Aaron"])
+        self.assertEqual(E.check_book(self.ctx, "hebrews", None, chapters=[10]).to_dict()["english_fragments"],
+                         "none")
+
+    def test_open_output_paths_are_portable(self):
+        folder = Path(tempfile.mkdtemp(dir=_SANDBOX))
+        (folder / "Hebrews.txt").write_text(self.heb_txt, encoding="utf-8")
+        eb = E.load_english(folder, "hebrews")
+        self.assertEqual(Path(eb.source).parent, folder)
+        d = E.check_book(self.ctx, "hebrews", eb, chapters=[10]).to_dict()
+        self.assertEqual(d["english"]["source"], "Hebrews.txt")
+        blob = json.dumps(d, ensure_ascii=False)
+        for root in (folder, self.root):
+            self.assertNotIn(str(root), blob)
+            self.assertNotIn(root.as_posix(), blob)
+        self.assertEqual(E._iso_date("15 October 2026"), "2026-10-15")
+        self.assertEqual(E._iso_date("2026-10-15"), "2026-10-15")
+        self.assertIsNone(E._iso_date("Michaelmas 2026"))
+
+    # -- resolver ---------------------------------------------------------------------------------------
+    def _ctx(self, **kw):
+        return E.EnglishCheckContext(exports_root=self.exports_root, pack_dir=self.pack_dir, **kw)
+
+    def test_statistical_lemmatizer_is_the_default_resolver(self):
+        self.assertEqual(self.ctx.lemmatizer_status["status"], "built")      # trained on the synthetic exports
+        self.assertEqual(self.ctx.prefix_fallback, "unseen")
+        self.assertEqual(self.ctx.resolve_with_method("σῶμα"), (1, E.METHOD_STATISTICAL))
+        self.assertEqual(self.ctx.resolve_with_method("ἄρτοι"), (3, E.METHOD_STATISTICAL))
+        self.assertEqual(self.ctx.resolve_with_method("ὠτία"), (2, E.METHOD_PREFIX_FALLBACK))   # never seen
+        self.assertEqual(self.ctx.resolve_with_method("δύο"), (None, E.METHOD_UNRESOLVED))      # seen, no lemma
+        res = self.rep.summary["resolver"]
+        self.assertEqual(res["lemmatizer"]["status"], "built")
+        self.assertNotIn("seconds", res["lemmatizer"])                     # the report stays deterministic
+        self.assertEqual(res["prefix_fallback"], "unseen")
+        self.assertGreater(res["words_by_method"].get("adopted:" + E.METHOD_STATISTICAL, 0), 0)
+        self.assertGreater(res["words_by_method"].get("reading:" + E.METHOD_PREFIX_FALLBACK, 0), 0)
+
+    def test_resolver_order_and_prefix_fallback(self):
+        fake = _FakeLemmatizer({"ὦτα": 2, "ὠτία": 2, "ξένον": 999}, seen={"ἄρτων"})
+        ctx = self._ctx(lemmatizer=fake)
+        self.assertEqual(ctx.lemmatizer_status["status"], "given")
+        self.assertEqual(ctx.resolve_with_method("ὦτα"), (2, E.METHOD_STATISTICAL))
+        self.assertIsNone(self._ctx(use_lemmatizer=False).resolve("ὦτα"))       # the prefix rule cannot
+        self.assertEqual(ctx.resolve_with_method("ἄρτους"), (3, E.METHOD_PREFIX_FALLBACK))   # unseen form
+        self.assertEqual(ctx.resolve_with_method("ἄρτων"), (None, E.METHOD_UNRESOLVED))      # seen, unsupported
+        self.assertEqual(ctx.resolve_with_method("ξένον"), (None, E.METHOD_UNRESOLVED))      # not a pack lemma
+        self.assertEqual(self._ctx(lemmatizer=fake, prefix_fallback="all").resolve_with_method("ἄρτων"),
+                         (3, E.METHOD_PREFIX_FALLBACK))
+        self.assertEqual(self._ctx(lemmatizer=fake, prefix_fallback="none").resolve_with_method("ἄρτους"),
+                         (None, E.METHOD_UNRESOLVED))
+        plain = self._ctx(use_lemmatizer=False)
+        self.assertEqual(plain.lemmatizer_status["status"], "disabled")
+        self.assertIsNone(plain.statistical)
+        self.assertEqual(plain.resolve_with_method("ἄρτους"), (3, E.METHOD_PREFIX))
+        self.assertEqual(plain.resolve_prefix("ἄρτους"), 3)
+        explicit = self._ctx(lemmatizer=fake, lemma_resolver=lambda t: 5 if t == "θυσίαν" else None)
+        self.assertEqual(explicit.lemmatizer_status["status"], "not_used")
+        self.assertEqual(explicit.resolve_with_method("θυσίαν"), (5, E.METHOD_RESOLVER))
+        self.assertEqual(explicit.resolve_with_method("ὦτα"), (None, E.METHOD_UNRESOLVED))
+        self.assertEqual(self._ctx(lemmatizer=_FakeLemmatizer({}, languages=("hebrew",))).lemmatizer_status["status"],
+                         "unavailable")
+        with self.assertRaises(ValueError):
+            self._ctx(prefix_fallback="sometimes")
+        with self.assertRaises(ValueError):
+            self._ctx(number_source="abacus")
+        rep = E.check_book(ctx, "hebrews", self.heb, chapters=[10])
+        impact = [f for f in rep.findings_at(10, 5) if f.kind == "apparatus_translation_impact"][0]
+        self.assertEqual([i["lemma_id"] for i in impact.detail["reading_only"]], [2])
+        self.assertEqual(rep.summary["resolver"]["lemmatizer"]["status"], "given")
+        self.assertGreater(rep.summary["resolver"]["words_by_method"]["reading:" + E.METHOD_STATISTICAL], 0)
+
+    def test_lemmatizer_cache(self):
+        cache = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "lemmatizer-greek.json.gz"
+        a = self._ctx(lemmatizer_cache=cache)
+        self.assertEqual(a.lemmatizer_status["status"], "built")
+        self.assertTrue(cache.is_file())
+        b = self._ctx(lemmatizer_cache=cache)
+        self.assertEqual((b.lemmatizer_status["status"], b.lemmatizer_status["cache"]), ("loaded", cache.name))
+        self.assertEqual(b.resolve_with_method("σῶμα"), (1, E.METHOD_STATISTICAL))
+        c = E.EnglishCheckContext.coerce({"exports_root": str(self.exports_root), "pack_dir": str(self.pack_dir),
+                                          "lemmatizer_cache": str(cache)})
+        self.assertEqual(c.lemmatizer_status["status"], "loaded")
+
+    # -- numbers ----------------------------------------------------------------------------------------
+    def test_number_sources(self):
+        self.assertEqual(E.NUMBERS_DEFAULT, E.NUMBERS_LOCAL)
+        self.assertEqual(self.ctx.number_status["greek"], E.NUMBERS_LOCAL)
+        self.assertIsNone(self.ctx.number_context())
+        self.assertEqual(self.rep.summary["numbers"]["greek"], E.NUMBERS_LOCAL)
+        self.assertIn(E.NUMBERS_LOCAL, self.rep.to_dict()["rules"]["numbers"])
+        for src in (E.NUMBERS_COMPARE, E.NUMBERS_BOTH):
+            ctx = self._ctx(number_source=src)
+            self.assertEqual(ctx.number_status["greek"], src)
+            self.assertIsNotNone(ctx.number_context())
+            rep = E.check_book(ctx, "hebrews", self.heb, chapters=[10])
+            nm = [f for f in rep.findings_at(10, 7) if f.kind == "number_mismatch"]
+            self.assertEqual(len(nm), 1)
+            self.assertEqual([n["value"] for n in nm[0].detail["english_only"]], [3])
+            self.assertIn(src, nm[0].detail["implementation"])
+            self.assertEqual(rep.summary["numbers"]["greek"], src)
+            if src == E.NUMBERS_BOTH:      # the local items are always kept
+                self.assertEqual([n["value"] for n in nm[0].detail["greek_only"]], [2])
+        no_lem = self._ctx(number_source=E.NUMBERS_COMPARE, use_lemmatizer=False)
+        self.assertEqual(no_lem.number_status["greek"], E.NUMBERS_LOCAL)     # compare needs the lemmatizer
+        self.assertIn("lemmatizer", no_lem.number_status["reason"])
+        self.assertEqual([n.value for n in no_lem.greek_number_items("τότε δύο ἄρτοι")], [2])
+
+    # -- lexical base check (apparatus evidence) ----------------------------------------------------------
+    def test_lexical_check_apparatus_path(self):
+        self.assertFalse(E.LEXICAL_CHECK_DEFAULT)
+        self.assertEqual(self.rep.findings_of("base_difference_lexical"), [])        # off by default
+        self.assertFalse(self.rep.summary["lexical_check"]["enabled"])
+        rep = E.check_book(self.ctx, "hebrews", self.heb, chapters=[10], lexical_check=True)
+        fs = rep.findings_of("base_difference_lexical")
+        self.assertEqual([f.saints for f in fs], [((10, 6),)])          # 10:5 'body' is the adopted σῶμα
+        f = fs[0]
+        self.assertEqual((f.method, f.reason), (E.HEURISTIC, "english_word_glossed_only_by_an_alternative_lemma"))
+        item = f.detail["items"][0]
+        self.assertEqual(item["english_word"], "ears")
+        m = item["matches"][0]
+        self.assertEqual((m["lemma"], m["gloss_word"]), ("ὠτίον", "ear"))
+        self.assertEqual([(e["source"], e["reading"]) for e in m["evidence"]], [("studio_greek_apparatus", "ὠτία")])
+        self.assertTrue(f.detail["hebrew_status"].startswith("not_used"))          # Hebrews has no Hebrew
+        self.assertEqual(rep.summary["lexical_check"]["flags"], 1)
+        self.assertEqual(rep.summary["lexical_check"]["label"], E.HEURISTIC)
+        ctx_on = self._ctx(lexical_check=True)
+        self.assertEqual(len(E.check_book(ctx_on, "hebrews", self.heb, chapters=[10]).findings_of(
+            "base_difference_lexical")), 1)
+        self.assertEqual(E.check_book(ctx_on, "hebrews", self.heb, chapters=[10], lexical_check=False).findings_of(
+            "base_difference_lexical"), [])
 
     def test_summary_counts(self):
         s = E.summary_counts(self.rep)
@@ -818,6 +1154,89 @@ class CheckBookSyntheticTests(unittest.TestCase):
             E.check_book(self.ctx, "romans", self.heb)
 
 
+PSALMS_39_7 = "Sacrifice and offering You did not desire, but ears You prepared for Me."
+
+
+class LexicalCheckSyntheticTests(unittest.TestCase):
+    """Psalms 39:7 (MT 40:7): the Greek has σῶμα 'body', the Hebrew אֹזֶן 'ear'; an English 'ears' is glossed
+    by no lemma of the Greek verse but by ὠτίον, the bridge partner of the Hebrew word (fake bridge)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.root = Path(tempfile.mkdtemp(dir=_SANDBOX))
+        verses = [v for c, v in refs.saints_verses("psalms", 39)]
+        plain = "λόγος ἀγαθός."
+        rows = {v: fx.verse_row(v, plain, {SWETE: plain}) for v in verses}
+        seven = "θυσίαν οὐκ ἠθέλησας, σῶμα δὲ κατηρτίσω μοι."
+        rows[7] = fx.verse_row(7, seven, {SWETE: seven})
+        fx.write_chapter(cls.root / "exports", fx.chapter_payload("greek", "psalms", 39, rows))
+        a = lambda v: refs.encode_anchor("psalms", 39, v)  # noqa: E731
+        glem = [[1, "grc", "σῶμα", "G4983", 1, "N", "body", "", 1, 1, "sōma"],
+                [2, "grc", "ὠτίον", "G5621", 1, "N", "ear", "", 1, 0, "ōtion"],
+                [5, "grc", "θυσία", "G2378", 1, "N", "sacrifice", "", 1, 1, "thusia"],
+                [6, "grc", "λόγος", "G3056", 1, "N", "word", "", 1, 17, "logos"],
+                [12, "grc", "θέλω", "G2309", 1, "V", "to will; to desire", "", 1, 1, "thelō"]]
+        hlem = [[1, "heb", "אֹזֶן", "H241", 1, "N", "ear", "", 1, 1, "ozen"],
+                [2, "heb", "זֶבַח", "H2077", 1, "N", "sacrifice", "", 1, 1, "zevach"],
+                [3, "heb", "חָפֵץ", "H2654", 1, "V", "to delight", "", 1, 1, "chaphets"]]
+        fx.write_pack(cls.root / "pack",
+                      {"greek": (glem, {1: [a(7)], 5: [a(7)], 12: [a(7)], 6: [a(v) for v in verses if v != 7]}),
+                       "hebrew": (hlem, {1: [a(7)], 2: [a(7)], 3: [a(7)]})}, with_lex=False)
+        # Hebrew -> Greek partners: אֹזֶן -> ὠτίον, זֶבַח -> θυσία (rendered), חָפֵץ -> θέλω (rendered)
+        cls.bridge = _FakeBridge({1: {2}, 2: {5}, 3: {12}})
+        cls.ctx = E.EnglishCheckContext(exports_root=cls.root / "exports", pack_dir=cls.root / "pack",
+                                        bridge=cls.bridge)
+        cls.verses = verses
+
+    def english(self, seven=PSALMS_39_7):
+        lines = ["PSALMS — BESPOKE SAINTS ENGLISH TRANSLATION", "15 October 2026",
+                 "Rahlfs–Hanhart 2006 is the stated base.", "", "PSALM 39", ""]
+        for v in self.verses:
+            lines.append("39:%d %s" % (v, seven if v == 7 else "A good word."))
+        return "\n".join(lines) + "\n"
+
+    def test_off_by_default(self):
+        rep = E.check_book(self.ctx, "psalms", E.parse_txt(self.english(), "psalms"), chapters=[39])
+        self.assertEqual(rep.findings_of("base_difference_lexical"), [])
+        self.assertEqual(rep.summary["lexical_check"]["enabled"], False)
+        self.assertEqual(rep.summary["lexical_check"]["default"], E.LEXICAL_CHECK_DEFAULT)
+
+    def test_ears_flagged_from_the_hebrew(self):
+        rep = E.check_book(self.ctx, "psalms", E.parse_txt(self.english(), "psalms"), chapters=[39],
+                           lexical_check=True)
+        fs = rep.findings_of("base_difference_lexical")
+        self.assertEqual([f.saints for f in fs], [((39, 7),)])
+        d = fs[0].detail
+        self.assertEqual((d["hebrew_status"], d["hebrew_refs"], d["apparatus_used"]), ("used", [[40, 7]], False))
+        self.assertEqual([i["english_word"] for i in d["items"]], ["ears"])   # 'desire' is θέλω's, 'offering' unmatched
+        m = d["items"][0]["matches"]
+        self.assertEqual([(x["lemma"], x["gloss_word"]) for x in m], [("ὠτίον", "ear")])
+        ev = m[0]["evidence"]
+        self.assertEqual([(e["source"], e["hebrew_lemma"], e["hebrew_refs"]) for e in ev],
+                         [("hebrew_via_bridge", "אֹזֶן", [[40, 7]])])
+        self.assertIn("heuristic", d["rule_text"])
+        lc = rep.summary["lexical_check"]
+        self.assertEqual((lc["enabled"], lc["flags"], lc["groups_with_hebrew"]), (True, 1, len(self.verses)))
+        self.assertEqual(lc["bridge"]["status"], "given")
+        # open output: the English word is withheld, the Greek / Hebrew evidence stays
+        od = [f for f in rep.to_dict()["findings"] if f["kind"] == "base_difference_lexical"][0]["detail"]
+        self.assertEqual(od["items"][0]["english_word"], E.WITHHELD)
+        self.assertEqual(od["items"][0]["matches"][0]["gloss_word"], E.WITHHELD)
+        self.assertEqual(od["items"][0]["matches"][0]["evidence"][0]["hebrew_lemma"], "אֹזֶן")
+
+    def test_no_flag_when_the_greek_word_is_rendered(self):
+        rep = E.check_book(self.ctx, "psalms", E.parse_txt(self.english(
+            "Sacrifice and offering You did not desire, but a body You prepared for Me."), "psalms"),
+            chapters=[39], lexical_check=True)
+        self.assertEqual(rep.findings_of("base_difference_lexical"), [])
+
+    def test_no_hebrew_evidence_without_a_bridge_partner(self):
+        ctx = E.EnglishCheckContext(exports_root=self.root / "exports", pack_dir=self.root / "pack",
+                                    bridge=_FakeBridge({2: {5}, 3: {12}}))
+        rep = E.check_book(ctx, "psalms", E.parse_txt(self.english(), "psalms"), chapters=[39], lexical_check=True)
+        self.assertEqual(rep.findings_of("base_difference_lexical"), [])
+
+
 # ---------------------------------------------------------------------------------------------------
 # real data
 # ---------------------------------------------------------------------------------------------------
@@ -834,12 +1253,24 @@ def _have(book: str, directory: str = _EN_DIR, prefer: str = "txt") -> bool:
     return bool(directory) and Path(directory).is_dir() and E.find_english_file(directory, book, prefer) is not None
 
 
+def _cache_dir() -> Path:
+    env = os.environ.get("CTS_TRILINGUAL_TEST_CACHE")
+    if env:
+        p = Path(env).resolve()
+        if ROOT not in p.parents and p != ROOT:
+            p.mkdir(parents=True, exist_ok=True)
+            return p
+    return Path(tempfile.mkdtemp(prefix="real_cache_", dir=_SANDBOX))
+
+
 @unittest.skipUnless(_EN_DIR and Path(_EN_DIR).is_dir(), "CTS_TRILINGUAL_ENGLISH_DIR not set")
 @unittest.skipUnless(_HAVE_GREEK and _HAVE_PACK, "committed Greek exports / pack not found")
 class RealDataTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
-        cls.ctx = E.EnglishCheckContext()
+        cache = _cache_dir()
+        cls.ctx = E.EnglishCheckContext(lemmatizer_cache=cache / "lemmatizer-greek-english.json.gz",
+                                        bridge_cache=cache / "bridge.json.gz")
 
     def load(self, book):
         if not _have(book):
@@ -920,6 +1351,55 @@ class RealDataTests(unittest.TestCase):
         g = self.ctx.greek
         soma = next(l for l in g.lemmas.values() if l.lemma == "σῶμα")
         self.assertTrue(E.gloss_hits(soma.gloss, E.english_stems(u.text)))
+
+    def test_statistical_resolver_by_default(self):
+        da = self.load("daniel")
+        rep = E.check_book(self.ctx, "daniel", da, chapters=[4])
+        res = rep.summary["resolver"]
+        self.assertIn(res["lemmatizer"]["status"], ("built", "loaded"))
+        self.assertEqual(res["prefix_fallback"], "unseen")
+        wm = res["words_by_method"]
+        self.assertGreater(wm.get("adopted:" + E.METHOD_STATISTICAL, 0), wm.get("adopted:" + E.METHOD_UNRESOLVED, 0))
+        # augmented / suppletive forms: the prefix rule leaves them unresolved or picks a wrong lemma
+        plain = E.EnglishCheckContext(self.ctx.reader, self.ctx.pack, use_lemmatizer=False)
+        lemma = lambda r: (self.ctx.greek.lemmas[r[0]].lemma if r[0] is not None else None, r[1])  # noqa: E731
+        self.assertEqual(lemma(self.ctx.resolve_with_method("ἦλθεν")), ("ἔρχομαι", E.METHOD_STATISTICAL))
+        self.assertEqual(lemma(plain.resolve_with_method("ἦλθεν")), (None, E.METHOD_UNRESOLVED))
+        self.assertEqual(lemma(self.ctx.resolve_with_method("ἔλαβεν")), ("λαμβάνω", E.METHOD_STATISTICAL))
+        self.assertEqual(lemma(plain.resolve_with_method("ἔλαβεν")), ("ἐλαία", E.METHOD_PREFIX))
+
+    def test_psalms_39_7_lexical(self):
+        ps = self.load("psalms")
+        self.assertEqual(E.check_book(self.ctx, "psalms", ps, chapters=[39]).findings_of("base_difference_lexical"),
+                         [])                                              # off by default
+        rep = E.check_book(self.ctx, "psalms", ps, chapters=[39], lexical_check=True)
+        fs = [f for f in rep.findings_at(39, 7) if f.kind == "base_difference_lexical"]
+        self.assertEqual(len(fs), 1)
+        d = fs[0].detail
+        self.assertEqual((d["hebrew_status"], d["hebrew_refs"]), ("used", [[40, 7]]))
+        item = [i for i in d["items"] if i["english_word"] == "ears"]
+        self.assertEqual(len(item), 1)
+        m = [x for x in item[0]["matches"] if x["lemma"] == "οὖς"]
+        self.assertEqual(len(m), 1)
+        self.assertIn("אֹזֶן", [e.get("hebrew_lemma") for e in m[0]["evidence"]])
+        self.assertIn("σῶμα", self.ctx.reader.verse("greek", "psalms", 39, 7).text)
+
+    def test_open_output_has_no_english_words(self):
+        checked = 0
+        for slug, chapters in (("daniel", [3, 4, 5]), ("psalms", [39]), ("hebrews", [10]), ("esther", None)):
+            if not _have(slug):
+                continue
+            eb = E.load_english(_EN_DIR, slug, owner_declares_open=False)
+            src = E.find_english_file(_EN_DIR, slug, "txt").read_text(encoding="utf-8")
+            rep = E.check_book(self.ctx, slug, eb, chapters=chapters, lexical_check=True)
+            twin = E.check_book(self.ctx, slug, english_free(eb), chapters=chapters, lexical_check=True)
+            d = rep.to_dict(include_text=True)
+            self.assertEqual(d["english_fragments"], "withheld")
+            self.assertEqual(english_leaks(d, src, eb, [twin]), [], slug)
+            self.assertNotIn(_EN_DIR, json.dumps(d, ensure_ascii=False))
+            self.assertTrue(english_leaks(rep.to_dict(redact_english=False), src, eb, [twin]), slug)   # sensitive
+            checked += 1
+        self.assertGreater(checked, 0)
 
     def test_pinned_and_counts_on_every_sample(self):
         seen = 0

@@ -1,0 +1,968 @@
+{
+ "description": "Fingerprint of the PUBLIC chapter exports and Concordance pack of GitHub main 8cba0d5 (the inputs the trilingual layer's exact-count tests were measured on). Tests call snapshot.matches_public() and skip exact-count assertions, naming what differs, when the inputs are not this snapshot (e.g. the owner's newer local exports with Daniel 13-14, Tobit or CSP-OT readings).",
+ "exports": {
+  "greek": {
+   "digest": "41711cf8c70ce9e3dc29e4cd12378d280a0591e42099ffdabd5e28500c24179c",
+   "dir": "Saints-Greek-Critical-Text",
+   "files": 1291,
+   "groups": {
+    "01_Law/01_Genesis": {
+     "digest": "9138c42082fc400e4adb70c5aec19175650b7e91ffd355442b4da3fdc93c527d",
+     "files": 50,
+     "names": "18d8a3a4dbedf8341d9ed715e8db5e024173dec2a07ce4df5270bd37d9cf8f94"
+    },
+    "01_Law/02_Exodus": {
+     "digest": "308238e77c7beac11c84a6373a713a23a4b0e5b7c8fe1d4bb3fbcc6ea90bfcd2",
+     "files": 40,
+     "names": "25b726126b8b3225fcc602a194d5b0817c36e6fd05d7277f75da335b64ac7240"
+    },
+    "01_Law/03_Leviticus": {
+     "digest": "6cc2258d94b1f3a0950a3d97c606f842b52ae465760acfaab03e1c5817bc5512",
+     "files": 27,
+     "names": "c1d11a8fb53e091ad1dcf5d7729719754cab2a72c5cda43b6fee309c3e72f87d"
+    },
+    "01_Law/04_Numbers": {
+     "digest": "1117aaf9fb89dfc4cf58b5d5df2e00e91913afa730d131bb6f4a897d699edb5e",
+     "files": 36,
+     "names": "5948ad48e46a0609aa01eb9ca1212d6552756c4d5b11c132b0ee4e229823f415"
+    },
+    "01_Law/05_Deuteronomy": {
+     "digest": "637d9b60c17890ef4a4b8291cb09bcd632f51a8110836c5316d3cf4990e7ea7b",
+     "files": 34,
+     "names": "4f5f993fa240eb4bcefe97c4753260200e18b41c1b53d13316e551257630037b"
+    },
+    "02_Judgement/06_Joshua": {
+     "digest": "0417646eeabc4f36f58780c19587a5dada2d87e73abee919a6e2aa40a79bbe7c",
+     "files": 24,
+     "names": "0984546ecaf01614d6fbd6ec334ce4a2fd84dfc653115ed73aff81d9043bfe62"
+    },
+    "02_Judgement/07_Judges": {
+     "digest": "cddf698c636ed8b7bb1dfdbc62169ed0f02cec9f0ff3ef94f44df08eee2184d4",
+     "files": 21,
+     "names": "96dd85b7d386394d5ac0128d159a1ece1c74101b6d478e4bc7a9ed075ad9fdda"
+    },
+    "02_Judgement/08_Ruth": {
+     "digest": "199a26974585308dd8e493b3892932aaa24b33454a60686bf344e1ecc928d7e2",
+     "files": 4,
+     "names": "b8b46efa6e30d182bccd3e848bf628607c5a1b87195d7416dee9f32b662e5630"
+    },
+    "02_Judgement/09_1_Samuel": {
+     "digest": "1c564c176cd5fd5c551f85d4f95c289cec5d160760778d4bc4cf4d15b3029560",
+     "files": 31,
+     "names": "7bc55e287bced128a591af2cf2d7e491c2ebb865a79baf0ec7e16f70c6d1c609"
+    },
+    "02_Judgement/10_2_Samuel": {
+     "digest": "c34e82f21825fb8cf5aff55a1c5899fe5345fffe756fd57d4f41910b94bc49e7",
+     "files": 24,
+     "names": "d57dc85baa27a75e10cb270fa16828570753391b7bad26ff4918ed61e6917883"
+    },
+    "02_Judgement/11_1_Kings": {
+     "digest": "299b15d86a170097510195ea8b9b1577cec94051386a0210a481f51235666ca4",
+     "files": 22,
+     "names": "72d31f208b777db0fdac8e15742c359ada2047de96901468f410d0d6081b14bf"
+    },
+    "02_Judgement/12_2_Kings": {
+     "digest": "e557b0c8de47f653966242ecbf889f9a3d9e50bba452a05e99303b5a0873d3ed",
+     "files": 25,
+     "names": "2c7cf84928c57daa61e473ceb9fceaefb5ab062dc43538b155998a98b98108a1"
+    },
+    "02_Judgement/13_1_Chronicles": {
+     "digest": "a2e75dd76d58291258b46e1915ffc730d5ef9a25786817ce3fd4c838aed2108c",
+     "files": 29,
+     "names": "cdef1f0dbd808031cd699e13b142d11912cfea19334a80306e2e632a4c44c5c9"
+    },
+    "02_Judgement/14_2_Chronicles": {
+     "digest": "3b4ee2bfc188df40d543f62cb7f217b6129d13aaaddd1528caf28223f231d247",
+     "files": 36,
+     "names": "22e25a0bcea7e414925943960a828b10d77782badc92f87b9f3cc574f83023ee"
+    },
+    "02_Judgement/15_Ezra": {
+     "digest": "765eeca18081eac135fce6d3c1aaca09b8f1d638202da093bcae5aa71832d7dc",
+     "files": 10,
+     "names": "15a8132feddb813457f4fef1b70edb836b399751df965d992a3937f5a4cf575d"
+    },
+    "02_Judgement/16_Nehemiah": {
+     "digest": "df7f9becd5e1f8a82511b074c6ca908a3027238d7ca538661013dd4fdc5ef9f8",
+     "files": 13,
+     "names": "20730d96822d0e3398221bbe1453b95063441b9f822092532dea5fb5d9bccec5"
+    },
+    "02_Judgement/17_Esther": {
+     "digest": "8a2039973a16699a226747bcb38eef9bad2daac07b3eb9da115aeba719b881b2",
+     "files": 10,
+     "names": "9f7b9366a908a0cd5ddefaa2b5566cf2d997e16242bf48ac0116e734e78754d1"
+    },
+    "02_Judgement/18_1_Maccabees": {
+     "digest": "56bdc55004a801a3de56b85f79bbfe376582e1d1d6b660ac5fc6b1222e3c587c",
+     "files": 16,
+     "names": "ebc05473a5228c9805a89c712accc3eb4d51b1aa89c749326a486b48403d461d"
+    },
+    "02_Judgement/19_2_Maccabees": {
+     "digest": "06d37ae0a5ec703e6861d36b10323a960d21a2e24712d2d2be3546b6ea89f736",
+     "files": 15,
+     "names": "c4640a4354032b909c9cbac3892a3cc22dbdd572da67785c9510ecba52de4f1c"
+    },
+    "02_Judgement/20_Job": {
+     "digest": "0c76ae9f39db014fe3969f9cf3487965f0a0c2e370625b41b70f6c4a6207f3c4",
+     "files": 42,
+     "names": "426d1df19678143ff8b3d253989f6b38d768a48e8c7716079ea02f2a318e3b99"
+    },
+    "03_Wisdom/21_Psalms": {
+     "digest": "91138dc15769030fce52edac6f1f5dce18cbc0b3f089694583cfbf7e7dfcac3a",
+     "files": 151,
+     "names": "4ea64e523683f32c46d057a5b1ab8273aea5e55110e25421655c8562f0ac9788"
+    },
+    "03_Wisdom/22_Proverbs": {
+     "digest": "f6d9686fedf7ce5045ff97897cc6b237b8aa18909fef650eb4ad46a27020620c",
+     "files": 31,
+     "names": "4161dfaceceeee861f4409a6e75db4000b8cbce796423fcb16b22f57671eb408"
+    },
+    "03_Wisdom/23_Ecclesiastes": {
+     "digest": "9fb35cfb75c78b9d57cc0f7947fab1ca36e4aab330f6fbf3e57274f127704b50",
+     "files": 12,
+     "names": "3b6fd4ddb017c58d289ffde22ab32bbbb6cadc01f97e4def832dd35b51043956"
+    },
+    "03_Wisdom/24_Song_of_Songs": {
+     "digest": "f12ba0ee3e5b56756d83a66d10f48449a491203445139081edf35c052ac2da12",
+     "files": 8,
+     "names": "16309ebcf7ac419690ea7d3bdfcdad23e04a30535056afa8262a66e3defc1570"
+    },
+    "03_Wisdom/25_Lamentations": {
+     "digest": "d40f7388cf26162932a4b1c5d47093732c13b48636ccf8e603db0fab33e448a1",
+     "files": 5,
+     "names": "143d033f90943e5d3d1274db5caf8e50250cf5c4d663d29e37905610bd9cba93"
+    },
+    "03_Wisdom/26_Wisdom_of_Solomon": {
+     "digest": "483e6ae98d337a3506aee24d7f502547129c085a5cc457e50802f897b4f5f377",
+     "files": 19,
+     "names": "f375114825a06a12d2df1708e0dc11b171d3c5beed9be7972a21735caeff757c"
+    },
+    "03_Wisdom/27_Sirach": {
+     "digest": "374bf83b02df2a9a07afbe93a40e231fd228ad83fbac65ff3b8fc35c97c8a51b",
+     "files": 51,
+     "names": "d3e1079e5d5c4226e6f75a29c6484ef7030147e8e604e665f7bf1ad83c616390"
+    },
+    "04_Providence/28_Isaiah": {
+     "digest": "e4e964e0b3ce51c60fb31ffe44f2d6d364772541e0c9b46461f22c5f6c7a04c7",
+     "files": 66,
+     "names": "7b418d9228a5a7d769bc4837a50d6970578feeaa6e19a0fa98d841f47dd2c884"
+    },
+    "04_Providence/29_Jeremiah": {
+     "digest": "0b23ab5b9f3d9e252b005e71ee623d18fccbac30052b7fd0c02788e4ba810c90",
+     "files": 52,
+     "names": "55d3220f929305877155d72af20b0a00676f66c091ea29b7b00d5e4256dcb1c0"
+    },
+    "04_Providence/30_Ezekiel": {
+     "digest": "2b602891f3d1b2437b3f97019907c55f08beedb8ad279e14e661e5db38bab1aa",
+     "files": 48,
+     "names": "cd0f5a564ebbc2761d0125df05e8128d86ae326dc5f3e7d245bdcd87fb608a0a"
+    },
+    "04_Providence/31_Daniel": {
+     "digest": "fd0d3e93b35ad243e9196cc83edd46d27edb732af50a9d87c4193500ab37b016",
+     "files": 12,
+     "names": "4732cbb5c98c8290c185bad50f7177455ac897e4d4d168d9b138f00f9b4cf873"
+    },
+    "04_Providence/32_Hosea": {
+     "digest": "ca717a130cf1e2419342de7c11e08d9a07edda8474688e9e305a1f611221d57c",
+     "files": 14,
+     "names": "d7e20e6d54cd59c016c92daf163e248478dec048400e173c3c507a1968d22d5d"
+    },
+    "04_Providence/33_Joel": {
+     "digest": "cbf693305238ed29e1ba9fb1afebc4bd1fca6295adfc97ba65aa1da875e1bc08",
+     "files": 4,
+     "names": "3360d6ca1478fcea84957c40699bb5bf9be0f29242f437586057d3c5b2aebba7"
+    },
+    "04_Providence/34_Amos": {
+     "digest": "591563b0aebcc1e91de0d8a99b568ca0ca387f822c777604c1da53c2c3fec541",
+     "files": 9,
+     "names": "a4a311222518ff34e14c0fa8678ce5918c47ca3adb2fc37222fb4e79731690ca"
+    },
+    "04_Providence/35_Obadiah": {
+     "digest": "17ce8b5a1ba736bb08839ebb3d02ac153c7759dd77bf321f76a6401cb28c7fe8",
+     "files": 1,
+     "names": "8aa7f1ab44b4d0ab08dc284e1e76b140f37f80cbe43f1cce09552d7b38a4c4f4"
+    },
+    "04_Providence/36_Jonah": {
+     "digest": "421a3e47a7bee186954e7e24299ca0fee0b57e50c80123e0699811218ad35661",
+     "files": 4,
+     "names": "45aabb2f28610bcb4778dc10357d0ddd57492f99217579457d4b7d9d2534616f"
+    },
+    "04_Providence/37_Micah": {
+     "digest": "8a655ff867797b0fa51c08f4b16bf0caff0baef84501de860b804f5fa774bb23",
+     "files": 7,
+     "names": "bb46e91825b995b0673cf28fa619bdd2a3d1431fb7f480f63a1fc31437f7de68"
+    },
+    "04_Providence/38_Nahum": {
+     "digest": "129524df4448e509b5cbc80da461c5d4fbc4ce649cb22604611b9612d99d70bc",
+     "files": 3,
+     "names": "dade4d4a6f65c9a4cb6394e9468b7ad2bc02179b4d6a7f51f217878cfabc2086"
+    },
+    "04_Providence/39_Habakkuk": {
+     "digest": "e02c21e10a27785bb7742ea7af38234b5de5c6501fc0afb1c8b47de74e0ab1f5",
+     "files": 3,
+     "names": "93e5eb50de979aeba1a171d1cc6fca9b0a8c04e12a539f0f9b8f61cb3ac37c9c"
+    },
+    "04_Providence/40_Zephaniah": {
+     "digest": "7117afcdf61d008e84b2a0975d5b8712f3b88ce2db6f3e206372d27d8ea58695",
+     "files": 3,
+     "names": "7c66d8ab47eea6462a63382f5e3fe91fe370c57aad7926b662d82c6e10bc1f03"
+    },
+    "04_Providence/41_Haggai": {
+     "digest": "ed3feb291cb9f710043bedd7e9a3d75c979203670a18e367fe5829b3b90bf9a4",
+     "files": 2,
+     "names": "7c9d49fee1ec64653c889f05f5f5188a09a19d03788cae4e3171f5447916ceda"
+    },
+    "04_Providence/42_Zechariah": {
+     "digest": "a0f0ffa0a50012ed90a9d7e8184c42579f08913a072262a49e434bdba5eefce2",
+     "files": 14,
+     "names": "80dd5ca88ec371b2a8b13df016ccdc35f379ab3bc351186e9275c08ad937f283"
+    },
+    "04_Providence/43_Malachi": {
+     "digest": "734c2ac01fb3fac0612be4db91e2a81d04a4d47690ddc227c67d3ba7568a4ec4",
+     "files": 3,
+     "names": "446dda7b9b6a6067dc9633668a078f245d7db3fd0100fe4f44568e3c4c3440b1"
+    },
+    "05_Salvation/44_Matthew": {
+     "digest": "2a6772e122e865cb6a0919564c5238b54aa557af8f8108883bda61448650ac44",
+     "files": 28,
+     "names": "6af013f2788e8fafce29792891cded803b1b5c9bd30c05428f40fd0cf3a82040"
+    },
+    "05_Salvation/45_Mark": {
+     "digest": "debe7e16c5399a5e2669258c168afa04a146044a824231c800cfb1a603d3a044",
+     "files": 16,
+     "names": "ded7dd138c669546698bc586c4d544185e91a93de1feae0c88d5f72bf353406a"
+    },
+    "05_Salvation/46_Luke": {
+     "digest": "c260122fb53c5e2435b4c0420e9a00ac2c18b0a1ef2d29f05a4e07afeef7c768",
+     "files": 24,
+     "names": "93bb075d503dc2db5322d1da6e89933325f63d960b218c235deae8d876be7429"
+    },
+    "05_Salvation/47_John": {
+     "digest": "4bf57fae5f25cbf991c5481a883200a78460a79984a05cc4cd22cd13d7fc52dd",
+     "files": 21,
+     "names": "740a1295fab34a251254cd34161252701d20ee2fbf25b2eb3adcc853683d9447"
+    },
+    "06_Discipleship/48_Acts": {
+     "digest": "34340941d58f66a6dd1cf73f2cae5759aecfc28a26cf0fa5498055affd4d8584",
+     "files": 28,
+     "names": "30525864af76510ad236364172457186e22cb5c115d8306dd392e5a0290eda9c"
+    },
+    "06_Discipleship/49_Romans": {
+     "digest": "2806b122b73f02fd320f7048f058c12a2402f9ed0936b8ffc2a8bee9ed51dffc",
+     "files": 16,
+     "names": "c5eb401fbcee7f4884670515ec38a52339f57e747128213bec6799a9eeb16260"
+    },
+    "06_Discipleship/50_1_Corinthians": {
+     "digest": "bfa5b70497f8dec475eaa910289dac121ebffe84510f5bbb901316ad2693aab5",
+     "files": 16,
+     "names": "9d982a49cf7cf7beb66862b81dacde81d5f936644f35433ba513000126ed091f"
+    },
+    "06_Discipleship/51_2_Corinthians": {
+     "digest": "ac69801b51eddbb014220f00c122dd467c25ac512ff2d738b7ad0c6d0fffd3e7",
+     "files": 13,
+     "names": "c49c5f93d982306176319856ae0923ab5a16fe6472373095e3671e43efa4ecdb"
+    },
+    "06_Discipleship/52_Galatians": {
+     "digest": "d7b708584a6dca71ccfab174b1f8a1d772968db7a5ce9f36917038b4b3749dc1",
+     "files": 6,
+     "names": "8a321f95cabe5b308c8144817d017e92295a3957e0bd186df180ea62783b329c"
+    },
+    "06_Discipleship/53_Ephesians": {
+     "digest": "b5d010f55b5b3149e4a06c8a501fceae0000b3334dd1073d65e567e55f9d4120",
+     "files": 6,
+     "names": "2f6d62fe49ecd4c4b92bb763b9f1fb71155a935d5d33f01ce3a8269cbffde650"
+    },
+    "06_Discipleship/54_Philippians": {
+     "digest": "3bbcd0f6a7f29c7e2f1da949077d5abb5434a1daa45a5932ea01ae1eec761a3f",
+     "files": 4,
+     "names": "ebaca747b22024c59e811450524a9548aed8fe059e070886507b7a5ddbfef234"
+    },
+    "06_Discipleship/55_Colossians": {
+     "digest": "1cacbd9a3e7f92a44c9453aa53ed4635ff25365b642f5bd43a18f5e191ef2a98",
+     "files": 4,
+     "names": "10dfb28164151cc9e0e725ae13d10ecad9fc03430824864d38a8f86f81922e4f"
+    },
+    "06_Discipleship/56_1_Thessalonians": {
+     "digest": "c1c7ab7f26ea0c616fb10b8e312a84abe0014dad69d616815aab53cb610cff63",
+     "files": 5,
+     "names": "fad4a901a9c1b8b4be2a8c4eeafcbc5a25589bad4988d8f58c23a3343f8dbc13"
+    },
+    "06_Discipleship/57_2_Thessalonians": {
+     "digest": "7f9da814dae0898b36f8f8ef44b60c6e6bd7a758790e2ad4cf3cbc496034cf47",
+     "files": 3,
+     "names": "fb66fe962e4d95678b1a68377b9de668b9029ddffab2e5cacb7b55a552533578"
+    },
+    "06_Discipleship/58_1_Timothy": {
+     "digest": "67f2c3518f1e44ca32495781f1870dab02bd5d2202637a2cd9862a22cf003005",
+     "files": 6,
+     "names": "c53d25d0b47f89b6522b27edfca1f930843dca9a856a1452a94be7f0a282cc36"
+    },
+    "06_Discipleship/59_2_Timothy": {
+     "digest": "de7391f9fc525a806d22f3ac7446c6d8c11e35d1d047982d8c5f0f4f5139b527",
+     "files": 4,
+     "names": "ca9ac2c74d85a0cd6bcc38317f21f6343fd1361003bc87eedaa1d8e67901f5c6"
+    },
+    "06_Discipleship/60_Titus": {
+     "digest": "72c8f10332f21c9f892ddda7032943badc915968f35225517cd99765304caa08",
+     "files": 3,
+     "names": "e0c331a423deac13e6753cef05205948841bc70642f8660f53b1fcba00f53877"
+    },
+    "06_Discipleship/61_Philemon": {
+     "digest": "d021b01764530d9fd49d4549f51f1bb01dbae276bad35f7b3d355e48a1e9e17a",
+     "files": 1,
+     "names": "77c62a74ae9858d047ed3bbbaedddde5df51a255fe814fcc2b38b7f21c54769d"
+    },
+    "06_Discipleship/62_Hebrews": {
+     "digest": "afe892f58dc334b83db33de363b283490a331efcdd61b4c5dad0ff7708d4ada1",
+     "files": 13,
+     "names": "4a2ada81819f7f6130c494815b5a1cd282e8dce294f34380cff129acadd8e9ea"
+    },
+    "06_Discipleship/63_James": {
+     "digest": "5dcd0e95f715c0526ce3fabaae98ef2618d6ef529bae1b52c6ee87ebed7eba3e",
+     "files": 5,
+     "names": "548d98abb4a8265ab4cc5071ae63962a6bd010b02729546d5ae8a31570956faa"
+    },
+    "06_Discipleship/64_1_Peter": {
+     "digest": "c725aeca9c3aa9f696e63b2ccbbd0ebabe7befbace05e7cb93dc02511c6e3485",
+     "files": 5,
+     "names": "1dd404f0351b5f0f0a2013c405b56062c197a71d4283ae60546cce41542b8190"
+    },
+    "06_Discipleship/65_2_Peter": {
+     "digest": "9b02e17459131eb226f14bdeebd0b771a1e6d8fa3e06914ea3779e86782ce10d",
+     "files": 3,
+     "names": "56fa5b234c95963f710414fa34081c397e15ff6c0e63cc44107dde2530f65cd2"
+    },
+    "06_Discipleship/66_1_John": {
+     "digest": "81edb97b7b30a17a0772975f23aadff8249ac24d51f96212a146c335e441eb5c",
+     "files": 5,
+     "names": "7230376f489558a90c327aacfe818634be3fe41496247221798ecd69808df356"
+    },
+    "06_Discipleship/67_2_John": {
+     "digest": "bcad324735f8d48c2cd6874066436840e5f1e7a46a7dadb06eb6b11ca033effa",
+     "files": 1,
+     "names": "59d8ea16847dc9ed75b3925316450b6c5603bb400965b3b8f6c7a836f41d961b"
+    },
+    "06_Discipleship/68_3_John": {
+     "digest": "84539e106f977df249f546c0e63e014266f8be886833ea1e6f6c578379a0ac97",
+     "files": 1,
+     "names": "778aaa963789e48659a8df0f9d5a16ef4368b87502f5fb2675f809fe7e996ca4"
+    },
+    "06_Discipleship/69_Jude": {
+     "digest": "62f58551359a1ec60e9c1fc56b06430e2afb287e9faabd6cebd656fbac7484e5",
+     "files": 1,
+     "names": "55d3c5f48fbd93bf5dbc62a6b677556a902d50cb077a0448fb409c991005bbfa"
+    },
+    "07_Glory/70_Revelation": {
+     "digest": "582d468af7161c33af207f00d007975313fe1a86dad7a1543acb1948d00ececa",
+     "files": 22,
+     "names": "724db9df934347509dc5e2293b9b332ddea10bcca76d6311b0938004d0d32cd7"
+    }
+   },
+   "names": "1c9770633445dec9a77331017651cb883563589dc5cb02900e1365ae949707cf",
+   "present": true
+  },
+  "hebrew": {
+   "digest": "12dc4be244983351c06563cf277635571f8acca5601c426be3b30bb9bcf0f86e",
+   "dir": "Saints-Hebrew-Critical-Text",
+   "files": 929,
+   "groups": {
+    "01_Law/01_Genesis": {
+     "digest": "0bfc703cd45cdc17db991e57f6af210bc33d86cbf37ba252d25cd6b557f486e6",
+     "files": 50,
+     "names": "2fed790c73aaaef9b5b293bb2a05d395058e39cf0179c6f379706ccc9ef55678"
+    },
+    "01_Law/02_Exodus": {
+     "digest": "10e0f1e01c1d96a772cfa976552e003d1fde464ebf79704533aaa168bc98256e",
+     "files": 40,
+     "names": "914fdc1de0b13400a1d93dbfb13eecdc8b8d4e5287603d6c15e33ffe0a4e4024"
+    },
+    "01_Law/03_Leviticus": {
+     "digest": "ea7037af737c227eb6a38ec337f2254bcaf978a54528b07231e7a1f1592cd161",
+     "files": 27,
+     "names": "014235d841a87eb256c9360c68236f121e4172530b0a74d2ca0c01a36e02b5b6"
+    },
+    "01_Law/04_Numbers": {
+     "digest": "b984b3d0217ae3c6fb240a8c45a66d2b87e41470c40eaddd1f054e14dd0e5847",
+     "files": 36,
+     "names": "7575c3c2a40146118e80636682674190cebb8053fc961471f32bcd27c8d1957e"
+    },
+    "01_Law/05_Deuteronomy": {
+     "digest": "f36f8aaa22ce7755064c7ab0b9e6603799f53edc5c56b4116d0cf22e50e53592",
+     "files": 34,
+     "names": "0506103c81f9310feb17f0e9c7a961bb68a8632f5a401e3bd73e4cb613a4503b"
+    },
+    "02_Judgement/06_Joshua": {
+     "digest": "8afb48991b189ee095fe5a9ae9aef7ab3589e1988952e6676266b92e1e338940",
+     "files": 24,
+     "names": "25de8c07241b51012b07befb8898d30ce0059324f078a694afd54b158130c560"
+    },
+    "02_Judgement/07_Judges": {
+     "digest": "f555b10f35958e3bbf1bc1320949b8e5d0e09b99e385af1495ad617fee03e9cb",
+     "files": 21,
+     "names": "d397219e498b270b1814275f4cb00261237b0164f1f8f94b79d77debe0564ed3"
+    },
+    "02_Judgement/08_Ruth": {
+     "digest": "e9aa4f8b31140b97c6dd12b5fabaf1ce0e5121d3f2ffb1650a4c925c199d5c5d",
+     "files": 4,
+     "names": "0d34f8861dde32e73ccaf39704a363e397ea8bc6f8cc4277eaa9a86ccb79e224"
+    },
+    "02_Judgement/09_1_Samuel": {
+     "digest": "315303f0c8c18153073b28a5ebc5351e60acf8fe8591a0502adb3c0274a5c852",
+     "files": 31,
+     "names": "3a08dc2cdef78c6e3dfbd738c11af1dc0c0d56b4fa628a282323f98ea8aff759"
+    },
+    "02_Judgement/10_2_Samuel": {
+     "digest": "d8478d0d103dedcf6aeff69d61813b6c2af9032be9d7ad8f79685a4db58dc49f",
+     "files": 24,
+     "names": "08a289a893e106f069b59b75fdafb021dc3f44e33f85f243c17ac02aed525c0e"
+    },
+    "02_Judgement/11_1_Kings": {
+     "digest": "a27ed47d8ea41401d67ef216aecc13a21ad7b8344d340f3c783a6dbbd5cc72b2",
+     "files": 22,
+     "names": "6a3e2a6cd1cd364c811e22cd87f6310538e645fc2ddcc5d357fadffde008bf7c"
+    },
+    "02_Judgement/12_2_Kings": {
+     "digest": "ba36ada60d77fdebb795dd4f26ea550d3e57287be5be2dc15ebbd60bee44e3b3",
+     "files": 25,
+     "names": "39a1647aeb3f33fb2fbd819d735de51e9ec120712e06088d5c5187c900e0dea9"
+    },
+    "02_Judgement/13_1_Chronicles": {
+     "digest": "612526f242f3e996ddc753ad28f6187e48d7a1f65f708224755b740d69758d56",
+     "files": 29,
+     "names": "07e6533788d581a774b98af00999d1c6045907934dbc4207349df53f7e8f2770"
+    },
+    "02_Judgement/14_2_Chronicles": {
+     "digest": "d2a22679ced452f36ae332d93eb1c76e1882eac05f76d8af5d5b382fb3992913",
+     "files": 36,
+     "names": "f661a85f13ac7f2f9feccce4110de28ab9e81626e3d92f7ac7c4b6787bbd0761"
+    },
+    "02_Judgement/15_Ezra": {
+     "digest": "31705b62d2e0f54fb39e26fb4cde77515a5b64c6fff718a956d0eb7b0d2dddd1",
+     "files": 10,
+     "names": "2edc4b555be7d9d05a5818a9925c728cf5141fb625b2972d9ca5168ec5e038f7"
+    },
+    "02_Judgement/16_Nehemiah": {
+     "digest": "c81bf01298937b74110bf261b3008fd46df64a314bb416159050839dabec9b00",
+     "files": 13,
+     "names": "842fb3a868a6625736e0efc1dc647f52794b2ab3e36776a196397e15a1248437"
+    },
+    "02_Judgement/17_Esther": {
+     "digest": "fd493a63c636429b6f0a153ab932c25c0fdc7dbbfd744502311449a7df7daea9",
+     "files": 10,
+     "names": "7a666c4dfe6aac8f61d4ba5850a4b1c44ccc7c285b66cf2794d6ce227238b86d"
+    },
+    "02_Judgement/20_Job": {
+     "digest": "bb0629df5799764f2281fb682afcb2a1ddd3fe7ad2290e33e96717c76d388544",
+     "files": 42,
+     "names": "f3ca1e5024e7fcb39cdda37155422521aae553ee2ae6636b45c71c4e13f343fb"
+    },
+    "03_Wisdom/21_Psalms": {
+     "digest": "33af8974ef44e6e851cb072969a74d741828bb8bd53fd8c7b2ffb621ead24f28",
+     "files": 150,
+     "names": "3423bcb0c8a6fd7ed8ac9a9e2c785724d9b2ec028c6c24bf4ca4468dc9942ff4"
+    },
+    "03_Wisdom/22_Proverbs": {
+     "digest": "3aeb2812eedcdf67560e2e13bcbb4e77a0544c54cd1cf8cdc69ca9ed4c5297b6",
+     "files": 31,
+     "names": "a19279239eae26ad6025780320466fac044fa23e24048124d73a28b6d8103e87"
+    },
+    "03_Wisdom/23_Ecclesiastes": {
+     "digest": "022c225924a26bdf675f910fc5a7c925f1a82c971747bd086a636bed5775a648",
+     "files": 12,
+     "names": "67a249ef941f0d3750f021d34f0237732ea77df2747f4eb720af67d936006e29"
+    },
+    "03_Wisdom/24_Song_of_Songs": {
+     "digest": "a3d853f4059e92203163b43c22d55a50169f21d1e758b0c086c92a8d1f636ab0",
+     "files": 8,
+     "names": "7fd34a32ca806bc528f55549387cd53e277bf9fcbe2f4b6aa5829f347db5d14b"
+    },
+    "03_Wisdom/25_Lamentations": {
+     "digest": "f94b48c9ed6784f21a93a0a835dce0dc3c30b9600e654d38c4b3a9831b2fc1aa",
+     "files": 5,
+     "names": "3af0338f078489d3b0bbed3f36c0d1cd7823c60657267f0c072d559d35402538"
+    },
+    "04_Providence/28_Isaiah": {
+     "digest": "80554cd59da824898237abe7d0b7850d14cb7374e8086d297d8af1fe700f9eaf",
+     "files": 66,
+     "names": "505f2ff82c494d780350aaa345bda7574312cfbda9374a6bff1b6671f728c743"
+    },
+    "04_Providence/29_Jeremiah": {
+     "digest": "f3583230070c4c49f6bb4e6d5a8a4bbc6e3fcf5f5736656a95e70243e38fe2b3",
+     "files": 52,
+     "names": "2530a79f0ab9c5484e71bb1748899ddc18ca7c12000d08271f9162d90b612bef"
+    },
+    "04_Providence/30_Ezekiel": {
+     "digest": "f4b0ce9757cee4813c0453354f971c5b853c4df2cbea6012a4ab19999e738ae1",
+     "files": 48,
+     "names": "656f285d373a5700929156ba08a697277f290ac1180f322d3c90b2b90752b4dc"
+    },
+    "04_Providence/31_Daniel": {
+     "digest": "396a688e8fc1b15201829260655a53a8e05eca5059969917134f1abc730c6273",
+     "files": 12,
+     "names": "bc14a553a3165d603691256a107619277c89bec14babdd56bebf7bb2df83ef37"
+    },
+    "04_Providence/32_Hosea": {
+     "digest": "62e0a9757f3c4ee4be8e0e18c3a602b4b4bd76806066cc61085bb44d01b6b426",
+     "files": 14,
+     "names": "7c047bfe09f7a96b3494252df19b7b138a96e4c70539f8e31804a2f416839f9f"
+    },
+    "04_Providence/33_Joel": {
+     "digest": "59a20bab68b4595f1d14c3b52c4e5c13b10d0fcd0607f5b0a700bbdfc6d78c39",
+     "files": 4,
+     "names": "ca0a45da436f0d32f61d107c770d097d254f213fb016e03bd9dea593a6f986f7"
+    },
+    "04_Providence/34_Amos": {
+     "digest": "c459341b84f051d680cdfd925543b105cbf37ee3fd99b02d05c1f3800f54f664",
+     "files": 9,
+     "names": "78b886c990b31496e954aeea30e6f4991a5bc16f9d073938fb3f86ab32ea2647"
+    },
+    "04_Providence/35_Obadiah": {
+     "digest": "45ff3e11a587f9602d4644d972a641c59ef16fcfd1fb5cc29e43643f6e49a791",
+     "files": 1,
+     "names": "71a83df622f4ee098213883fbf66de884cf82563525951ab80f39fe17f30414d"
+    },
+    "04_Providence/36_Jonah": {
+     "digest": "ced415523ab4d89012455b61b88e32c173c6a8a4740d068f3a71e0c8172b2abd",
+     "files": 4,
+     "names": "fb5e54e3996f14f771538ab42e720e88df3ccf40a09858f2d1461b07c04f6091"
+    },
+    "04_Providence/37_Micah": {
+     "digest": "3632bee8e3d0dbd30e8f300f9a062b18447fe74cc9d08fff4aba4b328f1518e6",
+     "files": 7,
+     "names": "c9b577bb31b4a63f15b2e909d90762b83e8d28717fcdcd45587b91a75b850ebd"
+    },
+    "04_Providence/38_Nahum": {
+     "digest": "34277f4f8e87f7ffcd1e1b20be81acaf9153b3510c599906ba9285db8dbb6b09",
+     "files": 3,
+     "names": "7e860dc5e64ac25dbe8c67fdc79981f25a842e5f2379b439357c10ed4dbdbeb0"
+    },
+    "04_Providence/39_Habakkuk": {
+     "digest": "21de2494d7024ddbb0a8a0b4547a1ce12f8236731ded6a5bd2eb9f5cbd88bf8f",
+     "files": 3,
+     "names": "2d046f5733297a76dba5a483e617bbe6c1f82c24ea58d5aa13d9791723b3a0ef"
+    },
+    "04_Providence/40_Zephaniah": {
+     "digest": "fbe0069073db9a078b86189a9dc0a128228a77ca93693f7fcd0e00f320e31b43",
+     "files": 3,
+     "names": "c936e7a1eb9f12e6f82b497e60388514209c4a21edcca254a234983a555d33d5"
+    },
+    "04_Providence/41_Haggai": {
+     "digest": "f9067b2a1324fff4bf43e5fdf0da4184d25cd7187fa2183c47c07deb306d5227",
+     "files": 2,
+     "names": "40ad7b7762f627e0a97807d4061e30aefce587532bcde5815ef45c25e8905b01"
+    },
+    "04_Providence/42_Zechariah": {
+     "digest": "ab8d378edf1ddfe7c36ccaaa33696c9ec4c9c76130ee2e84fbf0232f00e6f89c",
+     "files": 14,
+     "names": "8b2079df04fdcefdce9f2158cec696245060372a598809f62dc131eb3524c844"
+    },
+    "04_Providence/43_Malachi": {
+     "digest": "c5d6b65bba5006f7224a6722e7475c551ded53be4e12fef181a992936baa5969",
+     "files": 3,
+     "names": "f1daa5a23b1bf05d68f658ee949ec963dc8542ea2d2eac3b07d7cefe8201f6f9"
+    }
+   },
+   "names": "1e94540fdf598a7358102a39480e621c0a3cfd5e936266b9bcf3431dd1bf85ba",
+   "present": true
+  },
+  "latin": {
+   "digest": "277f5c8204eed3c171694359190472926f9a0f8e12dd543ac05f5336ca3aa6c1",
+   "dir": "Saints-Latin-Critical-Text",
+   "files": 1298,
+   "groups": {
+    "01_Law/01_Genesis": {
+     "digest": "f9b7fe4eb3f3928e82154194bf93ac4378c1b7dcce8fecf75b0c434d1b36a8b2",
+     "files": 50,
+     "names": "44d09ead2c2e7b618ee04a009ff3b0ed009ca5880927f8d486a606c186c35e66"
+    },
+    "01_Law/02_Exodus": {
+     "digest": "1379f2158e4162b4fe748b406523e92e4162f78cacef3446edac3e28ef70271c",
+     "files": 40,
+     "names": "8a0694f967a050e85d6345b532c7368f4f9fb38dd28664bcc1f6f57ea0371445"
+    },
+    "01_Law/03_Leviticus": {
+     "digest": "020d951e2c6d484882fc8eed3370689cc3adaa025627da73674b305fdc2bdb1e",
+     "files": 27,
+     "names": "bd3ff12bfca32be7357617d0cb9b5ca4db8e875a9ef62863fade7129423448d3"
+    },
+    "01_Law/04_Numbers": {
+     "digest": "22c2b95063fd4e7e3616c506a836746f6c94c3a3e57425541579c5ee165f4a09",
+     "files": 36,
+     "names": "282efecd7721ae6e1b1d61e738224f5d32aae83ddf74af3268d5f0a0b5c010e7"
+    },
+    "01_Law/05_Deuteronomy": {
+     "digest": "84c00a7c05b90dd097d08838d304f3dd9d2d1cbb7fef15d7cf54340f3c2ed2f0",
+     "files": 34,
+     "names": "4c794d6b6f1aa6e50e423a40a268abfc19ea2b7ab1f5bbc83deb177389d1c91b"
+    },
+    "02_Judgement/06_Joshua": {
+     "digest": "aa68339cfb31eaad8345543383a1d332882ada00799e310e0ae97d46c8c6362e",
+     "files": 24,
+     "names": "9bbf0d53227d024cbc3255f44c8ae3f6c0fb9b738f3134ac47762aa800ce241f"
+    },
+    "02_Judgement/07_Judges": {
+     "digest": "53f85f41eb6b9143c83a9446baa35e9e95181e6bd2cbdb57111704274b628ee4",
+     "files": 21,
+     "names": "70e89ab0dddbdcf4fcca895cc358419e9bf74474166184a5d13cfdb510bc1d26"
+    },
+    "02_Judgement/08_Ruth": {
+     "digest": "447128fa04e7b2c82f697806d85e292ae21271a92fdc8a5cdeabe49bba0fb283",
+     "files": 4,
+     "names": "9c11573ef41a2b6c4f6e5f084276764f8af50accf502dfcae96649c084037b0e"
+    },
+    "02_Judgement/09_1_Samuel": {
+     "digest": "5ac40cb4d16f6c4326215a565704c3433b2d31e2cdf11d2f8e120ff36d60bc8f",
+     "files": 31,
+     "names": "07812371bf98c95ea439ecc0ca64bf0883d00284964f901d27db31126bce753a"
+    },
+    "02_Judgement/10_2_Samuel": {
+     "digest": "4f3841275c192da4c3f921526dd0c7c78db294d7f515447629db205b1d0e4c4c",
+     "files": 24,
+     "names": "5acb4706f35807f4b67bafefa9627467312cb0b2c7e4ae04cb23e1191d3c6768"
+    },
+    "02_Judgement/11_1_Kings": {
+     "digest": "6875c68ac513d957791facbd0e7af72d2b7ad6be423b6054d47b08b27fa536f5",
+     "files": 22,
+     "names": "ee391ac0335847900701bb096adbb27bac27da415dfd7cf8667d05471439ff48"
+    },
+    "02_Judgement/12_2_Kings": {
+     "digest": "72b5176c0c7211d6b950b77cf765e17b69ba0627a7522cda6df44ebca74c9128",
+     "files": 25,
+     "names": "6984db9f924b9a2fc1ff31329d4e41f3a98b2dc277f31149e64a6c4d8643105b"
+    },
+    "02_Judgement/13_1_Chronicles": {
+     "digest": "d9f2df83b76df9759c856513e3d1236649a3095d09df26c6aaee1722859c813c",
+     "files": 29,
+     "names": "ca0e5dc2c15c60041dc36062b8f8da4e86736b3cc32f22eb4857a4b672b97943"
+    },
+    "02_Judgement/14_2_Chronicles": {
+     "digest": "de28cf56705ff7f595621e47567c5bebb41139f3dfc5c3f4601ba83949db35b7",
+     "files": 36,
+     "names": "5011ba61ba7661ef61718ed1df5277dc0d7e3de2a11c1d75ac889abbaa6598d4"
+    },
+    "02_Judgement/15_Ezra": {
+     "digest": "845c8c0c2197ac40479291b428c9f6d34000f679032044acd0c31d36eab3d7e6",
+     "files": 10,
+     "names": "e82616c2a3e3a4908bb20111fe22517e9d5fa372ebb10dd857b674c2fc79fba5"
+    },
+    "02_Judgement/16_Nehemiah": {
+     "digest": "9ad035fcfc1e840363587f5630a9d29780c4c55ab7d9a51f493f76791a9ecea0",
+     "files": 13,
+     "names": "d4fe92626631ce5dd4e06991110e5ea01e27e0bb9c411c7a6194dc70936b4d65"
+    },
+    "02_Judgement/17_Esther": {
+     "digest": "ff0cece20b46a53c3c0e0f712118635d4f2ed0435cda48fddd48e2043115f240",
+     "files": 16,
+     "names": "f26a2d128cb0983254a2606fb63fe44afd1f6857c8c180aa745fcca1c93e360f"
+    },
+    "02_Judgement/18_1_Maccabees": {
+     "digest": "d1367960a3a7a691694d7553274083d8ab83833db7c422c51c586cc7d3bdebf3",
+     "files": 16,
+     "names": "7d3361afc1832f618105de5473d1a858ac48127f522cf43e858c5c40ad6a6ce1"
+    },
+    "02_Judgement/19_2_Maccabees": {
+     "digest": "ceb3ae6093e9120acc5219defb013d9b3d235f7080e2492255a29ef29a16c769",
+     "files": 15,
+     "names": "cc3a78a0648d6716d99d6e3979ce9bbf234a6269d5999178d826fbf8f4c76e76"
+    },
+    "02_Judgement/20_Job": {
+     "digest": "a570fbb9d2fca071dbf0406405b28b9e112f9fc98857153bd9282ee97c2163a9",
+     "files": 42,
+     "names": "902f5966663aab6e08dd8d9ab14667da9ec11a970c9593c7274c6ecf244d3551"
+    },
+    "03_Wisdom/21_Psalms": {
+     "digest": "636e6f10e81cdf49b16de4bec3713cb1e0fd9c4bf0ba25f1ae3604fa6ad79469",
+     "files": 150,
+     "names": "fa73b648469b8d069dc512963813f37f4ccdce0749e68e8019d41762b4e10d70"
+    },
+    "03_Wisdom/22_Proverbs": {
+     "digest": "4f0ac74b0cc7e26be1e1af69b3039aab34966d6c0744d1cf73d39a286d06a0ff",
+     "files": 31,
+     "names": "aca6f7f3a60ac428061acf63e876266eb1882d7c7e98cde87d3148e72ec0d812"
+    },
+    "03_Wisdom/23_Ecclesiastes": {
+     "digest": "5dd58b9b463ab43da845d8ba6184d864ffae78bb90ebbe7e7e87261c20ca2446",
+     "files": 12,
+     "names": "69626690e4947729a58fcd089aecf479d3a0735a0ef0ea98a3db7f8753e290e9"
+    },
+    "03_Wisdom/24_Song_of_Songs": {
+     "digest": "c274967a4a2e0e4245727775092f2a0ae3baa2611dcd2017d7978a382d711121",
+     "files": 8,
+     "names": "b8439446fc901f9d499b29b4d8a26c3385069457237ca1ee83fa7054356dfd94"
+    },
+    "03_Wisdom/25_Lamentations": {
+     "digest": "0d5d5167afdd1cf84bc956fd5ada2fa2d6c58abd688924e0107c296bd17a545a",
+     "files": 5,
+     "names": "fb7795a8ab701367e49d127952adda5fe4a5cc12e86e37dccab5161857b1ad86"
+    },
+    "03_Wisdom/26_Wisdom_of_Solomon": {
+     "digest": "82b9ce50e4c3c44c64e44a5df0bf1fa018a2ea9c381b6739a751cedf23d6e83a",
+     "files": 19,
+     "names": "409e30b59055c533daa1c16a507a55be5d141c509aa1f0c608056e38f55892d6"
+    },
+    "03_Wisdom/27_Sirach": {
+     "digest": "08749df2873e6762cf62fa899189e63f48813ddc1ff7ac1690e9196abdde082d",
+     "files": 51,
+     "names": "a77c37c4e80e3b0bc3dd1f372b4137619bb06f1b93f5dc366122dae4317cf3a1"
+    },
+    "04_Providence/28_Isaiah": {
+     "digest": "bef59e999d99c7eb821bdf75e8064dafc1c6713c92bf89ec5ed1e978fed59cbf",
+     "files": 66,
+     "names": "2eeb4732ff44f804b25da09783ffa286d87cc2afbff0005fc1fc8d125c823de6"
+    },
+    "04_Providence/29_Jeremiah": {
+     "digest": "b00ab71e90d719c6ce6e14843fa2ce6333d9d872e3dd6917ab8c5b7639f93277",
+     "files": 52,
+     "names": "400ffbcd7bc0788fb713ad4930ca190f07b08228d04465515c936b245026a755"
+    },
+    "04_Providence/30_Ezekiel": {
+     "digest": "fdbafd50d502f02974774e0206a878106c2f1d3a88bfcf7151821d7c4b6bca7b",
+     "files": 48,
+     "names": "62856ca50b2056c92e746442b9bea6d173e239679516f9b0fd8e13ad838b5483"
+    },
+    "04_Providence/31_Daniel": {
+     "digest": "e77e677d56c687efea5ea44c1a498524f1ff2e06ade310c85b5fcc2c94367802",
+     "files": 14,
+     "names": "b864f2e16ea09f545d1a1eda36f2f6e0bc846fb93cc0050fb87890e64ee2b30d"
+    },
+    "04_Providence/32_Hosea": {
+     "digest": "bbb6074927cb9a8e8bc12e1726912744b544dd7a3607bcf0a41b725ec9873335",
+     "files": 14,
+     "names": "8ee70c5ac627d8e310f3d8e846228509c84b26a27e66e0cad807ce560b212f2a"
+    },
+    "04_Providence/33_Joel": {
+     "digest": "c7e40f3a7ea9051f95c88af4249fd04202d2c6926192f7423e1e6b689be8ff53",
+     "files": 3,
+     "names": "910f53e1abdc0f4433039bc9d4bd7da5d94d27b0aa9fe3e2e6d95b5564d3a795"
+    },
+    "04_Providence/34_Amos": {
+     "digest": "663c4463dc5a54cdbc740189ecf891cbae35d9f9076e00d09c5555373b619f3b",
+     "files": 9,
+     "names": "1bbb0a2fc12a89cde704563a7e34e582e5ecacdd7a9c1df9f139567953ba3563"
+    },
+    "04_Providence/35_Obadiah": {
+     "digest": "8c2bcecab4ac553a91d4ce2a55be7a686cfc2b98aaf7d92456410083d0c2b0ec",
+     "files": 1,
+     "names": "18f07ad632dccc29e9110d7d593a51410635ec126857814ad52c3a0d72789b91"
+    },
+    "04_Providence/36_Jonah": {
+     "digest": "111d01c6139efbb29776ac60c00a8a975ebf69c7dcf5005733deea37835e76ad",
+     "files": 4,
+     "names": "39a6e34263399fcbfef71407581c0280cf9a66ecba6f00051729871be4013e4a"
+    },
+    "04_Providence/37_Micah": {
+     "digest": "22a38a0f08b994fdc436257112ca02303da630a3198313d28df25eef8b251907",
+     "files": 7,
+     "names": "640bdd93a5c0925a500aae0149b4daf7ccd1e6ebebe4b79f100636652bba78fc"
+    },
+    "04_Providence/38_Nahum": {
+     "digest": "7ee6fbcf31a67434bebeecc847ac46df7f38809e4317082f1c40a4d65ed11d96",
+     "files": 3,
+     "names": "9b9843d65f3e15d850f807333565f18b270f20be8ebfb3204e2b5bd3c95adaf8"
+    },
+    "04_Providence/39_Habakkuk": {
+     "digest": "ccc73e0739c1cd61cdbf92d1e24bcbac48b2a5f6baa797db6eb62eb21c063e23",
+     "files": 3,
+     "names": "b87303d95f48fc19a373617d0e1a28de9431ec3a2ed8ac6d6ccbbc78e8748bdf"
+    },
+    "04_Providence/40_Zephaniah": {
+     "digest": "9d23c7b24b3ef9f8821275e5582c636d73f8d7d1c58803089effd19b81dab684",
+     "files": 3,
+     "names": "d6737ac03d696d1cfe903403a2a9a0a6afa655f371f8a887299b478c1a0243b4"
+    },
+    "04_Providence/41_Haggai": {
+     "digest": "8e76b7e5178fa4caa87d8d15c96958e7e0731e2e51a16cb198847be769753826",
+     "files": 2,
+     "names": "dd788f4be7e5478a7f76676d7fac47ff81ad0f3bf96c52d9190f2926234d6a05"
+    },
+    "04_Providence/42_Zechariah": {
+     "digest": "d5517ef738bb85fd0d8d97dad2b1efe7d35c93d38b19be2b0498c64b939c3165",
+     "files": 14,
+     "names": "25490cea6c697474e899025169a65b2b8e1988ee87a227c1af554aa6ab40346e"
+    },
+    "04_Providence/43_Malachi": {
+     "digest": "bbe9e98412d3350e6aa1e92fcab36670cc1385613e0505b1e2737f59b54256fc",
+     "files": 4,
+     "names": "94da91540a6959fd3590bb678e68f40f2020fa419294f8f4df9d4d070b4e7210"
+    },
+    "05_Salvation/44_Matthew": {
+     "digest": "b0c5ebf1d64c6750a7ef1479ab45dfb4236eecc6d219f0cbdcd201d6a361e55a",
+     "files": 28,
+     "names": "81e2a13f6f77269477c805a6627bad2b943ac58da67e6133433385697398fdd2"
+    },
+    "05_Salvation/45_Mark": {
+     "digest": "4a22b03f7bd909076531e4f99a17338d6dcfa4c3051b892e42c53085364d0009",
+     "files": 16,
+     "names": "9cfc721797bbdddd7397c5f5453333885a62118af4d06bb982a59f34684f417f"
+    },
+    "05_Salvation/46_Luke": {
+     "digest": "05225fad78f920cb4c1adc8fca4ae6b38a988c6c946925979830e4501b460287",
+     "files": 24,
+     "names": "61a7d10ba6a7100a2edeedf805f9fa6bf0b6bfb4c11d189e94b13740466f4799"
+    },
+    "05_Salvation/47_John": {
+     "digest": "c4b124b35987b50b7651775c152cc07c9cdc4be21dbcc17c8d7eb7c923a538cb",
+     "files": 21,
+     "names": "3ab4acc95a4e1eeac8334615a48b27285be080326874fd90576f9fe917be323d"
+    },
+    "06_Discipleship/48_Acts": {
+     "digest": "2bf85dc42c440513851f8803de22b524149a0125eea5f130a6cca800b53bf27f",
+     "files": 28,
+     "names": "2d7cb6b894b048b6566401eb263ffb1faf096f7dc8a6207e20a26a987b35aea2"
+    },
+    "06_Discipleship/49_Romans": {
+     "digest": "efa1dec7535196bb68d2da5f3ec9548db9992bf1252edbdcd4b21a64439e892e",
+     "files": 16,
+     "names": "2de2d80dd87079df5db49bc91cab726f75bde6a412e5f8cb4d8e6ca48a58cc66"
+    },
+    "06_Discipleship/50_1_Corinthians": {
+     "digest": "86fa31c28bf97e8f235e829208403ebdf81e223ba77777d768fc792ccabc5a98",
+     "files": 16,
+     "names": "b1fc061677c1fcc79221868ec97a55b201447a0a5601e39ec822532b0e448a67"
+    },
+    "06_Discipleship/51_2_Corinthians": {
+     "digest": "5ad892f337efc0965de83285156d8c05053f1f42409dba34678b6980f5bd99f1",
+     "files": 13,
+     "names": "825a545c64f52eca081765dcf8f793f5f988b43844558d127ea5d7266d3e7422"
+    },
+    "06_Discipleship/52_Galatians": {
+     "digest": "a325625770f2bbb9008c8772daf94e66f77cb6611a228077a7381fb25097fac6",
+     "files": 6,
+     "names": "6fd6b945ea34223f8521d932b6f57e630e260f5b7165c4382874f648c5b6e810"
+    },
+    "06_Discipleship/53_Ephesians": {
+     "digest": "71ea9fbe6f6736b2db492eaa4c495732ffe1aef44d1624c0b56a9d8b336a0ffb",
+     "files": 6,
+     "names": "47965b00b07591f037e2e5f76c494e5e16a6997826d879d70c866d0dabeae6da"
+    },
+    "06_Discipleship/54_Philippians": {
+     "digest": "a5bcb128b3fcc8025e934fac27e9b3fb7c9a1f30501058bdc0e509eaf23ad048",
+     "files": 4,
+     "names": "0c6dcc37fdf7396d242556b686eed003a6a72929276b80ba37af1fd3d64409d5"
+    },
+    "06_Discipleship/55_Colossians": {
+     "digest": "7a3c6d840dd5a83daa3206724ccbeb5a53886e32db5b38408a3312a8fce9d2e6",
+     "files": 4,
+     "names": "c26580074210449ccf0a7a3f17e8962df3b763e2bfdeaae33c5fa0de36af1d1c"
+    },
+    "06_Discipleship/56_1_Thessalonians": {
+     "digest": "aa4d0382cfd7433483cb056bb0cfce2a59bc60cb534b760761cc9adae46d3ca7",
+     "files": 5,
+     "names": "dba5bcf1c04828d0186b50cbc51d7a5e5d35571cb5073ab7c0caa91b87981988"
+    },
+    "06_Discipleship/57_2_Thessalonians": {
+     "digest": "f6686a6fa50e33c9308e0cf514dba3e223361444d4722c9f4a308a1af3a593b5",
+     "files": 3,
+     "names": "60b5e51873b718df3e6a398ac99b1431f3654158cd7ecb09a23a78ba2b173bf9"
+    },
+    "06_Discipleship/58_1_Timothy": {
+     "digest": "c10dfa111c692a943455794aa27a047b930008754a574cda75337bf0d8e83a7a",
+     "files": 6,
+     "names": "1481a1660dc37c555e7b618664e7816f6e5846f63d0bb0ea4a9ab06ee3a2220d"
+    },
+    "06_Discipleship/59_2_Timothy": {
+     "digest": "3d7c3f4d33db5c7ef6631138858c94cae09ca1ec90c48dba827af8183252ee92",
+     "files": 4,
+     "names": "c65c1da17de71b0689684d60dc75fddbfb71d6cd5c77309fc7fd9f89cf98afee"
+    },
+    "06_Discipleship/60_Titus": {
+     "digest": "91cad62e28263b06ece4b9c0bc5dff7da22aa18a81a6a39b7e5136a1a7646320",
+     "files": 3,
+     "names": "ff8eff612e8d12caaf98bc089cbbcff2711fc58fe1852c403fc1adc2141c0e69"
+    },
+    "06_Discipleship/61_Philemon": {
+     "digest": "d8607f429b728446cc5fb1294c72d53d4ff22636a6c1906533e3dd8063326e16",
+     "files": 1,
+     "names": "1cab7594c41e7007f932bf12f50d4f32fb1d46f19484d310d310104919f9f169"
+    },
+    "06_Discipleship/62_Hebrews": {
+     "digest": "7548bbc3d6c3c99c2fe38ddcf1197ad8fbcd98b54556cb17579bb3aace73e0bf",
+     "files": 13,
+     "names": "fe6808305b2881b86844e0faef41d1aa8b5ac0f29ac61ae0fda9032929013936"
+    },
+    "06_Discipleship/63_James": {
+     "digest": "9a0ffe052bc7ee713f1d21bfa7156f1bfd8544d5f48dab8bf5db657caa648aa8",
+     "files": 5,
+     "names": "694769925a829e50fece6e670eb55c102475841156e33601ab78199b9e857318"
+    },
+    "06_Discipleship/64_1_Peter": {
+     "digest": "c668ad9ffc45f6c8a08f6735def026f45f405509f5e5819d62ce74cf0039f74e",
+     "files": 5,
+     "names": "8846b9b4ec3ca327d9d4dfedd932e11c267cc5f128b4647843b4bf7ba4406913"
+    },
+    "06_Discipleship/65_2_Peter": {
+     "digest": "7d0770f826d2a237d116b3bf2221fe1f45b1c540f23a49549f65a928717d4f58",
+     "files": 3,
+     "names": "8c9fd87ef8828e7cf7f13be8476760d73f8da246555d6b1a964e4de53b2158b4"
+    },
+    "06_Discipleship/66_1_John": {
+     "digest": "403f3550d63277a29c6097a01fe8e3f8676e83819255a422be04407a16d2b455",
+     "files": 5,
+     "names": "805dd9795fda327d7c80034248221e06d4e901333a69da31bffc067ef8c48e5e"
+    },
+    "06_Discipleship/67_2_John": {
+     "digest": "44dcea3c7052e6e863082e9894476e94afe410b57a02d77e35a76cc2cf48d366",
+     "files": 1,
+     "names": "b4d6e8bc2f7656afc7afb38c811afe023d4282b3aef3d3dba21e95bda9b3df02"
+    },
+    "06_Discipleship/68_3_John": {
+     "digest": "3f19ddc4ae836a67400efbcc4a987cb0014f1372c16d10a24acf366f50d0fadc",
+     "files": 1,
+     "names": "39b1003fe8848a78b412a41a73e20b23ab1dcb003fb302083c81add470cfb8bc"
+    },
+    "06_Discipleship/69_Jude": {
+     "digest": "ff1e0cf05005a39818779ea304ced33ae21b2ff352258b424285c2ff4880f26f",
+     "files": 1,
+     "names": "c488d8f76a7b4ac3b40dd9b0bc32e1dc5b136155025b92948041eff8505d328a"
+    },
+    "07_Glory/70_Revelation": {
+     "digest": "bc076f0f6d3beef0027c0f6e1f23962a87bdd898ca24248c2c322c4276425bda",
+     "files": 22,
+     "names": "8a05536622d4c48616fd13e7c1fa451289287efcd13693be495fb574d9001a10"
+    }
+   },
+   "names": "1fd5b647180e97d0385d8819df268055d310ddfb6b770935e09736b9ab29df8d",
+   "present": true
+  }
+ },
+ "measured": {
+  "by": "Claude agent (final-foundation) with studio.trilingual.snapshot.compute_public_snapshot",
+  "checkout": "branch claude/great-maxwell-kzbpt9 at 002fdb9 (Linux, Python 3.13); its Saints-Greek-Critical-Text, Saints-Hebrew-Critical-Text, Saints-Latin-Critical-Text and Saints-Concordance-Pack trees are those of 8cba0d5: 'git diff --quiet 8cba0d5 -- <those four folders>' exited 0 and 'git status --porcelain' listed no file under them",
+  "on": "2026-12-05",
+  "verify": "python -m studio.trilingual.snapshot --check (exit 0 = match, details on stdout). To regenerate on a clean checkout of the pinned commit: python -m studio.trilingual.snapshot --repo-commit <full sha> > this file, then restore the 'description' and 'measured' fields"
+ },
+ "method": {
+  "code": "studio/trilingual/snapshot.py (exports_fingerprint, pack_fingerprint)",
+  "digest": "sha256 of the UTF-8 lines '<relative path> TAB <file digest> LF' sorted by relative path",
+  "exports_files": "every *.json file below <exports root>/Saints-<Lang>-Critical-Text (recursive); .md, .tsv and README.md excluded (the comparison layer never reads them)",
+  "file_digest": "sha256 of the file bytes with CR LF replaced by LF (line-ending independent)",
+  "group": "folder of the file relative to the language folder ('01_Law/01_Genesis')",
+  "names": "sha256 of the UTF-8 lines '<relative path> LF' sorted by relative path (code-point order)",
+  "pack_digest": "sha256 of the UTF-8 lines '<file name> TAB <digest, or - when absent> LF' sorted by file name",
+  "pack_file_digest": "manifest.json: file digest; *.json.gz: file digest of the DECOMPRESSED bytes (never gzip bytes)",
+  "pack_files": "manifest.json, saints-concordance-heb.json.gz, saints-concordance-heb-lex.json.gz, saints-concordance-grc.json.gz, saints-concordance-grc-lex.json.gz, saints-concordance-lat.json.gz, saints-concordance-lat-lex.json.gz (top level of the pack folder; the files studio.trilingual.pack reads)",
+  "relative_path": "relative to the exports root, '/' separators, NFC"
+ },
+ "method_version": 1,
+ "pack": {
+  "digest": "7619410a35ecef5a67f2371af75ef9661357a2c80cb2a0fe773da2b79276c09e",
+  "files": {
+   "manifest.json": "0501fcf759e6e269be250437f2b19069d9c61f6ddfe31ecce2b6d94d42666b66",
+   "saints-concordance-grc-lex.json.gz": "9c0b5319cf956cec4e6c0504acea4e0d64b114a0e0a076886dc5818e4e08b17f",
+   "saints-concordance-grc.json.gz": "5723327ebc19933dbe7f9e7fff026dd6e13f2085f01411f4c73b7f2edf500670",
+   "saints-concordance-heb-lex.json.gz": "7d9184d4ec6b74214e78a03839a071160ebb7a65eaf506ee8106c40be62f29dd",
+   "saints-concordance-heb.json.gz": "728b0b3901d669035dc2ef8616a6140ae62d5154d91c250136f500722f584dca",
+   "saints-concordance-lat-lex.json.gz": "3688ae3dd760dc46ffb2f6f6521a79e65f49c527187be33e1a55a7c2d48319ad",
+   "saints-concordance-lat.json.gz": "1c65d39d097755f4d562b285a7d8d043e9308cd7b182b37157af917d78c2a003"
+  },
+  "manifest_sha256": "0501fcf759e6e269be250437f2b19069d9c61f6ddfe31ecce2b6d94d42666b66"
+ },
+ "public_counts": {
+  "chapter_json_files": {
+   "greek": 1291,
+   "hebrew": 929,
+   "latin": 1298
+  }
+ },
+ "repo_commit": "8cba0d582dcbe89485f14c2891133c684dc6fbfb",
+ "schema": "saints-trilingual-public-snapshot/v1"
+}
