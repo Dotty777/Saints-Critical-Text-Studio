@@ -7,7 +7,7 @@
   "usfm_code": "JOS",
   "chapter": 15,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-18T03:09:14Z",
+  "updated_at": "2026-11-24T23:10:41Z",
   "versification": "Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62.",
   "versification_anchor": "Sixtine/Brenton",
   "orthographic_base": "Swete-Amicarelli",
@@ -60,6 +60,7 @@
     "1st1K-LXX: 16:6 kept in its own chapter (stronger match to its own reference verse)",
     "1st1K-LXX: 16:7 kept in its own chapter (stronger match to its own reference verse)",
     "1st1K-LXX: 16:8 kept in its own chapter (stronger match to its own reference verse)",
+    "1st1K-LXX: 16:9 kept in its own chapter (stronger match to its own reference verse)",
     "1st1K-LXX: 16:10 kept in its own chapter (stronger match to its own reference verse)",
     "Swete (B/A/א): 14:1 kept in its own chapter (stronger match to its own reference verse)",
     "Swete (B/A/א): 14:2 kept in its own chapter (stronger match to its own reference verse)",
@@ -84,6 +85,7 @@
     "Swete (B/A/א): 16:6 kept in its own chapter (stronger match to its own reference verse)",
     "Swete (B/A/א): 16:7 kept in its own chapter (stronger match to its own reference verse)",
     "Swete (B/A/א): 16:8 kept in its own chapter (stronger match to its own reference verse)",
+    "Swete (B/A/א): 16:9 kept in its own chapter (stronger match to its own reference verse)",
     "Swete (B/A/א): 16:10 kept in its own chapter (stronger match to its own reference verse)",
     "LXX-Orthodox (Οʹ): verse 14:2 runs into its neighbour across the anchor's division between 14:2 and 14:3; re-divided there",
     "LXX-Orthodox (Οʹ): verse 15:11 runs into its neighbour across the anchor's division between 15:11 and 15:12; re-divided there",
@@ -112,7 +114,32 @@
     "LXX-Orthodox (Οʹ): 16:7 kept in its own chapter (stronger match to its own reference verse)",
     "LXX-Orthodox (Οʹ): 16:8 kept in its own chapter (stronger match to its own reference verse)",
     "LXX-Orthodox (Οʹ): 16:9 kept in its own chapter (stronger match to its own reference verse)",
-    "LXX-Orthodox (Οʹ): 16:10 kept in its own chapter (stronger match to its own reference verse)"
+    "LXX-Orthodox (Οʹ): 16:10 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 14:1 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 14:2 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 14:3 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 14:4 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 14:5 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 14:6 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 14:7 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 14:8 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 14:9 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 14:10 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 14:11 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 14:12 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 14:13 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 14:14 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 14:15 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 16:1 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 16:2 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 16:3 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 16:4 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 16:5 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 16:6 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 16:7 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 16:8 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 16:9 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 16:10 kept in its own chapter (stronger match to its own reference verse)"
   ],
   "admitted_witnesses": [
     {
@@ -151,6 +178,13 @@
       "tier": 3,
       "license": "Public Domain",
       "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "Rahlfs (1935)",
+      "title": "Rahlfs Septuaginta 1935 Critical Edition (Owner-Authorized Study Apparatus)",
+      "tier": 5,
+      "license": "Copyrighted / Study-Only (Tier 5 — Owner-Authorized Apparatus)",
+      "role": "apparatus only (recorded, not voting)"
     }
   ],
   "verses": [
@@ -165,12 +199,14 @@
         "1st1K-LXX": "Καὶ ἐγένετο τὰ ὃρια φυλῆς Ἰούδα κατὰ δήμους αὐτῶν ἀπὸ τῶν ὁρίων τῆς Ἰουδαίας, ἀπὸ τῆς ἐρήμου Σεῖν ἕως καδὴς πρὸς λίβα·",
         "Swete (B/A/א)": "Καὶ ἐγένετο τὰ ὃρια φυλῆς Ἰούδα κατὰ δήμους αὐτῶν ἀπὸ τῶν ὁρίων τῆς Ἰουδαίας, ἀπὸ τῆς ἐρήμου Σεῖν ἕως καδὴς πρὸς λίβα·",
         "Sixtine/Brenton": "Καὶ ἐγένετο τὰ ὅρια φυλῆς Ἰούδα κατὰ δήμους αὐτῶν ἀπὸ τῶν ὁρίων τῆς Ἰδουμαίας ἀπὸ τῆς ἐρήμου Σὶν ἕως Κάδης πρὸς Λίβα.",
-        "LXX-Orthodox (Οʹ)": "ΚΑΙ ἐγένετο τὰ ὅρια φυλῆς Ἰούδα κατὰ δήμους αὐτῶν ἀπὸ τῶν ὁρίων τῆς Ἰδουμαίας ἀπὸ τῆς ἐρήμου Σὶν ἕως Κάδης πρὸς λίβα."
+        "LXX-Orthodox (Οʹ)": "ΚΑΙ ἐγένετο τὰ ὅρια φυλῆς Ἰούδα κατὰ δήμους αὐτῶν ἀπὸ τῶν ὁρίων τῆς Ἰδουμαίας ἀπὸ τῆς ἐρήμου Σὶν ἕως Κάδης πρὸς λίβα.",
+        "Rahlfs (1935)": "καὶ ἐγένετο τὰ ὅρια φυλῆς Ιουδα κατὰ δήμους αὐτῶν ἀπὸ τῶν ὁρίων τῆς Ιδουμαίας ἀπὸ τῆς ἐρήμου Σιν ἕως Καδης πρὸς λίβα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -187,7 +223,8 @@
               "adopt_text": "Ἰδουμαίας",
               "witnesses": [
                 "Sixtine/Brenton",
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.84
             }
@@ -271,17 +308,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Σεὶν / Σὶν"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'Ἰουδαίας' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἰδουμαίας (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).",
@@ -309,12 +335,14 @@
         "1st1K-LXX": "καὶ αὐτῶν τὰ ὅρια ἀπὸ λιβὸς ἕως μέρους τῆς θαλάσσης τῆς ἁλυκῆς, ἀπὸ τῆς λοφιᾶς τῆς φερούσης ἐπὶ λίβα·",
         "Swete (B/A/א)": "καὶ αὐτῶν τὰ ὅρια ἀπὸ λιβὸς ἕως μέρους τῆς θαλάσσης τῆς ἁλυκῆς, ἀπὸ τῆς λοφιᾶς τῆς φερούσης ἐπὶ λίβα·",
         "Sixtine/Brenton": "Καὶ ἐγενήθη αὐτῶν τὰ ὅρια ἀπὸ Λιβὸς ἕως μέρους θαλάσσης τῆς ἁλυκῆς ἀπὸ τῆς λοφιᾶς τῆς φερούσης ἐπὶ Λίβα.",
-        "LXX-Orthodox (Οʹ)": "καὶ ἐγενήθη αὐτῶν τὰ ὅρια ἀπὸ λιβὸς ἕως μέρους θαλάσσης τῆς ἁλυκῆς, ἀπὸ τῆς λοφιᾶς τῆς φερούσης ἐπὶ λίβα"
+        "LXX-Orthodox (Οʹ)": "καὶ ἐγενήθη αὐτῶν τὰ ὅρια ἀπὸ λιβὸς ἕως μέρους θαλάσσης τῆς ἁλυκῆς, ἀπὸ τῆς λοφιᾶς τῆς φερούσης ἐπὶ λίβα",
+        "Rahlfs (1935)": "καὶ ἐγενήθη αὐτῶν τὰ ὅρια ἀπὸ λιβὸς ἕως μέρους τῆς θαλάσσης τῆς ἁλυκῆς ἀπὸ τῆς λοφιᾶς τῆς φερούσης ἐπὶ λίβα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -323,7 +351,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -447,12 +476,14 @@
         "1st1K-LXX": "καὶ διαπορεύεται ἀπέναντι τῆς προσαναβάσεως Ἀκραβείν, καὶ ἐκπεριπορεύεται Ἔννακ, καὶ ἀναβαίνει ἐπὶ λιβὸς ἐπὶ Καδὴς Βαρνή, καὶ ἐκπορεύεται καὶ προσαναβαίνει εἰς Σαράδα, καὶ ἐκπορεύεται τὴν κατὰ Καδής,",
         "Swete (B/A/א)": "καὶ διαπορεύεται ἀπέναντι τῆς προσαναβάσεως Ἀκραβείν, καὶ ἐκπεριπορεύεται Ἔννακ, καὶ ἀναβαίνει ἐπὶ λιβὸς ἐπὶ Καδὴς Βαρνή, καὶ ἐκπορεύεται καὶ προσαναβαίνει εἰς Σαράδα, καὶ ἐκπορεύεται τὴν κατὰ Καδής,",
         "Sixtine/Brenton": "Καὶ διαπορεύεται ἀπέναντι τῆς προσαναβάσεως Ἀκραβίν· καὶ ἐκπεριπορεύεται Σενὰ, καὶ ἀναβαίνει ἀπὸ Λιβὸς ἐπὶ Κάδης Βαρνῆ· καὶ ἐκπορεύεται Ἀσωρὼν, καὶ προσαναβαίνει εἰς Σάραδα· καὶ ἐκπορεύεται τὴν κατὰ δυσμὰς Κάδης,",
-        "LXX-Orthodox (Οʹ)": "καὶ διαπορεύεται ἀπέναντι τῆς προσαναβάσεως Ἀκραβὶν καὶ ἐκπεριπορεύεται Σενὰ καὶ ἀναβαίνει ἀπὸ λιβὸς ἐπὶ Κάδης Βαρνὴ καὶ ἐκπορεύεται Ἀσωρὼν καὶ προσαναβαίνει εἰς Σάραδα καὶ ἐκπορεύεται τὴν κατὰ δυσμὰς Κάδης"
+        "LXX-Orthodox (Οʹ)": "καὶ διαπορεύεται ἀπέναντι τῆς προσαναβάσεως Ἀκραβὶν καὶ ἐκπεριπορεύεται Σενὰ καὶ ἀναβαίνει ἀπὸ λιβὸς ἐπὶ Κάδης Βαρνὴ καὶ ἐκπορεύεται Ἀσωρὼν καὶ προσαναβαίνει εἰς Σάραδα καὶ ἐκπορεύεται τὴν κατὰ δυσμὰς Κάδης",
+        "Rahlfs (1935)": "καὶ διαπορεύεται ἀπέναντι τῆς προσαναβάσεως Ακραβιν καὶ ἐκπεριπορεύεται Σεννα καὶ ἀναβαίνει ἀπὸ λιβὸς ἐπὶ Καδης Βαρνη καὶ ἐκπορεύεται Ασωρων καὶ προσαναβαίνει εἰς Αδδαρα καὶ περιπορεύεται τὴν κατὰ δυσμὰς Καδης"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -472,9 +503,16 @@
                 "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
+            },
+            {
+              "reading": "Σεννα",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Lexical, morphological, or word-order variant] Adopted 'Ἔννακ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Σενὰ (Sixtine/Brenton).",
+          "note": "[Lexical, morphological, or word-order variant] Adopted 'Ἔννακ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Σενὰ (Sixtine/Brenton). [Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).]",
           "word_index": 8,
           "word_count": 1,
           "kind": "word",
@@ -515,7 +553,8 @@
               "adopt_text": "ἀπὸ",
               "witnesses": [
                 "Sixtine/Brenton",
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.84
             }
@@ -545,6 +584,64 @@
           ],
           "lemma_key": "επι",
           "confidence": 0.529,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Σαράδα,",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "Αδδαρα",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 22,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "σαραδα",
+          "confidence": 0.28,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "ἐκπορεύεται",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "περιπορεύεται",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 24,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "εκπορευεται",
+          "confidence": 0.28,
           "credited_witnesses": []
         }
       ],
@@ -649,17 +746,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Accent or breathing differs between accented editions (editorial interpretation)"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Ἀκραβείν, / Ἀκραβὶν"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'Ἔννακ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Σενὰ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'ἐπὶ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἀπὸ (Sixtine/Brenton). Also normalised 9 orthographic/surface variation(s).",
@@ -687,21 +773,82 @@
         "1st1K-LXX": "καὶ ἐκπορεύεται ἐπὶ Σεληῶναν, καὶ διεκβαλεῖ ἕως φάραγγος Αἰγύπτου, καὶ ἔσται αὐτοῦ ἡ διέξοδος τῶν ὁρίων ἐπὶ τὴν θάλασσαν. τοῦτό ἐστιν αὐτῶν ὃρια ἀπὸ λιβός.",
         "Swete (B/A/א)": "καὶ ἐκπορεύεται ἐπὶ Σεληῶναν, καὶ διεκβαλεῖ ἕως φάραγγος Αἰγύπτου, καὶ ἔσται αὐτοῦ ἡ διέξοδος τῶν ὁρίων ἐπὶ τὴν θάλασσαν. τοῦτό ἐστιν αὐτῶν ὃρια ἀπὸ λιβός.",
         "Sixtine/Brenton": "καὶ ἐκπορεύεται ἐπὶ Σελμωνὰν, καὶ διεκβάλλει ἕως φάραγγος Αἰγύπτου· καὶ ἔσται αὐτοῦ ἡ διέξοδος τῶν ὁρίων ἐπὶ τὴν θάλασσαν· τοῦτό ἐστιν αὐτῶν ὅρια ἀπὸ Λιβός.",
-        "LXX-Orthodox (Οʹ)": "καὶ ἐκπορεύεται ἐπὶ Σελμωνὰν καὶ διεκβάλλει ἕως φάραγγος Αἰγύπτου, καὶ ἔσται αὐτοῦ ἡ διέξοδος τῶν ὁρίων ἐπὶ τὴν θάλασσαν· τοῦτό ἐστιν αὐτῶν ὅρια ἀπὸ λιβός."
+        "LXX-Orthodox (Οʹ)": "καὶ ἐκπορεύεται ἐπὶ Σελμωνὰν καὶ διεκβάλλει ἕως φάραγγος Αἰγύπτου, καὶ ἔσται αὐτοῦ ἡ διέξοδος τῶν ὁρίων ἐπὶ τὴν θάλασσαν· τοῦτό ἐστιν αὐτῶν ὅρια ἀπὸ λιβός.",
+        "Rahlfs (1935)": "καὶ πορεύεται ἐπὶ Ασεμωνα καὶ διεκβαλεῖ ἕως φάραγγος Αἰγύπτου καὶ ἔσται αὐτοῦ ἡ διέξοδος τῶν ὁρίων ἐπὶ τὴν θάλασσαν τοῦτό ἐστιν αὐτῶν ὅρια ἀπὸ λιβός"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "ἐκπορεύεται",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "πορεύεται",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 1,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "εκπορευεται",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Σελμῶναν,",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "Ασεμωνα",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 3,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "σελμωναν",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
         {
           "slot_index": 5,
           "lemma": "διεκβαλεῖ",
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -827,12 +974,14 @@
         "1st1K-LXX": "καὶ τὰ ὅρια ἀπὸ ἀνατολῶν πᾶσα ἡ θάλασσα ἡ ἁλυκὴ ἕως τοῦ Ἰορδάνου. καὶ τὰ ὃρια αὐτῶν ἀπὸ βορρᾶ, καὶ ἀπὸ τῆς λοφιᾶς τῆς θαλάσσης καὶ ἀπὸ τοῦ μέρους τοῦ Ἰορδάνου",
         "Swete (B/A/א)": "καὶ τὰ ὅρια ἀπὸ ἀνατολῶν πᾶσα ἡ θάλασσα ἡ ἁλυκὴ ἕως τοῦ Ἰορδάνου. καὶ τὰ ὃρια αὐτῶν ἀπὸ βορρᾶ, καὶ ἀπὸ τῆς λοφιᾶς τῆς θαλάσσης καὶ ἀπὸ τοῦ μέρους τοῦ Ἰορδάνου",
         "Sixtine/Brenton": "Καὶ τὰ ὅρια ἀπὸ ἀνατολῶν πᾶσα ἡ θάλασσα ἡ ἁλυκὴ ἕως τοῦ Ἰορδάνου. Καὶ τὰ ὅρια αὐτῶν ἀπὸ Βοῤῥᾶ, καὶ ἀπὸ τῆς λοφιᾶς τῆς θαλάσσης καὶ ἀπὸ τοῦ μέρους τοῦ Ἰορδάνου.",
-        "LXX-Orthodox (Οʹ)": "καὶ τὰ ὅρια ἀπὸ ἀνατολῶν· πᾶσα ἡ θάλασσα ἡ ἁλυκὴ ἕως τοῦ Ἰορδάνου. καὶ τὰ ὅρια αὐτῶν ἀπὸ βορρᾶ καὶ ἀπὸ τῆς λοφιᾶς τῆς θαλάσσης καὶ ἀπὸ τοῦ μέρους τοῦ Ἰορδάνου·"
+        "LXX-Orthodox (Οʹ)": "καὶ τὰ ὅρια ἀπὸ ἀνατολῶν· πᾶσα ἡ θάλασσα ἡ ἁλυκὴ ἕως τοῦ Ἰορδάνου. καὶ τὰ ὅρια αὐτῶν ἀπὸ βορρᾶ καὶ ἀπὸ τῆς λοφιᾶς τῆς θαλάσσης καὶ ἀπὸ τοῦ μέρους τοῦ Ἰορδάνου·",
+        "Rahlfs (1935)": "καὶ τὰ ὅρια ἀπὸ ἀνατολῶν πᾶσα ἡ θάλασσα ἡ ἁλυκὴ ἕως τοῦ Ιορδάνου καὶ τὰ ὅρια αὐτῶν ἀπὸ βορρᾶ καὶ ἀπὸ τῆς λοφιᾶς τῆς θαλάσσης καὶ ἀπὸ τοῦ μέρους τοῦ Ιορδάνου"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -909,12 +1058,14 @@
         "1st1K-LXX": "ἐπιβαίνει τὰ ὅρια ἐπὶ Βαιθαγλάαμ, καὶ παραπορεύεται ἀπὸ βορρᾶ ἐπὶ Βαιθαραβά, καὶ προσαναβαίνει τὰ ὅρια ἐπὶ λίθον Βαίων υἱοῦ Ῥουβήν·",
         "Swete (B/A/א)": "ἐπιβαίνει τὰ ὅρια ἐπὶ Βαιθαγλάαμ, καὶ παραπορεύεται ἀπὸ βορρᾶ ἐπὶ Βαιθαραβά, καὶ προσαναβαίνει τὰ ὅρια ἐπὶ λίθον Βαίων υἱοῦ Ῥουβήν·",
         "Sixtine/Brenton": "Ἐπιβαίνει τὰ ὅρια ἐπὶ Βαιθαγλαάμ· καὶ παραπορεύεται ἀπὸ Βοῤῥᾶ ἐπὶ Βαιθάραβα, καὶ προσαναβαίνει τὰ ὅρια ἐπὶ λίθον Βαιὼν υἱοῦ Ῥουβήν·",
-        "LXX-Orthodox (Οʹ)": "ἐπιβαίνει τὰ ὅρια ἐπὶ Βαιθαγλὰ καὶ παραπορεύεται ἀπὸ Βορρᾶ ἐπὶ Βαιθάραβα, καὶ προσαναβαίνει τὰ ὅρια ἐπὶ λίθον Βαιὼν υἱοῦ Ρουβήν,"
+        "LXX-Orthodox (Οʹ)": "ἐπιβαίνει τὰ ὅρια ἐπὶ Βαιθαγλὰ καὶ παραπορεύεται ἀπὸ Βορρᾶ ἐπὶ Βαιθάραβα, καὶ προσαναβαίνει τὰ ὅρια ἐπὶ λίθον Βαιὼν υἱοῦ Ρουβήν,",
+        "Rahlfs (1935)": "ἐπιβαίνει τὰ ὅρια ἐπὶ Βαιθαγλα καὶ παραπορεύεται ἀπὸ βορρᾶ ἐπὶ Βαιθαραβα καὶ προσαναβαίνει τὰ ὅρια ἐπὶ λίθον Βαιων υἱοῦ Ρουβην"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -930,12 +1081,13 @@
             {
               "reading": "Βαιθαγλὰ",
               "witnesses": [
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 4,
           "word_count": 1,
           "kind": "word",
@@ -1019,12 +1171,14 @@
         "1st1K-LXX": "καὶ προσαναβαίνει τὰ ὅρια ἐπὶ τὸ τέταρτον τῆς φάραγγος καταβαίνει ἐπὶ Τααγάδ, ἥ ἐστιν ἀπέναντι τῆς προσβάσεως᾿ ἥ ἐστιν κατὰ λίβα τῇ Φάραγγι, καὶ διεκβαλεῖ ἐπὶ τὸ ὕδωρ πηγῆς ἡλίου, καὶ ἔσται αὐτοῦ ἡ διέξοδος πηγὴ Ῥωγήλ.",
         "Swete (B/A/א)": "καὶ προσαναβαίνει τὰ ὅρια ἐπὶ τὸ τέταρτον τῆς φάραγγος καταβαίνει ἐπὶ Τααγάδ, ἥ ἐστιν ἀπέναντι τῆς προσβάσεως᾿ ἥ ἐστιν κατὰ λίβα τῇ Φάραγγι, καὶ διεκβαλεῖ ἐπὶ τὸ ὕδωρ πηγῆς ἡλίου, καὶ ἔσται αὐτοῦ ἡ διέξοδος πηγὴ Ῥωγήλ.",
         "Sixtine/Brenton": "Καὶ προσαναβαίνει τὰ ὅρια ἐπὶ τὸ τέταρτον τῆς φάραγγος Ἀχὼρ, καὶ καταβαίνει ἐπὶ Γαλγὰλ, ἥ ἐστιν ἀπέναντι τῆς προσβάσεως Ἀδαμμὶν, ἥ ἐστι κατὰ Λίβα τῇ φάραγγι, καὶ διεκβάλλεῖ ἐπὶ τὸ ὕδωρ τῆς πηγῆς τοῦ ἡλίου· καὶ ἔσται αὐτοῦ ἡ διέξοδος πηγὴ Ῥωγήλ·",
-        "LXX-Orthodox (Οʹ)": "καὶ προσαναβαίνει τὰ ὅρια ἐπὶ τὸ τέταρτον τῆς φάραγγος Ἀχὼρ καὶ καταβαίνει ἐπὶ Γαλγάλ, ἥ ἐστιν ἀπέναντι τῆς προσβάσεως Ἀδδαμίν, ἥ ἐστι κατὰ λίβα τῇ φάραγγι, καὶ διεκβάλλει ἐπὶ τὸ ὕδωρ πηγῆς τοῦ ἡλίου, καὶ ἔσται αὐτοῦ ἡ διέξοδος πηγὴ Ρωγήλ,"
+        "LXX-Orthodox (Οʹ)": "καὶ προσαναβαίνει τὰ ὅρια ἐπὶ τὸ τέταρτον τῆς φάραγγος Ἀχὼρ καὶ καταβαίνει ἐπὶ Γαλγάλ, ἥ ἐστιν ἀπέναντι τῆς προσβάσεως Ἀδδαμίν, ἥ ἐστι κατὰ λίβα τῇ φάραγγι, καὶ διεκβάλλει ἐπὶ τὸ ὕδωρ πηγῆς τοῦ ἡλίου, καὶ ἔσται αὐτοῦ ἡ διέξοδος πηγὴ Ρωγήλ,",
+        "Rahlfs (1935)": "καὶ προσαναβαίνει τὰ ὅρια ἐπὶ τὸ τέταρτον τῆς φάραγγος Αχωρ καὶ καταβαίνει ἐπὶ Γαλγαλ ἥ ἐστιν ἀπέναντι τῆς προσβάσεως Αδδαμιν ἥ ἐστιν κατὰ λίβα τῇ φάραγγι καὶ διεκβαλεῖ ἐπὶ τὸ ὕδωρ πηγῆς ἡλίου καὶ ἔσται αὐτοῦ ἡ διέξοδος πηγὴ Ρωγηλ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -1041,7 +1195,8 @@
               "adopt_text": "Γαλγὰλ",
               "witnesses": [
                 "Sixtine/Brenton",
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.84
             }
@@ -1078,7 +1233,8 @@
           "lemma": "Ἀδδαμείν",
           "lemma_witnesses": [
             "Swete-Amicarelli",
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -1123,7 +1279,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -1169,7 +1326,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -1188,7 +1346,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'πηγῆς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over τῆς πηγῆς τοῦ (Sixtine/Brenton). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
+          "note": "[Variation unit spanning several words] Adopted 'πηγῆς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over τῆς πηγῆς τοῦ (Sixtine/Brenton). [Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).]",
           "word_index": 31,
           "word_count": 1,
           "kind": "word",
@@ -1320,17 +1478,6 @@
             "Swete (B/A/א)"
           ],
           "reason": "Punctuation / spacing difference only"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "ἐστιν / ἐστι"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'Τααγάδ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Γαλγὰλ (Sixtine/Brenton). [Omission in some witnesses] Adopted 'Ἀδδαμείν' [Swete-Amicarelli] (weight 0.93, confidence 53%) over Ἀδαμμὶν (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'διεκβαλεῖ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over διεκβάλλεῖ (Sixtine/Brenton). [Variation unit spanning several words] Adopted 'πηγῆς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over τῆς πηγῆς τοῦ (Sixtine/Brenton). Also normalised 9 orthographic/surface variation(s).",
@@ -1358,12 +1505,14 @@
         "1st1K-LXX": "καὶ ἀναβαίνει τὰ ὅρια εἰς φάραγγα ῾Ονὸμ ἐπὶ νότου τοῦ Ἰεβούς ἀπὸ λιβός, αὕτη ἐστὶν Ἰερουσαλήμ, καὶ ἐκβάλλει τὰ ὅρια ἐπὶ κορυφὴν ὄρους ἥ ἐστιν κατὰ πρόσωπον φάραγγος ῾Ονὸμ πρὸς θαλάσσης, ἥ ἐστιν ἐκ μέρους γῆς Ραφαεὶν ἐπὶ βορρᾶ·",
         "Swete (B/A/א)": "καὶ ἀναβαίνει τὰ ὅρια εἰς φάραγγα ῾Ονὸμ ἐπὶ νότου τοῦ Ἰεβούς ἀπὸ λιβός, αὕτη ἐστὶν Ἰερουσαλήμ, καὶ ἐκβάλλει τὰ ὅρια ἐπὶ κορυφὴν ὄρους ἥ ἐστιν κατὰ πρόσωπον φάραγγος ῾Ονὸμ πρὸς θαλάσσης, ἥ ἐστιν ἐκ μέρους γῆς Ραφαεὶν ἐπὶ βορρᾶ·",
         "Sixtine/Brenton": "Καὶ ἀναβαίνει τὰ ὅρια εἰς φάραγγα Ἐννὸμ, ἐπὶ νώτου τοῦ Ἰεβοῦις ἀπὸ Λιβός· αὕτη ἐστιν Ἱερουσαλήμ· καὶ διεκβάλλει τὰ ὅρια ἐπὶ κορυφὴν ὄρους, ἥ ἐστι κατὰ πρόσωπον φάραγγος Ἐννὸμ πρὸς θαλάσσης, ἥ ἐστιν ἐκ μέρους γῆς Ῥαφαῒν ἐπὶ βοῤῥᾶ·",
-        "LXX-Orthodox (Οʹ)": "καὶ ἀναβαίνει τὰ ὅρια εἰς φάραγγα Ὀνὸμ ἐπὶ νώτου Ἰεβοῦς ἀπὸ λιβὸς (αὕτη ἐστὶν Ἱερουσαλὴμ) καὶ διεκβάλλει τὰ ὅρια ἐπὶ κορυφὴν ὄρους, ἥ ἐστι κατὰ πρόσωπον φάραγγος Ὀνὸμ πρὸς θαλάσσης, ἥ ἐστιν ἐκ μέρους γῆς Ραφαΐν ἐπὶ βορρᾶ,"
+        "LXX-Orthodox (Οʹ)": "καὶ ἀναβαίνει τὰ ὅρια εἰς φάραγγα Ὀνὸμ ἐπὶ νώτου Ἰεβοῦς ἀπὸ λιβὸς (αὕτη ἐστὶν Ἱερουσαλὴμ) καὶ διεκβάλλει τὰ ὅρια ἐπὶ κορυφὴν ὄρους, ἥ ἐστι κατὰ πρόσωπον φάραγγος Ὀνὸμ πρὸς θαλάσσης, ἥ ἐστιν ἐκ μέρους γῆς Ραφαΐν ἐπὶ βορρᾶ,",
+        "Rahlfs (1935)": "καὶ ἀναβαίνει τὰ ὅρια εἰς φάραγγα Ονομ ἐπὶ νώτου Ιεβους ἀπὸ λιβός αὕτη ἐστὶν Ιερουσαλημ καὶ διεκβάλλει τὰ ὅρια ἐπὶ κορυφὴν ὄρους ἥ ἐστιν κατὰ πρόσωπον φάραγγος Ονομ πρὸς θαλάσσης ἥ ἐστιν ἐκ μέρους γῆς Ραφαϊν ἐπὶ βορρᾶ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -1386,12 +1535,13 @@
             {
               "reading": "Ὀνὸμ ἐπὶ νώτου Ἰεβοῦς",
               "witnesses": [
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'Ὁνὸμ ἐπὶ νότου τοῦ Ἰεβοὺς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἐννὸμ ἐπὶ νώτου τοῦ Ἰεβοῦις (Sixtine/Brenton). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
+          "note": "[Variation unit spanning several words] Adopted 'Ὁνὸμ ἐπὶ νότου τοῦ Ἰεβοὺς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἐννὸμ ἐπὶ νώτου τοῦ Ἰεβοῦις (Sixtine/Brenton). [Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).]",
           "word_index": 6,
           "word_count": 5,
           "kind": "word",
@@ -1432,7 +1582,8 @@
               "adopt_text": "διεκβάλλει",
               "witnesses": [
                 "Sixtine/Brenton",
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.84
             }
@@ -1471,7 +1622,8 @@
             "Swete-Amicarelli",
             "1st1K-LXX",
             "Swete (B/A/א)",
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -1613,28 +1765,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Accent or breathing differs between accented editions (editorial interpretation)"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "ἐστιν / ἐστι"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Ῥαφαεὶν / Ραφαΐν"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "[Variation unit spanning several words] Adopted 'Ὁνὸμ ἐπὶ νότου τοῦ Ἰεβοὺς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἐννὸμ ἐπὶ νώτου τοῦ Ἰεβοῦις (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'ἐκβάλλει' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over διεκβάλλει (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Ὁνὸμ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἐννὸμ (Sixtine/Brenton). Also normalised 9 orthographic/surface variation(s).",
@@ -1662,12 +1792,14 @@
         "1st1K-LXX": "καὶ διεκβάλλει τὸ ὃριον ἀπὸ κορυφῆς τοῦ ὄρους ἐπὶ πηγὴν ὕδατος Μαφθώ, καὶ διεκβάλλει εἰς τὸ ὄρος Ἐφρών, καὶ ἄξει τὸ ὅριον Ἰεβάαλ, αὕτη ἐστὶν πόλις Ἰαρείμ·",
         "Swete (B/A/א)": "καὶ διεκβάλλει τὸ ὃριον ἀπὸ κορυφῆς τοῦ ὄρους ἐπὶ πηγὴν ὕδατος Μαφθώ, καὶ διεκβάλλει εἰς τὸ ὄρος Ἐφρών, καὶ ἄξει τὸ ὅριον Ἰεβάαλ, αὕτη ἐστὶν πόλις Ἰαρείμ·",
         "Sixtine/Brenton": "Καὶ διεκβάλλει τὸ ὅριον ἀπὸ κορυφῆς τοῦ ὄρους ἐπὶ πηγὴν ὕδατος Ναφθὼ, καὶ διεκβάλλει εἰς τὸ ὄρος Ἐφρών· καὶ ἄξει τὸ ὅριον εἰς Βαάλ· αὕτη ἐστὶ πόλις Ἰαρίμ.",
-        "LXX-Orthodox (Οʹ)": "καὶ διεκβάλλει τὸ ὅριον ἀπὸ κορυφῆς τοῦ ὄρους ἐπὶ πηγὴν ὕδατος Ναφθὼ καὶ διεκβάλλει εἰς τὸ ὄρος Ἐφρών, καὶ ἄξει τὸ ὅριον εἰς Βαὰλ (αὕτη ἐστὶ πόλις Ἰαρίμ),"
+        "LXX-Orthodox (Οʹ)": "καὶ διεκβάλλει τὸ ὅριον ἀπὸ κορυφῆς τοῦ ὄρους ἐπὶ πηγὴν ὕδατος Ναφθὼ καὶ διεκβάλλει εἰς τὸ ὄρος Ἐφρών, καὶ ἄξει τὸ ὅριον εἰς Βαὰλ (αὕτη ἐστὶ πόλις Ἰαρίμ),",
+        "Rahlfs (1935)": "καὶ διεκβάλλει τὸ ὅριον ἀπὸ κορυφῆς τοῦ ὄρους ἐπὶ πηγὴν ὕδατος Ναφθω καὶ διεκβάλλει εἰς τὸ ὄρος Εφρων καὶ ἐξάξει τὸ ὅριον εἰς Βααλ αὕτη ἐστὶν πόλις Ιαριμ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -1684,7 +1816,8 @@
               "adopt_text": "Ναφθὼ",
               "witnesses": [
                 "Sixtine/Brenton",
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.84
             }
@@ -1717,6 +1850,35 @@
           "credited_witnesses": []
         },
         {
+          "slot_index": -1,
+          "lemma": "ἄξει",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "ἐξάξει",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 19,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "αξει",
+          "confidence": 0.28,
+          "credited_witnesses": []
+        },
+        {
           "slot_index": 22,
           "lemma": "Ἰεβάαλ",
           "lemma_witnesses": [
@@ -1730,7 +1892,8 @@
               "adopt_text": "εἰς Βαάλ",
               "witnesses": [
                 "Sixtine/Brenton",
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.84
             }
@@ -1819,28 +1982,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Koine/Uncial itacistic spelling (ει / ι equivalence)"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "ἐστὶν / ἐστὶ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Ἰαρείμ· / Ἰαρίμ),"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'Μαφθώ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ναφθὼ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Ἰεβάαλ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over εἰς Βαάλ (Sixtine/Brenton). Also normalised 5 orthographic/surface variation(s).",
@@ -1868,14 +2009,75 @@
         "1st1K-LXX": "καὶ περιελεύσεται ὅριον ἀπὸ Βάαλ ἐπὶ θάλασσαν, καὶ παρελεύσεται εἰς ὄρος Ἀσσὰρ ἐπὶ νώτου Ἰαρεὶν ἀπὸ βορρᾶ, αὕτη ἐστὶν Χασλών, καὶ καταβήσεται ἐπὶ ἡλίου, καὶ παρελεύσεται ἐπὶ λίβα·",
         "Swete (B/A/א)": "καὶ περιελεύσεται ὅριον ἀπὸ Βάαλ ἐπὶ θάλασσαν, καὶ παρελεύσεται εἰς ὄρος Ἀσσὰρ ἐπὶ νώτου Ἰαρεὶν ἀπὸ βορρᾶ, αὕτη ἐστὶν Χασλών, καὶ καταβήσεται ἐπὶ ἡλίου, καὶ παρελεύσεται ἐπὶ λίβα·",
         "Sixtine/Brenton": "Καὶ περιελεύσεται ὅριον ἀπὸ Βαὰλ ἐπὶ θάλασσαν, καὶ παρελεύσεται εἰς ὄρος Ἀσσὰρ ἐπὶ νώτου πόλιν Ἰαρὶν ἀπὸ Βοῤῥᾶ· αὕτη ἐστὶ Χασλών· καὶ καταβήσεται ἐπὶ πόλιν ἡλίου, καὶ παρελεύσεται ἐπὶ Λίβα·",
-        "LXX-Orthodox (Οʹ)": "καὶ περιελεύσεται ὅριον ἀπὸ Βαὰλ ἐπὶ θάλασσαν καὶ παρελεύσεται εἰς ὄρος Ἀσσὰρ ἐπὶ νώτου, Πόλιν Ἰαρὶν ἀπὸ βορρᾶ (αὕτη ἐστὶ Χασλὼν) καὶ καταβήσεται ἐπὶ Πόλιν ἡλίου καὶ παρελεύσεται ἐπὶ λίβα,"
+        "LXX-Orthodox (Οʹ)": "καὶ περιελεύσεται ὅριον ἀπὸ Βαὰλ ἐπὶ θάλασσαν καὶ παρελεύσεται εἰς ὄρος Ἀσσὰρ ἐπὶ νώτου, Πόλιν Ἰαρὶν ἀπὸ βορρᾶ (αὕτη ἐστὶ Χασλὼν) καὶ καταβήσεται ἐπὶ Πόλιν ἡλίου καὶ παρελεύσεται ἐπὶ λίβα,",
+        "Rahlfs (1935)": "καὶ περιελεύσεται ὅριον ἀπὸ Βααλ ἐπὶ θάλασσαν καὶ παρελεύσεται εἰς ὄρος Ασσαρες ἐπὶ νώτου πόλιν Ιαριμ ἀπὸ βορρᾶ αὕτη ἐστὶν Χασλων καὶ καταβήσεται ἐπὶ Πόλιν ἡλίου καὶ παρελεύσεται ἐπὶ λίβα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Ἀσσὰρ",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "Ασσαρες",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 11,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ασσαρ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Ἰαρεὶν",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "Ιαριμ",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 15,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ιαρειν",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -1977,28 +2179,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Ἰαρεὶν / Ἰαρὶν"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "ἐστὶν / ἐστὶ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 9 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant; Euphonic movable-nu (-ν) variation; Koine/Uncial itacistic spelling (ει / ι equivalence); Punctuation / spacing difference only).",
@@ -2017,12 +2197,14 @@
         "1st1K-LXX": "καὶ διεκβαλεῖ τὸ ὅριον κατὰ νώτου Ἀκκαρὼν ἐπὶ βορρᾶν, καὶ διεκβαλεῖ τὰ ὅρια εἰς Σοκχώθ, καὶ παρελεύσεται ὃρια ἐπὶ λίβα, καὶ διεκβαλεῖ ἑ ’πὶ λέμνα, καὶ ἔσται ἡ διέξοδος τῶν ὁρίων ἐπὶ θάλασσαν.",
         "Swete (B/A/א)": "καὶ διεκβαλεῖ τὸ ὅριον κατὰ νώτου Ἀκκαρὼν ἐπὶ βορρᾶν, καὶ διεκβαλεῖ τὰ ὅρια εἰς Σοκχώθ, καὶ παρελεύσεται ὃρια ἐπὶ λίβα, καὶ διεκβαλεῖ ἑ ’πὶ λέμνα, καὶ ἔσται ἡ διέξοδος τῶν ὁρίων ἐπὶ θάλασσαν.",
         "Sixtine/Brenton": "Καὶ διεκβάλλει τὸ ὅριον κατὰ νώτου Ἀκκαρὼν ἐπὶ βοῤῥᾶν, καὶ διεκβαλεῖ τὰ ὅρια εἰς Σοκχὼθ, καὶ παρελεύσεται ὅρια ἐπὶ Λίβα, καὶ διεκβαλεῖ ἐπὶ Λεβνὰ, καὶ ἔσται ἡ διέξοδος τῶν ὁρίων ἐπὶ θάλασσαν·",
-        "LXX-Orthodox (Οʹ)": "καὶ διεκβάλλει τὸ ὅριον κατὰ νώτου Ἀκκαρὼν ἐπὶ βορρᾶν, καὶ διεκβαλεῖ τὰ ὅρια εἰς Σοκχὼθ καὶ παρελεύσεται ὅρια ἐπὶ λίβα καὶ διεκβαλεῖ ἐπὶ Λεβνά, καὶ ἔσται ἡ διέξοδος τῶν ὁρίων ἐπὶ θάλασσαν."
+        "LXX-Orthodox (Οʹ)": "καὶ διεκβάλλει τὸ ὅριον κατὰ νώτου Ἀκκαρὼν ἐπὶ βορρᾶν, καὶ διεκβαλεῖ τὰ ὅρια εἰς Σοκχὼθ καὶ παρελεύσεται ὅρια ἐπὶ λίβα καὶ διεκβαλεῖ ἐπὶ Λεβνά, καὶ ἔσται ἡ διέξοδος τῶν ὁρίων ἐπὶ θάλασσαν.",
+        "Rahlfs (1935)": "καὶ διεκβαλεῖ τὸ ὅριον κατὰ νώτου Ακκαρων ἐπὶ βορρᾶν καὶ διεκβαλεῖ τὰ ὅρια εἰς Σακχαρωνα καὶ παρελεύσεται ὄρος τῆς Βαλα καὶ διεκβαλεῖ ἐπὶ Ιαβνηλ καὶ ἔσται ἡ διέξοδος τῶν ὁρίων ἐπὶ θάλασσαν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -2031,7 +2213,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -2072,6 +2255,64 @@
           "credited_witnesses": []
         },
         {
+          "slot_index": -1,
+          "lemma": "Σοκχώθ,",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "Σακχαρωνα",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 14,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "σοκχωθ",
+          "confidence": 0.28,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "ὅρια ἐπὶ λίβα,",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "ὄρος τῆς Βαλα",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 17,
+          "word_count": 3,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ορια επι λιβα",
+          "confidence": 0.28,
+          "credited_witnesses": []
+        },
+        {
           "slot_index": 23,
           "lemma": "Λεμνά",
           "lemma_witnesses": [
@@ -2088,9 +2329,16 @@
                 "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
+            },
+            {
+              "reading": "Ιαβνηλ",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Lexical, morphological, or word-order variant] Adopted 'Λεμνά' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Λεβνὰ (Sixtine/Brenton).",
+          "note": "[Lexical, morphological, or word-order variant] Adopted 'Λεμνά' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Λεβνὰ (Sixtine/Brenton). [Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).]",
           "word_index": 23,
           "word_count": 1,
           "kind": "word",
@@ -2224,12 +2472,14 @@
         "1st1K-LXX": "καὶ τὰ ὅρια αὐτῶν ἀπὸ θαλάσσης, ἡ θάλασσα ἢ μεγάλη ὁριεῖ. ταῦτα τὰ ὅρια υἱῶν Ἰούδα κύκλῳ κατὰ δήμους αὐτῶν.",
         "Swete (B/A/א)": "καὶ τὰ ὅρια αὐτῶν ἀπὸ θαλάσσης, ἡ θάλασσα ἢ μεγάλη ὁριεῖ. ταῦτα τὰ ὅρια υἱῶν Ἰούδα κύκλῳ κατὰ δήμους αὐτῶν.",
         "Sixtine/Brenton": "Καὶ τὰ ὅρια αὐτῶν ἀπὸ θαλάσσης, ἡ θάλασσα ἡ μεγάλη ὁριεῖ. Ταῦτα τὰ ὅρια υἱῶν Ἰούδα κύκλῳ κατὰ δήμους αὐτῶν.",
-        "LXX-Orthodox (Οʹ)": "καὶ τὰ ὅρια αὐτῶν ἀπὸ θαλάσσης· ἡ θάλασσα ἡ μεγάλη ὁριεῖ. ταῦτα τὰ ὅρια υἱῶν Ἰούδα κύκλῳ κατὰ δήμους αὐτῶν."
+        "LXX-Orthodox (Οʹ)": "καὶ τὰ ὅρια αὐτῶν ἀπὸ θαλάσσης· ἡ θάλασσα ἡ μεγάλη ὁριεῖ. ταῦτα τὰ ὅρια υἱῶν Ἰούδα κύκλῳ κατὰ δήμους αὐτῶν.",
+        "Rahlfs (1935)": "καὶ τὰ ὅρια αὐτῶν ἀπὸ θαλάσσης ἡ θάλασσα ἡ μεγάλη ὁριεῖ ταῦτα τὰ ὅρια υἱῶν Ιουδα κύκλῳ κατὰ δήμους αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -2284,12 +2534,14 @@
         "1st1K-LXX": "Καὶ τῷ Χαλὲβ υἱῷ Ἰεφοννὴ ἔδωκεν μερίδα ἐν μέσῳ υἱῶν Ἰούδα ἀπὸ προστάγματος τοῦ θεοῦ, καὶ ἔδωκεν αὐτῷ Ἰησοῦς τὴν πόλιν Ἀρβὸκ μητρόπολιν ᾿Ενάκ, αὕτη ἐστὶν",
         "Swete (B/A/א)": "Καὶ τῷ Χαλὲβ υἱῷ Ἰεφοννὴ ἔδωκεν μερίδα ἐν μέσῳ υἱῶν Ἰούδα ἀπὸ προστάγματος τοῦ θεοῦ, καὶ ἔδωκεν αὐτῷ Ἰησοῦς τὴν πόλιν Ἀρβὸκ μητρόπολιν ᾿Ενάκ, αὕτη ἐστὶν",
         "Sixtine/Brenton": "Καὶ τῷ Χάλεβ υἱῷ Ἰεφονῆ ἔδωκε μερίδα ἐν μέσῳ υἱῶν Ἰούδα διὰ προστάγματος τοῦ Θεοῦ· καὶ ἔδωκεν αὐτῷ Ἰησοῦς τὴν πόλιν Ἀρβὸκ μητρόπολιν Ἐνάκ· αὕτη ἐστὶ Χεβρών.",
-        "LXX-Orthodox (Οʹ)": "καὶ τῷ Χάλεβ υἱῷ Ἰεφονὴ ἔδωκε μερίδα ἐν μέσῳ υἱῶν Ἰούδα διὰ προστάγματος τοῦ Θεοῦ, καὶ ἔδωκεν αὐτῷ Ἰησοῦς τὴν πόλιν Ἀρβὸκ μητρόπολιν Ἐνὰκ (αὕτη ἐστὶ Χεβρών)."
+        "LXX-Orthodox (Οʹ)": "καὶ τῷ Χάλεβ υἱῷ Ἰεφονὴ ἔδωκε μερίδα ἐν μέσῳ υἱῶν Ἰούδα διὰ προστάγματος τοῦ Θεοῦ, καὶ ἔδωκεν αὐτῷ Ἰησοῦς τὴν πόλιν Ἀρβὸκ μητρόπολιν Ἐνὰκ (αὕτη ἐστὶ Χεβρών).",
+        "Rahlfs (1935)": "καὶ τῷ Χαλεβ υἱῷ Ιεφοννη ἔδωκεν μερίδα ἐν μέσῳ υἱῶν Ιουδα διὰ προστάγματος τοῦ θεοῦ καὶ ἔδωκεν αὐτῷ Ἰησοῦς τὴν πόλιν Αρβοκ μητρόπολιν Ενακ αὕτη ἐστὶν Χεβρων"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -2298,7 +2550,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -2352,7 +2605,8 @@
               "adopt_text": "διὰ",
               "witnesses": [
                 "Sixtine/Brenton",
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.84
             }
@@ -2453,17 +2707,6 @@
             "Swete (B/A/א)"
           ],
           "reason": "Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "ἐστὶν / ἐστὶ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'Ἰεφοννὴ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἰεφονῆ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'ἀπὸ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over διὰ (Sixtine/Brenton). Also normalised 6 orthographic/surface variation(s).",
@@ -2484,74 +2727,31 @@
       "id": 3132,
       "verse": 14,
       "critical_text": "καὶ ἐξωλέθρευσεν ἐκεῖθεν Χαλὲβ υἱὸς Ἰεφοννὴ τοὺς τρεῖς υἱοὺς Ἐνάκ, τὸν Σουσεὶ καὶ Θοαλμεὶ καὶ τὸν Ἀχειμά.",
-      "confidence": 0.148,
+      "confidence": 0.28,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Swete-Amicarelli": "καὶ ἐξωλέθρευσεν ἐκεῖθεν Χαλὲβ υἱὸς Ἰεφοννὴ τοὺς τρεῖς υἱοὺς Ἐνάκ, τὸν Σουσεὶ καὶ Θοαλμεὶ καὶ τὸν Ἀχειμά.",
         "1st1K-LXX": "καὶ ἐξωλέθρευσεν ἐκεῖθεν χαλὲβ υἱὸς Ἰεφοννὴ τοὺς τρεῖς υἱοὺς Ἐνάκ, τὸν Σουσεὶ καὶ Θοαλμεὶ καὶ τὸν Ἀχειμά.",
         "Swete (B/A/א)": "καὶ ἐξωλέθρευσεν ἐκεῖθεν χαλὲβ υἱὸς Ἰεφοννὴ τοὺς τρεῖς υἱοὺς Ἐνάκ, τὸν Σουσεὶ καὶ Θοαλμεὶ καὶ τὸν Ἀχειμά.",
         "Sixtine/Brenton": "Καὶ ἐξωλόθρευσεν ἐκεῖθεν Χάλεβ υἱὸς Ἰεφονὴ τοὺς τρεῖς υἱοὺς Ἐνὰκ, τὸν Σουσὶ καὶ Θολαμὶ καὶ τὸν Ἀχιμᾶ.",
-        "LXX-Orthodox (Οʹ)": "καὶ ἐξωλόθρευσεν ἐκεῖθεν Χάλεβ υἱὸς Ἰεφονὴ τοὺς τρεῖς υἱοὺς Ἐνάκ, τὸν Σουσὶ καὶ Θολαμὶ καὶ τὸν Ἀχιμᾶ."
+        "LXX-Orthodox (Οʹ)": "καὶ ἐξωλόθρευσεν ἐκεῖθεν Χάλεβ υἱὸς Ἰεφονὴ τοὺς τρεῖς υἱοὺς Ἐνάκ, τὸν Σουσὶ καὶ Θολαμὶ καὶ τὸν Ἀχιμᾶ.",
+        "Rahlfs (1935)": "καὶ ἐξωλέθρευσεν ἐκεῖθεν Χαλεβ υἱὸς Ιεφοννη τοὺς τρεῖς υἱοὺς Ενακ τὸν Σουσι καὶ τὸν Θολμι καὶ τὸν Αχιμα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
-        {
-          "slot_index": 1,
-          "lemma": "ἐξωλέθρευσεν",
-          "lemma_witnesses": [
-            "Swete-Amicarelli",
-            "1st1K-LXX",
-            "Swete (B/A/א)"
-          ],
-          "variants": [
-            {
-              "reading": "ἐξωλόθρευσεν",
-              "adopt_text": "ἐξωλόθρευσεν",
-              "witnesses": [
-                "Sixtine/Brenton",
-                "LXX-Orthodox (Οʹ)"
-              ],
-              "weight_sum": 0.84
-            }
-          ],
-          "note": "[Lexical, morphological, or word-order variant] Adopted 'ἐξωλέθρευσεν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἐξωλόθρευσεν (Sixtine/Brenton).",
-          "word_index": 1,
-          "word_count": 1,
-          "kind": "word",
-          "variant_type": "inflection or spelling (same stem)",
-          "analysis": [
-            {
-              "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
-              "favours": "neither",
-              "reading": "",
-              "key": "",
-              "strength": "info"
-            },
-            {
-              "canon": "external: two-stream policy",
-              "note": "Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.",
-              "favours": "neither",
-              "reading": "",
-              "key": "",
-              "strength": "info"
-            }
-          ],
-          "lemma_key": "εξωλεθρευσεν",
-          "confidence": 0.529,
-          "credited_witnesses": []
-        },
         {
           "slot_index": 5,
           "lemma": "Ἰεφοννὴ",
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -2608,9 +2808,16 @@
                 "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
+            },
+            {
+              "reading": "τὸν Θολμι",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Lexical, morphological, or word-order variant] Adopted 'Θοαλμεὶ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Θολαμὶ (Sixtine/Brenton).",
+          "note": "[Lexical, morphological, or word-order variant] Adopted 'Θοαλμεὶ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Θολαμὶ (Sixtine/Brenton). [Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).]",
           "word_index": 13,
           "word_count": 1,
           "kind": "word",
@@ -2649,6 +2856,17 @@
             "Sixtine/Brenton"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
+        },
+        {
+          "slot_index": 1,
+          "kept_form": "ἐξωλέθρευσεν",
+          "disregarded_forms": [
+            "ἐξωλόθρευσεν"
+          ],
+          "witnesses": [
+            "Sixtine/Brenton"
+          ],
+          "reason": "Koine orthographic doublet (ἐξολεθρ-/οὐθείς/ἔνατος/γιγν-/τετραάρχ-/ἁλεεῖς type)"
         },
         {
           "slot_index": 3,
@@ -2701,21 +2919,20 @@
           "slot_index": -1,
           "kept_form": "(adopted text)",
           "disregarded_forms": [
-            "Σουσεὶ / Σουσὶ",
-            "Ἀχειμά. / Ἀχιμᾶ."
+            "ἐξωλέθρευσεν / ἐξωλόθρευσεν"
           ],
           "witnesses": [
             "LXX-Orthodox (Οʹ)"
           ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
+          "reason": "Apparatus witness, not a variant: Koine orthographic doublet (ἐξολεθρ-/οὐθείς/ἔνατος/γιγν-/τετραάρχ-/ἁλεεῖς type)"
         }
       ],
-      "rationale": "[Lexical, morphological, or word-order variant] Adopted 'ἐξωλέθρευσεν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἐξωλόθρευσεν (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Ἰεφοννὴ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἰεφονὴ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Θοαλμεὶ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Θολαμὶ (Sixtine/Brenton). Also normalised 5 orthographic/surface variation(s).",
+      "rationale": "[Lexical, morphological, or word-order variant] Adopted 'Ἰεφοννὴ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἰεφονὴ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Θοαλμεὶ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Θολαμὶ (Sixtine/Brenton). Also normalised 6 orthographic/surface variation(s).",
       "human_locked": false,
       "analysis": [
         {
           "canon": "confidence",
-          "note": "Verse confidence 15% = product of 3 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).",
+          "note": "Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).",
           "favours": "neither",
           "reading": "",
           "strength": "info",
@@ -2735,12 +2952,14 @@
         "1st1K-LXX": "καὶ ἀνέβη ἐκεῖθεν Χαλὲβ ἐπὶ τοὺς κατοικοῦντας Δαβείρ· τὸ δὲ ὄνομα Δαβεὶρ ἦν τὸ πρότερον Πόλις γραμμάτων.",
         "Swete (B/A/א)": "καὶ ἀνέβη ἐκεῖθεν Χαλὲβ ἐπὶ τοὺς κατοικοῦντας Δαβείρ· τὸ δὲ ὄνομα Δαβεὶρ ἦν τὸ πρότερον Πόλις γραμμάτων.",
         "Sixtine/Brenton": "Καὶ ἀνέβη ἐκεῖθεν Χάλεβ ἐπὶ τοὺς κατοικοῦντας Δαβίρ· τὸ δὲ ὄνομα Δαβὶρ ἦν τὸ πρότερον πόλις Γραμμάτων.",
-        "LXX-Orthodox (Οʹ)": "καὶ ἀνέβη ἐκεῖθεν Χάλεβ ἐπὶ τοὺς κατοικοῦντας Δαβίρ· τὸ δὲ ὄνομα Δαβὶρ ἦν τὸ πρότερον Πόλις γραμμάτων."
+        "LXX-Orthodox (Οʹ)": "καὶ ἀνέβη ἐκεῖθεν Χάλεβ ἐπὶ τοὺς κατοικοῦντας Δαβίρ· τὸ δὲ ὄνομα Δαβὶρ ἦν τὸ πρότερον Πόλις γραμμάτων.",
+        "Rahlfs (1935)": "καὶ ἀνέβη ἐκεῖθεν Χαλεβ ἐπὶ τοὺς κατοικοῦντας Δαβιρ τὸ δὲ ὄνομα Δαβιρ ἦν τὸ πρότερον Πόλις γραμμάτων"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -2809,18 +3028,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Δαβείρ· / Δαβίρ·",
-            "Δαβεὶρ / Δαβὶρ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 6 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Koine/Uncial itacistic spelling (ει / ι equivalence)).",
@@ -2839,12 +3046,14 @@
         "1st1K-LXX": "καὶ εἶπεν Χαλέβ Ὅς ἐὰν λάβῃ καὶ ἐκκόψῃ τὴν Πόλιν τῶν γραμμάτων καὶ κυριεύσῃ αὐτῆς, δώσω αὐτῷ τὴν Ἄσχαν θυγατέρα μου εἰς γυναῖκα.",
         "Swete (B/A/א)": "καὶ εἶπεν Χαλέβ Ὅς ἐὰν λάβῃ καὶ ἐκκόψῃ τὴν Πόλιν τῶν γραμμάτων καὶ κυριεύσῃ αὐτῆς, δώσω αὐτῷ τὴν Ἄσχαν θυγατέρα μου εἰς γυναῖκα.",
         "Sixtine/Brenton": "Καὶ εἶπε Χάλεβ, ὃς ἂν λάβῃ καὶ ἐκκόψῃ τὴν πόλιν τῶν Γραμμάτων καὶ κυριεύσῃ αὐτῆς, δώσω αὐτῷ τὴν Ἀσχὰν θυγατέρα μου εἰς γυναῖκα.",
-        "LXX-Orthodox (Οʹ)": "καὶ εἶπε Χάλεβ· ὃς ἐὰν λάβῃ καὶ ἐκκόψῃ τὴν Πόλιν τῶν γραμμάτων καὶ κυριεύσῃ αὐτῆς, δώσω αὐτῷ τὴν Ἀσχὰν θυγατέρα μου εἰς γυναῖκα·"
+        "LXX-Orthodox (Οʹ)": "καὶ εἶπε Χάλεβ· ὃς ἐὰν λάβῃ καὶ ἐκκόψῃ τὴν Πόλιν τῶν γραμμάτων καὶ κυριεύσῃ αὐτῆς, δώσω αὐτῷ τὴν Ἀσχὰν θυγατέρα μου εἰς γυναῖκα·",
+        "Rahlfs (1935)": "καὶ εἶπεν Χαλεβ ὃς ἐὰν λάβῃ καὶ ἐκκόψῃ τὴν Πόλιν τῶν γραμμάτων καὶ κυριεύσῃ αὐτῆς δώσω αὐτῷ τὴν Αχσαν θυγατέρα μου εἰς γυναῖκα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -2854,7 +3063,8 @@
             "Swete-Amicarelli",
             "1st1K-LXX",
             "Swete (B/A/א)",
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -2890,6 +3100,35 @@
             }
           ],
           "lemma_key": "εαν",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Ἄσχαν",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "Αχσαν",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 18,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ασχαν",
           "confidence": 0.529,
           "credited_witnesses": []
         }
@@ -2971,17 +3210,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Accent or breathing differs between accented editions (editorial interpretation)"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "εἶπεν / εἶπε"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'ἐὰν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἂν (Sixtine/Brenton). Also normalised 7 orthographic/surface variation(s).",
@@ -3009,12 +3237,14 @@
         "1st1K-LXX": "καὶ ἔλαβεν αὐτὴν Γοθονιὴλ υἱὸς Κενὲζ ἀδελφοῦ Χαλέβ· καὶ ἔδωκεν αὐτῷ τὴν Ἄσχαν θυγατέρα αὐτοῦ γυναῖκα.",
         "Swete (B/A/א)": "καὶ ἔλαβεν αὐτὴν Γοθονιὴλ υἱὸς Κενὲζ ἀδελφοῦ Χαλέβ· καὶ ἔδωκεν αὐτῷ τὴν Ἄσχαν θυγατέρα αὐτοῦ γυναῖκα.",
         "Sixtine/Brenton": "Καὶ ἔλαβεν αὐτὴν Γοθονιὴλ υἱὸς Χενὲζ ἀδελφοῦ Χάλεβ· καὶ ἔδωκεν αὐτῷ τὴν Ἀσχὰν θυγατέρα αὐτοῦ γυναῖκα.",
-        "LXX-Orthodox (Οʹ)": "καὶ ἔλαβεν αὐτὴν Γοθονιὴλ υἱὸς Κενὲζ ἀδελφὸς Χάλεβ ὁ νεώτερος καὶ ἔδωκεν αὐτῷ τὴν Ἀσχὰν θυγατέρα αὐτοῦ γυναῖκα."
+        "LXX-Orthodox (Οʹ)": "καὶ ἔλαβεν αὐτὴν Γοθονιὴλ υἱὸς Κενὲζ ἀδελφὸς Χάλεβ ὁ νεώτερος καὶ ἔδωκεν αὐτῷ τὴν Ἀσχὰν θυγατέρα αὐτοῦ γυναῖκα.",
+        "Rahlfs (1935)": "καὶ ἔλαβεν αὐτὴν Γοθονιηλ υἱὸς Κενεζ ἀδελφὸς Χαλεβ ὁ νεώτερος καὶ ἔδωκεν αὐτῷ τὴν Αχσαν θυγατέρα αὐτοῦ αὐτῷ γυναῖκα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -3024,7 +3254,8 @@
             "Swete-Amicarelli",
             "1st1K-LXX",
             "Swete (B/A/א)",
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -3076,12 +3307,13 @@
             {
               "reading": "ἀδελφὸς",
               "witnesses": [
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 6,
           "word_count": 1,
           "kind": "word",
@@ -3104,13 +3336,72 @@
             {
               "reading": "ὁ νεώτερος",
               "witnesses": [
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 8,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Ἄσχαν",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "Αχσαν",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 12,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ασχαν",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "αὐτῷ",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 15,
           "word_count": 0,
           "kind": "word",
           "variant_type": "",
@@ -3180,14 +3471,46 @@
         "1st1K-LXX": "καὶ ἐγένετο ἐν τῷ ἐκπορεύεσθαι αὐτὴν καὶ συνεβουλεύσατο αὐτῶ λέγουσα Αἰτήσομαι τὸν πατέρα μου ἀγρόν· καὶ ἐβόησεν ἐκ τοῦ ὄνου. καὶ εἶπεν αὐτῇ χαλέβ Τί ἐστίν σοι",
         "Swete (B/A/א)": "καὶ ἐγένετο ἐν τῷ ἐκπορεύεσθαι αὐτὴν καὶ συνεβουλεύσατο αὐτῶ λέγουσα Αἰτήσομαι τὸν πατέρα μου ἀγρόν· καὶ ἐβόησεν ἐκ τοῦ ὄνου. καὶ εἶπεν αὐτῇ χαλέβ Τί ἐστίν σοι",
         "Sixtine/Brenton": "Καὶ ἐγένετο ἐν τῷ ἐκπορεύέσθαι αὐτὴν καὶ συνέβουλεύσατο αὐτῷ, λέγουσα, αἰτήσομαι τὸν πατέρα μου ἀγρόν· καὶ ἐβόησεν ἐκ τοῦ ὄνου· καὶ εἶπεν αὐτῇ Χάλεβ, τί ἐστί σοι;",
-        "LXX-Orthodox (Οʹ)": "καὶ ἐγένετο ἐν τῷ ἐκπορεύεσθαι αὐτὴν καὶ συνεβουλεύσατο αὐτῷ λέγουσα· αἰτήσομαι τὸν πατέρα μου ἀγρόν· καὶ ἐβόησεν ἐκ τοῦ ὄνου. καὶ εἶπεν αὐτῇ Χάλεβ· τί ἐστί σοι;"
+        "LXX-Orthodox (Οʹ)": "καὶ ἐγένετο ἐν τῷ ἐκπορεύεσθαι αὐτὴν καὶ συνεβουλεύσατο αὐτῷ λέγουσα· αἰτήσομαι τὸν πατέρα μου ἀγρόν· καὶ ἐβόησεν ἐκ τοῦ ὄνου. καὶ εἶπεν αὐτῇ Χάλεβ· τί ἐστί σοι;",
+        "Rahlfs (1935)": "καὶ ἐγένετο ἐν τῷ εἰσπορεύεσθαι αὐτὴν καὶ συνεβουλεύσατο αὐτῷ λέγουσα αἰτήσομαι τὸν πατέρα μου ἀγρόν καὶ ἐβόησεν ἐκ τοῦ ὄνου καὶ εἶπεν αὐτῇ Χαλεβ τί ἐστίν σοι"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "ἐκπορεύεσθαι",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "εἰσπορεύεσθαι",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 4,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "εκπορευεσθαι",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -3314,17 +3637,6 @@
             "Swete (B/A/א)"
           ],
           "reason": "Punctuation / spacing difference only"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "ἐστίν / ἐστί"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 11 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).",
@@ -3343,12 +3655,14 @@
         "1st1K-LXX": "καὶ εἶπεν αὐτῷ Δός μοι εὐλογίαν, ὅτι εἰς γῆν Νάγεβ δέδωκάς με· δός μοι τὴν Βοθθανείς. καὶ ἔδωκεν αὐτῇ τὴν Γοναιθλὰν τὴν ἄνω καὶ τὴν Γοναιθλὰν τὴν κάτω.",
         "Swete (B/A/א)": "καὶ εἶπεν αὐτῷ Δός μοι εὐλογίαν, ὅτι εἰς γῆν Νάγεβ δέδωκάς με· δός μοι τὴν Βοθθανείς. καὶ ἔδωκεν αὐτῇ τὴν Γοναιθλὰν τὴν ἄνω καὶ τὴν Γοναιθλὰν τὴν κάτω.",
         "Sixtine/Brenton": "Καὶ εἶπεν αὐτῷ, δός μοι εὐλογίαν, ὅτι εἰς γῆν Ναγὲβ δέδωκάς με· δός μοι τὴν Βοτθανίς· καὶ ἔδωκεν αὐτῇ τὴν Γοναιθλὰν τὴν ἄνω καὶ τὴν Γοναιθλὰν τὴν κάτω.",
-        "LXX-Orthodox (Οʹ)": "καὶ εἶπεν αὐτῷ· δός μοι εὐλογίαν, ὅτι εἰς γῆν Ναγὲβ δέδωκάς με· δός μοι τὴν Γολαθμαίν. καὶ ἔδωκεν αὐτῇ Χάλεβ τὴν Γολαθμαὶν τὴν ἄνω καὶ τὴν Γολαθμαὶν τὴν κάτω."
+        "LXX-Orthodox (Οʹ)": "καὶ εἶπεν αὐτῷ· δός μοι εὐλογίαν, ὅτι εἰς γῆν Ναγὲβ δέδωκάς με· δός μοι τὴν Γολαθμαίν. καὶ ἔδωκεν αὐτῇ Χάλεβ τὴν Γολαθμαὶν τὴν ἄνω καὶ τὴν Γολαθμαὶν τὴν κάτω.",
+        "Rahlfs (1935)": "καὶ εἶπεν αὐτῷ δός μοι εὐλογίαν ὅτι εἰς γῆν Ναγεβ δέδωκάς με δός μοι τὴν Γολαθμαιν καὶ ἔδωκεν αὐτῇ Χαλεβ τὴν Γολαθμαιν τὴν ἄνω καὶ τὴν Γολαθμαιν τὴν κάτω"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -3371,12 +3685,13 @@
             {
               "reading": "Γολαθμαίν.",
               "witnesses": [
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.0
             }
           ],
-          "note": "[Lexical, morphological, or word-order variant] Adopted 'Βοθθανείς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βοτθανίς (Sixtine/Brenton). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
+          "note": "[Lexical, morphological, or word-order variant] Adopted 'Βοθθανείς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βοτθανίς (Sixtine/Brenton). [Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).]",
           "word_index": 15,
           "word_count": 1,
           "kind": "word",
@@ -3416,12 +3731,13 @@
             {
               "reading": "Χάλεβ",
               "witnesses": [
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 19,
           "word_count": 0,
           "kind": "word",
@@ -3444,12 +3760,13 @@
             {
               "reading": "Γολαθμαὶν",
               "witnesses": [
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 20,
           "word_count": 1,
           "kind": "word",
@@ -3472,12 +3789,13 @@
             {
               "reading": "Γολαθμαὶν",
               "witnesses": [
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 25,
           "word_count": 1,
           "kind": "word",
@@ -3559,12 +3877,14 @@
         "1st1K-LXX": "Αὓτη ἡ κληρονομία φυλῆς υἱῶν Ἰούδα.",
         "Swete (B/A/א)": "Αὓτη ἡ κληρονομία φυλῆς υἱῶν Ἰούδα.",
         "Sixtine/Brenton": "Αὕτη ἡ κληρονομία φυλῆς υἱῶν Ἰούδα.",
-        "LXX-Orthodox (Οʹ)": "αὕτη ἡ κληρονομία φυλῆς υἱῶν Ἰούδα."
+        "LXX-Orthodox (Οʹ)": "αὕτη ἡ κληρονομία φυλῆς υἱῶν Ἰούδα.",
+        "Rahlfs (1935)": "αὕτη ἡ κληρονομία φυλῆς υἱῶν Ιουδα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -3597,17 +3917,48 @@
         "1st1K-LXX": "Ἐγενήθῆσαν δὲ πόλεις αὐτῶν πόλεις πρὸς τῇ φυλῇ υἱῶν, Ἰούδα ἐφ᾿ ὁρίων Ἐδὼμ ἐπὶ τῆς ἐρήμου, καιβισελεὴλ καὶ Ἄρα καὶ Ἀσὼρ",
         "Swete (B/A/א)": "Ἐγενήθῆσαν δὲ πόλεις αὐτῶν πόλεις πρὸς τῇ φυλῇ υἱῶν, Ἰούδα ἐφ᾿ ὁρίων Ἐδὼμ ἐπὶ τῆς ἐρήμου, καιβισελεὴλ καὶ Ἄρα καὶ Ἀσὼρ",
         "Sixtine/Brenton": "Ἐγενήθησαν δὲ πόλεις αὐτῶν πόλεις πρὸς τῇ φυλῇ υἱῶν Ἰούδα ἐφʼ ὁρίων Ἐδὼμ ἐπὶ τῆς ἐρήμου, καὶ Βαισελεὴλ, καὶ Ἀρὰ, καὶ Ἀσὼρ,",
-        "LXX-Orthodox (Οʹ)": "Ἐγενήθησαν δὲ πόλεις αὐτῶν· πόλις πρώτη φυλῆς υἱῶν Ἰούδα ἐφ' ὁρίων Ἐδὼμ ἐπὶ τῆς ἐρήμου, καὶ Βαισελεὴλ καὶ Ἀρὰ καὶ Ἀσὼρ"
+        "LXX-Orthodox (Οʹ)": "Ἐγενήθησαν δὲ πόλεις αὐτῶν· πόλις πρώτη φυλῆς υἱῶν Ἰούδα ἐφ' ὁρίων Ἐδὼμ ἐπὶ τῆς ἐρήμου, καὶ Βαισελεὴλ καὶ Ἀρὰ καὶ Ἀσὼρ",
+        "Rahlfs (1935)": "ἐγενήθησαν δὲ αἱ πόλεις αὐτῶν πόλις πρώτη φυλῆς υἱῶν Ιουδα ἐφ᾿ ὁρίων Εδωμ ἐπὶ τῆς ἐρήμου Καιβαισελεηλ καὶ Αρα καὶ Ασωρ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
           "slot_index": -1,
-          "lemma": "πόλεις πρὸς τῇ φυλῇ",
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "αἱ",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 2,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "πρὸς τῇ φυλῇ",
           "lemma_witnesses": [
             "1st1K-LXX",
             "Sixtine/Brenton",
@@ -3616,20 +3967,21 @@
           ],
           "variants": [
             {
-              "reading": "πόλις πρώτη φυλῆς",
+              "reading": "πρώτη φυλῆς",
               "witnesses": [
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
-          "word_index": 4,
-          "word_count": 4,
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 5,
+          "word_count": 3,
           "kind": "word",
           "variant_type": "",
           "analysis": [],
-          "lemma_key": "πολεισ προσ τη φυλη",
+          "lemma_key": "προσ τη φυλη",
           "confidence": 0.99,
           "credited_witnesses": []
         },
@@ -3638,7 +3990,8 @@
           "lemma": "Καιβαισελεὴλ",
           "lemma_witnesses": [
             "Swete-Amicarelli",
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -3777,12 +4130,14 @@
         "1st1K-LXX": "καὶ Ἰκὰμ καὶ Ῥεγμὰ καὶ Ἀρουὴλ",
         "Swete (B/A/א)": "καὶ Ἰκὰμ καὶ Ῥεγμὰ καὶ Ἀρουὴλ",
         "Sixtine/Brenton": "καὶ Ἰκὰμ, καὶ Ῥεγμὰ, καὶ Ἀρουὴλ,",
-        "LXX-Orthodox (Οʹ)": "καὶ Ἰκὰμ καὶ Ρεγμὰ καὶ Ἀρουὴλ"
+        "LXX-Orthodox (Οʹ)": "καὶ Ἰκὰμ καὶ Ρεγμὰ καὶ Ἀρουὴλ",
+        "Rahlfs (1935)": "καὶ Ικαμ καὶ Ρεγμα καὶ Αρουηλ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -3836,14 +4191,46 @@
         "1st1K-LXX": "καὶ κάδης καὶ Ἀσοριωνάιν καὶ Μαινὰμ",
         "Swete (B/A/א)": "καὶ κάδης καὶ Ἀσοριωνάιν καὶ Μαινὰμ",
         "Sixtine/Brenton": "καὶ Κάδης, καὶ Ἀσοριωναὶν, καὶ Μαινὰμ,",
-        "LXX-Orthodox (Οʹ)": "καὶ Κάδης καὶ Ἀσοριωναὶν καὶ Μαινὰμ"
+        "LXX-Orthodox (Οʹ)": "καὶ Κάδης καὶ Ἀσοριωναὶν καὶ Μαινὰμ",
+        "Rahlfs (1935)": "καὶ Καδης καὶ Ασοριωναιν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "καὶ Μαινὰμ",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 4,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "και μαιναμ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 1,
@@ -3899,14 +4286,46 @@
         "1st1K-LXX": "καὶ Βαλμαινὰν καὶ αἱ κῶμαι αὐτῶν,",
         "Swete (B/A/א)": "καὶ Βαλμαινὰν καὶ αἱ κῶμαι αὐτῶν,",
         "Sixtine/Brenton": "καὶ Βαλμαινὰν, καὶ αἱ κῶμαι αὐτῶν,",
-        "LXX-Orthodox (Οʹ)": "καὶ Βαλμαινὰν καὶ αἱ κῶμαι αὐτῶν"
+        "LXX-Orthodox (Οʹ)": "καὶ Βαλμαινὰν καὶ αἱ κῶμαι αὐτῶν",
+        "Rahlfs (1935)": "καὶ Μαιναμ καὶ Βαλμαιναν καὶ αἱ κῶμαι αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "καὶ Μαιναμ",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 0,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 1,
@@ -3936,12 +4355,14 @@
         "1st1K-LXX": "καὶ αἱ πόλεις Ἁσερών αὕτη Ἁσώρ,",
         "Swete (B/A/א)": "καὶ αἱ πόλεις Ἁσερών αὕτη Ἁσώρ,",
         "Sixtine/Brenton": "καὶ αἱ πόλεις Ἀσερὼν, αὕτη Ἀσὼρ,",
-        "LXX-Orthodox (Οʹ)": "καὶ αἱ πόλεις Ἀσερὼν (αὕτη Ἀσὼρ)"
+        "LXX-Orthodox (Οʹ)": "καὶ αἱ πόλεις Ἀσερὼν (αὕτη Ἀσὼρ)",
+        "Rahlfs (1935)": "καὶ αἱ πόλεις Ασερων αὕτη Ασωρ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -3984,12 +4405,14 @@
         "1st1K-LXX": "καὶ Σὴν καὶ Σαλμάα καὶ Μωλαδὰ",
         "Swete (B/A/א)": "καὶ Σὴν καὶ Σαλμάα καὶ Μωλαδὰ",
         "Sixtine/Brenton": "καὶ Σὴν, καὶ Σαλμαὰ, καὶ Μωλαδὰ,",
-        "LXX-Orthodox (Οʹ)": "καὶ Σὴν καὶ Σαλμαὰ καὶ Μωλαδᾶ"
+        "LXX-Orthodox (Οʹ)": "καὶ Σὴν καὶ Σαλμαὰ καὶ Μωλαδᾶ",
+        "Rahlfs (1935)": "καὶ Σην καὶ Σαλμαα καὶ Μωλαδα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -4043,12 +4466,14 @@
         "1st1K-LXX": "καὶ Σερεὶ καὶ Βαιφάλαδ",
         "Swete (B/A/א)": "καὶ Σερεὶ καὶ Βαιφάλαδ",
         "Sixtine/Brenton": "καὶ Σερὶ, καὶ Βαιφαλὰθ,",
-        "LXX-Orthodox (Οʹ)": "καὶ Σερὶ καὶ Βαιφαλὰδ"
+        "LXX-Orthodox (Οʹ)": "καὶ Σερὶ καὶ Βαιφαλὰδ",
+        "Rahlfs (1935)": "καὶ Σερι καὶ Βαιφαλαδ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -4058,7 +4483,8 @@
             "Swete-Amicarelli",
             "1st1K-LXX",
             "Swete (B/A/א)",
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -4109,17 +4535,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Koine/Uncial itacistic spelling (ει / ι equivalence)"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Σερεὶ / Σερὶ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'Βαιφάλαδ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βαιφαλὰθ (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).",
@@ -4147,12 +4562,14 @@
         "1st1K-LXX": "καὶ Χολασεωλὰ καὶ Βηρσάβεε καὶ αἱ κῶμα,ι αὐτῶν καὶ αἳ ἐπαύλεις αὐτῶν,",
         "Swete (B/A/א)": "καὶ Χολασεωλὰ καὶ Βηρσάβεε καὶ αἱ κῶμα,ι αὐτῶν καὶ αἳ ἐπαύλεις αὐτῶν,",
         "Sixtine/Brenton": "καὶ Χολασεωλὰ, καὶ Βηρσαβεέ· καὶ αἱ κῶμαι αὐτῶν, καὶ αἱ ἐπαύλεις αὐτῶν,",
-        "LXX-Orthodox (Οʹ)": "καὶ Χολασεωλὰ καὶ Βηρσαβεὲ καὶ αἱ κῶμαι αὐτῶν καὶ αἱ ἐπαύλεις αὐτῶν,"
+        "LXX-Orthodox (Οʹ)": "καὶ Χολασεωλὰ καὶ Βηρσαβεὲ καὶ αἱ κῶμαι αὐτῶν καὶ αἱ ἐπαύλεις αὐτῶν,",
+        "Rahlfs (1935)": "καὶ Χολασεωλα καὶ Βηρσαβεε καὶ αἱ κῶμαι αὐτῶν καὶ αἱ ἐπαύλεις αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -4230,12 +4647,14 @@
         "1st1K-LXX": "Βαλὰ καὶ Βακὼκ καὶ Ἄσομ",
         "Swete (B/A/א)": "Βαλὰ καὶ Βακὼκ καὶ Ἄσομ",
         "Sixtine/Brenton": "Βαλὰ, καὶ Βακὼκ, καὶ Ἀσὸμ,",
-        "LXX-Orthodox (Οʹ)": "Βαλὰ καὶ Βακὼκ καὶ Ἀσὸμ"
+        "LXX-Orthodox (Οʹ)": "Βαλὰ καὶ Βακὼκ καὶ Ἀσὸμ",
+        "Rahlfs (1935)": "Βαλα καὶ Βακωκ καὶ Ασομ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -4289,12 +4708,14 @@
         "1st1K-LXX": "καὶ Ἐλβωυδὰδ καὶ Βαιθὴλ καὶ Ἑρμὰ",
         "Swete (B/A/א)": "καὶ Ἐλβωυδὰδ καὶ Βαιθὴλ καὶ Ἑρμὰ",
         "Sixtine/Brenton": "καὶ Ἐλβωϋδὰδ, καὶ Βαιθὴλ, καὶ Ἑρμὰ,",
-        "LXX-Orthodox (Οʹ)": "καὶ Ἐλβωϋδὰδ καὶ Βαιθὴλ καὶ Ἑρμᾶ"
+        "LXX-Orthodox (Οʹ)": "καὶ Ἐλβωϋδὰδ καὶ Βαιθὴλ καὶ Ἑρμᾶ",
+        "Rahlfs (1935)": "καὶ Ελβωυδαδ καὶ Βαιθηλ καὶ Ερμα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -4348,12 +4769,14 @@
         "1st1K-LXX": "καὶ Σεκελὰκ καὶ Μαχαρεὶμ καὶ Σεθεννὰκ",
         "Swete (B/A/א)": "καὶ Σεκελὰκ καὶ Μαχαρεὶμ καὶ Σεθεννὰκ",
         "Sixtine/Brenton": "καὶ Σεκελὰκ, καὶ Μαχαρὶμ, καὶ Σεθεννὰκ,",
-        "LXX-Orthodox (Οʹ)": "καὶ Σεκελὰκ καὶ Μαχαρὶμ καὶ Σεθεννὰκ"
+        "LXX-Orthodox (Οʹ)": "καὶ Σεκελὰκ καὶ Μαχαρὶμ καὶ Σεθεννὰκ",
+        "Rahlfs (1935)": "καὶ Σεκελακ καὶ Μαχαριμ καὶ Σεθεννακ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -4389,17 +4812,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Punctuation / spacing difference only"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Μαχαρεὶμ / Μαχαρὶμ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Koine/Uncial itacistic spelling (ει / ι equivalence); Punctuation / spacing difference only).",
@@ -4418,14 +4830,46 @@
         "1st1K-LXX": "καἰ Λαβὼς καὶ Σαλὴ καὶ Ἐρωμώθ, πόλεις κθ΄ καὶ αἱ κῶμαι αὐτῶν.",
         "Swete (B/A/א)": "καἰ Λαβὼς καὶ Σαλὴ καὶ Ἐρωμώθ, πόλεις κθ΄ καὶ αἱ κῶμαι αὐτῶν.",
         "Sixtine/Brenton": "καὶ Λαβὼς, καὶ Σαλὴ, καὶ Ἐρωμώθ· πόλεις εἰκοσιεννέα, καὶ αἱ κῶμαι αὐτῶν.",
-        "LXX-Orthodox (Οʹ)": "καὶ Λαβὼς καὶ Σαλὴ καὶ Ἐρωμώθ, πόλεις εἰκοσιεννέα, καὶ αἱ κῶμαι αὐτῶν."
+        "LXX-Orthodox (Οʹ)": "καὶ Λαβὼς καὶ Σαλὴ καὶ Ἐρωμώθ, πόλεις εἰκοσιεννέα, καὶ αἱ κῶμαι αὐτῶν.",
+        "Rahlfs (1935)": "καὶ Λαβως καὶ Σαλη καὶ Ερωμωθ πόλεις κθ᾿ καὶ αἱ κῶμαι αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "εἰκοσιεννέα,",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "κθ᾿",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 7,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "εικοσιεννεα",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -4503,12 +4947,14 @@
         "1st1K-LXX": "Ἐν τῇ πεδινῇ Ἀσταὼλ καὶ Ῥαὰ καὶ Ἄσσα",
         "Swete (B/A/א)": "Ἐν τῇ πεδινῇ Ἀσταὼλ καὶ Ῥαὰ καὶ Ἄσσα",
         "Sixtine/Brenton": "Ἐν τῇ πεδινῇ Ἀσταὼλ, καὶ Ῥάα, καὶ Ἄσσα.",
-        "LXX-Orthodox (Οʹ)": "ἐν τῇ πεδινῇ· Ἀσταὼλ καὶ Ράα καὶ Ἄσσα"
+        "LXX-Orthodox (Οʹ)": "ἐν τῇ πεδινῇ· Ἀσταὼλ καὶ Ράα καὶ Ἄσσα",
+        "Rahlfs (1935)": "ἐν τῇ πεδινῇ Ασταωλ καὶ Ραα καὶ Ασσα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -4562,12 +5008,14 @@
         "1st1K-LXX": "καὶ Ῥαμὲν καὶ Τανὼ καὶ Ἰλουθὼθ καὶ Μαιανεὶ",
         "Swete (B/A/א)": "καὶ Ῥαμὲν καὶ Τανὼ καὶ Ἰλουθὼθ καὶ Μαιανεὶ",
         "Sixtine/Brenton": "Καὶ Ῥάμεν, καὶ Τανὼ, καὶ Ἰλουθὼθ, καὶ Μαιανὶ,",
-        "LXX-Orthodox (Οʹ)": "καὶ Ράμεν καὶ Τανὼ καὶ Ἰλουθὼθ καὶ Μαιανὶ"
+        "LXX-Orthodox (Οʹ)": "καὶ Ράμεν καὶ Τανὼ καὶ Ἰλουθὼθ καὶ Μαιανὶ",
+        "Rahlfs (1935)": "καὶ Ραμεν καὶ Τανω καὶ Ιλουθωθ καὶ Μαιανι"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -4625,17 +5073,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Koine/Uncial itacistic spelling (ει / ι equivalence)"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Μαιανεὶ / Μαιανὶ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 5 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Koine/Uncial itacistic spelling (ει / ι equivalence); Punctuation / spacing difference only).",
@@ -4654,12 +5091,14 @@
         "1st1K-LXX": "καὶ Ἰλουθὼθ καὶ Ὀδολλὰμ καὶ Μεμβρὰ καὶ Σαωχὼ καὶ Ἰαζηκὰ",
         "Swete (B/A/א)": "καὶ Ἰλουθὼθ καὶ Ὀδολλὰμ καὶ Μεμβρὰ καὶ Σαωχὼ καὶ Ἰαζηκὰ",
         "Sixtine/Brenton": "καὶ Ἰερμοὺθ, καὶ Ὀδολλὰμ, καὶ Μεμβρὰ, καὶ Σαωχὼ, καὶ Ἰαζηκὰ,",
-        "LXX-Orthodox (Οʹ)": "καὶ Ἱερμοὺθ καὶ Ὀδολλὰμ καὶ Μεμβρὰ καὶ Σαωχὼ καὶ Ἀζηκὰ"
+        "LXX-Orthodox (Οʹ)": "καὶ Ἱερμοὺθ καὶ Ὀδολλὰμ καὶ Μεμβρὰ καὶ Σαωχὼ καὶ Ἀζηκὰ",
+        "Rahlfs (1935)": "καὶ Ιερμουθ καὶ Οδολλαμ καὶ Μεμβρα καὶ Σαωχω καὶ Αζηκα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -4675,12 +5114,13 @@
             {
               "reading": "Ἀζηκὰ",
               "witnesses": [
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 9,
           "word_count": 1,
           "kind": "word",
@@ -4765,12 +5205,14 @@
         "1st1K-LXX": "καὶ Σακαρεὶμ καὶ Γαδηρὰ καὶ αἱ ἐπαύλεις αὐτῆς, πόλεις δέκα τέσσαρες καὶ αἱ κῶμαι αὐτῶν·",
         "Swete (B/A/א)": "καὶ Σακαρεὶμ καὶ Γαδηρὰ καὶ αἱ ἐπαύλεις αὐτῆς, πόλεις δέκα τέσσαρες καὶ αἱ κῶμαι αὐτῶν·",
         "Sixtine/Brenton": "καὶ Σακαρὶμ, καὶ Γάδηρα, καὶ αἱ ἐπαύλεις αὐτῆς· πόλεις δεκατέσσαρες, καὶ αἱ κῶμαι αὐτῶν.",
-        "LXX-Orthodox (Οʹ)": "καὶ Σακαρὶμ καὶ Γάδηρα καὶ αἱ ἐπαύλεις αὐτῆς, πόλεις δεκατέσσαρες καὶ αἱ κῶμαι αὐτῶν·"
+        "LXX-Orthodox (Οʹ)": "καὶ Σακαρὶμ καὶ Γάδηρα καὶ αἱ ἐπαύλεις αὐτῆς, πόλεις δεκατέσσαρες καὶ αἱ κῶμαι αὐτῶν·",
+        "Rahlfs (1935)": "καὶ Σακαριμ καὶ Γαδηρα καὶ αἱ ἐπαύλεις αὐτῆς πόλεις δέκα τέσσαρες καὶ αἱ κῶμαι αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -4833,17 +5275,6 @@
           "slot_index": -1,
           "kept_form": "(adopted text)",
           "disregarded_forms": [
-            "Σακαρεὶμ / Σακαρὶμ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
             "δέκα τέσσαρες / δεκατέσσαρες"
           ],
           "witnesses": [
@@ -4868,12 +5299,14 @@
         "1st1K-LXX": "Σεννὰ καὶ Ἀδασὰν καὶ Μαγαδὰ Γὰδ",
         "Swete (B/A/א)": "Σεννὰ καὶ Ἀδασὰν καὶ Μαγαδὰ Γὰδ",
         "Sixtine/Brenton": "Σεννὰ, καὶ Ἀδασὰν, καὶ Μαγαδαλγὰδ,",
-        "LXX-Orthodox (Οʹ)": "Σεννὰ καὶ Ἀδασὰν καὶ Μαγαδαλγὰδ"
+        "LXX-Orthodox (Οʹ)": "Σεννὰ καὶ Ἀδασὰν καὶ Μαγαδαλγὰδ",
+        "Rahlfs (1935)": "Σεννα καὶ Αδασαν καὶ Μαγαδαγαδ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -4882,7 +5315,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -4972,12 +5406,14 @@
         "1st1K-LXX": "καὶ Δαλὰλ καὶ Μασφὰ καὶ Ἰακαρεὴλ",
         "Swete (B/A/א)": "καὶ Δαλὰλ καὶ Μασφὰ καὶ Ἰακαρεὴλ",
         "Sixtine/Brenton": "καὶ Δαλὰδ, καὶ Μασφὰ, καὶ Ἰαχαρεὴλ,",
-        "LXX-Orthodox (Οʹ)": "καὶ Δαλὰλ καὶ Μασφὰ καὶ Ἰαχαρεὴλ καὶ Λαχὶς"
+        "LXX-Orthodox (Οʹ)": "καὶ Δαλὰλ καὶ Μασφὰ καὶ Ἰαχαρεὴλ καὶ Λαχὶς",
+        "Rahlfs (1935)": "καὶ Δαλαλ καὶ Μασφα καὶ Ιακαρεηλ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -4987,7 +5423,8 @@
             "Swete-Amicarelli",
             "1st1K-LXX",
             "Swete (B/A/א)",
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -5032,7 +5469,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -5051,7 +5489,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "[Lexical, morphological, or word-order variant] Adopted 'Ἰακαρεὴλ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἰαχαρεὴλ (Sixtine/Brenton). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
+          "note": "[Lexical, morphological, or word-order variant] Adopted 'Ἰακαρεὴλ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἰαχαρεὴλ (Sixtine/Brenton). [Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).]",
           "word_index": 5,
           "word_count": 1,
           "kind": "word",
@@ -5117,12 +5555,14 @@
         "1st1K-LXX": "καὶ Μαχὴς καὶ Βασηδὼθ καὶ Ἰδεαδαλεὰ",
         "Swete (B/A/א)": "καὶ Μαχὴς καὶ Βασηδὼθ καὶ Ἰδεαδαλεὰ",
         "Sixtine/Brenton": "καὶ Βασηδὼθ, καὶ Ἰδεαδαλέα, καὶ",
-        "LXX-Orthodox (Οʹ)": "καὶ Βασηδὼθ καὶ Ἰδεαδαλέα"
+        "LXX-Orthodox (Οʹ)": "καὶ Βασηδὼθ καὶ Ἰδεαδαλέα",
+        "Rahlfs (1935)": "καὶ Λαχης καὶ Βασηδωθ καὶ Ιδεαδαλεα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -5142,9 +5582,16 @@
                 "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
+            },
+            {
+              "reading": "καὶ Λαχης",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'καὶ Μαχὴς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton).",
+          "note": "[Variation unit spanning several words] Adopted 'καὶ Μαχὴς' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). [Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).]",
           "word_index": 0,
           "word_count": 2,
           "kind": "word",
@@ -5178,7 +5625,8 @@
             "Swete-Amicarelli",
             "1st1K-LXX",
             "Swete (B/A/א)",
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -5267,12 +5715,14 @@
         "1st1K-LXX": "καὶ Χαβρὰ καὶ Μαχὲς καὶ Μααχὼς",
         "Swete (B/A/א)": "καὶ Χαβρὰ καὶ Μαχὲς καὶ Μααχὼς",
         "Sixtine/Brenton": "Χαβρά, καὶ Μαχὲς, καὶ Μααχὼς,",
-        "LXX-Orthodox (Οʹ)": "καὶ Χαβρὰ καὶ Μαχὲς καὶ Μααχὼς"
+        "LXX-Orthodox (Οʹ)": "καὶ Χαβρὰ καὶ Μαχὲς καὶ Μααχὼς",
+        "Rahlfs (1935)": "καὶ Χαβρα καὶ Μαχες καὶ Μααχως"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -5282,7 +5732,8 @@
             "Swete-Amicarelli",
             "1st1K-LXX",
             "Swete (B/A/א)",
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -5382,12 +5833,14 @@
         "1st1K-LXX": "καὶ καὶ Γεδδὼρ καὶ Βαγαδιὴλ καὶ Νωμᾶν καὶ Μακηδάν, δέκα αἱ καὶ αἱ κῶμαι αὐτῶν·",
         "Swete (B/A/א)": "καὶ καὶ Γεδδὼρ καὶ Βαγαδιὴλ καὶ Νωμᾶν καὶ Μακηδάν, δέκα αἱ καὶ αἱ κῶμαι αὐτῶν·",
         "Sixtine/Brenton": "καὶ Γεδδὼρ, καὶ Βαγαδιὴλ, καὶ Νωμὰν, καὶ Μαχηδάν· πόλεις ἑκκαίδεκα, καὶ αἱ κῶμαι αὐτῶν·",
-        "LXX-Orthodox (Οʹ)": "καὶ Γεδδὼρ καὶ Βαγαδιὴλ καὶ Νωμὰν καὶ Μαχηδάν, πόλεις ἑκκαίδεκα καὶ αἱ κῶμαι αὐτῶν·"
+        "LXX-Orthodox (Οʹ)": "καὶ Γεδδὼρ καὶ Βαγαδιὴλ καὶ Νωμὰν καὶ Μαχηδάν, πόλεις ἑκκαίδεκα καὶ αἱ κῶμαι αὐτῶν·",
+        "Rahlfs (1935)": "καὶ Γεδδωρ καὶ Βαγαδιηλ καὶ Νωμαν καὶ Μακηδαν πόλεις δεκαὲξ καὶ αἱ κῶμαι αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -5396,7 +5849,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -5453,9 +5907,16 @@
                 "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.84
+            },
+            {
+              "reading": "δεκαὲξ",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Lexical, morphological, or word-order variant] Adopted 'δέκα' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἑκκαίδεκα (Sixtine/Brenton).",
+          "note": "[Lexical, morphological, or word-order variant] Adopted 'δέκα' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ἑκκαίδεκα (Sixtine/Brenton). [Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).]",
           "word_index": 9,
           "word_count": 1,
           "kind": "word",
@@ -5494,7 +5955,8 @@
               "adopt_text": "",
               "witnesses": [
                 "Sixtine/Brenton",
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.84
             }
@@ -5624,12 +6086,14 @@
         "1st1K-LXX": "Λεμνὰ καὶ Ἴθακ καὶ Ἀνὼχ",
         "Swete (B/A/א)": "Λεμνὰ καὶ Ἴθακ καὶ Ἀνὼχ",
         "Sixtine/Brenton": "Λεβνὰ, καὶ Ἰθὰκ, καὶ Ἀνὼχ,",
-        "LXX-Orthodox (Οʹ)": "Λεβνὰ καὶ Ἰθὰκ καὶ Ἀνὼχ"
+        "LXX-Orthodox (Οʹ)": "Λεβνὰ καὶ Ἰθὰκ καὶ Ἀνὼχ",
+        "Rahlfs (1935)": "Λεμνα καὶ Ιθακ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -5638,7 +6102,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -5675,6 +6140,35 @@
             }
           ],
           "lemma_key": "λεμνα",
+          "confidence": 0.529,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "καὶ Ἀνὼχ",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 3,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "και ανωχ",
           "confidence": 0.529,
           "credited_witnesses": []
         }
@@ -5728,14 +6222,46 @@
         "1st1K-LXX": "καὶ Ἰανὰ καὶ Νασεὶβ",
         "Swete (B/A/א)": "καὶ Ἰανὰ καὶ Νασεὶβ",
         "Sixtine/Brenton": "καὶ Ἰανὰ, καὶ Νασὶβ,",
-        "LXX-Orthodox (Οʹ)": "καὶ Ἰανὰ καὶ Νασὶβ"
+        "LXX-Orthodox (Οʹ)": "καὶ Ἰανὰ καὶ Νασὶβ",
+        "Rahlfs (1935)": "καὶ Ανωχ καὶ Ιανα καὶ Νασιβ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "καὶ Ανωχ",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 0,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 1,
@@ -5758,17 +6284,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Koine/Uncial itacistic spelling (ει / ι equivalence)"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Νασεὶβ / Νασὶβ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 2 surface variation(s) (Koine/Uncial itacistic spelling (ει / ι equivalence); Punctuation / spacing difference only).",
@@ -5780,74 +6295,31 @@
       "id": 3162,
       "verse": 44,
       "critical_text": "καὶ Κεειλάμ καὶ Ἀκιεζεὶ καὶ Κεζεὶβ καὶ Βαθησὰρ καὶ Αἰλών, πόλεις δέκα καὶ αἱ κῶμαι αὐτῶν·",
-      "confidence": 0.28,
+      "confidence": 0.529,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Swete-Amicarelli": "καὶ Κεειλάμ καὶ Ἀκιεζεὶ καὶ Κεζεὶβ καὶ Βαθησὰρ καὶ Αἰλών, πόλεις δέκα καὶ αἱ κῶμαι αὐτῶν·",
         "1st1K-LXX": "καὶ Κεειλὰμ καὶ Ἀκιεζεὶ καὶ Κεζεὶβ καὶ Βαθησὰρ καὶ Αἰλών, πόλεις δέκα καὶ αἱ κῶμαι αὐτῶν·",
         "Swete (B/A/א)": "καὶ Κεειλὰμ καὶ Ἀκιεζεὶ καὶ Κεζεὶβ καὶ Βαθησὰρ καὶ Αἰλών, πόλεις δέκα καὶ αἱ κῶμαι αὐτῶν·",
         "Sixtine/Brenton": "καὶ Κεϊλὰμ, καὶ Ἀκιεζὶ, καὶ Κεζὶβ, καὶ Βαθησὰρ, καὶ Αἰλώμ· πόλεις δέκα, καὶ αἱ κῶμαι αὐτῶν·",
-        "LXX-Orthodox (Οʹ)": "καὶ Κεϊλὰμ καὶ Ἀκιεζὶ καὶ Κεζὶβ καὶ Βαθησὰρ καὶ Αἰλώμ, πόλεις δέκα καὶ αἱ κῶμαι αὐτῶν·"
+        "LXX-Orthodox (Οʹ)": "καὶ Κεϊλὰμ καὶ Ἀκιεζὶ καὶ Κεζὶβ καὶ Βαθησὰρ καὶ Αἰλώμ, πόλεις δέκα καὶ αἱ κῶμαι αὐτῶν·",
+        "Rahlfs (1935)": "καὶ Κεϊλαμ καὶ Ακιεζι καὶ Κεζιβ καὶ Βαθησαρ καὶ Αιλων πόλεις δέκα καὶ αἱ κῶμαι αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
-        {
-          "slot_index": 1,
-          "lemma": "Κεειλάμ",
-          "lemma_witnesses": [
-            "Swete-Amicarelli",
-            "1st1K-LXX",
-            "Swete (B/A/א)"
-          ],
-          "variants": [
-            {
-              "reading": "Κεϊλὰμ",
-              "adopt_text": "Κεϊλὰμ",
-              "witnesses": [
-                "Sixtine/Brenton",
-                "LXX-Orthodox (Οʹ)"
-              ],
-              "weight_sum": 0.84
-            }
-          ],
-          "note": "[Lexical, morphological, or word-order variant] Adopted 'Κεειλάμ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Κεϊλὰμ (Sixtine/Brenton).",
-          "word_index": 1,
-          "word_count": 1,
-          "kind": "word",
-          "variant_type": "proper-name spelling",
-          "analysis": [
-            {
-              "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
-              "favours": "neither",
-              "reading": "",
-              "key": "",
-              "strength": "info"
-            },
-            {
-              "canon": "external: two-stream policy",
-              "note": "Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.",
-              "favours": "neither",
-              "reading": "",
-              "key": "",
-              "strength": "info"
-            }
-          ],
-          "lemma_key": "κεειλαμ",
-          "confidence": 0.529,
-          "credited_witnesses": []
-        },
         {
           "slot_index": 9,
           "lemma": "Αἰλών",
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -5889,6 +6361,20 @@
         }
       ],
       "disregarded": [
+        {
+          "slot_index": 1,
+          "kept_form": "Κεειλάμ",
+          "disregarded_forms": [
+            "Κεειλὰμ",
+            "Κεϊλὰμ,"
+          ],
+          "witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)"
+          ],
+          "reason": "Koine/Uncial itacistic spelling (εει / ει equivalence)"
+        },
         {
           "slot_index": 3,
           "kept_form": "Ἀκιεζεὶ",
@@ -5937,21 +6423,22 @@
           "slot_index": -1,
           "kept_form": "(adopted text)",
           "disregarded_forms": [
-            "Ἀκιεζεὶ / Ἀκιεζὶ",
-            "Κεζεὶβ / Κεζὶβ"
+            "Κεειλάμ / Κεϊλὰμ",
+            "Κεειλάμ / Κεϊλαμ"
           ],
           "witnesses": [
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
           ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
+          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (εει / ει equivalence)"
         }
       ],
-      "rationale": "[Lexical, morphological, or word-order variant] Adopted 'Κεειλάμ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Κεϊλὰμ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Αἰλών' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Αἰλώμ (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).",
+      "rationale": "[Lexical, morphological, or word-order variant] Adopted 'Αἰλών' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Αἰλώμ (Sixtine/Brenton). Also normalised 5 orthographic/surface variation(s).",
       "human_locked": false,
       "analysis": [
         {
           "canon": "confidence",
-          "note": "Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).",
+          "note": "Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).",
           "favours": "neither",
           "reading": "",
           "strength": "info",
@@ -5971,12 +6458,14 @@
         "1st1K-LXX": "Ἀκκαρὼν καὶ αἱ κῶμαι αὐτῆς καὶ αἱ ἐπαύλεις αὐτῶν·",
         "Swete (B/A/א)": "Ἀκκαρὼν καὶ αἱ κῶμαι αὐτῆς καὶ αἱ ἐπαύλεις αὐτῶν·",
         "Sixtine/Brenton": "Ἀκκαρὼν, καὶ αἱ κῶμαι αὐτῆς, καὶ αἱ ἐπαύλεις αὐτῶν,",
-        "LXX-Orthodox (Οʹ)": "Ἀκκαρὼν καὶ αἱ κῶμαι αὐτῆς καὶ αἱ ἐπαύλεις αὐτῶν·"
+        "LXX-Orthodox (Οʹ)": "Ἀκκαρὼν καὶ αἱ κῶμαι αὐτῆς καὶ αἱ ἐπαύλεις αὐτῶν·",
+        "Rahlfs (1935)": "Ακκαρων καὶ αἱ κῶμαι αὐτῆς καὶ αἱ ἐπαύλεις αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -6030,12 +6519,14 @@
         "1st1K-LXX": "ἀπὸ Ἀκκαρὼν Γέμνα· καὶ πᾶσαι ὃσαι εἰσὶν πλησίον Ἀσηδὼθ καὶ αἱ κῶμαι αὐτῶν·",
         "Swete (B/A/א)": "ἀπὸ Ἀκκαρὼν Γέμνα· καὶ πᾶσαι ὃσαι εἰσὶν πλησίον Ἀσηδὼθ καὶ αἱ κῶμαι αὐτῶν·",
         "Sixtine/Brenton": "ἀπὸ Ἀκκαρὼν Γεμνά· καὶ πᾶσαι ὅσαι εἰσὶ πλησίον Ἀσηδώθ· καὶ αἱ κῶμαι αὐτῶν,",
-        "LXX-Orthodox (Οʹ)": "ἀπὸ Ἀκκαρὼν Γεμνὰ καὶ πᾶσαι, ὅσαι εἰσὶ πλησίον Ἀσηδώθ, καὶ αἱ κῶμαι αὐτῶν·"
+        "LXX-Orthodox (Οʹ)": "ἀπὸ Ἀκκαρὼν Γεμνὰ καὶ πᾶσαι, ὅσαι εἰσὶ πλησίον Ἀσηδώθ, καὶ αἱ κῶμαι αὐτῶν·",
+        "Rahlfs (1935)": "ἀπὸ Ακκαρων Γεμνα καὶ πᾶσαι ὅσαι εἰσὶν πλησίον Ασηδωθ καὶ αἱ κῶμαι αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -6094,17 +6585,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Punctuation / spacing difference only"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "εἰσὶν / εἰσὶ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 5 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).",
@@ -6123,12 +6603,14 @@
         "1st1K-LXX": "Ἀσειεδὼθ καὶ αἱ κῶμαι αὐτῆς καὶ αἱ ἐπαύλεις αὐτῆς· Γάζα καὶ αἱ κῶμαι αὐτῆς καὶ αἱ ἐπαύλεις αὐτῆς ἕως τοῦ χειμάρρου Αἰγύπτου· καὶ ἡ θάλασσα ἡ μεγάλη διορίζει.",
         "Swete (B/A/א)": "Ἀσειεδὼθ καὶ αἱ κῶμαι αὐτῆς καὶ αἱ ἐπαύλεις αὐτῆς· Γάζα καὶ αἱ κῶμαι αὐτῆς καὶ αἱ ἐπαύλεις αὐτῆς ἕως τοῦ χειμάρρου Αἰγύπτου· καὶ ἡ θάλασσα ἡ μεγάλη διορίζει.",
         "Sixtine/Brenton": "Ἀσιεδὼθ, καὶ αἱ κῶμαι αὐτῆς, καὶ αἱ ἐπαύλεις αὐτῆς· Γάζα, καὶ αἱ κῶμαι αὐτῆς, καὶ ἐπαύλεις αὐτῆς ἕως τοῦ χειμάῤῥου Αἰγύπτου, καὶ ἡ θάλασσα ἡ μεγάλη διορίζει.",
-        "LXX-Orthodox (Οʹ)": "Ἀσιεδὼθ καὶ αἱ κῶμαι αὐτῆς καὶ αἱ ἐπαύλεις αὐτῆς· Γάζα καὶ αἱ κῶμαι αὐτῆς καὶ αἱ ἐπαύλεις αὐτῆς ἕως τοῦ χειμάρρου Αἰγύπτου· καὶ ἡ θάλασσα ἡ μεγάλη διορίζει."
+        "LXX-Orthodox (Οʹ)": "Ἀσιεδὼθ καὶ αἱ κῶμαι αὐτῆς καὶ αἱ ἐπαύλεις αὐτῆς· Γάζα καὶ αἱ κῶμαι αὐτῆς καὶ αἱ ἐπαύλεις αὐτῆς ἕως τοῦ χειμάρρου Αἰγύπτου· καὶ ἡ θάλασσα ἡ μεγάλη διορίζει.",
+        "Rahlfs (1935)": "Ασιεδωθ καὶ αἱ κῶμαι αὐτῆς καὶ αἱ ἐπαύλεις αὐτῆς Γάζα καὶ αἱ κῶμαι αὐτῆς καὶ αἱ ἐπαύλεις αὐτῆς ἕως τοῦ χειμάρρου Αἰγύπτου καὶ ἡ θάλασσα ἡ μεγάλη διορίζει"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -6138,7 +6620,8 @@
             "Swete-Amicarelli",
             "1st1K-LXX",
             "Swete (B/A/א)",
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -6244,17 +6727,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Punctuation / spacing difference only"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Ἀσειεδὼθ / Ἀσιεδὼθ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "[Omission in some witnesses] Adopted 'αἱ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). Also normalised 6 orthographic/surface variation(s).",
@@ -6282,12 +6754,14 @@
         "1st1K-LXX": "Καὶ ἐν τῇ ὀρεινῇ Σαμεὶρ καὶ Ἰεθὲρ καὶ Σωχὰ",
         "Swete (B/A/א)": "Καὶ ἐν τῇ ὀρεινῇ Σαμεὶρ καὶ Ἰεθὲρ καὶ Σωχὰ",
         "Sixtine/Brenton": "Καὶ ἐν τῇ ὀρεινῇ Σαμὶρ, καὶ Ἰεθὲρ, καὶ Σωχὰ,",
-        "LXX-Orthodox (Οʹ)": "καὶ ἐν τῇ ὀρεινῇ· Σαμὶρ καὶ Ἰεθὲρ καὶ Σωχὰ"
+        "LXX-Orthodox (Οʹ)": "καὶ ἐν τῇ ὀρεινῇ· Σαμὶρ καὶ Ἰεθὲρ καὶ Σωχὰ",
+        "Rahlfs (1935)": "καὶ ἐν τῇ ὀρεινῇ Σαμιρ καὶ Ιεθερ καὶ Σωχα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -6323,17 +6797,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Punctuation / spacing difference only"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Σαμεὶρ / Σαμὶρ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Koine/Uncial itacistic spelling (ει / ι equivalence); Punctuation / spacing difference only).",
@@ -6352,12 +6815,14 @@
         "1st1K-LXX": "καὶ Ῥεννὰ καὶ Πόλις γραμμάτων, αὕτη Δαβείρ,",
         "Swete (B/A/א)": "καὶ Ῥεννὰ καὶ Πόλις γραμμάτων, αὕτη Δαβείρ,",
         "Sixtine/Brenton": "καὶ Ῥεννὰ, καὶ πόλις Γραμμάτων, αὕτη Δαβὶρ,",
-        "LXX-Orthodox (Οʹ)": "καὶ Ρεννὰ καὶ Πόλις γραμμάτων (αὕτη Δαβὶρ)"
+        "LXX-Orthodox (Οʹ)": "καὶ Ρεννὰ καὶ Πόλις γραμμάτων (αὕτη Δαβὶρ)",
+        "Rahlfs (1935)": "καὶ Ρεννα καὶ Πόλις γραμμάτων αὕτη Δαβιρ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -6404,17 +6869,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Koine/Uncial itacistic spelling (ει / ι equivalence)"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Δαβείρ, / Δαβὶρ)"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 4 surface variation(s) (Accentuation / capitalisation / breathing convention; Koine/Uncial itacistic spelling (ει / ι equivalence); Punctuation / spacing difference only).",
@@ -6433,12 +6887,14 @@
         "1st1K-LXX": "καὶ Ἀνὼν καὶ Ἐσκαιμὰν καὶ Αἰσὰμ",
         "Swete (B/A/א)": "καὶ Ἀνὼν καὶ Ἐσκαιμὰν καὶ Αἰσὰμ",
         "Sixtine/Brenton": "καὶ Ἀνὼν, καὶ Ἒς, καὶ Μὰν, καὶ Αἰσὰμ,",
-        "LXX-Orthodox (Οʹ)": "καὶ Ἀνὼν καὶ Ἐσκαιμὰν καὶ Αἰσὰμ"
+        "LXX-Orthodox (Οʹ)": "καὶ Ἀνὼν καὶ Ἐσκαιμὰν καὶ Αἰσὰμ",
+        "Rahlfs (1935)": "καὶ Ανων καὶ Εσκαιμαν καὶ Αισαμ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -6492,12 +6948,14 @@
         "1st1K-LXX": "καὶ Γόσομ καὶ Χαλοὺ καὶ Χαννά, πόλεις ἕνδεκα καὶ αἱ κῶμαι αὐτῶν·",
         "Swete (B/A/א)": "καὶ Γόσομ καὶ Χαλοὺ καὶ Χαννά, πόλεις ἕνδεκα καὶ αἱ κῶμαι αὐτῶν·",
         "Sixtine/Brenton": "καὶ Γοσὸμ, καὶ Χαλοὺ, καὶ Χαννὰ, καὶ Γηλώμ· πόλεις ἕνδεκα, καὶ αἱ κῶμαι αὐτῶν·",
-        "LXX-Orthodox (Οʹ)": "καὶ Γοσὸμ καὶ Χαλοὺ καὶ Χαννά, πόλεις ἕνδεκα καὶ αἱ κῶμαι αὐτῶν·"
+        "LXX-Orthodox (Οʹ)": "καὶ Γοσὸμ καὶ Χαλοὺ καὶ Χαννά, πόλεις ἕνδεκα καὶ αἱ κῶμαι αὐτῶν·",
+        "Rahlfs (1935)": "καὶ Γοσομ καὶ Χαλου καὶ Χαννα πόλεις ἕνδεκα καὶ αἱ κῶμαι αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -6507,7 +6965,8 @@
             "Swete-Amicarelli",
             "1st1K-LXX",
             "Swete (B/A/א)",
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -6618,12 +7077,14 @@
         "1st1K-LXX": "Αἰρὲμ καὶ Ῥεμνὰ καὶ Σομὰ",
         "Swete (B/A/א)": "Αἰρὲμ καὶ Ῥεμνὰ καὶ Σομὰ",
         "Sixtine/Brenton": "Αἰρὲμ, καὶ Ῥεμνὰ, καὶ Σομὰ,",
-        "LXX-Orthodox (Οʹ)": "Αἰρὲμ καὶ Ρεμνὰ καὶ Σομὰ"
+        "LXX-Orthodox (Οʹ)": "Αἰρὲμ καὶ Ρεμνὰ καὶ Σομὰ",
+        "Rahlfs (1935)": "Αιρεμ καὶ Ρεμνα καὶ Σομα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -6677,12 +7138,14 @@
         "1st1K-LXX": "καὶ Ἰεμάειν καὶ Βαιθαχοὺ καὶ Φακουὰ",
         "Swete (B/A/א)": "καὶ Ἰεμάειν καὶ Βαιθαχοὺ καὶ Φακουὰ",
         "Sixtine/Brenton": "καὶ Ἰεμαῒν, καὶ Βαιθαχοὺ, καὶ Φακουὰ,",
-        "LXX-Orthodox (Οʹ)": "καὶ Ἰεμαΐν καὶ Βαιθαχοὺ καὶ Φακουὰ"
+        "LXX-Orthodox (Οʹ)": "καὶ Ἰεμαΐν καὶ Βαιθαχοὺ καὶ Φακουὰ",
+        "Rahlfs (1935)": "καὶ Ιεμαϊν καὶ Βαιθαχου καὶ Φακουα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -6721,17 +7184,6 @@
             "Swete (B/A/א)"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Ἰεμάειν / Ἰεμαΐν"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Koine/Uncial itacistic spelling (ει / ι equivalence); Punctuation / spacing difference only).",
@@ -6750,12 +7202,14 @@
         "1st1K-LXX": "καὶ Εὑμὰ καὶ πόλις Ἀρβόκ, αὕτη ἐστὶν Χεβρών, καὶ Σώρθ, πόλεις ἐννέα καὶ αἱ ἐπαύλεις αὐτῶν·",
         "Swete (B/A/א)": "καὶ Εὑμὰ καὶ πόλις Ἀρβόκ, αὕτη ἐστὶν Χεβρών, καὶ Σώρθ, πόλεις ἐννέα καὶ αἱ ἐπαύλεις αὐτῶν·",
         "Sixtine/Brenton": "καὶ Εὐμὰ, καὶ πόλις Ἀρβὸκ, αὕτη ἐστὶ Χεβρὼν, καὶ Σωραίθ· πόλεις ἐννέα, καὶ αἱ ἐπαύλεις αὐτῶν·",
-        "LXX-Orthodox (Οʹ)": "καὶ Εὐμὰ καὶ πόλις Ἀρβὸκ (αὕτη ἐστὶ Χεβρὼν) καὶ Σωραίθ, πόλεις ἐννέα καὶ αἱ ἐπαύλεις αὐτῶν·"
+        "LXX-Orthodox (Οʹ)": "καὶ Εὐμὰ καὶ πόλις Ἀρβὸκ (αὕτη ἐστὶ Χεβρὼν) καὶ Σωραίθ, πόλεις ἐννέα καὶ αἱ ἐπαύλεις αὐτῶν·",
+        "Rahlfs (1935)": "καὶ Ευμα καὶ πόλις Αρβοκ αὕτη ἐστὶν Χεβρων καὶ Σωρθ πόλεις ἐννέα καὶ αἱ ἐπαύλεις αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -6764,7 +7218,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -6860,17 +7315,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Punctuation / spacing difference only"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "ἐστὶν / ἐστὶ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'Σώρθ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Σωραίθ (Sixtine/Brenton). Also normalised 5 orthographic/surface variation(s).",
@@ -6898,12 +7342,14 @@
         "1st1K-LXX": "Μαὼρ καὶ Χερμὲλ καὶ Ὀζεὶβ καὶ",
         "Swete (B/A/א)": "Μαὼρ καὶ Χερμὲλ καὶ Ὀζεὶβ καὶ",
         "Sixtine/Brenton": "Μαὼρ, καὶ Χερμὲλ, καὶ Ὀζὶβ, καὶ Ἰτὰν,",
-        "LXX-Orthodox (Οʹ)": "Μαὼρ καὶ Χερμὲλ καὶ Ὀζὶβ καὶ Ἰτὰν"
+        "LXX-Orthodox (Οʹ)": "Μαὼρ καὶ Χερμὲλ καὶ Ὀζὶβ καὶ Ἰτὰν",
+        "Rahlfs (1935)": "Μαωρ καὶ Χερμελ καὶ Οζιβ καὶ Ιταν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -6951,17 +7397,6 @@
             "Swete (B/A/א)"
           ],
           "reason": "Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Ὀζεὶβ / Ὀζὶβ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 4 surface variation(s) (Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant; Koine/Uncial itacistic spelling (ει / ι equivalence); Punctuation / spacing difference only).",
@@ -6980,12 +7415,14 @@
         "1st1K-LXX": "καὶ Ἰαριὴλ καὶ Ἰαρεικὰμ καὶ Ζακανάειμ",
         "Swete (B/A/א)": "καὶ Ἰαριὴλ καὶ Ἰαρεικὰμ καὶ Ζακανάειμ",
         "Sixtine/Brenton": "καὶ Ἰαριὴλ, καὶ Ἀρικὰμ, καὶ Ζακαναῒμ,",
-        "LXX-Orthodox (Οʹ)": "καὶ Ἰαριὴλ καὶ Ἀρικὰμ καὶ Ζακαναΐμ"
+        "LXX-Orthodox (Οʹ)": "καὶ Ἰαριὴλ καὶ Ἀρικὰμ καὶ Ζακαναΐμ",
+        "Rahlfs (1935)": "καὶ Ιαριηλ καὶ Ιαρικαμ καὶ Ζακαναϊμ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -6994,7 +7431,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -7057,17 +7495,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Koine/Uncial itacistic spelling (ει / ι equivalence)"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Ζακανάειμ / Ζακαναΐμ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "[Lexical, morphological, or word-order variant] Adopted 'Ἰαρεικὰμ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἀρικὰμ (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).",
@@ -7095,12 +7522,14 @@
         "1st1K-LXX": "καὶ Γαβαὰ καὶ Θαμναθά, πόλεις ἐννέα καὶ αἱ κῶμαι αὐτῶν·",
         "Swete (B/A/א)": "καὶ Γαβαὰ καὶ Θαμναθά, πόλεις ἐννέα καὶ αἱ κῶμαι αὐτῶν·",
         "Sixtine/Brenton": "καὶ Γαβαὰ, καὶ Θαμναθά· πόλεις ἐννέα, καὶ αἱ κῶμαι αὐτῶν·",
-        "LXX-Orthodox (Οʹ)": "καὶ Γαβαὰ καὶ Θαμναθά, πόλεις ἐννέα καὶ αἱ κῶμαι αὐτῶν·"
+        "LXX-Orthodox (Οʹ)": "καὶ Γαβαὰ καὶ Θαμναθά, πόλεις ἐννέα καὶ αἱ κῶμαι αὐτῶν·",
+        "Rahlfs (1935)": "καὶ Γαβαα καὶ Θαμναθα πόλεις ἐννέα καὶ αἱ κῶμαι αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -7154,12 +7583,14 @@
         "1st1K-LXX": "Ἁλουὰ καὶ Βαιθσοὺρ καὶ Γεδδὼν",
         "Swete (B/A/א)": "Ἁλουὰ καὶ Βαιθσοὺρ καὶ Γεδδὼν",
         "Sixtine/Brenton": "Αἰλουὰ, καὶ Βηθσοὺρ, καὶ Γεδδὼν,",
-        "LXX-Orthodox (Οʹ)": "Ἀλουὰ καὶ Βαιθσοὺρ καὶ Γεδδὼν"
+        "LXX-Orthodox (Οʹ)": "Ἀλουὰ καὶ Βαιθσοὺρ καὶ Γεδδὼν",
+        "Rahlfs (1935)": "Αλουα καὶ Βαιθσουρ καὶ Γεδδων"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -7169,7 +7600,8 @@
             "Swete-Amicarelli",
             "1st1K-LXX",
             "Swete (B/A/א)",
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -7247,39 +7679,42 @@
         "1st1K-LXX": "καὶ Μαγαρὼθ καὶ Βαιθανὰμ καὶ Θεκούμ, πόλεις ἓξ καὶ αἱ κῶμαι αὐτῶν· Θεκὼ καὶ Ἐφράθα, αὕτη ἐστὶν καὶ Φαγὼρ καὶ Αἰτὰν καὶ Κουλὸν καὶ Τατὰμ καὶ Ἐωβὴς καὶ Καρὲμ Γαλὲμ καὶ Θεθὴρ καὶ Μανοχώ, πόλεις ἕνδεκα καὶ αἱ κῶμαι αὐτ’",
         "Swete (B/A/א)": "καὶ Μαγαρὼθ καὶ Βαιθανὰμ καὶ Θεκούμ, πόλεις ἓξ καὶ αἱ κῶμαι αὐτῶν· Θεκὼ καὶ Ἐφράθα, αὕτη ἐστὶν καὶ Φαγὼρ καὶ Αἰτὰν καὶ Κουλὸν καὶ Τατὰμ καὶ Ἐωβὴς καὶ Καρὲμ Γαλὲμ καὶ Θεθὴρ καὶ Μανοχώ, πόλεις ἕνδεκα καὶ αἱ κῶμαι αὐτ’",
         "Sixtine/Brenton": "καὶ Μαγαρὼθ, καὶ Βαιθανὰμ, καὶ Θεκούμ· πόλεις ἓξ, καὶ αἱ κῶμαι αὐτῶν· Θεκὼ, καὶ Ἐφραθὰ, αὕτη ἐστὶ Βαιθλεὲμ, καὶ Φαγὼρ, καὶ Αἰτὰν, καὶ Κουλὸν, καὶ Τατὰμ, καὶ Θωβὴς, καὶ Καρὲμ, καὶ Γαλὲμ καὶ Θεθὴρ, καὶ Μανοχώ· πόλεις ἕνδεκα, καὶ αἱ κῶμαι αὐτῶν·",
-        "LXX-Orthodox (Οʹ)": "καὶ Μαγαρὼθ καὶ Βαιθανὰμ καὶ Θεκούμ, πόλεις ἓξ καὶ αἱ κῶμαι αὐτῶν· Θεκὼ καὶ Ἐφραθὰ (αὕτη ἐστὶ Βηθλεὲμ) καὶ Φαγὼρ καὶ Αἰτὰν καὶ Κουλὸν καὶ Τατὰμ καὶ Θωβὴς καὶ Καρὲμ καὶ Γαλὲμ καὶ Θεθὴρ καὶ Μανοχώ, πόλεις ἕνδεκα καὶ αἱ κῶμαι αὐτῶν·"
+        "LXX-Orthodox (Οʹ)": "καὶ Μαγαρὼθ καὶ Βαιθανὰμ καὶ Θεκούμ, πόλεις ἓξ καὶ αἱ κῶμαι αὐτῶν· Θεκὼ καὶ Ἐφραθὰ (αὕτη ἐστὶ Βηθλεὲμ) καὶ Φαγὼρ καὶ Αἰτὰν καὶ Κουλὸν καὶ Τατὰμ καὶ Θωβὴς καὶ Καρὲμ καὶ Γαλὲμ καὶ Θεθὴρ καὶ Μανοχώ, πόλεις ἕνδεκα καὶ αἱ κῶμαι αὐτῶν·",
+        "Rahlfs (1935)": "καὶ Μαγαρωθ καὶ Βαιθαναμ καὶ Θεκουμ πόλεις ἓξ καὶ αἱ κῶμαι αὐτῶν Θεκω καὶ Εφραθα αὕτη ἐστὶν Βαιθλεεμ καὶ Φαγωρ καὶ Αιταν καὶ Κουλον καὶ Ταταμ καὶ Εωβης καὶ Καρεμ καὶ Γαλεμ καὶ Θεθηρ καὶ Μανοχω πόλεις ἕνδεκα καὶ αἱ κῶμαι αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
           "slot_index": -1,
-          "lemma": "ἐστὶν Βαιθλέεμ,",
+          "lemma": "Βαιθλέεμ,",
           "lemma_witnesses": [
             "1st1K-LXX",
             "Sixtine/Brenton",
             "Swete (B/A/א)",
-            "Swete-Amicarelli"
+            "Swete-Amicarelli",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
-              "reading": "ἐστὶ Βηθλεὲμ)",
+              "reading": "Βηθλεὲμ)",
               "witnesses": [
                 "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
-          "word_index": 16,
-          "word_count": 2,
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 17,
+          "word_count": 1,
           "kind": "word",
           "variant_type": "",
           "analysis": [],
-          "lemma_key": "εστιν βαιθλεεμ",
+          "lemma_key": "βαιθλεεμ",
           "confidence": 0.529,
           "credited_witnesses": []
         },
@@ -7289,7 +7724,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -7561,12 +7997,14 @@
         "1st1K-LXX": "καριαθβάαλ, αὕτη ἡ πόλις Ἰαρείμ, καὶ Σωθηβά, πόλεις δύο καὶ αἳ ἐπαύλεις αὐτῶν.",
         "Swete (B/A/א)": "καριαθβάαλ, αὕτη ἡ πόλις Ἰαρείμ, καὶ Σωθηβά, πόλεις δύο καὶ αἳ ἐπαύλεις αὐτῶν.",
         "Sixtine/Brenton": "Καριαθβαὰλ, αὕτη ἡ πόλις Ἰαρὶμ, καὶ Σωθηβᾶ· πόλεις δύο, καὶ αἱ ἐπαύλεις αὐτῶν·",
-        "LXX-Orthodox (Οʹ)": "Καριαθβαὰλ (αὕτη ἡ πόλις Ἰαρὶμ) καὶ Σωθηβᾶ, πόλεις δύο καὶ αἱ ἐπαύλεις αὐτῶν"
+        "LXX-Orthodox (Οʹ)": "Καριαθβαὰλ (αὕτη ἡ πόλις Ἰαρὶμ) καὶ Σωθηβᾶ, πόλεις δύο καὶ αἱ ἐπαύλεις αὐτῶν",
+        "Rahlfs (1935)": "Καριαθβααλ αὕτη ἡ πόλις Ιαριμ καὶ Σωθηβα πόλεις δύο καὶ αἱ ἐπαύλεις αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -7640,17 +8078,6 @@
             "Swete (B/A/א)"
           ],
           "reason": "Punctuation / spacing difference only"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "Ἰαρείμ, / Ἰαρὶμ)"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 6 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Koine/Uncial itacistic spelling (ει / ι equivalence); Punctuation / spacing difference only).",
@@ -7669,14 +8096,46 @@
         "1st1K-LXX": "καὶ Βαδδαργεὶς καὶ Θαραβαὰμ καὶ Αἰνὼν",
         "Swete (B/A/א)": "καὶ Βαδδαργεὶς καὶ Θαραβαὰμ καὶ Αἰνὼν",
         "Sixtine/Brenton": "καὶ Βαδδαργεὶς, καὶ Θαραβαὰμ, καὶ Αἰνὼν,",
-        "LXX-Orthodox (Οʹ)": "καὶ Βαδδαργεὶς καὶ Θαραβαὰμ καὶ Αἰνὼν"
+        "LXX-Orthodox (Οʹ)": "καὶ Βαδδαργεὶς καὶ Θαραβαὰμ καὶ Αἰνὼν",
+        "Rahlfs (1935)": "καὶ Βαδδαργις καὶ Θαραβααμ καὶ Αινων καὶ Αιχιοζα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "καὶ Αιχιοζα",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 6,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 1,
@@ -7728,12 +8187,14 @@
         "1st1K-LXX": "καὶ Αἰχιοδὰ καὶ Ναφλαζὼν καὶ αἱ πόλεις Σάδωμ καὶ Ἀκνάδης, πόλεις ἑπτὰ καὶ αἱ κῶμαι αὐτῶν.",
         "Swete (B/A/א)": "καὶ Αἰχιοδὰ καὶ Ναφλαζὼν καὶ αἱ πόλεις Σάδωμ καὶ Ἀκνάδης, πόλεις ἑπτὰ καὶ αἱ κῶμαι αὐτῶν.",
         "Sixtine/Brenton": "καὶ Αἰοχιοζὰ, καὶ Ναφλαζὼν, καὶ αἱ πόλεις Σαδῶν, καὶ Ἀρκάδης· πόλεις ἑπτὰ, καὶ αἱ κῶμαι αὐτῶν.",
-        "LXX-Orthodox (Οʹ)": "καὶ Αἰχιοζὰ καὶ Ναφλαζὼν καὶ αἱ πόλεις Σαδὼν καὶ Ἀγκάδης, πόλεις ἑπτὰ καὶ αἱ κῶμαι αὐτῶν."
+        "LXX-Orthodox (Οʹ)": "καὶ Αἰχιοζὰ καὶ Ναφλαζὼν καὶ αἱ πόλεις Σαδὼν καὶ Ἀγκάδης, πόλεις ἑπτὰ καὶ αἱ κῶμαι αὐτῶν.",
+        "Rahlfs (1935)": "καὶ Ναφλαζων καὶ αἱ πόλεις Σαδωμ καὶ Ανκαδης πόλεις ἑπτὰ καὶ αἱ κῶμαι αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -7751,9 +8212,16 @@
                 "Sixtine/Brenton"
               ],
               "weight_sum": 0.84
+            },
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Lexical, morphological, or word-order variant] Adopted 'Αἰχιοζὰ' [Swete-Amicarelli] (weight 0.93, confidence 53%) over Αἰοχιοζὰ (Sixtine/Brenton).",
+          "note": "[Lexical, morphological, or word-order variant] Adopted 'Αἰχιοζὰ' [Swete-Amicarelli] (weight 0.93, confidence 53%) over Αἰοχιοζὰ (Sixtine/Brenton). [Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).]",
           "word_index": 1,
           "word_count": 1,
           "kind": "word",
@@ -7803,9 +8271,16 @@
                 "LXX-Orthodox (Οʹ)"
               ],
               "weight_sum": 0.0
+            },
+            {
+              "reading": "Σαδωμ καὶ Ανκαδης",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'Σάδωμ καὶ Ἀκνάδης' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Σαδῶν καὶ Ἀρκάδης (Sixtine/Brenton). [Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.]",
+          "note": "[Variation unit spanning several words] Adopted 'Σάδωμ καὶ Ἀκνάδης' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Σαδῶν καὶ Ἀρκάδης (Sixtine/Brenton). [Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).]",
           "word_index": 7,
           "word_count": 3,
           "kind": "word",
@@ -7894,12 +8369,14 @@
         "1st1K-LXX": "Καὶ ὁ Ἰεβουσαῖος κατῴκει ἐν Ἰερουσαλήμ, καὶ οὐκ ἠδυνάσθησαν οἱ υἱοὶ Ἰούδα ἀπολέσαι αὐτούς· καὶ κατῴκησαν οἱ Ἰεβουσαῖοι ἐν Ἰερουσαλὴμ ἕως τῆς ἡμέρας ἐκείνης.",
         "Swete (B/A/א)": "Καὶ ὁ Ἰεβουσαῖος κατῴκει ἐν Ἰερουσαλήμ, καὶ οὐκ ἠδυνάσθησαν οἱ υἱοὶ Ἰούδα ἀπολέσαι αὐτούς· καὶ κατῴκησαν οἱ Ἰεβουσαῖοι ἐν Ἰερουσαλὴμ ἕως τῆς ἡμέρας ἐκείνης.",
         "Sixtine/Brenton": "Καὶ ὁ Ἰεβουσαῖος κατῴκει ἐν Ἱερουσαλὴμ, καὶ οὐκ ἠδυνήθησαν οἱ υἱοὶ Ἰούδα ἀπολέσαι αὐτούς· καὶ κατῴκησαν οἱ Ἰεβουσαῖοι ἐν Ἱερουσαλὴμ ἕως τῆς ἡμέρας ταύτης.",
-        "LXX-Orthodox (Οʹ)": "καὶ ὁ Ἰεβουσαῖος κατῴκει ἐν Ἱερουσαλήμ, καὶ οὐκ ἠδυνάσθησαν οἱ υἱοὶ Ἰούδα ἀπολέσαι αὐτούς· καὶ κατῴκησαν οἱ Ἰεβουσαῖοι ἐν Ἱερουσαλὴμ ἕως τῆς ἡμέρας ταύτης."
+        "LXX-Orthodox (Οʹ)": "καὶ ὁ Ἰεβουσαῖος κατῴκει ἐν Ἱερουσαλήμ, καὶ οὐκ ἠδυνάσθησαν οἱ υἱοὶ Ἰούδα ἀπολέσαι αὐτούς· καὶ κατῴκησαν οἱ Ἰεβουσαῖοι ἐν Ἱερουσαλὴμ ἕως τῆς ἡμέρας ταύτης.",
+        "Rahlfs (1935)": "καὶ ὁ Ιεβουσαῖος κατῴκει ἐν Ιερουσαλημ καὶ οὐκ ἠδυνάσθησαν οἱ υἱοὶ Ιουδα ἀπολέσαι αὐτούς καὶ κατῴκησαν οἱ Ιεβουσαῖοι ἐν Ιερουσαλημ ἕως τῆς ἡμέρας ἐκείνης"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -7909,7 +8386,8 @@
             "Swete-Amicarelli",
             "1st1K-LXX",
             "Swete (B/A/א)",
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -7954,7 +8432,8 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {

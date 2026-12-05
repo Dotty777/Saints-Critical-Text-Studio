@@ -106,6 +106,13 @@ NEH_11_8 = "וְאַחֲרָ֖יו גַּבַּ֣י סַלָּ֑י תְּשַׁ�
 JDG_4_21 = ("וַתִּקַּ֣ח יָעֵ֣ל אֵֽשֶׁת־חֶ֠בֶר אֶת־יְתַ֨ד הָאֹ֜הֶל וַתָּ֧שֶׂם אֶת־הַמַּקֶּ֣בֶת בְּיָדָ֗הּ וַתָּב֤וֹא "
             "אֵלָיו֙ בַּלָּ֔אט וַתִּתְקַ֤ע אֶת־הַיָּתֵד֙ בְּרַקָּת֔וֹ וַתִּצְנַ֖ח בָּאָ֑רֶץ וְהֽוּא־נִרְדָּ֥ם וַיָּ֖עַף "
             "וַיָּמֹֽת׃")
+# Verses of the parsing layer (TokenTag.morph / src, 18 Nov 2026)
+PS_8_4 = "כִּֽי־אֶרְאֶ֣ה שָׁ֭מֶיךָ מַעֲשֵׂ֣ה אֶצְבְּעֹתֶ֑יךָ יָרֵ֥חַ וְ֝כוֹכָבִ֗ים אֲשֶׁ֣ר כּוֹנָֽנְתָּה׃"
+JDG_19_4 = ("וַיַּחֲזֶק־בּ֤וֹ חֹתְנוֹ֙ אֲבִ֣י הַֽנַּעֲרָ֔ה וַיֵּ֥שֶׁב אִתּ֖וֹ שְׁלֹ֣שֶׁת יָמִ֑ים וַיֹּאכְלוּ֙ וַיִּשְׁתּ֔וּ "
+            "וַיָּלִ֖ינוּ שָֽׁם׃")
+PS_35_21 = "וַיַּרְחִ֥יבוּ עָלַ֗י פִּ֫יהֶ֥ם אָ֭מְרוּ הֶאָ֣ח ׀ הֶאָ֑ח רָֽאֲתָ֥ה עֵינֵֽנוּ׃"
+PS_37_23 = "מֵ֭יְהֹוָה מִֽצְעֲדֵי־גֶ֥בֶר כּוֹנָ֗נוּ וְדַרְכּ֥וֹ יֶחְפָּֽץ׃"
+PRO_7_15 = "עַל־כֵּ֭ן יָצָ֣אתִי לִקְרָאתֶ֑ךָ לְשַׁחֵ֥ר פָּ֝נֶ֗יךָ אֶמְצָאֶֽךָּ׃"
 
 
 def tag(slug: str, ch: int, v: int, text: str):
@@ -313,7 +320,9 @@ class TestWholeOldTestament(unittest.TestCase):
             with self.assertRaises(sqlite3.OperationalError):
                 conn.execute("CREATE TABLE _must_not_exist (x)")
             lex = H.load_lexicon()
+            legend = H.morph_legend()
             methods: Counter = Counter()
+            parsed: Counter = Counter()
             chapters = 0
             for slug, ch, verses in H.iter_all(conn):
                 chapters += 1
@@ -323,6 +332,14 @@ class TestWholeOldTestament(unittest.TestCase):
                         methods[t.method] += 1
                         if t.lemma_key is not None:
                             self.assertIn(t.lemma_key, lex)
+                        if t.morph is not None:
+                            parsed[t.method] += 1
+                            self.assertTrue(t.morph.startswith("O:"), t.morph)
+                            self.assertTrue(legend.get(t.morph), t.morph)       # every code has English
+                            self.assertTrue((t.src or "").startswith("oshb:"), (slug, ch, v, t.surface))
+                            self.assertIsNotNone(t.lemma_key)
+                        if t.method == "untagged":
+                            self.assertIsNone(t.morph)
         finally:
             conn.close()
         total = sum(methods.values())
@@ -330,6 +347,8 @@ class TestWholeOldTestament(unittest.TestCase):
         self.assertGreater(total, 300000)
         self.assertGreaterEqual(methods["gold-aligned"] / total, 0.995)
         self.assertLessEqual(methods["untagged"] / total, 0.0005)
+        # 18 Nov 2026: 305,139 of 305,476 tokens carry an OSHB parse (99.89 %)
+        self.assertGreaterEqual(sum(parsed.values()) / total, 0.998)
 
 
 @unittest.skipUnless(HAVE_OSHB, "OSHB MorphHB / Hebrew Lexicon not present")
@@ -658,6 +677,211 @@ class TestFinalCheckFixes(unittest.TestCase):
         # already linked before the final check (the reviewer's other examples)
         self.assertEqual(lex["H0801"].root_key, lex["H0784"].root_key)   # אִשֶּׁה with אֵשׁ
         self.assertEqual(lex["H3119"].root_key, lex["H3117"].root_key)   # יוֹמָם with יוֹם
+
+
+class TestParseKey(unittest.TestCase):
+    """``parse_key`` ignores only what cannot change a parse."""
+
+    def test_plene_defective_equal(self) -> None:
+        pk = H.parse_key
+        self.assertEqual(pk("וַֽאֲדֹמִים"), pk("וַֽאֲדוֹמִים"))          # holam male / haser
+        self.assertEqual(pk("כְּפִירֶיהָ"), pk("כְּפִרֶיהָ"))             # hiriq yod
+        self.assertEqual(pk("וּגְדֻלָּתְךָ"), pk("וּגְדוּלָּתְךָ"))        # qubuts / shureq
+        self.assertEqual(pk("מִבְרָחָו"), pk("מִבְרָחָיו"))               # the silent י of -ָיו
+        self.assertEqual(pk("תֹּאכְלֶנּוּ"), pk("תֹּאכֲלֶנּוּ"))           # hataf for shewa
+        self.assertEqual(pk("בְּחַרְבּוֹ"), pk("בְּחַרְבוֹ"))              # dagesh
+
+    def test_number_and_stem_kept_apart(self) -> None:
+        pk = H.parse_key
+        self.assertNotEqual(pk("עֵינֵנוּ"), pk("עֵינֵינוּ"))             # our eye / our eyes
+        self.assertNotEqual(pk("כַּפֶּךָ"), pk("כַּפֶּיךָ"))               # your palm / your palms
+        self.assertNotEqual(pk("בְּרַגְלַהּ"), pk("בְּרַגְלַיהּ"))         # consonantal י after patah
+        self.assertNotEqual(pk("מַעֲשֵׂה"), pk("מַעֲשֵׂי"))
+        self.assertNotEqual(pk("וַיַּחֲזֶק"), pk("וַיֶּחֱזַק"))           # Hiphil / Qal pointing
+        self.assertNotEqual(pk("שָׁם"), pk("שָׂם"))                       # shin / sin
+
+
+@unittest.skipUnless(HAVE_OSHB, "OSHB MorphHB / Hebrew Lexicon not present")
+class TestParsing(unittest.TestCase):
+    """TokenTag.morph = 'O:' + OSHB morph (prefixes included), TokenTag.src = 'oshb:' + OSHB word id."""
+
+    def test_genesis_1_1(self) -> None:
+        tags = tag("genesis", 1, 1, GEN_1_1)
+        self.assertEqual([t.morph for t in tags], ["O:HR/Ncfsa", "O:HVqp3ms", "O:HNcmpa", "O:HTo", "O:HTd/Ncmpa",
+                                                   "O:HC/To", "O:HTd/Ncbsa"])
+        self.assertEqual(tags[0].src, "oshb:01xeN")
+        self.assertTrue(all(re.fullmatch(r"oshb:\w+", t.src or "") for t in tags))
+        self.assertEqual(len({t.src for t in tags}), len(tags))
+
+    def test_studio_spelling_with_the_same_parse(self) -> None:
+        # plene / defective with the WLC parse; YHWH with the Studio's holam (form attested)
+        ez = {t.surface: t for t in tag("ezekiel", 40, 34, EZK_40_34)}
+        self.assertEqual(ez["וְאֵלַמָּ֗ו"].morph, "O:HC/Ncmpc/Sp3ms")        # WLC וְאֵלַמָּיו
+        deu = tag("deuteronomy", 17, 12, DEU_17_12)
+        self.assertEqual(next(t for t in deu if t.lemma_key == "H3068").morph, "O:HNp")
+        # a name with other vowels than WLC (מֵיְהֹוָה, WLC מֵיְהוָה): the parse of a name stays Np
+        self.assertEqual(tag("psalms", 37, 23, PS_37_23)[0].morph, "O:HR/Np")
+
+    def test_parse_withheld_when_the_studio_reads_otherwise(self) -> None:
+        t = tag("psalms", 8, 4, PS_8_4)[3]                  # Studio מַעֲשֵׂה (sg.), WLC מַעֲשֵׂי (pl.)
+        self.assertEqual((t.lemma_key, t.method), ("H4639", "gold-aligned"))
+        self.assertIsNone(t.morph)
+        self.assertTrue(t.src.startswith("oshb:"))
+        self.assertTrue(any("HNcmpc" in n and "not given" in n for n in t.notes))
+        t = tag("judges", 19, 4, JDG_19_4)[0]               # Studio Hiphil pointing, WLC Qal
+        self.assertEqual(t.lemma_key, "H2388")
+        self.assertIsNone(t.morph)
+        t = tag("psalms", 35, 21, PS_35_21)[-1]             # Studio עֵינֵנוּ "our eye", WLC dual
+        self.assertEqual(t.surface, "עֵינֵֽנוּ")
+        self.assertIsNone(t.morph)
+        t = tag("proverbs", 7, 15, PRO_7_15)[-1]            # WLC וָאֶמְצָאֶךָּ has a vav the Studio lacks
+        self.assertIsNone(t.morph)
+        self.assertTrue(any("proclitics differ" in n for n in t.notes))
+
+    def test_no_parse_without_one_owning_word(self) -> None:
+        kings = {t.surface: t for t in tag("2-kings", 18, 17, KGS2_18_17)}
+        merged = kings["רַבְשָׁקֵ֨ה"]                          # one token for WLC רַב שָׁקֵה
+        self.assertEqual(merged.lemma_key, "H7262")
+        self.assertIsNone(merged.morph)
+        self.assertIsNone(merged.src)
+        self.assertEqual((kings["רַב"].morph, kings["סָרִ֣יס"].morph), ("O:HNcmsc", "O:HNcmsa"))
+        dan = {t.surface: t for t in tag("daniel", 1, 13, DAN_1_13)}
+        piece = dan["בַּ֣ג"]                                   # piece of WLC פַּתְבַּג
+        self.assertEqual(piece.lemma_key, "H6598")
+        self.assertIsNone(piece.morph)
+        self.assertTrue(piece.src.startswith("oshb:"))
+        self.assertEqual((dan["פַּת"].method, dan["פַּת"].morph, dan["פַּת"].src), ("untagged", None, None))
+        # pointed-form dictionary decisions and ketiv residue carry no parse
+        for t in tag("job", 7, 5, JOB_7_5) + tag("2-chronicles", 1, 5, CHR2_1_5):
+            if t.method == "untagged" or (t.method == "gold-form" and not (t.notes and t.notes[0].startswith("OSHB gives"))):
+                self.assertIsNone(t.morph, t.surface)
+        sham = next(t for t in tag("2-chronicles", 1, 5, CHR2_1_5) if t.lemma_key == "H8033")
+        self.assertEqual((sham.method, sham.morph, sham.src), ("gold-form", None, None))
+
+    def test_aramaic_and_ketiv(self) -> None:
+        dan = tag("daniel", 2, 12, DAN_2_12)
+        self.assertTrue(all((t.morph or "O:A").startswith("O:A") for t in dan))
+        self.assertTrue(sum(1 for t in dan if t.morph) >= len(dan) - 1)
+
+    def test_lemma_choices_unchanged_by_parsing(self) -> None:
+        tags = tag("genesis", 1, 1, GEN_1_1)
+        self.assertEqual([t.lemma_key for t in tags], ["H7225", "H1254a", "H0430", "H0853", "H8064", "H0853", "H0776"])
+        self.assertEqual([t.prefixes for t in tags], [("P:b",), (), (), (), ("P:h",), ("P:w",), ("P:h",)])
+
+
+@unittest.skipUnless(HAVE_OSHB and H.oshm_path() is not None, "OSHB MorphHB parsing/Oshm.xml not present")
+class TestMorphLegend(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls) -> None:
+        cls.legend = H.morph_legend()
+
+    def test_known_codes(self) -> None:
+        lg = self.legend
+        self.assertEqual(lg["O:HR/Ncfsa"], "Hebrew: Preposition + Noun common feminine singular absolute")
+        self.assertEqual(lg["O:HC/Vqw3ms"],
+                         "Hebrew: Conjunction + Verb qal sequential imperfect third person masculine singular")
+        self.assertEqual(lg["O:HNp"], "Hebrew: Noun proper name")
+        self.assertTrue(lg["O:AVqp3ms"].startswith("Aramaic: Verb peal perfect"))
+        self.assertEqual(lg["O:HAabsa"], "Hebrew: Adjective both singular absolute")    # not 'Adjective adjective'
+        self.assertNotIn("  ", "".join(lg.values()))
+
+    def test_codes_missing_from_the_key_are_composed(self) -> None:
+        self.assertNotIn("HTd/Sp3fs", H._oshm()[0])
+        self.assertEqual(self.legend["O:HTd/Sp3fs"],
+                         "Hebrew: Particle definite article + Suffix pronominal third person feminine singular")
+        self.assertIsNone(H.morph_description("HXq"))
+
+    def test_composition_agrees_with_the_key(self) -> None:
+        full = H._oshm()[0]
+        checked = 0
+        for code, text in full.items():
+            if code.endswith("/"):
+                continue    # 'AC/Ncmpc/', 'HVtv2fs/': stray slash in the key
+            label, _sep, rest = text.partition(":")
+            want = f"{label.strip()}: " + " + ".join(H._clean_morph_text(s) for s in rest.split(";"))
+            self.assertEqual(H.morph_description(code), want, code)
+            checked += 1
+        self.assertGreater(checked, 3400)
+
+    def test_every_oshb_code_has_english(self) -> None:
+        codes = {w.morph for ws in H.oshb_corpus().all_words.values() for w in ws if w.morph}
+        self.assertGreater(len(codes), 3400)
+        self.assertEqual(sorted(c for c in codes if not self.legend.get("O:" + c)), [])
+
+    def test_licence(self) -> None:
+        self.assertIn("CC BY 4.0", H.SRC_MORPH_LEGEND)
+        self.assertIn("OT_OSHB_MorphHB", str(H.oshm_path()))
+
+
+@unittest.skipUnless(HAVE_OSHB, "OSHB MorphHB / Hebrew Lexicon not present")
+class TestUntaggedResolutionFixes(unittest.TestCase):
+    """Regressions for the 19 Nov 2026 untagged-token pass (שׂ/ס, quiescent א, morph-POS bare Strong's, merges)."""
+
+    def test_orthographic_sin_samekh_and_quiescent_aleph(self) -> None:
+        t = by_surface(tag("isaiah", 44, 25,
+                           "מֵפֵר֙ אֹת֣וֹת בַּדִּ֔ים וְקֹסְמִ֖ים יְהוֹלֵ֑ל מֵשִׁ֧יב חֲכָמִ֛ים אָח֖וֹר וְדַעְתָּ֥ם יְסַכֵּֽל׃"),
+                       "יסכל")
+        self.assertEqual(t[0].lemma_key, "H5528")
+        t = by_surface(tag("isaiah", 30, 5,
+                           "כֹּ֣ל הֹבִ֔אישׁ עַל־עַ֖ם לֹא־יוֹעִ֣ילוּ לָ֑מוֹ לֹ֤א לְעֵ֨זֶר֙ וְלֹ֣א לְהוֹעִ֔יל כִּ֥י לְבֹ֖שֶׁת וְגַם־לְחֶרְפָּֽה׃"),
+                       "הבאיש")
+        self.assertEqual(t[0].lemma_key, "H0954")
+
+    def test_bare_strongs_disambiguated_by_oshb_morph(self) -> None:
+        t = by_surface(tag("1-kings", 12, 33,
+                           "וַיַּ֜עַל עַֽל־הַמִּזְבֵּ֣חַ ׀ אֲשֶׁר־עָשָׂ֣ה בְּבֵֽית־אֵ֗ל בַּחֲמִשָּׁ֨ה עָשָׂ֥ר יוֹם֙ בַּחֹ֣דֶשׁ הַשְּׁמִינִ֔י בַּחֹ֖דֶשׁ אֲשֶׁר־בָּדָ֣א (מלבד) מִלִּבּ֑וֹ וַיַּ֤עַשׂ חָג֙ לִבְנֵ֣י יִשְׂרָאֵ֔ל וַיַּ֥עַל עַל־הַמִּזְבֵּ֖חַ לְהַקְטִֽיר׃"),
+                       "מלבו")
+        self.assertEqual(t[0].lemma_key, "H3820a")
+        t = by_surface(tag("leviticus", 5, 23,
+                           "וְהָיָה֮ כִּֽי־יֶחֱטָ֣א וְאָשֵׁם֒ וְהֵשִׁ֨יב אֶת־הַגְּזֵלָ֜ה אֲשֶׁ֣ר גָּזָ֗ל א֤וֹ אֶת־הָעֹ֙שֶׁק֙ אֲשֶׁ֣ר עָשָׁ֔ק א֚וֹ אֶת־הַפִּקָּד֔וֹן אֲשֶׁ֥ר הׇפְקַ֖ד אִתּ֑וֹ א֥וֹ אֶת־הָאֲבֵדָ֖ה אֲשֶׁ֥ר מָצָֽא׃"),
+                       "הפקד")
+        self.assertEqual(t[0].lemma_key, "H6485a")
+        # Deut 17:12 הָרָע (H7451a adj. vs H7451b noun) stays untagged
+        deu = by_surface(tag("deuteronomy", 17, 12, DEU_17_12), "הרע")
+        self.assertIsNone(deu[0].lemma_key)
+
+    def test_oshb_attested_compound_name_merges(self) -> None:
+        t = by_surface(tag("2-samuel", 2, 30,
+                           "וְיוֹאָ֗ב שָׁ֚ב מֵאַחֲרֵ֣י אַבְנֵ֔ר וַיִּקְבֹּ֖ץ אֶת־כׇּל־הָעָ֑ם וַיִּפָּ֨קְד֜וּ מֵעַבְדֵ֥י דָוִ֛ד תִּשְׁעָה־עָשָׂ֥ר אִ֖ישׁ וַעֲשָׂהאֵֽל׃"),
+                       "ועשהאל")
+        self.assertEqual(t[0].lemma_key, "H6214")
+        t = by_surface(tag("2-samuel", 21, 7,
+                           "וַיַּחְמֹ֣ל הַמֶּ֔לֶךְ עַל־מְפִיבֹ֖שֶׁת בֶּן־יְהוֹנָתָ֣ן בֶּן־שָׁא֑וּל עַל־שְׁבֻעַ֤ת יְהֹוָה֙ אֲשֶׁ֣ר בֵּינֹתָ֔ם בֵּ֣ין דָּוִ֔ד וּבֵ֖ין יְהוֹנָתָ֥ן בֶּן־שָׁאֽוּל׃"),
+                       "מפיבשת")
+        self.assertEqual(t[0].lemma_key, "H4648")
+
+    def test_remaining_resolvable_hebrew_tokens(self) -> None:
+        # Ps 57:10 בַּלְאֻמִּים: WLC mis-split בַּל H1077 + אֻמִּים H3816 -> P:b + H3816
+        t = by_surface(tag("psalms", 57, 10,
+                           "אוֹדְךָ֖ בָעַמִּ֥ים ׀ אֲדֹנָ֑י אֲ֝זַמֶּרְךָ֗ בַּלְאֻמִּֽים׃"),
+                       "בלאמים")
+        self.assertEqual((t[0].lemma_key, t[0].prefixes), ("H3816", ("P:b",)))
+        # 2 Kgs 12:22 וְיוֹזָכָר matches H3108's own lexicon headword יוֹזָכָר (WLC reads וְיוֹזָבָד)
+        t = by_surface(tag("2-kings", 12, 22,
+                           "וְיוֹזָכָ֣ר בֶּן־שִׁ֠מְעָ֠ת וִיהוֹזָבָ֨ד בֶּן־שֹׁמֵ֤ר ׀ עֲבָדָיו֙ הִכֻּ֣הוּ וַיָּמֹ֔ת וַיִּקְבְּר֥וּ אֹת֛וֹ עִם־אֲבֹתָ֖יו בְּעִ֣יר דָּוִ֑ד וַיִּמְלֹ֛ךְ אֲמַצְיָ֥ה בְנ֖וֹ תַּחְתָּֽיו׃"),
+                       "ויוזכר")
+        self.assertEqual((t[0].lemma_key, t[0].prefixes), ("H3108", ("P:w",)))
+        # Proper-name final א/ה sister spellings attested in OSHB
+        t = by_surface(tag("2-samuel", 6, 6,
+                           "וַיָּבֹ֖אוּ עַד־גֹּ֣רֶן נָכ֑וֹן וַיִּשְׁלַ֨ח עֻזָּ֜ה אֶל־אֲר֤וֹן הָֽאֱלֹהִים֙ וַיֹּ֣אחֶז בּ֔וֹ כִּ֥י שָֽׁמְט֖וּ הַבָּקָֽר׃"),
+                       "עזה")
+        self.assertEqual(t[0].lemma_key, "H5798b")
+        t = by_surface(tag("2-samuel", 23, 11,
+                           "וְאַחֲרָ֛יו שַׁמָּ֥ה בֶן־אָגֵ֖א הָרָרִ֑י וַיֵּאָסְפ֨וּ פְלִשְׁתִּ֜ים לַחַיָּ֗ה וַתְּהִי־שָׁ֞ם חֶלְקַ֤ת הַשָּׂדֶה֙ מְלֵאָ֣ה עֲדָשִׁ֔ים וְהָעָ֥ם נָ֖ס מִפְּנֵ֥י פְלִשְׁתִּֽים׃"),
+                       "שמה")
+        self.assertEqual(t[0].lemma_key, "H8048")
+        t = by_surface(tag("nehemiah", 11, 17,
+                           "וּמַתַּנְיָ֣ה בֶן־מִ֠יכָ֠א בֶּן־זַבְדִּ֨י בֶן־אָסָ֜ף רֹ֗אשׁ הַתְּחִלָּה֙ יְהוֹדֶ֣ה לַתְּפִלָּ֔ה וּבַקְבֻּקְיָ֖ה מִשְׁנֶ֣ה מֵאֶחָ֑יו וְעַבְדָּא֙ בֶּן־שַׁמּ֔וּעַ בֶּן־גָּלָ֖ל בֶּן־יְדוּתֽוּן (ידיתון)׃"),
+                       "מיכא")
+        self.assertEqual(t[0].lemma_key, "H4316")
+        # 2 Sam 16:12 בְּעֵינִי: bare H5869 disambiguated by core עֵינִי (29/29) & cons (165/165) -> H5869a
+        t = by_surface(tag("2-samuel", 16, 12,
+                           "אוּלַ֛י יִרְאֶ֥ה יְהֹוָ֖ה (בעוני) בְּעֵינִ֑י וְהֵשִׁ֨יב יְהֹוָ֥ה לִי֙ טוֹבָ֔ה תַּ֥חַת קִלְלָת֖וֹ הַיּ֥וֹם הַזֶּֽה׃"),
+                       "בעיני")
+        self.assertEqual(t[0].lemma_key, "H5869a")
+        # Isa 27:2 חֶמֶר: unique pointed lexicon headword H2561 (wine), same POS (N) as WLC חֶמֶד
+        t = by_surface(tag("isaiah", 27, 2, "בַּיּ֖וֹם הַה֑וּא כֶּ֥רֶם חֶ֖מֶר עַנּוּ־לָֽהּ׃"), "חמר")
+        self.assertEqual(t[0].lemma_key, "H2561")
 
 
 if __name__ == "__main__":

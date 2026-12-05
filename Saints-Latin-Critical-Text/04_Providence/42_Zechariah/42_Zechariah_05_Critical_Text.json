@@ -7,9 +7,9 @@
   "usfm_code": "ZEC",
   "chapter": 5,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-18T03:18:19Z",
-  "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
-  "versification_anchor": "Clem-Saints",
+  "updated_at": "2026-11-24T23:26:36Z",
+  "versification": "Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py.",
+  "versification_anchor": "Clem1598-USFX",
   "orthographic_base": "Clem1598-USFX",
   "versification_notes": [],
   "admitted_witnesses": [
@@ -19,16 +19,16 @@
       "tier": 1,
       "weight": 0.88,
       "license": "Public Domain"
-    },
+    }
+  ],
+  "apparatus_witnesses": [
     {
       "siglum": "Clem-Saints",
       "title": "Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering)",
       "tier": 1,
-      "weight": 0.86,
-      "license": "Public Domain"
-    }
-  ],
-  "apparatus_witnesses": [
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
     {
       "siglum": "VulgHetzenauer (1906)",
       "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
@@ -49,6 +49,13 @@
       "tier": 3,
       "license": "Public Domain",
       "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "Stuttgart-BSV",
+      "title": "Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized)",
+      "tier": 5,
+      "license": "Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness)",
+      "role": "apparatus only (recorded, not voting)"
     }
   ],
   "verses": [
@@ -63,18 +70,21 @@
         "Clem-Saints": "Et conversus sum, et levavi oculos meos, et vidi, et ecce volumen volans.",
         "VulgHetzenauer (1906)": "Et conversus sum, et levavi oculos meos: et vidi, et ecce volumen volans.",
         "VulgConte (2009)": "Et conversus sum, et levavi oculos meos: et vidi, et ecce volumen volans.",
-        "VulgSistina (1590)": "Et conversus sum, et levavi oculos meos: et vidi, et ecce volumen volans."
+        "VulgSistina (1590)": "Et conversus sum, et levavi oculos meos: et vidi, et ecce volumen volans.",
+        "Stuttgart-BSV": "et conversus sum et levavi oculos meos et vidi et ecce volumen volans"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -90,18 +100,21 @@
         "Clem-Saints": "Et dixit ad me: Quid tu vides? Et dixi: Ego video volumen volans: longitudo ejus viginti cubitorum, et latitudo ejus decem cubitorum.",
         "VulgHetzenauer (1906)": "Et dixit ad me: Quid tu vides? Et dixi: Ego video volumen volans: longitudo eius viginti cubitorum, et latitudo eius decem cubitorum.",
         "VulgConte (2009)": "Et dixit ad me: Quid tu vides? Et dixi: Ego video volumen volans: longitudo eius viginti cubitorum, et latitudo eius decem cubitorum.",
-        "VulgSistina (1590)": "Et dixit ad me: Quid tu vides? Et dixi: Ego video volumen volans: longitudo eius viginti cubitorum, et latitudo eius decem cubitorum."
+        "VulgSistina (1590)": "Et dixit ad me: Quid tu vides? Et dixi: Ego video volumen volans: longitudo eius viginti cubitorum, et latitudo eius decem cubitorum.",
+        "Stuttgart-BSV": "et dixit ad me quid tu vides et dixi ego video volumen volans longitudo eius viginti cubitorum et latitudo eius decem cubitorum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -117,18 +130,21 @@
         "Clem-Saints": "Et dixit ad me: Hæc est maledictio quæ egreditur super faciem omnis terræ: quia omnis fur, sicut ibi scriptum est, judicabitur, et omnis jurans ex hoc similiter judicabitur.",
         "VulgHetzenauer (1906)": "Et dixit ad me: Hæc est maledictio, quæ egreditur super faciem omnis terræ: quia omnis fur, sicut ibi scriptum est, iudicabitur: et omnis iurans, ex hoc similiter iudicabitur.",
         "VulgConte (2009)": "Et dixit ad me: Hæc est maledictio, quæ egreditur super faciem omnis terræ: quia omnis fur, sicut ibi scriptum est, iudicabitur: et omnis iurans, ex hoc similiter iudicabitur.",
-        "VulgSistina (1590)": "Et dixit ad me: Haec est maledictio, quae egreditur super faciem omnis terrae: quia omnis fur, sicut ibi scriptum est, iudicabitur: et omnis iurans, ex hoc similiter iudicabitur."
+        "VulgSistina (1590)": "Et dixit ad me: Haec est maledictio, quae egreditur super faciem omnis terrae: quia omnis fur, sicut ibi scriptum est, iudicabitur: et omnis iurans, ex hoc similiter iudicabitur.",
+        "Stuttgart-BSV": "et dixit ad me haec est maledictio quae egreditur super faciem omnis terrae quia omnis fur sicut ibi scriptum est iudicabitur et omnis iurans ex hoc similiter iudicabitur"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -144,18 +160,21 @@
         "Clem-Saints": "Educam illud, dicit Dominus exercituum: et veniet ad domum furis, et ad domum jurantis in nomine meo mendaciter: et commorabitur in medio domus ejus, et consumet eam, et ligna ejus, et lapides ejus.",
         "VulgHetzenauer (1906)": "Educam illud, dicit Dominus exercituum: et veniet ad domum furis, et ad domum iurantis in nomine meo mendaciter: et commorabitur in medio domus eius, et consumet eam, et ligna eius, et lapides eius.",
         "VulgConte (2009)": "Educam illud, dicit Dominus exercituum: et veniet ad domum furis, et ad domum iurantis in nomine meo mendaciter: et commorabitur in medio domus eius, et consumet eam, et ligna eius, et lapides eius.",
-        "VulgSistina (1590)": "Educam illud, dicit Dominus exercituum: et veniet ad domum furis, et ad domum iurantis in nomine meo mendaciter: et commorabitur in medio domus eius, et consumet eam, et ligna eius, et lapides eius."
+        "VulgSistina (1590)": "Educam illud, dicit Dominus exercituum: et veniet ad domum furis, et ad domum iurantis in nomine meo mendaciter: et commorabitur in medio domus eius, et consumet eam, et ligna eius, et lapides eius.",
+        "Stuttgart-BSV": "educam illud dicit Dominus exercituum et veniet ad domum furis et ad domum iurantis in nomine meo mendaciter et commorabitur in medio domus eius et consumet eam et ligna eius et lapides eius"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -171,18 +190,21 @@
         "Clem-Saints": "Et egressus est angelus qui loquebatur in me, et dixit ad me: Leva oculos tuos, et vide quid est hoc quod egreditur.",
         "VulgHetzenauer (1906)": "Et egressus est angelus, qui loquebatur in me: et dixit ad me: Leva oculos tuos, et vide quid est hoc, quod egreditur.",
         "VulgConte (2009)": "Et egressus est angelus, qui loquebatur in me: et dixit ad me: Leva oculos tuos, et vide quid est hoc, quod egreditur.",
-        "VulgSistina (1590)": "Et egressus est angelus, qui loquebatur in me: et dixit ad me: Leva oculos tuos, et vide quid est hoc, quod egreditur."
+        "VulgSistina (1590)": "Et egressus est angelus, qui loquebatur in me: et dixit ad me: Leva oculos tuos, et vide quid est hoc, quod egreditur.",
+        "Stuttgart-BSV": "et egressus est angelus qui loquebatur in me et dixit ad me leva oculos tuos et vide quid est hoc quod egreditur"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -198,11 +220,14 @@
         "Clem-Saints": "Et dixi: Quidnam est? Et ait: Hæc est amphora egrediens. Et dixit: Hæc est oculus eorum in universa terra.",
         "VulgHetzenauer (1906)": "Et dixi: Quidnam est? Et ait: Hæc est amphora egrediens. Et dixit: Hæc est oculus eorum in universa terra.",
         "VulgConte (2009)": "Et dixi: Quid nam est? Et ait: Hæc est amphora egrediens. Et dixit: Hæc est oculus eorum in universa terra.",
-        "VulgSistina (1590)": "Et dixi: Quidnam est? Et ait: Haec est amphora egrediens. Et dixit: Haec est oculus eorum in universa terra."
+        "VulgSistina (1590)": "Et dixi: Quidnam est? Et ait: Haec est amphora egrediens. Et dixit: Haec est oculus eorum in universa terra.",
+        "Stuttgart-BSV": "et dixi quidnam est et ait haec est amphora egrediens et dixit haec est oculus eorum in universa terra"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -221,7 +246,7 @@
           "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -237,18 +262,21 @@
         "Clem-Saints": "Et ecce talentum plumbi portabatur, et ecce mulier una sedens in medio amphoræ.",
         "VulgHetzenauer (1906)": "Et ecce talentum plumbi portabatur, et ecce mulier una sedens in medio amphoræ.",
         "VulgConte (2009)": "Et ecce talentum plumbi portabatur, et ecce mulier una sedens in medio amphoræ.",
-        "VulgSistina (1590)": "Et ecce talentum plumbi portabatur, et ecce mulier una sedens in medio amphorae."
+        "VulgSistina (1590)": "Et ecce talentum plumbi portabatur, et ecce mulier una sedens in medio amphorae.",
+        "Stuttgart-BSV": "et ecce talentum plumbi portabatur et ecce mulier una sedens in medio amphorae"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -264,18 +292,21 @@
         "Clem-Saints": "Et dixit: Hæc est impietas. Et projecit eam in medio amphoræ, et misit massam plumbeam in os ejus.",
         "VulgHetzenauer (1906)": "Et dixit: Hæc est impietas. Et proiecit eam in medio amphoræ, et misit massam plumbeam in os eius.",
         "VulgConte (2009)": "Et dixit: Hæc est impietas. Et proiecit eam in medio amphoræ, et misit massam plumbeam in os eius.",
-        "VulgSistina (1590)": "Et dixit: Haec est impietas. Et proiecit eam in medio amphorae, et misit massam plumbeam in os eius."
+        "VulgSistina (1590)": "Et dixit: Haec est impietas. Et proiecit eam in medio amphorae, et misit massam plumbeam in os eius.",
+        "Stuttgart-BSV": "et dixit haec est impietas et proiecit eam in medio amphorae et misit massam plumbeam in os eius"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -291,18 +322,21 @@
         "Clem-Saints": "Et levavi oculos meos, et vidi: et ecce duæ mulieres egredientes: et spiritus in alis earum, et habebant alas quasi alas milvi, et levaverunt amphoram inter terram et cælum.",
         "VulgHetzenauer (1906)": "Et levavi oculos meos, et vidi: et ecce duæ mulieres egredientes, et spiritus in alis earum, et habebant alas quasi alas milvi: et levaverunt amphoram inter terram, et cælum.",
         "VulgConte (2009)": "Et levavi oculos meos, et vidi: et ecce duæ mulieres egredientes, et spiritus in alis earum, et habebant alas quasi alas milvi: et levaverunt amphoram inter terram, et cælum.",
-        "VulgSistina (1590)": "Et levavi oculos meos, et vidi: et ecce duae mulieres egredientes, et spiritus in alis earum, et habebant alas quasi alas milvi: et levaverunt amphoram inter terram, et caelum."
+        "VulgSistina (1590)": "Et levavi oculos meos, et vidi: et ecce duae mulieres egredientes, et spiritus in alis earum, et habebant alas quasi alas milvi: et levaverunt amphoram inter terram, et caelum.",
+        "Stuttgart-BSV": "et levavi oculos meos et vidi et ecce duae mulieres egredientes et spiritus in alis earum et habebant alas quasi alas milvi et levaverunt amphoram inter terram et caelum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -318,18 +352,21 @@
         "Clem-Saints": "Et dixi ad angelum qui loquebatur in me: Quo istæ deferunt amphoram?",
         "VulgHetzenauer (1906)": "Et dixi ad angelum, qui loquebatur in me: Quo istæ deferunt amphoram?",
         "VulgConte (2009)": "Et dixi ad angelum, qui loquebatur in me: Quo istæ deferunt amphoram?",
-        "VulgSistina (1590)": "Et dixi ad angelum, qui loquebatur in me: Quo istae deferunt amphoram?"
+        "VulgSistina (1590)": "Et dixi ad angelum, qui loquebatur in me: Quo istae deferunt amphoram?",
+        "Stuttgart-BSV": "et dixi ad angelum qui loquebatur in me quo istae deferunt amphoram"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -345,18 +382,21 @@
         "Clem-Saints": "Et dixit ad me: Ut ædificetur ei domus in terra Sennaar, et stabiliatur, et ponatur ibi super basem suam.",
         "VulgHetzenauer (1906)": "Et dixit ad me: Ut ædificetur ei domus in terra Sennaar, et stabiliatur, et ponatur ibi super basem suam.",
         "VulgConte (2009)": "Et dixit ad me: Ut ædificetur ei domus in terra Sennaar, et stabiliatur, et ponatur ibi super basem suam.",
-        "VulgSistina (1590)": "Et dixit ad me: Ut aedificetur ei domus in terra Sennaar, et stabiliatur, et ponatur ibi super basem suam."
+        "VulgSistina (1590)": "Et dixit ad me: Ut aedificetur ei domus in terra Sennaar, et stabiliatur, et ponatur ibi super basem suam.",
+        "Stuttgart-BSV": "et dixit ad me ut aedificetur ei domus in terra Sennaar et stabiliatur et ponatur ibi super basem suam"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false

@@ -79,6 +79,13 @@ How it works
    near Cannae', Anna 'the sister of Dido').  A capitalised form with no analysis that is never written in lower
    case is a Hebrew name of its own when a TIPNR individual with the same skeleton stands in that verse
    (Nephthali, Amri, Lachis, Giezi); declined Greek forms and Latin oblique endings are not made headwords.
+9. Parsing (``TokenTag.morph``, 18 Nov 2026): every tagged token gets 'L:' + paradigm class + '|' + ending of
+   the analysis that produced the chosen lemma ('L:N1|am', 'L:V3A|unt', 'L:VPF|it'); several analyses of that
+   lemma are sorted and joined with ',' ('L:V3A|it,L:VPF|it' for legit).  This is a class and an ending, not a
+   single paradigm cell: ``morph_legend()`` lists every cell each code can be ('L:N1|ae': genitive/dative
+   singular; nominative/vocative plural).  Hand-listed forms (sum, eo, fero ... and compounds, pronouns, numerals)
+   are 'L:closed|<form>' with their cells from hand tables; uninflected words and listed nominatives are
+   'L:<class or part of speech>|head'.  The code is computed after the lemma is chosen and changes no choice.
 
 Licences of every file read here: Lewis & Short XML (CC BY-SA 4.0), STEPBible TIPNR (CC BY 4.0; its
 descriptions are shortened here, a change its licence asks to note) and the Studio's own critical text
@@ -104,7 +111,7 @@ from typing import Dict, Iterable, Iterator, List, Optional, Set, Tuple
 from . import LemmaEntry, TokenTag, latin_bare, tokenize_verse
 
 LANG = "lat"
-INDEX_VERSION = "lat-2026-11-19.5"  # .5: gloss filter regex restored (a stray backspace had disabled it)
+INDEX_VERSION = "lat-2026-11-19.12"  # .12: L&S sub-entries, pure Part. comma/v. stubs, Cyrillic y in _b, doubled-prefix _attach_part, noun/verb/eo/odi/ordinal paradigms, TIPNR exact cache
 
 LS_SOURCE = "Lewis & Short, A Latin Dictionary (Perseus TEI XML, CC BY-SA 4.0)"
 LS_ROOT_SOURCE = "LewisShort-etym"
@@ -187,7 +194,7 @@ def cache_path() -> Path:
 _VOW = set("aeiouy")
 
 
-_CYRILLIC_Y = str.maketrans({"у": "y", "У": "Y"})
+_CYRILLIC_Y = str.maketrans({"у": "y", "У": "Y", "ў": "y", "Ў": "Y"})
 
 
 def _plain(text: str) -> str:
@@ -201,7 +208,7 @@ def _plain(text: str) -> str:
 
 
 def _b(text: str) -> str:
-    return latin_bare(text)
+    return latin_bare((text or "").translate(_CYRILLIC_Y))
 
 
 _ASCII_WORD = re.compile(r"[A-Za-z]+")
@@ -246,8 +253,8 @@ _A12 = "us a um i ae o am os as is orum arum e"
 ENDINGS: Dict[str, frozenset] = {
     # nouns
     "N1": _e("a ae am arum is as abus"),
-    "N1GA": _e("as ae am an a"),                 # Greek masc. -as (Satanas, Isaias)
-    "N1GE": _e("es ae en e am a"),               # Greek -es / -e
+    "N1GA": _e("as ae am an a is arum"),         # Greek masc. -as (Satanas, Isaias, mandragoras)
+    "N1GE": _e("es ae en e am a arum is as"),    # Greek -es / -e (Levites, Spartiates, parasceve)
     "N1PL": _e("ae arum is as"),
     "N2": _e("us i o um e orum is os"),
     "N2IUS": _e("us i o um 0 orum is os"),       # filius: fili (voc.), filii
@@ -257,7 +264,7 @@ ENDINGS: Dict[str, frozenset] = {
     "N2PLN": _e("a orum is"),
     "N3": _e("is i em e es um ibus"),
     "N3I": _e("is i em e es ium ibus"),
-    "N3IM": _e("is i em im e es ium ibus"),
+    "N3IM": _e("is i em im in e es ium ibus"),
     "N3N": _e("is i e a um ibus"),
     "N3NI": _e("is i ia ium ibus"),
     "N3PL": _e("es um ium ibus"),
@@ -309,10 +316,12 @@ ENDINGS: Dict[str, frozenset] = {
     # verbs: perfect system, participles
     "VPF": _e("i isti it imus istis erunt ere eram eras erat eramus eratis erant ero eris erit erimus eritis "
               "erint erim issem isses isset issemus issetis issent isse"),
-    "VSY": _e("sti stis runt sse ssem sses sset ssemus ssetis ssent"),   # amasti, audisti, cognosse
+    "VSY": _e("sti stis runt sse ssem sses sset ssemus ssetis ssent "
+              "ram ras rat ramus ratis rant ro ris rit rimus ritis rint"),   # amasti, audisti, cognosse, imperarat
     "VPP": _e(_A12 + " u"),                       # perfect passive participle + supine
     "VFP": _e(_A12),                              # future active participle (stem ends in -ur)
-    "VIMP2": _e("et ebat ebit eat eret ere uit uerat uerit uisset uisse"),
+    "VIMP2": _e("et ebat ebit eat eret ere uit uerat uerit uisset uisse "
+                "ent ebant ebunt eant erent uerunt uerant uerint uissent"),
     "VSUP": _e("um u"),                           # supine only (intransitive verbs)
 }
 
@@ -537,28 +546,53 @@ _GENDER_LABEL = re.compile(r"^(m|f|n|c|comm|com|masc|fem|neutr)\.(?:\s|$|,)")
 _POS_LABEL = re.compile(r"^(?:(?:temp|rel|interrog|demonstr|indef|card|ordin|distrib|poss|pers|dem)\.\s*)*"
                         r"(v\.\s*(?:a|n|dep|freq|inch|desid|intens|impers|defect)\b|adj\b|adv\b|prep\b|conj\b|"
                         r"interj\b|pron\b|num\b|P\.\s*a\.|subst\b|indecl\b|part\b)", re.I)
-_PART_GENDER = re.compile(r"^([A-Za-zÀ-ɏ\u0300-\u036f^]{1,6})\.\s+(m|f|n|c|comm)\.(?:\s|$)")
+_PART_GENDER = re.compile(r"^([A-Za-zÀ-ɏ\u0300-\u036f^]{1,8})\.?\s+(m|f|n|c|comm)\.(?:\s|$)")
+_PART_POS = re.compile(r"^([A-Za-zÀ-ɏ\u0300-\u036f^]{1,8})\.\s+(.+)$")
+_PROSE_HEAD_SEG = re.compile(
+    r"^(?:no\s+(?:perf|sup)\.?|perf\.\s+wanting|sup\.\s+wanting|"
+    r"(?:and\s+|or\s+)?(?:in\s+late\s+lat\.|old\s+form\b|arch\.|also\s+written\b|less\s+freq\.|"
+    r"more\s+freq\.|less\s+correctly\b|acc\.\s+to\b|sync\.|contr\.|separated\b))", re.I)
 
 
 def _head_morph(lead: str) -> dict:
     """Principal parts / genitive / gender / POS from the plain text that follows the headword:
     'pōno, pŏsŭi, pŏsĭtum, 3, v. a. ...' -> parts ['pŏsŭi', 'pŏsĭtum', '3'], pos 'v. a.'."""
     t = re.sub(r"\[[^\[\]]*\]", " ", lead)
+    # OCR period directly after headword before endings ('mūsĭcus. a, um, adj.'), missing comma before 'a, um'
+    # ('ĭn-ăquōsus a, um, adj.', 'sescentēsĭmus a, um'), or OCR period before conjugation digit ('rĕ-vĕrĕor, ĭtus. 2,')
+    t = re.sub(r"^([A-Za-zÀ-ɏ\u0300-\u036f^\-]+)\.\s+(?=(?:a|ae|i|is|e|um|us|o|1|2|3|4)\b)", r"\1, ", t)
+    t = re.sub(r"^([A-Za-zÀ-ɏ\u0300-\u036f^\-]+)\s+(?=a,\s*um\b)", r"\1, ", t)
+    t = re.sub(r"\.\s+([1-4])\s*,", r", \1,", t)
     segs = re.split(r"[,;:]", t)
     parts: List[str] = []
     gender = ""
     pos = ""
     indecl = False
-    for seg in segs[1:]:
+    for k_seg, seg in enumerate(segs[1:], 1):
         s = seg.strip()
-        if not s:
+        if not s or s.lower() in ("and", "or"):
             continue
         if "indecl" in s[:16]:
             indecl = True
+        if _PROSE_HEAD_SEG.match(s):
+            # L&S interjects 'no perf.', 'old form ...', 'in late Lat. ...', 'less freq. parsi', 'and sync. lamna'
+            # before the principal parts / genitive (elevo, propheto, tribulo, dispergo, dissipo, manifestus, parco, lamina)
+            continue
+        if re.match(r"^(?:and|or)\s+(?:another\s+orthography\s+)?[A-Za-zÀ-ɏ\u0300-\u036f^\-]+$", s, re.I) and \
+                not parts and k_seg + 1 < len(segs):
+            # 'ĕburnĕus, and ĕbur-nus, a, um, adj.', 'cŏĭtus, and another orthography coetus , ūs , m.'
+            nxt_s = segs[k_seg + 1].strip()
+            if _MORPH_WORD.match(nxt_s) or _GENDER_LABEL.match(nxt_s) or _POS_LABEL.match(nxt_s):
+                continue
         mpg = None if _POS_LABEL.match(s) else _PART_GENDER.match(s)     # OCR form 'ae. f.' / 'i. n.'
         if mpg:
             parts.append(mpg.group(1))
             gender = gender or mpg.group(2)[0]
+            break
+        mpp = None if _POS_LABEL.match(s) else _PART_POS.match(s)        # 'um. adj.' (manifestus)
+        if mpp and _POS_LABEL.match(mpp.group(2).strip()):
+            parts.append(mpp.group(1))
+            pos = pos or mpp.group(2).strip()[:24]
             break
         mg = _GENDER_LABEL.match(s)
         if mg:
@@ -582,6 +616,71 @@ def _head_morph(lead: str) -> dict:
             parts.append(words[0])            # 'um 2. alius. Adj.' -> 'um'
         break
     return {"parts": parts, "gender": gender, "pos": pos, "indecl": indecl}
+
+
+def _extract_sub_entries(x: ET.Element) -> List[list]:
+    """Structured L&S sub-headwords inside <sense> (e.g. 'cilicium, ii, n.' inside Cilicia; 'baptismus, i, m.'
+    inside baptisma; 'Hebraeus / Hebraicus / Hebraice' inside Hebraei; 'Leviticus' inside Levites;
+    'beneplacitum, i, n.' inside beneplaceo; 'aperte, adv.' inside aperio; 'abundanter' inside abundo)."""
+    out: List[list] = []
+    seen: Set[str] = set()
+    for s in x.iter("sense"):
+        kids = list(s)
+        for k, ch in enumerate(kids):
+            if ch.tag != "orth":
+                continue
+            raw_h = "".join(ch.itertext()).strip()
+            if not raw_h or raw_h.startswith("-") or raw_h.endswith("-"):
+                continue
+            pl = _plain(raw_h).replace("-", "")
+            if len(pl) < 4:
+                continue
+            hb = _b(pl)
+            if not hb or hb in seen:
+                continue
+            itypes: List[str] = []
+            gen = ""
+            pos = ""
+            hi_gloss: List[str] = []
+            for j in range(k + 1, min(len(kids), k + 7)):
+                nk = kids[j]
+                if nk.tag in ("orth", "cit", "quote", "sense"):
+                    break
+                if nk.tag == "cb":
+                    continue
+                txt = re.sub(r"\s+", " ", "".join(nk.itertext())).strip()
+                if nk.tag == "itype":
+                    if txt and txt.lower() not in ("and", "or"):
+                        itypes.append(txt)
+                elif nk.tag == "gen" and not gen:
+                    gen = txt
+                elif nk.tag == "pos" and not pos:
+                    pos = txt
+                elif nk.tag == "hi" and nk.get("rend") == "ital":
+                    if not pos and re.match(r"^(?:adj|adv)\b", txt, re.I):
+                        pos = txt.split(",")[0].strip()
+                        rest_g = txt.split(",", 1)[1].strip() if "," in txt else ""
+                        if rest_g and not _is_label(rest_g):
+                            hi_gloss.append(rest_g)
+                    elif not _is_label(txt) and len(hi_gloss) < 2:
+                        hi_gloss.append(txt)
+            parts: List[str] = []
+            for it in itypes:
+                for p in re.split(r"[,;]+|\s+(?:and|or)\s+", it):
+                    p = p.strip()
+                    if p:
+                        parts.append(p)
+            is_struct = bool(parts and (gen or pos or [_b(p) for p in parts[:2]] == ["a", "um"]))
+            is_adv_pos = bool(pos and pos.lower().startswith("adv"))
+            is_adv_suf = (not parts and not gen and not pos and (ch.tail or "").strip().startswith(",") and
+                          bool(hi_gloss) and (hb.endswith("ter") or hb.endswith("ice")) and len(hb) >= 6)
+            if not (is_struct or is_adv_pos or is_adv_suf):
+                continue
+            if is_adv_suf:
+                pos = "adv."
+            seen.add(hb)
+            out.append([pl, parts, gen, pos, "; ".join(hi_gloss)[:80]])
+    return out
 
 
 def _parse_entry(raw: str) -> Optional[dict]:
@@ -612,12 +711,23 @@ def _parse_entry(raw: str) -> Optional[dict]:
     if m:
         bracket = m.group(1).strip()
     glosses = _entry_glosses(x)
+    alts = ["".join(o.itertext()) for o in orths[1:] if "".join(o.itertext()).strip()]
+    # L&S prints '-ens or -es' numeral adverbs ('quotiens or quoties', 'quinquiens or quinquies', 'centiens or
+    # centies', 'quotienscumque or quotiescumque') and '-cius or -tius' ('empticius or -tius')
+    head_txt = "".join(orths[0].itertext())
+    hb0 = _b(_plain(head_txt).replace("-", ""))
+    if hb0.endswith("iens") and re.search(r"\bor\s+[^,;.]{3,20}es\b", lead[:90]):
+        alts.append(hb0[:-4] + "ies")
+    elif hb0.endswith("ienscumque") and re.search(r"\bor\s+[^,;.]{3,24}escumque\b", lead[:90]):
+        alts.append(hb0[:-10] + "iescumque")
+    elif hb0.endswith("icius") and re.search(r"\bor\s+-t[iĭī]us\b", lead[:90]):
+        alts.append(hb0[:-5] + "itius")
     return {
         "key": x.get("key") or "",
         "n": x.get("n") or "",
         "type": x.get("type") or "",
-        "head": "".join(orths[0].itertext()),
-        "alts": ["".join(o.itertext()) for o in orths[1:] if "".join(o.itertext()).strip()],
+        "head": head_txt,
+        "alts": alts,
         "itype": [re.sub(r"\s+", " ", "".join(o.itertext())).strip() for o in x if o.tag == "itype"],
         "gen": [("".join(o.itertext())).strip() for o in x if o.tag == "gen"],
         "pos": pos,
@@ -631,6 +741,7 @@ def _parse_entry(raw: str) -> Optional[dict]:
         "lead": lead[:300],
         "gloss": glosses[0],
         "sub": glosses[1],
+        "sub_entries": _extract_sub_entries(x),
         "size": len(raw),
     }
 
@@ -814,6 +925,10 @@ def _attach_gen(hb: str, tail: str) -> Optional[str]:
         if t[0] == hb[0] and len(t) > len(hb):
             return t
         base = _rime_cut(hb)
+        # the stem already ends in the tail's stem (luminare + aris -> luminar|is, cubile + ilis -> cubil|is;
+        # restricted to -e nouns so soror + oris still yields sororis, not soris)
+        if hb.endswith("e") and t.endswith("is") and len(t) >= 4 and base.endswith(t[:-2]):
+            return base + "is"
         # the stem already ends in the tail's first vowel: aries + ietis -> ar|ietis (not 'ariietis'),
         # paries + ietis -> parietis, abies + ietis -> abietis
         if len(t) >= 3 and base.endswith(t[0]) and t[1] in _VOW and len(base) >= 2:
@@ -841,10 +956,18 @@ def _attach_part(hb: str, w: str, t: str, prefix: str, cut: Optional[int]) -> Tu
     if t[0] in _VOW:
         if t in _STD_VERB_TAILS:
             stem = w
-            if stem and stem[-1] == t[0]:
+            # inchoative -sco verbs drop -sc- (and the theme vowel before it) before perfect/supine tails:
+            # quiesco -> quievi / quietum, cresco -> crevi, erubesco -> erubui, concupisco -> concupivi
+            if hb.endswith("sco") and stem.endswith("sc") and len(stem) >= 4:
+                stem = stem[:-2]
+                if stem and stem[-1] in _VOW and (stem[-1] == t[0] or t == "ui"):
+                    stem = stem[:-1]
+            elif stem and stem[-1] == t[0]:
                 stem = stem[:-1]
             return stem + t, None
         if prefix and hb.startswith(prefix) and len(prefix) < len(hb) - 1:
+            if t.startswith(prefix) and len(t) >= len(prefix) + 3:
+                return t, len(prefix)          # full form: af-ficio, affeci -> affeci (not 'affaffeci')
             # ad-imo, ēmi -> ademi; but de-spicio, exi -> despexi: the consonants that begin the simple
             # verb stay before a vowel-initial tail
             onset = re.match(r"[^aeiouy]*", hb[len(prefix):]).group(0)
@@ -852,6 +975,14 @@ def _attach_part(hb: str, w: str, t: str, prefix: str, cut: Optional[int]) -> Tu
         i = w.rfind(t[:2]) if len(t) >= 2 else -1
         if i > 0:                                   # aperio, erui -> aperui
             return w[:i] + t, i
+        if t[0] == hb[0] and len(t) >= len(w):      # full form: offero/obtuli, aufero/abstuli, obliviscor/oblitus
+            return t, None
+        if len(w) >= 4 and len(t) >= 3:
+            # vowel-weakened compound stems without hyphen in L&S: opprimo/oppressi, perimo/peremi,
+            # abicio/abieci, conicio/conieci, immitto/immisi, officio/offeci, offringo/offregi
+            rc = _rime_cut(w)
+            if rc:
+                return rc + t, len(rc)
         if hb[0] in _VOW:
             return t, None                          # ago, egi; emo, emi
         return None, None
@@ -859,18 +990,26 @@ def _attach_part(hb: str, w: str, t: str, prefix: str, cut: Optional[int]) -> Tu
         # the short supine tail after the cut of the perfect: re-spondeo, di, sum -> respon|sum, dē-scendo, di,
         # sum -> descen|sum (not prefix + 'sum' = 'resum', 'desum'), 19 Nov 2026
         return hb[:cut] + t, cut
-    if prefix and len(prefix) < len(hb) and hb[len(prefix)] == t[0]:
-        return prefix + t, len(prefix)              # ac-cipio, cepi -> accepi
+    if prefix and len(prefix) < len(hb) and hb[len(prefix)] == t[0] and \
+            t not in ("si", "xi", "di", "ti", "sum", "tum", "sus", "tus"):
+        return prefix + t, len(prefix)              # ac-cipio, cepi -> accepi (not di-spergo + si -> disi)
     if t[0] == hb[0] and len(t) >= 3 and len(t) >= len(w) - 1 and (t[1] == hb[1] or len(w) <= 4):
         return t, None                              # full form: misi, cepi, cecidi, posui
     if cut is not None:
         return hb[:cut] + t, cut
-    i = w.rfind(t[0])
-    if i > 0:
+    # Never match t[0] inside the hyphenated prefix (ex-struo + xi must not match 'x' of 'ex-'!)
+    search_start = len(prefix) if (prefix and hb.startswith(prefix) and len(prefix) < len(w)) else 0
+    # Prefer a 2-letter match for >= 3-letter tails so consuesco + suevi matches 'su', not the 's' of '-sc-'
+    i = w.rfind(t[:2], search_start) if len(t) >= 3 else -1
+    if i <= 0:
+        i = w.rfind(t[0], search_start)
+    if i > 0 and (len(t) >= 3 or i >= len(w) - 2):
         return w[:i] + t, i
     base = w
     if base.endswith(("qu", "gu")):
         base = base[:-2]
+    elif base.endswith("u") and t in ("xi", "ctum", "xus", "xum"):
+        pass                                        # ex-struo, xi, ctum -> exstruxi, exstructum; fluo -> fluxi
     elif base and base[-1] not in _VOW:
         base = base[:-1]
     return base + t, len(base)
@@ -880,7 +1019,7 @@ def _infinitive_conj(tok: str, body: str) -> Optional[str]:
     """Conjugation shown by an infinitive token of the itype ('āre', 'dăre', 'ēre', 'ĕre', 'lŏqui', 'īri')."""
     nfc = unicodedata.normalize("NFC", tok)
     tb = _b(tok)
-    if len(tb) < 3 or not body.startswith(tb[:-3]):      # 'are', 'dăre' (do); not 'pĕpĕri' (pario)
+    if len(tb) < 3 or not (body.startswith(tb[:-3]) or body.endswith(tb[:-3])):      # 'are', 'dăre' (do, circumdo)
         return None
     if tb.endswith(("are", "ari")):
         return "1"
@@ -897,37 +1036,48 @@ def _infinitive_conj(tok: str, body: str) -> Optional[str]:
     return None
 
 
-def _verb_conj(hb: str, parts: List[str], perfs: List[str]) -> Optional[str]:
+def _verb_conjs(hb: str, parts: List[str], perfs: List[str]) -> List[str]:
+    """All valid conjugations listed for the verb (primary first; e.g. 'lavo, 1 and 3' -> ['1', '3'])."""
     dep = hb.endswith("or")
     body = hb[:-2] if dep else hb[:-1]
-    num = None
-    inf = None
+    nums: List[str] = []
+    inf: Optional[str] = None
     for p in parts:
         if re.fullmatch(r"[1-4]", p):
-            num = p
+            if p not in nums:
+                nums.append(p)
         else:
             c = _infinitive_conj(p, body)
-            if c:
+            if c and inf is None:
                 inf = c
-            elif dep and _b(p) == body + "i":
+            elif dep and _b(p) == body + "i" and inf is None:
                 inf = "3"
-    conj = num or inf
-    if conj is None:
+    raw = list(nums) if nums else ([inf] if inf else [])
+    if not raw:
         if any(p.endswith("aui") for p in perfs):
-            conj = "1"
+            raw = ["1"]
         elif body.endswith("e") and len(body) > 1:
-            conj = "2"
+            raw = ["2"]
         elif body.endswith("i") and any(p.endswith(("iui", "ii")) for p in perfs):
-            conj = "4"
+            raw = ["4"]
         elif perfs:
-            conj = "3"          # an irregular perfect without a conjugation number: 3rd conj. (pono, posui)
-    if conj == "3" and body.endswith("i"):
-        conj = "3i"
-    if conj == "2" and not body.endswith("e"):
-        return None
-    if conj == "4" and not body.endswith("i"):
-        return None
-    return conj
+            raw = ["3"]         # an irregular perfect without a conjugation number: 3rd conj. (pono, posui)
+    out: List[str] = []
+    for c in raw:
+        if c == "3" and body.endswith("i"):
+            c = "3i"
+        if c == "2" and not body.endswith("e"):
+            continue
+        if c == "4" and not body.endswith("i"):
+            continue
+        if c not in out:
+            out.append(c)
+    return out
+
+
+def _verb_conj(hb: str, parts: List[str], perfs: List[str]) -> Optional[str]:
+    cs = _verb_conjs(hb, parts, perfs)
+    return cs[0] if cs else None
 
 
 def _present_stem(hb: str, conj: str) -> Optional[str]:
@@ -967,8 +1117,19 @@ def _verb_parts(hb: str, parts: List[str]) -> Tuple[List[str], List[str]]:
 
 # heads whose principal parts the L&S XML misprints so that no paradigm can be read ('mălĕdīco , xi. ctum, 3':
 # a full stop for the comma), by L&S key
-_HEAD_FIX = {"maledico": ["xi", "ctum", "3"], "vinculum": ["i"],
-             "orior": ["ortus", "4"]}      # 'ŏrĭor, ortus, fut. part. oriturus, 4': the 4 was lost (19 Nov 2026)      # 'vincŭlum, or, contr., vinclum, i, n.'
+_HEAD_FIX = {
+    "maledico": ["xi", "ctum", "3"],
+    "vinculum": ["i"],
+    "orior": ["ortus", "4"],        # 'ŏrĭor, ortus, fut. part. oriturus, 4': the 4 was lost (19 Nov 2026)
+    "caveo": ["cāvi", "cautum", "2"],   # L&S XML prints '3' after '(2d pers. sing. ...)'
+    "crucifigo": ["xi", "xum", "3"],    # L&S stub 'crŭcĭfīgo, ēre, better separated, cruci figo'
+    "reverto": ["ti", "sum", "3"],      # L&S prints '(... perf. reverti)' inside parens; active + deponent
+    "sicera": ["ae"],                   # L&S: 'sīcĕra, n., ... Vulg. Lev. 10, 9' (declined 1st decl. in Vulgate)
+    "torquis": ["is"],                  # 'torquis or torques, m. and f.' (3rd decl. i-stem)
+    "obryzum": ["i"],                   # 'obrȳzum, = ὄβρυζον, pure gold, Vulg.' (2nd decl. neuter)
+    "Aethiops": ["is"],                 # Perseus XML commented out entry body (3rd decl. Aethiops, Aethiopis)
+    "sinapi": ["is"],                   # 'sĭnāpi, is, n.' (3rd decl. neuter)
+}
 
 # irregular principal parts that the abbreviation rules cannot rebuild (or that the L&S text misprints)
 _IRREG_PARTS = {
@@ -980,24 +1141,32 @@ _IRREG_PARTS = {
     "ingredior": ([], ["ingressus"]),      # L&S XML prints 'essus' for gressus
     "intellego": (["intellexi"], ["intellectum"]),   # 'intellĕgo, exi, ectum': the tails drop 'll' (19 Nov 2026)
     "neglego": (["neglexi"], ["neglectum"]),
+    "misereor": ([], ["miseritus", "misertus"]),     # syncopated Vulgate participle misertus (31+ tokens)
+    "increpo": (["increpui", "increpaui"], ["increpitum", "increpatum"]),  # L&S cites 'increpavi, Vulg. Psa. 9, 6'
+    "recingo": ([], ["recinctum"]),        # 'rĕ-cingo, no perf., ctum': prevent false 'rectus'
+    "ulciscor": ([], ["ultus"]),           # 'ulciscor, ultus, 3, v. dep.'
+    "cubo": (["cubui", "cubaui"], ["cubitum"]),      # L&S notes Vulgate perfect cubavi (2 Sam 13:14)
+    "circumfulgeo": (["circumfulsi"], []), # compound of fulgeo, fulsi (Lk 2:9, Acts 9:3)
+    "morior": ([], ["mortuus", "moriturus"]),        # irregular future participle moriturus
+    "nascor": ([], ["natus", "nasciturus"]),         # irregular future participle nasciturus
 }
 
 
-def _verb_stems(hb: str, parts: List[str], prefix: str, intrans: bool = False
+def _verb_stems(hb: str, parts: List[str], prefix: str, intrans: bool = False, no_perf: bool = False
                 ) -> Optional[Tuple[List[Tuple[str, str]], List[str]]]:
     if not hb.endswith(("o", "or")) or len(hb) < 2:
         return None
     perf_t, sup_t = _verb_parts(hb, parts)
-    conj = _verb_conj(hb, parts, perf_t)
-    if conj is None:
+    conjs = _verb_conjs(hb, parts, perf_t)
+    if not conjs:
         return None
+    conj = conjs[0]
     P = _present_stem(hb, conj)
     if not P:
         return None
     dep = hb.endswith("or")
-    a, p, n = _PRES_CODES[conj]
     w = hb[:-2] if dep else hb[:-1]
-    if conj == "2":
+    if conj in ("2", "3i", "4"):
         w = w[:-1]
     perf_forms: List[str] = []
     sup_forms: List[str] = []
@@ -1015,19 +1184,27 @@ def _verb_stems(hb: str, parts: List[str], prefix: str, intrans: bool = False
             f, _c = _attach_part(hb, w, t, prefix, cut)
             if f:
                 sup_forms.append(f)
-    stems: List[Tuple[str, str]] = [(P, n)]
+    stems: List[Tuple[str, str]] = []
     semidep = (not dep) and not perf_forms and any(s.endswith("us") and not s.endswith("urus") for s in sup_forms)
-    if dep:
-        stems.append((P, p))
-    else:
-        stems.append((P, a))
-        if not semidep:
-            stems.append((P, p))
+    for c in conjs:
+        Pc = _present_stem(hb, c)
+        if not Pc:
+            continue
+        a, p, n = _PRES_CODES[c]
+        stems.append((Pc, n))
+        if dep:
+            stems.append((Pc, p))
+        else:
+            stems.append((Pc, a))
+            if not semidep:
+                stems.append((Pc, p))
     if not perf_forms and not dep and not semidep:
         if conj == "1":
             perf_forms = [P + "aui"]
             if not sup_forms:
                 sup_forms = [P + "atum"]
+        elif conj == "2" and not no_perf:
+            perf_forms = [P + "ui"]              # regular 2nd-conj. perfect when L&S omits it (areo -> aruit)
         elif conj == "4":
             perf_forms = [P + "iui"]
             if not sup_forms:
@@ -1049,6 +1226,9 @@ def _verb_stems(hb: str, parts: List[str], prefix: str, intrans: bool = False
     for s in sup_forms:
         if s.endswith("urus"):
             S = s[:-4]
+            if len(S) >= 2:
+                stems.append((S + "ur", "VFP"))
+            continue
         elif s.endswith(("um", "us")):
             S = s[:-2]
         else:
@@ -1088,6 +1268,10 @@ def _noun_stems(hb: str, parts: List[str], g: str, proper: bool, indecl: bool = 
             return [(st, "N2R")], [hb]
     if t.endswith("ei") and hb.endswith("es") and len(t) <= len(hb) + 1:
         return [(hb[:-2], "N5")], X
+    if t == "es" and hb.endswith("e"):
+        return [(hb[:-1], "N1GE")], X               # Greek 1st-decl. -e, -es (parasceve, myrice, stacte)
+    if t == "em" and hb.endswith("es") and len(parts) > 1 and _b(parts[1]) == "e":
+        return [(hb[:-2], "N5")], X                 # defective 5th-decl. (scabies, canities)
     if t == "ae":
         if hb.endswith("a"):
             S.append((hb[:-1], "N1"))
@@ -1112,6 +1296,8 @@ def _noun_stems(hb: str, parts: List[str], g: str, proper: bool, indecl: bool = 
         if hb.endswith("ius"):
             return [(hb[:-2], "N2IUS")], X
         if hb.endswith("us"):
+            if any(_b(p) == "us" for p in parts[1:]):
+                return [(hb[:-2], "N2"), (hb[:-2], "N4")], X    # 'fīcus, i and ūs, f.' (ficus/ficu)
             return [(hb[:-2], "N2")], X
         if hb.endswith("os"):
             return [(hb[:-2], "N2")], [hb]
@@ -1120,6 +1306,8 @@ def _noun_stems(hb: str, parts: List[str], g: str, proper: bool, indecl: bool = 
         if hb.endswith("on"):
             return [(hb[:-2], "N2N")], [hb]
         if hb.endswith(("er", "ir")):
+            if hb == "onager":
+                return [(hb, "N2R"), ("onagr", "N2R")], [hb]
             return [(hb, "N2R")], [hb]
         return None
     if re.fullmatch(r"[^aeiouy]{1,3}ri", t) and hb.endswith("er"):
@@ -1146,20 +1334,26 @@ def _noun_stems(hb: str, parts: List[str], g: str, proper: bool, indecl: bool = 
             return [(hb[:-1], "N3PLN")], X
         return None
     if t.endswith("is"):
+        if hb == "uis" and t == "uis":
+            return [], [hb]   # irregular defective noun vis (vim, vi, vires... in _EXTRA_FORMS)
         if t == "is":
             if hb.endswith("is"):
                 return [(hb[:-2], "N3IM")], [hb]
             if hb.endswith("es"):
                 return [(hb[:-2], "N3I")], [hb]
-            if hb.endswith("e") and g == "n":
+            if hb.endswith(("e", "i")) and g == "n":
                 return [(hb[:-1], "N3NI")], [hb]
+            if hb.endswith("ps") and len(hb) > 3:
+                return [(hb[:-1], "N3")], [hb]          # Aethiops, Aethiopis
+            if hb[-1] in "lrn" and len(hb) > 3:
+                return [(hb, "N3")], [hb]               # proconsul, is
             return None
         gen = _attach_gen(hb, t)
         if not gen or not gen.endswith("is") or len(gen) < 3:
             return None
         gs = gen[:-2]
         if g == "n":
-            code = "N3NI" if hb.endswith(("al", "ar")) else "N3N"
+            code = "N3NI" if hb.endswith(("al", "ar", "e")) else "N3N"
         else:
             syl = len(re.findall(r"[aeiouy]+", hb))
             if syl == 1 and re.search(r"[^aeiouy]{2}$", hb) and not hb.endswith("x"):
@@ -1192,12 +1386,15 @@ def _adj_stems(hb: str, parts: List[str]) -> Optional[Tuple[List[Tuple[str, str]
     elif t0 == "ae" and len(toks) > 1 and toks[1] == "a" and hb.endswith("i"):
         return [(hb[:-1], "A12PL")], X, None          # ducenti, ae, a
     elif hb.endswith("er") and t0.endswith("a") and len(t0) <= 6 and (len(toks) < 2 or toks[1].endswith("um")):
-        ps = hb if (t0.startswith("era") or t0 == "a") else hb[:-2] + "r"
+        sync = any(x.endswith(("ra", "rum")) and not x.endswith(("era", "erum")) for x in toks)
+        ps = hb if ((t0.endswith("era") or t0 == "a") and not sync) else hb[:-2] + "r"
         S.append((ps, "A12R"))
         X.append(hb)
     elif t0 == "e" and hb.endswith("is"):
         ps = hb[:-2]
         S.append((ps, "A3"))
+    elif t0 == "ius" and hb.endswith("ior") and len(hb) > 4:
+        return [(hb[:-3], "CMP")], X, None             # interior, exterior, superior, inferior, prior, senior
     elif hb.endswith("er") and t0.endswith("is") and len(toks) >= 2 and toks[1].endswith("e"):
         ps = hb if t0.startswith("eris") else hb[:-2] + "r"
         S.append((ps, "A3"))
@@ -1266,12 +1463,14 @@ _FUT_PART = _w("us a um i ae o am os as is orum arum")
 _POSSUM = _w("possum potes potest possumus potestis possunt poteram poteras poterat poteramus poteratis poterant "
              "potero poteris poterit poterimus poteritis poterunt possim possis possit possimus possitis possint "
              "possem posses posset possemus possetis possent posse")
-_EO = _w("eo is it imus itis eunt ibam ibas ibat ibamus ibatis ibant ibo ibis ibit ibimus ibitis ibunt eam eas "
+_EO = _w("eo is it imus itis eunt ibam ibas ibat ibamus ibatis ibant ibo ibis ibit ibimus ibitis ibunt "
+         "ies iet iemus ietis ient eam eas "
          "eat eamus eatis eant irem ires iret iremus iretis irent i ite ito itote eunto ire iens euntis eunti "
          "euntem eunte euntes euntium euntibus eundi eundo eundum itur ibatur ibitur eatur iretur "
          "iui iuisti iuit iuimus iuistis iuerunt iueram iuerat iuero iuerit iuerint iuerim iuissem iuisset iuisse "
          "ii isti iit iimus istis ierunt iere ieram ieras ierat ieramus ieratis ierant iero ieris ierit ierimus "
-         "ieritis ierint ierim issem isses isset issemus issetis issent isse itum iturus itura iturum ituri "
+         "ieritis ierint ierim issem isses isset issemus issetis issent isse iissem iisses iisset iissemus iissetis "
+         "iissent iisse itum iturus itura iturum ituri "
          "iturae ituro ituram ituros ituras ituris iturorum")
 _EO_PASS = _w("eor iris itur imur imini euntur ibar ibatur ibantur ibor ibitur ibuntur ear eatur eantur irer iretur "
               "irentur iri itus ita itum iti itae ito itam itos itas itis itorum itarum")
@@ -1343,19 +1542,22 @@ _CLOSED_VERBS: List[Tuple[str, str, str, List[str]]] = [
     ("memini", "", "V", _w("memini meministi meminit meminimus meministis meminerunt meminere memineram "
                            "memineras meminerat meminerant meminero memineris meminerit meminerint meminerim "
                            "meminissem meminisses meminisset meminissent meminisse memento mementote")),
-    ("odi", "", "V", _perf("od") + _a12("osur")),
+    ("odi", "", "V", _perf("od") + _perf("odiu") + _w("odiet odietur odient") + _a12("osur") +
+     _w("odiens odientis odienti odientem odiente odientes odientium odientibus")),
     ("aio", "", "V", _w("aio ais ait aiunt aiebam aiebas aiebat aiebamus aiebatis aiebant aias aiat aiant aiens "
                         "aientes")),
-    ("inquam", "", "V", _w("inquam inquis inquit inquimus inquitis inquiunt inquiebat inquies inquiet inquito")),
+    ("inquam", "", "V", _w("inquam inquis inquit inquimus inquitis inquiunt inquiebat inquies inquiet inquito inquiens")),
 ]
 
 # eo compounds: (headword, present prefix, transitive?)
 _EO_COMPOUNDS = [("abeo", "ab", False), ("adeo", "ad", True), ("anteeo", "ante", True), ("circumeo", "circum", True),
-                 ("circueo", "circu", True), ("coeo", "co", False), ("exeo", "ex", False), ("ineo", "in", True),
+                 ("circueo", "circu", True), ("coeo", "co", False), ("depereo", "deper", False),
+                 ("dispereo", "disper", False), ("exeo", "ex", False), ("ineo", "in", True),
                  ("intereo", "inter", False), ("introeo", "intro", False), ("obeo", "ob", True),
                  ("pereo", "per", False), ("praeeo", "prae", True), ("praetereo", "praeter", True),
                  ("prodeo", "prod", False), ("redeo", "red", False), ("subeo", "sub", True),
-                 ("transeo", "trans", True), ("ueneo", "uen", False), ("exeo", "ex", False)]
+                 ("subintroeo", "subintro", False), ("transeo", "trans", True),
+                 ("pertranseo", "pertrans", True), ("ueneo", "uen", False), ("exeo", "ex", False)]
 
 # fero compounds: (headword, present prefix(es), perfect prefix(es), supine prefix(es))
 _FERO_COMPOUNDS = [
@@ -1417,6 +1619,8 @@ _CLOSED_PRON: List[Tuple[str, str, str, List[str]]] = [
                               "neutris neutros neutras")),
     ("alter", "", "PRON", _w("alter altera alterum alterius alteri alteram altero alterae alterorum alterarum "
                              "alteris alteros alteras")),
+    ("alteruter", "", "PRON", _w("alteruter alterutra alterutrum alterutrius alterutri alterutram alterutro "
+                                 "alterutrae alterutrorum alterutrarum alterutris alterutros alterutras")),
     ("alius", "", "PRON", _w("alius alia aliud alii aliae alium aliam alio aliorum aliarum aliis alios alias "
                              "alterius")),
     ("nullus", "", "PRON", _w("nullus nulla nullum nullius nulli nullam nullo nullae nullorum nullarum nullis "
@@ -1449,11 +1653,37 @@ _IRREG_COMPARISON = {
 # plur. di and dei; dii freq. in MSS.'; requies (3rd decl.) with the 5th-decl. acc./abl. requiem,
 # requie; consonant-stem gen. plur. in -um of these -is/-es nouns (panum, canum, juvenum, volucrum,
 # sedum, vatum, apum, mensum)
-_EXTRA_FORMS = {"locus": ["loca"], "deus": ["dii", "diis"], "requies": ["requiem", "requie"],
-                "panis": ["panum"], "canis": ["canum"], "juvenis": ["juvenum"], "volucris": ["volucrum"],
-                "sedes": ["sedum"], "vates": ["vatum"], "apis": ["apum"], "mensis": ["mensum"],
-                # senex, senis: gen. plur. senum (L&S); the adjective-type paradigm has no -um
-                "senex": ["senum"],
+_DOUBLE_ORDINALS: Dict[str, str] = {
+    "tertiusdecimus": "terti", "quartusdecimus": "quart", "quintusdecimus": "quint",
+    "sextusdecimus": "sext", "septimusdecimus": "septim", "octavusdecimus": "octau",
+    "nonusdecimus": "non",
+}
+_ORD_ENDS = ("us", "a", "um", "i", "ae", "o", "am", "os", "as", "is", "orum", "arum")
+_EXTRA_FORMS = {"locus": ["loca"], "deus": ["dii", "diis"], "requies": ["requiem", "requie", "requiei"],
+                "panis": ["panum"], "canis": ["canum"], "juvenis": ["juvenum", "iunior", "iunius", "iunioris",
+                                                                    "iuniori", "iuniorem", "iuniore", "iuniores",
+                                                                    "iuniora", "iuniorum", "iunioribus"],
+                "volucris": ["volucrum"], "sedes": ["sedum"], "vates": ["vatum"], "apis": ["apum"],
+                "mensis": ["mensum"], "senex": ["senum"],
+                "innocens": ["innocentum"], "parens#2": ["parentum"], "sapiens": ["sapientum"],
+                "os#2": ["ossium"],
+                "fimbriae": ["fimbria", "fimbriae", "fimbriam"],
+                "angustiae": ["angustia", "angustiae", "angustiam"],
+                "topazos": ["topazius", "topazii", "topazio", "topazium"],
+                "cinifes": ["sciniphes"],
+                "aether": ["aethera"],
+                "vendo": ["uenundatus", "uenundata", "uenundatum", "uenundati", "uenundatae", "uenundatos",
+                          "uenundatas", "uenundatis", "uenundato", "uenundari", "uenundabitur", "uenundabuntur",
+                          "uenundedit", "uenundederunt"],
+                "sycaminus": ["sycomorus", "sycomori", "sycomoro", "sycomorum", "sycomoros", "sycomoris"],
+                "murra#1": ["myrrha", "myrrhae", "myrrham", "myrrhis"],
+                "paterfamilias": ["paterfamilias", "patrisfamilias", "patrifamilias", "patremfamilias",
+                                  "patrefamilias", "patresfamilias"],
+                "ecstasis": ["extasis", "extasi", "extasim", "extasin", "extaseos"],
+                "commixtio": ["commistio", "commistionis", "commistioni", "commistionem", "commistione"],
+                "fornicarius": ["fornicaria", "fornicariae", "fornicariam", "fornicariarum", "fornicariis",
+                                "fornicarias"],
+                **{k: [st + e + "decim" + e for e in _ORD_ENDS] for k, st in _DOUBLE_ORDINALS.items()},
                 # 'vicis (as a gen.; the nom. does not occur), vicem, vice; in plur. vices, vicibus' (L&S)
                 # bare 'vicis' is left to vicus (abl. plur. 'in vicis', 6 of 7 in the Studio Latin): 18 Nov re-check
                 "uicis": ["uicem", "uice", "uices", "uicibus"],
@@ -1466,19 +1696,47 @@ _EXTRA_FORMS = {"locus": ["loca"], "deus": ["dii", "diis"], "requies": ["requiem
                 # 'dētĕrĭor, ius, adj. comp.': the comparative declension (Heb 10:29 'deteriora')
                 "aloe": ["aloes", "aloen"],              # Greek gen. 'myrrhae et aloes' (Jn 19:39)
                 "deterior": ["deterior", "deterius", "deterioris", "deteriori", "deteriorem", "deteriore",
-                             "deteriores", "deteriora", "deteriorum", "deterioribus"]}
+                             "deteriores", "deteriora", "deteriorum", "deterioribus"],
+                # irregular forms L&S states in prose: bos (boum, bobus, bubus), vis (vim, vi, vires),
+                # jusjurandum (double-declined), plus (plura, plurium, pluribus), baculum (baculus),
+                # gelum (gelu), satrapes (satrapa), ruminor (rumino), diligenter (diligentius/diligentissime),
+                # prudens (prudenter)
+                "bos": ["boum", "bobus", "bubus"],
+                "uis": ["uim", "ui", "uires", "uirium", "uiribus"],
+                "iusiurandum": ["iusiurandum", "iurisiurandi", "iuriiurando", "iureiurando", "iusiurandi"],
+                "plus": ["plura", "plurium", "pluribus"],
+                "baculum": ["baculus", "baculos"],
+                "gelum": ["gelu"],
+                "satrapes": ["satrapa", "satrapae", "satrapam", "satrapas", "satraparum", "satrapis"],
+                "ruminor": ["rumino", "ruminat", "ruminant", "ruminans", "ruminantis", "ruminantia"],
+                "diligenter": ["diligentius", "diligentissime"],
+                "prudens": ["prudenter"],
+                "dexter": ["dexterum"],
+                "sartatecta": ["sartatecta", "sartatectis", "sartatectorum"],
+                "brabeum": ["brauium", "brauii", "brauio"],
+                "quinquiens": ["quinquies"],
+                "quotienscumque": ["quotiescumque"],
+                "orichalcum": ["auricalco", "auricalcum", "aurichalco", "aurichalcum"],
+                "lambo": ["lambuerunt", "lambuit"],
+                "cornupeta": ["cornupeta", "cornupetae", "cornupetam", "cornupetas"],
+                "laxo": ["laxate"]}
 # names that the Vulgate declines where L&S gives no paradigm: 'Abrahae' (gen. of Abraham, 32 tokens);
-# the Hebrew plural 'cherubim' / 'cherubin' of Cherub
-_NAME_FORMS = {"lat:Abraham": ["abrahae"], "lat:Cherub": ["cherubim", "cherubin"]}
+# the Hebrew plural 'cherubim' / 'cherubin' of Cherub, 'Baalim' of Baal
+_NAME_FORMS = {"lat:Abraham": ["abrahae"], "lat:Cherub": ["cherubim", "cherubin"], "lat:Baal": ["baalim"]}
 # L&S proper-name entries that the Clementine text writes in lower case ('pharisæi', 'cherub', 'christus Domini'
-# = the Lord's anointed, 'gigantes'): these may match a lower-case token
+# = the Lord's anointed, 'gigantes', 'hyacintho'): these may match a lower-case token
 _LOWER_PROPER = {"lat:Pharisaeus", "lat:Sadducaei", "lat:Cherub", "lat:Christus", "lat:Antichristus",
                  "lat:Pseudochristus", "lat:Gigas", "lat:Satan", "lat:Hosanna", "lat:Behemoth", "lat:Aegyptius",
-                 "lat:Aegyptiacus"}
+                 "lat:Aegyptiacus", "lat:Hyacinthus", "lat:Ficulneus", "lat:Punicus", "lat:Nazaraeus#1",
+                 "lat:Pytho#2", "lat:Python", "lat:Omega", "lat:Graece", "lat:Graecus#1", "lat:Africus",
+                 "lat:Hebraeus", "lat:Hebraicus", "lat:Judaicus"}
 
 # L&S cross-reference stubs that are the same word as their target although the declension differs
-# ('vasum, i, n. = vas'): emitted as the target lemma
-_STUB_CANON = {"lat:vasum": "lat:vas#2"}
+# ('vasum, i, n. = vas', 'altarium, ii, n., v. altaria'): emitted as the target lemma
+_STUB_CANON = {"lat:vasum": "lat:vas#2", "lat:altarium": "lat:altaria", "lat:thus": "lat:tus",
+               "lat:quadrigae": "lat:quadriga", "lat:pene": "lat:paene", "lat:arcte": "lat:arte",
+               "lat:dilectus#2": "lat:delectus#2", "lat:imo": "lat:immo", "lat:superior": "lat:superus",
+               "lat:Hebraei": "lat:Hebraeus", "lat:ossum": "lat:os#2"}
 
 _COMPARISON_ALIASES = {"melior": "bonus", "optimus": "bonus", "major": "magnus", "maximus": "magnus",
                        "pessimus": "malus", "pejor": "malus", "minimus": "parvus", "plurimus": "multus"}
@@ -1518,10 +1776,13 @@ _FUNCTION_WORDS = {
     # 19 Nov 2026: frequent Vulgate particles without a usable L&S paradigm (necnon 'nec-non, also separately';
     # 'hūjuscĕmŏdi and hūjusmŏdi, v. under modus'; usquequo 'how long?')
     "necnon": ("", "CONJ"), "usquequo": ("", "PART"), "huiuscemodi": ("", "PRON"), "huiusmodi": ("", "PRON"),
+    "eiusmodi": ("", "PRON"), "necdum": ("", "CONJ"), "nequando": ("", "CONJ"), "quoadusque": ("", "CONJ"),
+    "tantummodo": ("", "ADV"), "nihilominus": ("", "ADV"), "nudiustertius": ("", "ADV"), "alioquin": ("", "ADV"),
+    "usquequaque": ("", "ADV"), "dummodo": ("", "CONJ"), "paulominus": ("", "ADV"), "quinimmo": ("", "ADV"),
 }
 # function-word spellings that are not L&S headwords of their own: 'adversus or adversum, adv. and prep.'
 # (L&S adversus#3) -> that headword
-_FUNCTION_HEAD = {"aduersum": "aduersus"}
+_FUNCTION_HEAD = {"aduersum": "aduersus", "alioquin": "alioqui"}
 _POSSESSIVES = {"meus", "tuus", "suus", "noster", "uester", "cuius"}
 
 # Short glosses for the closed-list and function words, whose L&S entries open with grammar notes
@@ -1564,6 +1825,13 @@ _CLOSED_GLOSS = {
     "circa": "around, about", "trans": "across", "ultra": "beyond", "praeter": "beyond, besides",
     "aduersus": "against, toward, opposite to", "necnon": "and also, and moreover", "usquequo": "how long?, until when",
     "huiuscemodi": "of this kind, such", "huiusmodi": "of this kind, such", "quispiam": "anyone, anything, someone",
+    "eiusmodi": "of that kind, such", "necdum": "and not yet, not yet", "nequando": "lest at any time",
+    "quoadusque": "until, as long as", "tantummodo": "only, merely", "nihilominus": "nevertheless, nonetheless",
+    "nudiustertius": "the day before yesterday, two days ago", "alioqui": "otherwise, else",
+    "alteruter": "one of the two, either", "usquequaque": "everywhere, on all sides, altogether",
+    "dummodo": "provided that, so long as", "paulominus": "a little less, almost",
+    "quinimmo": "nay rather, indeed, even more",
+    "subintroeo": "to enter secretly, slip in (sub + intro + eo)",
 }
 # Glosses for L&S entries (by L&S key) whose Perseus XML prints no English rendering at the head of the
 # main sense (the meaning is only implied by the citations), so extraction would return a secondary sense;
@@ -1596,7 +1864,12 @@ _VARIANT_RULES: List[Tuple[str, str]] = [
     ("h", ""), ("ss", "s"), ("xs", "x"), ("x", "xs"), ("mn", "n"), ("ll", "l"), ("l", "ll"), ("ii", "i"),
     ("i", "ii"), ("cc", "c"), ("e", "i"),          # poenitentia ~ paenitentia, caeremonia ~ caerimonia
     ("nn", "n"),                                   # annulus ~ anulus (L&S: 'ānŭlus (not ann-)')
+    ("tt", "t"),                                   # littore / littus ~ litus, quattuor ~ quatuor
     ("intellig", "intelleg"), ("neglig", "negleg"),  # Vulgate intelligo / negligo = L&S intellego / neglego
+    ("adolesc", "adulesc"),                        # Vulgate adolescentia = L&S adulescentia
+    ("sexc", "sesc"),                              # Vulgate sexcentos / sexcenta = L&S sescenti
+    ("moniment", "monument"),                      # Vulgate monimentum = L&S monumentum
+    ("reper", "repper"), ("repul", "reppul"),      # Vulgate repererunt / repulisti = L&S repperi / reppuli
 ]
 # Results of a variant that are function words are never accepted ('hin', the Hebrew measure, is not 'in')
 _VARIANT_NO_FUNCTION = True
@@ -1607,9 +1880,10 @@ _PREFIX_VARIANTS: List[Tuple[str, str]] = [
     ("coll", "conl"), ("conl", "coll"), ("comm", "conm"), ("conm", "comm"), ("comp", "conp"), ("conp", "comp"),
     ("corr", "conr"), ("conr", "corr"), ("comb", "conb"), ("conb", "comb"), ("ill", "inl"), ("inl", "ill"),
     ("imm", "inm"), ("inm", "imm"), ("imp", "inp"), ("inp", "imp"), ("irr", "inr"), ("inr", "irr"),
-    ("imb", "inb"), ("inb", "imb"), ("occ", "obc"), ("off", "obf"), ("opp", "obp"), ("obp", "opp"),
+    ("imb", "inb"), ("inb", "imb"), ("occ", "obc"), ("obc", "occ"), ("off", "obf"), ("obf", "off"), ("opp", "obp"), ("obp", "opp"),
     ("succ", "subc"), ("suff", "subf"), ("sugg", "subg"), ("summ", "subm"), ("subm", "summ"),
     ("supp", "subp"), ("subp", "supp"), ("surr", "subr"), ("subr", "surr"), ("eff", "exf"), ("diff", "disf"),
+    ("disr", "dir"), ("transd", "trad"), ("adpl", "appl"), ("adcl", "accl"), ("adtr", "attr"), ("inch", "incoh"),
     ("exs", "ex"), ("ex", "exs"), ("sus", "subs"), ("subs", "sus"), ("tra", "trans"), ("trans", "tra"),
 ]
 
@@ -1747,11 +2021,13 @@ def _build_index(raw_entries: List[dict], tipnr: List[Tuple[str, str]]) -> _Inde
     for r, plain in usable:
         spell[plain.replace("-", "")] += 1
     all_heads = {_b(plain.replace("-", "")) for r, plain in usable}
+    real_heads = {_b(plain.replace("-", "")) for r, plain in usable if r["size"] >= 400}
     # --- 2. lemmas + paradigms ------------------------------------------------------
     sub_index: Dict[str, List[Tuple[int, List]]] = defaultdict(list)   # derived word -> (parent entry, glosses)
     pointers: Dict[int, List[str]] = {}                                 # gloss-less entry -> words it points to
     pending_alias: List[Tuple[int, str, dict]] = []
     stubs: List[Tuple[int, str]] = []
+    part_stubs: List[Tuple[int, str]] = []
     adv_stubs: List[Tuple[int, str]] = []
     for r, plain in usable:
         word = plain.replace("-", "")
@@ -1766,6 +2042,8 @@ def _build_index(raw_entries: List[dict], tipnr: List[Tuple[str, str]]) -> _Inde
             lspos = r["mpos"]
         pos = _map_pos(lspos)
         g = _gender(r["gen"]) or r.get("mgen", "")
+        if not g and r["key"] in ("Aethiops", "obryzum", "sinapi"):
+            g = "m" if r["key"] == "Aethiops" else "n"
         parts: List[str] = list(_HEAD_FIX.get(r["key"]) or r.get("mparts") or [])
         if not parts and r["itype"]:
             parts = [p.strip() for p in re.split(r",|;|\s+(?:and|or)\s+", r["itype"][0]) if p.strip()]
@@ -1794,6 +2072,10 @@ def _build_index(raw_entries: List[dict], tipnr: List[Tuple[str, str]]) -> _Inde
                               r"([^\s,.;]+)\s*\.?\s*", rest)
             if ma and (ma.group(1) is None or _b(ma.group(1)) == _b(ma.group(2))):
                 alias = ma.group(2)
+            else:
+                ma_lc = re.search(r"less\s+correct\s+form\s+for\s+(?:\d\.\s*)?([^\s,.;]+)", rest, re.I)
+                if ma_lc:
+                    alias = ma_lc.group(1)
         if word.lower() in _COMPARISON_ALIASES:
             alias = _COMPARISON_ALIASES[word.lower()]
         i = idx.add_lemma(lem)
@@ -1806,6 +2088,14 @@ def _build_index(raw_entries: List[dict], tipnr: List[Tuple[str, str]]) -> _Inde
         if alias:
             pending_alias.append((i, alias, r))
             continue
+        if r["size"] < 260 and not proper and "P. a." not in r["lead"] and hb.endswith(("tus", "sus", "xus")):
+            mp = re.search(r",\s*a,\s*um\.?,?\s+Part\.?,?\s*(?:of|from|v\.)\s*(?:\d\.\s*)?([A-Za-zĀ-ſ\-]+)"
+                           r"(?:\s+fin)?\.?\s*$", r["lead"].strip())
+            if mp and _b(_plain(mp.group(1))) in real_heads:
+                # pure perfect-participle stub ('nescītus, a, um, Part. of nescio.', 'caesus, a, um, Part., v. caedo.'),
+                # no P. a.: the verb's own VPP paradigm generates its forms, so do not emit duplicate A12 stems
+                part_stubs.append((i, mp.group(1)))
+                continue
         if r["size"] < 400:          # L&S stub that only points elsewhere: 'vallis, is, v. valles.'
             ms = re.search(r"\bv\.\s*(?:\d\.\s*)?([A-Za-zĀ-ſ^\-]+)\s*(?:init|fin)?\.?(?:\s+and\s+[IVX]+\.(?:\s*\d+\.)?)?"
                            r"\s*$", r["lead"].strip())
@@ -1817,8 +2107,8 @@ def _build_index(raw_entries: List[dict], tipnr: List[Tuple[str, str]]) -> _Inde
         stems: List[Tuple[str, str]] = []
         exact: List[str] = []
         # alternative spellings at the head of the entry share the paradigm, but not fragments ('emt-'),
-        # other headwords ('at' under ad, 'cor' under cur, 'nec' under neque) or other case forms
-        # ('concordis' under concors)
+        # other full headwords ('at' under ad, 'cor' under cur, 'nec' under neque) or other case forms
+        # ('concordis' under concors); allow alt spellings whose own entry is only a tiny stub (spiritualis)
         spellings = [hb]
         alt_exact: List[str] = []
         for a in r["alts"]:
@@ -1826,10 +2116,16 @@ def _build_index(raw_entries: List[dict], tipnr: List[Tuple[str, str]]) -> _Inde
             if not a or a.endswith("-") or a.startswith("-"):
                 continue
             ab = _b(_plain(a).replace("-", ""))
-            if len(ab) < 3 or ab in all_heads or ab[:1] != hb[:1]:
+            if len(ab) < 3 or ab[:1] != hb[:1]:
+                continue
+            if ab in real_heads or (ab in all_heads and ab.replace("y", "i") == hb.replace("y", "i")):
                 continue
             if ab.startswith(hb) and 0 < len(ab) - len(hb) <= 2:
                 alt_exact.append(ab)          # 'altar and altāre': the second nominative form
+                continue
+            if (hb.endswith("iens") and ab == hb[:-4] + "ies") or \
+                    (hb.endswith("ienscumque") and ab == hb[:-10] + "iescumque"):
+                alt_exact.append(ab)          # 'quotiens or quoties', 'quinquiens or quinquies', 'centiens or centies'
                 continue
             if ab[-2:] != hb[-2:] or abs(len(ab) - len(hb)) > 3:
                 continue
@@ -1843,7 +2139,10 @@ def _build_index(raw_entries: List[dict], tipnr: List[Tuple[str, str]]) -> _Inde
         adjish = len(btoks) >= 2 and (btoks[:2] == ["a", "um"] or (btoks[0].endswith("a") and btoks[1].endswith("um"))
                                       or (btoks[0].endswith("is") and btoks[1].endswith("e"))
                                       or btoks[:2] == ["ae", "a"]) or (btoks[:1] == ["e"] and hb.endswith("is")) \
-            or (btoks[:1] == ["a"] and hb.endswith("us"))
+            or (btoks[:1] == ["a"] and hb.endswith("us")) or (btoks[:1] == ["ius"] and hb.endswith("ior"))
+        itype_parts = [p.strip() for p in re.split(r",|;|\s+(?:and|or)\s+", r["itype"][0]) if p.strip()] \
+            if r["itype"] else []
+        no_perf = "no perf" in r["lead"].lower()
         done = False
         for sp in spellings:
             res = None
@@ -1854,12 +2153,15 @@ def _build_index(raw_entries: List[dict], tipnr: List[Tuple[str, str]]) -> _Inde
                     if lem.pos not in ("NUM",):
                         lem.pos = "ADJ"
             if res is None and verbish and not g and sp.endswith(("o", "or")):
-                intrans = bool(re.match(r"v\.\s*n\.(?!\s*(?:and|et|or|&)\s*a\.)", lspos or ""))
-                res = _verb_stems(sp, parts, lem.hyph, intrans)
+                intrans = bool(re.match(r"v\.\s*n\.(?!\s*(?:and|et|or|&)\s*a\.)", lspos or "")) and \
+                    "orig. v. n." not in r["lead"][:120] and "Part.:" not in r["lead"]
+                res = _verb_stems(sp, parts, lem.hyph, intrans, no_perf)
                 if res:
                     lem.pos = "V"
             if res is None and (parts or indecl) and (g or pos in ("", "N") or proper):
                 res = _noun_stems(sp, parts, g, proper, indecl)
+                if res is None and itype_parts and itype_parts != parts:
+                    res = _noun_stems(sp, itype_parts, g, proper, indecl)
                 if res:
                     lem.pos = "PROPN" if proper else "N"
             if res is None and pos in ("ADV", "PREP", "CONJ", "INTERJ", "PRON", "NUM"):
@@ -1886,6 +2188,128 @@ def _build_index(raw_entries: List[dict], tipnr: List[Tuple[str, str]]) -> _Inde
         lem.noncontent = lem.pos in _NONCONTENT_POS
         if done:
             idx.add_stems(i, dict.fromkeys(stems), dict.fromkeys(exact + alt_exact))
+    # --- 2a-bis. structured L&S sub-entries inside <sense> (cilicium, baptismus, Hebraeus, Hebraicus, Hebraice,
+    # Judaicus, Judaice, Leviticus, Syriace, beneplacitum, coccinum, aperte, abundanter, Babylonius, Palaestinus,
+    # Spartiates ...): added only when no active top-level entry exists and no plural-only duplicate is created
+    _PLURAL_ONLY_PCS = {"N1PL", "N2PLM", "N2PLN", "N3PL", "N3PLN", "A12PL"}
+    real_non_stub = {idx.lemmas[k].hb for k in range(len(idx.lemmas))
+                     if idx.lemmas[k].pos not in ("X", "ALIAS")}
+    for r, plain in usable:
+        sub_ents = r.get("sub_entries") or []
+        if not sub_ents:
+            continue
+        pword = plain.replace("-", "")
+        p_hb = _b(pword)
+        p_ids = idx.headwords.get(p_hb, [])
+        p_lem = idx.lemmas[p_ids[0]] if p_ids else None
+        for sub_word, sparts, sgen, spos, sgloss in sub_ents:
+            shb = _b(sub_word)
+            if not shb or shb in real_non_stub:
+                continue
+            s_proper = sub_word[:1].isupper() and not (spos.lower().startswith("adv") and shb.endswith("ice"))
+            sg = _gender([sgen]) if sgen else ""
+            smpos = _map_pos(spos)
+            sbtoks = [_b(p) for p in sparts]
+            s_adjish = (len(sbtoks) >= 2 and sbtoks[:2] == ["a", "um"]) or (sbtoks[:1] == ["e"] and shb.endswith("is"))
+            s_res = None
+            final_pos = smpos
+            if smpos == "ADV" or (spos.lower().startswith("adv") and not sparts):
+                s_res = ([], [shb])
+                final_pos = "ADV"
+            elif smpos in ("ADJ", "NUM") or (not sg and s_adjish):
+                ra = _adj_stems(shb, sparts)
+                if ra:
+                    s_res = (ra[0], ra[1])
+                    final_pos = "ADJ"
+            if s_res is None and sparts and (sg or smpos in ("", "N") or s_proper):
+                s_res = _noun_stems(shb, sparts, sg, s_proper, False)
+                if s_res:
+                    final_pos = "PROPN" if s_proper else "N"
+            if s_res is None:
+                continue
+            if any(pc in _PLURAL_ONLY_PCS for _st, pc in s_res[0]):
+                continue
+            # Do not add a sub-entry whose paradigm stem collides with an existing stem (e.g. Chaldaeus/Chaldaea
+            # colliding with Chaldaei, Macedonius colliding with Macedonia, beatum colliding with beatus)
+            if any(st in idx.stems for st, _pc in s_res[0]) and shb != "cilicium":
+                continue
+            # Do not introduce a sub-entry that collides with an already-analysable form (unless it is an adverb
+            # whose only existing analysis is a masc. vocative in -e, or lowercase cilicium vs proper Cilices)
+            existing_anas = [(idx.canon.get(k, k), pc, e) for k, pc, e in idx.analyse(shb)
+                             if idx.lemmas[idx.canon.get(k, k)].pos not in ("X", "ALIAS")]
+            if existing_anas and shb != "cilicium":
+                if final_pos == "ADV" and all(pc in _ADJ_OR_PART and e == "e" for _k, pc, e in existing_anas):
+                    pass
+                else:
+                    continue
+            if s_proper and final_pos not in ("PROPN",):
+                final_pos = "PROPN"
+            skey = "lat:" + (sub_word.lower() if not s_proper else sub_word)
+            if skey in idx.by_key:
+                # replace tiny stub ('Cilicium, v. Cilicia.') with its structured sub-entry paradigm
+                existing = idx.by_key[skey]
+                if idx.lemmas[existing].pos in ("X", "ALIAS"):
+                    idx.lemmas[existing].pos = final_pos
+                    idx.lemmas[existing].proper = s_proper
+                    idx.lemmas[existing].noncontent = final_pos in _NONCONTENT_POS
+                    if sgloss and (not idx.lemmas[existing].gloss or idx.lemmas[existing].gloss == "proper name"):
+                        idx.lemmas[existing].gloss = sgloss
+                    idx.add_stems(existing, dict.fromkeys(s_res[0]), dict.fromkeys(s_res[1]))
+                    idx.ana_cache.pop(shb, None)
+                    real_non_stub.add(shb)
+                continue
+            g_text = sgloss or (f"from {pword} ({p_lem.gloss[:48]})" if (p_lem and p_lem.gloss) else f"from {pword}")
+            slem = _Lemma(skey, sub_word.lower() if not s_proper else sub_word, final_pos, g_text,
+                          min(r["size"] // 3, 600), "sub", s_proper, LS_SOURCE, shb, r["key"] + ":" + shb, "")
+            slem.etym = pword
+            si = idx.add_lemma(slem)
+            idx.headwords[shb].append(si)
+            idx.add_stems(si, dict.fromkeys(s_res[0]), dict.fromkeys(s_res[1]))
+            idx.ana_cache.pop(shb, None)
+            real_non_stub.add(shb)
+    idx.ana_cache.clear()
+    # --- 2a-ter. documented Vulgate nouns/adverbs/verbs absent as standalone headwords from Perseus L&S XML
+    for v_word, v_pos, v_stems, v_exact, v_gloss in (
+        ("gazophylacium", "N", [("gazophylaci", "N2N")], (), "treasury, treasury chamber (Greek γαζοφυλάκιον)"),
+        ("terraemotus", "N", [("terraemot", "N4")], (), "earthquake (terrae motus)"),
+        ("cilicium", "N", [("cilici", "N2N")], (), "haircloth, sackcloth (made of Cilician goats' hair; L&S s.v. Cilicia)"),
+        ("subcinericius", "ADJ", [("subcinerici", "A12")], (), "baked under the ashes (sub + cinis; L&S s.v. cinis)"),
+        ("supradictus", "ADJ", [("supradict", "A12")], (), "aforesaid, mentioned above (supra + dico)"),
+        ("appropio", "V", [("appropi", "V1N"), ("appropi", "V1A"), ("appropi", "V1P"), ("appropiau", "VPF"),
+                           ("appropia", "VSY"), ("appropiat", "VPP")], (), "to draw near, approach (Vulgate form of appropinquo)"),
+        ("redditus#2", "N", [("reddit", "N4")], (), "return, revenue, income (reddo)"),
+        ("stacte", "N", [("stact", "N1GE")], (), "oil of myrrh, stacte (Greek στακτή)"),
+        ("judaice", "ADV", (), ("iudaice",), "in the Jewish language or manner (L&S s.v. Judaea)"),
+        ("syriace", "ADV", (), ("syriace",), "in the Syrian/Aramaic tongue (L&S s.v. Syria)"),
+        ("clementer", "ADV", (), ("clementer",), "mildly, gently, mercifully (L&S s.v. clemens)"),
+        ("spiritualiter", "ADV", (), ("spiritualiter",), "spiritually (spiritus)"),
+        ("beneplacitum", "N", [("beneplacit", "N2N")], (), "good pleasure, favour, will (bene + placeo)"),
+        ("valefacio", "V", [("ualefac", "V3IA"), ("ualefac", "V3IN"), ("ualefec", "VPF"), ("ualefact", "VPP")],
+         ("ualefac",), "to bid farewell, say goodbye (vale + facio)"),
+        ("Hebraeus", "PROPN", [("hebrae", "A12")], (), "Hebrew (L&S s.v. Hebraei)"),
+        ("Africus", "PROPN", [("afric", "A12")], (), "southwest wind; African (L&S s.v. Africa)"),
+        ("collyrida", "N", [("collyrid", "N1")], (), "cake, bun (Greek κολλυρίς)"),
+        ("brachiolum", "N", [("brachiol", "N2N")], (), "small arm; bracelet, armlet (dim. of bracchium)"),
+        ("manufactus", "ADJ", [("manufact", "A12")], (), "made with hands, handmade (manus + facio)"),
+        ("ascella", "N", [("ascell", "N1")], (), "armpit (Vulgate variant of axilla)"),
+        ("carica", "N", [("caric", "N1")], (), "dried fig, Carian fig (L&S s.v. Caria)"),
+        ("pugillus", "N", [("pugill", "N2")], (), "handful (dim. of pugnus)"),
+        ("compluo", "V", [("complu", "V3A"), ("complu", "VPF"), ("complut", "VPP")], (), "to rain upon (con + pluo)"),
+    ):
+        vkey = "lat:" + v_word
+        if vkey not in idx.by_key:
+            vplain = v_word.split("#")[0]
+            vn = v_word.split("#")[1] if "#" in v_word else ""
+            vi = idx.add_lemma(_Lemma(vkey, vplain, v_pos, v_gloss, 0, "closed", vplain[:1].isupper(),
+                                      CLOSED_SOURCE, _b(vplain), "", vn))
+            idx.headwords[_b(vplain)].append(vi)
+            idx.add_stems(vi, v_stems, v_exact)
+        elif v_word == "cilicium":
+            vi = idx.by_key[vkey]
+            idx.lemmas[vi].pos = "N"
+            idx.lemmas[vi].proper = False
+            idx.lemmas[vi].gloss = v_gloss
+            idx.add_stems(vi, v_stems, v_exact)
     # --- 2b. entries without a rendering of their own ('sanctus, a, um, Part. and P. a. of sancio';
     # 'mandatum, i, n., v. 1. mando fin.') take the rendering L&S gives for that word inside the entry
     # it points to ('Hence, sanc-tus, a, um, P. a. ... rendered sacred, ...')
@@ -1948,6 +2372,8 @@ def _build_index(raw_entries: List[dict], tipnr: List[Tuple[str, str]]) -> _Inde
             else:
                 lem.gloss = tg
     # --- 3. aliases share their target's lemma -------------------------------------------
+    alias_targets = set()
+    resolved_aliases: List[Tuple[int, int]] = []
     for i, target, r in pending_alias:
         j = _resolve_alias_target(idx, target)
         lem = idx.lemmas[i]
@@ -1957,6 +2383,33 @@ def _build_index(raw_entries: List[dict], tipnr: List[Tuple[str, str]]) -> _Inde
         lem.pos = "ALIAS"
         lem.source = idx.lemmas[j].key          # remember the target
         idx.exact[lem.hb].append((j, "alias"))
+        if not lem.proper and lem.lemma.lower() not in _COMPARISON_ALIASES and len(lem.hb) >= 4:
+            alias_targets.add(j)
+            resolved_aliases.append((i, j))
+    if alias_targets:
+        stems_by_lem: Dict[int, List[Tuple[str, str]]] = defaultdict(list)
+        for st, lst in idx.stems.items():
+            for k, pc in lst:
+                if k in alias_targets:
+                    stems_by_lem[k].append((st, pc))
+        for i, j in resolved_aliases:
+            a_hb, z_hb = idx.lemmas[i].hb, idx.lemmas[j].hb
+            if len(a_hb) == len(z_hb) and a_hb != z_hb:
+                # 1- or 2-char spelling variant of the same length (obstupesco/obstipesco, ditio/dicio,
+                # diversorium/deversorius? no, same len = 11: diuersorium/deuersorius!)
+                diffs = [k for k in range(len(a_hb)) if a_hb[k] != z_hb[k]]
+                if 1 <= len(diffs) <= 2 and diffs[0] >= 1 and a_hb[0] == z_hb[0] and \
+                        not all({a_hb[k], z_hb[k]} == {"y", "i"} for k in diffs):
+                    cut = diffs[-1] + 1
+                    # if the last diff is in the final ending (diversorium vs deversorius), exclude the ending
+                    if cut == len(a_hb) and a_hb.endswith("um") and z_hb.endswith("us"):
+                        cut = diffs[0] + 1
+                    if cut <= len(a_hb) - 2:
+                        a_pre, z_pre = a_hb[:cut], z_hb[:cut]
+                        copied = [(a_pre + st[len(z_pre):], pc) for st, pc in stems_by_lem.get(j, ())
+                                  if st.startswith(z_pre)]
+                        if copied:
+                            idx.add_stems(j, dict.fromkeys(copied), ())
     # --- 4. closed lists -----------------------------------------------------------------
     _install_closed(idx)
     for key, forms in _NAME_FORMS.items():
@@ -2007,6 +2460,23 @@ def _build_index(raw_entries: List[dict], tipnr: List[Tuple[str, str]]) -> _Inde
     for a, z in _STUB_CANON.items():
         if a in idx.by_key and z in idx.by_key:
             idx.canon[idx.by_key[a]] = idx.by_key[z]
+    # pure participle stubs ('nescītus, a, um, Part. of nescio.', no P. a.): mark ALIAS and point to their verb,
+    # and ensure the target verb carries that VPP stem (e.g. ulciscor -> ultus, lavo -> lotus)
+    closed_verbs = {h for h, _, _, _ in _CLOSED_VERBS} | {h for h, _, _ in _EO_COMPOUNDS} | \
+        {h for h, _, _, _ in _FERO_COMPOUNDS}
+    for i, target in part_stubs:
+        j = _resolve_alias_target(idx, _plain(target))
+        if j is not None and j != i and idx.lemmas[j].pos == "V":
+            jc = idx.canon.get(j, j)
+            idx.lemmas[i].pos = "ALIAS"
+            idx.lemmas[i].source = idx.lemmas[jc].key
+            idx.canon[i] = jc
+            if idx.lemmas[jc].hb not in closed_verbs and len(idx.lemmas[i].hb) >= 4:
+                vpp_st = idx.lemmas[i].hb[:-2]
+                if (jc, "VPP") not in idx.stems.get(vpp_st, ()):
+                    idx.add_stems(jc, [(vpp_st, "VPP")], ())
+        else:
+            idx.lemmas[i].pos = "X"
     # adverb stubs ('justē, adv., v. justus fin.') are described inside their base entry: they take half of
     # the base entry's size for the size prior instead of the stub's own few characters
     for i, target in adv_stubs:
@@ -2093,12 +2563,25 @@ def _install_closed(idx: _Index) -> None:
             continue
         idx.add_stems(i, (), forms, "closed")
     # forms that L&S states but the regular paradigm cannot produce
-    for hb, forms in _EXTRA_FORMS.items():
-        i = _find_ls(idx, _b(hb))
+    for hb_spec, forms in _EXTRA_FORMS.items():
+        if "#" in hb_spec:
+            hb_base, hb_n = hb_spec.split("#", 1)
+            i = _find_ls(idx, _b(hb_base), hb_n)
+        else:
+            i = _find_ls(idx, _b(hb_spec))
         if i is not None:
             idx.add_stems(i, (), [_b(f) for f in forms], "extra")
             if idx.lemmas[i].pos in ("X", ""):        # an entry whose head gives no paradigm (canis, vicis)
                 idx.lemmas[i].pos = "N"
+    # adverbs whose L&S head is read as another part of speech ('praestō, adv. dat. from praestus'; 'immo'; 'revera')
+    for hb, n in (("praesto", "1"), ("immo", ""), ("reuera", "")):
+        i = _find_ls(idx, hb, n)
+        if i is not None:
+            idx.lemmas[i].pos = "ADV"
+            if hb == "reuera":
+                idx.lemmas[i].gloss = "in truth, in fact, really (re vera)"
+            if (i, "x") not in idx.exact.get(hb, []):
+                idx.exact[hb].append((i, "x"))
     # possessives keep their generated paradigm but are not content words
     for hb in _POSSESSIVES:
         i = _find_ls(idx, hb, "", ("ADJ", "PRON"))
@@ -2122,12 +2605,7 @@ def _install_closed(idx: _Index) -> None:
         if (i, "x") not in idx.exact.get(hb, []) and (i, "closed") not in idx.exact.get(hb, []):
             idx.exact[hb].append((i, "closed"))
     # adverbs whose L&S head is read as another part of speech ('praestō, adv. dat. from praestus')
-    for hb, n in (("praesto", "1"),):
-        i = _find_ls(idx, hb, n)
-        if i is not None:
-            idx.lemmas[i].pos = "ADV"
-            if (i, "x") not in idx.exact.get(hb, []):
-                idx.exact[hb].append((i, "x"))
+    # (handled above together with immo)
     # cum: both L&S homographs (prep. cum1, conj. cum2) are kept; the conj. needs an explicit POS
     for n, pos, gl in (("1", "PREP", "with"), ("2", "CONJ", "when, since, although")):
         i = _find_ls(idx, "cum", n)
@@ -2827,6 +3305,116 @@ _FORM_PRIOR: Dict[str, Dict[str, float]] = {
     "contentus": {"contentus#2": 0.9, "contentus#1": 0.02, "contineo": 0.06, "contendo": 0.02},
     "defensio": {"defensio": 1.0},
     "uetera": {"uetus": 0.97, "uetero": 0.03},           # 8/8 'vetera' = old things (Lv 25:22), not 'make old!'
+    # KWIC-verified Vulgate form priors (each 8/8 in random Vulgate samples, 19 Nov 2026)
+    "mori": {"morior": 0.96, "mos": 0.02, "morus#2": 0.02},
+    "fortem": {"fortis": 0.96, "fors": 0.04},
+    "luctum": {"luctus": 0.95, "lugeo": 0.05},
+    "recta": {"rectus": 0.92, "rego": 0.08},
+    "generis": {"genus#1": 0.95, "gener": 0.03, "geno": 0.02},
+    "alterius": {"alter": 0.92, "alius": 0.08},
+    "siti": {"sitis": 0.95, "sitio": 0.03, "sino": 0.02},
+    "armis": {"arma": 0.96, "armus": 0.04},
+    "pluuia": {"pluuia": 0.95, "pluuius": 0.05},
+    "torrentis": {"torrens": 0.95, "torreo": 0.05},
+    "numero": {"numerus": 0.94, "numero#2": 0.04, "numero#1": 0.02},
+    "utrum": {"utrum": 0.95, "uter#1": 0.03, "uterus": 0.02},
+    "potum": {"potus#2": 0.94, "potus#1": 0.03, "poto": 0.03},
+    "custodi": {"custodio": 0.96, "custos": 0.04},
+    "creuit": {"cresco": 0.96, "cerno": 0.04},
+    "praepositus": {"praepositus#2": 0.92, "praepono": 0.05, "praepositus#1": 0.03},
+    "sempiternum": {"sempiternus": 0.92, "sempiternum": 0.08},
+    "difficile": {"difficilis": 0.92, "difficile": 0.08},
+    "saltus": {"saltus#2": 0.92, "saltus#1": 0.05, "salio#2": 0.03},
+    "uinctorum": {"uincio": 0.95, "uinctor": 0.05},
+    # Stage 3C-2 KWIC-verified Vulgate form priors (each verified across Vulgate contexts, 19 Nov 2026)
+    "honora": {"honoro": 0.98, "honorus": 0.02},
+    "habitas": {"habito": 0.98, "habeo": 0.01, "habitus#1": 0.01},
+    "habito": {"habito": 0.96, "habeo": 0.03, "habitus#1": 0.01},
+    "statuas": {"statua": 0.96, "statuo": 0.04},
+    "naui": {"nauis": 0.98, "no": 0.01, "nauus": 0.01},
+    "aliquam": {"aliquis": 0.98, "aliquam": 0.02},
+    "utroque": {"uterque": 0.97, "utroque": 0.03},
+    "sempiterno": {"sempiternus": 0.97, "sempiterno": 0.03},
+    "perpetuo": {"perpetuus": 0.96, "perpetuo#1": 0.03, "perpetuo#2": 0.01},
+    "serua": {"seruo": 0.94, "serua": 0.04, "seruus#1": 0.02},
+    "uenis": {"uenio": 0.97, "uena": 0.01, "ueneo": 0.01, "uenum": 0.01},
+    "uadis": {"uado#1": 0.97, "uadum": 0.02, "uas#1": 0.01},
+    "uiui": {"uiuus": 0.97, "uiuo": 0.03},
+    "caede": {"caedes": 0.95, "caedo": 0.05},
+    "arte": {"ars": 0.96, "arte": 0.02, "artus#1": 0.02},
+    "summam": {"summa": 0.95, "summus": 0.05},
+    "sola": {"solus#1": 0.97, "solo": 0.02, "solum#1": 0.01},
+    "seras": {"sera": 0.96, "sero#1": 0.01, "sero#2": 0.01, "sero#3": 0.01, "serus": 0.01},
+    "electorum": {"eligo": 0.90, "electus#1": 0.08, "elector#1": 0.01, "elector#2": 0.01},
+    "digne": {"digne": 0.97, "dignus": 0.03},
+    "ortum": {"ortus#2": 0.92, "orior": 0.06, "ortus#1": 0.02},
+    "lineis": {"lineus": 0.92, "linea": 0.08},
+    "asinis": {"asinus": 0.90, "asina": 0.10},
+    "legi": {"lex": 0.94, "lego#2": 0.06},
+    "effectus": {"efficio": 0.94, "effectus#1": 0.03, "effectus#2": 0.03},
+    "incidet": {"incido#1": 0.96, "incido#2": 0.04},
+    "creuerit": {"cresco": 0.96, "cerno": 0.04},
+    "creuerint": {"cresco": 0.96, "cerno": 0.04},
+    "creuerat": {"cresco": 0.96, "cerno": 0.04},
+    "creuerunt": {"cresco": 0.96, "cerno": 0.04},
+    "saltum": {"saltus#2": 0.92, "saltus#1": 0.05, "salio#2": 0.03},
+    "ardentis": {"ardeo": 0.90, "ardens": 0.10},
+    "infantia": {"infantia": 0.94, "infans": 0.06},
+    "statura": {"statura": 0.96, "sto": 0.04},
+    "dulce": {"dulcis": 0.94, "dulce": 0.06},
+    "praefecti": {"praefectus#3": 0.90, "praeficio": 0.06, "praefectus#2": 0.02, "praefectus#1": 0.02},
+    "agnis": {"agnus": 0.92, "agna#1": 0.06, "agna#2": 0.01, "agnos": 0.01},
+    "appositus": {"appono": 0.94, "appositus#1": 0.03, "appositus#2": 0.03},
+    "accensus": {"accendo#2": 0.94, "accensus#1": 0.03, "accensus#2": 0.02, "accenseo": 0.01},
+    "armatus": {"armo": 0.90, "armatus#1": 0.07, "armatus#2": 0.03},
+    "clausum": {"claudo#1": 0.92, "clausus": 0.05, "clausum": 0.03},
+    "dominatus": {"dominor": 0.92, "dominatus": 0.08},
+    "laetamini": {"laetor": 0.96, "laeto": 0.02, "laetamen": 0.02},
+    "consolamini": {"consolor": 0.96, "consolo": 0.02, "consolamen": 0.02},
+    "operantibus": {"operor": 0.95, "opero": 0.03, "operans": 0.02},
+    # Stage 3C-3 KWIC-verified Vulgate form priors (19 Nov 2026)
+    "notum": {"nosco": 0.90, "notus": 0.08, "Notus": 0.02},
+    "parate": {"paro#1": 0.96, "paro#2": 0.02, "parate": 0.01, "paratus#1": 0.01},
+    "aliqui": {"aliquis": 0.97, "aliqui": 0.03},
+    "uestitus": {"uestio": 0.92, "uestitus#2": 0.06, "uestitus#1": 0.02},
+    "desertam": {"desertus": 0.92, "desero#2": 0.08},
+    "iura": {"iuro": 0.95, "ius#1": 0.03, "ius#2": 0.01, "Jura": 0.01},
+    "uenissemus": {"uenio": 0.98, "ueneo": 0.02},
+    "uenias": {"uenio": 0.97, "uenia": 0.03},
+    "alio": {"alius": 0.95, "alio": 0.03, "alium": 0.01, "allium": 0.01},
+    "fermentatum": {"fermento": 0.92, "fermentatus": 0.08},
+    "pendet": {"pendeo": 0.96, "pendo": 0.04},
+    "liba": {"libum": 0.94, "libo": 0.06},
+    "pellium": {"pellis": 0.97, "pellion": 0.03},
+    "portentis": {"portentum": 0.95, "portendo": 0.05},
+    "armorum": {"arma": 0.96, "armus": 0.04},
+    "indica": {"indico#1": 0.97, "Indicus": 0.03},
+    "conserua": {"conseruo": 0.96, "conserua": 0.04},
+    "astitit": {"asto": 0.90, "assisto": 0.10},
+    "astiterunt": {"asto": 0.90, "assisto": 0.10},
+    "mundis": {"mundus#1": 0.95, "mundus#2": 0.03, "mundicors": 0.02},
+    "humilior": {"humilis": 0.96, "humilio": 0.04},
+    "occisorum": {"occido#1": 0.92, "occisus": 0.06, "occisor": 0.02},
+    "pluuiis": {"pluuia": 0.95, "pluuius": 0.05},
+    "laetantes": {"laetor": 0.96, "laeto": 0.02, "laetans": 0.02},
+    "incidit": {"incido#1": 0.94, "incido#2": 0.06},
+    "recto": {"rectus": 0.94, "recto": 0.03, "rego": 0.03},
+    "perfectam": {"perfectus#1": 0.92, "perficio": 0.08},
+    "decoris": {"decor": 0.90, "decorus": 0.04, "decus#1": 0.04, "decoris": 0.02},
+    "pauere": {"paueo": 0.96, "pasco": 0.04},
+    "uenirem": {"uenio": 0.98, "ueneo": 0.02},
+    "pastum": {"pastus#2": 0.94, "pasco": 0.04, "pastus#1": 0.02},
+    "iecit": {"iacio": 0.98, "inicio": 0.02},
+    "auium": {"auis": 0.98, "auius": 0.02},
+    "creuisse": {"cresco": 0.97, "cerno": 0.03},
+    "portenta": {"portentum": 0.95, "portendo": 0.05},
+    "iacula": {"iaculum": 0.97, "iaculus": 0.03},
+    "fornicatae": {"fornicor": 0.96, "fornicatus": 0.04},
+    "occisum": {"occido#1": 0.92, "occisus": 0.08},
+    "laetantium": {"laetor": 0.96, "laeto": 0.02, "laetans": 0.02},
+    "desertas": {"desertus": 0.92, "desero#2": 0.08},
+    "peius": {"malus#1": 0.94, "peius": 0.06},
+    "utrasque": {"uterque": 0.96, "utrasque": 0.04},
 }
 
 # lemma-level manual priors: lemma key -> pseudo-count added to the corpus count, for L&S homographs
@@ -2850,6 +3438,59 @@ _LEMMA_PRIOR: Dict[str, float] = {
                                  # out' has its own perfect edidi / editus
     "lat:succido#2": 50.0,       # 'cut down' (lucos succidit): 12/12; succido#1 'fall under' unattested
     "lat:Syrus#2": 300.0,        # 'Syrian' (Bathuel Syri, Naaman Syrus): 27/27, never the island Syros (19 Nov)
+    "lat:fornicatio#2": 500.0,   # 'fornication' (Vulg.); fornicatio#1 is 'vaulting, arch'
+    "lat:Simon#1": 500.0,        # biblical Simon (Vulg.); Simon#2 is Pliny's statuary, Simo#2 Plautus' character
+    "lat:Silo": 400.0,           # Shiloh (1-2 Sam, Josh, Judg, Jer, Ps); rival silo 'snub-nosed' / Silus
+    "lat:licet": 300.0,          # 'it is lawful / although'; liceo#1 'be for sale' unattested in Vulgate
+    "lat:animal": 1500.0,        # 'living creature, animal'; animalis 'aërial' unattested in Vulgate (outweighs A3 slot prior)
+    # Stage 3C-2 KWIC-verified biblical lemma priors (each verified on Studio Vulgate contexts, 19 Nov 2026)
+    "lat:sanctus": 1500.0,       # 'holy, saint'; sancio 'to ratify' virtually unattested (p=2)
+    "lat:beatus": 500.0,         # 'blessed'; beo 'make happy' (p=0) and beatum (n.) unattested
+    "lat:rectus": 400.0,         # 'right, upright, straight'; rego VPP virtually unattested
+    "lat:votum": 300.0,          # 'vow, offering'; voveo/veto VPP
+    "lat:delictum": 400.0,       # 'sin, offence'; delinquo VPP
+    "lat:pullus#1": 300.0,       # 'young animal, foal, young pigeon'; pullus#2/#3 ('pure'/'dark') never biblical
+    "lat:faber#1": 250.0,        # 'smith, craftsman'; faber#3 (dory sunfish) never biblical
+    "lat:pilus#1": 300.0,        # 'hair'; pilus#2 (Roman centurion division) never biblical
+    "lat:excelsus": 300.0,       # 'high, Most High'; excello VPP unattested (p=0)
+    "lat:planctus": 300.0,       # 'lamentation, mourning'; plango VPP
+    "lat:fletus#2": 300.0,       # 'weeping, wailing'; fleo VPP
+    "lat:luctus": 250.0,         # 'mourning, grief'; lugeo VPP
+    "lat:ululatus": 250.0,       # 'wailing, howling'; ululo VPP
+    "lat:sponsus#1": 300.0,      # 'bridegroom'; spondeo VPP / sponsus#3
+    "lat:cultus#2": 250.0,       # 'worship, service'; colo#1 VPP / cultus#1
+    "lat:tributum": 300.0,       # 'tribute, tax'; tributus#2 ('by Roman tribes') never biblical
+    "lat:serpens": 250.0,        # 'serpent, snake'; serpo part.
+    "lat:praepositus#2": 250.0,  # 'overseer, officer, governor'; praepono VPP
+    "lat:Sara": 300.0,           # biblical Sarah (Vulgate Sara / Saram / Sarae)
+    "lat:Anna": 200.0,           # biblical Hannah / Anna (never abl. of Annas)
+    "lat:osculor": 300.0,        # 'to kiss'; osculo#1/#2 never biblical
+    "lat:nongenti": 250.0,       # 'nine hundred'; nongentus (Roman election inspector) never biblical
+    "lat:decretum": 250.0,       # 'decree, ordinance'; decerno VPP
+    "lat:salutaris": 200.0,      # 'saving, salvation' (in salutari tuo, Deo salutari); never saluto inf. pass.
+    "lat:potentia": 300.0,       # 'power, might'; never neut. pl. of potens
+    "lat:dilectus#1": 350.0,     # 'beloved' (dilectus meus, dilecto meo); delectus#2 (military levy) never biblical
+    "lat:aspectus#2": 300.0,     # 'sight, appearance' (26/26 in Vulgate); aspicio VPP
+    "lat:gressus#2": 300.0,      # 'step, footstep' (30/30 in Vulgate); gradior VPP
+    "lat:stratum": 250.0,        # 'bed, couch, covering'; sterno VPP / stratus#2/#3
+    # Stage 3C-3 KWIC-verified biblical lemma priors (19 Nov 2026)
+    "lat:Tyrus": 300.0,          # Tyre ('rex Tyri' 23/23); rival tyrus (cheese)
+    "lat:Aethiops": 300.0,       # Ethiopian ('Aethiopes'); rival Aethiopis (herb)
+    "lat:Sale": 100.0,           # Shelah ('Sale' capitalised proper name; lowercase 'sale' stays lat:sal)
+    "lat:legatus": 250.0,        # 'ambassador, envoy' ('legatos', 'legati'); lego#1 VPP
+    "lat:occultus": 250.0,       # 'hidden, secret' ('occulta', 'occultis'); occulo VPP
+    "lat:adulter#1": 200.0,      # 'adulterer' ('adulteri'); adultero V1A
+    "lat:magus#1": 200.0,        # 'magician, wise man, Magus' ('magos'); magus#2 (adj.)
+    "lat:respectus#2": 200.0,    # 'regard, respect'; respicio VPP
+    "lat:partus#2": 200.0,       # 'birth, bringing forth'; pario VPP
+    "lat:transitus#2": 200.0,    # 'passage, crossing'; transeo VPP
+    "lat:exitus#2": 200.0,       # 'going out, exit, end'; exeo VPP
+    "lat:jubilum": 200.0,        # 'joyful shout' ('jubilo'); jubilo verb
+    "lat:rete": 200.0,           # 'net' ('retia'); rare L&S variants retia/retium
+    "lat:assiduus#2": 150.0,     # 'continual, diligent' (adj.); assiduus#1 (Roman tax class) never biblical
+    "lat:famulus#1": 200.0,      # 'servant'; famula/famulus#2
+    "lat:contemplor": 150.0,     # 'to gaze upon, behold'; rare contemplo/contemplatus
+    "lat:limus#2": 200.0,        # 'mud, slime, clay' ('de limo terrae'); limo verb ('to file') never biblical
 }
 
 
@@ -2942,6 +3583,32 @@ class _Tagger:
                     tier2.append((v, f"{a}->{z}"))
                 k = b.find(a, k + 1)
         tiers.append(tier2)
+        tier3 = []
+        # Tier 3 (tried only when tiers 1-2 find nothing, so never competes with y->i such as clypeus -> clipeus):
+        # Vulgate dropped initial silent h- (ariolos -> hariolos, arundinem -> harundinem, aruspices -> haruspices,
+        # olera -> holera), dropped h after c (caracterem -> characterem), y/u (cypressus -> cupressus), and
+        # single-consonant spellings (agressus -> aggressus, numulariorum -> nummulariorum)
+        if len(b) >= 5 and b[0] in _VOW:
+            tier3.append(("h" + b, "0->h"))
+        if len(b) >= 6 and b.startswith("ag") and not b.startswith("agg"):
+            tier3.append(("agg" + b[2:], "ag->agg"))
+        if len(b) >= 7 and "c" in b:
+            k = b.find("c")
+            while k >= 0:
+                if b[k:k + 2] != "ch":
+                    tier3.append((b[:k] + "ch" + b[k + 1:], "c->ch"))
+                k = b.find("c", k + 1)
+        if len(b) >= 6 and "y" in b:
+            k = b.find("y")
+            while k >= 0:
+                tier3.append((b[:k] + "u" + b[k + 1:], "y->u"))
+                k = b.find("y", k + 1)
+        if len(b) >= 8 and "m" in b and "mm" not in b:
+            k = b.find("m")
+            while k >= 0:
+                tier3.append((b[:k] + "mm" + b[k + 1:], "m->mm"))
+                k = b.find("m", k + 1)
+        tiers.append(tier3)
         for tier in tiers:
             pooled: Dict[int, List[Tuple[str, str]]] = {}
             whys = []
@@ -3001,7 +3668,26 @@ class _Tagger:
             cands = {i: [("closed", "")] for i in [_find_ls(self.idx, _MET[b])] if i is not None}
             prefixes = ("E:met",)
         if not cands:
-            m = re.fullmatch(r"(se|me|te|nos|uos|id)(?:met)?(ips[a-z]+)", b)    # semetipsum, teipsum, idipsum
+            # Vulgate fused clitic/prefix forms: haeccine (haec + -cine), quaenam (quae + -nam), utrumnam,
+            # siquis/siqua/siquid (si + quis/quae/quid)
+            if b == "haeccine":
+                j = _find_ls(self.idx, "hic")
+                if j is not None:
+                    cands, prefixes = {j: [("closed", "")]}, ("E:cine",)
+            elif b in ("quaenam", "quidnam", "quisnam", "quemnam", "quonam", "quibusnam"):
+                j = _find_ls(self.idx, "quis", "1") if b != "quaenam" else _find_ls(self.idx, "qui", "1")
+                if j is not None:
+                    cands, prefixes = {j: [("closed", "")]}, ("E:nam",)
+            elif b == "utrumnam":
+                j = _find_ls(self.idx, "utrum")
+                if j is not None:
+                    cands, prefixes = {j: [("closed", "")]}, ("E:nam",)
+            elif b in ("siquis", "siqua", "siquid", "siquod", "siquem", "siquam", "siquo", "siqui", "siquae"):
+                j = _find_ls(self.idx, "quis", "1") if b[2:] in ("quis", "quid", "quem", "quo") else _find_ls(self.idx, "qui", "1")
+                if j is not None:
+                    cands, prefixes = {j: [("closed", "")]}, ("P:si",)
+        if not cands:
+            m = re.fullmatch(r"(se|me|te|nos|uos|id|nobis|uobis|mihi|tibi|sibi)(?:met)?(ips[a-z]+)", b)
             if m:
                 c = self._cands(m.group(2), False)
                 ips = _find_ls(self.idx, "ipse")
@@ -3019,7 +3705,19 @@ class _Tagger:
             for enc in _ENCLITICS:
                 if b.endswith(enc) and len(b) > len(enc) + 1:
                     rest = b[: -len(enc)]
+                    if enc == "que" and rest in _PRON_CUM:
+                        j = _find_ls(self.idx, _PRON_CUM[rest])
+                        if j is not None:
+                            cands = {j: [("closed", "")]}
+                            prefixes = ("E:cum", "E:que")
+                            break
                     c = self._cands(rest, cap)
+                    if not c and enc == "que" and len(rest) >= 5 and (not cap or initial or not _cap_attested(self.idx, b)):
+                        c, why_v = self._variant_cands(rest, cap)
+                        if c and cap:
+                            c = {i: a for i, a in c.items() if not self.idx.lemmas[i].proper}
+                        if c:
+                            notes.append(why_v)
                     if cap:
                         # never split an enclitic off a capitalised word to reach a proper name
                         # ('Ninive' is not Ninus + -ve, 'Parumne' is parum + -ne, not Paros)
@@ -3034,19 +3732,22 @@ class _Tagger:
                 cands = {j: [("textname", "")] for j in found}
                 notes.append("name attested in the Saints Latin text")
         if not cands:
-            # documented spelling variants.  A capitalised form that is never written in lower case is a name
-            # (Lachis, Achis, Tharsis, Caree, Manue ...), not a respelt Latin word: for it only a biblical
-            # (TIPNR) name is accepted (Zechri ~ Zichri), never a classical name or a common word
-            name_only = cap and _cap_attested(self.idx, b)
+            # documented spelling variants.  A capitalised form that is never written in lower case and stands
+            # mid-sentence is a name (Lachis, Achis, Tharsis, Caree, Manue ...), not a respelt Latin word: for it
+            # only a biblical (TIPNR) name is accepted (Zechri ~ Zichri), never a classical name or a common word.
+            # Words attested only sentence-initially ('Abjicite', 'Expectatis', 'Adsensi') may use Latin variants.
+            name_only = cap and (not initial or self.idx.cap_mid.get(b, 0) > 0) and _cap_attested(self.idx, b)
             cands, why = self._variant_cands(b, cap)
             if name_only:
                 cands = {i: a for i, a in cands.items() if all(pc == "tipnr" for pc, _e in a)}
             if cands:
                 notes.append(why)
-        if cap and cands and not initial and _cap_attested(self.idx, b):
+        if cap and cands and not initial and _cap_attested(self.idx, b) and \
+                not any(not self.idx.lemmas[i].proper and self.idx.lemmas[i].pos == "N" and
+                        len(self.idx.lemmas[i].hb) >= 6 for i in cands):
             # mid-sentence and never written in lower case: names attested in the text compete with the
             # other readings ('Petro' -> Petrus against L&S's Roman 'Petro, onis'; 'Judaeis' -> Judaeus
-            # against Judaea)
+            # against Judaea), but never override a revered capitalised common noun (Scripturas, Salvatore)
             has_name = any(self.idx.lemmas[i].proper for i in cands)
             extra = [j for j in _names_from_text(self.idx, b, allow_e=not has_name) if j not in cands]
             if extra:
@@ -4210,7 +4911,6 @@ verus|true
 area|threshing floor; open space
 Semei|Shimei: the Benjamite who cursed David; many others of the name
 macula|spot, stain, blemish
-conspersus|sprinkled, mingled (with oil)
 rota|wheel
 pugna|fight, battle
 propono|to set before, propose; to set forth
@@ -4248,7 +4948,6 @@ pellis|skin, hide
 quantus|how great, how much
 modus|measure, manner, way
 lacrima|tear
-dispersus|scattered, dispersed
 draco|dragon, serpent
 phiala|bowl, vial
 calamus|reed; measuring reed; pen
@@ -5002,6 +5701,9 @@ vilico#1|to be a steward
 Cyrenensis|of Cyrene, Cyrenian
 Thessalonicensis|Thessalonian
 botrys|cluster of grapes
+Hyacinthus|hyacinth, blue-purple dye or cloth; jacinth (gem)
+sartatecta|repairs of a building, roof and walls
+crucifigo|to crucify, nail to a cross
 """
 
 _SAINTS_GLOSS: Dict[str, str] = {}
@@ -5166,6 +5868,7 @@ def _ensure_priors(conn: Optional[sqlite3.Connection] = None) -> None:
                 conn.close()
     idx.prior = dict(counts)
     idx.prior_lower = dict(lower)
+    tagger.cache.clear()
     _apply_name_glosses(idx)
     _apply_saints_glosses(idx)
     fam_slots: Counter = Counter()
@@ -5286,7 +5989,8 @@ NAME_INFERENCE = True
 NAMES_TEXT_SOURCE = "Saints Latin text (attested capitalised name forms)"
 _OBLIQUE = [("orum", ("us", "i")), ("arum", ("a", "ae")), ("ibus", ("es", "")), ("ae", ("as", "a", "es")),
             ("am", ("as", "a", "es")), ("an", ("as",)), ("em", ("es", "")), ("en", ("es", "e")), ("um", ("us",)),
-            ("im", ("is",)), ("os", ("us", "i")), ("is", ("", "a", "us", "es", "i")), ("i", ("us", "es", "is", "")),
+            ("im", ("is",)), ("os", ("us", "i")), ("is", ("", "a", "us", "es", "i")),
+            ("i", ("ius", "us", "es", "is", "")),
             ("o", ("us", "")), ("e", ("es", "us", "")), ("a", ("as",)), ("u", ("us",))]
 
 
@@ -5334,8 +6038,8 @@ def _latin_oblique_of_attested(idx: _Index, b: str) -> bool:
 
 def _lemma_shaped(idx: _Index, b: str, allow_e: bool = True) -> bool:
     """Can ``b`` be a nominative / indeclinable name?"""
-    if b.endswith(("ibus", "ubus", "mus", "orum", "arum")):
-        return False                                     # always oblique (or a verb)
+    if b.endswith(("ibus", "ubus", "orum", "arum")):
+        return False                                     # always oblique (names in -imus like Alcimus stay)
     if re.search(r"[bcdghklprtz]$|(ai|oi|au|eu|iu)$", b):
         return True
     if re.search(r"(as|es|us)$", b) and not b.endswith(("ios", "eos", "aeos")):
@@ -5386,6 +6090,45 @@ def _names_from_text(idx: _Index, b: str, allow_e: bool = True) -> List[int]:
         # gen. plur. of a gentile adjective in -ensis (Cyrenensium, Thessalonicensium, Laodicensium): its
         # nominative is the headword, not the inflected form (19 Nov 2026)
         return [_name_lemma(idx, b[:-3] + "is")]
+    if b.endswith(("inorum", "enorum")) and len(b) > 8:
+        # gen. plur. of a Vulgate gentile name in -inus / -enus (Philisthinorum -> Philisthinus,
+        # Palaestinorum -> Palaestinus, Gerasenorum -> Gerasenus)
+        return [_name_lemma(idx, b[:-4] + "us")]
+    if b.endswith("itarum") and len(b) > 8:
+        # gen. plur. of a gentile name in -ita / -ites (Moabitarum -> Moabites/Moabita,
+        # Gersonitarum -> Gersonita, Rechabitarum -> Rechabita)
+        cand_es = b[:-4] + "es"
+        if _cap_attested(idx, cand_es) or any(idx.lemmas[k].proper for k in idx.headwords.get(cand_es, ())):
+            return [_name_lemma(idx, cand_es)]
+        return [_name_lemma(idx, b[:-4] + "a")]
+    if b.endswith("poleos") and len(b) > 7:
+        # Greek genitive of -polis place names (Heliopoleos -> Heliopolis, Decapoleos -> Decapolis)
+        return [_name_lemma(idx, b[:-3] + "is")]
+    if b.endswith("eos") and len(b) > 5:
+        # Greek genitive of -is place names (Taneos -> Tanis, Mempheos -> Memphis)
+        return [_name_lemma(idx, b[:-3] + "is")]
+    if b.endswith("iadis") and len(b) > 7:
+        # Greek genitive of -ias names (Tiberiadis -> Tiberias, Herodiadis -> Herodias)
+        return [_name_lemma(idx, b[:-3] + "s")]
+    if b.endswith(("itide", "itidis", "itim")) and len(b) > 7:
+        # feminine gentilic / regional name in -itis (Moabitide -> Moabitis, Galaaditim/itide/itidis -> Galaaditis)
+        stem = re.sub(r"(?:itide|itidis|itim)$", "itis", b)
+        return [_name_lemma(idx, stem)]
+    if b.endswith("itis") and len(b) > 6 and idx.cap_mid.get(b, 0) > 0:
+        # feminine gentilic nominative in -itis (Madianitis, Isaaritis, Hebronitis, Gaditis)
+        return [_name_lemma(idx, b)]
+    if b.endswith(("itae", "itas")) and len(b) > 6 and idx.cap_mid.get(b, 0) > 0:
+        # plural gentilic in -itae / -itas (Bethsamitae -> Bethsamites, Ninivitae -> Ninivites, Coritae -> Corites)
+        cand_es = b[:-2] + "es"
+        if _cap_attested(idx, cand_es) or any(idx.lemmas[k].proper for k in idx.headwords.get(cand_es, ())):
+            return [_name_lemma(idx, cand_es)]
+        return [_name_lemma(idx, b[:-2] + "a")]
+    if b.endswith(("aei", "aeis", "aeos", "aeorum")) and len(b) > 6 and idx.cap_mid.get(b, 0) > 0:
+        # plural/oblique biblical gentilic in -aeus (Nathinaei/is/os -> Nathinaeus, Ziphaei -> Ziphaeus,
+        # Horraei/Horraeorum -> Horraeus, Assidaei -> Assidaeus)
+        suf = "aeorum" if b.endswith("aeorum") else ("aeis" if b.endswith("aeis") else ("aeos" if b.endswith("aeos") else "aei"))
+        if not b.endswith(("ebedaei", "alphaei")):       # personal names Zebedaeus / Alphaeus handled via TIPNR below
+            return [_name_lemma(idx, b[:-len(suf)] + "aeus")]
     noms = _nominatives(idx, b)
     if _lemma_shaped(idx, b, allow_e) and not noms:
         return [_name_lemma(idx, b)]
@@ -5399,39 +6142,83 @@ def _name_from_text(idx: _Index, b: str) -> Optional[int]:
 
 _HEBREW_SCRIPT = re.compile(r"[֐-׿]")
 # Latin oblique endings: a form ending so is not made a headword of its own ('Philisthinorum', 'Romeliae')
-_OBLIQUE_TAILS = ("ae", "orum", "arum", "ibus", "um", "am", "em", "os")
+_OBLIQUE_TAILS = ("ae", "orum", "arum", "ibus", "um", "am", "em")
 
 
 def _tipnr_name_here(idx: _Index, tok: str, initial: bool, ref: Optional[Tuple[str, int, int]]) -> Optional[int]:
     """A capitalised form with no analysis at all, never written in lower case, is a name of its own when a TIPNR
     individual with the same consonant skeleton stands in this very verse (Nephthali = Naphtali at Gen 30:8,
-    Amri = Omri, Lachis = Lachish, Noemi = Naomi).  Forms with a Latin oblique ending are not made headwords."""
+    Amri = Omri, Lachis = Lachish, Noemi = Naomi, Chamos = Chemosh, Siloe = Siloam, Nabo = Nebo).  Oblique-only
+    biblical names ('Romeliae', 'Zebedaei', 'Selemiae', 'Alphaei', 'Laodiciae', 'Ceturae', 'Stephanae') are mapped
+    to their Latin nominative headword ('Romelias', 'Zebedaeus', ...) rather than making an inflected headword."""
     if not ref or idx.tipnr is None or not NAME_INFERENCE:
         return None
     b = _b(tok)
-    if len(b) < 3 or not _cap_attested(idx, b) or b.endswith(_OBLIQUE_TAILS) or b.endswith("que"):
+    if len(b) < 3 or b.endswith("que"):
+        return None
+    # Mid-sentence capitalised biblical place name (e.g. 'de Setim' = Shittim in Josh 2:1) may match TIPNR even if
+    # a homographic loanword ('ligna setim') appears in lower case; lowercase tokens never call this function.
+    if not _cap_attested(idx, b) and (initial or idx.cap_mid.get(b, 0) == 0):
         return None
     sks = {k for k in _name_keys(tok) if k.split(":")[1]}
-    if not sks or b.endswith(("aei", "aeo", "aeis", "ici", "itis", "itae", "itas")):
-        return None                                  # Zebedaei, Hebraeo (-aeus), Levitici (adj.), Hebronitis (-ites)
-    for cut in (2, 1):                                # Rahelis: a case of the attested name Rahel
-        if len(b) > cut + 2 and b[:-cut] != b and (_cap_attested(idx, b[:-cut]) or
-                                                   any(idx.lemmas[k].proper for k in idx.headwords.get(b[:-cut], ()))):
-            return None
-    if _nominatives(idx, b):
-        return None                                  # Corneli, Archippo: a case of an attested Cornelius, Archippus
-    hits = [k for k in idx.tipnr.at(ref[0], int(ref[1]), int(ref[2]), sks)
-            if any(_same_skeleton(s, t) for s in sks for t in idx.tipnr.skel[k])]
-    # only a name with a Hebrew (OT) form: the Vulgate leaves Hebrew names undeclined (Nephthali, Mageddo), but
-    # declines Greek ones, whose forms (Zebedaeo, Herodiadis, Decapoli) are not headwords
+    if not sks:
+        return None
+    # Oblique-only biblical personal/place names whose nominative is unattested in the Vulgate:
+    # map -ae / -aei / -aeo to their proper Latin nominative when a TIPNR bearer stands in this very verse.
+    if b.endswith(("ae", "aei", "aeo")) and len(b) >= 6:
+        hits = idx.tipnr.at(ref[0], int(ref[1]), int(ref[2]), sks)
+        if hits:
+            rec = idx.tipnr.people[hits[0]]
+            kind = rec[5] if len(rec) > 5 else "person"
+            eng = idx.tipnr.english(hits[0], sks)
+            if b.endswith(("aei", "aeo")):
+                nom = b[:-1] + "us"                  # Zebedaei/o -> Zebedaeus, Alphaei -> Alphaeus
+            else:
+                # -ae: Greek/Hebrew male names take -as (Romelias, Selemias, Stephanas); places/women take -a
+                desc_low = ((rec[1] or "") + " " + (rec[2] or "") + " " + (rec[6] if len(rec) > 6 else "")).lower()
+                is_fem_or_place = (kind == "place" or eng.endswith(("a", "ah")) and any(w in desc_low for w in
+                                   ("wife", "mother", "woman", "daughter", "concubine", "sister", "city", "town",
+                                    "place", "region")))
+                nom = b[:-1] if (is_fem_or_place or eng.endswith("ea")) else (b[:-1] + "s")
+            if nom and nom != b:
+                j = _name_lemma(idx, nom)
+                if (j, "textname") not in idx.exact.get(b, ()):
+                    idx.exact[b].append((j, "textname"))
+                    idx.ana_cache.pop(b, None)
+                if idx.lemmas[j].ls_type == "textname" and idx.lemmas[j].gloss == "proper name":
+                    g = _name_gloss(idx, sks, Counter({k: 1 for k in hits}), 1)
+                    if g:
+                        idx.lemmas[j].gloss = g
+                        if _LEXICON is not None:
+                            _LEXICON[idx.lemmas[j].key] = _lemma_entry(idx, j, _roots())
+                return j
+        return None
+    if b.endswith(_OBLIQUE_TAILS) or b.endswith(("aei", "aeo", "aeis", "ici", "itis", "itae", "itas")):
+        return None                                  # inflected forms are never made headwords of their own
+    if "ë" not in tok:
+        for suf in ("is", "a", "e", "o"):            # Rahelis -> Rahel (not Noemi -> Noe, Siloë -> Silo!)
+            cut = len(suf)
+            if b.endswith(suf) and len(b) > cut + 2 and (_cap_attested(idx, b[:-cut]) or
+                                                         any(idx.lemmas[k].proper for k in idx.headwords.get(b[:-cut], ()))):
+                return None
+    hits = idx.tipnr.at(ref[0], int(ref[1]), int(ref[2]), sks)
+    # only a name with a Hebrew (OT) form: the Vulgate leaves Hebrew names undeclined (Nephthali, Mageddo,
+    # Noemi, Zambri, Musi, Chamos, Ceros, Bercos, Nabo, Siloe), but declines Greek ones
     tnorm = _name_skeleton(tok).split(":")[-1]
+    exact_orig = [k for k in hits if any(orig and _name_skeleton(orig).split(":")[-1] == tnorm
+                                         for _e, orig in idx.tipnr.people[k][3])]
+    if "ë" not in tok and _nominatives(idx, b) and not exact_orig:
+        return None                                  # Corneli, Archippo: a case of an attested Cornelius, Archippus
     hits = [k for k in hits if any(_HEBREW_SCRIPT.search(orig or "") or
                                    (orig and _name_skeleton(orig).split(":")[-1] == tnorm)   # Achim = Ἀχίμ
                                    for _e, orig in idx.tipnr.people[k][3])]
-    if not hits:                                     # the very skeleton, not a near one (Moabitis / Moab)
+    if not hits:                                     # must match a TIPNR Hebrew/exact bearer in this verse
         return None
     known = ("lat:" + (_plain(idx.cap_surface.get(b, b)) or b)) in idx.by_key
     j = _name_lemma(idx, b)
+    if (j, "textname") not in idx.exact.get(b, ()):
+        idx.exact[b].append((j, "textname"))
+        idx.ana_cache.pop(b, None)
     if idx.lemmas[j].ls_type == "textname" and not known and idx.lemmas[j].gloss == "proper name":
         g = _name_gloss(idx, sks, Counter({k: 1 for k in hits}), 1)
         if g:
@@ -5514,10 +6301,363 @@ def _apply_name_glosses(idx: _Index) -> None:
 _POSTPOSITIVE = {"autem", "ergo", "enim", "uero", "igitur", "quoque", "tamen"}
 _COMPARATIVE_WORDS = {"magis", "plus", "potius", "prius", "ante", "post", "tam", "melius", "maius", "minus",
                       "amplius", "citius", "alius", "aliud", "aliter", "secus", "malle", "mauult", "malo"}
+_CUM_CONJ_NEXT_ADV = {"adhuc", "iam", "non", "nondum", "neque", "nec", "itaque", "quidem", "tunc", "nunc",
+                      "ibi", "inde", "unde", "prope", "simul"}
+_CUM_CONJ_NEXT_PREP = {"in", "ad", "de", "ex", "ab", "a", "per", "super", "sub", "inter", "contra", "coram",
+                       "ante", "post", "iuxta"}
+_CUM_CONJ_NEXT_NOM = {"ego", "tu", "nos", "uos", "ipse", "ille", "is", "hi", "qui", "quae", "nemo", "nihil",
+                      "dominus", "deus", "iesus", "christus", "paulus", "petrus"}
+_CUM_PREP_NEXT_ABL = {"eo", "eis", "illo", "illis", "ea", "ipso", "ipsis", "his", "quo", "qua", "quibus",
+                      "omni", "omnibus", "uno", "duobus", "tribus", "cunctis", "uniuersis", "toto", "totis",
+                      "suo", "suis", "tuo", "tuis", "meo", "meis", "nostro", "nostris", "uestro", "uestris",
+                      "alio", "aliis", "altero", "eodem", "eisdem", "iisdem", "nullo", "multis", "paucis",
+                      "magno", "magnis", "isto", "istis", "populo", "seruis", "liberis", "amico", "dolo",
+                      "diis", "concilio", "uxore", "filiis", "fratribus", "militibus", "principibus",
+                      "sacerdotibus", "discipulis", "angelis", "homine", "hominibus", "mulieribus",
+                      "pueris", "senibus", "regibus", "pelle", "capite", "ciuitate", "foetibus"}
+_CUM_PREP_PREV = {"erat", "erant", "est", "sunt", "fuit", "fuerunt", "erit", "erunt", "sit", "sint", "esset",
+                  "essent", "loqueretur", "loquebatur", "loquens", "locutus", "foedus", "pacem", "pactum",
+                  "bellum", "dormiuit", "habitabat", "mansit", "abiit", "uenit", "egressus", "ingressus",
+                  "ascendit", "descendit", "simul", "una", "dimicauit", "pugnauit", "iniit", "pepigit"}
+_QUO_PREP_PREV = {"in", "a", "ab", "de", "ex", "e", "pro", "super", "cum", "sub", "sine", "absque", "coram", "prae"}
+_QUO_TIME_PREV = {"tempore", "die", "diem", "anno", "loco", "itinere", "iter", "modo", "tempus"}
+_QUO_ABL_ABS_NEXT = {"audito", "mortuo", "facto", "dicto", "completo", "expleto", "uiso", "cognito", "peracto",
+                     "dimisso", "accepto", "intellecto", "nuntiato", "comperto"}
+_QUO_ADV_PREV = {"nescit", "nescis", "nescio", "nescimus", "nescitis", "scit", "scis", "scio", "scimus", "scitis",
+                 "ignorat"}
+_QUO_ADV_NEXT = {"uado", "uadis", "uadit", "uadam", "uadas", "uadat", "ibis", "ibo", "ibit", "eat", "eam", "eamus",
+                 "abieris", "abiit", "abierit", "fugiam", "fugiamus", "pergam", "pergis", "pergit"}
+_QUAM_REL_PREP = {"ad", "per", "super", "in", "propter", "contra", "inter", "circa", "secundum", "ob"}
+_QUAM_EXCL_NEXT = {"diu", "multi", "multa", "multum", "magna", "magnus", "magnum", "bonus", "bonum", "pulchra",
+                   "dulcia", "terribilis", "mirabile", "speciosi", "dilecta", "parua", "angusta", "breuis"}
+_QUOD_REL_PREP = {"propter", "secundum", "iuxta", "ad", "per", "in", "super", "ante", "ob", "contra", "inter",
+                  "circa", "sub", "trans"}
+_QUOD_REL_PREV = {"omne", "id", "hoc", "aliquid", "quidquid", "nihil", "bonum", "malum", "uerbum", "altare", "nisi",
+                  "fecit", "fecitque", "fecerit", "feceris", "fecerunt", "fecerat", "fac", "facias", "facite",
+                  "faciet", "faciam", "adimpleretur", "impleatur", "impleretur", "postula", "patiar", "habuerit"}
+_QUOD_REL_NEXT = {"locutus", "dictum", "scriptum", "pepigit", "respicit", "praecepit", "praecepi", "praeceperat",
+                  "fecerat", "fecerunt", "iusserat", "iussit", "uis", "iustum", "rectum", "placitum",
+                  "interpretatur", "mouetur"}
+_QUOD_REL_EST_NEXT2 = {"in", "super", "sub", "inter", "ante", "coram", "contra", "circa", "iuxta", "de", "ex", "ad",
+                       "apud", "quasi", "bonum", "malum", "rectum", "iustum", "placitum", "sanctum"}
+_QUOD_CONJ_PREV = {"propterea", "ideo", "idcirco", "excepto", "scito", "scitote", "scientes", "sciens", "scitis",
+                   "scimus", "scio", "scit", "nescitis", "nesciens", "cognoscentes", "cognoscetis", "cognoscant",
+                   "cognouerunt", "cognoui", "intelligam", "intellexi", "indicasti", "confiteri", "uiditque",
+                   "dices", "crediderunt", "crederet", "credatis", "credo", "credimus", "timuerat", "timens",
+                   "gaudeo", "gauisus", "gaudebant", "laetati", "miror", "mirati", "confiteor", "testificor",
+                   "certus"}
+_QUOD_CONJ_VERBS = _QUOD_CONJ_PREV | {
+    "sciet", "scietis", "scietisque", "scies", "sciat", "sciant", "scire", "sciebat", "sciebant",
+    "nescit", "nescio", "nescis", "nescimus", "nesciebat", "nesciebant",
+    "noui", "nouit", "nouimus", "nostis", "nouerunt", "nouerat", "nouerant",
+    "cognouit", "cognoscens", "cognoscet", "cognoscat", "cognoscite",
+    "uidit", "uidens", "uidentes", "uidistis", "uidimus", "uidi", "uiderunt", "uiderant", "uidisset", "uidissent",
+    "audiuit", "audierunt", "audiens", "audientes", "audistis", "audiuimus", "auditum",
+    "nuntiatum", "nuntiatumque", "nuntiauerunt", "nuntiauit", "indicauit", "indica", "poenitet", "poenituit",
+    "memento", "mementote", "recordatus", "recorderis", "probauimus", "probauit",
+    "perspicuum", "certum", "manifestum", "notum", "sufficit", "laetatus", "intellexit",
+    "intelligens", "intelligentes", "animaduertit", "considera", "considerate", "spondete",
+    "iurauit", "iurauerat", "obsecro", "dico", "dixerunt", "dixit", "uides", "nosti",
+}
+_NEUT_MOD_INTERVENING = {"domini", "dei", "eius", "meum", "tuum", "suum", "nostrum", "uestrum", "hoc", "illud",
+                         "istud", "ipsum", "omne", "suo", "tuo", "meo", "nostro", "uestro", "eorum", "illius",
+                         "bonum", "malum", "magnum", "sanctum", "nouum", "ueterem", "foederis", "testimonii",
+                         "israel", "sempiterni", "sempiternum"}
+_FEM_MOD_INTERVENING = {"domini", "dei", "eius", "mea", "tua", "sua", "nostra", "uestra", "meam", "tuam", "suam",
+                        "nostram", "uestram", "meae", "tuae", "suae", "nostrae", "uestrae", "hac", "hanc", "illa",
+                        "illam", "ipsa", "ipsam", "optima", "optimam", "aurea", "auream", "magna", "magnam",
+                        "sancta", "sanctam", "chanaan", "moysi", "israel", "iuda", "tui", "mei", "sui", "eorum",
+                        "duplicem", "duplici", "laterum", "ranarum", "saccorum", "fletu", "nouam", "ueterem",
+                        "omnium", "populi", "regis", "patris", "patrum", "filiorum", "tuorum", "meorum", "suorum"}
+_CUM_CONJ_NON_ABL = {"haec", "se", "me", "te", "eum", "eam", "eos", "eas", "illum", "illam", "illos", "illas",
+                     "hunc", "hanc", "hos", "has", "quem", "quam", "quos", "quas", "quid", "quod", "quis",
+                     "aliquis", "aliquid", "omnes", "omnia", "dies", "tibi", "mihi", "ei", "sibi", "illud",
+                     "id", "istud", "eius", "huius", "illius", "ipsius", "eorum", "earum"}
+_CUM_INDECL_NUM = {"duodecim", "quatuor", "quattuor", "quinque", "sex", "septem", "octo", "nouem", "decem",
+                   "undecim", "tredecim", "quatuordecim", "quattuordecim", "quindecim", "sedecim",
+                   "uiginti", "triginta", "quadraginta", "quinquaginta", "centum", "mille"}
+_CUM_ABL_FEM_A = {"laetitia", "ira", "gloria", "fiducia", "magna", "uniuersa", "multa", "tota", "sua", "tua",
+                  "mea", "nostra", "uestra", "gratia", "misericordia", "benedictione", "reuerentia", "fallacia",
+                  "ambitione", "potentia", "sapientia", "iustitia", "diligentia", "audacia", "patientia",
+                  "tristitia", "superbia", "ferocia", "furia", "aqua", "familia", "turba", "pecunia", "praeda",
+                  "sustantia", "substantia", "domina", "ancilla", "filia", "sponsa", "uxore", "uita", "terra"}
+_UESTRUM_PARTITIVE = {"unusquisque", "unumquemque", "uniuscuiusque", "unicuique", "unoquoque", "quis", "nemo",
+                      "neminem", "quem", "aliquis", "nullus", "nullius", "multi", "multis", "plures", "quidam",
+                      "quilibet", "omnes", "omnium", "pars", "medio", "medium", "quisque", "quisquam", "singuli",
+                      "singulos", "singulis", "alii", "ex", "de", "memor", "misereatur"}
+
+
+def _dominant_analyses(idx: _Index, b: str, cap: bool = False) -> List[Tuple[int, str, str]]:
+    """Analyses of ``b`` from its dominant lemma(s), filtering out rare classical homographs (< 1/15 of best prior)
+    so 'rege' sees rex (N3|e) without rego impv., 'patrem' sees pater without patro subj., 'via' sees via without
+    vio, 'legem' sees lex without lego#1, 'exercitu' sees exercitus without exerceo supine."""
+    if not b:
+        return []
+    raw = []
+    for i, pc, end in idx.analyse(b):
+        ci = idx.canon.get(i, i)
+        lem = idx.lemmas[ci]
+        if lem.pos in ("X", "ALIAS"):
+            continue
+        if lem.proper and not cap and lem.key not in _LOWER_PROPER:
+            continue
+        raw.append((ci, pc, end))
+    if not raw:
+        return []
+    by_i: Dict[int, List[Tuple[str, str]]] = defaultdict(list)
+    for ci, pc, end in raw:
+        by_i[ci].append((pc, end))
+    if len(by_i) == 1:
+        return raw
+    priors = {ci: _base_prior(idx, ci) for ci in by_i}
+    best = max(priors.values())
+    if best >= 25.0:
+        keep = {ci for ci, p in priors.items() if p * 15.0 >= best}
+        if keep:
+            return [(ci, pc, end) for ci, pc, end in raw if ci in keep]
+    return raw
+
+
+def _is_pure_verb(idx: _Index, b: str) -> bool:
+    """True when ``b`` only analyses as finite/infinitive verb forms (never ablative/nominal)."""
+    if not b:
+        return False
+    anas = idx.analyse(b)
+    if not anas:
+        return False
+    for i, pc, _end in anas:
+        lem = idx.lemmas[idx.canon.get(i, i)]
+        if lem.pos != "V" or pc in ("VPP", "VFP", "V1N", "V2N", "V3IN", "VSUP"):
+            return False
+    return True
+
+
+def _is_dominant_verb(idx: _Index, b: str) -> bool:
+    """True when the dominant reading(s) of ``b`` are finite/infinitive verb forms."""
+    anas = _dominant_analyses(idx, b, False)
+    if not anas:
+        return False
+    for i, pc, _end in anas:
+        lem = idx.lemmas[i]
+        if lem.pos != "V" or pc in ("VPP", "VFP", "V1N", "V2N", "V3IN", "VSUP"):
+            return False
+    return True
+
+
+def _is_pure_abl(idx: _Index, b: str, cap: bool = False) -> bool:
+    """True when the dominant analyses of ``b`` are ablative (or dat/abl) nominal/adjectival forms."""
+    if not b:
+        return False
+    if b in ("domo", "uasis"):
+        return True
+    anas = _dominant_analyses(idx, b, cap)
+    if not anas:
+        return False
+    has_abl = False
+    for i, pc, end in anas:
+        lem = idx.lemmas[i]
+        if lem.proper and not cap:
+            continue
+        if lem.pos in ("V", "ADV", "CONJ", "PREP", "INTERJ", "PART"):
+            if lem.pos == "V" and pc in ("VPP", "VFP") and end in ("o", "is"):
+                has_abl = True
+                continue
+            if lem.pos == "V" and pc in ("V1N", "V2N", "V3IN") and end in ("antibus", "entibus", "ientibus"):
+                has_abl = True
+                continue
+            if lem.pos == "V" and pc == "VPP" and end == "u":
+                continue          # supine in -u never follows conj. cum ('cum exercitu', 'cum fletu')
+            return False
+        if pc in ("N1", "N1PL") and end in ("is", "abus"):
+            has_abl = True
+        elif pc in ("N2", "N2IUS", "N2N", "N2R", "N2PLM", "N2PLN") and end in ("o", "is"):
+            has_abl = True
+        elif pc in ("N3", "N3N") and end in ("e", "ibus"):
+            has_abl = True
+        elif pc in ("N3I", "N3IM", "N3NI", "N3PL", "N3PLN") and end in ("e", "i", "ibus"):
+            has_abl = True
+        elif pc == "N4" and end in ("u", "ibus", "ubus"):
+            has_abl = True
+        elif pc == "N4N" and end in ("u", "ibus", "ubus"):
+            has_abl = True
+        elif pc == "N5" and end in ("e", "ebus"):
+            has_abl = True
+        elif pc in ("A12", "A12R", "A12PL") and end in ("o", "is"):
+            has_abl = True
+        elif pc in ("A3", "A31", "A31I", "A31C") and end in ("i", "ibus"):
+            has_abl = True
+        elif pc == "CMP" and end in ("iore", "iori", "ioribus"):
+            has_abl = True
+        elif pc in ("closed", "extra") and b in ("domo", "diis", "bobus", "bubus", "ui", "uiribus", "uobis", "nobis",
+                                                 "eo", "eis", "illo", "illis", "ipso", "ipsis", "his", "eodem",
+                                                 "eisdem", "iisdem", "tribus", "duobus", "duabus"):
+            has_abl = True
+        else:
+            return False
+    return has_abl
+
+
+def _is_fem_sg_antecedent(idx: _Index, b: str) -> bool:
+    """True when ``b`` is an unambiguous feminine singular noun/pronoun antecedent for relative ``quam``."""
+    if not b:
+        return False
+    if b.endswith("que") and len(b) > 5 and not idx.analyse(b):
+        b = b[:-3]
+    if b in ("hanc", "eam", "illam", "ipsam", "suam", "tuam", "meam", "nostram", "uestram", "unam",
+             "domum", "domo", "domus", "manum", "manu", "manus", "tribum", "tribu", "porticum",
+             "ea", "haec", "illa"):
+        return True
+    anas = _dominant_analyses(idx, b, False)
+    if not anas:
+        return False
+    has_fem = False
+    for i, pc, end in anas:
+        lem = idx.lemmas[i]
+        if lem.proper or lem.pos != "N":
+            return False
+        if pc == "N1" and end in ("a", "am", "ae"):
+            has_fem = True
+        elif pc == "N5" and end in ("es", "em", "ei", "e") and lem.hb != "dies":
+            has_fem = True
+        elif (pc in ("N3", "N3I", "N3IM") and end in ("em", "im", "is", "e", "")) or \
+                (pc == "x" and idx.lemma_fam.get(i) == "N3"):
+            if lem.hb.endswith(("tas", "tio", "sio", "xio", "tudo", "ies", "uox", "lux", "pax", "lex", "nox",
+                                "gens", "urbs", "pars", "sors", "mors", "mens", "crux", "salus", "uirtus",
+                                "mulier", "uxor", "mater", "soror", "uirgo", "imago", "origo", "caligo",
+                                "arbor", "nauis", "auis", "ouis", "pellis", "uallis", "turris", "auris",
+                                "caro", "fames", "sitis", "seruitus", "iuuentus", "senectus", "securis",
+                                "messis", "classis")):
+                has_fem = True
+            else:
+                return False
+        else:
+            return False
+    return has_fem
+
+
+def _is_neut_sg_noun(idx: _Index, b: str) -> bool:
+    """True when ``b`` is an unambiguous neuter singular noun antecedent for relative ``quod``."""
+    if not b:
+        return False
+    if b.endswith("que") and len(b) > 5 and not idx.analyse(b):
+        b = b[:-3]
+    anas = _dominant_analyses(idx, b, False)
+    if not anas:
+        return False
+    has_neut = False
+    for i, pc, end in anas:
+        lem = idx.lemmas[i]
+        if lem.proper:
+            continue
+        if lem.pos == "V" and pc in ("VPP", "VSUP") and end in ("um", "i", "o"):
+            continue          # substantival neuter nouns (pactum, peccatum, mandatum, decretum) alongside VPP
+        if lem.pos == "ADJ" and b in ("foedus", "foederis", "foedere", "malum", "bonum", "reptile", "reptili"):
+            continue
+        if lem.pos != "N":
+            return False
+        if pc == "N2N" and end in ("um", "i", "o"):
+            has_neut = True
+        elif pc in ("N3N", "N3NI") and end in ("", "is", "e", "i"):
+            has_neut = True
+        elif pc == "x" and idx.lemma_fam.get(i) == "N3N" and b == lem.hb:
+            has_neut = True
+        elif pc == "N4N" and end == "u":
+            has_neut = True
+        else:
+            return False
+    return has_neut
+
+
+def _is_masc_neut_noun(idx: _Index, b: str) -> bool:
+    """True when ``b`` is a masculine or neuter singular noun (potential antecedent of relative ``quo``)."""
+    if not b or b in _PREPS or b in _POSTPOSITIVE or b in ("et", "ac", "atque", "sed", "non", "nec", "neque", "ut", "si"):
+        return False
+    if b.endswith("que") and len(b) > 5 and not idx.analyse(b):
+        b = b[:-3]
+    anas = _dominant_analyses(idx, b, False)
+    if not anas:
+        return False
+    ok = False
+    for i, pc, end in anas:
+        lem = idx.lemmas[i]
+        if lem.proper:
+            continue
+        if lem.pos == "V" and pc in ("VPP", "VSUP") and end in ("us", "um", "u", "o", "i"):
+            continue
+        if lem.pos != "N":
+            return False
+        if pc in ("N2", "N2IUS", "N2R", "N2N") and end in ("us", "um", "i", "o", ""):
+            ok = True
+        elif pc in ("N3", "N3I", "N3IM", "N3N", "N3NI") and end in ("", "em", "is", "e", "i"):
+            ok = True
+        elif pc == "x" and idx.lemma_fam.get(i) in ("N2", "N3", "N3N"):
+            ok = True
+        elif pc in ("N4", "N4N") and end in ("us", "um", "u"):
+            ok = True
+        else:
+            return False
+    return ok
+
+
+def _is_vestrum_poss_noun(idx: _Index, b: str) -> bool:
+    """True when ``b`` is a masc. acc. sg. or neut. nom/acc sg. noun that takes possessive ``vestrum``."""
+    if not b or b in _UESTRUM_PARTITIVE or b in ("autem", "et", "in", "de", "ex", "ad", "cum", "per", "est", "sunt",
+                                                 "non", "quia", "quod", "unus", "cuius", "meum", "tuum", "suum"):
+        return False
+    if b in ("malum", "bonum", "cornu"):
+        return True
+    if b.endswith("que") and len(b) > 5 and not idx.analyse(b):
+        b = b[:-3]
+    anas = _dominant_analyses(idx, b, False)
+    if not anas:
+        return False
+    ok = False
+    for i, pc, end in anas:
+        lem = idx.lemmas[i]
+        if lem.proper:
+            continue
+        if lem.pos in ("PRON", "PREP", "CONJ", "ADV", "PART", "INTERJ"):
+            return False
+        if lem.pos != "N":
+            continue
+        if pc in ("N2", "N2IUS", "N2R", "N4") and end == "um":
+            ok = True
+        elif pc == "N2N" and end == "um":
+            ok = True
+        elif pc in ("N3", "N3I", "N3IM") and end == "em":
+            ok = True
+        elif pc in ("N3N", "N3NI") and end == "" and b == lem.hb:
+            ok = True
+        elif pc == "x" and idx.lemma_fam.get(i) in ("N3N", "N4N") and b == lem.hb:
+            ok = True
+        elif pc == "N4N" and end == "u":
+            ok = True
+    return ok
+
+
+def _is_abl_participle(idx: _Index, b: str) -> bool:
+    """True when ``b`` is an ablative participle ('Quo hausto', 'Quo respondente', 'Quo nato', 'Quo transeunte')."""
+    if b.endswith("eunte"):
+        return True
+    anas = _dominant_analyses(idx, b, False)
+    if not anas:
+        return False
+    return any(idx.lemmas[i].pos == "V" and ((pc == "VPP" and end == "o") or (pc in ("V1N", "V2N", "V3IN") and end in ("ante", "ente", "iente")))
+               for i, pc, end in anas)
+
+
+def _is_nom_participle(idx: _Index, b: str) -> bool:
+    """True when ``b`` is a nominative/accusative perfect participle ('cum ingressi fueritis', 'cum nuntiatum esset')."""
+    anas = _dominant_analyses(idx, b, False)
+    if not anas:
+        return False
+    return any(idx.lemmas[i].pos == "V" and pc == "VPP" and end in ("us", "a", "um", "i", "ae") for i, pc, end in anas)
 
 
 def _context_rule(idx: _Index, b: str, prev: str, nxt: str, cands: Dict[int, str],
-                  prevs: Tuple[str, ...] = ()) -> Optional[Tuple[int, str]]:
+                  prevs: Tuple[str, ...] = (), tok: str = "", nxt2: str = "",
+                  initial: bool = False, question: bool = False, nxt_tok: str = ""
+                  ) -> Optional[Tuple[int, str]]:
     """``prevs``: up to three preceding bare tokens ('melior est obedientia quam')."""
     prevs = prevs or (prev,)
     def pick(hb: str, n: str = "") -> Optional[int]:
@@ -5528,23 +6668,156 @@ def _context_rule(idx: _Index, b: str, prev: str, nxt: str, cands: Dict[int, str
         return None
 
     if b in ("cum", "cumque"):
-        if nxt in _POSTPOSITIVE or b == "cumque":
+        if nxt in _POSTPOSITIVE or b == "cumque" or prev == "praesertim":
             j = pick("cum", "2")
             if j is not None:
-                return j, "context: conj. cum (followed by a postpositive particle / cumque)"
-    if b == "quod" and prev == "eo":
-        j = pick("quod")
-        if j is not None:
-            return j, "context: eo quod"
-    if b == "quam" and any(p in _COMPARATIVE_WORDS or p.endswith(("ior", "iores", "iora")) or
-                           (p.endswith("ius") and len(p) > 4) for p in prevs):
-        j = pick("quam")
-        if j is not None:
-            return j, "context: comparative + quam"
-    if b == "quam" and nxt == "ob":
-        j = pick("qui", "1")
-        if j is not None:
-            return j, "context: quam ob rem/causam"
+                return j, "context: conj. cum (followed by a postpositive particle / cumque / praesertim cum)"
+        if nxt in _CUM_CONJ_NEXT_ADV or nxt in _CUM_CONJ_NEXT_PREP or nxt in _CUM_CONJ_NEXT_NOM or \
+                nxt in _CUM_CONJ_NON_ABL:
+            j = pick("cum", "2")
+            if j is not None:
+                return j, "context: conj. cum (followed by adverb, preposition, or non-ablative)"
+        if nxt in ("ipsa", "hac", "utraque") and _is_pure_abl(idx, nxt2):
+            j = pick("cum", "1")
+            if j is not None:
+                return j, "context: prep. cum ('cum ipsa/hac/utraque' + ablative noun)"
+        if nxt == "hoc":
+            if _is_dominant_verb(idx, nxt2):
+                j = pick("cum", "2")
+                if j is not None:
+                    return j, "context: conj. cum ('cum hoc dixisset/fecissent')"
+            if _is_pure_abl(idx, nxt2):
+                j = pick("cum", "1")
+                if j is not None:
+                    return j, "context: prep. cum ('cum hoc mundo')"
+        if nxt == "illa":
+            j = pick("cum", "2") if _is_dominant_verb(idx, nxt2) else pick("cum", "1")
+            if j is not None:
+                return j, "context: conj. cum ('cum illa' + verb)" if _is_dominant_verb(idx, nxt2) else \
+                    "context: prep. cum ('cum illa')"
+        if _is_nom_participle(idx, nxt) and nxt2 in _SUM_FORMS:
+            j = pick("cum", "2")
+            if j is not None:
+                return j, "context: conj. cum (followed by periphrastic participle + sum)"
+        if (prev != "" or tok[:1].isupper()) and (nxt in _SUM_FORMS or _is_dominant_verb(idx, nxt)):
+            j = pick("cum", "2")
+            if j is not None:
+                return j, "context: conj. cum (followed by a verb in a clause)"
+        if nxt in _CUM_PREP_NEXT_ABL or (_is_pure_abl(idx, nxt, cap=nxt_tok[:1].isupper()) and not (
+                nxt.endswith(("o", "is", "i")) and _is_dominant_verb(idx, nxt2) and
+                nxt2.endswith(("et", "ent", "es", "em", "isset", "issent", "isses", "issem", "eret", "erent")))):
+            j = pick("cum", "1")
+            if j is not None:
+                return j, "context: prep. cum (followed by an ablative)"
+        if (nxt in _CUM_INDECL_NUM or nxt.endswith(("orum", "arum"))) and nxt2 in _SUM_FORMS:
+            j = pick("cum", "2")
+            if j is not None:
+                return j, "context: conj. cum (age/predicate genitive + sum)"
+        if nxt in _CUM_INDECL_NUM and _is_pure_abl(idx, nxt2):
+            j = pick("cum", "1")
+            if j is not None:
+                return j, "context: prep. cum (numeral + ablative noun)"
+        if nxt == "seruo" and nxt2 in ("tuo", "suo", "meo", "eius", "domini", "dei", "et", "in", ""):
+            j = pick("cum", "1")
+            if j is not None:
+                return j, "context: prep. cum ('cum servo tuo/suo')"
+        if nxt in _CUM_ABL_FEM_A and not _is_dominant_verb(idx, nxt2):
+            j = pick("cum", "1")
+            if j is not None:
+                return j, "context: prep. cum (followed by ablative feminine noun/adjective)"
+        if nxt_tok[:1].isupper() and not _is_dominant_verb(idx, nxt2) and (
+                prev in _CUM_PREP_PREV or nxt in ("israel", "iuda", "absalom") or
+                _is_pure_abl(idx, nxt2) or
+                nxt2 in ("et", "est", "sunt", "erat", "erant", "fuit", "fuerunt", "erit", "erunt",
+                         "in", "de", "ex", "ad", "super", "per", "", "rege", "filio", "filiis",
+                         "uxore", "fratre", "patre", "matre", "uiro", "seruo", "seruis", "ducibus",
+                         "principibus", "populo")):
+            j = pick("cum", "1")
+            if j is not None:
+                return j, "context: prep. cum (governing a proper name)"
+    if b == "quod":
+        if prev == "eo":
+            j = pick("quod")
+            if j is not None:
+                return j, "context: eo quod"
+        if nxt in ("si", "nisi", "etsi"):
+            j = pick("quod")
+            if j is not None:
+                return j, "context: transitional quod si / quod nisi"
+        if initial and nxt == "autem":
+            j = pick("quod")
+            if j is not None:
+                return j, "context: transitional 'Quod autem ...'"
+        if prev in _QUOD_CONJ_PREV:
+            j = pick("quod")
+            if j is not None:
+                return j, "context: conj. quod after verb of knowing/rejoicing or causal adverb"
+        neut_ant = _is_neut_sg_noun(idx, prev) or (
+            prev in _NEUT_MOD_INTERVENING and len(prevs) >= 2 and _is_neut_sg_noun(idx, prevs[-2])) or (
+            prev == "enim" and len(prevs) >= 2 and prevs[-2] in ("omne", "id", "hoc", "aliquid", "nihil"))
+        if prev in _QUOD_REL_PREP or nxt == "cum" or prev in _QUOD_REL_PREV or neut_ant:
+            j = pick("qui", "1")
+            if j is not None:
+                return j, "context: relative quod (after preposition, neuter antecedent, or quod cum)"
+        conj_win = any(p in _QUOD_CONJ_VERBS for p in prevs[-3:]) and prev not in _QUOD_REL_PREV
+        if not conj_win and (nxt in _QUOD_REL_NEXT or
+                             (nxt in ("est", "erat", "erit") and nxt2 in _QUOD_REL_EST_NEXT2) or
+                             (nxt in ("bonum", "factum", "reliquum") and nxt2 in _SUM_FORMS)):
+            j = pick("qui", "1")
+            if j is not None:
+                return j, "context: relative quod ('quod locutus/dictum/scriptum/bonum est')"
+        if conj_win and nxt not in _QUOD_REL_NEXT:
+            j = pick("quod")
+            if j is not None:
+                return j, "context: conj. quod after verb of perception/cognition/speech"
+    if b == "quam":
+        if any(p in _COMPARATIVE_WORDS or
+               p.endswith(("ior", "iores", "iora", "iorem", "ioris", "iori", "iore", "iorum", "ioribus")) or
+               (p.endswith("ius") and len(p) > 4) for p in prevs) or prev in ("supra", "ultra") or nxt == "ut":
+            j = pick("quam")
+            if j is not None:
+                return j, "context: comparative + quam"
+        if nxt in ("ob", "cum"):
+            j = pick("qui", "1")
+            if j is not None:
+                return j, "context: relative quam ('quam ob rem' / 'Quam cum')"
+        if nxt in _QUAM_EXCL_NEXT:
+            j = pick("quam")
+            if j is not None:
+                return j, "context: exclamatory / adverbial quam"
+        fem_ant = _is_fem_sg_antecedent(idx, prev) or (
+            prev in _FEM_MOD_INTERVENING and len(prevs) >= 2 and _is_fem_sg_antecedent(idx, prevs[-2]))
+        if prev in _QUAM_REL_PREP or fem_ant:
+            j = pick("qui", "1")
+            if j is not None:
+                return j, "context: relative quam (after preposition or feminine antecedent)"
+    if b == "quo":
+        if prev in _QUO_ADV_PREV or nxt in _QUO_ADV_NEXT:
+            j = pick("quo")
+            if j is not None:
+                return j, "context: adverb quo 'whither' with verb of motion / knowing"
+        if (prev in _QUO_PREP_PREV and not (question and prev == "in" and initial)) or \
+                prev in _QUO_TIME_PREV or (prev in _POSTPOSITIVE and len(prevs) >= 2 and prevs[-2] in _QUO_TIME_PREV) or \
+                nxt == "cum" or nxt in _QUO_ABL_ABS_NEXT or _is_abl_participle(idx, nxt) or \
+                prev == "eo" or (prev in _POSTPOSITIVE and len(prevs) >= 2 and prevs[-2] == "eo") or \
+                (nxt in ("die", "tempore", "nomine", "loco", "modo") and not (initial and question)) or \
+                (_is_masc_neut_noun(idx, prev) and nxt not in _QUO_ADV_NEXT) or \
+                (prev in _NEUT_MOD_INTERVENING and len(prevs) >= 2 and _is_masc_neut_noun(idx, prevs[-2]) and
+                 nxt not in _QUO_ADV_NEXT):
+            j = pick("qui", "1")
+            if j is not None:
+                return j, "context: relative quo (after preposition, noun antecedent, or ablative absolute)"
+    if b == "uestrum":
+        if prev in _UESTRUM_PARTITIVE or (prev in _POSTPOSITIVE and len(prevs) >= 2 and prevs[-2] in _UESTRUM_PARTITIVE):
+            j = pick("uos")
+            if j is not None:
+                return j, "context: partitive genitive vestrum (vos)"
+        if _is_vestrum_poss_noun(idx, prev) or _is_vestrum_poss_noun(idx, nxt) or \
+                (prev in _POSTPOSITIVE and len(prevs) >= 2 and _is_vestrum_poss_noun(idx, prevs[-2])) or \
+                (prev in ("et", "ac", "atque") and len(prevs) >= 2 and prevs[-2] == "nostrum"):
+            j = pick("uester")
+            if j is not None:
+                return j, "context: possessive vestrum agreeing with masc. acc. or neut. sg. noun"
     return None
 
 
@@ -5640,19 +6913,301 @@ def _context_form(idx: _Index, b: str, tok: str, prev: str, nxt: str, nxt2: str,
             return j, "context: plaga 'region' beside a quarter of the sky" if region else \
                 "context: plaga 'blow, plague' (no quarter of the sky beside it)"
         return None
-    if b.startswith("occid") and not b.startswith("occident") and pick("occido", "2") is not None and \
+    if b.startswith("occid") and not (b.startswith("occident") and len(b) > 8) and pick("occido", "2") is not None and \
             pick("occido", "1") is not None:
         # occīdo 'kill' and occĭdo 'fall, set' share every present and perfect form; 'set' only of the sun or
         # moon ('antequam occidat sol').  L&S: occido1 = occīdo [ob-caedo] 'kill', occido2 = occĭdo [obcado] 'fall'.
         if any(w in ("sol", "solis", "solem", "luna", "lunae") for w in set(prevs) | {nxt, nxt2}):
             return pick("occido", "2"), "context: occido 'set' (of the sun)"
         return pick("occido", "1"), "context: occido 'kill' (no sun or moon in the context)"
-    if b in _ORDINAL_ABL and (prev in _ORDINAL_NOUNS or nxt in _ORDINAL_NOUNS):
-        # 'die septimo', 'in primo mense', 'anno primo': the ordinal adjective, not the adverb 'for the 7th time'
+    if b in _ORDINAL_ABL and (window & _ORDINAL_NOUNS or any(p in _ORDINAL_NOUNS for p in prevs) or
+                              any(w.endswith("esimo") for w in window if w) or
+                              (prev in ("in", "a", "ab", "ex", "de") and not _is_pure_verb(idx, nxt))):
+        # 'die septimo', 'in primo mense', 'anno primo', 'vicesimo septimo': the ordinal adjective, not the adverb
         for i in cands:
             if idx.lemmas[i].pos in ("ADJ", "NUM") and idx.lemmas[i].hb.endswith("us"):
-                return i, "context: ordinal beside die / mense / anno"
+                return i, "context: ordinal beside die / mense / anno / preposition"
         return None
+    if b == "uoluit":
+        tl = tok.lower()
+        if "lu" in tl:
+            j = pick("uolo", "1")
+            if j is not None:
+                return j, "orthography: voluit (volo 'willed', u not v)"
+        elif "lv" in tl:
+            j = pick("uoluo")
+            if j is not None:
+                return j, "orthography: volvit (volvo 'rolled', v not u)"
+    if b in ("aeris", "aeri", "aere", "aera"):
+        tl = tok.lower()
+        if "æ" in tl:
+            j = pick("aes")
+            if j is not None:
+                return j, "orthography: æ- (aes 'bronze/brass')"
+        elif "ë" in tl:
+            j = pick("aer")
+            if j is not None:
+                return j, "orthography: aë- (aer 'air')"
+    if b in ("occidentem", "occidente") and (prev in _PREPS or (b == "occidente" and prev == "et" and "oriente" in prevs)):
+        j = pick("occidens")
+        if j is not None:
+            return j, "context: ad/contra/in/ab occidente(m) (the west)"
+    if b == "lectum":
+        if nxt in _SUM_FORMS:
+            j = pick("lego", "2")
+            if j is not None:
+                return j, "context: lectum est (passive of lego 'read')"
+        if prev in _PREPS or prev in ("tetigerit", "tolle", "tulit", "noctes", "transgreditur") or \
+                nxt in ("suum", "tuum", "meum", "eius", "doloris", "strati", "ponit"):
+            j = pick("lectus", "2")
+            if j is not None:
+                return j, "context: lectum 'bed' (super/in lectum, tolle lectum)"
+    if b == "tribui":
+        if prev in ("dimidiae", "mediae", "sors", "quinta", "possessionem", "moyses", "autem") or \
+                nxt in ("manasse", "filiorum", "gad", "leui") or (nxt == "autem" and nxt2 == "leui"):
+            j = pick("tribus")
+            if j is not None:
+                return j, "context: tribui 'to the tribe' (dimidiae tribui Manasse)"
+    if b == "uis":
+        if prev in ("nulla", "magna", "tanta", "quanta", "omnis", "ipsa", "haec", "illa") or \
+                nxt in ("aquae", "ignis", "uenti", "flammae", "spiritus", "naturae"):
+            j = pick("uis")
+            if j is not None:
+                return j, "context: vis 'force, power' (nominal context)"
+        if question or prev in ("quid", "non", "si", "quod", "quo", "domine", "tibi", "tu", "ut", "me", "ei", "ubi",
+                                "sicut", "quemadmodum", "inquit", "istum") or \
+                (prev in _POSTPOSITIVE and len(prevs) >= 2 and prevs[-2] in ("si", "quid", "quod", "quo", "non")) or \
+                nxt in ("ut", "sed", "potes", "facere", "dimittere", "possidere", "faciam", "paremus", "tollere",
+                        "discere", "noli", "uenire", "currere", "ascendere", "ire", "dare", "dicere", "uideam",
+                        "manducare", "bibere", "accipere", "sequi", "eamus", "dicimus") or \
+                nxt.endswith(("are", "ere", "ire")):
+            j = pick("uolo", "1")
+            if j is not None:
+                return j, "context: vis 'you wish' (volo 2 sg.)"
+    if b == "mensa":
+        j = pick("metior") if nxt == "est" else pick("mensa")
+        if j is not None:
+            return j, "context: mensa est (participle of metior)" if nxt == "est" else "context: mensa 'table'"
+    if b == "rei" and tok[:1].islower():
+        if prev in ("hujus", "huius", "omnis", "nullius", "cuius", "alicui", "uniuscuiusque", "necessariae",
+                    "euentum", "ordinem", "finem", "ueritatem", "exitum", "postea"):
+            j = pick("res")
+            if j is not None:
+                return j, "context: rei 'of the matter/thing' (res gen./dat. sg.)"
+        if prev in ("iniquitatis", "praeuaricationis", "mortis", "sanguinis", "iudicii", "gehennae"):
+            j = pick("reus")
+            if j is not None:
+                return j, "context: rei 'guilty' (reus nom. pl.)"
+    if b == "lineis" and prev == "decem":
+        j = pick("linea")
+        if j is not None:
+            return j, "context: decem lineis 'ten lines/degrees' (2 Kgs 20:10)"
+    if b == "soli":
+        if nxt in ("et",) and nxt2 in ("lunae", "stellis") or prev in ("in", "sub", "ad", "coram", "contra") and \
+                nxt in ("et", "lunae"):
+            j = pick("sol")
+            if j is not None:
+                return j, "context: soli 'to the sun' (beside lunae)"
+        if prev in ("domino", "deo", "illi", "ei", "tibi", "mihi", "sibi", "uos", "nos", "estis", "eritis", "sunt",
+                    "homines", "ipsi", "uni", "patri") or nxt in ("seruies", "seruietis", "homines", "in", "estis"):
+            j = pick("solus", "1")
+            if j is not None:
+                return j, "context: soli 'alone/only' (solus)"
+    if b == "liber":
+        if nxt in ("generationis", "legis", "sermonum", "uerborum", "repudii", "uitae", "foederis", "dierum",
+                   "iustorum", "mandatorum", "domini", "iste", "hic") or prev in ("hic", "est", "scriptus") and \
+                nxt not in ("gratis", "ab", "a", "non", "sum", "es", "est", "sicut"):
+            j = pick("liber", "4")
+            if j is not None:
+                return j, "context: liber 'book'"
+        if prev in ("egredietur", "egrediar", "egrediatur", "sum", "es", "est", "fuit", "eris", "erit", "mortuos",
+                    "uir", "seruus", "homo", "non") or nxt in ("gratis", "ab", "a", "est", "erit", "sum"):
+            j = pick("liber", "1")
+            if j is not None:
+                return j, "context: liber 'free'"
+    if b == "munda":
+        if nxt in ("me", "nos", "cor", "eum", "eam", "prius"):
+            j = pick("mundo")
+            if j is not None:
+                return j, "context: munda 'cleanse!' (mundo impv.)"
+        if nxt in _SUM_FORMS or prev in ("oblatio", "omnia", "congregatio", "uasa", "uestimenta", "animalia", "quae"):
+            j = pick("mundus", "1")
+            if j is not None:
+                return j, "context: munda 'clean' (mundus adj.)"
+    if b == "uiuam":
+        if prev in ("aquam", "hostiam", "animam", "eam", "carnem", "uocem", "uictoriam"):
+            j = pick("uiuus")
+            if j is not None:
+                return j, "context: vivam 'living' (vivus adj.)"
+        if prev in ("non", "sed", "et", "ut", "iam", "ego", "ne", "nec") or nxt in ("et", "in", "domino", "deo"):
+            j = pick("uiuo")
+            if j is not None:
+                return j, "context: vivam 'I will/may live' (vivo)"
+    if b == "uiuas":
+        if prev == "aquas":
+            j = pick("uiuus")
+            if j is not None:
+                return j, "context: aquas vivas 'living water' (vivus adj.)"
+        if prev in ("ut", "ea", "longo", "multo", "et", "tu", "quod") or nxt in ("tempore", "et", "atque"):
+            j = pick("uiuo")
+            if j is not None:
+                return j, "context: vivas 'that you may live' (vivo subj.)"
+    if b == "ibis":
+        if any(w in ("coruus", "ericius", "onocrotalus") for w in window):
+            j = pick("ibis")
+            if j is not None:
+                return j, "context: ibis 'ibis' (bird list, Isa 34:11)"
+        if prev in ("autem", "eam", "sic", "te", "caesarem") or nxt in ("ad", "et", "cum"):
+            j = pick("eo", "1")
+            if j is not None:
+                return j, "context: ibis 'you will go' (eo fut. 2 sg.)"
+    if b == "passus":
+        if any(w in ("sex", "mille", "uiginti", "quindecim", "centum", "duo", "tres", "quatuor", "quattuor", "decem")
+               for w in window):
+            j = pick("passus", "3")
+            if j is not None:
+                return j, "context: numeral + passus 'pace, step' (passus#3)"
+        if prev in ("similia", "dira", "multa") or nxt in _SUM_FORMS or prev in _SUM_FORMS:
+            j = pick("patior")
+            if j is not None:
+                return j, "context: passus 'having suffered' (patior)"
+    if b == "disco" and prev == "in":
+        j = pick("discus")
+        if j is not None:
+            return j, "context: in disco 'on a platter' (discus)"
+    if b in ("perfectus", "perfectum", "perfecto"):
+        if b == "perfecto" or prev in ("uir", "esto", "cor", "hominem", "atque", "et", "in", "ad", "post", "corde", "uis") or \
+                nxt in ("corde", "esse", "eris", "cum", "decore", "fuit"):
+            j = pick("perfectus", "1")
+            if j is not None:
+                return j, "context: perfectus 'perfect, complete' (adj.)"
+        if nxt in _SUM_FORMS or prev in _SUM_FORMS:
+            j = pick("perficio")
+            if j is not None:
+                return j, "context: perfectus/perfectum + sum (perficio pass.)"
+    if b == "tertio" and not (window & _ORDINAL_NOUNS):
+        if prev in ("concepit", "iam", "ac", "et", "feceruntque", "uenit", "uocauit", "orauit", "dixit", "interrogauit",
+                    "deliquit", "percussit", "cecinit", "negabis", "uenio", "samuelem", "petrum") or \
+                nxt in ("et", "idipsum", "in", "autem", "ait", "dixit"):
+            j = pick("tertio", "1")
+            if j is not None:
+                return j, "context: tertio 'a third time' (adverb)"
+    if b == "tertium":
+        if prev in ("diem", "ostium", "annum", "mensem", "locum", "calicem", "signum", "filium", "secundum", "et") or \
+                nxt in ("animal", "diem", "ostium", "annum", "mensem", "quoque", "caelum", "partem", "angelum", "sigillum"):
+            j = pick("tertius")
+            if j is not None:
+                return j, "context: tertium 'third' (ordinal adj.)"
+    if b == "sumptus":
+        if nxt in _SUM_FORMS or prev in _SUM_FORMS:
+            j = pick("sumo")
+            if j is not None:
+                return j, "context: sumptus + sum (sumo pass.)"
+        if prev in ("in", "ad", "omnes", "de", "et") or nxt in ("autem", "dabuntur", "et", "ad", "de"):
+            j = pick("sumptus", "2")
+            if j is not None:
+                return j, "context: sumptus 'expense, cost' (noun)"
+    if b == "motus":
+        if nxt in ("magnus", "terrae", "maris", "aquae") or prev in ("factus", "est", "ecce") and nxt in ("magnus", "terrae"):
+            j = pick("motus", "2")
+            if j is not None:
+                return j, "context: motus 'commotion, quake' (noun)"
+        if nxt in _SUM_FORMS or prev in _SUM_FORMS or nxt in ("nimis", "est", "fuit", "isaac", "misericordia"):
+            j = pick("moueo")
+            if j is not None:
+                return j, "context: motus 'moved' (moveo part.)"
+    if b == "tecta":
+        if prev in ("super", "in", "de", "omnia", "et") and nxt not in _SUM_FORMS:
+            j = pick("tectum")
+            if j is not None:
+                return j, "context: tecta 'roofs' (tectum)"
+        if nxt in _SUM_FORMS or prev in ("plaustra", "quae", "sunt", "erant"):
+            j = pick("tego")
+            if j is not None:
+                return j, "context: tecta 'covered' (tego part.)"
+    if b == "ornatum":
+        if prev in ("ad", "in", "depone", "suum", "tuum", "eius") or nxt in ("tuum", "suum", "meum", "eius", "superhumeralis", "pertinens"):
+            j = pick("ornatus", "2")
+            if j is not None:
+                return j, "context: ornatum 'ornament, attire' (noun)"
+        if nxt in _SUM_FORMS or prev in _SUM_FORMS:
+            j = pick("orno")
+            if j is not None:
+                return j, "context: ornatum + sum (orno pass.)"
+    if b == "mundus":
+        clean = any(w.startswith(("immund", "pollut", "profan", "purific")) for w in window if w)
+        adj_ok = clean or nxt in ("sum", "ego", "erit", "est", "sit", "fuit", "subtilis") or \
+            prev in ("esset", "erat", "erit", "sit", "fuerit", "tam", "homo", "uir", "non", "qui") and nxt != "dat"
+        noun_ok = (prev in ("cognouit", "cognoscat", "iudicabitur", "odit", "tunc", "ille", "mihi", "uos", "hoc",
+                            "quomodo", "totus", "uniuersus", "hic") or
+                   nxt in ("totus", "transit", "non", "per", "eos", "crucifixus", "aqua", "dat", "iste", "hic",
+                           "odit", "cognouit", "saluetur", "credit", "uideat")) and not clean
+        if noun_ok and not adj_ok:
+            j = pick("mundus", "2")
+            if j is not None:
+                return j, "context: mundus 'world' (nom. sg.)"
+        if adj_ok and not noun_ok:
+            j = pick("mundus", "1")
+            if j is not None:
+                return j, "context: mundus 'clean' (nom. sg.)"
+    if b == "reliqui":
+        adj_ok = nxt in ("fuerint", "erant", "fuerant", "populi", "principes", "sacerdotes", "pecoris", "autem",
+                         "fugerunt", "philisthinorum", "ex", "de") or prev in ("omnes", "manus", "peribunt")
+        verb_ok = prev in ("ego", "quam", "quos", "quem", "quae", "te", "me", "eum", "eos", "trophimum") or \
+            nxt in ("uos", "te", "eum", "eam", "eos", "eas", "illum", "illam", "troade", "infirmum")
+        if adj_ok and not verb_ok:
+            j = pick("reliquus")
+            if j is not None:
+                return j, "context: reliqui 'the remaining / rest'"
+        if verb_ok and not adj_ok:
+            j = pick("relinquo")
+            if j is not None:
+                return j, "context: reliqui 'I left' (relinquo perf. 1 sg.)"
+    if b == "libera":
+        verb_ok = nxt in ("me", "nos", "eum", "eam", "eos", "eas", "animam", "fratres", "populum", "israel",
+                          "seruum", "filios") or prev in ("domine", "dicens", "dicet", "temetipsum", "surge", "cito", "nunc")
+        adj_ok = prev in ("de", "erat", "fuit", "domo", "ierusalem", "quae", "sancta", "meo") or \
+            nxt in ("est", "facta", "seorsum", "ab", "habeant")
+        if verb_ok and not adj_ok:
+            j = pick("libero")
+            if j is not None:
+                return j, "context: libera 'deliver!' (libero impv.)"
+        if adj_ok and not verb_ok:
+            j = pick("liber", "1")
+            if j is not None:
+                return j, "context: libera 'free' (adj. fem.)"
+    if b == "statuam":
+        noun_ok = prev in ("adorate", "adorauerunt", "adoret", "fecit", "percussit", "percusserat", "protulerunt",
+                           "constitues", "michol", "in") or nxt in ("auream", "salis", "quam", "quae", "factus")
+        verb_ok = prev in ("ego", "meum") or nxt in ("pactum", "foedus", "testamentum", "eum", "eam", "eos",
+                                                     "te", "uos", "super", "contra", "ad")
+        if noun_ok and not verb_ok:
+            j = pick("statua")
+            if j is not None:
+                return j, "context: statuam 'statue / image'"
+        if verb_ok and not noun_ok:
+            j = pick("statuo")
+            if j is not None:
+                return j, "context: statuam 'I will establish' (statuo fut. 1 sg.)"
+    if b in ("multo", "quanto"):
+        comp_next = nxt in ("magis", "plus", "minus", "plures", "plura", "maiora", "melius", "amplius", "ampliorem",
+                            "differentius", "pretiosior") or \
+            nxt.endswith(("ior", "ius", "iores", "iora", "iorem")) or \
+            (nxt in _POSTPOSITIVE and nxt2 in ("magis", "plus", "plures", "plura", "maiora"))
+        abl_noun = nxt in ("tempore", "exercitu", "populo", "desiderio", "uino", "labore", "tremore", "decore",
+                           "comitatu", "miraculo", "gaudio", "fletu", "amore", "timore", "honore", "auro",
+                           "argento", "sanguine", "numero", "strepitu", "tumultu", "clamore", "impetu",
+                           "dolore", "maerore", "studio", "pondere") or \
+            prev in ("exercitu", "populo", "tremore", "decore", "tempore", "labore", "uino", "gaudio",
+                     "fletu", "clamore", "honore", "timore", "dolore", "pondere", "numero", "in", "cum")
+        if comp_next and not abl_noun:
+            j = pick("multo", "1") if b == "multo" else pick("quanto")
+            if j is not None:
+                return j, f"context: {b} + comparative (adverb 'by much / how much')"
+        if abl_noun and not comp_next:
+            j = pick("multus") if b == "multo" else pick("quantus")
+            if j is not None:
+                return j, f"context: {b} with ablative noun (adjective)"
     if b == "tribus":
         if not nxt[:1].isupper() and nxt.endswith(("bus", "is")) and nxt not in _POSS_GEN:
             j = pick("tres")
@@ -5663,10 +7218,17 @@ def _context_form(idx: _Index, b: str, tok: str, prev: str, nxt: str, nxt2: str,
             if j is not None:
                 return j, "context: tribus 'tribe' ('tribus Juda', 'dimidia tribus')"
         return None, "ambiguous: tribus = tribe / three not decided by its context"
-    if b == "forte" and prev in ("ne", "si", "nisi", "num", "sicubi"):
-        j = pick("fors")
-        if j is not None:
-            return j, "context: 'ne forte', 'si forte' (forte = by chance, perhaps)"
+    if b == "forte":
+        if prev in ("ne", "si", "nisi", "num", "sicubi", "quod") or \
+                (prev in ("quid", "quis", "quando", "ubi", "quo") and len(prevs) >= 2 and prevs[-2] in ("si", "ne", "nisi")) or \
+                (initial and nxt in ("uiuos", "est", "sunt", "non")):
+            j = pick("fors")
+            if j is not None:
+                return j, "context: 'ne/si/quod forte' (forte = by chance, perhaps)"
+        if prev in ("exemplum", "brachium", "cor", "murum", "lignum", "uincere", "uas", "bellum", "opus"):
+            j = pick("fortis")
+            if j is not None:
+                return j, "context: forte 'strong' (fortis neut. sg.)"
     if prev in _SUM_FORMS or nxt in _SUM_FORMS:
         # 'ortus est', 'orta est lepra', 'exortum est', 'progressus est', 'natus est': the deponent's participle in
         # a perfect, not the noun ortus 'rising' or the P. a. ortus 'sprung' (19 Nov 2026)
@@ -5746,7 +7308,9 @@ _PREPOSITION_FORMS = {"in", "de", "ex", "cum", "pro", "sine", "ad", "per", "sub"
 
 
 def _decide(idx: _Index, cands: Dict[int, List[Tuple[str, str]]], b: str, prev: str, nxt: str,
-            initial: bool = False, prevs: Tuple[str, ...] = ()) -> Tuple[Optional[int], float, List[str]]:
+            initial: bool = False, prevs: Tuple[str, ...] = (), prefixes: Tuple[str, ...] = (),
+            tok: str = "", nxt2: str = "", question: bool = False, nxt_tok: str = ""
+            ) -> Tuple[Optional[int], float, List[str]]:
     if not cands:
         return None, 0.0, []
     # only masc. vocatives of adjectives / participles in -e ('recte', 'juste' when the adverb is missing
@@ -5756,10 +7320,19 @@ def _decide(idx: _Index, cands: Dict[int, List[Tuple[str, str]]], b: str, prev: 
     if len(cands) == 1:
         i, anas = next(iter(cands.items()))
         return i, _single_conf(idx, i, anas[0][0]), []
-    ctx = _context_rule(idx, b, prev, nxt, cands, prevs)
+    ctx = _context_rule(idx, b, prev, nxt, cands, prevs, tok=tok, nxt2=nxt2,
+                        initial=initial, question=question, nxt_tok=nxt_tok)
     if ctx:
         return ctx[0], 0.85, [ctx[1]]
     fp = _FORM_PRIOR.get(b)
+    if not fp and prefixes:
+        for p in prefixes:
+            if p in ("E:que", "E:ne", "E:ve"):
+                enc = "ue" if p == "E:ve" else p[2:]
+                if b.endswith(enc) and len(b) > len(enc) + 1:
+                    fp = _FORM_PRIOR.get(b[:-len(enc)])
+                    if fp:
+                        break
     scores: Dict[int, float] = {}
     if fp:
         for i in cands:
@@ -5788,6 +7361,12 @@ def _decide(idx: _Index, cands: Dict[int, List[Tuple[str, str]]], b: str, prev: 
         if prev in _PREPOSITION_FORMS and b.endswith(("o", "um")):
             for i in scores:
                 if idx.lemmas[i].pos == "ADV":
+                    scores[i] *= 0.05
+        # an explicit L&S adverb in -e ('digne', 'aperte', 'judaice', 'syriace', 'hebraice') strongly outweighs a
+        # bare masculine vocative singular of its adjective/participle in lower-case prose
+        if b.endswith("e") and tok[:1].islower() and any(idx.lemmas[i].pos == "ADV" for i in cands):
+            for i, anas in cands.items():
+                if idx.lemmas[i].pos != "ADV" and all(pc in _ADJ_OR_PART and e == "e" for pc, e in anas):
                     scores[i] *= 0.05
         src = "corpus prior"
     tot = sum(scores.values())
@@ -5895,6 +7474,10 @@ def _tag_verse(tagger: _Tagger, text: str, acrostic: bool = False,
                                        "stands in this verse"]
         if _verb_only_capital(idx, group, b, tok, ini):
             names = _names_from_text(idx, b)
+            if not names:
+                tj = _tipnr_name_here(idx, tok, ini, ref)
+                if tj is not None:
+                    names = [tj]
             if names:
                 group = {j: [("textname", "")] for j in names}
                 notes = list(notes) + ["name attested in the Saints Latin text (capitalised mid-sentence; the "
@@ -5911,7 +7494,9 @@ def _tag_verse(tagger: _Tagger, text: str, acrostic: bool = False,
             i, note = cf
             conf, more = (0.85, [note]) if i is not None else (0.0, [note])
         else:
-            i, conf, more = _decide(idx, group, b, prev, nxt, ini, prevs)
+            i, conf, more = _decide(idx, group, b, prev, nxt, ini, prevs, prefixes=prefixes,
+                                    tok=tok, nxt2=nxt2, question=quest[k],
+                                    nxt_tok=toks[k + 1] if k + 1 < len(toks) else "")
         notes = list(notes) + more
         if i is None:
             out.append(TokenTag(index=k + 1, surface=tok, lemma_key=None, method="untagged", confidence=0.0,
@@ -5926,9 +7511,11 @@ def _tag_verse(tagger: _Tagger, text: str, acrostic: bool = False,
         # 'gold-form': an exact TIPNR name; everything else comes from the L&S-driven paradigms,
         # the closed lists, or names attested in the Studio text
         method = "gold-form" if pcs and pcs <= {"tipnr"} else "paradigm"
+        # parsing code of the analyses of the chosen lemma (computed after the choice; section 10)
+        morph = _morph_for(idx, i, group.get(i, []), b, prefixes)
         out.append(TokenTag(index=k + 1, surface=tok, lemma_key=lem.key, method=method,
                             confidence=round(conf, 3), prefixes=prefixes,
-                            is_content=not (lem.noncontent or lem.hb == "sum"), notes=notes))
+                            is_content=not (lem.noncontent or lem.hb == "sum"), notes=notes, morph=morph))
     return out
 
 
@@ -5973,6 +7560,992 @@ def tag_all(conn: Optional[sqlite3.Connection] = None) -> Iterator[Tuple[str, in
             conn.close()
 
 
+# ---------------------------------------------------------------------------
+# 10.  Parsing codes (TokenTag.morph) and their legend (18 Nov 2026)
+# ---------------------------------------------------------------------------
+# A tagged token carries morph = 'L:' + paradigm class + '|' + ending of the analysis that produced the chosen
+# lemma ('L:N1|am', 'L:V3A|unt').  It is a class and an ending, NOT one paradigm cell: 'L:N1|ae' may be gen./dat.
+# singular or nom. plural, and the tagger does not decide which.  When several analyses of the chosen lemma
+# remain (legit: present 'L:V3A|it' and perfect 'L:VPF|it') their codes are sorted and joined with ','.
+# The codes are computed after the lemma is chosen and never influence the choice.  Other code shapes:
+#   'L:<class>|0'      the paradigm ending is empty (vocative 'fili' of filius)
+#   'L:<class>|head'   the form listed as the headword (rex, corpus, felix); classes ADV, PREP, CONJ, PART, INTERJ,
+#                      PRON, NUM, N, PROPN, ADJ, V, X when no paradigm was derived ('L:CONJ|head' for et)
+#   'L:V3A|short'      the short imperatives dic, duc, fac (and compounds)
+#   'L:closed|<form>'  a hand-listed form (sum, possum, eo, fero, volo, nolo, malo, fio, queo, memini, odi, aio,
+#                      inquam and compounds; pronouns; numerals; domus; irregular comparison; forms L&S states
+#                      outside the regular paradigm); its cells come from the hand tables below
+#   'L:NAME|<ending>'  a name declined from a nominative attested in the Saints Latin text ('Ezechiae': -ae);
+#                      'L:NAME|x' when the case could not be read off the ending
+#   'L:PROPN|head'     a name in its own (TIPNR / text) form: no case is derived
+# morph_legend() gives an English description of every code; describe_morph() describes a token's morph string.
+
+_MORPH_PREFIX = "L:"
+_ABBR = {"nom": "nominative", "gen": "genitive", "dat": "dative", "acc": "accusative", "abl": "ablative",
+         "voc": "vocative", "loc": "locative", "sg": "singular", "pl": "plural", "masc": "masculine",
+         "fem": "feminine", "neut": "neuter"}
+_ABBR_RE = re.compile(r"\b(nom|gen|dat|acc|abl|voc|loc|sg|pl|masc|fem|neut)\b")
+
+
+def _xc(s: str) -> str:
+    """Expand the case / number / gender abbreviations of the cell tables ('nom/voc sg')."""
+    return _ABBR_RE.sub(lambda m: _ABBR[m.group(1)], s)
+
+
+def _ct(d: Dict[str, str]) -> Dict[str, List[str]]:
+    """{ending: 'cell; cell'} -> {ending: [cell, cell]} (abbreviations expanded)."""
+    return {e: [_xc(c.strip()) for c in s.split(";") if c.strip()] for e, s in d.items()}
+
+
+def _cells(pairs: Iterable[Tuple[str, str]]) -> Dict[str, List[str]]:
+    d: Dict[str, List[str]] = {}
+    for e, c in pairs:
+        lst = d.setdefault(e, [])
+        c = _xc(c)
+        if c not in lst:
+            lst.append(c)
+    return d
+
+
+def _union(*lists: List[str]) -> List[str]:
+    out: List[str] = []
+    for lst in lists:
+        for c in lst:
+            if c not in out:
+                out.append(c)
+    return out
+
+
+_PERS6 =("1st singular", "2nd singular", "3rd singular", "1st plural", "2nd plural", "3rd plural")
+
+
+def _six(label: str, ends: str) -> List[Tuple[str, str]]:
+    """Six person endings of one tense; a passive 2nd singular in -ris also gets its form in -re."""
+    es = ends.split()
+    if len(es) != 6:
+        raise ValueError(f"six endings expected: {ends}")
+    out = [(e, f"{label} {p}") for e, p in zip(es, _PERS6)]
+    if "passive" in label and es[1].endswith("ris"):
+        out.append((es[1][:-3] + "re", f"{label} 2nd singular (form in -re)"))
+    return out
+
+
+def _imp_act(sg: str, pl: str, fut: str, futpl: str, fut3: str) -> List[Tuple[str, str]]:
+    return [(sg, "present imperative active 2nd singular"), (pl, "present imperative active 2nd plural"),
+            (fut, "future imperative active 2nd/3rd singular"), (futpl, "future imperative active 2nd plural"),
+            (fut3, "future imperative active 3rd plural")]
+
+
+def _imp_pass(sg: str, pl: str, fut: str, fut3: str, inf: str) -> List[Tuple[str, str]]:
+    return [(sg, "present imperative passive 2nd singular"), (pl, "present imperative passive 2nd plural"),
+            (fut, "future imperative passive 2nd/3rd singular"), (fut3, "future imperative passive 3rd plural"),
+            (inf, "present infinitive passive")]
+
+
+def _perf_pairs(voice: str = " active") -> List[Tuple[str, str]]:
+    """The perfect-system endings of _PERF_ENDS with their cells."""
+    return (_six(f"perfect indicative{voice}", "i isti it imus istis erunt") +
+            [("ere", f"perfect indicative{voice} 3rd plural (form in -ere)")] +
+            _six(f"pluperfect indicative{voice}", "eram eras erat eramus eratis erant") +
+            _six(f"future perfect indicative{voice}", "ero eris erit erimus eritis erint") +
+            _six(f"perfect subjunctive{voice}", "erim eris erit erimus eritis erint") +
+            _six(f"pluperfect subjunctive{voice}", "issem isses isset issemus issetis issent") +
+            [("isse", f"perfect infinitive{voice}")])
+
+
+def _sy_pairs(voice: str = " active") -> List[Tuple[str, str]]:
+    """Contracted perfect forms (amasti, audisse, isti, imperarat)."""
+    return ([("sti", f"perfect indicative{voice} 2nd singular (contracted)"),
+             ("stis", f"perfect indicative{voice} 2nd plural (contracted)"),
+             ("runt", f"perfect indicative{voice} 3rd plural (contracted)"),
+             ("sse", f"perfect infinitive{voice} (contracted)")] +
+            [(e, c + " (contracted)") for e, c in _six(f"pluperfect subjunctive{voice}",
+                                                       "ssem sses sset ssemus ssetis ssent")] +
+            [(e, c + " (contracted)") for e, c in _six(f"pluperfect indicative{voice}",
+                                                       "ram ras rat ramus ratis rant")] +
+            [(e, c + " (contracted)") for e, c in _six(f"future perfect indicative{voice}",
+                                                       "ro ris rit rimus ritis rint")])
+
+
+_A12_CELLS = _ct({"us": "nom masc sg", "a": "nom/voc fem sg; abl fem sg; nom/acc/voc neut pl",
+                  "um": "acc masc sg; nom/acc/voc neut sg", "i": "gen masc/neut sg; nom/voc masc pl",
+                  "ae": "gen/dat fem sg; nom/voc fem pl", "o": "dat/abl masc/neut sg", "am": "acc fem sg",
+                  "os": "acc masc pl", "as": "acc fem pl", "is": "dat/abl pl", "orum": "gen masc/neut pl",
+                  "arum": "gen fem pl", "e": "voc masc sg"})
+
+
+def _ptc_cells(v: str) -> Dict[str, List[str]]:
+    """Present participle, gerund and gerundive after the theme vowel ``v`` ('a', 'e', 'ie')."""
+    return _ct({v + "ns": "present active participle nom/voc sg (all genders); present active participle acc "
+                          "neut sg",
+                v + "ntis": "present active participle gen sg", v + "nti": "present active participle dat/abl sg",
+                v + "ntem": "present active participle acc masc/fem sg", v + "nte": "present active participle abl sg",
+                v + "ntes": "present active participle nom/acc/voc masc/fem pl",
+                v + "ntium": "present active participle gen pl",
+                v + "ntibus": "present active participle dat/abl pl",
+                v + "ntia": "present active participle nom/acc/voc neut pl",
+                v + "ndi": "gerund gen; gerundive gen masc/neut sg; gerundive nom masc pl",
+                v + "ndo": "gerund dat/abl; gerundive dat/abl masc/neut sg",
+                v + "ndum": "gerund acc; gerundive acc masc sg; gerundive nom/acc neut sg",
+                v + "ndus": "gerundive nom masc sg",
+                v + "nda": "gerundive nom/abl fem sg; gerundive nom/acc neut pl",
+                v + "ndae": "gerundive gen/dat fem sg; gerundive nom fem pl", v + "ndam": "gerundive acc fem sg",
+                v + "ndos": "gerundive acc masc pl", v + "ndas": "gerundive acc fem pl",
+                v + "ndis": "gerundive dat/abl pl", v + "ndorum": "gerundive gen masc/neut pl",
+                v + "ndarum": "gerundive gen fem pl"})
+
+
+# paradigm class -> ending (as in the code: '0' = no ending) -> cells.  Every (class, ending) of ENDINGS has an entry
+# (tests/test_lexica_latin.py checks it).
+_PARADIGM_CELLS: Dict[str, Dict[str, List[str]]] = {
+    "N1": _ct({"a": "nom/voc/abl sg", "ae": "gen/dat sg; nom/voc pl", "am": "acc sg", "arum": "gen pl",
+               "is": "dat/abl pl", "as": "acc pl", "abus": "dat/abl pl (form in -abus)"}),
+    "N1GA": _ct({"as": "nom sg", "ae": "gen/dat sg; nom/voc pl", "am": "acc sg", "an": "acc sg (Greek form)",
+                 "a": "voc/abl sg", "is": "dat/abl pl", "arum": "gen pl"}),
+    "N1GE": _ct({"es": "nom sg", "ae": "gen/dat sg; nom/voc pl", "en": "acc sg (Greek form)",
+                 "e": "nom sg (Greek feminines in -e); voc/abl sg", "am": "acc sg", "a": "voc/abl sg",
+                 "arum": "gen pl", "is": "dat/abl pl", "as": "acc pl"}),
+    "N1PL": _ct({"ae": "nom/voc pl", "arum": "gen pl", "is": "dat/abl pl", "as": "acc pl"}),
+    "N2": _ct({"us": "nom sg", "i": "gen sg; nom/voc pl", "o": "dat/abl sg", "um": "acc sg", "e": "voc sg",
+               "orum": "gen pl", "is": "dat/abl pl", "os": "acc pl"}),
+    "N2IUS": _ct({"us": "nom sg", "i": "gen sg; nom/voc pl", "o": "dat/abl sg", "um": "acc sg",
+                  "0": "voc sg (fili); gen sg (contracted form)", "orum": "gen pl", "is": "dat/abl pl",
+                  "os": "acc pl"}),
+    "N2R": _ct({"i": "gen sg; nom/voc pl", "o": "dat/abl sg", "um": "acc sg", "orum": "gen pl", "is": "dat/abl pl",
+                "os": "acc pl"}),
+    "N2N": _ct({"um": "nom/acc/voc sg", "i": "gen sg", "o": "dat/abl sg", "a": "nom/acc/voc pl", "orum": "gen pl",
+                "is": "dat/abl pl"}),
+    "N2PLM": _ct({"i": "nom/voc pl", "orum": "gen pl", "is": "dat/abl pl", "os": "acc pl"}),
+    "N2PLN": _ct({"a": "nom/acc/voc pl", "orum": "gen pl", "is": "dat/abl pl"}),
+    "N3": _ct({"is": "gen sg", "i": "dat sg; abl sg (some nouns)", "em": "acc sg", "e": "abl sg",
+               "es": "nom/voc/acc pl", "um": "gen pl", "ibus": "dat/abl pl"}),
+    "N3I": _ct({"is": "gen sg; acc pl (i-stem form in -is)", "i": "dat sg; abl sg (some nouns)", "em": "acc sg",
+                "e": "abl sg", "es": "nom/voc/acc pl; nom/voc sg (nouns in -es)", "ium": "gen pl",
+                "ibus": "dat/abl pl"}),
+    "N3IM": _ct({"is": "nom/voc sg (nouns in -is); gen sg; acc pl (i-stem form in -is)",
+                 "i": "dat sg; abl sg (form in -i)", "em": "acc sg", "im": "acc sg (form in -im)",
+                 "in": "acc sg (Greek form)", "e": "abl sg",
+                 "es": "nom/voc/acc pl", "ium": "gen pl", "ibus": "dat/abl pl"}),
+    "N3N": _ct({"is": "gen sg", "i": "dat sg", "e": "abl sg", "a": "nom/acc/voc pl", "um": "gen pl",
+                "ibus": "dat/abl pl"}),
+    "N3NI": _ct({"is": "gen sg", "i": "dat/abl sg", "ia": "nom/acc/voc pl", "ium": "gen pl", "ibus": "dat/abl pl"}),
+    "N3PL": _ct({"es": "nom/voc/acc pl", "um": "gen pl", "ium": "gen pl", "ibus": "dat/abl pl"}),
+    "N3PLN": _ct({"a": "nom/acc/voc pl", "ia": "nom/acc/voc pl", "um": "gen pl", "ium": "gen pl",
+                  "ibus": "dat/abl pl"}),
+    "N4": _ct({"us": "nom/voc sg; gen sg; nom/voc/acc pl", "ui": "dat sg",
+               "u": "abl sg; dat sg (form in -u); gen/dat/voc sg of Jesus (Jesu)", "um": "acc sg",
+               "uum": "gen pl", "ibus": "dat/abl pl", "ubus": "dat/abl pl (form in -ubus)"}),
+    "N4N": _ct({"u": "nom/acc/voc/dat/abl sg", "us": "gen sg", "ua": "nom/acc/voc pl", "uum": "gen pl",
+                "ibus": "dat/abl pl"}),
+    "N5": _ct({"es": "nom/voc sg; nom/voc/acc pl", "ei": "gen/dat sg", "em": "acc sg", "e": "abl sg",
+               "erum": "gen pl", "ebus": "dat/abl pl"}),
+    "A12": dict(_A12_CELLS),
+    "A12R": {e: c for e, c in _A12_CELLS.items() if e not in ("us", "e")},
+    "A12PL": _ct({"i": "nom/voc masc pl", "ae": "nom/voc fem pl", "a": "nom/acc/voc neut pl",
+                  "orum": "gen masc/neut pl", "arum": "gen fem pl", "is": "dat/abl pl", "os": "acc masc pl",
+                  "as": "acc fem pl"}),
+    "A3": _ct({"is": "nom/voc masc/fem sg; gen sg; acc masc/fem pl (form in -is)", "e": "nom/acc/voc neut sg",
+               "i": "dat/abl sg", "em": "acc masc/fem sg", "es": "nom/acc/voc masc/fem pl",
+               "ia": "nom/acc/voc neut pl", "ium": "gen pl", "ibus": "dat/abl pl"}),
+    "A31I": _ct({"is": "gen sg; acc masc/fem pl (form in -is)", "i": "dat/abl sg", "em": "acc masc/fem sg",
+                 "e": "abl sg", "es": "nom/acc/voc masc/fem pl", "ia": "nom/acc/voc neut pl", "ium": "gen pl",
+                 "ibus": "dat/abl pl"}),
+    "A31C": _ct({"is": "gen sg", "i": "dat sg; abl sg (form in -i)", "em": "acc masc/fem sg", "e": "abl sg",
+                 "es": "nom/acc/voc masc/fem pl", "a": "nom/acc/voc neut pl", "um": "gen pl",
+                 "ibus": "dat/abl pl"}),
+    "CMP": _ct({"ior": "nom/voc masc/fem sg", "ius": "nom/acc/voc neut sg (also the comparative adverb)",
+                "ioris": "gen sg", "iori": "dat sg; abl sg (form in -i)", "iorem": "acc masc/fem sg",
+                "iore": "abl sg", "iores": "nom/acc/voc masc/fem pl", "iora": "nom/acc/voc neut pl",
+                "iorum": "gen pl", "ioribus": "dat/abl pl"}),
+    "V1A": _cells(_six("present indicative active", "o as at amus atis ant") +
+                  _six("imperfect indicative active", "abam abas abat abamus abatis abant") +
+                  _six("future indicative active", "abo abis abit abimus abitis abunt") +
+                  _six("present subjunctive active", "em es et emus etis ent") +
+                  _six("imperfect subjunctive active", "arem ares aret aremus aretis arent") +
+                  _imp_act("a", "ate", "ato", "atote", "anto") + [("are", "present infinitive active")]),
+    "V1P": _cells(_six("present indicative passive", "or aris atur amur amini antur") +
+                  _six("imperfect indicative passive", "abar abaris abatur abamur abamini abantur") +
+                  _six("future indicative passive", "abor aberis abitur abimur abimini abuntur") +
+                  _six("present subjunctive passive", "er eris etur emur emini entur") +
+                  _six("imperfect subjunctive passive", "arer areris aretur aremur aremini arentur") +
+                  _imp_pass("are", "amini", "ator", "antor", "ari")),
+    "V1N": _ptc_cells("a"),
+    "V2A": _cells(_six("present indicative active", "eo es et emus etis ent") +
+                  _six("imperfect indicative active", "ebam ebas ebat ebamus ebatis ebant") +
+                  _six("future indicative active", "ebo ebis ebit ebimus ebitis ebunt") +
+                  _six("present subjunctive active", "eam eas eat eamus eatis eant") +
+                  _six("imperfect subjunctive active", "erem eres eret eremus eretis erent") +
+                  _imp_act("e", "ete", "eto", "etote", "ento") + [("ere", "present infinitive active")]),
+    "V2P": _cells(_six("present indicative passive", "eor eris etur emur emini entur") +
+                  _six("imperfect indicative passive", "ebar ebaris ebatur ebamur ebamini ebantur") +
+                  _six("future indicative passive", "ebor eberis ebitur ebimur ebimini ebuntur") +
+                  _six("present subjunctive passive", "ear earis eatur eamur eamini eantur") +
+                  _six("imperfect subjunctive passive", "erer ereris eretur eremur eremini erentur") +
+                  _imp_pass("ere", "emini", "etor", "entor", "eri")),
+    "V2N": _ptc_cells("e"),
+    "V3A": _cells(_six("present indicative active", "o is it imus itis unt") +
+                  _six("imperfect indicative active", "ebam ebas ebat ebamus ebatis ebant") +
+                  _six("future indicative active", "am es et emus etis ent") +
+                  _six("present subjunctive active", "am as at amus atis ant") +
+                  _six("imperfect subjunctive active", "erem eres eret eremus eretis erent") +
+                  _imp_act("e", "ite", "ito", "itote", "unto") + [("ere", "present infinitive active")]),
+    "V3P": _cells(_six("present indicative passive", "or eris itur imur imini untur") +
+                  _six("imperfect indicative passive", "ebar ebaris ebatur ebamur ebamini ebantur") +
+                  _six("future indicative passive", "ar eris etur emur emini entur") +
+                  _six("present subjunctive passive", "ar aris atur amur amini antur") +
+                  _six("imperfect subjunctive passive", "erer ereris eretur eremur eremini erentur") +
+                  _imp_pass("ere", "imini", "itor", "untor", "i")),
+    "V3IA": _cells(_six("present indicative active", "io is it imus itis iunt") +
+                   _six("imperfect indicative active", "iebam iebas iebat iebamus iebatis iebant") +
+                   _six("future indicative active", "iam ies iet iemus ietis ient") +
+                   _six("present subjunctive active", "iam ias iat iamus iatis iant") +
+                   _six("imperfect subjunctive active", "erem eres eret eremus eretis erent") +
+                   _imp_act("e", "ite", "ito", "itote", "iunto") + [("ere", "present infinitive active")]),
+    "V3IP": _cells(_six("present indicative passive", "ior eris itur imur imini iuntur") +
+                   _six("imperfect indicative passive", "iebar iebaris iebatur iebamur iebamini iebantur") +
+                   _six("future indicative passive", "iar ieris ietur iemur iemini ientur") +
+                   _six("present subjunctive passive", "iar iaris iatur iamur iamini iantur") +
+                   _six("imperfect subjunctive passive", "erer ereris eretur eremur eremini erentur") +
+                   _imp_pass("ere", "imini", "itor", "iuntor", "i")),
+    "V3IN": _ptc_cells("ie"),
+    "V4A": _cells(_six("present indicative active", "io is it imus itis iunt") +
+                  _six("imperfect indicative active", "iebam iebas iebat iebamus iebatis iebant") +
+                  _six("future indicative active", "iam ies iet iemus ietis ient") +
+                  _six("present subjunctive active", "iam ias iat iamus iatis iant") +
+                  _six("imperfect subjunctive active", "irem ires iret iremus iretis irent") +
+                  _imp_act("i", "ite", "ito", "itote", "iunto") + [("ire", "present infinitive active")] +
+                  _six("future indicative active (old form in -ibo)", "ibo ibis ibit ibimus ibitis ibunt")),
+    "V4P": _cells(_six("present indicative passive", "ior iris itur imur imini iuntur") +
+                  _six("imperfect indicative passive", "iebar iebaris iebatur iebamur iebamini iebantur") +
+                  _six("future indicative passive", "iar ieris ietur iemur iemini ientur") +
+                  _six("present subjunctive passive", "iar iaris iatur iamur iamini iantur") +
+                  _six("imperfect subjunctive passive", "irer ireris iretur iremur iremini irentur") +
+                  _imp_pass("ire", "imini", "itor", "iuntor", "iri")),
+    "VPF": _cells(_perf_pairs()),
+    "VSY": _cells(_sy_pairs()),
+    "VPP": dict({e: ["perfect participle " + c for c in cs] for e, cs in _A12_CELLS.items()},
+                um=["perfect participle " + c for c in _A12_CELLS["um"]] + ["supine in -um (accusative)"],
+                u=["supine in -u (ablative)"]),
+    "VFP": {e: ["future active participle " + c for c in cs] for e, cs in _A12_CELLS.items()},
+    "VIMP2": _ct({"et": "present indicative 3rd singular", "ebat": "imperfect indicative 3rd singular",
+                  "ebit": "future indicative 3rd singular", "eat": "present subjunctive 3rd singular",
+                  "eret": "imperfect subjunctive 3rd singular", "ere": "present infinitive",
+                  "uit": "perfect indicative 3rd singular", "uerat": "pluperfect indicative 3rd singular",
+                  "uerit": "future perfect indicative 3rd singular; perfect subjunctive 3rd singular",
+                  "uisset": "pluperfect subjunctive 3rd singular", "uisse": "perfect infinitive",
+                  "ent": "present indicative 3rd plural", "ebant": "imperfect indicative 3rd plural",
+                  "ebunt": "future indicative 3rd plural", "eant": "present subjunctive 3rd plural",
+                  "erent": "imperfect subjunctive 3rd plural", "uerunt": "perfect indicative 3rd plural",
+                  "uerant": "pluperfect indicative 3rd plural",
+                  "uerint": "future perfect indicative 3rd plural; perfect subjunctive 3rd plural",
+                  "uissent": "pluperfect subjunctive 3rd plural"}),
+    "VSUP": _ct({"um": "supine in -um (accusative)", "u": "supine in -u (ablative)"}),
+}
+
+_CLASS_DESC: Dict[str, str] = {
+    "N1": "1st declension noun (-a, -ae)",
+    "N1GA": "1st declension masculine noun in -as (Greek type: Satanas, Isaias)",
+    "N1GE": "1st declension noun in -es / -e (Greek type)",
+    "N1PL": "1st declension noun, plural only (-ae, -arum)",
+    "N2": "2nd declension noun in -us / -os (-i)",
+    "N2IUS": "2nd declension noun in -ius (filius, vocative fili)",
+    "N2R": "2nd declension noun in -er / -ir (puer, ager, vir)",
+    "N2N": "2nd declension neuter noun (-um / -on, -i)",
+    "N2PLM": "2nd declension masculine noun, plural only (-i, -orum)",
+    "N2PLN": "2nd declension neuter noun, plural only (-a, -orum)",
+    "N3": "3rd declension noun, consonant stem",
+    "N3I": "3rd declension noun, i-stem (nouns in -es; monosyllables ending in two consonants; nouns in -ns, -rs)",
+    "N3IM": "3rd declension noun in -is (i-stem; accusative -em or -im)",
+    "N3N": "3rd declension neuter noun, consonant stem",
+    "N3NI": "3rd declension neuter noun, i-stem (-e, -al, -ar)",
+    "N3PL": "3rd declension noun, plural only (-es)",
+    "N3PLN": "3rd declension neuter noun, plural only (-a / -ia)",
+    "N4": "4th declension noun (-us, -us)",
+    "N4N": "4th declension neuter noun (-u, -us)",
+    "N5": "5th declension noun (-es, -ei)",
+    "A12": "1st/2nd declension adjective in -us, -a, -um (also superlatives in -issimus, -limus, -rimus)",
+    "A12R": "1st/2nd declension adjective in -er (liber, pulcher)",
+    "A12PL": "1st/2nd declension adjective, plural only (ducenti, -ae, -a)",
+    "A3": "3rd declension adjective of two or three endings (omnis, omne; acer, acris, acre)",
+    "A31I": "3rd declension adjective of one ending, i-stem (felix, ingens, potens)",
+    "A31C": "3rd declension adjective of one ending, consonant stem (vetus, pauper)",
+    "CMP": "comparative adjective (-ior, -ius)",
+    "V1A": "1st conjugation verb, active (present system)",
+    "V1P": "1st conjugation verb, passive or deponent (present system)",
+    "V1N": "1st conjugation verb: present participle, gerund, gerundive",
+    "V2A": "2nd conjugation verb, active (present system)",
+    "V2P": "2nd conjugation verb, passive or deponent (present system)",
+    "V2N": "2nd / 3rd conjugation verb: present participle, gerund, gerundive (-ens, -endus)",
+    "V3A": "3rd conjugation verb, active (present system)",
+    "V3P": "3rd conjugation verb, passive or deponent (present system)",
+    "V3IA": "3rd conjugation verb in -io, active (present system)",
+    "V3IP": "3rd conjugation verb in -io, passive or deponent (present system)",
+    "V3IN": "3rd conjugation -io / 4th conjugation verb: present participle, gerund, gerundive (-iens, -iendus)",
+    "V4A": "4th conjugation verb, active (present system)",
+    "V4P": "4th conjugation verb, passive or deponent (present system)",
+    "VPF": "perfect stem: perfect, pluperfect, future perfect (active)",
+    "VSY": "perfect stem, contracted forms (amasti, audisse)",
+    "VPP": "perfect participle (passive; active in sense for deponents) and supine",
+    "VFP": "future active participle (-urus)",
+    "VIMP2": "impersonal verb, 2nd conjugation (oportet, licet, decet)",
+    "VSUP": "supine of an intransitive verb",
+    "closed": "hand-listed form (irregular verbs, pronouns, numerals, domus, irregular comparison, forms Lewis & "
+              "Short states outside the regular paradigm)",
+    "NAME": "name declined like a Latin noun; its nominative is attested in the Saints Latin text (the case is "
+            "read off the ending only)",
+    "ADV": "adverb", "PREP": "preposition", "CONJ": "conjunction", "PART": "particle", "INTERJ": "interjection",
+    "PRON": "pronoun or pronominal word", "NUM": "numeral", "N": "noun", "PROPN": "proper name",
+    "ADJ": "adjective", "V": "verb", "X": "word",
+}
+
+# the headword form ('L:<class>|head') of each class
+_HEAD_CELLS: Dict[str, str] = {
+    **{c: "nom/voc sg" for c in ("N1", "N1GA", "N1GE", "N2", "N2IUS", "N2R", "N3", "N3I", "N3IM", "N4", "N5")},
+    **{c: "nom/acc/voc sg" for c in ("N2N", "N3N", "N3NI", "N4N")},
+    "N1PL": "nom/voc pl", "N2PLM": "nom/voc pl", "N3PL": "nom/voc pl", "N2PLN": "nom/acc/voc pl",
+    "N3PLN": "nom/acc/voc pl", "A12": "nom masc sg", "A12R": "nom/voc masc sg", "A3": "nom/voc masc sg",
+    "A12PL": "nom masc pl", "A31I": "nom/voc sg (all genders); acc neut sg",
+    "A31C": "nom/voc sg (all genders); acc neut sg", "CMP": "nom/voc masc/fem sg",
+    **{c: "present indicative active 1st singular (the dictionary form)" for c in ("V1A", "V2A", "V3A", "V3IA", "V4A")},
+    **{c: "present indicative 1st singular (the dictionary form; passive or deponent)"
+       for c in ("V1P", "V2P", "V3P", "V3IP", "V4P")},
+    "VIMP2": "present indicative 3rd singular (the dictionary form of an impersonal verb)",
+    "ADV": "not inflected", "PREP": "not inflected", "CONJ": "not inflected", "PART": "not inflected",
+    "INTERJ": "not inflected", "PRON": "headword form (no paradigm derived)",
+    "NUM": "headword form (indeclinable, or no paradigm derived)",
+    "N": "headword form; Lewis & Short gives no declension (indeclinable, or the case is not derived)",
+    "PROPN": "the name's own form; no case is derived (Hebrew names are mostly indeclinable in the Vulgate)",
+    "ADJ": "headword form (no paradigm derived)", "V": "headword form (no paradigm derived)",
+    "X": "a spelling Lewis & Short lists (as a headword or a cross-reference); no cell derived",
+}
+_NOMINAL_PREF = ("N1", "N1GA", "N1GE", "N1PL", "N2", "N2IUS", "N2R", "N2N", "N2PLM", "N2PLN", "N3", "N3I", "N3IM",
+                 "N3N", "N3NI", "N3PL", "N3PLN", "N4", "N4N", "N5", "A12R", "A3", "A31I", "A31C", "A12PL", "A12",
+                 "CMP")
+_VERB_PREF = ("V1A", "V2A", "V3A", "V3IA", "V4A", "V1P", "V2P", "V3P", "V3IP", "V4P", "VIMP2")
+_HEAD_POS = ("ADV", "PREP", "CONJ", "PART", "INTERJ", "PRON", "NUM", "N", "PROPN", "ADJ", "V", "X")
+_SHORT_IMP = {"V3A": "present imperative active 2nd singular (short form: dic, duc and their compounds)",
+              "V3IA": "present imperative active 2nd singular (short form: fac and its compounds)"}
+
+# names declined from an attested nominative (_OBLIQUE): ending -> cells
+_NAME_CELLS: Dict[str, List[str]] = _ct({
+    "orum": "gen pl", "arum": "gen pl", "ibus": "dat/abl pl", "ae": "gen/dat sg; nom pl", "am": "acc sg",
+    "an": "acc sg (Greek form)", "em": "acc sg", "en": "acc sg (Greek form)", "um": "acc sg", "im": "acc sg",
+    "os": "acc pl", "is": "gen sg (3rd declension); dat/abl pl", "i": "gen sg (2nd declension); dat sg (3rd "
+    "declension); nom pl", "o": "dat/abl sg", "e": "abl sg; voc sg", "a": "abl/voc sg (names in -as)",
+    "u": "dat/abl sg (4th declension)", "ium": "gen pl (gentile adjectives in -ensis)",
+    "x": "a declined form of the name; the case is not derived"})
+
+# ---- hand tables of the closed lists --------------------------------------------------------------------------
+_SUM_CORE = _cells(
+    _six("present indicative", "sum es est sumus estis sunt") +
+    _six("imperfect indicative", "eram eras erat eramus eratis erant") +
+    _six("future indicative", "ero eris erit erimus eritis erunt") +
+    _six("present subjunctive", "sim sis sit simus sitis sint") +
+    _six("imperfect subjunctive", "essem esses esset essemus essetis essent") +
+    _six("imperfect subjunctive (form forem)", "forem fores foret foremus foretis forent") +
+    [("es", "present imperative 2nd singular"), ("este", "present imperative 2nd plural"),
+     ("esto", "future imperative 2nd/3rd singular"), ("estote", "future imperative 2nd plural"),
+     ("sunto", "future imperative 3rd plural"), ("esse", "present infinitive"), ("fore", "future infinitive")] +
+    [("fu" + e, c) for e, c in _perf_pairs("")] +
+    [("futur" + e, "future participle " + c) for e, cs in _A12_CELLS.items() for c in cs])
+_SUM_PREFIXES = {"sum": ("",), "absum": ("ab", "a", "abs"), "adsum": ("ad", "af", "as"), "desum": ("de",),
+                 "insum": ("in",), "intersum": ("inter",), "obsum": ("ob", "of"), "praesum": ("prae",),
+                 "prosum": ("pro", "prod"), "subsum": ("sub",), "supersum": ("super",)}
+_POSSUM_CORE = _cells(
+    _six("present indicative", "possum potes potest possumus potestis possunt") +
+    _six("imperfect indicative", "poteram poteras poterat poteramus poteratis poterant") +
+    _six("future indicative", "potero poteris poterit poterimus poteritis poterunt") +
+    _six("present subjunctive", "possim possis possit possimus possitis possint") +
+    _six("imperfect subjunctive", "possem posses posset possemus possetis possent") +
+    [("posse", "present infinitive")] + [("potu" + e, c) for e, c in _perf_pairs("")])
+_EO_ACT_CORE = _cells(
+    _six("present indicative active", "eo is it imus itis eunt") +
+    _six("imperfect indicative active", "ibam ibas ibat ibamus ibatis ibant") +
+    _six("future indicative active", "ibo ibis ibit ibimus ibitis ibunt") +
+    [("ies", "future indicative active 2nd singular (Vulgate form)"),
+     ("iet", "future indicative active 3rd singular (Vulgate form)"),
+     ("iemus", "future indicative active 1st plural (Vulgate form)"),
+     ("ietis", "future indicative active 2nd plural (Vulgate form)"),
+     ("ient", "future indicative active 3rd plural (Vulgate form)")] +
+    _six("present subjunctive active", "eam eas eat eamus eatis eant") +
+    _six("imperfect subjunctive active", "irem ires iret iremus iretis irent") +
+    _imp_act("i", "ite", "ito", "itote", "eunto") + [("ire", "present infinitive active")] +
+    [("iens", "present active participle nom/voc sg (all genders); acc neut sg"),
+     ("euntis", "present active participle gen sg"), ("eunti", "present active participle dat/abl sg"),
+     ("euntem", "present active participle acc masc/fem sg"), ("eunte", "present active participle abl sg"),
+     ("euntes", "present active participle nom/acc/voc masc/fem pl"),
+     ("euntium", "present active participle gen pl"), ("euntibus", "present active participle dat/abl pl"),
+     ("eundi", "gerund gen"), ("eundo", "gerund dat/abl"), ("eundum", "gerund acc"),
+     ("itur", "present indicative passive 3rd singular (impersonal)"),
+     ("ibatur", "imperfect indicative passive 3rd singular (impersonal)"),
+     ("ibitur", "future indicative passive 3rd singular (impersonal)"),
+     ("eatur", "present subjunctive passive 3rd singular (impersonal)"),
+     ("iretur", "imperfect subjunctive passive 3rd singular (impersonal)"),
+     ("itum", "supine in -um")] +
+    [("iu" + e, c) for e, c in _perf_pairs()] + [("i" + e, c) for e, c in _perf_pairs()] +
+    [("i" + e, c) for e, c in _sy_pairs()] +
+    [("itur" + e, "future active participle " + c) for e, cs in _A12_CELLS.items() for c in cs])
+_EO_PASS_CORE = _cells(
+    _six("present indicative passive", "eor iris itur imur imini euntur") +
+    [("ibar", "imperfect indicative passive 1st singular"), ("ibatur", "imperfect indicative passive 3rd singular"),
+     ("ibantur", "imperfect indicative passive 3rd plural"), ("ibor", "future indicative passive 1st singular"),
+     ("ibitur", "future indicative passive 3rd singular"), ("ibuntur", "future indicative passive 3rd plural"),
+     ("ear", "present subjunctive passive 1st singular"), ("eatur", "present subjunctive passive 3rd singular"),
+     ("eantur", "present subjunctive passive 3rd plural"), ("irer", "imperfect subjunctive passive 1st singular"),
+     ("iretur", "imperfect subjunctive passive 3rd singular"),
+     ("irentur", "imperfect subjunctive passive 3rd plural"), ("iri", "present infinitive passive")] +
+    [("it" + e, "perfect passive participle " + c) for e, cs in _A12_CELLS.items() for c in cs])
+_FERO_CORE = _cells(
+    _six("present indicative active", "fero fers fert ferimus fertis ferunt") +
+    _six("imperfect indicative active", "ferebam ferebas ferebat ferebamus ferebatis ferebant") +
+    _six("future indicative active", "feram feres feret feremus feretis ferent") +
+    _six("present subjunctive active", "feram feras ferat feramus feratis ferant") +
+    _six("imperfect subjunctive active", "ferrem ferres ferret ferremus ferretis ferrent") +
+    _imp_act("fer", "ferte", "ferto", "fertote", "ferunto") + [("ferre", "present infinitive active")] +
+    [("fer" + e, c) for e, cs in _ptc_cells("e").items() for c in cs] +
+    _six("present indicative passive", "feror ferris fertur ferimur ferimini feruntur") +
+    _six("imperfect indicative passive", "ferebar ferebaris ferebatur ferebamur ferebamini ferebantur") +
+    _six("future indicative passive", "ferar fereris feretur feremur feremini ferentur") +
+    _six("present subjunctive passive", "ferar feraris feratur feramur feramini ferantur") +
+    _six("imperfect subjunctive passive", "ferrer ferreris ferretur ferremur ferremini ferrentur") +
+    [("ferri", "present infinitive passive")] +
+    [("tul" + e, c) for e, c in _perf_pairs()] +
+    [("lat" + e, "perfect passive participle " + c) for e, cs in _A12_CELLS.items() for c in cs] +
+    [("latur" + e, "future active participle " + c) for e, cs in _A12_CELLS.items() for c in cs] +
+    [("latum", "supine in -um (accusative)"), ("latu", "supine in -u (ablative)")])
+_VOLO_CORE = _cells(
+    _six("present indicative", "uolo uis uult uolumus uultis uolunt") +
+    [("uolt", "present indicative 3rd singular (old form)")] +
+    _six("imperfect indicative", "uolebam uolebas uolebat uolebamus uolebatis uolebant") +
+    _six("future indicative", "uolam uoles uolet uolemus uoletis uolent") +
+    _six("present subjunctive", "uelim uelis uelit uelimus uelitis uelint") +
+    _six("imperfect subjunctive", "uellem uelles uellet uellemus uelletis uellent") +
+    [("uelle", "present infinitive")] +
+    [("uol" + e, c) for e, cs in _ptc_cells("e").items() if "participle" in cs[0] for c in cs] +
+    [("uolu" + e, c) for e, c in _perf_pairs("")])
+_NOLO_CORE = _cells(
+    [("nolo", "present indicative 1st singular"), ("nolumus", "present indicative 1st plural"),
+     ("nolunt", "present indicative 3rd plural")] +
+    _six("imperfect indicative", "nolebam nolebas nolebat nolebamus nolebatis nolebant") +
+    _six("future indicative", "nolam noles nolet nolemus noletis nolent") +
+    _six("present subjunctive", "nolim nolis nolit nolimus nolitis nolint") +
+    _six("imperfect subjunctive", "nollem nolles nollet nollemus nolletis nollent") +
+    [("noli", "present imperative 2nd singular"), ("nolite", "present imperative 2nd plural"),
+     ("nolito", "future imperative 2nd/3rd singular"), ("nolitote", "future imperative 2nd plural"),
+     ("nolle", "present infinitive")] +
+    [("nol" + e, c) for e, cs in _ptc_cells("e").items() if "participle" in cs[0] for c in cs] +
+    [("nolu" + e, c) for e, c in _perf_pairs("")])
+_MALO_CORE = _cells(
+    _six("present indicative", "malo mauis mauult malumus mauultis malunt") +
+    [("malebam", "imperfect indicative 1st singular"), ("malebat", "imperfect indicative 3rd singular"),
+     ("malam", "future indicative 1st singular"), ("males", "future indicative 2nd singular"),
+     ("malet", "future indicative 3rd singular")] +
+    _six("present subjunctive", "malim malis malit malimus malitis malint") +
+    [("mallem", "imperfect subjunctive 1st singular"), ("malles", "imperfect subjunctive 2nd singular"),
+     ("mallet", "imperfect subjunctive 3rd singular"), ("mallent", "imperfect subjunctive 3rd plural"),
+     ("malle", "present infinitive")] +
+    [("malu" + e, c) for e, c in _perf_pairs("")])
+_FIO_CORE = _cells(
+    _six("present indicative", "fio fis fit fimus fitis fiunt") +
+    _six("imperfect indicative", "fiebam fiebas fiebat fiebamus fiebatis fiebant") +
+    _six("future indicative", "fiam fies fiet fiemus fietis fient") +
+    _six("present subjunctive", "fiam fias fiat fiamus fiatis fiant") +
+    _six("imperfect subjunctive", "fierem fieres fieret fieremus fieretis fierent") +
+    [("fieri", "present infinitive"), ("fite", "present imperative 2nd plural")])
+_MEMINI_CORE = _cells([("memin" + e, c + " (present in sense)") for e, c in _perf_pairs("")] +
+                      [("memento", "future imperative 2nd singular"), ("mementote", "future imperative 2nd plural")])
+_ODI_CORE = _cells([("od" + e, c + " (present in sense)") for e, c in _perf_pairs("")] +
+                   [("odiu" + e, c + " (Vulgate perfect)") for e, c in _perf_pairs("")] +
+                   [("odiet", "future indicative active 3rd singular (Vulgate form)"),
+                    ("odietur", "future indicative passive 3rd singular (Vulgate form)"),
+                    ("odient", "future indicative active 3rd plural (Vulgate form)")] +
+                   [("osur" + e, "future active participle " + c) for e, cs in _A12_CELLS.items() for c in cs] +
+                   [("od" + e, c) for e, cs in _ptc_cells("ie").items() if "participle" in cs[0] for c in cs])
+_AIO_CORE = _cells(
+    [("aio", "present indicative 1st singular"), ("ais", "present indicative 2nd singular"),
+     ("ait", "present indicative 3rd singular; perfect indicative 3rd singular"),
+     ("aiunt", "present indicative 3rd plural")] +
+    _six("imperfect indicative", "aiebam aiebas aiebat aiebamus aiebatis aiebant") +
+    [("aias", "present subjunctive 2nd singular"), ("aiat", "present subjunctive 3rd singular"),
+     ("aiant", "present subjunctive 3rd plural"),
+     ("aiens", "present active participle nom/voc sg (all genders); acc neut sg"),
+     ("aientes", "present active participle nom/acc/voc masc/fem pl")])
+_INQUAM_CORE = _cells(
+    _six("present indicative", "inquam inquis inquit inquimus inquitis inquiunt") +
+    [("inquit", "perfect indicative 3rd singular"), ("inquiebat", "imperfect indicative 3rd singular"),
+     ("inquies", "future indicative 2nd singular"), ("inquiet", "future indicative 3rd singular"),
+     ("inquito", "future imperative 2nd/3rd singular"),
+     ("inquiens", "present active participle nom/voc sg (all genders)")])
+_VERB_CORES: Dict[str, Tuple[Dict[str, List[str]], Tuple[str, ...]]] = {
+    **{hb: (_SUM_CORE, pre) for hb, pre in _SUM_PREFIXES.items()},
+    "possum": (_POSSUM_CORE, ("",)), "eo": (_EO_ACT_CORE, ("",)), "fero": (_FERO_CORE, ("",)),
+    "uolo": (_VOLO_CORE, ("",)), "nolo": (_NOLO_CORE, ("",)), "malo": (_MALO_CORE, ("",)),
+    "fio": (_FIO_CORE, ("",)), "queo": (_EO_ACT_CORE, ("qu",)), "nequeo": (_EO_ACT_CORE, ("nequ",)),
+    "memini": (_MEMINI_CORE, ("",)), "odi": (_ODI_CORE, ("",)), "aio": (_AIO_CORE, ("",)),
+    "inquam": (_INQUAM_CORE, ("",)),
+}
+_EO_TRANS_CORE = {f: _union(_EO_ACT_CORE.get(f, []), _EO_PASS_CORE.get(f, []))
+                  for f in list(_EO_ACT_CORE) + [f for f in _EO_PASS_CORE if f not in _EO_ACT_CORE]}
+for _hb, _pre, _trans in _EO_COMPOUNDS:      # transitive compounds also have the passive (adeo, transeo)
+    _VERB_CORES[_hb] = (_EO_TRANS_CORE if _trans else _EO_ACT_CORE, (_pre,))
+for _hb, _pres, _perfs, _sups in _FERO_COMPOUNDS:
+    _VERB_CORES[_hb] = (_FERO_CORE, tuple(dict.fromkeys(_pres + _perfs + _sups)))
+
+_PRON_CELLS: Dict[str, Dict[str, List[str]]] = {
+    "ego": _ct({"ego": "nom sg", "mei": "gen sg", "mihi": "dat sg", "mi": "dat sg", "me": "acc/abl sg"}),
+    "tu": _ct({"tu": "nom/voc sg", "tui": "gen sg", "tibi": "dat sg", "te": "acc/abl sg"}),
+    "nos": _ct({"nos": "nom/acc pl", "nostri": "gen pl (objective)", "nostrum": "gen pl (partitive)",
+                "nobis": "dat/abl pl"}),
+    "uos": _ct({"uos": "nom/voc/acc pl", "uestri": "gen pl (objective)", "uestrum": "gen pl (partitive)",
+                "uobis": "dat/abl pl"}),
+    "sui": _ct({"sui": "gen (sg or pl)", "sibi": "dat (sg or pl)", "se": "acc/abl (sg or pl)",
+                "sese": "acc/abl (sg or pl)"}),
+    "is": _ct({"is": "nom masc sg", "ea": "nom fem sg; abl fem sg; nom/acc neut pl", "id": "nom/acc neut sg",
+               "eius": "gen sg", "ei": "dat sg; nom masc pl", "eum": "acc masc sg", "eam": "acc fem sg",
+               "eo": "abl masc/neut sg", "ii": "nom masc pl", "eae": "nom fem pl", "eorum": "gen masc/neut pl",
+               "earum": "gen fem pl", "eis": "dat/abl pl", "iis": "dat/abl pl", "eos": "acc masc pl",
+               "eas": "acc fem pl"}),
+    "hic": _ct({"hic": "nom masc sg", "haec": "nom fem sg; nom fem pl; nom/acc neut pl",
+                "hoc": "nom/acc neut sg; abl masc/neut sg", "huius": "gen sg", "huic": "dat sg",
+                "hunc": "acc masc sg", "hanc": "acc fem sg", "hac": "abl fem sg", "hi": "nom masc pl",
+                "hae": "nom fem pl", "horum": "gen masc/neut pl", "harum": "gen fem pl", "his": "dat/abl pl",
+                "hos": "acc masc pl", "has": "acc fem pl"}),
+    "idem": _ct({"idem": "nom masc sg; nom/acc neut sg", "eadem": "nom fem sg; abl fem sg; nom/acc neut pl",
+                 "eiusdem": "gen sg", "eidem": "dat sg; nom masc pl", "eundem": "acc masc sg",
+                 "eumdem": "acc masc sg", "eandem": "acc fem sg", "eamdem": "acc fem sg",
+                 "eodem": "abl masc/neut sg", "iidem": "nom masc pl", "eaedem": "nom fem pl",
+                 "eorundem": "gen masc/neut pl", "eorumdem": "gen masc/neut pl", "earundem": "gen fem pl",
+                 "earumdem": "gen fem pl", "eisdem": "dat/abl pl", "iisdem": "dat/abl pl", "eosdem": "acc masc pl",
+                 "easdem": "acc fem pl"}),
+    "qui": _ct({"qui": "nom masc sg; nom masc pl", "quae": "nom fem sg; nom fem pl; nom/acc neut pl",
+                "quod": "nom/acc neut sg", "cuius": "gen sg", "cui": "dat sg", "quem": "acc masc sg",
+                "quam": "acc fem sg", "quo": "abl masc/neut sg", "qua": "abl fem sg", "quorum": "gen masc/neut pl",
+                "quarum": "gen fem pl", "quibus": "dat/abl pl", "quos": "acc masc pl", "quas": "acc fem pl"}),
+    "quis": _ct({"quis": "nom masc/fem sg", "quid": "nom/acc neut sg", "cuius": "gen sg", "cui": "dat sg",
+                 "quem": "acc masc/fem sg", "quo": "abl masc/neut sg", "quibus": "dat/abl pl"}),
+    "nemo": _ct({"nemo": "nom sg", "neminis": "gen sg", "nemini": "dat sg", "neminem": "acc sg",
+                 "nemine": "abl sg"}),
+    "nihil": _ct({"nihil": "nom/acc sg", "nil": "nom/acc sg", "nihilum": "nom/acc sg", "nihili": "gen sg",
+                  "nihilo": "abl sg; dat sg"}),
+    "duo": _ct({"duo": "nom/acc masc/neut", "duae": "nom fem", "duorum": "gen masc/neut", "duarum": "gen fem",
+                "duobus": "dat/abl masc/neut", "duabus": "dat/abl fem", "duos": "acc masc", "duas": "acc fem"}),
+    "ambo": _ct({"ambo": "nom/acc masc/neut", "ambae": "nom fem", "amborum": "gen masc/neut", "ambarum": "gen fem",
+                 "ambobus": "dat/abl masc/neut", "ambabus": "dat/abl fem", "ambos": "acc masc", "ambas": "acc fem"}),
+    "tres": _ct({"tres": "nom/acc masc/fem", "tria": "nom/acc neut", "trium": "gen", "tribus": "dat/abl"}),
+    "mille": _ct({"mille": "not declined in the singular", "milia": "nom/acc pl", "millia": "nom/acc pl",
+                  "milium": "gen pl", "millium": "gen pl", "milibus": "dat/abl pl", "millibus": "dat/abl pl"}),
+    "domus": _ct({"domus": "nom/voc sg; gen sg; nom/voc/acc pl", "domui": "dat sg", "domum": "acc sg",
+                  "domo": "abl sg", "domi": "loc sg (at home); gen sg", "domorum": "gen pl", "domuum": "gen pl",
+                  "domibus": "dat/abl pl", "domos": "acc pl"}),
+    "unusquisque": _ct({"unusquisque": "nom masc sg", "unaquaeque": "nom fem sg", "unumquodque": "nom/acc neut sg",
+                        "unumquidque": "nom/acc neut sg", "uniuscuiusque": "gen sg", "unicuique": "dat sg",
+                        "unumquemque": "acc masc sg", "unamquamque": "acc fem sg", "unoquoque": "abl masc/neut sg",
+                        "unaquaque": "abl fem sg"}),
+    "quisquis": _ct({"quisquis": "nom masc sg", "quidquid": "nom/acc neut sg", "quicquid": "nom/acc neut sg",
+                     "quoquo": "abl masc/neut sg", "cuicui": "dat sg"}),
+    "meus": _ct({"mi": "voc masc sg"}),
+}
+# pronominal declension (gen. -ius, dat. -i): lemma -> stem; the nominative masc. sing. is the headword
+_PRONOMINAL = {"ille": "ill", "iste": "ist", "ipse": "ips", "alius": "ali", "alter": "alter", "alteruter": "alterutr",
+               "uter": "utr", "neuter": "neutr", "nullus": "null", "ullus": "ull", "solus": "sol", "totus": "tot",
+               "unus": "un", "uterque": "utr"}
+_PRONOMINAL_ENDS = _ct({"a": "nom fem sg; abl fem sg; nom/acc neut pl", "ud": "nom/acc neut sg",
+                        "ius": "gen sg", "i": "dat sg; nom masc pl", "am": "acc fem sg", "o": "abl masc/neut sg",
+                        "ae": "nom fem pl", "orum": "gen masc/neut pl", "arum": "gen fem pl", "is": "dat/abl pl",
+                        "os": "acc masc pl", "as": "acc fem pl"})
+# indefinite and relative compounds of qui / quis: lemma -> (prefix, suffixes)
+_QUI_COMPOUNDS = {"aliquis": ("ali", ("",)), "quidam": ("", ("dam",)), "quisque": ("", ("que",)),
+                  "quisquam": ("", ("quam",)), "quispiam": ("", ("piam",)), "quilibet": ("", ("libet",)),
+                  "quiuis": ("", ("uis", "vis")), "quicumque": ("", ("cumque", "cunque"))}
+_QUI_ANY = _ct({"quis": "nom masc/fem sg", "qui": "nom masc sg; nom masc pl",
+                "quae": "nom fem sg; nom fem pl; nom/acc neut pl", "quod": "nom/acc neut sg (adjectival)",
+                "quid": "nom/acc neut sg (substantival)", "cuius": "gen sg", "cui": "dat sg", "quem": "acc masc sg",
+                "quam": "acc fem sg", "quo": "abl masc/neut sg", "qua": "abl fem sg", "quorum": "gen masc/neut pl",
+                "quarum": "gen fem pl", "quibus": "dat/abl pl", "quos": "acc masc pl", "quas": "acc fem pl"})
+# irregular forms that L&S states outside the regular paradigm (_EXTRA_FORMS, _NAME_FORMS): lemma -> form -> cells
+_EXTRA_CELLS: Dict[str, Dict[str, List[str]]] = {
+    "locus": _ct({"loca": "nom/acc/voc pl (neuter plural form)"}),
+    "deus": _ct({"dii": "nom/voc pl", "diis": "dat/abl pl"}),
+    "requies": _ct({"requiem": "acc sg (5th declension form)", "requie": "abl sg (5th declension form)",
+                    "requiei": "gen/dat sg (5th declension form)"}),
+    **{_b(h): _ct({_b(f): "gen pl (form in -um)"}) for h, f in (("panis", "panum"), ("canis", "canum"),
+                                                                ("volucris", "volucrum"),
+                                                                ("sedes", "sedum"), ("vates", "vatum"),
+                                                                ("apis", "apum"), ("mensis", "mensum"),
+                                                                ("senex", "senum"), ("innocens", "innocentum"),
+                                                                ("parens", "parentum"), ("sapiens", "sapientum"))},
+    "iuuenis": {**_ct({"iuuenum": "gen pl (form in -um)"}),
+                **{"iun" + e: ["comparative " + c for c in cs]
+                   for e, cs in _PARADIGM_CELLS["CMP"].items()}},
+    "os": _ct({"ossium": "gen pl"}),
+    "fimbriae": _ct({"fimbria": "nom/voc/abl sg (Vulgate singular)", "fimbriae": "gen/dat sg; nom/voc pl",
+                     "fimbriam": "acc sg (Vulgate singular)"}),
+    "angustiae": _ct({"angustia": "nom/voc/abl sg (Vulgate singular)", "angustiae": "gen/dat sg; nom/voc pl",
+                      "angustiam": "acc sg (Vulgate singular)"}),
+    "topazos": _ct({"topazius": "nom sg (2nd decl. variant)", "topazii": "gen sg; nom pl",
+                    "topazio": "dat/abl sg", "topazium": "acc sg"}),
+    "cinifes": _ct({"sciniphes": "nom/voc/acc pl (Vulgate spelling)"}),
+    "aether": _ct({"aethera": "acc sg (Greek form)"}),
+    "uendo": _ct({"uenundatus": "perf pass part nom masc sg (uncontracted venundo)",
+                  "uenundata": "perf pass part nom/abl fem sg; nom/acc neut pl",
+                  "uenundatum": "perf pass part acc masc sg; nom/acc neut sg",
+                  "uenundati": "perf pass part gen masc/neut sg; nom masc pl",
+                  "uenundatae": "perf pass part gen/dat fem sg; nom fem pl",
+                  "uenundatos": "perf pass part acc masc pl", "uenundatas": "perf pass part acc fem pl",
+                  "uenundatis": "perf pass part dat/abl pl", "uenundato": "perf pass part dat/abl masc/neut sg",
+                  "uenundari": "pres inf pass", "uenundabitur": "fut ind pass 3 sg",
+                  "uenundabuntur": "fut ind pass 3 pl", "uenundedit": "perf ind act 3 sg",
+                  "uenundederunt": "perf ind act 3 pl"}),
+    "sycaminus": _ct({"sycomorus": "nom sg (Vulgate spelling)", "sycomori": "gen sg; nom pl",
+                      "sycomoro": "dat/abl sg", "sycomorum": "acc sg", "sycomoros": "acc pl",
+                      "sycomoris": "dat/abl pl"}),
+    "murra": _ct({"myrrha": "nom/voc/abl sg (Vulgate spelling)", "myrrhae": "gen/dat sg; nom pl",
+                  "myrrham": "acc sg", "myrrhis": "dat/abl pl"}),
+    "paterfamilias": _ct({"paterfamilias": "nom/voc sg", "patrisfamilias": "gen sg", "patrifamilias": "dat sg",
+                          "patremfamilias": "acc sg", "patrefamilias": "abl sg", "patresfamilias": "nom/acc pl"}),
+    "ecstasis": _ct({"extasis": "nom/gen sg (Vulgate spelling)", "extasi": "dat/abl sg", "extasim": "acc sg",
+                     "extasin": "acc sg (Greek form)", "extaseos": "gen sg (Greek form)"}),
+    "commixtio": _ct({"commistio": "nom/voc sg (Vulgate spelling)", "commistionis": "gen sg",
+                      "commistioni": "dat sg", "commistionem": "acc sg", "commistione": "abl sg"}),
+    "fornicarius": _ct({"fornicaria": "nom/voc/abl fem sg", "fornicariae": "gen/dat fem sg; nom fem pl",
+                        "fornicariam": "acc fem sg", "fornicariarum": "gen fem pl",
+                        "fornicariis": "dat/abl fem pl", "fornicarias": "acc fem pl"}),
+    **{_b(k): {st + e + "decim" + e: list(_A12_CELLS[e]) for e in _ORD_ENDS} for k, st in _DOUBLE_ORDINALS.items()},
+    "uicis": _ct({"uicem": "acc sg", "uice": "abl sg", "uices": "nom/acc pl", "uicibus": "dat/abl pl"}),
+    "botrys": _ct({"botrus": "nom sg (Latin 2nd declension form)", "botri": "gen sg; nom pl", "botro": "dat/abl sg",
+                   "botrum": "acc sg", "botros": "acc pl", "botris": "dat/abl pl", "botrorum": "gen pl"}),
+    "rursus": _ct({"rursum": "adverb (other spelling), not inflected"}),
+    "quattuordecim": _ct({"quatuordecim": "indeclinable numeral (other spelling)"}),
+    "necesse": _ct({"necesse": "indeclinable"}), "deinceps": _ct({"deinceps": "adverb, not inflected"}),
+    "sponte": _ct({"sponte": "abl sg (used adverbially: of one's own accord)"}),
+    "aloe": _ct({"aloes": "gen sg (Greek form)", "aloen": "acc sg (Greek form)"}),
+    "abraham": _ct({"abrahae": "gen/dat sg"}),
+    "cherub": _ct({"cherubim": "pl (Hebrew plural form)", "cherubin": "pl (Hebrew plural form)"}),
+    "baal": _ct({"baalim": "pl (Hebrew plural form)"}),
+    "bos": _ct({"boum": "gen pl", "bobus": "dat/abl pl", "bubus": "dat/abl pl"}),
+    "uis": _ct({"uim": "acc sg", "ui": "abl sg", "uires": "nom/voc/acc pl", "uirium": "gen pl",
+                "uiribus": "dat/abl pl"}),
+    "iusiurandum": _ct({"iusiurandum": "nom/acc sg", "iurisiurandi": "gen sg", "iusiurandi": "gen sg",
+                        "iuriiurando": "dat sg", "iureiurando": "abl sg"}),
+    "plus": _ct({"plura": "nom/acc neut pl", "plurium": "gen pl", "pluribus": "dat/abl pl"}),
+    "baculum": _ct({"baculus": "nom sg (masc. variant)", "baculos": "acc pl (masc. variant)"}),
+    "gelum": _ct({"gelu": "nom/acc/abl sg (4th decl. neut.)"}),
+    "satrapes": _ct({"satrapa": "nom/abl sg (1st decl. variant)", "satrapae": "gen/dat sg; nom pl",
+                     "satrapam": "acc sg", "satrapas": "acc pl", "satraparum": "gen pl", "satrapis": "dat/abl pl"}),
+    "ruminor": _ct({"rumino": "pres ind act 1 sg (active variant)", "ruminat": "pres ind act 3 sg (active variant)",
+                    "ruminant": "pres ind act 3 pl (active variant)", "ruminans": "pres act part nom/acc sg",
+                    "ruminantis": "pres act part gen sg", "ruminantia": "pres act part nom/acc neut pl"}),
+    "diligenter": _ct({"diligentius": "adverb comparative", "diligentissime": "adverb superlative"}),
+    "prudens": _ct({"prudenter": "adverb"}),
+    "dexter": _ct({"dexterum": "acc masc sg; nom/acc neut sg"}),
+    "sartatecta": _ct({"sartatecta": "nom/acc neut pl", "sartatectis": "dat/abl neut pl",
+                       "sartatectorum": "gen neut pl"}),
+    "brabeum": _ct({"brauium": "nom/acc sg (Vulgate spelling)", "brauii": "gen sg", "brauio": "dat/abl sg"}),
+    "quinquiens": _ct({"quinquies": "numeral adverb (Vulgate spelling), not inflected"}),
+    "quotienscumque": _ct({"quotiescumque": "adverb (Vulgate spelling), not inflected"}),
+    "orichalcum": _ct({"auricalco": "dat/abl sg (Vulgate spelling)", "auricalcum": "nom/acc sg (Vulgate spelling)",
+                       "aurichalco": "dat/abl sg (Vulgate spelling)", "aurichalcum": "nom/acc sg (Vulgate spelling)"}),
+    "lambo": _ct({"lambuerunt": "perfect indicative active 3rd plural (Vulgate form)",
+                  "lambuit": "perfect indicative active 3rd singular (Vulgate form)"}),
+    "cornupeta": _ct({"cornupeta": "nom/voc/abl sg", "cornupetae": "gen/dat sg; nom/voc pl",
+                      "cornupetam": "acc sg", "cornupetas": "acc pl"}),
+    "laxo": _ct({"laxate": "present imperative active 2nd plural"}),
+}
+_SUPERLATIVE_STEMS = ("optim", "pessim", "maxim", "minim", "plurim")
+
+
+def _comparison_cells(form: str) -> List[str]:
+    """Irregular comparison (melior, peius, optimus, minoris; deterior): comparative or superlative cells."""
+    for st in _SUPERLATIVE_STEMS:
+        if form.startswith(st) and form[len(st):] in _A12_CELLS:
+            return ["superlative " + c for c in _A12_CELLS[form[len(st):]]]
+    ends = sorted([(e, cs) for e, cs in _PARADIGM_CELLS["CMP"].items()] +
+                  [(e[1:], cs) for e, cs in _PARADIGM_CELLS["CMP"].items()], key=lambda x: -len(x[0]))
+    for e, cs in ends:
+        if form.endswith(e) and len(form) > len(e):
+            return ["comparative " + c for c in cs]
+    return []
+
+
+def _closed_cells(hb: str, form: str) -> List[str]:
+    """Cells of a hand-listed form ``form`` (bare spelling) of the closed lemma ``hb``; [] when not derivable."""
+    if hb in _VERB_CORES:
+        core, prefixes = _VERB_CORES[hb]
+        return _union(*[core[form[len(p):]] for p in prefixes if form.startswith(p) and form[len(p):] in core])
+    if hb in _PRON_CELLS and form in _PRON_CELLS[hb]:
+        return list(_PRON_CELLS[hb][form])
+    if hb in _PRONOMINAL:
+        base = form[:-3] if hb == "uterque" and form.endswith("que") else form
+        head = "uter" if hb == "uterque" else hb
+        if base == head:
+            return [_xc("nom masc sg")]
+        if hb == "alius" and base == "alterius":
+            return [_xc("gen sg")]
+        st = _PRONOMINAL[hb]
+        if base.startswith(st) and base[len(st):] in _PRONOMINAL_ENDS:
+            end = base[len(st):]
+            return list(_PRONOMINAL_ENDS[end])
+        if base == st + "um":               # ipsum, alterum, totum ...; illum, istum, alium have a neuter in -ud
+            return [_xc("acc masc sg")] + ([] if hb in ("ille", "iste", "alius") else [_xc("nom/acc neut sg")])
+        return []
+    if hb in _QUI_COMPOUNDS:
+        pre, sufs = _QUI_COMPOUNDS[hb]
+        if hb == "aliquis" and form == "aliqua":
+            return [_xc("nom fem sg"), _xc("abl fem sg"), _xc("nom/acc neut pl")]
+        if not form.startswith(pre):
+            return []
+        core = form[len(pre):]
+        for suf in sufs:
+            if suf and core.endswith(suf):
+                core = core[: -len(suf)]
+                break
+        if core.endswith("n") and hb == "quidam":
+            core = core[:-1] + "m"          # quendam, quorundam
+        if core in ("quic", "quip"):
+            core = "quid"                   # quicque, quicquam, quippiam
+        return list(_QUI_ANY.get(core, []))
+    if hb in _IRREG_COMPARISON or hb == "deterior":
+        return _comparison_cells(form)
+    if hb in _EXTRA_CELLS and form in _EXTRA_CELLS[hb]:
+        return list(_EXTRA_CELLS[hb][form])
+    return []
+
+
+def _function_heads() -> Set[str]:
+    return {_FUNCTION_HEAD.get(h, h) for h in _FUNCTION_WORDS} | {"cum"}
+
+
+_FUNCTION_HB: Set[str] = _function_heads()
+
+
+def _lemma_codes(idx: _Index) -> Dict[int, Set[str]]:
+    """lemma id (after spelling-doublet merging) -> its paradigm codes (built once per index)."""
+    codes = getattr(idx, "_morph_codes", None)
+    if codes is None:
+        codes = defaultdict(set)
+        for _st, lst in idx.stems.items():
+            for k, pc in lst:
+                codes[idx.canon.get(k, k)].add(pc)
+        idx._morph_codes = codes
+    return codes
+
+
+def _head_class(idx: _Index, i: int) -> str:
+    """Class of a lemma that has no paradigm of its own (or is uninflected): its part of speech."""
+    lem = idx.lemmas[i]
+    if lem.pos in _HEAD_POS:
+        return lem.pos
+    return "PROPN" if lem.proper else "X"
+
+
+# nominative (dictionary-form) endings of the classes whose headword is built from stem + ending
+_NOM_END = {"N1": ("a",), "N1GA": ("as",), "N1GE": ("es", "e"), "N1PL": ("ae",), "N2": ("us",), "N2IUS": ("us",),
+            "N2N": ("um",), "N2PLM": ("i",), "N2PLN": ("a",), "N3I": ("es",), "N3IM": ("is",), "N4": ("us",),
+            "N4N": ("u",), "N5": ("es",), "A12": ("us",), "A12PL": ("i",), "A3": ("is",), "CMP": ("ior",),
+            "V1A": ("o",), "V2A": ("eo",), "V3A": ("o",), "V3IA": ("io",), "V4A": ("io",), "V1P": ("or",),
+            "V2P": ("eor",), "V3P": ("or",), "V3IP": ("ior",), "V4P": ("ior",), "VIMP2": ("et",)}
+# classes whose nominative is listed as an exact form (rex, corpus, puer, felix, acer); Greek -os / -on below
+_EXACT_HEAD = ("N2R", "N3", "N3I", "N3IM", "N3N", "N3NI", "A12R", "A3", "A31I", "A31C")
+
+
+def _head_code(idx: _Index, i: int, pc: str, f: str) -> str:
+    """Code of an exact ('x') or cross-reference spelling ('alias') analysis whose listed form is ``f``."""
+    lem = idx.lemmas[i]
+    if lem.pos in ("ADV", "PREP", "CONJ", "PART", "INTERJ"):
+        return f"L:{lem.pos}|head"          # uninflected, whatever stems an L&S cross-reference may have given
+    have = _lemma_codes(idx).get(i, ())
+    verbal = lem.pos == "V" or any(c.startswith("V") for c in have)
+    if pc == "x" and verbal and f.endswith(("dic", "duc", "fac")):
+        return "L:V3IA|short" if f.endswith("fac") else "L:V3A|short"
+    if not have:
+        if pc == "alias" and f != lem.hb and f[-2:] != lem.hb[-2:] and not lem.proper:
+            return "L:X|head"               # an inflected form L&S lists as a cross-reference ('noctu, v. nox')
+        return f"L:{_head_class(idx, i)}|head"
+    order =[c for c in (_VERB_PREF + _NOMINAL_PREF if lem.pos == "V" else _NOMINAL_PREF + _VERB_PREF) if c in have]
+    for c in order:                         # the dictionary form built from stem + ending: its regular code
+        for e in _NOM_END.get(c, ()):
+            if f.endswith(e) and len(f) > len(e):
+                return f"L:{c}|{e}"
+    # a nominative listed as such; a cross-reference spelling only when it ends like the headword ('vasa' under
+    # vas is a plural, not the headword form)
+    if pc == "x" or f == lem.hb or f[-2:] == lem.hb[-2:]:
+        for c in order:
+            if c in _EXACT_HEAD or (c == "N2" and f.endswith("os")) or (c == "N2N" and f.endswith("on")):
+                # a name's listed nominative claims no case: the Vulgate leaves Hebrew names undeclined where
+                # L&S declines them ('filii Israel', Israel, elis)
+                return "L:PROPN|head" if lem.proper else f"L:{c}|head"
+    if pc == "alias":                       # another spelling of an inflected form ('diversorium' of deversorius)
+        best: Optional[Tuple[str, str]] = None
+        for c in order:
+            for e in ENDINGS.get(c, ()):
+                if e and f.endswith(e) and len(f) > len(e) and (best is None or len(e) > len(best[1])):
+                    best = (c, e)
+        if best:
+            return f"L:{best[0]}|{best[1]}"
+    return "L:PROPN|head" if lem.proper else "L:X|head"
+
+
+def _form_candidates(b: str, prefixes: Tuple[str, ...]) -> List[str]:
+    """The bare token and the form left after the clitics the tagger split off (eumque, mecum, semetipsum)."""
+    out = [b]
+    for p in prefixes:
+        if p.startswith("E:"):
+            enc = {"ve": "ue"}.get(p[2:], p[2:])
+            if b.endswith(enc) and len(b) > len(enc):
+                out.append(b[: -len(enc)])
+        elif p.startswith("P:"):
+            if b.startswith(p[2:]) and len(b) > len(p) - 2:
+                out.append(b[len(p) - 2:])
+    return out
+
+
+def _variant_spellings(b: str) -> List[str]:
+    out = [z + b[len(a):] for a, z in _PREFIX_VARIANTS if b.startswith(a)]
+    for a, z in _VARIANT_RULES:
+        k = b.find(a)
+        while k >= 0:
+            out.append(b[:k] + z + b[k + len(a):])
+            k = b.find(a, k + 1)
+    return out
+
+
+def _listed_form(idx: _Index, i: int, forms: List[str], tags: Tuple[str, ...]) -> Optional[str]:
+    """The listed spelling (exact form with one of ``tags``) of lemma ``i`` that the token was analysed as."""
+    for pool in (forms, [v for f in forms for v in _variant_spellings(f)]):
+        for f in pool:
+            for k, t in idx.exact.get(f, ()):
+                if t in tags and idx.canon.get(k, k) == i:
+                    return f
+    return None
+
+
+def _is_name_of(idx: _Index, n: str, i: int) -> bool:
+    if n == idx.lemmas[i].hb or any(idx.canon.get(k, k) == i for k in idx.headwords.get(n, ())):
+        return True
+    return any(idx.canon.get(k, k) == i and pc in ("x", "alias", "tipnr") for k, pc, _e in idx.analyse(n))
+
+
+def _name_codes(idx: _Index, i: int, b: str) -> List[str]:
+    if b == idx.lemmas[i].hb:
+        return ["L:PROPN|head"]
+    if b.endswith("ensium") and _is_name_of(idx, b[:-3] + "is", i):
+        return ["L:NAME|ium"]
+    ends = []
+    for end, reps in _OBLIQUE:
+        if b.endswith(end) and len(b) > len(end) + 1:
+            base = b[: -len(end)]
+            if any(base + r != b and _is_name_of(idx, base + r, i) for r in reps) and end not in ends:
+                ends.append(end)
+    return ["L:NAME|" + e for e in ends] or ["L:NAME|x"]
+
+
+def _morph_for(idx: _Index, i: int, anas: List[Tuple[str, str]], b: str, prefixes: Tuple[str, ...]) -> Optional[str]:
+    """TokenTag.morph of a token whose chosen lemma is ``i`` and whose analyses of that lemma are ``anas``."""
+    codes: List[str] = []
+    forms: Optional[List[str]] = None
+    for pc, end in anas:
+        if pc in ENDINGS:
+            got = [f"L:{pc}|{end or '0'}"]
+        elif pc in ("x", "alias"):
+            forms = forms or _form_candidates(b, prefixes)
+            got = [_head_code(idx, i, pc, _listed_form(idx, i, forms, (pc,)) or b)]
+        elif pc in ("closed", "extra"):
+            if idx.lemmas[i].hb in _FUNCTION_HB:
+                got = [f"L:{_head_class(idx, i)}|head"]
+            else:
+                forms = forms or _form_candidates(b, prefixes)
+                got = [f"L:closed|{_listed_form(idx, i, forms, ('closed', 'extra')) or b}"]
+        elif pc == "tipnr":
+            got = ["L:PROPN|head"]
+        elif pc == "textname":
+            got = _name_codes(idx, i, b)
+        else:
+            got = []
+        for c in got:
+            if c not in codes:
+                codes.append(c)
+    if any(c.startswith("L:closed|") for c in codes):
+        # the hand table gives the cell; an L&S cross-reference entry of the same form ('te, v. tu') adds nothing
+        codes = [c for c in codes if not c.endswith("|head")]
+    return ",".join(sorted(codes)) if codes else None
+
+
+def _closed_legend(idx: _Index) -> Dict[str, List[Tuple[str, str, List[str]]]]:
+    """form -> [(lemma key, lemma, cells)] for every hand-listed form in the index (function words excepted)."""
+    out: Dict[str, List[Tuple[str, str, List[str]]]] = {}
+    for f, lst in idx.exact.items():
+        for k, t in lst:
+            if t not in ("closed", "extra"):
+                continue
+            i = idx.canon.get(k, k)
+            lem = idx.lemmas[i]
+            if lem.hb in _FUNCTION_HB or lem.pos in ("ALIAS", "X"):
+                continue
+            cells = _closed_cells(lem.hb, f) or _closed_cells(idx.lemmas[k].hb, f)
+            row = (lem.key, lem.lemma, cells)
+            if row not in out.setdefault(f, []):
+                out[f].append(row)
+    return out
+
+
+def morph_legend(include_closed: bool = True) -> Dict[str, str]:
+    """English description of every Latin parsing code the tagger can emit (``TokenTag.morph`` parts).
+
+    Keys: 'L:<class>' (the class), 'L:<class>|<ending>' (every ending of the class, with all the cells it can
+    be), 'L:<class>|head', 'L:V3A|short', 'L:NAME|<ending>' and, when ``include_closed`` (needs the Lewis & Short
+    index), 'L:closed|<form>' for every hand-listed form, listing each lemma's cells for it."""
+    leg: Dict[str, str] = {}
+    for cls, desc in _CLASS_DESC.items():
+        leg[_MORPH_PREFIX + cls] = desc
+    for pc, ends in ENDINGS.items():
+        desc = _CLASS_DESC[pc]
+        cells = _PARADIGM_CELLS.get(pc, {})
+        for e in sorted(ends, key=lambda x: (len(x), x)):
+            key = e or "0"
+            cs = cells.get(key)
+            what = f"ending -{e}" if e else "no ending"
+            leg[f"L:{pc}|{key}"] = f"{desc}, {what}: {'; '.join(cs)}" if cs else f"{desc}, {what} (cells not derived)"
+    for cls, cell in _HEAD_CELLS.items():
+        what = "" if cls == "X" else "headword form: "
+        leg[f"L:{cls}|head"] = f"{_CLASS_DESC[cls]}, {what}{_xc(cell)}"
+    for cls, cell in _SHORT_IMP.items():
+        leg[f"L:{cls}|short"] = f"{_CLASS_DESC[cls]}: {cell}"
+    for e, cs in _NAME_CELLS.items():
+        what = f"ending -{e}" if e != "x" else "case not derived"
+        leg[f"L:NAME|{e}"] = f"{_CLASS_DESC['NAME']}, {what}: {'; '.join(cs)}"
+    if include_closed:
+        try:
+            idx = _get_index()
+        except FileNotFoundError:
+            idx = None
+        if idx is not None:
+            for f, rows in sorted(_closed_legend(idx).items()):
+                parts = [f"{lemma}: {'; '.join(cells) if cells else 'listed form (cell not given)'}"
+                         for _k, lemma, cells in rows]
+                leg[f"L:closed|{f}"] = f"hand-listed form '{f}' - " + " | ".join(parts)
+    return leg
+
+
+def describe_morph(morph: Optional[str], lemma_key: Optional[str] = None) -> str:
+    """Readable description of a TokenTag.morph string (codes joined with ','); for hand-listed forms only the
+    cells of ``lemma_key`` are given when it is passed."""
+    if not morph:
+        return ""
+    leg = morph_legend(include_closed=False)
+    out = []
+    for code in morph.split(","):
+        if code.startswith("L:closed|"):
+            f = code[len("L:closed|"):]
+            rows = _closed_legend(_get_index()).get(f, [])
+            if lemma_key:
+                rows = [r for r in rows if r[0] == lemma_key] or rows
+            cells = _union(*[r[2] for r in rows])
+            out.append(f"hand-listed form '{f}': " + ("; ".join(cells) if cells else "cell not given"))
+        else:
+            out.append(leg.get(code, f"{code} (no description)"))
+    return " | ".join(out)
+
+
 def _roots() -> Dict[int, Tuple[int, str]]:
     global _ROOTS
     if _ROOTS is None:
@@ -5993,6 +8566,21 @@ def _lemma_entry(idx: _Index, i: int, roots: Dict[int, Tuple[int, str]]) -> Lemm
                       lem.source)
 
 
+# Documented L&S sub-entry adverbs in -e (not indexed as standalone forms in idx, so standalone tagging keeps
+# its anti-vocative guard on e.g. 'recte'; emitted only by latin_parallel.py when parallel Greek/Hebrew confirms
+# an adverbial reading in the same verse).
+_PARALLEL_ADV_ENTRIES: Tuple[Tuple[str, str, str, str], ...] = (
+    ("lat:recte", "recte", "rightly, correctly, properly (L&S s.v. rectus)", "lat:rego"),
+    ("lat:occulte", "occulte", "secretly, privately, in hidden manner (L&S s.v. occulo)", "lat:occulo"),
+    ("lat:magnifice", "magnifice", "magnificently, splendidly, nobly (L&S s.v. magnificus)", "lat:magnus"),
+    ("lat:propere", "propere", "hastily, quickly, speedily (L&S s.v. properus)", "lat:propero"),
+    ("lat:insperate", "insperate", "unexpectedly, unhoped for (L&S s.v. insperatus)", "lat:spero"),
+    ("lat:absconse", "absconse", "secretly, hiddenly (L&S s.v. abscondo)", "lat:do#1"),
+    ("lat:sensate", "sensate", "intelligently, sensibly, with understanding (L&S s.v. sensatus)", "lat:sentio"),
+    ("lat:feste", "feste", "festively, joyfully (L&S s.v. festus)", "lat:festus#1"),
+)
+
+
 def load_lexicon() -> Dict[str, LemmaEntry]:
     """Every lemma the tagger can emit, keyed by lemma_key, with its Lewis & Short root family."""
     global _LEXICON
@@ -6005,6 +8593,16 @@ def load_lexicon() -> Dict[str, LemmaEntry]:
             if lem.pos in ("ALIAS",):
                 continue
             lex[lem.key] = _lemma_entry(idx, i, roots)
+        for pkey, plemma, pgloss, proot in _PARALLEL_ADV_ENTRIES:
+            if pkey not in lex:
+                re_ent = lex.get(proot)
+                if re_ent is not None:
+                    lex[pkey] = LemmaEntry(LANG, pkey, plemma, pgloss, "ADV", None,
+                                           re_ent.root_key, re_ent.root_label, re_ent.root_gloss,
+                                           LS_ROOT_SOURCE, f"{plemma} ← {re_ent.lemma} (L&S)", LS_SOURCE)
+                else:
+                    lex[pkey] = LemmaEntry(LANG, pkey, plemma, pgloss, "ADV", None,
+                                           pkey, plemma, pgloss, "self", "", LS_SOURCE)
         _LEXICON = lex
     return _LEXICON
 

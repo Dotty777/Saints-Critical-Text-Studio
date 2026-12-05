@@ -7,9 +7,9 @@
   "usfm_code": "1CH",
   "chapter": 25,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-18T03:16:55Z",
-  "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
-  "versification_anchor": "Clem-Saints",
+  "updated_at": "2026-11-24T23:24:36Z",
+  "versification": "Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py.",
+  "versification_anchor": "Clem1598-USFX",
   "orthographic_base": "Clem1598-USFX",
   "versification_notes": [],
   "admitted_witnesses": [
@@ -19,16 +19,16 @@
       "tier": 1,
       "weight": 0.88,
       "license": "Public Domain"
-    },
+    }
+  ],
+  "apparatus_witnesses": [
     {
       "siglum": "Clem-Saints",
       "title": "Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering)",
       "tier": 1,
-      "weight": 0.86,
-      "license": "Public Domain"
-    }
-  ],
-  "apparatus_witnesses": [
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
     {
       "siglum": "VulgHetzenauer (1906)",
       "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
@@ -49,6 +49,13 @@
       "tier": 3,
       "license": "Public Domain",
       "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "Stuttgart-BSV",
+      "title": "Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized)",
+      "tier": 5,
+      "license": "Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness)",
+      "role": "apparatus only (recorded, not voting)"
     }
   ],
   "verses": [
@@ -63,18 +70,51 @@
         "Clem-Saints": "Igitur David et magistratus exercitus segregaverunt in ministerium filios Asaph, et Heman, et Idithun, qui prophetarent in citharis, et psalteriis, et cymbalis secundum numerum suum, dedicato sibi officio servientes.",
         "VulgHetzenauer (1906)": "Igitur David, et magistratus exercitus segregaverunt in ministerium filios Asaph, et Heman, et Idithun: qui prophetarent in citharis, et psalteriis, et cymbalis secundum numerum suum dedicato sibi officio servientes.",
         "VulgConte (2009)": "Igitur David, et magistratus exercitus segregaverunt in ministerium filios Asaph, et Heman, et Idithun: qui prophetarent in citharis, et psalteriis, et cymbalis secundum numerum suum dedicato sibi officio servientes.",
-        "VulgSistina (1590)": "Igitur David, et magistratus exercitus segregaverunt in ministerium filios Asaph, et Heman, et Idithun: qui prophetarent in citharis, et psalteriis, et cymbalis secundum numerum suum dedicato sibi officio servientes."
+        "VulgSistina (1590)": "Igitur David, et magistratus exercitus segregaverunt in ministerium filios Asaph, et Heman, et Idithun: qui prophetarent in citharis, et psalteriis, et cymbalis secundum numerum suum dedicato sibi officio servientes.",
+        "Stuttgart-BSV": "igitur David et magistratus exercitus secreverunt in ministerium filios Asaph et Heman et Idithun qui prophetarent in citharis et psalteriis et cymbalis secundum numerum suum dedicato sibi officio servientes"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "segregaverunt",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "secreverunt",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 5,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "segregauerunt",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -90,11 +130,14 @@
         "Clem-Saints": "De filiis Asaph: Zachur, et Joseph, et Nathania, et Asarela, filii Asaph: sub manu Asaph prophetantis juxta regem.",
         "VulgHetzenauer (1906)": "De filiis Asaph: Zachur, et Ioseph, et Nathania, et Asarela, filii Asaph: sub manu Asaph prophetantis iuxta regem.",
         "VulgConte (2009)": "De filiis Asaph: Zachur, et Ioseph, et Nathania, et Asarela, filii Asaph: sub manu Asaph prophetantis iuxta regem.",
-        "VulgSistina (1590)": "De filiis Asaph: Zachur, et Ioseph, et Nathania, et Asarela, filii Asaph: sub manu Asaph prophetantes iuxta regem."
+        "VulgSistina (1590)": "De filiis Asaph: Zachur, et Ioseph, et Nathania, et Asarela, filii Asaph: sub manu Asaph prophetantes iuxta regem.",
+        "Stuttgart-BSV": "de filiis Asaph Zacchur et Ioseph et Nathania et Asarela filii Asaph sub manu Asaph prophetantis iuxta regem"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -104,8 +147,9 @@
           "slot_index": -1,
           "lemma": "prophetantis",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)"
           ],
@@ -118,7 +162,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 15,
           "word_count": 1,
           "kind": "word",
@@ -129,8 +173,20 @@
           "credited_witnesses": []
         }
       ],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Zachur, / Zacchur"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -146,18 +202,92 @@
         "Clem-Saints": "Porro Idithun: filii Idithun, Godolias, Sori, Jeseias, et Hasabias, et Mathathias, sex, sub manu patris sui Idithun, qui in cithara prophetabat super confitentes et laudantes Dominum.",
         "VulgHetzenauer (1906)": "Porro Idithun: filii Idithun, Godolias, Sori, Ieseias, et Hasabias, et Mathathias, sex, sub manu patris sui Idithun, qui in cithara prophetabat super confitentes et laudantes Dominum.",
         "VulgConte (2009)": "Porro Idithun, filii Idithun: Godolias, Sori, Ieseias, et Hasabias, et Mathathias, sex, sub manu patris sui Idithun, qui in cithara prophetabat super confitentes et laudantes Dominum.",
-        "VulgSistina (1590)": "Porro Idithun: filii Idithun, Godolias, Sori, Ieseias, et Hasabias, et Mathathias, sex, sub manu patris sui Idithun, qui in cithara prophetabat super confitentes et laudantes Dominum."
+        "VulgSistina (1590)": "Porro Idithun: filii Idithun, Godolias, Sori, Ieseias, et Hasabias, et Mathathias, sex, sub manu patris sui Idithun, qui in cithara prophetabat super confitentes et laudantes Dominum.",
+        "Stuttgart-BSV": "porro Idithun filii Idithun Godolias Sori Iesaias et Sabias et Matthathias sex sub manu patris sui Idithun qui in cithara prophetabat super confitentes et laudantes Dominum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Jeseias,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Iesaias",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 6,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ieseias",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Hasabias,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Sabias",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 8,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "hasabias",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Mathathias, / Matthathias"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -173,18 +303,93 @@
         "Clem-Saints": "Heman quoque: filii Heman, Bocciau, Mathaniau, Oziel, Subuel, et Jerimoth, Hananias, Hanani, Eliatha, Geddelthi, et Romemthiezer, et Jesbacassa, Mellothi, Othir, Mahazioth:",
         "VulgHetzenauer (1906)": "Heman quoque: filii Heman, Bocciau, Mathaniau, Oziel, Subuel, et Ierimoth, Hananias, Hanani, Eliatha, Geddelthi, et Romemthiezer, et Iesbacassa, Mellothi, Othir, Mahazioth:",
         "VulgConte (2009)": "Heman quoque, filii Heman: Bocciau, Mathaniau, Oziel, Subuel, et Ierimoth, Hananias, Hanani, Eliatha, Geddelthi, et Romemthiezer, et Iesbacassa, Mellothi, Othir, Mahazioth:",
-        "VulgSistina (1590)": "Heman quoque: filii Heman, Bocciau, Mathaniau, Oziel, Subuel, et Ierimoth, Hananias, Hanani, Eliatha, Geddelthi, et Romemthiezer, et Iesbacassa, Mellothi, Othir, Mahazioth:"
+        "VulgSistina (1590)": "Heman quoque: filii Heman, Bocciau, Mathaniau, Oziel, Subuel, et Ierimoth, Hananias, Hanani, Eliatha, Geddelthi, et Romemthiezer, et Iesbacassa, Mellothi, Othir, Mahazioth:",
+        "Stuttgart-BSV": "Heman quoque filii Heman Bocciau Matthaniau Ozihel Subuhel et Ierimoth Ananias Anani Elietha Geddelthi et Romemthiezer et Iesbacasa Mellothi Othir Mazioth"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Hananias, Hanani, Eliatha,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Ananias Anani Elietha",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 10,
+          "word_count": 3,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "hananias hanani eliatha",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Mahazioth:",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Mazioth",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 20,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "mahazioth",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Mathaniau, Oziel, Subuel, / Matthaniau Ozihel Subuhel",
+            "Jesbacassa, / Iesbacasa"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -200,11 +405,14 @@
         "Clem-Saints": "omnes isti filii Heman videntis regis in sermonibus Dei, ut exaltaret cornu: deditque Deus Heman filios quatuordecim, et filias tres.",
         "VulgHetzenauer (1906)": "omnes isti filii Heman Videntis regis in sermonibus Dei, ut exaltaret cornu: deditque Deus Heman filios quattuordecim, et filias tres.",
         "VulgConte (2009)": "Omnes isti filii Heman Videntis regis in sermonibus Dei, ut exaltaret cornu: deditque Deus Heman filios quattuordecim, et filias tres.",
-        "VulgSistina (1590)": "omnes isti filii Heman Videntes regis in sermonibus Dei, ut exaltaret cornu: deditque Deus Heman filios quattuordecim, et filias tres."
+        "VulgSistina (1590)": "omnes isti filii Heman Videntes regis in sermonibus Dei, ut exaltaret cornu: deditque Deus Heman filios quattuordecim, et filias tres.",
+        "Stuttgart-BSV": "omnes isti filii Heman videntis regis in sermonibus Dei ut exaltaret cornu deditque Deus Heman filios quattuordecim et filias tres"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -214,8 +422,9 @@
           "slot_index": -1,
           "lemma": "videntis",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)"
           ],
@@ -228,7 +437,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 4,
           "word_count": 1,
           "kind": "word",
@@ -244,11 +453,13 @@
           "slot_index": -1,
           "kept_form": "(adopted text)",
           "disregarded_forms": [
+            "quatuordecim, / quattuordecim",
             "quatuordecim, / quattuordecim,",
             "quatuordecim, / quattuordecim,",
             "quatuordecim, / quattuordecim,"
           ],
           "witnesses": [
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)",
             "VulgSistina (1590)"
@@ -256,7 +467,7 @@
           "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -272,18 +483,21 @@
         "Clem-Saints": "Universi sub manu patris sui ad cantandum in templo Domini distributi erant, in cymbalis, et psalteriis, et citharis, in ministeria domus Domini juxta regem: Asaph videlicet, et Idithun, et Heman.",
         "VulgHetzenauer (1906)": "Universi sub manu patris sui ad cantandum in templo Domini distributi erant, in cymbalis, et psalteriis, et citharis, in ministeria domus Domini iuxta regem: Asaph videlicet, et Idithun, et Heman.",
         "VulgConte (2009)": "Universi sub manu patris sui ad cantandum in templo Domini distributi erant, in cymbalis, et psalteriis, et citharis, in ministeria domus Domini iuxta regem: Asaph videlicet, et Idithun, et Heman.",
-        "VulgSistina (1590)": "Universi sub manu patris sui ad cantandum in templo Domini distributi erant, in cymbalis, et psalteriis, et citharis, in ministeria domus Domini iuxta regem: Asaph videlicet, et Idithun, et Heman."
+        "VulgSistina (1590)": "Universi sub manu patris sui ad cantandum in templo Domini distributi erant, in cymbalis, et psalteriis, et citharis, in ministeria domus Domini iuxta regem: Asaph videlicet, et Idithun, et Heman.",
+        "Stuttgart-BSV": "universi sub manu patris sui ad cantandum in templo Domini distributi erant in cymbalis et psalteriis et citharis in ministeria domus Domini iuxta regem Asaph videlicet et Idithun et Heman"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -299,11 +513,14 @@
         "Clem-Saints": "Fuit autem numerus eorum cum fratribus suis, qui erudiebant canticum Domini, cuncti doctores, ducenti octoginta octo.",
         "VulgHetzenauer (1906)": "Fuit autem numerus eorum cum fratribus suis, qui erudiebant canticum Domini, cuncti doctores, ducenti octogintaocto.",
         "VulgConte (2009)": "Fuit autem numerus eorum cum fratribus suis, qui erudiebant canticum Domini, cuncti doctores, ducenti octogintaocto.",
-        "VulgSistina (1590)": "Fuit autem numerus eorum cum fratribus suis, qui erudiebant canticum Domini, cuncti doctores, ducenti octogintaocto."
+        "VulgSistina (1590)": "Fuit autem numerus eorum cum fratribus suis, qui erudiebant canticum Domini, cuncti doctores, ducenti octogintaocto.",
+        "Stuttgart-BSV": "fuit autem numerus eorum cum fratribus suis qui erudiebant canticum Domini cuncti doctores ducenti octoginta octo"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -326,7 +543,7 @@
           "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -342,18 +559,21 @@
         "Clem-Saints": "Miseruntque sortes per vices suas, ex æquo tam major quam minor, doctus pariter et indoctus.",
         "VulgHetzenauer (1906)": "Miseruntque sortes per vices suas, ex æquo tam maior quam minor, doctus pariter et indoctus.",
         "VulgConte (2009)": "Miseruntque sortes per vices suas, ex æquo tam maior quam minor, doctus pariter et indoctus.",
-        "VulgSistina (1590)": "Miseruntque sortes per vices suas, ex aequo tam maior quam minor, doctus pariter et indoctus."
+        "VulgSistina (1590)": "Miseruntque sortes per vices suas, ex aequo tam maior quam minor, doctus pariter et indoctus.",
+        "Stuttgart-BSV": "miseruntque sortes per vices suas ex aequo tam maior quam minor doctus pariter et indoctus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -369,18 +589,51 @@
         "Clem-Saints": "Egressaque est sors prima Joseph, qui erat de Asaph. Secunda Godoliæ, ipsi et filiis ejus, et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Egressaque est sors prima Ioseph, qui erat de Asaph. Secunda Godoliæ, ipsi et filiis eius, et fratribus eius duodecim.",
         "VulgConte (2009)": "Egressaque est sors prima Ioseph, qui erat de Asaph. Secunda Godoliæ, ipsi et filiis eius, et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Egressaque est sors prima Ioseph, qui erat de Asaph. Secunda Godoliae, ipsi et filiis eius, et fratribus eius duodecim."
+        "VulgSistina (1590)": "Egressaque est sors prima Ioseph, qui erat de Asaph. Secunda Godoliae, ipsi et filiis eius, et fratribus eius duodecim.",
+        "Stuttgart-BSV": "egressaque est sors prima Ioseph qui erat de Asaph secunda Godoliae ipsi et filiis eius et fratribus duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "ejus",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 17,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "eius",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -396,18 +649,33 @@
         "Clem-Saints": "Tertia Zachur, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Tertia Zachur, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Tertia Zachur, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Tertia Zachur, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Tertia Zachur, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "tertia Zacchur filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Zachur, / Zacchur"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -423,18 +691,21 @@
         "Clem-Saints": "Quarta Isari, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Quarta Isari, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Quarta Isari, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Quarta Isari, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Quarta Isari, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "quarta Isari filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -450,18 +721,21 @@
         "Clem-Saints": "Quinta Nathaniæ, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Quinta Nathaniæ, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Quinta Nathaniæ, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Quinta Nathaniae, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Quinta Nathaniae, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "quinta Nathaniae filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -477,18 +751,21 @@
         "Clem-Saints": "Sexta Bocciau, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Sexta Bocciau, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Sexta Bocciau, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Sexta Bocciau, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Sexta Bocciau, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "sexta Bocciau filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -504,18 +781,51 @@
         "Clem-Saints": "Septima Isreela, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Septima Isreela, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Septima Isreela, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Septima Isreela, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Septima Isreela, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "septima Israhela filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Isreela,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Israhela",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 1,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "isreela",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -531,18 +841,51 @@
         "Clem-Saints": "Octava Jesaiæ, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Octava Iesaiæ, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Octava Iesaiæ, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Octava Iesaiae, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Octava Iesaiae, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "octava Isaiae filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Jesaiæ,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Isaiae",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 1,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "iesaiae",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -558,18 +901,33 @@
         "Clem-Saints": "Nona Mathaniæ, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Nona Mathaniæ, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Nona Mathaniæ, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Nona Mathaniae, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Nona Mathaniae, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "nona Matthaniae filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Mathaniæ, / Matthaniae"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -585,18 +943,21 @@
         "Clem-Saints": "Decima Semeiæ, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Decima Semeiæ, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Decima Semeiæ, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Decima Semeiae, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Decima Semeiae, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "decima Semeiae filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -612,18 +973,51 @@
         "Clem-Saints": "Undecima Azareel, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Undecima Azareel, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Undecima Azareel, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Undecima Azareel, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Undecima Azareel, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "undecima Ezrahel filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Azareel,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Ezrahel",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 1,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "azareel",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -639,18 +1033,33 @@
         "Clem-Saints": "Duodecima Hasabiæ, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Duodecima Hasabiæ, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Duodecima Hasabiæ, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Duodecima Hasabiae, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Duodecima Hasabiae, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "duodecima Asabiae filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Hasabiæ, / Asabiae"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -666,18 +1075,33 @@
         "Clem-Saints": "Tertiadecima Subaël, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Tertiadecima Subael, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Tertiadecima Subael, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Tertiadecima Subael, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Tertiadecima Subael, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "tertiadecima Subahel filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Subaël, / Subahel"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -693,18 +1117,33 @@
         "Clem-Saints": "Quartadecima Mathathiæ, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Quartadecima Mathathiæ, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Quartadecima Mathathiæ, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Quartadecima Mathathiae, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Quartadecima Mathathiae, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "quartadecima Matthathiae filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Mathathiæ, / Matthathiae"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -720,18 +1159,21 @@
         "Clem-Saints": "Quintadecima Jerimoth, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Quintadecima Ierimoth, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Quintadecima Ierimoth, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Quintadecima Ierimoth, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Quintadecima Ierimoth, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "quintadecima Ierimoth filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -747,18 +1189,33 @@
         "Clem-Saints": "Sextadecima Hananiæ, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Sextadecima Hananiæ, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Sextadecima Hananiæ, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Sextadecima Hananiae, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Sextadecima Hananiae, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "sextadecima Ananiae filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Hananiæ, / Ananiae"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -774,18 +1231,51 @@
         "Clem-Saints": "Septimadecima Jesbacassæ, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Septimadecima Iesbacassæ, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Septimadecima Iesbacassæ, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Septimadecima Iesbacassae, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Septimadecima Iesbacassae, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "septimadecima Iesbocasae filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Jesbacassæ,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Iesbocasae",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 1,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "iesbacassae",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -801,18 +1291,33 @@
         "Clem-Saints": "Octavadecima Hanani, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Octavadecima Hanani, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Octavadecima Hanani, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Octavadecima Hanani, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Octavadecima Hanani, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "octavadecima Anani filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Hanani, / Anani"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -828,18 +1333,21 @@
         "Clem-Saints": "Nonadecima Mellothi, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Nonadecima Mellothi, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Nonadecima Mellothi, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Nonadecima Mellothi, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Nonadecima Mellothi, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "nonadecima Mellothi filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -855,18 +1363,51 @@
         "Clem-Saints": "Vigesima Eliatha, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Vigesima Eliatha, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Vigesima Eliatha, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Vigesima Eliatha, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Vigesima Eliatha, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "vicesima Eliatha filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Vigesima",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "vicesima",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 0,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "uigesima",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -882,16 +1423,55 @@
         "Clem-Saints": "Vigesima prima Othir, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Vigesimaprima Othir, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Vigesima prima Othir, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Vigesimaprima Othir, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Vigesimaprima Othir, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "vicesima prima Othir filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Vigesima",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)"
+          ],
+          "variants": [
+            {
+              "reading": "vicesima",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            },
+            {
+              "reading": "Vigesimaprima",
+              "witnesses": [
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 0,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "uigesima",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": -1,
@@ -907,7 +1487,7 @@
           "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -923,16 +1503,84 @@
         "Clem-Saints": "Vigesima secunda Geddelthi, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Vigesimasecunda Geddelthi, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Vigesima secunda Geddelthi, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Vigesimasecunda Geddelthi, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Vigesimasecunda Geddelthi, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "vicesima secunda Godollathi filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Vigesima",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)"
+          ],
+          "variants": [
+            {
+              "reading": "vicesima",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            },
+            {
+              "reading": "Vigesimasecunda",
+              "witnesses": [
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 0,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "uigesima",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Geddelthi,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Godollathi",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 2,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "geddelthi",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": -1,
@@ -948,7 +1596,7 @@
           "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -964,16 +1612,84 @@
         "Clem-Saints": "Vigesima tertia Mahazioth, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Vigesimatertia Mahazioth, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Vigesima tertia Mahazioth, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Vigesimatertia Mahazioth, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Vigesimatertia Mahazioth, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "vicesima tertia Maziuth filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Vigesima",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)"
+          ],
+          "variants": [
+            {
+              "reading": "vicesima",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            },
+            {
+              "reading": "Vigesimatertia",
+              "witnesses": [
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 0,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "uigesima",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Mahazioth,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Maziuth",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 2,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "mahazioth",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": -1,
@@ -989,7 +1705,7 @@
           "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -1005,16 +1721,84 @@
         "Clem-Saints": "Vigesima quarta Romemthiezer, filiis et fratribus ejus duodecim.",
         "VulgHetzenauer (1906)": "Vigesimaquarta Romemthiezer, filiis et fratribus eius duodecim.",
         "VulgConte (2009)": "Vigesima quarta Romemthiezer, filiis et fratribus eius duodecim.",
-        "VulgSistina (1590)": "Vigesimaquarta Romemthiezer, filiis et fratribus eius duodecim."
+        "VulgSistina (1590)": "Vigesimaquarta Romemthiezer, filiis et fratribus eius duodecim.",
+        "Stuttgart-BSV": "vicesima quarta Romamthiezer filiis et fratribus eius duodecim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Vigesima",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)"
+          ],
+          "variants": [
+            {
+              "reading": "vicesima",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            },
+            {
+              "reading": "Vigesimaquarta",
+              "witnesses": [
+                "VulgHetzenauer (1906)",
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 0,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "uigesima",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Romemthiezer,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Romamthiezer",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 2,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "romemthiezer",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": -1,
@@ -1030,7 +1814,7 @@
           "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false

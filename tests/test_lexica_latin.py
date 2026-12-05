@@ -586,5 +586,326 @@ class FinalCheckRegressionTests(unittest.TestCase):
         self.assertEqual(lemma_of("ejus post se versa est in statuam salis", "versa"), "lat:verto")
 
 
+def _closed_lists():
+    """(lemma headword, form) of every hand-listed form, built from the same constants as _install_closed."""
+    out = []
+    for hb, _n, _pos, forms in L._CLOSED_VERBS + L._CLOSED_PRON:
+        out += [(hb, f) for f in forms]
+    for hb, pre, trans in L._EO_COMPOUNDS:
+        out += [(hb, pre + f) for f in L._EO + (L._EO_PASS if trans else [])]
+    for hb, pres, perfs, sups in L._FERO_COMPOUNDS:
+        forms = [p + f for p in pres for f in L._FERO_PRES] + [f for p in perfs for f in L._perf(p + "tul")]
+        forms += [f for p in sups for f in L._a12(p + "lat") + L._a12(p + "latur") + [p + "latu"]]
+        out += [(hb, f) for f in forms]
+    for hb, forms in L._IRREG_COMPARISON.items():
+        out += [(hb, f) for f in forms]
+    for hb, forms in L._EXTRA_FORMS.items():
+        out += [(L._b(hb), L._b(f)) for f in forms]
+    for key, forms in L._NAME_FORMS.items():
+        out += [(L._b(key[4:]), f) for f in forms]
+    return out
+
+
+class MorphTableTests(unittest.TestCase):
+    """Parsing codes (TokenTag.morph, 18 Nov 2026): the tables need no data files."""
+
+    def test_every_class_and_ending_has_cells(self):
+        for pc, ends in L.ENDINGS.items():
+            self.assertIn(pc, L._CLASS_DESC, pc)
+            for e in ends:
+                self.assertTrue(L._PARADIGM_CELLS.get(pc, {}).get(e or "0"), (pc, e))
+        for pc, cells in L._PARADIGM_CELLS.items():      # no cells for endings the class does not have
+            for e in cells:
+                self.assertIn("" if e == "0" else e, L.ENDINGS[pc], (pc, e))
+        for cls in L._HEAD_CELLS:
+            self.assertIn(cls, L._CLASS_DESC)
+
+    def test_every_closed_form_has_cells(self):
+        pairs = _closed_lists()
+        self.assertGreater(len(pairs), 3000)
+        missing = [(hb, f) for hb, f in pairs if not L._closed_cells(hb, f)]
+        self.assertEqual(missing, [])
+
+    def test_closed_cells(self):
+        cases = {("sum", "est"): ["present indicative 3rd singular"],
+                 ("sum", "es"): ["present indicative 2nd singular", "present imperative 2nd singular"],
+                 ("adsum", "adest"): ["present indicative 3rd singular"],
+                 ("is", "eius"): ["genitive singular"],
+                 ("hic", "hoc"): ["nominative/accusative neuter singular", "ablative masculine/neuter singular"],
+                 ("quidam", "quendam"): ["accusative masculine singular"],
+                 ("ille", "illum"): ["accusative masculine singular"],
+                 ("ipse", "ipsum"): ["accusative masculine singular", "nominative/accusative neuter singular"],
+                 ("affero", "attulit"): ["perfect indicative active 3rd singular"],
+                 ("bonus", "melior"): ["comparative nominative/vocative masculine/feminine singular"],
+                 ("bonus", "optimam"): ["superlative accusative feminine singular"],
+                 ("locus", "loca"): ["nominative/accusative/vocative plural (neuter plural form)"]}
+        for (hb, f), want in cases.items():
+            self.assertEqual(L._closed_cells(hb, f), want, (hb, f))
+        self.assertIn("perfect indicative active 3rd plural", L._closed_cells("transeo", "transierunt"))
+        self.assertIn("perfect passive participle nominative masculine singular",
+                      L._closed_cells("transeo", "transitus"))
+        self.assertEqual(L._closed_cells("abeo", "abitus"), [])          # intransitive: no passive participle
+
+    def test_legend_examples(self):
+        leg = L.morph_legend(include_closed=False)
+        self.assertEqual(leg["L:N1|am"], "1st declension noun (-a, -ae), ending -am: accusative singular")
+        self.assertIn("genitive/dative singular", leg["L:N1|ae"])
+        self.assertIn("nominative/vocative plural", leg["L:N1|ae"])           # every cell, not one
+        self.assertIn("present indicative active 3rd plural", leg["L:V3A|unt"])
+        self.assertIn("future indicative active 1st singular", leg["L:V3A|am"])
+        self.assertIn("present subjunctive active 1st singular", leg["L:V3A|am"])
+        self.assertIn("vocative singular (fili)", leg["L:N2IUS|0"])
+        self.assertIn("supine", leg["L:VPP|um"])
+        self.assertIn("not inflected", leg["L:CONJ|head"])
+        self.assertIn("no case is derived", leg["L:PROPN|head"])
+        for pc, ends in L.ENDINGS.items():
+            for e in ends:
+                self.assertIn(f"L:{pc}|{e or '0'}", leg)
+        for code, text in leg.items():
+            self.assertTrue(code.startswith("L:") and text, code)
+            self.assertFalse(re.search(r"[\x00-\x08\x0b\x0c\x0e-\x1f]", text), code)
+
+
+@unittest.skipUnless(HAVE_LS and HAVE_DB, "Lewis & Short XML or Studio database not present")
+class MorphTaggingTests(unittest.TestCase):
+    """Codes on tagged tokens (lemma choices use the corpus priors from data/studio.db, read-only)."""
+
+    def codes(self, text):
+        return {t.surface: (t.lemma_key, t.morph) for t in tag(text)}
+
+    def test_codes_on_tokens(self):
+        cases = [
+            ("Et facta est lux.", {"Et": "L:CONJ|head", "facta": "L:VPP|a", "est": "L:closed|est"}),
+            ("fili mi, audi disciplinam", {"fili": "L:N2IUS|0", "mi": "L:closed|mi", "audi": "L:V4A|i",
+                                           "disciplinam": "L:N1|am"}),
+            ("et puer crescebat", {"puer": "L:N2R|head", "crescebat": "L:V3A|ebat"}),
+            ("qui legit intelligat", {"qui": "L:closed|qui", "legit": "L:V3A|it,L:VPF|it", "intelligat": "L:V3A|at"}),
+            ("Dic nobis", {"Dic": "L:V3A|short", "nobis": "L:closed|nobis"}),
+            ("Fac mihi", {"Fac": "L:V3IA|short", "mihi": "L:closed|mihi"}),
+            ("ait Dominus ad Moysen dicens", {"ait": "L:closed|ait", "Dominus": "L:N2|us", "ad": "L:PREP|head",
+                                              "Moysen": "L:NAME|en", "dicens": "L:V2N|ens"}),
+            ("et mecum eris", {"mecum": "L:closed|me", "eris": "L:closed|eris"}),
+            ("et misit eumque semetipsum", {"misit": "L:VPF|it", "eumque": "L:closed|eum",
+                                            "semetipsum": "L:closed|ipsum"}),
+            ("et rex Israël", {"rex": "L:N3|head", "Israël": "L:PROPN|head"}),
+            ("non est melior patribus meis", {"non": "L:PART|head", "melior": "L:CMP|ior,L:closed|melior",
+                                              "patribus": "L:N3|ibus", "meis": "L:A12|is"}),
+            ("attulit munera", {"attulit": "L:closed|attulit", "munera": "L:N3N|a"}),
+            ("et dabo tibi", {"dabo": "L:V1A|abo", "tibi": "L:closed|tibi"}),
+        ]
+        for text, want in cases:
+            got = self.codes(text)
+            for w, code in want.items():
+                self.assertEqual(got[w][1], code, (text, w, got[w]))
+
+    def test_every_tagged_token_has_a_code_with_a_legend(self):
+        leg = L.morph_legend()
+        text = ("In principio creavit Deus cælum et terram. Terra autem erat inanis et vacua, et tenebræ erant super "
+                "faciem abyssi: et spiritus Dei ferebatur super aquas. Dixitque Deus: Fiat lux. Et facta est lux.")
+        for t in tag(text):
+            if t.lemma_key is None:
+                self.assertIsNone(t.morph, t)
+                continue
+            self.assertTrue(t.morph and t.morph.startswith("L:"), t)
+            parts = t.morph.split(",")
+            self.assertEqual(parts, sorted(set(parts)), t)
+            for c in parts:
+                self.assertIn(c, leg, t)
+
+    def test_describe_morph(self):
+        self.assertEqual(L.describe_morph("L:closed|est", "lat:sum#1"),
+                         "hand-listed form 'est': present indicative 3rd singular")
+        d = L.describe_morph("L:V3A|it,L:VPF|it")
+        self.assertIn("present indicative active 3rd singular", d)
+        self.assertIn("perfect indicative active 3rd singular", d)
+        self.assertEqual(L.describe_morph(None), "")
+
+    def test_morph_changes_no_lemma_choice(self):
+        """Tag whole chapters with and without the parsing step: lemma, method, confidence, notes identical."""
+        import sqlite3
+        conn = sqlite3.connect(f"file:{_LIVE_DB.as_posix()}?mode=ro", uri=True)
+        try:
+            chapters = []
+            for book, ch in (("genesis", 1), ("john", 1), ("psalms", 118), ("1-kings", 12)):
+                rows = conn.execute("SELECT v.verse, v.critical_text FROM verses v JOIN chapters c ON c.id = "
+                                    "v.chapter_id WHERE c.language = 'latin' AND c.book_slug = ? AND c.chapter = ?",
+                                    (book, ch)).fetchall()
+                chapters.append((book, ch, {int(v): t or "" for v, t in rows}))
+        finally:
+            conn.close()
+        self.assertTrue(all(verses for _b, _c, verses in chapters))
+
+        def run():
+            out = []
+            for book, ch, verses in chapters:
+                for v, tags in sorted(L.tag_chapter(book, ch, verses).items()):
+                    out += [(book, ch, v, t.index, t.surface, t.lemma_key, t.method, t.confidence, t.is_content,
+                             t.prefixes, tuple(t.notes)) for t in tags]
+            return out
+
+        with_morph = run()
+        real = L._morph_for
+        L._morph_for = lambda *a, **k: None          # type: ignore[assignment]
+        try:
+            without = run()
+        finally:
+            L._morph_for = real                      # type: ignore[assignment]
+        self.assertGreater(len(with_morph), 2000)
+        self.assertEqual(with_morph, without)
+
+
+@unittest.skipUnless(HAVE_LS and HAVE_DB, "Lewis & Short XML or Studio database not present")
+class UntaggedResolutionTests(unittest.TestCase):
+    """Regressions for the 19 Nov 2026 Latin untagged-token pass (Stage 3A parser/paradigms + Stage 3B syntax)."""
+
+    def test_stage3a_parser_and_paradigm_fixes(self):
+        cases = [
+            ("Non revertetur furor Domini", "revertetur", "lat:reverto"),
+            ("operuit confusio faciem meam", "operuit", "lat:operio"),
+            ("et quievit terra quadraginta annis", "quievit", "lat:quiesco"),
+            ("exstruxit altare Domino", "exstruxit", "lat:exstruo"),
+            ("Circumda tibi vestimentum tuum", "Circumda", "lat:circumdo"),
+            ("lavabit vestimenta sua", "lavabit", "lat:lavo"),
+            ("cave ne pugnes contra eos", "cave", "lat:caveo"),
+            ("dispergam eos in gentibus", "dispergam", "lat:dispergo"),
+            ("dispersit superbos mente cordis sui", "dispersit", "lat:dispergo"),
+            ("elevata est altitudo ejus", "elevata", "lat:elevo"),
+            ("quæcumque prophetavit Jeremias", "prophetavit", "lat:propheto"),
+            ("misertus est super eos", "misertus", "lat:misereo"),
+            ("de bobus sive de ovibus", "bobus", "lat:bos"),
+            ("per vim nihil rapuerit", "vim", "lat:vis"),
+            ("in atrio interiori", "interiori", "lat:interior"),
+            ("nescierunt viam pacis", "nescierunt", "lat:nescio"),
+            ("nescitis enim qua hora", "nescitis", "lat:nescio"),
+            ("fecitque Deus duo luminaria magna", "luminaria", "lat:luminare"),
+            ("promissionem habens vitæ", "promissionem", "lat:promissio"),
+            ("obstupuerunt unusquisque ad proximum", "obstupuerunt", "lat:obstipesco"),
+            ("et minime repererunt", "repererunt", "lat:reperio"),
+            ("armigerum suum", "armigerum", "lat:armiger"),
+            ("oppressit eos", "oppressit", "lat:opprimo"),
+            ("in vobismetipsis", "vobismetipsis", "lat:ipse"),
+            ("omne quod ruminat", "ruminat", "lat:ruminor"),
+            ("prunis ignis", "prunis", "lat:pruna"),
+            ("sororem suam", "sororem", "lat:soror"),
+            ("a dextris meis", "dextris", "lat:dexter"),
+            ("et crucifixerunt eum", "crucifixerunt", "lat:crucifigo"),
+            ("et de Philisthinorum manu", "Philisthinorum", "lat:Philisthinus"),
+            ("Baalim et Astaroth", "Baalim", "lat:Baal"),
+            ("ex hyacintho et purpura", "hyacintho", "lat:Hyacinthus"),
+            ("quotidie scrutantes Scripturas", "Scripturas", "lat:scriptura"),
+        ]
+        for text, tok, want in cases:
+            self.assertEqual(lemma_of(text, tok), want, (text, tok))
+        # Noëmi (Ruth 1:2) resolved at its verse via TIPNR, not truncated to Noe
+        t = tags_of("uxor ejus Noëmi", "ruth", 1, 2)
+        self.assertEqual(t["Noëmi"].lemma_key, "lat:Noemi")
+        self.assertEqual(lemma_of("et venit Alcimus ad regem", "Alcimus"), "lat:Alcimus")
+
+    def test_stage3b_orthography_priors_and_syntax(self):
+        # Orthography: voluit vs volvit; æris vs aëris
+        self.assertEqual(lemma_of("quia voluit Dominus occidere eos", "voluit"), "lat:volo#1")
+        self.assertEqual(lemma_of("et volvit lapidem magnum", "volvit"), "lat:volvo")
+        self.assertEqual(lemma_of("pondus æris omnium vasorum", "æris"), "lat:aes")
+        self.assertEqual(lemma_of("potestatis aëris hujus", "aëris"), "lat:aer")
+        # Enclitic-stripped _FORM_PRIOR + lemma priors + dual-use rules
+        self.assertEqual(lemma_of("Profectique sunt de Ramesse", "Profectique"), "lat:proficiscor")
+        self.assertEqual(lemma_of("animalium mundorum", "animalium"), "lat:animal")
+        self.assertEqual(lemma_of("spiritus fornicationis", "fornicationis"), "lat:fornicatio#2")
+        self.assertEqual(lemma_of("in Silo ad tabernaculum", "Silo"), "lat:Silo")
+        self.assertEqual(lemma_of("Mementote vinctorum, tamquam simul vincti", "vinctorum"), "lat:vincio")
+        self.assertEqual(lemma_of("Domine, vis dicimus ut ignis descendat?", "vis"), "lat:volo#1")
+        self.assertEqual(lemma_of("nulla vis poterat illis lumen præbere", "vis"), "lat:vis")
+        # Big-5 syntactic rules (and dative+subjunctive guard on 2 Chr 16:8)
+        self.assertEqual(lemma_of("a loco in quo nunc es", "quo"), "lat:qui#1")
+        self.assertEqual(lemma_of("Dormivitque cum patribus suis", "cum"), "lat:cum#1")
+        self.assertEqual(lemma_of("Et cum vidisset Jesus turbas", "cum"), "lat:cum#2")
+        self.assertIsNone(lemma_of("quos cum Domino credidisses, tradidit", "cum"))
+        self.assertEqual(lemma_of("propter quod interfecit eum", "quod"), "lat:qui#1")
+        self.assertEqual(lemma_of("Quod si non se continent", "Quod"), "lat:quod#1")
+        self.assertEqual(lemma_of("Quod cum vidisset armiger ejus", "Quod"), "lat:qui#1")
+        self.assertEqual(lemma_of("unusquisque vestrum psalmum habet", "vestrum"), "lat:vos")
+        self.assertEqual(lemma_of("Dominum Deum vestrum timete", "vestrum"), "lat:vester")
+
+    def test_stage3c_vulgate_paradigms_names_and_syntax(self):
+        cases = [
+            # Vulgate paradigms, closed forms, double ordinals, sub-entries, Tier-3 variants
+            ("in gazophylacium Domini", "gazophylacium", "lat:gazophylacium"),
+            ("factus est terræmotus magnus", "terræmotus", "lat:terraemotus"),
+            ("quartadecima die mensis", "quartadecima", "lat:quartusdecimus"),
+            ("induti ciliciis et cinere", "ciliciis", "lat:cilicium"),
+            ("baptismum pœnitentiæ", "baptismum", "lat:baptismus"),
+            ("myrrhæ et aloes", "myrrhæ", "lat:murra#1"),
+            ("succidit sycomoros eorum", "sycomoros", "lat:sycaminus"),
+            ("odivi ecclesiam malignantium", "odivi", "lat:odi"),
+            ("Ecce ego moriturus sum", "moriturus", "lat:morior"),
+            ("ultus est Dominus", "ultus", "lat:ulciscor"),
+            ("ne dispereat nomen ejus", "dispereat", "lat:dispereo"),
+            ("exies de loco isto", "exies", "lat:exeo"),
+            ("Quæ cum abiisset, errabat", "abiisset", "lat:abeo"),
+            ("domum tuam decent sancta", "decent", "lat:decet"),
+            ("quoties volui congregare", "quoties", "lat:quotiens"),
+            ("immo beati qui audiunt", "immo", "lat:immo"),
+            ("loquebatur judaice et syriace", "judaice", "lat:judaice"),
+            ("loquebatur judaice et syriace", "syriace", "lat:syriace"),
+            ("ariolos et haruspices", "ariolos", "lat:hariolus"),
+            ("arundinem quassatam non confringet", "arundinem", "lat:harundo"),
+            ("caracterem bestiæ", "caracterem", "lat:character"),
+            ("in beneplacito tuo", "beneplacito", "lat:beneplacitum"),
+            ("valefaciens fratribus", "valefaciens", "lat:valefacio"),
+            ("accepistis bravium", "bravium", "lat:brabeum"),
+            ("ad superiorem portam", "superiorem", "lat:superus"),
+            ("qui subintroierunt explorare", "subintroierunt", "lat:subintroeo"),
+            ("nuntiavit Abram Hebræo", "Hebræo", "lat:Hebraeus"),
+            # Proper names (Cyrillic-y, oblique TIPNR, Greek -poleos, mid-sentence TIPNR)
+            ("idolum Chamos", "Chamos", "lat:Chamos"),
+            ("natatoria Siloë", "Siloë", "lat:Siloe"),
+            ("Phacee filius Romeliæ", "Romeliæ", "lat:Romelias"),
+            ("filios Zebedæi", "Zebedæi", "lat:Zebedaeus"),
+            ("orationes tuæ, Corneli", "Corneli", "lat:Cornelius"),
+            ("sacerdotis Heliopoleos", "Heliopoleos", "lat:Heliopolis"),
+            # Verified biblical priors & crisp context splits
+            ("omnes sancti ejus", "sancti", "lat:sanctus"),
+            ("beati pauperes spiritu", "beati", "lat:beatus"),
+            ("rectum est cor ejus", "rectum", "lat:rectus"),
+            ("reddite vota vestra", "vota", "lat:votum"),
+            ("in mensa regis", "mensa", "lat:mensa"),
+            ("mensa est civitas", "mensa", "lat:metior"),
+            ("super aquas vivas", "vivas", "lat:vivus"),
+            ("ut longo vivas tempore", "vivas", "lat:vivo"),
+            ("Tu autem ibis ad patres tuos", "ibis", "lat:eo#1"),
+            ("onocrotalus et ericius, ibis et corvus", "ibis", "lat:ibis"),
+            ("mille passus vade cum illo", "passus", "lat:passus#3"),
+            ("et quasi dira passus", "passus", "lat:patior"),
+            ("des mihi in disco caput", "disco", "lat:discus"),
+            ("reficientes retia sua", "retia", "lat:rete"),
+            # Upgraded Big-5 syntax rules
+            ("cum rege Israël", "cum", "lat:cum#1"),
+            ("cum exercitu magno", "cum", "lat:cum#1"),
+            ("cum servis tuis", "cum", "lat:cum#1"),
+            ("cum populo suo", "cum", "lat:cum#1"),
+            ("Quæ cum abiisset", "cum", "lat:cum#2"),
+            ("cum hæc audisset", "cum", "lat:cum#2"),
+            ("cum se non possent", "cum", "lat:cum#2"),
+            ("cum centum esset annorum", "cum", "lat:cum#2"),
+            ("cor vestrum non turbetur", "vestrum", "lat:vester"),
+            ("exercitum vestrum de terra", "vestrum", "lat:vester"),
+            ("peccatum vestrum apprehendet vos", "vestrum", "lat:vester"),
+            ("Quam cum vidisset", "Quam", "lat:qui#1"),
+            ("turrim quam ædificabant", "quam", "lat:qui#1"),
+            ("verbum Domini quod factum est", "quod", "lat:qui#1"),
+            ("pactum quod observabitis", "quod", "lat:qui#1"),
+            ("opus quod fecisti", "quod", "lat:qui#1"),
+            ("Quo nato vocavit nomen ejus", "Quo", "lat:qui#1"),
+            ("Quo cum pervenisset", "Quo", "lat:qui#1"),
+            ("Quo transeunte coram eo", "Quo", "lat:qui#1"),
+        ]
+        for text, tok, want in cases:
+            self.assertEqual(lemma_of(text, tok), want, (text, tok))
+        # Verse-contextual TIPNR names cached cleanly after _ensure_priors (and verb-only-capital guard)
+        self.assertEqual(tags_of("Super Nabo et super Medaba", "isaiah", 15, 2)["Nabo"].lemma_key, "lat:Nabo")
+        self.assertEqual(tags_of("Reversa est cognata tua, Noëmi", "ruth", 1, 15)["Noëmi"].lemma_key, "lat:Noemi")
+        self.assertEqual(tags_of("Sidrach, Misach, et Abdenago", "daniel", 3, 93)["Abdenago"].lemma_key, "lat:Abdenago")
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -1,8 +1,8 @@
 # 2 Maccabees 01 — Saints Latin Critical Text
 
-**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:17:09Z`
+**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:24:55Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -75,11 +71,114 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
+### 2 Maccabees 1:1
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jerosolymis / Hierosolymis` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Maccabees 1:2
+- **Apparatus:** `locutus` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### 2 Maccabees 1:3
+- **Apparatus:** `volenti.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **volente** Stuttgart-BSV
+
+### 2 Maccabees 1:4
+- **Apparatus:** `suis,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **eius** Stuttgart-BSV
+
 ### 2 Maccabees 1:9
-- **Apparatus:** `scenopegiæ` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **scenophegiae** VulgSistina (1590)
+- **Apparatus:** `scenopegiæ` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **scenophegiae** Stuttgart-BSV VulgSistina (1590)
+
+### 2 Maccabees 1:10
+- **Apparatus:** `Ptolemæi` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Ptolomei** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jerosolymis / Hierosolymis` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Maccabees 1:11
+- **Apparatus:** `agimus` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### 2 Maccabees 1:12
+- **Apparatus:** `et sanctam civitatem.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### 2 Maccabees 1:13
+- **Apparatus:** `sacerdotum` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **sacerdotis** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `immensus / inmensus` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Maccabees 1:14
+- **Apparatus:** `Etenim` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **ut enim** Stuttgart-BSV
+
+### 2 Maccabees 1:16
+- **Apparatus:** `eos` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### 2 Maccabees 1:18
+- **Apparatus:** `vigesima die` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **vicesima** Stuttgart-BSV
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `scenopegiæ,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **scenophegiae** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Nehemias / Neemias` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Maccabees 1:19
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Dei** Stuttgart-BSV
+- **Apparatus:** `Dei` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `altari` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **altario** Stuttgart-BSV
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### 2 Maccabees 1:20
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **praeterissent** Stuttgart-BSV
+- **Apparatus:** `præterissent` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **multi** Stuttgart-BSV
+- **Apparatus:** `multi,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Nehemias / Neemias` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Maccabees 1:21
+- **Apparatus:** `Nehemias aspergi` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Neemias aspargi aqua** Stuttgart-BSV
+- **Apparatus:** `aqua:` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `afferre / adferre`, `imposita / inposita` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Maccabees 1:22
+- *Disregarded Surface Variant:* kept `(adopted text)` over `affuit / adfuit` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Maccabees 1:24
+- **Apparatus:** `est` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **es rex** Stuttgart-BSV
+- **Apparatus:** `rex,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Nehemiæ / Neemiae` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Maccabees 1:25
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Maccabees 1:26
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël, / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Maccabees 1:27
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `quia` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **quod** Stuttgart-BSV
+
+### 2 Maccabees 1:28
+- **Apparatus:** `nos,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Afflige / adflige` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Maccabees 1:29
+- **Apparatus:** `Moyses.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Moses** Stuttgart-BSV
+
+### 2 Maccabees 1:31
+- **Apparatus:** `consumptum esset` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **consummatum fuisset** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Nehemias / Neemias` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Maccabees 1:32
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **flamma** Stuttgart-BSV
+- **Apparatus:** `flamma` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
 
 ### 2 Maccabees 1:33
-- *Disregarded Surface Variant:* kept `(adopted text)` over `renuntiatum / renunciatum`, `renuntiatum / renunciatum`, `renuntiatum / renunciatum` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- **Apparatus:** `est res,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **essent haec** Stuttgart-BSV
+- **Apparatus:** `absconderent hi` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **absconderant hii** Stuttgart-BSV
+- **Apparatus:** `fuerant` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **erant** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Nehemias, / Neemias`, `renuntiatum / renunciatum`, `renuntiatum / renunciatum`, `renuntiatum / renunciatum` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Maccabees 1:34
+- **Apparatus:** `ut probaret quod factum erat:` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### 2 Maccabees 1:35
+- **Apparatus:** `cum probasset, sacerdotibus donavit` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **si quibus donaverat rex** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **accipiebat ex hoc** Stuttgart-BSV
+- **Apparatus:** `alia atque alia munera: et accipiens manu sua,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `eis.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### 2 Maccabees 1:36
+- **Apparatus:** `Nehemias hunc locum Nephthar,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Neemias hoc Nepthar** Stuttgart-BSV
 
 ---
 
@@ -92,7 +191,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Fratribus, qui sunt per Ægyptum, Iudæis, salutem dicunt fratres, qui sunt in Ierosolymis, Iudæi, et qui in regione Iudææ, et pacem bonam.
   - `VulgConte (2009)`: Fratribus, qui sunt per Ægyptum, Iudæis, salutem dicunt fratres, qui sunt in Ierosolymis, Iudæi, et qui in regione Iudææ, et pacem bonam.
   - `VulgSistina (1590)`: Fratribus, qui sunt per Aegyptum, Iudaeis, salutem dicunt fratres, qui sunt in Ierosolymis, Iudaei, et qui in regione Iudaeae, et pacem bonam.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: fratribus qui sunt per Aegyptum Iudaeis salutem dicunt fratres qui sunt in Hierosolymis Iudaei et qui in regione Iudaeae et pacem bonam
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Benefaciat vobis Deus, et meminerit testamenti sui, quod locutus est ad Abraham, et Isaac, et Jacob servorum suorum fidelium:
@@ -101,7 +201,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Benefaciat vobis Deus, et meminerit testamenti sui, quod locutus est ad Abraham, et Isaac, et Iacob servorum suorum fidelium:
   - `VulgConte (2009)`: Benefaciat vobis Deus, et meminerit testamenti sui, quod locutus est ad Abraham, et Isaac, et Iacob servorum suorum fidelium:
   - `VulgSistina (1590)`: Benefaciat vobis Deus, et meminerit testamenti sui, quod locutus est ad Abraham, et Isaac, et Iacob servorum suorum fidelium:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: benefaciat vobis Deus et meminerit testamenti sui quod est ad Abraham et Isaac et Iacob servorum suorum fidelium
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et det vobis cor omnibus ut colatis eum, et faciatis ejus voluntatem, corde magno et animo volenti.
@@ -110,7 +211,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et det vobis cor omnibus ut colatis eum, et faciatis eius voluntatem corde magno, et animo volenti.
   - `VulgConte (2009)`: et det vobis cor omnibus ut colatis eum, et faciatis eius voluntatem corde magno, et animo volenti.
   - `VulgSistina (1590)`: et det vobis cor omnibus ut colatis eum, et faciatis eius voluntatem corde magno, et animo volenti.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et det vobis cor omnibus ut colatis eum et faciatis eius voluntatem corde magno et animo volente
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Adaperiat cor vestrum in lege sua, et in præceptis suis, et faciat pacem.
@@ -119,7 +221,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Adaperiat cor vestrum in lege sua, et in præceptis suis, et faciat pacem.
   - `VulgConte (2009)`: Adaperiat cor vestrum in lege sua, et in præceptis suis, et faciat pacem.
   - `VulgSistina (1590)`: Adaperiat cor vestrum in lege sua, et in praeceptis suis, et faciat pacem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: adaperiat cor vestrum in lege sua et in praeceptis eius et faciat pacem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Exaudiat orationes vestras, et reconcilietur vobis, nec vos deserat in tempore malo.
@@ -128,7 +231,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Exaudiat orationes vestras, et reconcilietur vobis, nec vos deserat in tempore malo.
   - `VulgConte (2009)`: Exaudiat orationes vestras, et reconcilietur vobis, nec vos deserat in tempore malo.
   - `VulgSistina (1590)`: Exaudiat orationes vestras, et reconcilietur vobis, nec vos deserat in tempore malo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: exaudiat orationes vestras et reconcilietur vobis nec vos deserat in tempore malo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et nunc hic sumus orantes pro vobis.
@@ -137,7 +241,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et nunc hic sumus orantes pro vobis.
   - `VulgConte (2009)`: Et nunc hic sumus orantes pro vobis.
   - `VulgSistina (1590)`: Et nunc hic sumus orantes pro vobis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et nunc hic sumus orantes pro vobis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Regnante Demetrio, anno centesimo sexagesimo nono, nos Judæi scripsimus vobis in tribulatione et impetu qui supervenit nobis in istis annis, ex quo recessit Jason a sancta terra, et a regno.
@@ -146,7 +251,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Regnante Demetrio, anno centesimo sexagesimo nono, nos Iudæi scripsimus vobis in tribulatione, et impetu, qui supervenit nobis in istis annis, ex quo recessit Iason a sancta terra, et a regno.
   - `VulgConte (2009)`: Regnante Demetrio, anno centesimo sexagesimo nono, nos Iudæi scripsimus vobis in tribulatione, et impetu, qui supervenit nobis in istis annis, ex quo recessit Iason a sancta terra, et a regno.
   - `VulgSistina (1590)`: Regnante Demetrio, anno centesimo sexagesimo nono, nos Iudaei scripsimus vobis in tribulatione, et impetu, qui supervenit nobis in istis annis, ex quo recessit Iason a sancta terra, et a regno.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: regnante Demetrio anno centesimo sexagesimo nono nos Iudaei scripsimus vobis in tribulatione et impetu qui supervenit nobis in istis annis ex quo recessit Iason a sancta terra et a regno
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Portam succenderunt, et effuderunt sanguinem innocentem: et oravimus ad Dominum, et exauditi sumus, et obtulimus sacrificium et similaginem, et accendimus lucernas, et proposuimus panes.
@@ -155,7 +261,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Portam succenderunt, et effuderunt sanguinem innocentem: et oravimus ad Dominum, et exauditi sumus, et obtulimus sacrificium, et similaginem, et accendimus lucernas, et proposuimus panes.
   - `VulgConte (2009)`: Portam succenderunt, et effuderunt sanguinem innocentem: et oravimus ad Dominum, et exauditi sumus, et obtulimus sacrificium, et similaginem, et accendimus lucernas, et proposuimus panes.
   - `VulgSistina (1590)`: Portam succenderunt, et effuderunt sanguinem innocentem: et oravimus ad Dominum, et exauditi sumus, et obtulimus sacrificium, et similaginem, et accendimus lucernas, et proposuimus panes.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: portam succenderunt et effuderunt sanguinem innocentem et oravimus ad Dominum et exauditi sumus et obtulimus sacrificium et similaginem et accendimus lucernas et proposuimus panes
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et nunc frequentate dies scenopegiæ mensis Casleu.
@@ -164,7 +271,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et nunc frequentate dies scenopegiæ mensis Casleu.
   - `VulgConte (2009)`: Et nunc frequentate dies scenopegiæ mensis Casleu.
   - `VulgSistina (1590)`: Et nunc frequentate dies scenophegiae mensis Casleu.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et nunc frequentate dies scenophegiae mensis casleu
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Anno centesimo octogesimo octavo, populus qui est Jerosolymis et in Judæa, senatusque et Judas, Aristobolo magistro Ptolemæi regis, qui est de genere christorum sacerdotum, et his qui in Ægypto sunt Judæis, salutem et sanitatem.
@@ -173,7 +281,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Anno centesimo octogesimo octavo, populus qui est Ierosolymis, et in Iudæa, Senatusque et Iudas, Aristobolo magistro Ptolemæi regis, qui est de genere christorum sacerdotum, et his, qui in Ægypto sunt, Iudæis salutem, et sanitatem.
   - `VulgConte (2009)`: Anno centesimo octogesimo octavo, populus qui est Ierosolymis, et in Iudæa, Senatusque et Iudas, Aristobolo magistro Ptolemæi regis, qui est de genere christorum sacerdotum, et his, qui in Ægypto sunt, Iudæis salutem, et sanitatem.
   - `VulgSistina (1590)`: Anno centesimo octogesimo octavo, populus qui est Ierosolymis, et in Iudaea, Senatusque et Iudas, Aristobolo magistro Ptolemaei regis, qui est de genere christorum sacerdotum, et his, qui in Aegypto sunt, Iudaeis salutem, et sanitatem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: anno centesimo octogesimo octavo populus qui est Hierosolymis et in Iudaea senatusque et Iudas Aristobolo magistro Ptolomei regis qui est de genere christorum sacerdotum et his qui in Aegypto sunt Iudaeis salutem et sanitatem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** De magnis periculis a Deo liberati, magnifice gratias agimus ipsi, utpote qui adversus talem regem dimicavimus.
@@ -182,7 +291,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: De magnis periculis a Deo liberati, magnifice gratias agimus ipsi, utpote qui adversus talem regem dimicavimus.
   - `VulgConte (2009)`: De magnis periculis a Deo liberati, magnifice gratias agimus ipsi, utpote qui adversus talem regem dimicavimus.
   - `VulgSistina (1590)`: De magnis periculis a Deo liberati, magnifice gratias agimus ipsi, utpote qui adversus talem regem dimicavimus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: de magnis periculis a Deo liberati magnifice gratias ipsi utpote qui adversus talem regem dimicavimus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ipse enim ebullire fecit de Perside eos qui pugnaverunt contra nos et sanctam civitatem.
@@ -191,7 +301,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ipse enim ebullire fecit de Perside eos, qui pugnaverunt contra nos, et sanctam civitatem.
   - `VulgConte (2009)`: Ipse enim ebullire fecit de Perside eos, qui pugnaverunt contra nos, et sanctam civitatem.
   - `VulgSistina (1590)`: Ipse enim ebullire fecit de Perside eos, qui pugnaverunt contra nos, et sanctam civitatem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ipse enim ebullire fecit de Perside eos qui pugnaverunt contra nos
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Nam cum in Perside esset dux ipse, et cum ipso immensus exercitus, cecidit in templo Naneæ, consilio deceptus sacerdotum Naneæ.
@@ -200,7 +311,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Nam cum in Perside esset dux ipse, et cum ipso immensus exercitus, cecidit in templo Naneæ, consilio deceptus sacerdotum Naneæ.
   - `VulgConte (2009)`: Nam cum in Perside esset dux ipse, et cum ipso immensus exercitus, cecidit in templo Naneæ, consilio deceptus sacerdotum Naneæ.
   - `VulgSistina (1590)`: Nam cum in Perside esset dux ipse, et cum ipso immensus exercitus, cecidit in templo Naneae, consilio deceptus sacerdotum Naneae.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: nam cum in Perside esset dux ipse et cum ipso inmensus exercitus cecidit in templo Naneae consilio deceptus sacerdotis Naneae
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Etenim cum ea habitaturus venit ad locum Antiochus et amici ejus, et ut acciperet pecunias multas dotis nomine.
@@ -209,7 +321,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: etenim cum ea habitaturus venit ad locum Antiochus, et amici eius, et ut acciperet pecunias multas dotis nomine.
   - `VulgConte (2009)`: Etenim cum ea habitaturus venit ad locum Antiochus, et amici eius, et ut acciperet pecunias multas dotis nomine.
   - `VulgSistina (1590)`: etenim cum ea habitaturus venit ad locum Antiochus, et amici eius, et ut acciperet pecunias multas dotis nomine.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ut enim cum ea habitaturus venit ad locum Antiochus et amici eius et ut acciperet pecunias multas dotis nomine
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cumque proposuissent eas sacerdotes Naneæ, et ipse cum paucis ingressus esset intra ambitum fani, clauserunt templum,
@@ -218,7 +331,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cumque proposuissent eas sacerdotes Naneæ, et ipse cum paucis ingressus esset intra ambitum fani, clauserunt templum,
   - `VulgConte (2009)`: Cumque proposuissent eas sacerdotes Naneæ, et ipse cum paucis ingressus esset intra ambitum fani, clauserunt templum,
   - `VulgSistina (1590)`: Cumque proposuissent eas sacerdotes Naneae, et ipse cum paucis ingressus esset intra ambitum fani, clauserunt templum,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cumque proposuissent eas sacerdotes Naneae et ipse cum paucis ingressus esset intra ambitum fani clauserunt templum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** cum intrasset Antiochus: apertoque occulto aditu templi, mittentes lapides percusserunt ducem et eos qui cum eo erant: et diviserunt membratim, et capitibus amputatis foras projecerunt.
@@ -227,7 +341,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: cum intrasset Antiochus: apertoque occulto aditu templi, mittentes lapides percusserunt ducem, et eos qui cum eo erant, et diviserunt membratim, et capitibus amputatis foras proiecerunt.
   - `VulgConte (2009)`: cum intrasset Antiochus: apertoque occulto aditu templi, mittentes lapides percusserunt ducem, et eos qui cum eo erant, et diviserunt membratim, et capitibus amputatis foras proiecerunt.
   - `VulgSistina (1590)`: cum intrasset Antiochus: apertoque occulto aditu templi, mittentes lapides percusserunt ducem, et eos qui cum eo erant, et diviserunt membratim, et capitibus amputatis foras proiecerunt.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cum intrasset Antiochus apertoque occulto aditu templi mittentes lapides percusserunt ducem et qui cum eo erant et diviserunt membratim et capitibus amputatis foras proiecerunt
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Per omnia benedictus Deus, qui tradidit impios.
@@ -236,7 +351,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Per omnia benedictus Deus, qui tradidit impios.
   - `VulgConte (2009)`: Per omnia benedictus Deus, qui tradidit impios.
   - `VulgSistina (1590)`: Per omnia benedictus Deus, qui tradidit impios.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: per omnia benedictus Deus qui tradidit impios
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Facturi igitur quinta et vigesima die mensis Casleu purificationem templi, necessarium duximus significare vobis: ut et vos quoque agatis diem scenopegiæ, et diem ignis, qui datus est quando Nehemias ædificato templo et altari obtulit sacrificia.
@@ -245,7 +361,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Facturi igitur quinta et vigesima die mensis Casleu purificationem templi, necessarium duximus significare vobis: ut et vos quoque agatis diem scenopegiæ, et diem ignis, qui datus est quando Nehemias ædificato templo et altari obtulit sacrificia.
   - `VulgConte (2009)`: Facturi igitur quinta et vigesima die mensis Casleu purificationem templi, necessarium duximus significare vobis: ut et vos quoque agatis diem scenopegiæ, et diem ignis, qui datus est quando Nehemias ædificato templo et altari obtulit sacrificia.
   - `VulgSistina (1590)`: Facturi igitur quinta et vigesima die mensis Casleu purificationem templi, necessarium duximus significare vobis: ut et vos quoque agatis diem scenopegiae, et diem ignis, qui datus est quando Nehemias aedificato templo et altari obtulit sacrificia.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: facturi igitur quinta et vicesima mensis casleu purificationem templi necessarium duximus significare vobis ut vos quoque agatis diem scenophegiae et diem ignis qui datus est quando Neemias aedificato templo et altari obtulit sacrificia
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Nam cum in Persidem ducerentur patres nostri, sacerdotes qui tunc cultores Dei erant, acceptum ignem de altari occulte absconderunt in valle, ubi erat puteus altus et siccus, et in eo contutati sunt eum, ita ut omnibus ignotus esset locus.
@@ -254,7 +371,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Nam cum in Persidem ducerentur patres nostri, sacerdotes, qui tunc cultores Dei erant, acceptum ignem de altari occulte absconderunt in valle, ubi erat puteus altus, et siccus, et in eo contutati sunt eum, ita ut omnibus ignotus esset locus.
   - `VulgConte (2009)`: Nam cum in Persidem ducerentur patres nostri, sacerdotes, qui tunc cultores Dei erant, acceptum ignem de altari occulte absconderunt in valle, ubi erat puteus altus, et siccus, et in eo contutati sunt eum, ita ut omnibus ignotus esset locus.
   - `VulgSistina (1590)`: Nam cum in Persidem ducerentur patres nostri, sacerdotes, qui tunc cultores Dei erant, acceptum ignem de altari occulte absconderunt in valle, ubi erat puteus altus, et siccus, et in eo contutati sunt eum, ita ut omnibus ignotus esset locus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: nam cum in Persidem ducerentur patres nostri sacerdotes qui tunc Dei cultores erant acceptum ignem de altario occulte absconderunt in valle ubi erat puteus altus siccus et in eo contutati sunt eum ita ut omnibus ignotus esset locus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cum autem præterissent anni multi, et placuit Deo ut mitteretur Nehemias a rege Persidis, nepotes sacerdotum illorum qui absconderant, misit ad requirendum ignem: et sicut narraverunt nobis, non invenerunt ignem, sed aquam crassam.
@@ -263,7 +381,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cum autem præterissent anni multi, et placuit Deo ut mitteretur Nehemias a rege Persidis: nepotes sacerdotum illorum, qui absconderant, misit ad requirendum ignem: et sicut narraverunt nobis, non invenerunt ignem, sed aquam crassam.
   - `VulgConte (2009)`: Cum autem præterissent anni multi, et placuit Deo ut mitteretur Nehemias a rege Persidis: nepotes sacerdotum illorum, qui absconderant, misit ad requirendum ignem: et sicut narraverunt nobis, non invenerunt ignem, sed aquam crassam.
   - `VulgSistina (1590)`: Cum autem praeterissent anni multi, et placuit Deo ut mitteretur Nehemias a rege Persidis: nepotes sacerdotum illorum, qui absconderant, misit ad requirendum ignem: et sicut narraverunt nobis, non invenerunt ignem, sed aquam crassam.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cum praeterissent autem multi anni et placuit Deo ut mitteretur Neemias a rege Persidis nepotes sacerdotum illorum qui absconderant misit ad requirendum ignem et sicut narraverunt nobis non invenerunt ignem sed aquam crassam
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et jussit eos haurire, et afferre sibi: et sacrificia quæ imposita erant, jussit sacerdos Nehemias aspergi ipsa aqua: et ligna, et quæ erant superposita.
@@ -272,7 +391,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et iussit eos haurire, et afferre sibi: et sacrificia, quæ imposita erant, iussit sacerdos Nehemias aspergi ipsa aqua, et ligna, et quæ erant superposita.
   - `VulgConte (2009)`: Et iussit eos haurire, et afferre sibi: et sacrificia, quæ imposita erant, iussit sacerdos Nehemias aspergi ipsa aqua, et ligna, et quæ erant superposita.
   - `VulgSistina (1590)`: Et iussit eos haurire, et afferre sibi: et sacrificia, quae imposita erant, iussit sacerdos Nehemias aspergi ipsa aqua, et ligna, et quae erant superposita.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et iussit eos haurire et adferre sibi et sacrificia quae inposita erant iussit sacerdos Neemias aspargi aqua ipsa et ligna et quae erant superposita
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Utque hoc factum est, et tempus affuit quo sol refulsit, qui prius erat in nubilo, accensus est ignis magnus, ita ut omnes mirarentur.
@@ -281,7 +401,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Utque hoc factum est, et tempus affuit quo sol refulsit, qui prius erat in nubilo, accensus est ignis magnus, ita ut omnes mirarentur.
   - `VulgConte (2009)`: Utque hoc factum est, et tempus affuit quo sol refulsit, qui prius erat in nubilo, accensus est ignis magnus, ita ut omnes mirarentur.
   - `VulgSistina (1590)`: Utque hoc factum est, et tempus affuit quo sol refulsit, qui prius erat in nubilo, accensus est ignis magnus, ita ut omnes mirarentur.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: utque hoc factum est et tempus adfuit quo sol refulsit qui prius erat in nubilo accensus est ignis magnus ita ut omnes mirarentur
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Orationem autem faciebant omnes sacerdotes, dum consummaretur sacrificium, Jonatha inchoante, ceteris autem respondentibus.
@@ -290,7 +411,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Orationem autem faciebant omnes sacerdotes, dum consummaretur sacrificium, Ionatha inchoante, ceteris autem respondentibus.
   - `VulgConte (2009)`: Orationem autem faciebant omnes sacerdotes, dum consummaretur sacrificium, Ionatha inchoante, ceteris autem respondentibus.
   - `VulgSistina (1590)`: Orationem autem faciebant omnes sacerdotes, dum consummaretur sacrificium, Ionatha inchoante, ceteris autem respondentibus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: orationem autem faciebant omnes sacerdotes dum consummaretur sacrificium Ionatha inchoante ceteris autem respondentibus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 24 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et Nehemiæ erat oratio hunc habens modum: Domine Deus omnium creator, terribilis et fortis, justus et misericors, qui solus est bonus rex,
@@ -299,7 +421,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et Nehemiæ erat oratio hunc habens modum: DOMINE Deus omnium creator, terribilis, et fortis, iustus, et misericors, qui solus est bonus rex,
   - `VulgConte (2009)`: Et Nehemiæ erat oratio hunc habens modum: DOMINE Deus omnium creator, terribilis, et fortis, iustus, et misericors, qui solus est bonus Rex,
   - `VulgSistina (1590)`: Et Nehemiae erat oratio hunc habens modum: DOMINE Deus omnium creator, terribilis, et fortis, iustus, et misericors, qui solus est bonus rex,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et Neemiae erat oratio hunc habens modum Domine Deus omnium creator terribilis et fortis iustus et misericors qui solus es rex bonus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 25 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** solus præstans, solus justus et omnipotens et æternus, qui liberas Israël de omni malo; qui fecisti patres electos, et sanctificasti eos:
@@ -308,7 +431,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: solus præstans, solus iustus, et omnipotens, et æternus, qui liberas Israel de omni malo, qui fecisti patres electos, et sanctificasti eos:
   - `VulgConte (2009)`: solus præstans, solus iustus, et omnipotens, et æternus, qui liberas Israel de omni malo, qui fecisti patres electos, et sanctificasti eos:
   - `VulgSistina (1590)`: solus praestans, solus iustus, et omnipotens, et aeternus, qui liberas Israel de omni malo, qui fecisti patres electos, et sanctificasti eos:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: solus praestans solus iustus et omnipotens et aeternus qui liberas Israhel de omni malo qui fecisti patres electos et sanctificasti eos
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 26 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** accipe sacrificium pro universo populo tuo Israël, et custodi partem tuam, et sanctifica.
@@ -317,7 +441,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: accipe sacrificium pro universo populo tuo Israel, et custodi partem tuam, et sanctifica.
   - `VulgConte (2009)`: accipe sacrificium pro universo populo tuo Israel, et custodi partem tuam, et sanctifica.
   - `VulgSistina (1590)`: accipe sacrificium pro universo populo tuo Israel, et custodi partem tuam, et sanctifica.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: accipe sacrificium pro universo populo tuo Israhel et custodi partem tuam et sanctifica
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 27 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Congrega dispersionem nostram, libera eos qui serviunt gentibus, et contemptos et abominatos respice, ut sciant gentes quia tu es Deus noster.
@@ -326,7 +451,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Congrega dispersionem nostram, libera eos, qui serviunt Gentibus, et contemptos et abominatos respice: ut sciant Gentes quia tu es Deus noster.
   - `VulgConte (2009)`: Congrega dispersionem nostram, libera eos, qui serviunt Gentibus, et contemptos et abominatos respice: ut sciant Gentes quia tu es Deus noster.
   - `VulgSistina (1590)`: Congrega dispersionem nostram, libera eos, qui serviunt Gentibus, et contemptos et abominatos respice: ut sciant Gentes quia tu es Deus noster.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: congrega dispersionem nostram libera eos qui serviunt gentibus contemptos et abominatos respice ut sciant gentes quod tu es Deus noster
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 28 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Afflige opprimentes nos, et contumeliam facientes in superbia.
@@ -335,7 +461,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Afflige opprimentes nos, et contumeliam facientes in superbia.
   - `VulgConte (2009)`: Afflige opprimentes nos, et contumeliam facientes in superbia.
   - `VulgSistina (1590)`: Afflige opprimentes nos, et contumeliam facientes in superbia.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: adflige opprimentes et contumeliam facientes in superbia
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 29 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Constitue populum tuum in loco sancto tuo, sicut dixit Moyses.
@@ -344,7 +471,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Constitue populum tuum in loco sancto tuo, sicut dixit Moyses.
   - `VulgConte (2009)`: Constitue populum tuum in loco sancto tuo, sicut dixit Moyses.
   - `VulgSistina (1590)`: Constitue populum tuum in loco sancto tuo, sicut dixit Moyses.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: constitue populum tuum in loco sancto tuo sicut dixit Moses
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 30 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Sacerdotes autem psallebant hymnos usquequo consumptum esset sacrificium.
@@ -353,7 +481,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Sacerdotes autem psallebant hymnos, usquequo consumptum esset sacrificium.
   - `VulgConte (2009)`: Sacerdotes autem psallebant hymnos, usquequo consumptum esset sacrificium.
   - `VulgSistina (1590)`: Sacerdotes autem psallebant hymnos, usquequo consumptum esset sacrificium.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: sacerdotes autem psallebant hymnos usquequo consumptum esset sacrificium
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 31 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cum autem consumptum esset sacrificium, ex residua aqua Nehemias jussit lapides majores perfundi.
@@ -362,7 +491,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cum autem consumptum esset sacrificium, ex residua aqua Nehemias iussit lapides maiores perfundi.
   - `VulgConte (2009)`: Cum autem consumptum esset sacrificium, ex residua aqua Nehemias iussit lapides maiores perfundi.
   - `VulgSistina (1590)`: Cum autem consumptum esset sacrificium, ex residua aqua Nehemias iussit lapides maiores perfundi.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cum autem consummatum fuisset sacrificium ex residua aqua Neemias iussit lapides maiores perfundi
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 32 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quod ut factum est, ex eis flamma accensa est: sed ex lumine quod refulsit ab altari, consumpta est.
@@ -371,7 +501,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quod ut factum est, ex eis flamma accensa est: sed ex lumine, quod refulsit ab altari, consumpta est.
   - `VulgConte (2009)`: Quod ut factum est, ex eis flamma accensa est: sed ex lumine, quod refulsit ab altari, consumpta est.
   - `VulgSistina (1590)`: Quod ut factum est, ex eis flamma accensa est: sed ex lumine, quod refulsit ab altari, consumpta est.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quod ut factum est flamma ex eis accensa est sed ex lumine quod refulsit ab altari consumpta est
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 33 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ut vero manifestata est res, renuntiatum est regi Persarum quod in loco in quo ignem absconderent hi qui translati fuerant sacerdotes, aqua apparuit, de qua Nehemias, et qui cum eo erant, purificaverunt sacrificia.
@@ -380,7 +511,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ut vero manifestata est res, renunciatum est regi Persarum quod in loco, in quo ignem absconderent hi, qui translati fuerant, sacerdotes, aqua apparuit, de qua Nehemias, et qui cum eo erant, purificaverunt sacrificia.
   - `VulgConte (2009)`: Ut vero manifestata est res, renunciatum est regi Persarum quod in loco, in quo ignem absconderent hi, qui translati fuerant, sacerdotes, aqua apparuit, de qua Nehemias, et qui cum eo erant, purificaverunt sacrificia.
   - `VulgSistina (1590)`: Ut vero manifestata est res, renunciatum est regi Persarum quod in loco, in quo ignem absconderent hi, qui translati fuerant, sacerdotes, aqua apparuit, de qua Nehemias, et qui cum eo erant, purificaverunt sacrificia.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ut vero manifestata essent haec renuntiatum est regi Persarum quod in loco in quo ignem absconderant hii qui translati erant sacerdotes aqua apparuit de qua Neemias et qui cum eo erant purificaverunt sacrificia
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 34 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Considerans autem rex, et rem diligenter examinans, fecit ei templum, ut probaret quod factum erat:
@@ -389,7 +521,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Considerans autem rex, et rem diligenter examinans, fecit ei templum, ut probaret quod factum erat.
   - `VulgConte (2009)`: Considerans autem rex, et rem diligenter examinans, fecit ei templum, ut probaret quod factum erat.
   - `VulgSistina (1590)`: Considerans autem rex, et rem diligenter examinans, fecit ei templum, ut probaret quod factum erat.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: considerans autem rex et rem diligenter examinans fecit ei templum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 35 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et cum probasset, sacerdotibus donavit multa bona, et alia atque alia munera: et accipiens manu sua, tribuebat eis.
@@ -398,7 +531,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et cum probasset, sacerdotibus donavit multa bona, et alia atque alia munera, et accipiens manu sua, tribuebat eis.
   - `VulgConte (2009)`: Et cum probasset, sacerdotibus donavit multa bona, et alia atque alia munera, et accipiens manu sua, tribuebat eis.
   - `VulgSistina (1590)`: et cum probasset, sacerdotibus donavit multa bona, et alia atque alia munera, et accipiens manu sua, tribuebat eis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et si quibus donaverat rex multa bona accipiebat ex hoc et tribuebat
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 36 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Appellavit autem Nehemias hunc locum Nephthar, quod interpretatur Purificatio: vocatur autem apud plures Nephi.
@@ -407,4 +541,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Appellavit autem Nehemias hunc locum Nephthar, quod interpretatur Purificatio. Vocatur autem apud plures Nephi.
   - `VulgConte (2009)`: Appellavit autem Nehemias hunc locum Nephthar, quod interpretatur Purificatio. Vocatur autem apud plures Nephi.
   - `VulgSistina (1590)`: Appellavit autem Nehemias hunc locum Nephthar, quod interpretatur Purificatio. Vocatur autem apud plures Nephi.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: appellavit autem Neemias hoc Nepthar quod interpretatur purificatio vocatur autem apud plures Nephi
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

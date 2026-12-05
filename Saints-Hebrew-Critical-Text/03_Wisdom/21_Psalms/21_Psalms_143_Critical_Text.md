@@ -1,6 +1,6 @@
 # Psalms 143 — Saints Hebrew Critical Text
 
-**Division:** `03_Wisdom` · **Language:** `Hebrew` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:15:31Z`
+**Division:** `03_Wisdom` · **Language:** `Hebrew` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:22:22Z`
 
 **Versification:** Masoretic (MT) numbering. Psalms 10–147 carry MT numbers, one higher than the Septuagint/Vulgate psalm numbers used by the Greek and Latin editions. Numbering anchor for this chapter: `WLC (L)`. Spelling and punctuation follow `MAM (Aleppo)` where it attests the adopted reading.
 
@@ -16,18 +16,124 @@
 | **MAM (Aleppo)** | Miqra 'al-pi ha-Mesorah (Aleppo Codex Tradition, OSIS XML) | Tier 1 | `0.98` | CC BY-SA 3.0 | Ben Asher Tiberian Masoretic (Aleppo-Weighted) |
 | **WLC (L)** | Westminster Leningrad Codex (Firkovich B 19A, 1008 CE) | Tier 1 | `0.96` | Public Domain | Ben Asher Tiberian Masoretic (Leningradensis) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
 | **BenChayyim (1525)** | Jacob ben Chayyim Masoretic Majority Text (Second Rabbinic Bible Tradition) | Tier 3 | Public Domain | Medieval Masoretic Majority / Rabbinic Bible Textus Receptus |
 | **Letteris (1852)** | Meir Halevi Letteris Masoretic Hebrew Bible (1852 / 1866 Edition) | Tier 3 | Public Domain / GPL-3.0 | Van der Hooght / Ben Chayyim / Erfurt Masoretic Majority |
+| **11QPsᵃ (11Q5)** | Great Psalms Scroll — Qumran Cave 11 (ETCBC DSS TF, Owner-Authorized) | Tier 5 | CC BY-NC 4.0 (Abegg / ETCBC DSS — Owner-Authorized Apparatus) | Qumran Psalms 93–150 Scroll (Apparatus Witness) |
+| **BHS (BHSA)** | Biblia Hebraica Stuttgartensia — ETCBC BHSA 2021 (Owner-Authorized) | Tier 5 | CC BY-NC 4.0 (ETCBC / VU Amsterdam — Owner-Authorized Apparatus) | Academic BHS Masoretic Reference Text (Apparatus Witness) |
 
 ### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
 | Source | Status | Reason Excluded from Open Critical Text |
 | :--- | :---: | :--- |
 | Leningrad-USFX [DISREGARDED] | `DISREGARDED_CORRUPT` | AI GATEKEEPER CATCH — DISREGARDED (Corrupt Transcription): Word-boundary spaces were stripped during upstream USFX export and '/' morpheme dividers remain glued inside tokens (e.g., בִּ/שְׁנַ֤תשְׁתַּ֙יִם֙). Superseded by clean WLC TSV and MAM OSIS XML. |
+
+### Versification & Alignment Notes
+- MAM (Aleppo): 142:1 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 142:2 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 142:3 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 142:4 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 142:5 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 142:6 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 142:7 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 142:8 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 144:1 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 144:2 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 144:3 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 144:4 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 144:5 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 144:6 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 144:7 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 144:8 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 144:9 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 144:10 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 144:11 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 144:12 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 144:13 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 144:14 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 144:15 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 142:1 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 142:2 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 142:3 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 142:4 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 142:5 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 142:6 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 142:7 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 142:8 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 144:1 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 144:2 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 144:3 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 144:4 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 144:5 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 144:6 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 144:7 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 144:8 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 144:9 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 144:10 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 144:11 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 144:12 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 144:13 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 144:14 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 144:15 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 142:1 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 142:2 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 142:3 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 142:4 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 142:5 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 142:6 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 142:7 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 142:8 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 144:1 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 144:2 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 144:3 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 144:4 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 144:5 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 144:6 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 144:7 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 144:8 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 144:9 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 144:10 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 144:11 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 144:12 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 144:13 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 144:14 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 144:15 kept in its own chapter (stronger match to its own reference verse)
+- 11QPsᵃ (11Q5): 142:5 kept in its own chapter (stronger match to its own reference verse)
+- 11QPsᵃ (11Q5): 142:6 kept in its own chapter (stronger match to its own reference verse)
+- 11QPsᵃ (11Q5): 142:7 kept in its own chapter (stronger match to its own reference verse)
+- 11QPsᵃ (11Q5): 142:8 kept in its own chapter (stronger match to its own reference verse)
+- 11QPsᵃ (11Q5): 144:1 kept in its own chapter (stronger match to its own reference verse)
+- 11QPsᵃ (11Q5): 144:2 kept in its own chapter (stronger match to its own reference verse)
+- 11QPsᵃ (11Q5): 144:3 kept in its own chapter (stronger match to its own reference verse)
+- 11QPsᵃ (11Q5): 144:4 kept in its own chapter (stronger match to its own reference verse)
+- 11QPsᵃ (11Q5): 144:6 kept in its own chapter (stronger match to its own reference verse)
+- 11QPsᵃ (11Q5): 144:15 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 142:1 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 142:2 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 142:3 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 142:4 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 142:5 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 142:6 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 142:7 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 142:8 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 144:1 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 144:2 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 144:3 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 144:4 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 144:5 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 144:6 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 144:7 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 144:8 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 144:9 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 144:10 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 144:11 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 144:12 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 144:13 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 144:14 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 144:15 kept in its own chapter (stronger match to its own reference verse)
 
 ---
 
@@ -51,28 +157,36 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
 ### Psalms 143:1
+- **Apparatus:** `שְׁמַ֬ע` MAM (Aleppo) WLC (L) BHS (BHSA) BenChayyim (1525) Letteris (1852) **]** **שמעה** 11QPsᵃ (11Q5)
+- **Apparatus:** `בֶּאֱמֻנָֽתְךָ֥` MAM (Aleppo) WLC (L) BHS (BHSA) BenChayyim (1525) Letteris (1852) **]** **באמונתכה** 11QPsᵃ (11Q5)
+- **Apparatus:** `בְּצִדְקָתֶֽךָ׃` MAM (Aleppo) WLC (L) BHS (BHSA) BenChayyim (1525) Letteris (1852) **]** **בצדקתכה׃** 11QPsᵃ (11Q5)
 - *Disregarded Surface Variant:* kept `יְהֹוָ֤ה` over `יְהוָ֤ה` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `בֶּאֱמֻנָֽתְךָ֥` over `בֶּאֱמֻנָתְךָ֥` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 
 ### Psalms 143:2
+- **Apparatus:** `עַבְדֶּ֑ךָ` MAM (Aleppo) WLC (L) BHS (BHSA) BenChayyim (1525) Letteris (1852) **]** **עבדכה** 11QPsᵃ (11Q5)
+- **Apparatus:** `לְפָנֶ֣יךָ` MAM (Aleppo) WLC (L) BHS (BHSA) BenChayyim (1525) Letteris (1852) **]** **לפניכה** 11QPsᵃ (11Q5)
 - *Disregarded Surface Variant:* kept `כׇל־` over `כָל־` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 
 ### Psalms 143:3
+- **Apparatus:** `רָ֘דַ֤ף` MAM (Aleppo) WLC (L) BHS (BHSA) BenChayyim (1525) Letteris (1852) **]** **ירדוף** 11QPsᵃ (11Q5)
 - *Disregarded Surface Variant:* kept `הוֹשִׁבַ֥נִי` over `הוֹשִׁיבַ֥נִי` (WLC (L)) — *Plene / defective spelling (mater lectionis)*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `הוֹשִׁבַ֥נִי / הוֹשִׁיבַ֥נִי`, `הוֹשִׁבַ֥נִי / הֽוֹשִׁיבַ֥נִי` (BenChayyim (1525), Letteris (1852)) — *Apparatus witness, not a variant: Plene / defective spelling (vav or yod as a vowel letter)*
 
 ### Psalms 143:4
-- *Disregarded Surface Variant:* kept `(adopted text)` over `יִשְׁתּוֹמֵ֥ם / יִשְׁתֹּומֵ֥ם` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
+- **Apparatus:** `יִשְׁתּוֹמֵ֥ם לִבִּֽי׃` MAM (Aleppo) WLC (L) BHS (BHSA) BenChayyim (1525) Letteris (1852) **]** **וישתומם לבבי׃** 11QPsᵃ (11Q5)
 
 ### Psalms 143:5
+- **Apparatus:** `פׇּעֳלֶ֑ךָ בְּֽמַעֲשֵׂ֖ה יָדֶ֣יךָ אֲשׂוֹחֵֽחַ׃` MAM (Aleppo) WLC (L) BHS (BHSA) BenChayyim (1525) Letteris (1852) **]** **פועלכה במעשי ידיכה אשיחה׃** 11QPsᵃ (11Q5)
 - *Disregarded Surface Variant:* kept `בְכׇל־` over `בְכָל־` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `פׇּעֳלֶ֑ךָ` over `פָּעֳלֶ֑ךָ` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `אֲשׂוֹחֵֽחַ׃ / אֲשֹׂוחֵֽחַ׃` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ### Psalms 143:6
+- **Apparatus:** `כְּאֶרֶץ־` MAM (Aleppo) WLC (L) BHS (BHSA) BenChayyim (1525) Letteris (1852) **]** **בארץ** 11QPsᵃ (11Q5)
+- **Apparatus:** `לְךָ֣` MAM (Aleppo) WLC (L) BHS (BHSA) BenChayyim (1525) Letteris (1852) **]** **לכה** 11QPsᵃ (11Q5)
 - *Disregarded Surface Variant:* kept `כְּאֶרֶץ־` over `כְּאֶֽרֶץ־` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 
 ### Psalms 143:7
+- **Apparatus:** `פָּנֶ֣יךָ` MAM (Aleppo) WLC (L) BHS (BHSA) BenChayyim (1525) Letteris (1852) **]** **פניכה** 11QPsᵃ (11Q5)
 - *Disregarded Surface Variant:* kept `יְהֹוָה֮` over `יְהוָה֮` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `כָּלְתָ֢ה` over `כָּלְתָ֪ה` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 
@@ -83,24 +197,20 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ### Psalms 143:9
 - *Disregarded Surface Variant:* kept `יְהֹוָ֗ה` over `יְהוָ֗ה` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `כִסִּֽתִי׃ / כִסִּֽיתִי׃` (Letteris (1852)) — *Apparatus witness, not a variant: Plene / defective spelling (vav or yod as a vowel letter)*
 
 ### Psalms 143:10
 - *Disregarded Surface Variant:* kept `לַ֥עֲשׂ֣וֹת` over `לַֽעֲשׂ֣וֹת` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `אַתָּ֢ה` over `אַתָּ֪ה` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `לַ֥עֲשׂ֣וֹת / לַֽעֲשֹׂ֣ות`, `מִישֽׁוֹר׃ / מִישֹֽׁור׃` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ### Psalms 143:11
 - *Disregarded Surface Variant:* kept `לְמַעַן־` over `לְמַֽעַן־` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `יְהֹוָ֣ה` over `יְהוָ֣ה` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `תּוֹצִ֖יא` over `תוֹצִ֖יא` (WLC (L)) — *Pointing convention, Aleppo tradition (MAM) vs Leningrad (WLC): dagesh*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `תּוֹצִ֖יא / תוֹצִ֖יא`, `תּוֹצִ֖יא / תוֹצִ֖יא` (BenChayyim (1525), Letteris (1852)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ### Psalms 143:12
 - *Disregarded Surface Variant:* kept `תַּצְמִ֢ית` over `תַּצְמִ֪ית` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `כׇּל־` over `כָּל־` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `צֹרְרֵ֣י` over `צֹרֲרֵ֣י` (WLC (L)) — *Pointing convention, Aleppo tradition (MAM) vs Leningrad (WLC): shewa / hataf*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `צֹרְרֵ֣י / צֹרֲרֵ֣י`, `צֹרְרֵ֣י / צֹֽרֲרֵ֣י` (BenChayyim (1525), Letteris (1852)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ---
 
@@ -112,6 +222,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: מִזְמ֗וֹר לְדָ֫וִ֥ד יְהוָ֤ה ׀ שְׁמַ֬ע תְּפִלָּתִ֗י הַאֲזִ֥ינָה אֶל־תַּחֲנוּנַ֑י בֶּאֱמֻנָתְךָ֥ עֲ֝נֵ֗נִי בְּצִדְקָתֶֽךָ׃
   - `BenChayyim (1525)`: מִזְמ֗וֹר לְדָ֫וִ֥ד יְהוָ֤ה ׀ שְׁמַ֬ע תְּפִלָּתִ֗י הַאֲזִ֥ינָה אֶל־תַּחֲנוּנַ֑י בֶּאֱמֻנָתְךָ֥ עֲ֝נֵ֗נִי בְּצִדְקָתֶֽךָ׃
   - `Letteris (1852)`: מִזְמ֗וֹר לְדָ֫וִ֥ד יְהֹוָ֤ה ׀ שְׁמַ֬ע תְּפִלָּתִ֗י הַֽאֲזִ֥ינָה אֶל־תַּֽחֲנוּנַ֑י בֶּֽאֱמֻנָֽתְךָ֥ עֲ֝נֵ֗נִי בְּצִדְקָתֶֽךָ׃
+  - `11QPsᵃ (11Q5)`: מזמור לדויד יהוה שמעה תפלתי האזינה אל תחנוני באמונתכה ענני בצדקתכה׃
+  - `BHS (BHSA)`: מִזְמֹ֗ור לְדָ֫וִ֥ד יְהוָ֤ה׀ שְׁמַ֬ע תְּפִלָּתִ֗י הַאֲזִ֥ינָה אֶל־תַּחֲנוּנַ֑י בֶּאֱמֻנָתְךָ֥ עֲ֝נֵ֗נִי בְּצִדְקָתֶֽךָ׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 2 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -120,6 +232,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וְאַל־תָּב֣וֹא בְ֭מִשְׁפָּט אֶת־עַבְדֶּ֑ךָ כִּ֤י לֹֽא־יִצְדַּ֖ק לְפָנֶ֣יךָ כָל־חָֽי׃
   - `BenChayyim (1525)`: וְאַל־תָּב֣וֹא בְ֭מִשְׁפָּט אֶת־עַבְדֶּ֑ךָ כִּ֤י לֹֽא־יִצְדַּ֖ק לְפָנֶ֣יךָ כָל־חָֽי׃
   - `Letteris (1852)`: וְאַל־תָּב֣וֹא בְ֭מִשְׁפָּט אֶת־עַבְדֶּ֑ךָ כִּ֤י לֹֽא־יִצְדַּ֖ק לְפָנֶ֣יךָ כָל־חָֽי׃
+  - `11QPsᵃ (11Q5)`: ואל תבוא במשפט את עבדכה כי לוא יצדק לפניכה כול חי׃
+  - `BHS (BHSA)`: וְאַל־תָּבֹ֣וא בְ֭מִשְׁפָּט אֶת־עַבְדֶּ֑ךָ כִּ֤י לֹֽא־יִצְדַּ֖ק לְפָנֶ֣יךָ כָל־חָֽי׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 1 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -128,6 +242,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: כִּ֥י רָ֘דַ֤ף אוֹיֵ֨ב ׀ נַפְשִׁ֗י דִּכָּ֣א לָ֭אָרֶץ חַיָּתִ֑י הוֹשִׁיבַ֥נִי בְ֝מַחֲשַׁכִּ֗ים כְּמֵתֵ֥י עוֹלָֽם׃
   - `BenChayyim (1525)`: כִּ֥י רָ֘דַ֤ף אוֹיֵ֨ב ׀ נַפְשִׁ֗י דִּכָּ֣א לָ֭אָרֶץ חַיָּתִ֑י הוֹשִׁיבַ֥נִי בְ֝מַחֲשַׁכִּ֗ים כְּמֵתֵ֥י עוֹלָֽם׃
   - `Letteris (1852)`: כִּ֥י רָ֘דַ֤ף אוֹיֵ֨ב ׀ נַפְשִׁ֗י דִּכָּ֣א לָאָ֣רֶץ חַיָּתִ֑י הֽוֹשִׁיבַ֥נִי בְ֝מַֽחֲשַׁכִּ֗ים כְּמֵתֵ֥י עוֹלָֽם׃
+  - `11QPsᵃ (11Q5)`: כי ירדוף אויב נפשי דכא לארץ חיתי הושיבני במחשכים כמיתי עולם׃
+  - `BHS (BHSA)`: כִּ֥י רָ֘דַ֤ף אֹויֵ֨ב׀ נַפְשִׁ֗י דִּכָּ֣א לָ֭אָרֶץ חַיָּתִ֑י הֹושִׁיבַ֥נִי בְ֝מַחֲשַׁכִּ֗ים כְּמֵתֵ֥י עֹולָֽם׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 1 surface variation(s) (Plene / defective spelling (mater lectionis)).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -136,6 +252,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וַתִּתְעַטֵּ֣ף עָלַ֣י רוּחִ֑י בְּ֝תוֹכִ֗י יִשְׁתּוֹמֵ֥ם לִבִּֽי׃
   - `BenChayyim (1525)`: וַתִּתְעַטֵּ֣ף עָלַ֣י רוּחִ֑י בְּ֝תוֹכִ֗י יִשְׁתֹּומֵ֥ם לִבִּֽי׃
   - `Letteris (1852)`: וַתִּתְעַטֵּ֣ף עָלַ֣י רוּחִ֑י בְּ֝תוֹכִ֗י יִשְׁתּוֹמֵ֥ם לִבִּֽי׃
+  - `11QPsᵃ (11Q5)`: ותתעטף עלי רוחי בתוכי וישתומם לבבי׃
+  - `BHS (BHSA)`: וַתִּתְעַטֵּ֣ף עָלַ֣י רוּחִ֑י בְּ֝תֹוכִ֗י יִשְׁתֹּומֵ֥ם לִבִּֽי׃
 - **Philological Rationale:** Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -144,6 +262,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: זָ֘כַ֤רְתִּי יָמִ֨ים ׀ מִקֶּ֗דֶם הָגִ֥יתִי בְכָל־פָּעֳלֶ֑ךָ בְּֽמַעֲשֵׂ֖ה יָדֶ֣יךָ אֲשׂוֹחֵֽחַ׃
   - `BenChayyim (1525)`: זָ֘כַ֤רְתִּי יָמִ֨ים ׀ מִקֶּ֗דֶם הָגִ֥יתִי בְכָל־פָּעֳלֶ֑ךָ בְּֽמַעֲשֵׂ֖ה יָדֶ֣יךָ אֲשֹׂוחֵֽחַ׃
   - `Letteris (1852)`: זָ֘כַ֤רְתִּי יָמִ֨ים ׀ מִקֶּ֗דֶם הָגִ֥יתִי בְכָל־פָּֽעֳלֶ֑ךָ בְּמַֽעֲשֵׂ֖ה יָדֶ֣יךָ אֲשׂוֹחֵֽחַ׃
+  - `11QPsᵃ (11Q5)`: זכרתי ימים מקדם הגיתי בכול פועלכה במעשי ידיכה אשיחה׃
+  - `BHS (BHSA)`: זָ֘כַ֤רְתִּי יָמִ֨ים׀ מִקֶּ֗דֶם הָגִ֥יתִי בְכָל־פָּעֳלֶ֑ךָ בְּֽמַעֲשֵׂ֖ה יָדֶ֣יךָ אֲשֹׂוחֵֽחַ׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 2 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -152,6 +272,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: פֵּרַ֣שְׂתִּי יָדַ֣י אֵלֶ֑יךָ נַפְשִׁ֓י ׀ כְּאֶֽרֶץ־עֲיֵפָ֖ה לְךָ֣ סֶֽלָה׃
   - `BenChayyim (1525)`: פֵּרַ֣שְׂתִּי יָדַ֣י אֵלֶ֑יךָ נַפְשִׁ֓י ׀ כְּאֶֽרֶץ־עֲיֵפָ֖ה לְךָ֣ סֶֽלָה׃
   - `Letteris (1852)`: פֵּרַ֣שְׂתִּי יָדַ֣י אֵלֶ֑יךָ נַפְשִׁ֓י ׀ כְּאֶֽרֶץ־עֲיֵפָ֖ה לְךָ֣ סֶֽלָה׃
+  - `11QPsᵃ (11Q5)`: פרשתי ידי […] נפשי בארץ עיפה לכה סלה׃
+  - `BHS (BHSA)`: פֵּרַ֣שְׂתִּי יָדַ֣י אֵלֶ֑יךָ נַפְשִׁ֓י׀ כְּאֶֽרֶץ־עֲיֵפָ֖ה לְךָ֣ סֶֽלָה׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 1 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -160,6 +282,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: מַ֘הֵ֤ר עֲנֵ֨נִי ׀ יְהוָה֮ כָּלְתָ֪ה ר֫וּחִ֥י אַל־תַּסְתֵּ֣ר פָּנֶ֣יךָ מִמֶּ֑נִּי וְ֝נִמְשַׁ֗לְתִּי עִם־יֹ֥רְדֵי בֽוֹר׃
   - `BenChayyim (1525)`: מַ֘הֵ֤ר עֲנֵ֨נִי ׀ יְהוָה֮ כָּלְתָ֪ה ר֫וּחִ֥י אַל־תַּסְתֵּ֣ר פָּנֶ֣יךָ מִמֶּ֑נִּי וְ֝נִמְשַׁ֗לְתִּי עִם־יֹ֥רְדֵי בֽוֹר׃
   - `Letteris (1852)`: מַ֘הֵ֤ר עֲנֵ֨נִי ׀ יְהֹוָה֘ כָּֽלְתָ֪ה ר֫וּחִ֥י אַל־תַּסְתֵּ֣ר פָּנֶ֣יךָ מִמֶּ֑נִּי וְ֝נִמְשַׁ֗לְתִּי עִם־יֹ֥רְדֵי בֽוֹר׃
+  - `11QPsᵃ (11Q5)`: מהר ענני יהוה […] […] אל תסתר פניכה ממני ונמשלתי עם […] בור׃
+  - `BHS (BHSA)`: מַ֘הֵ֤ר עֲנֵ֨נִי׀ יְהוָה֮ כָּלְתָ֢ה ר֫וּחִ֥י אַל־תַּסְתֵּ֣ר פָּנֶ֣יךָ מִמֶּ֑נִּי וְ֝נִמְשַׁ֗לְתִּי עִם־יֹ֥רְדֵי בֹֽור׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 2 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -168,6 +292,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: הַשְׁמִ֘יעֵ֤נִי בַבֹּ֨קֶר ׀ חַסְדֶּךָ֮ כִּֽי־בְךָ֪ בָ֫טָ֥חְתִּי הוֹדִיעֵ֗נִי דֶּֽרֶךְ־ז֥וּ אֵלֵ֑ךְ כִּֽי־אֵ֝לֶיךָ נָשָׂ֥אתִי נַפְשִֽׁי׃
   - `BenChayyim (1525)`: הַשְׁמִ֘יעֵ֤נִי בַבֹּ֨קֶר ׀ חַסְדֶּךָ֮ כִּֽי־בְךָ֪ בָ֫טָ֥חְתִּי הוֹדִיעֵ֗נִי דֶּֽרֶךְ־ז֥וּ אֵלֵ֑ךְ כִּֽי־אֵ֝לֶיךָ נָשָׂ֥אתִי נַפְשִֽׁי׃
   - `Letteris (1852)`: הַשְׁמִ֘יעֵ֤נִי בַבֹּ֨קֶר ׀ חַסְדֶּךָ֘ כִּֽי־בְךָ֪ בָ֫טָ֥חְתִּי הֽוֹדִיעֵ֗נִי דֶּֽרֶךְ־ז֥וּ אֵלֵ֑ךְ כִּֽי־אֵ֝לֶ֗יךָ נָשָׂ֥אתִי נַפְשִֽׁי׃
+  - `11QPsᵃ (11Q5)`: […] בבוקר חסדכה […] בכה בטחתי הודיעני דרך זו אלך […] אליכה […] […]
+  - `BHS (BHSA)`: הַשְׁמִ֘יעֵ֤נִי בַבֹּ֨קֶר׀ חַסְדֶּךָ֮ כִּֽי־בְךָ֢ בָ֫טָ֥חְתִּי הֹודִיעֵ֗נִי דֶּֽרֶךְ־ז֥וּ אֵלֵ֑ךְ כִּֽי־אֵ֝לֶיךָ נָשָׂ֥אתִי נַפְשִֽׁי׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 3 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -176,6 +302,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: הַצִּילֵ֖נִי מֵאֹיְבַ֥י ׀ יְהוָ֗ה אֵלֶ֥יךָ כִסִּֽתִי׃
   - `BenChayyim (1525)`: הַצִּילֵ֖נִי מֵאֹיְבַ֥י ׀ יְהוָ֗ה אֵלֶ֥יךָ כִסִּֽתִי׃
   - `Letteris (1852)`: הַצִּילֵ֖נִי מֵאֹֽיְבַ֥י ׀ יְ֜הֹוָ֗ה אֵלֶ֥יךָ כִסִּֽיתִי׃
+  - `BHS (BHSA)`: הַצִּילֵ֖נִי מֵאֹיְבַ֥י׀ יְהוָ֗ה אֵלֶ֥יךָ כִסִּֽתִי׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 1 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -184,6 +311,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: לַמְּדֵ֤נִי ׀ לַֽעֲשׂ֣וֹת רְצוֹנֶךָ֮ כִּֽי־אַתָּ֪ה אֱל֫וֹהָ֥י רוּחֲךָ֥ טוֹבָ֑ה תַּ֝נְחֵ֗נִי בְּאֶ֣רֶץ מִישֽׁוֹר׃
   - `BenChayyim (1525)`: לַמְּדֵ֤נִי ׀ לַֽעֲשֹׂ֣ות רְצוֹנֶךָ֮ כִּֽי־אַתָּ֪ה אֱל֫וֹהָ֥י רוּחֲךָ֥ טוֹבָ֑ה תַּ֝נְחֵ֗נִי בְּאֶ֣רֶץ מִישֹֽׁור׃
   - `Letteris (1852)`: לַמְּדֵ֤נִי ׀ לַֽעֲשׂ֣וֹת רְצוֹנֶךָ֘ כִּֽי־אַתָּ֪ה אֱל֫וֹהָ֥י רֽוּחֲךָ֥ טוֹבָ֑ה תַּ֝נְחֵ֗נִי בְּאֶ֣רֶץ מִישֽׁוֹר׃
+  - `BHS (BHSA)`: לַמְּדֵ֤נִי׀ לַֽעֲשֹׂ֣ות רְצֹונֶךָ֮ כִּֽי־אַתָּ֢ה אֱלֹ֫והָ֥י רוּחֲךָ֥ טֹובָ֑ה תַּ֝נְחֵ֗נִי בְּאֶ֣רֶץ מִישֹֽׁור׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 2 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -192,6 +320,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: לְמַֽעַן־שִׁמְךָ֣ יְהוָ֣ה תְּחַיֵּ֑נִי בְּצִדְקָתְךָ֓ ׀ תוֹצִ֖יא מִצָּרָ֣ה נַפְשִֽׁי׃
   - `BenChayyim (1525)`: לְמַֽעַן־שִׁמְךָ֣ יְהוָ֣ה תְּחַיֵּ֑נִי בְּצִדְקָתְךָ֓ ׀ תוֹצִ֖יא מִצָּרָ֣ה נַפְשִֽׁי׃
   - `Letteris (1852)`: לְמַֽעַן־שִׁמְךָ֣ יְהֹוָ֣ה תְּחַיֵּ֑נִי בְּצִדְקָֽתְךָ֓ ׀ תוֹצִ֖יא מִצָּרָ֣ה נַפְשִֽׁי׃
+  - `BHS (BHSA)`: לְמַֽעַן־שִׁמְךָ֣ יְהוָ֣ה תְּחַיֵּ֑נִי בְּצִדְקָתְךָ֓׀ תֹוצִ֖יא מִצָּרָ֣ה נַפְשִֽׁי׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 3 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention; Pointing convention, Aleppo tradition (MAM) vs Leningrad (WLC): dagesh).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -200,4 +329,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וּֽבְחַסְדְּךָ֮ תַּצְמִ֪ית אֹ֫יְבָ֥י וְֽ֭הַאֲבַדְתָּ כָּל־צֹרֲרֵ֣י נַפְשִׁ֑י כִּ֝֗י אֲנִ֣י עַבְדֶּֽךָ׃
   - `BenChayyim (1525)`: וּֽבְחַסְדְּךָ֮ תַּצְמִ֪ית אֹ֫יְבָ֥י וְֽ֭הַאֲבַדְתָּ כָּל־צֹרֲרֵ֣י נַפְשִׁ֑י כִּ֝֗י אֲנִ֣י עַבְדֶּֽךָ׃
   - `Letteris (1852)`: וּֽבְחַסְדְּךָ֘ תַּצְמִ֪ית אֹֽ֫יְבָ֥י וְ֭הַֽאֲבַדְתָּ כָּל־צֹֽרֲרֵ֣י נַפְשִׁ֑י כִּ֝֗י אֲנִ֣י עַבְדֶּֽךָ׃
+  - `BHS (BHSA)`: וּֽבְחַסְדְּךָ֮ תַּצְמִ֢ית אֹ֫יְבָ֥י וְֽ֭הַאֲבַדְתָּ כָּל־צֹרֲרֵ֣י נַפְשִׁ֑י כִּ֝֗י אֲנִ֣י עַבְדֶּֽךָ׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 3 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention; Pointing convention, Aleppo tradition (MAM) vs Leningrad (WLC): shewa / hataf).

@@ -26,6 +26,7 @@ from .catalog import (
     VERSIFICATION_ANCHORS,
     WITNESS_BOOK_EXCLUSIONS,
     BookSpec,
+    chapters_for_language,
     is_apparatus_only,
     get_books_for_language,
     stream_of,
@@ -676,8 +677,9 @@ class CriticalTextEngine:
         if book_slug not in BOOKS_BY_SLUG:
             raise KeyError(f"Unknown book '{book_slug}'.")
         book = BOOKS_BY_SLUG[book_slug]
-        if not 1 <= int(chapter) <= book.chapters:
-            raise ValueError(f"{book.title} has {book.chapters} chapters; chapter {chapter} does not exist.")
+        max_ch = chapters_for_language(book, lang)
+        if not 1 <= int(chapter) <= max_ch:
+            raise ValueError(f"{book.title} ({lang.title()}) has {max_ch} chapters; chapter {chapter} does not exist.")
 
         scope_witnesses = [w for w in self.list_witnesses(lang) if _in_scope(w, book)]
         admitted = [w for w in scope_witnesses if w["status"] == "ADMITTED"]
@@ -739,7 +741,7 @@ class CriticalTextEngine:
                 # the Saints Latin column and the Clementine number Jeremiah 25–51 differently.
                 same_edition = witness_family(w) == witness_family(anchor)
                 neighbour_reference = None
-                if lang == "greek" and book.testament == "OT":
+                if lang == "hebrew" or (lang == "greek" and book.testament == "OT"):
                     neighbour_reference = {(c, v): _strip_doubtful(t)
                         for c in range(chapter - width, chapter + width + 1) if c != chapter
                         for v, t in book_texts[anchor_sig].get(c, {}).items()}
@@ -810,6 +812,8 @@ class CriticalTextEngine:
                 language=lang,
                 external_apparatus=ext_app.get(v, []),
                 pivot_preference=[base_sig] if base_sig else None,
+                book_slug=book.slug,
+                chapter=chapter,
             )
             cv.absent_witnesses = absent
             cv.doubtful_witnesses = sorted(s for s, t in texts.items() if t.startswith(DOUBTFUL_OPEN) and t.endswith(DOUBTFUL_CLOSE))
@@ -822,6 +826,7 @@ class CriticalTextEngine:
             cv.single_stream = single_stream_notes.get(v, "")
             cv.apparatus_texts = {s: m[v] for s, m in appar_by_sig.items() if v in m}
             cv.apparatus_refs = {s: appar_moved[s][v] for s in cv.apparatus_texts if v in appar_moved.get(s, {})}
+            cv.open_apparatus_sigla = {str(w["siglum"]) for w in appar_meta if int(w.get("tier", 5)) < 5}
             collated.append(cv)
 
         return {
@@ -988,6 +993,8 @@ class CriticalTextEngine:
         adjudications = brain.adjudicate_chapter(lang, book.title, chapter, collated_list)
         for cv, adj in zip(collated_list, adjudications):
             record_apparatus_witnesses(cv, adj, lang)
+            if hasattr(brain, "refresh_verse_review"):
+                brain.refresh_verse_review(adj, cv, lang)
 
         now = utc_now()
         with get_conn() as conn:
@@ -1210,7 +1217,7 @@ class CriticalTextEngine:
             "edition_title": f"Saints {lang.title()} Critical Text",
             "home_path": str(CRITICAL_OUTPUT_ROOTS[lang]),
             "total_books": len(books),
-            "total_chapters_in_canon": sum(b.chapters for b in books),
+            "total_chapters_in_canon": sum(chapters_for_language(b, lang) for b in books),
             "saved_chapter_count": len(saved),
             "saved_verse_count": sum(int(r.get("verse_count", 0)) for r in saved),
             "locked_verse_count": sum(int(r.get("locked_count", 0)) for r in saved),
@@ -1375,10 +1382,14 @@ class CriticalTextEngine:
                 conn, book_slug=book_slug, chapter=int(chapter), verse=int(verse), language=language
             )
 
-    def concordance_verse_in_language(self, language: str, book_slug: str, chapter: int, verse: int) -> List[Tuple[int, int]]:
-        """Saints.Bible chapter:verse -> the same verse in ``language``'s own Studio numbering ([] if none)."""
+    def concordance_verse_in_language(
+        self, language: str, book_slug: str, chapter: int, verse: int, subverse: int = 0
+    ) -> List[Tuple[int, int]]:
+        """Anchor chapter:verse -> the same verse in ``language``'s own Studio numbering ([] if none)."""
         from .lexica import versification
 
+        if int(subverse) == versification.EXTRA_SITE_SUBVERSE:
+            return list(versification.from_extra_site_anchor(language, book_slug, int(chapter), int(verse)))
         return list(versification.from_saints(language, book_slug, int(chapter), int(verse)))
 
     def seed_concordance_lexicons(
@@ -1442,3 +1453,18 @@ class CriticalTextEngine:
     def export_concordance_pack(self, out_dir: Optional[Path] = None) -> Dict[str, Any]:
         with get_conn() as conn:
             return export_saints_bible_pack(conn, out_dir=out_dir)
+
+    # ------------------------------------------------------------------
+    # English-Friendly Greek & Hebrew Latinized Transliteration
+    # ------------------------------------------------------------------
+    def transliterate(self, text: str, language: str) -> str:
+        """Transliterate Greek, Hebrew, or Aramaic text into readable Latin letters."""
+        from .translit import transliterate as _tr
+
+        return _tr(text, language)
+
+    def transliterate_mixed(self, text: str) -> str:
+        """Transliterate any Greek/Hebrew spans embedded inside mixed apparatus or formula text."""
+        from .translit import transliterate_mixed as _tr_mixed
+
+        return _tr_mixed(text)

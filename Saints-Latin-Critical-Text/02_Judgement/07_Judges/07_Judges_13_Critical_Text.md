@@ -1,8 +1,8 @@
 # Judges 13 — Saints Latin Critical Text
 
-**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:16:34Z`
+**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:24:08Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -64,23 +60,67 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
+### Judges 13:1
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Judges 13:2
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **vir** Stuttgart-BSV
+- **Apparatus:** `vir` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Judges 13:4
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **vinum** Stuttgart-BSV
+- **Apparatus:** `vinum` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `nec immundum quidquam` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **ne inmundum quicquam** Stuttgart-BSV
+
 ### Judges 13:5
-- **Apparatus:** `concipies, et` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **om.** VulgSistina (1590)
+- **Apparatus:** `concipies, et` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) **]** **om.** VulgSistina (1590)
+- *Disregarded Surface Variant:* kept `(adopted text)` over `nazaræus / nazareus`, `Israël / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Judges 13:6
+- **Apparatus:** `suum,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
 
 ### Judges 13:7
-- **Apparatus:** `om.` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **et** VulgSistina (1590)
+- **Apparatus:** `nec` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **et** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **et** Stuttgart-BSV VulgSistina (1590)
+- **Apparatus:** `suæ` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `immundo: / inmundo`, `nazaræus / nazareus` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Judges 13:8
+- **Apparatus:** `Dominum,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Deum** Stuttgart-BSV
+
+### Judges 13:9
+- **Apparatus:** `deprecantem` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **precantem** Stuttgart-BSV
+- **Apparatus:** `Dei` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Domini** Stuttgart-BSV
 
 ### Judges 13:10
 - *Disregarded Surface Variant:* kept `(adopted text)` over `nuntiavitque / nunciavitque`, `nuntiavitque / nunciavitque`, `nuntiavitque / nunciavitque` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
+### Judges 13:14
+- *Disregarded Surface Variant:* kept `(adopted text)` over `quidquid / quicquid`, `immundo: / inmundo` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### Judges 13:15
-- *Disregarded Surface Variant:* kept `(adopted text)` over `hædum / hœdum`, `hædum / hœdum`, `hædum / hoedum` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `acquiescas / adquiescas`, `hædum / hedum`, `hædum / hœdum`, `hædum / hœdum`, `hædum / hoedum` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Judges 13:16
+- **Apparatus:** `si` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **sin** Stuttgart-BSV
+- **Apparatus:** `Domini` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Dei** Stuttgart-BSV
 
 ### Judges 13:19
-- *Disregarded Surface Variant:* kept `(adopted text)` over `hædum / hœdum`, `hædum / hœdum`, `hædum / hoedum` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `hædum / hedum`, `hædum / hœdum`, `hædum / hœdum`, `hædum / hoedum` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Judges 13:20
+- **Apparatus:** `pariter` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **pariter** Stuttgart-BSV
+- **Apparatus:** `vidissent` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **vidisset** Stuttgart-BSV
+
+### Judges 13:21
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **non** Stuttgart-BSV
+- **Apparatus:** `non` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **esse** Stuttgart-BSV
+- **Apparatus:** `esse,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
 
 ### Judges 13:22
-- **Apparatus:** `Deum.` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **Dominum.** VulgSistina (1590)
+- **Apparatus:** `Deum.` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) **]** **Dominum.** VulgSistina (1590)
 
 ---
 
@@ -93,7 +133,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Rursumque filii Israel fecerunt malum in conspectu Domini: qui tradidit eos in manus Philisthinorum quadraginta annis.
   - `VulgConte (2009)`: Rursumque filii Israel fecerunt malum in conspectu Domini: qui tradidit eos in manus Philisthinorum quadraginta annis.
   - `VulgSistina (1590)`: Rursumque filii Israel fecerunt malum in conspectu Domini: qui tradidit eos in manus Philisthinorum quadraginta annis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: rursumque filii Israhel fecerunt malum in conspectu Domini qui tradidit eos in manus Philisthinorum quadraginta annis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Erat autem quidam vir de Saraa, et de stirpe Dan, nomine Manue, habens uxorem sterilem.
@@ -102,7 +143,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Erat autem quidam vir de Saraa, et de stirpe Dan, nomine Manue, habens uxorem sterilem.
   - `VulgConte (2009)`: Erat autem quidam vir de Saraa, et de stirpe Dan, nomine Manue, habens uxorem sterilem.
   - `VulgSistina (1590)`: Erat autem quidam vir de Saraa, et de stirpe Dan, nomine Manue, habens uxorem sterilem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: erat autem vir quidam de Saraa et de stirpe Dan nomine Manue habens uxorem sterilem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cui apparuit angelus Domini, et dixit ad eam: Sterilis es et absque liberis: sed concipies, et paries filium.
@@ -111,7 +153,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cui apparuit Angelus Domini, et dixit ad eam: Sterilis es et absque liberis: sed concipies et paries filium:
   - `VulgConte (2009)`: Cui apparuit Angelus Domini, et dixit ad eam: Sterilis es et absque liberis: sed concipies et paries filium:
   - `VulgSistina (1590)`: Cui apparuit Angelus Domini, et dixit ad eam: Sterilis es et absque liberis: sed concipies et paries filium:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cui apparuit angelus Domini et dixit ad eam sterilis es et absque liberis sed concipies et paries filium
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cave ergo ne bibas vinum ac siceram, nec immundum quidquam comedas:
@@ -120,7 +163,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cave ergo ne bibas vinum ac siceram, nec immundum quidquam comedas:
   - `VulgConte (2009)`: Cave ergo ne bibas vinum ac siceram, nec immundum quidquam comedas:
   - `VulgSistina (1590)`: Cave ergo ne bibas vinum ac siceram, nec immundum quidquam comedas:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cave ergo ne vinum bibas ac siceram ne inmundum quicquam comedas
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** quia concipies, et paries filium, cujus non tanget caput novacula: erit enim nazaræus Dei ab infantia sua et ex matris utero, et ipse incipiet liberare Israël de manu Philisthinorum.
@@ -129,7 +173,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: quia concipies, et paries filium, cuius non tanget caput novacula: erit enim nazaræus Dei ab infantia sua, et ex matris utero, et ipse incipiet liberare Israel de manu Philisthinorum.
   - `VulgConte (2009)`: quia concipies, et paries filium, cuius non tanget caput novacula: erit enim Nazaræus Dei ab infantia sua, et ex matris utero, et ipse incipiet liberare Israel de manu Philisthinorum.
   - `VulgSistina (1590)`: quia paries filium, cuius non tanget caput novacula: erit enim nazaraeus Dei ab infantia sua, et ex matris utero, et ipse incipiet liberare Israel de manu Philisthinorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quia concipies et paries filium cuius non tanget caput novacula erit enim nazareus Dei ab infantia sua et ex matris utero et ipse incipiet liberare Israhel de manu Philisthinorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quæ cum venisset ad maritum suum, dixit ei: Vir Dei venit ad me, habens vultum angelicum, terribilis nimis. Quem cum interrogassem quis esset, et unde venisset, et quo nomine vocaretur, noluit mihi dicere:
@@ -138,7 +183,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quæ cum venisset ad maritum suum, dixit ei: Vir Dei venit ad me, habens vultum angelicum, terribilis nimis. Quem cum interrogassem, quis esset, et unde venisset, et quo nomine vocaretur, noluit mihi dicere:
   - `VulgConte (2009)`: Quæ cum venisset ad maritum suum, dixit ei: Vir Dei venit ad me, habens vultum angelicum, terribilis nimis. Quem cum interrogassem, quis esset, et unde venisset, et quo nomine vocaretur, noluit mihi dicere:
   - `VulgSistina (1590)`: Quae cum venisset ad maritum suum, dixit ei: Vir Dei venit ad me, habens vultum angelicum, terribilis nimis. Quem cum interrogassem, quis esset, et unde venisset, et quo nomine vocaretur, noluit mihi dicere:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quae cum venisset ad maritum dixit ei vir Dei venit ad me habens vultum angelicum terribilis nimis quem cum interrogassem quis esset et unde venisset et quo nomine vocaretur noluit mihi dicere
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** sed hoc respondit: Ecce concipies et paries filium: cave ne vinum bibas, nec siceram, et ne aliquo vescaris immundo: erit enim puer nazaræus Dei ab infantia sua, ex utero matris suæ usque ad diem mortis suæ.
@@ -147,7 +193,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: sed hoc respondit: Ecce concipies et paries filium: cave ne vinum bibas, nec siceram, et ne aliquo vescaris immundo: erit enim puer nazaræus Dei ab infantia sua, ex utero matris suæ usque ad diem mortis suæ.
   - `VulgConte (2009)`: sed hoc respondit: Ecce concipies et paries filium: cave ne vinum bibas, nec siceram, et ne aliquo vescaris immundo: erit enim puer Nazaræus Dei ab infantia sua, ex utero matris suæ usque ad diem mortis suæ.
   - `VulgSistina (1590)`: sed hoc respondit: Ecce concipies et paries filium: cave ne vinum bibas, nec siceram, et ne aliquo vescaris immundo: erit enim puer nazaraeus Dei ab infantia sua, et ex utero matris suae usque ad diem mortis suae.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: sed hoc respondit ecce concipies et paries filium cave ne vinum bibas et siceram et ne aliquo vescaris inmundo erit enim puer nazareus Dei ab infantia sua et ex utero matris usque ad diem mortis suae
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Oravit itaque Manue Dominum, et ait: Obsecro, Domine, ut vir Dei, quem misisti, veniat iterum, et doceat nos quid debeamus facere de puero, qui nasciturus est.
@@ -156,7 +203,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Oravit itaque Manue Dominum, et ait: Obsecro Domine, ut vir Dei, quem misisti, veniat iterum, et doceat nos quid debeamus facere de puero, qui nasciturus est.
   - `VulgConte (2009)`: Oravit itaque Manue Dominum, et ait: Obsecro Domine, ut vir Dei, quem misisti, veniat iterum, et doceat nos quid debeamus facere de puero, qui nasciturus est.
   - `VulgSistina (1590)`: Oravit itaque Manue Dominum, et ait: Obsecro Domine, ut vir Dei, quem misisti, veniat iterum, et doceat nos quid debeamus facere de puero, qui nasciturus est.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: oravit itaque Manue Deum et ait obsecro Domine ut vir Dei quem misisti veniat iterum et doceat nos quid debeamus facere de puero qui nasciturus est
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Exaudivitque Dominus deprecantem Manue, et apparuit rursum angelus Dei uxori ejus sedenti in agro: Manue autem maritus ejus non erat cum ea. Quæ cum vidisset angelum,
@@ -165,7 +213,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Exaudivitque Dominus deprecantem Manue, et apparuit rursum Angelus Dei uxori eius sedenti in agro. Manue autem maritus eius non erat cum ea. Quæ cum vidisset Angelum,
   - `VulgConte (2009)`: Exaudivitque Dominus deprecantem Manue, et apparuit rursum Angelus Dei uxori eius sedenti in agro. Manue autem maritus eius non erat cum ea. Quæ cum vidisset Angelum,
   - `VulgSistina (1590)`: Exaudivitque Dominus deprecantem Manue, et apparuit rursum Angelus Dei uxori eius sedenti in agro. Manue autem maritus eius non erat cum ea. Quae cum vidisset Angelum,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: exaudivitque Dominus precantem Manue et apparuit rursum angelus Domini uxori eius sedenti in agro Manue autem maritus eius non erat cum ea quae cum vidisset angelum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** festinavit, et cucurrit ad virum suum: nuntiavitque ei, dicens: Ecce apparuit mihi vir, quem ante videram.
@@ -174,7 +223,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: festinavit, et cucurrit ad virum suum: nunciavitque ei, dicens: Ecce apparuit mihi vir, quem ante videram.
   - `VulgConte (2009)`: festinavit, et cucurrit ad virum suum: nunciavitque ei, dicens: Ecce apparuit mihi vir, quem ante videram.
   - `VulgSistina (1590)`: festinavit, et cucurrit ad virum suum: nunciavitque ei, dicens: Ecce apparuit mihi vir, quem ante videram.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: festinavit et cucurrit ad virum suum nuntiavitque ei dicens ecce apparuit mihi vir quem ante videram
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Qui surrexit, et secutus est uxorem suam: veniensque ad virum, dixit ei: Tu es qui locutus es mulieri? Et ille respondit: Ego sum.
@@ -183,7 +233,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Qui surrexit, et secutus est uxorem suam: veniensque ad virum, dixit ei: Tu es qui locutus es mulieri? Et ille respondit: Ego sum.
   - `VulgConte (2009)`: Qui surrexit, et secutus est uxorem suam: veniensque ad virum, dixit ei: Tu es qui locutus es mulieri? Et ille respondit: Ego sum.
   - `VulgSistina (1590)`: Qui surrexit, et secutus est uxorem suam: veniensque ad virum, dixit ei: Tu es qui locutus es mulieri? Et ille respondit: Ego sum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: qui surrexit et secutus est uxorem suam veniensque ad virum dixit ei tu es qui locutus es mulieri et ille respondit ego sum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cui Manue: Quando, inquit, sermo tuus fuerit expletus, quid vis ut faciat puer? aut a quo se observare debebit?
@@ -192,7 +243,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cui Manue: Quando, inquit, sermo tuus fuerit expletus, quid vis ut faciat puer? aut a quo se observare debebit?
   - `VulgConte (2009)`: Cui Manue: Quando, inquit, sermo tuus fuerit expletus, quid vis ut faciat puer? Aut a quo se observare debebit?
   - `VulgSistina (1590)`: Cui Manue: Quando, inquit, sermo tuus fuerit expletus, quid vis ut faciat puer? aut a quo se observare debebit?
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cui Manue quando inquit sermo tuus fuerit expletus quid vis ut faciat puer aut a quo se observare debebit
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dixitque angelus Domini ad Manue: Ab omnibus, quæ locutus sum uxori tuæ, abstineat se,
@@ -201,7 +253,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dixitque Angelus Domini ad Manue: Ab omnibus, quæ locutus sum uxori tuæ, abstineat se:
   - `VulgConte (2009)`: Dixitque Angelus Domini ad Manue: Ab omnibus, quæ locutus sum uxori tuæ, abstineat se:
   - `VulgSistina (1590)`: Dixitque Angelus Domini ad Manue: Ab omnibus, quae locutus sum uxori tuae, abstineat se:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dixitque angelus Domini ad Manue ab omnibus quae locutus sum uxori tuae abstineat se
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et quidquid ex vinea nascitur, non comedat: vinum et siceram non bibat; nullo vescatur immundo: et quod ei præcepi, impleat atque custodiat.
@@ -210,7 +263,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et quidquid ex vinea nascitur, non comedat: vinum et siceram non bibat, nullo vescatur immundo: et quod ei præcepi, impleat atque custodiat.
   - `VulgConte (2009)`: et quidquid ex vinea nascitur, non comedat: vinum et siceram non bibat, nullo vescatur immundo: et quod ei præcepi, impleat atque custodiat.
   - `VulgSistina (1590)`: et quidquid ex vinea nascitur, non comedat: vinum et siceram non bibat, nullo vescatur immundo: et quod ei praecepi, impleat atque custodiat.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et quicquid ex vinea nascitur non comedat vinum et siceram non bibat nullo vescatur inmundo et quod ei praecepi impleat atque custodiat
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dixitque Manue ad angelum Domini: Obsecro te ut acquiescas precibus meis, et faciamus tibi hædum de capris.
@@ -219,7 +273,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dixitque Manue ad Angelum Domini: Obsecro te ut acquiescas precibus meis, et faciamus tibi hœdum de capris.
   - `VulgConte (2009)`: Dixitque Manue ad Angelum Domini: Obsecro te ut acquiescas precibus meis, et faciamus tibi hœdum de capris.
   - `VulgSistina (1590)`: Dixitque Manue ad Angelum Domini: Obsecro te ut acquiescas precibus meis, et faciamus tibi hoedum de capris.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dixitque Manue ad angelum Domini obsecro te ut adquiescas precibus meis et faciamus tibi hedum de capris
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cui respondit angelus: Si me cogis, non comedam panes tuos: si autem vis holocaustum facere, offer illud Domino. Et nesciebat Manue quod angelus Domini esset.
@@ -228,7 +283,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cui respondit Angelus: Si me cogis, non comedam panes tuos: si autem vis holocaustum facere, offer illud Domino. Et nesciebat Manue quod Angelus Domini esset.
   - `VulgConte (2009)`: Cui respondit Angelus: Si me cogis, non comedam panes tuos: si autem vis holocaustum facere, offer illud Domino. Et nesciebat Manue quod Angelus Domini esset.
   - `VulgSistina (1590)`: Cui respondit Angelus: Si me cogis, non comedam panes tuos: si autem vis holocaustum facere, offer illud Domino. Et nesciebat Manue quod Angelus Domini esset.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cui respondit angelus si me cogis non comedam panes tuos sin autem vis holocaustum facere offer illud Domino et nesciebat Manue quod angelus Dei esset
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dixitque ad eum: Quod est tibi nomen, ut, si sermo tuus fuerit expletus, honoremus te?
@@ -237,7 +293,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dixitque ad eum: Quod est tibi nomen, ut, si sermo tuus fuerit expletus, honoremus te?
   - `VulgConte (2009)`: Dixitque ad eum: Quod est tibi nomen, ut, si sermo tuus fuerit expletus, honoremus te?
   - `VulgSistina (1590)`: Dixitque ad eum: Quod est tibi nomen, ut, si sermo tuus fuerit expletus, honoremus te?
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dixitque ad eum quod est tibi nomen ut si sermo tuus fuerit expletus honoremus te
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cui ille respondit: Cur quæris nomen meum, quod est mirabile?
@@ -246,7 +303,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cui ille respondit: Cur quæris nomen meum, quod est mirabile?
   - `VulgConte (2009)`: Cui ille respondit: Cur quæris nomen meum, quod est mirabile?
   - `VulgSistina (1590)`: Cui ille respondit: Cur quaeris nomen meum, quod est mirabile?
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cui ille respondit cur quaeris nomen meum quod est mirabile
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tulit itaque Manue hædum de capris, et libamenta, et posuit super petram, offerens Domino, qui facit mirabilia: ipse autem et uxor ejus intuebantur.
@@ -255,7 +313,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tulit itaque Manue hœdum de capris, et libamenta, et posuit super petram, offerens Domino, qui facit mirabilia: ipse autem et uxor eius intuebantur.
   - `VulgConte (2009)`: Tulit itaque Manue hœdum de capris, et libamenta, et posuit super petram, offerens Domino, qui facit mirabilia: ipse autem et uxor eius intuebantur.
   - `VulgSistina (1590)`: Tulit itaque Manue hoedum de capris, et libamenta, et posuit super petram, offerens Domino, qui facit mirabilia: ipse autem et uxor eius intuebantur.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tulit itaque Manue hedum de capris et libamenta et posuit super petram offerens Domino qui facit mirabilia ipse autem et uxor eius intuebantur
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cumque ascenderet flamma altaris in cælum, angelus Domini pariter in flamma ascendit. Quod cum vidissent Manue et uxor ejus, proni ceciderunt in terram,
@@ -264,7 +323,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cumque ascenderet flamma altaris in cælum, Angelus Domini pariter in flamma ascendit. Quod cum vidissent Manue et uxor eius, proni ceciderunt in terram,
   - `VulgConte (2009)`: Cumque ascenderet flamma altaris in cælum, Angelus Domini pariter in flamma ascendit. Quod cum vidissent Manue et uxor eius, proni ceciderunt in terram,
   - `VulgSistina (1590)`: Cumque ascenderet flamma altaris in caelum, Angelus Domini pariter in flamma ascendit. Quod cum vidissent Manue et uxor eius, proni ceciderunt in terram,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cumque ascenderet flamma altaris in caelum angelus Domini in flamma pariter ascendit quod cum vidisset Manue et uxor eius proni ceciderunt in terram
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et ultra eis non apparuit angelus Domini. Statimque intellexit Manue angelum Domini esse,
@@ -273,7 +333,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et ultra eis non apparuit Angelus Domini. Statimque intellexit Manue, Angelum Domini esse,
   - `VulgConte (2009)`: et ultra eis non apparuit Angelus Domini. Statimque intellexit Manue, Angelum Domini esse,
   - `VulgSistina (1590)`: et ultra eis non apparuit Angelus Domini. Statimque intellexit Manue, Angelum Domini esse,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et ultra non eis apparuit angelus Domini statimque intellexit Manue angelum esse Domini
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et dixit ad uxorem suam: Morte moriemur, quia vidimus Deum.
@@ -282,7 +343,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et dixit ad uxorem suam: Morte moriemur, quia vidimus Deum.
   - `VulgConte (2009)`: et dixit ad uxorem suam: Morte moriemur, quia vidimus Deum.
   - `VulgSistina (1590)`: et dixit ad uxorem suam: Morte moriemur, quia vidimus Dominum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et dixit ad uxorem suam morte moriemur quia vidimus Deum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cui respondit mulier: Si Dominus nos vellet occidere, de manibus nostris holocaustum et libamenta non suscepisset, nec ostendisset nobis hæc omnia, neque ea quæ sunt ventura dixisset.
@@ -291,7 +353,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cui respondit mulier: Si Dominus nos vellet occidere, de manibus nostris holocaustum et libamenta non suscepisset, nec ostendisset nobis hæc omnia neque ea, quæ sunt ventura, dixisset.
   - `VulgConte (2009)`: Cui respondit mulier: Si Dominus nos vellet occidere, de manibus nostris holocaustum et libamenta non suscepisset, nec ostendisset nobis hæc omnia neque ea, quæ sunt ventura, dixisset.
   - `VulgSistina (1590)`: Cui respondit mulier: Si Dominus nos vellet occidere, de manibus nostris holocaustum et libamenta non suscepisset, nec ostendisset nobis haec omnia neque ea, quae sunt ventura, dixisset.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cui respondit mulier si Dominus nos vellet occidere de manibus nostris holocaustum et libamenta non suscepisset nec ostendisset nobis haec omnia neque ea quae sunt ventura dixisset
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 24 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Peperit itaque filium, et vocavit nomen ejus Samson. Crevitque puer, et benedixit ei Dominus.
@@ -300,7 +363,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Peperit itaque filium, et vocavit nomen eius Samson. Crevitque puer, et benedixit ei Dominus.
   - `VulgConte (2009)`: Peperit itaque filium, et vocavit nomen eius Samson. Crevitque puer, et benedixit ei Dominus.
   - `VulgSistina (1590)`: Peperit itaque filium, et vocavit nomen eius Samson. Crevitque puer, et benedixit ei Dominus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: peperit itaque filium et vocavit nomen eius Samson crevitque puer et benedixit ei Dominus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 25 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cœpitque spiritus Domini esse cum eo in castris Dan inter Saraa et Esthaol.
@@ -309,4 +373,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cœpitque Spiritus Domini esse cum eo in castris Dan inter Saraa et Esthaol.
   - `VulgConte (2009)`: Cœpitque Spiritus Domini esse cum eo in castris Dan inter Saraa et Esthaol.
   - `VulgSistina (1590)`: Coepitque Spiritus Domini esse cum eo in castris Dan inter Saraa et Esthaol.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: coepitque spiritus Domini esse cum eo in castris Dan inter Saraa et Esthaol
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

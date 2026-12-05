@@ -7,11 +7,47 @@
   "usfm_code": "PSA",
   "chapter": 150,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-18T03:15:31Z",
+  "updated_at": "2026-11-24T23:22:23Z",
   "versification": "Masoretic (MT) numbering. Psalms 10–147 carry MT numbers, one higher than the Septuagint/Vulgate psalm numbers used by the Greek and Latin editions.",
   "versification_anchor": "WLC (L)",
   "orthographic_base": "MAM (Aleppo)",
-  "versification_notes": [],
+  "versification_notes": [
+    "MAM (Aleppo): 149:1 kept in its own chapter (stronger match to its own reference verse)",
+    "MAM (Aleppo): 149:2 kept in its own chapter (stronger match to its own reference verse)",
+    "MAM (Aleppo): 149:3 kept in its own chapter (stronger match to its own reference verse)",
+    "MAM (Aleppo): 149:4 kept in its own chapter (stronger match to its own reference verse)",
+    "MAM (Aleppo): 149:5 kept in its own chapter (stronger match to its own reference verse)",
+    "MAM (Aleppo): 149:6 kept in its own chapter (stronger match to its own reference verse)",
+    "MAM (Aleppo): 149:7 kept in its own chapter (stronger match to its own reference verse)",
+    "MAM (Aleppo): 149:8 kept in its own chapter (stronger match to its own reference verse)",
+    "MAM (Aleppo): 149:9 kept in its own chapter (stronger match to its own reference verse)",
+    "BenChayyim (1525): 149:1 kept in its own chapter (stronger match to its own reference verse)",
+    "BenChayyim (1525): 149:2 kept in its own chapter (stronger match to its own reference verse)",
+    "BenChayyim (1525): 149:3 kept in its own chapter (stronger match to its own reference verse)",
+    "BenChayyim (1525): 149:4 kept in its own chapter (stronger match to its own reference verse)",
+    "BenChayyim (1525): 149:5 kept in its own chapter (stronger match to its own reference verse)",
+    "BenChayyim (1525): 149:6 kept in its own chapter (stronger match to its own reference verse)",
+    "BenChayyim (1525): 149:8 kept in its own chapter (stronger match to its own reference verse)",
+    "BenChayyim (1525): 149:9 kept in its own chapter (stronger match to its own reference verse)",
+    "Letteris (1852): 149:1 kept in its own chapter (stronger match to its own reference verse)",
+    "Letteris (1852): 149:2 kept in its own chapter (stronger match to its own reference verse)",
+    "Letteris (1852): 149:3 kept in its own chapter (stronger match to its own reference verse)",
+    "Letteris (1852): 149:4 kept in its own chapter (stronger match to its own reference verse)",
+    "Letteris (1852): 149:5 kept in its own chapter (stronger match to its own reference verse)",
+    "Letteris (1852): 149:6 kept in its own chapter (stronger match to its own reference verse)",
+    "Letteris (1852): 149:7 kept in its own chapter (stronger match to its own reference verse)",
+    "Letteris (1852): 149:8 kept in its own chapter (stronger match to its own reference verse)",
+    "Letteris (1852): 149:9 kept in its own chapter (stronger match to its own reference verse)",
+    "11QPsᵃ (11Q5): 149:7 kept in its own chapter (stronger match to its own reference verse)",
+    "11QPsᵃ (11Q5): 149:8 kept in its own chapter (stronger match to its own reference verse)",
+    "11QPsᵃ (11Q5): 149:9 kept in its own chapter (stronger match to its own reference verse)",
+    "BHS (BHSA): 149:1 kept in its own chapter (stronger match to its own reference verse)",
+    "BHS (BHSA): 149:2 kept in its own chapter (stronger match to its own reference verse)",
+    "BHS (BHSA): 149:4 kept in its own chapter (stronger match to its own reference verse)",
+    "BHS (BHSA): 149:5 kept in its own chapter (stronger match to its own reference verse)",
+    "BHS (BHSA): 149:8 kept in its own chapter (stronger match to its own reference verse)",
+    "BHS (BHSA): 149:9 kept in its own chapter (stronger match to its own reference verse)"
+  ],
   "admitted_witnesses": [
     {
       "siglum": "MAM (Aleppo)",
@@ -42,6 +78,20 @@
       "tier": 3,
       "license": "Public Domain / GPL-3.0",
       "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "11QPsᵃ (11Q5)",
+      "title": "Great Psalms Scroll — Qumran Cave 11 (ETCBC DSS TF, Owner-Authorized)",
+      "tier": 5,
+      "license": "CC BY-NC 4.0 (Abegg / ETCBC DSS — Owner-Authorized Apparatus)",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "BHS (BHSA)",
+      "title": "Biblia Hebraica Stuttgartensia — ETCBC BHSA 2021 (Owner-Authorized)",
+      "tier": 5,
+      "license": "CC BY-NC 4.0 (ETCBC / VU Amsterdam — Owner-Authorized Apparatus)",
+      "role": "apparatus only (recorded, not voting)"
     }
   ],
   "verses": [
@@ -55,27 +105,57 @@
         "MAM (Aleppo)": "הַ֥לְלוּ יָ֨הּ ׀ הַֽלְלוּ־אֵ֥ל בְּקָדְשׁ֑וֹ הַֽ֝לְל֗וּהוּ בִּרְקִ֥יעַ עֻזּֽוֹ׃",
         "WLC (L)": "הַ֥לְלוּ יָ֨הּ ׀ הַֽלְלוּ־אֵ֥ל בְּקָדְשׁ֑וֹ הַֽ֝לְל֗וּהוּ בִּרְקִ֥יעַ עֻזּֽוֹ׃",
         "BenChayyim (1525)": "הַ֥לְלוּ יָ֨הּ ׀ הַֽלְלוּ־אֵ֥ל בְּקָדְשֹׁ֑ו הֽ͏ַ֝לְל֗וּהוּ בִּרְקִ֥יעַ עֻזֹּֽו׃",
-        "Letteris (1852)": "הַֽלְלוּיָ֨הּ ׀ הַֽלְלוּ־אֵ֥ל בְּקָדְשֺׁ֑ו הַ֝לְל֗וּהוּ בִּרְקִ֥יעַ עֻזּֽוֹ׃"
+        "Letteris (1852)": "הַֽלְלוּיָ֨הּ ׀ הַֽלְלוּ־אֵ֥ל בְּקָדְשֺׁ֑ו הַ֝לְל֗וּהוּ בִּרְקִ֥יעַ עֻזּֽוֹ׃",
+        "11QPsᵃ (11Q5)": "הללו אל בקודשו הללוהו ברקיע עוזו׃",
+        "BHS (BHSA)": "הַ֥לְלוּ יָ֨הּ׀ הַֽלְלוּ־אֵ֥ל בְּקָדְשֹׁ֑ו הַֽ֝לְל֗וּהוּ בִּרְקִ֥יעַ עֻזֹּֽו׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "הַ֥לְלוּ יָ֨הּ",
+          "lemma_witnesses": [
+            "MAM (Aleppo)",
+            "WLC (L)",
+            "BHS (BHSA)",
+            "BenChayyim (1525)",
+            "Letteris (1852)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "11QPsᵃ (11Q5)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 0,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "הַלְלוּ יָהּ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": -1,
           "kept_form": "(adopted text)",
           "disregarded_forms": [
-            "בְּקָדְשׁ֑וֹ / בְּקָדְשֹׁ֑ו",
-            "עֻזּֽוֹ׃ / עֻזֹּֽו׃",
-            "הַ֥לְלוּ יָ֨הּ / הַֽלְלוּיָ֨הּ",
-            "בְּקָדְשׁ֑וֹ / בְּקָדְשֺׁ֑ו"
+            "הַ֥לְלוּ יָ֨הּ / הַֽלְלוּיָ֨הּ"
           ],
           "witnesses": [
-            "BenChayyim (1525)",
             "Letteris (1852)"
           ],
           "reason": "Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)"
@@ -96,11 +176,15 @@
         "MAM (Aleppo)": "הַלְל֥וּהוּ בִגְבוּרֹתָ֑יו הַ֝לְל֗וּהוּ כְּרֹ֣ב גֻּדְלֽוֹ׃",
         "WLC (L)": "הַֽלְל֥וּהוּ בִגְבוּרֹתָ֑יו הַֽ֝לְל֗וּהוּ כְּרֹ֣ב גֻּדְלֽוֹ׃",
         "BenChayyim (1525)": "הַֽלְל֥וּהוּ בִגְבוּרֹתָ֑יו הֽ͏ַ֝לְל֗וּהוּ כְּרֹ֣ב גֻּדְלֽוֹ׃",
-        "Letteris (1852)": "הַ֭לְלוּהוּ בִּגְבֽוּרֹתָ֑יו הַ֝לְל֗וּהוּ כְּרֹ֣ב גֻּדְלֽוֹ׃"
+        "Letteris (1852)": "הַ֭לְלוּהוּ בִּגְבֽוּרֹתָ֑יו הַ֝לְל֗וּהוּ כְּרֹ֣ב גֻּדְלֽוֹ׃",
+        "11QPsᵃ (11Q5)": "הללוהו בגבורותיו הללוהו כרוב גודלו׃",
+        "BHS (BHSA)": "הַֽלְל֥וּהוּ בִגְבוּרֹתָ֑יו הַֽ֝לְל֗וּהוּ כְּרֹ֣ב גֻּדְלֹֽו׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
@@ -127,17 +211,6 @@
             "WLC (L)"
           ],
           "reason": "Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "בִגְבוּרֹתָ֑יו / בִּגְבֽוּרֹתָ֑יו"
-          ],
-          "witnesses": [
-            "Letteris (1852)"
-          ],
-          "reason": "Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)"
         }
       ],
       "rationale": "Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 2 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).",
@@ -155,11 +228,15 @@
         "MAM (Aleppo)": "הַ֭לְלוּהוּ בְּתֵ֣קַע שׁוֹפָ֑ר הַ֝לְל֗וּהוּ בְּנֵ֣בֶל וְכִנּֽוֹר׃",
         "WLC (L)": "הַֽ֭לְלוּהוּ בְּתֵ֣קַע שׁוֹפָ֑ר הַֽ֝לְל֗וּהוּ בְּנֵ֣בֶל וְכִנּֽוֹר׃",
         "BenChayyim (1525)": "הַֽ֭לְלוּהוּ בְּתֵ֣קַע שֹׁופָ֑ר הַֽ֝לְל֗וּהוּ בְּנֵ֣בֶל וְכִנֹּֽור׃",
-        "Letteris (1852)": "הַ֭לְלוּהוּ בְּתֵ֣קַע שֺׁופָ֑ר הַ֝לְל֗וּהוּ בְּנֵ֣בֶל וְכִנּֽוֹר׃"
+        "Letteris (1852)": "הַ֭לְלוּהוּ בְּתֵ֣קַע שֺׁופָ֑ר הַ֝לְל֗וּהוּ בְּנֵ֣בֶל וְכִנּֽוֹר׃",
+        "11QPsᵃ (11Q5)": "הללוהו בתקוע שופר הללוהו בנבל וכנור׃",
+        "BHS (BHSA)": "הַֽ֭לְלוּהוּ בְּתֵ֣קַע שֹׁופָ֑ר הַֽ֝לְל֗וּהוּ בְּנֵ֣בֶל וְכִנֹּֽור׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
@@ -186,20 +263,6 @@
             "WLC (L)"
           ],
           "reason": "Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "שׁוֹפָ֑ר / שֹׁופָ֑ר",
-            "וְכִנּֽוֹר׃ / וְכִנֹּֽור׃",
-            "שׁוֹפָ֑ר / שֺׁופָ֑ר"
-          ],
-          "witnesses": [
-            "BenChayyim (1525)",
-            "Letteris (1852)"
-          ],
-          "reason": "Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)"
         }
       ],
       "rationale": "Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 2 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).",
@@ -217,11 +280,15 @@
         "MAM (Aleppo)": "הַ֭לְלוּהוּ בְּתֹ֣ף וּמָח֑וֹל הַֽ֝לְל֗וּהוּ בְּמִנִּ֥ים וְעֻגָֽב׃",
         "WLC (L)": "הַֽ֭לְלוּהוּ בְתֹ֣ף וּמָח֑וֹל הַֽ֝לְל֗וּהוּ בְּמִנִּ֥ים וְעוּגָֽב׃",
         "BenChayyim (1525)": "הַֽ֭לְלוּהוּ בְתֹ֣ף וּמָח֑וֹל הַֽ֝לְל֗וּהוּ בְּמִנִּ֥ים וְעוּגָֽב׃",
-        "Letteris (1852)": "הַ֭לְלוּהוּ בְּתֹ֣ף וּמָח֑וֹל הַ֜לְל֗וּהוּ בְּמִנִּ֥ים וְעֻגָֽב׃"
+        "Letteris (1852)": "הַ֭לְלוּהוּ בְּתֹ֣ף וּמָח֑וֹל הַ֜לְל֗וּהוּ בְּמִנִּ֥ים וְעֻגָֽב׃",
+        "11QPsᵃ (11Q5)": "הללוהו בתוף ומחול הללוהו במנים ועוגב׃",
+        "BHS (BHSA)": "הַֽ֭לְלוּהוּ בְתֹ֣ף וּמָחֹ֑ול הַֽ֝לְל֗וּהוּ בְּמִנִּ֥ים וְעוּגָֽב׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
@@ -259,28 +326,6 @@
             "WLC (L)"
           ],
           "reason": "Plene / defective spelling (mater lectionis)"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "בְּתֹ֣ף / בְתֹ֣ף"
-          ],
-          "witnesses": [
-            "BenChayyim (1525)"
-          ],
-          "reason": "Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "וְעֻגָֽב׃ / וְעוּגָֽב׃"
-          ],
-          "witnesses": [
-            "BenChayyim (1525)"
-          ],
-          "reason": "Apparatus witness, not a variant: Plene / defective spelling (vav or yod as a vowel letter)"
         }
       ],
       "rationale": "Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 3 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention; Plene / defective spelling (mater lectionis); Pointing convention, Aleppo tradition (MAM) vs Leningrad (WLC): dagesh).",
@@ -298,11 +343,15 @@
         "MAM (Aleppo)": "הַלְל֥וּהוּ בְצִלְצְלֵי־שָׁ֑מַע הַֽ֝לְל֗וּהוּ בְּֽצִלְצְלֵ֥י תְרוּעָֽה׃",
         "WLC (L)": "הַֽלְל֥וּהוּ בְצִלְצְלֵי־שָׁ֑מַע הַֽ֝לְל֗וּהוּ בְּֽצִלְצְלֵ֥י תְרוּעָֽה׃",
         "BenChayyim (1525)": "הַֽלְל֥וּהוּ בְצִלְצְלֵי־שָׁ֑מַע הַֽ֝לְל֗וּהוּ בְּֽצִלְצְלֵ֥י תְרוּעָֽה׃",
-        "Letteris (1852)": "הַ֭לְלוּהוּ בְּצִלְצְלֵי־שָׁ֑מַע הַ֝לְל֗וּהוּ בְּצִלְצְלֵ֥י תְרוּעָֽה׃"
+        "Letteris (1852)": "הַ֭לְלוּהוּ בְּצִלְצְלֵי־שָׁ֑מַע הַ֝לְל֗וּהוּ בְּצִלְצְלֵ֥י תְרוּעָֽה׃",
+        "11QPsᵃ (11Q5)": "הללוהו בצלצלי שמע הללוהו בצלצלי תרועה׃",
+        "BHS (BHSA)": "הַֽלְל֥וּהוּ בְצִלְצְלֵי־שָׁ֑מַע הַֽ֝לְל֗וּהוּ בְּֽצִלְצְלֵ֥י תְרוּעָֽה׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
@@ -318,17 +367,6 @@
             "WLC (L)"
           ],
           "reason": "Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "בְצִלְצְלֵי־ / בְּצִלְצְלֵי־"
-          ],
-          "witnesses": [
-            "Letteris (1852)"
-          ],
-          "reason": "Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)"
         }
       ],
       "rationale": "Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 1 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).",
@@ -346,15 +384,49 @@
         "MAM (Aleppo)": "כֹּ֣ל הַ֭נְּשָׁמָה תְּהַלֵּ֥ל יָ֗הּ הַֽלְלוּ־יָֽהּ׃",
         "WLC (L)": "כֹּ֣ל הַ֭נְּשָׁמָה תְּהַלֵּ֥ל יָ֗הּ הַֽלְלוּ־יָֽהּ׃",
         "BenChayyim (1525)": "כֹּ֣ל הַ֭נְּשָׁמָה תְּהַלֵּ֥ל יָ֗הּ הַֽלְלוּ־יָֽהּ׃",
-        "Letteris (1852)": "כֹּ֣ל הַ֭נְּשָׁמָה תְּהַלֵּ֥ל יָ֗הּ הַֽלְלוּיָֽהּ׃"
+        "Letteris (1852)": "כֹּ֣ל הַ֭נְּשָׁמָה תְּהַלֵּ֥ל יָ֗הּ הַֽלְלוּיָֽהּ׃",
+        "11QPsᵃ (11Q5)": "כול הנשמות תהלליה הללויה׃",
+        "BHS (BHSA)": "כֹּ֣ל הַ֭נְּשָׁמָה תְּהַלֵּ֥ל יָ֗הּ הַֽלְלוּ־יָֽהּ׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "הַ֭נְּשָׁמָה תְּהַלֵּ֥ל יָ֗הּ הַֽלְלוּ־ יָֽהּ׃",
+          "lemma_witnesses": [
+            "MAM (Aleppo)",
+            "WLC (L)",
+            "BHS (BHSA)",
+            "BenChayyim (1525)",
+            "Letteris (1852)"
+          ],
+          "variants": [
+            {
+              "reading": "הנשמות תהלליה הללויה׃",
+              "witnesses": [
+                "11QPsᵃ (11Q5)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 1,
+          "word_count": 5,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "הַנְּשָׁמָה תְּהַלֵּל יָהּ הַלְלוּ יָהּ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": -1,

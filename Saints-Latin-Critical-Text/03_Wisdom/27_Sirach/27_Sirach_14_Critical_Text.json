@@ -7,23 +7,12 @@
   "usfm_code": "SIR",
   "chapter": 14,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-18T03:17:36Z",
-  "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
-  "versification_anchor": "Clem-Saints",
+  "updated_at": "2026-11-24T23:25:37Z",
+  "versification": "Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py.",
+  "versification_anchor": "Clem1598-USFX",
   "orthographic_base": "Clem1598-USFX",
   "versification_notes": [
-    "Clem1598-USFX: 14:17 not collated (no verse of the reference matches its wording)",
-    "Clem1598-USFX: 14:21 not collated (no verse of the reference matches its wording)",
-    "Clem1598-USFX: 7 verse(s) re-aligned by content (17←14:18, 18←14:19, 19←14:20, 20←14:22, 21←14:23, 23←14:24…)",
-    "VulgHetzenauer (1906): 14:17 not collated (no verse of the reference matches its wording)",
-    "VulgHetzenauer (1906): 14:21 not collated (no verse of the reference matches its wording)",
-    "VulgHetzenauer (1906): 7 verse(s) re-aligned by content (17←14:18, 18←14:19, 19←14:20, 20←14:22, 21←14:23, 23←14:24…)",
-    "VulgConte (2009): 14:17 not collated (no verse of the reference matches its wording)",
-    "VulgConte (2009): 14:21 not collated (no verse of the reference matches its wording)",
-    "VulgConte (2009): 7 verse(s) re-aligned by content (17←14:18, 18←14:19, 19←14:20, 20←14:22, 21←14:23, 23←14:24…)",
-    "VulgSistina (1590): 14:17 not collated (no verse of the reference matches its wording)",
-    "VulgSistina (1590): 14:21 not collated (no verse of the reference matches its wording)",
-    "VulgSistina (1590): 7 verse(s) re-aligned by content (17←14:18, 18←14:19, 19←14:20, 20←14:22, 21←14:23, 23←14:24…)"
+    "Clem-Saints: 7 verse(s) re-aligned by content (18←14:17, 19←14:18, 20←14:19, 22←14:20, 23←14:21, 24←14:23…)"
   ],
   "admitted_witnesses": [
     {
@@ -32,16 +21,16 @@
       "tier": 1,
       "weight": 0.88,
       "license": "Public Domain"
-    },
+    }
+  ],
+  "apparatus_witnesses": [
     {
       "siglum": "Clem-Saints",
       "title": "Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering)",
       "tier": 1,
-      "weight": 0.86,
-      "license": "Public Domain"
-    }
-  ],
-  "apparatus_witnesses": [
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
     {
       "siglum": "VulgHetzenauer (1906)",
       "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
@@ -62,6 +51,13 @@
       "tier": 3,
       "license": "Public Domain",
       "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "Stuttgart-BSV",
+      "title": "Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized)",
+      "tier": 5,
+      "license": "Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness)",
+      "role": "apparatus only (recorded, not voting)"
     }
   ],
   "verses": [
@@ -76,18 +72,21 @@
         "Clem-Saints": "Beatus vir qui non est lapsus verbo ex ore suo, et non est stimulatus in tristitia delicti.",
         "VulgHetzenauer (1906)": "Beatus vir, qui non est lapsus verbo ex ore suo, et non est stimulatus in tristitia delicti.",
         "VulgConte (2009)": "Beatus vir, qui non est lapsus verbo ex ore suo, et non est stimulatus in tristitia delicti.",
-        "VulgSistina (1590)": "Beatus vir, qui non est lapsus verbo ex ore suo, et non est stimulatus in tristitia delicti."
+        "VulgSistina (1590)": "Beatus vir, qui non est lapsus verbo ex ore suo, et non est stimulatus in tristitia delicti.",
+        "Stuttgart-BSV": "beatus vir qui non est lapsus verbo ex ore suo et non est stimulatus in tristitia delicti"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -103,18 +102,51 @@
         "Clem-Saints": "Felix qui non habuit animi sui tristitiam, et non excidit a spe sua.",
         "VulgHetzenauer (1906)": "Felix, qui non habuit animi sui tristitiam, et non excidit a spe sua.",
         "VulgConte (2009)": "Felix, qui non habuit animi sui tristitiam, et non excidit a spe sua.",
-        "VulgSistina (1590)": "Felix, qui non habuit animi sui tristitiam, et non excidit a spe sua."
+        "VulgSistina (1590)": "Felix, qui non habuit animi sui tristitiam, et non excidit a spe sua.",
+        "Stuttgart-BSV": "felix qui non habuit animi sui tristitiam et non excidit ab spe sua"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "a",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "ab",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 10,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "a",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -130,18 +162,21 @@
         "Clem-Saints": "Viro cupido et tenaci sine ratione est substantia: et homini livido ad quid aurum?",
         "VulgHetzenauer (1906)": "Viro cupido et tenaci sine ratione est substantia, et homini livido ad quid aurum?",
         "VulgConte (2009)": "Viro cupido et tenaci sine ratione est substantia, et homini livido ad quid aurum?",
-        "VulgSistina (1590)": "Viro cupido et tenaci sine ratione est substantia, et homini livido ad quid aurum?"
+        "VulgSistina (1590)": "Viro cupido et tenaci sine ratione est substantia, et homini livido ad quid aurum?",
+        "Stuttgart-BSV": "viro cupido et tenaci sine ratione est substantia et homini livido ad quid aurum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -157,18 +192,21 @@
         "Clem-Saints": "Qui acervat ex animo suo injuste, aliis congregat, et in bonis illius alius luxuriabitur.",
         "VulgHetzenauer (1906)": "Qui acervat ex animo suo iniuste, aliis congregat, et in bonis illius alius luxuriabitur.",
         "VulgConte (2009)": "Qui acervat ex animo suo iniuste, aliis congregat, et in bonis illius alius luxuriabitur.",
-        "VulgSistina (1590)": "Qui acervat ex animo suo iniuste, aliis congregat, et in bonis illius alius luxuriabitur."
+        "VulgSistina (1590)": "Qui acervat ex animo suo iniuste, aliis congregat, et in bonis illius alius luxuriabitur.",
+        "Stuttgart-BSV": "qui acervat ex animo suo iniuste aliis congregat et in bonis illius alius luxuriabitur"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -184,18 +222,51 @@
         "Clem-Saints": "Qui sibi nequam est, cui alii bonus erit? et non jucundabitur in bonis suis.",
         "VulgHetzenauer (1906)": "Qui sibi nequam est, cui alii bonus erit? et non iucundabitur in bonis suis.",
         "VulgConte (2009)": "Qui sibi nequam est, cui alii bonus erit? Et non iucundabitur in bonis suis.",
-        "VulgSistina (1590)": "Qui sibi nequam est, cui alii bonus erit? et non iucundabitur in bonis suis."
+        "VulgSistina (1590)": "Qui sibi nequam est, cui alii bonus erit? et non iucundabitur in bonis suis.",
+        "Stuttgart-BSV": "qui sibi nequa est cui alii bonus erit et non iucundabitur in bonis suis"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "nequam",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "nequa",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 2,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "nequam",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -211,18 +282,21 @@
         "Clem-Saints": "Qui sibi invidet, nihil est illo nequius: et hæc redditio est malitiæ illius.",
         "VulgHetzenauer (1906)": "Qui sibi invidet, nihil est illo nequius, et hæc redditio est malitiæ illius:",
         "VulgConte (2009)": "Qui sibi invidet, nihil est illo nequius, et hæc redditio est malitiæ illius:",
-        "VulgSistina (1590)": "Qui sibi invidet, nihil est illo nequius, et haec redditio est malitiae illius:"
+        "VulgSistina (1590)": "Qui sibi invidet, nihil est illo nequius, et haec redditio est malitiae illius:",
+        "Stuttgart-BSV": "qui sibi invidet nihil est illo nequius et haec redditio est malitiae illius"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -238,18 +312,21 @@
         "Clem-Saints": "Et si bene fecerit, ignoranter et non volens facit: et in novissimo manifestat malitiam suam.",
         "VulgHetzenauer (1906)": "et si bene fecerit, ignoranter, et non volens facit: et in novissimo manifestat malitiam suam.",
         "VulgConte (2009)": "Et si bene fecerit, ignoranter, et non volens facit: et in novissimo manifestat malitiam suam.",
-        "VulgSistina (1590)": "et si bene fecerit, ignoranter, et non volens facit: et in novissimo manifestat malitiam suam."
+        "VulgSistina (1590)": "et si bene fecerit, ignoranter, et non volens facit: et in novissimo manifestat malitiam suam.",
+        "Stuttgart-BSV": "et si bene fecerit ignoranter et non volens facit et in novissimo manifestat malitiam suam"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -265,18 +342,80 @@
         "Clem-Saints": "Nequam est oculus lividi: et avertens faciem suam, et despiciens animam suam.",
         "VulgHetzenauer (1906)": "Nequam est oculus lividi, et avertens faciem suam, et despiciens animam suam.",
         "VulgConte (2009)": "Nequam est oculus lividi, et avertens faciem suam, et despiciens animam suam.",
-        "VulgSistina (1590)": "Nequam est oculus lividi, et avertens faciem suam, et despiciens animam suam."
+        "VulgSistina (1590)": "Nequam est oculus lividi, et avertens faciem suam, et despiciens animam suam.",
+        "Stuttgart-BSV": "nequa est oculus lividi et avertens faciem et despiciens animam suam"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Nequam",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "nequa",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 0,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "nequam",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "suam,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 7,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "suam",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -292,18 +431,51 @@
         "Clem-Saints": "Insatiabilis oculus cupidi in parte iniquitatis: non satiabitur donec consumat arefaciens animam suam.",
         "VulgHetzenauer (1906)": "Insatiabilis oculus cupidi in parte iniquitatis: non satiabitur donec consumat arefaciens animam suam.",
         "VulgConte (2009)": "Insatiabilis oculus cupidi in parte iniquitatis: non satiabitur donec consumat arefaciens animam suam.",
-        "VulgSistina (1590)": "Insatiabilis oculus cupidi in parte iniquitatis: non satiabitur donec consumat arefaciens animam suam."
+        "VulgSistina (1590)": "Insatiabilis oculus cupidi in parte iniquitatis: non satiabitur donec consumat arefaciens animam suam.",
+        "Stuttgart-BSV": "insatiabilis oculus cupidi in parte iniquitatis non satiabitur donec consummet arefaciens animam suam"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "consumat",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "consummet",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 9,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "consumat",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -319,18 +491,80 @@
         "Clem-Saints": "Oculus malus ad mala, et non saturabitur pane, sed indigens et in tristitia erit super mensam suam.",
         "VulgHetzenauer (1906)": "Oculus malus ad mala: et non saturabitur pane, sed indigens et in tristitia erit super mensam suam.",
         "VulgConte (2009)": "Oculus malus ad mala: et non saturabitur pane, sed indigens et in tristitia erit super mensam suam.",
-        "VulgSistina (1590)": "Oculus malus ad mala: et non saturabitur pane, sed indigens et in tristitia erit super mensam suam."
+        "VulgSistina (1590)": "Oculus malus ad mala: et non saturabitur pane, sed indigens et in tristitia erit super mensam suam.",
+        "Stuttgart-BSV": "oculus malus ad mala et non satiabitur pane et in tristitia erit super mensam suam"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "saturabitur",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "satiabitur",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 6,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "saturabitur",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "sed indigens",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 8,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "sed indigens",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -346,18 +580,51 @@
         "Clem-Saints": "Fili, si habes, benefac tecum, et Deo dignas oblationes offer.",
         "VulgHetzenauer (1906)": "Fili si habes, benefac tecum, et Deo dignas oblationes offer.",
         "VulgConte (2009)": "Fili si habes, benefac tecum, et Deo dignas oblationes offer.",
-        "VulgSistina (1590)": "Fili si habes, benefac tecum, et Deo dignas oblationes offer."
+        "VulgSistina (1590)": "Fili si habes, benefac tecum, et Deo dignas oblationes offer.",
+        "Stuttgart-BSV": "fili si habes benefac tecum et Deo bonas oblationes offer"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "dignas",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "bonas",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 7,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "dignas",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -373,18 +640,21 @@
         "Clem-Saints": "Memor esto quoniam mors non tardat, et testamentum inferorum, quia demonstratum est tibi: testamentum enim hujus mundi morte morietur.",
         "VulgHetzenauer (1906)": "Memor esto quoniam mors non tardat, et testamentum inferorum quia demonstratum est tibi: testamentum enim huius mundi morte morietur.",
         "VulgConte (2009)": "Memor esto quoniam mors non tardat, et testamentum inferorum quia demonstratum est tibi: testamentum enim huius mundi morte morietur.",
-        "VulgSistina (1590)": "Memor esto quoniam mors non tardat, et testamentum inferorum quia demonstratum est tibi: testamentum enim huius mundi morte morietur."
+        "VulgSistina (1590)": "Memor esto quoniam mors non tardat, et testamentum inferorum quia demonstratum est tibi: testamentum enim huius mundi morte morietur.",
+        "Stuttgart-BSV": "memor esto quoniam mors non tardat et testamentum inferorum quia demonstratum est tibi testamentum enim huius mundi morte morietur"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -400,18 +670,21 @@
         "Clem-Saints": "Ante mortem benefac amico tuo, et secundum vires tuas exporrigens da pauperi.",
         "VulgHetzenauer (1906)": "Ante mortem benefac amico tuo, et secundum vires tuas exporrigens da pauperi.",
         "VulgConte (2009)": "Ante mortem benefac amico tuo, et secundum vires tuas exporrigens da pauperi.",
-        "VulgSistina (1590)": "Ante mortem benefac amico tuo, et secundum vires tuas exporrigens da pauperi."
+        "VulgSistina (1590)": "Ante mortem benefac amico tuo, et secundum vires tuas exporrigens da pauperi.",
+        "Stuttgart-BSV": "ante mortem benefac amico tuo et secundum vires tuas exporrigens da pauperi"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -427,18 +700,21 @@
         "Clem-Saints": "Non defrauderis a die bono, et particula boni doni non te prætereat.",
         "VulgHetzenauer (1906)": "Non defrauderis a die bono, et particula boni doni non te prætereat.",
         "VulgConte (2009)": "Non defrauderis a die bono, et particula boni doni non te prætereat.",
-        "VulgSistina (1590)": "Non defrauderis a die bono, et particula boni doni non te praetereat."
+        "VulgSistina (1590)": "Non defrauderis a die bono, et particula boni doni non te praetereat.",
+        "Stuttgart-BSV": "non defrauderis a die bono et particula boni doni non te praetereat"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -454,18 +730,21 @@
         "Clem-Saints": "Nonne aliis relinques dolores et labores tuos in divisione sortis?",
         "VulgHetzenauer (1906)": "Nonne aliis relinques dolores et labores tuos in divisione sortis?",
         "VulgConte (2009)": "Nonne aliis relinques dolores et labores tuos in divisione sortis?",
-        "VulgSistina (1590)": "Nonne aliis relinques dolores et labores tuos in divisione sortis?"
+        "VulgSistina (1590)": "Nonne aliis relinques dolores et labores tuos in divisione sortis?",
+        "Stuttgart-BSV": "nonne aliis relinques dolores et labores tuos in divisione sortis"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -481,18 +760,21 @@
         "Clem-Saints": "Da et accipe, et justifica animam tuam.",
         "VulgHetzenauer (1906)": "Da, et accipe, et iustifica animam tuam.",
         "VulgConte (2009)": "Da, et accipe, et iustifica animam tuam.",
-        "VulgSistina (1590)": "Da, et accipe, et iustifica animam tuam."
+        "VulgSistina (1590)": "Da, et accipe, et iustifica animam tuam.",
+        "Stuttgart-BSV": "da et accipe et iustifica animam tuam"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -500,6 +782,34 @@
     {
       "id": 81562,
       "verse": 17,
+      "critical_text": "Ante obitum tuum operare justitiam, quoniam non est apud inferos invenire cibum.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Ante obitum tuum operare justitiam, quoniam non est apud inferos invenire cibum.",
+        "VulgHetzenauer (1906)": "Ante obitum tuum operare iustitiam: quoniam non est apud inferos invenire cibum.",
+        "VulgConte (2009)": "Ante obitum tuum operare iustitiam: quoniam non est apud inferos invenire cibum.",
+        "VulgSistina (1590)": "Ante obitum tuum operare iustitiam: quoniam non est apud inferos invenire cibum.",
+        "Stuttgart-BSV": "ante obitum tuum operare iustitiam quoniam non est apud inferos invenire cibum"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus_witnesses": [
+        "Stuttgart-BSV",
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81563,
+      "verse": 18,
       "critical_text": "Omnis caro sicut fœnum veterascet, et sicut folium fructificans in arbore viridi.",
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
@@ -508,30 +818,60 @@
         "Clem-Saints": "Omnis caro sicut fœnum veterascet, et sicut folium fructificans in arbore viridi.",
         "VulgHetzenauer (1906)": "Omnis caro sicut fœnum veterascet, et sicut folium fructificans in arbore viridi.",
         "VulgConte (2009)": "Omnis caro sicut fœnum veterascet, et sicut folium fructificans in arbore viridi.",
-        "VulgSistina (1590)": "Omnis caro sicut foenum veterascet, et sicut folium fructificans in arbore viridi."
+        "VulgSistina (1590)": "Omnis caro sicut foenum veterascet, et sicut folium fructificans in arbore viridi.",
+        "Stuttgart-BSV": "omnis caro sicut faenum veterescit et sicut folium fructificans in arbore viridi"
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "14:18",
-        "VulgHetzenauer (1906)": "14:18",
-        "VulgConte (2009)": "14:18",
-        "VulgSistina (1590)": "14:18"
+        "Clem-Saints": "14:17"
       },
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "fœnum veterascet,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "faenum veterescit",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 3,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "foenum ueterascet",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 14:18 (re-aligned by content).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
     },
     {
-      "id": 81563,
-      "verse": 18,
+      "id": 81564,
+      "verse": 19,
       "critical_text": "Alia generantur, et alia dejiciuntur: sic generatio carnis et sanguinis, alia finitur, et alia nascitur.",
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
@@ -540,30 +880,89 @@
         "Clem-Saints": "Alia generantur, et alia dejiciuntur: sic generatio carnis et sanguinis, alia finitur, et alia nascitur.",
         "VulgHetzenauer (1906)": "Alia generantur, et alia deiiciuntur: sic generatio carnis et sanguinis, alia finitur, et alia nascitur.",
         "VulgConte (2009)": "Alia generantur, et alia deiiciuntur: sic generatio carnis et sanguinis, alia finitur, et alia nascitur.",
-        "VulgSistina (1590)": "Alia generantur, et alia deiiciuntur: sic generatio carnis et sanguinis, alia finitur, et alia nascitur."
+        "VulgSistina (1590)": "Alia generantur, et alia deiiciuntur: sic generatio carnis et sanguinis, alia finitur, et alia nascitur.",
+        "Stuttgart-BSV": "alia generat et alia deicit sic generatio carnis et sanguinis alia finitur et alia nascitur"
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "14:19",
-        "VulgHetzenauer (1906)": "14:19",
-        "VulgConte (2009)": "14:19",
-        "VulgSistina (1590)": "14:19"
+        "Clem-Saints": "14:18"
       },
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "generantur,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "generat",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 1,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "generantur",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "dejiciuntur:",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "deicit",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 4,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "deiiciuntur",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 14:19 (re-aligned by content).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
     },
     {
-      "id": 81564,
-      "verse": 19,
+      "id": 81565,
+      "verse": 20,
       "critical_text": "Omne opus corruptibile in fine deficiet, et qui illud operatur ibit cum illo.",
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
@@ -572,30 +971,88 @@
         "Clem-Saints": "Omne opus corruptibile in fine deficiet, et qui illud operatur ibit cum illo.",
         "VulgHetzenauer (1906)": "Omne opus corruptibile in fine deficiet: et qui illud operatur, ibit cum illo.",
         "VulgConte (2009)": "Omne opus corruptibile in fine deficiet: et qui illud operatur, ibit cum illo.",
-        "VulgSistina (1590)": "Omne opus corruptibile in fine deficiet: et qui illud operatur, ibit cum illo."
+        "VulgSistina (1590)": "Omne opus corruptibile in fine deficiet: et qui illud operatur, ibit cum illo.",
+        "Stuttgart-BSV": "omne opus corruptibile in fine deficiet et qui illud operatur ibit cum ipso"
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "14:20",
-        "VulgHetzenauer (1906)": "14:20",
-        "VulgConte (2009)": "14:20",
-        "VulgSistina (1590)": "14:20"
+        "Clem-Saints": "14:19"
       },
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "illo.",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "ipso",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 12,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "illo",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 81566,
+      "verse": 21,
+      "critical_text": "Et omne opus electum justificabitur, et qui operatur illud honorabitur in illo.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et omne opus electum justificabitur, et qui operatur illud honorabitur in illo.",
+        "VulgHetzenauer (1906)": "Et omne opus electum iustificabitur: et qui operatur illud, honorabitur in illo.",
+        "VulgConte (2009)": "Et omne opus electum iustificabitur: et qui operatur illud, honorabitur in illo.",
+        "VulgSistina (1590)": "Et omne opus electum iustificabitur: et qui operatur illud, honorabitur in illo.",
+        "Stuttgart-BSV": "et omne opus electum iustificabitur et qui operatur illud honorabitur in illo"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {},
+      "apparatus_witnesses": [
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 14:20 (re-aligned by content).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
     },
     {
-      "id": 81565,
-      "verse": 20,
+      "id": 493436,
+      "verse": 22,
       "critical_text": "Beatus vir qui in sapientia morabitur, et qui in justitia sua meditabitur, et in sensu cogitabit circumspectionem Dei:",
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
@@ -604,30 +1061,60 @@
         "Clem-Saints": "Beatus vir qui in sapientia morabitur, et qui in justitia sua meditabitur, et in sensu cogitabit circumspectionem Dei:",
         "VulgHetzenauer (1906)": "Beatus vir, qui in sapientia morabitur, et qui in iustitia sua meditabitur, et in sensu cogitabit circumspectionem Dei.",
         "VulgConte (2009)": "Beatus vir, qui in sapientia morabitur, et qui in iustitia sua meditabitur, et in sensu cogitabit circumspectionem Dei.",
-        "VulgSistina (1590)": "Beatus vir, qui in sapientia morabitur, et qui in iustitia sua meditabitur, et in sensu cogitabit circumspectionem Dei."
+        "VulgSistina (1590)": "Beatus vir, qui in sapientia morabitur, et qui in iustitia sua meditabitur, et in sensu cogitabit circumspectionem Dei.",
+        "Stuttgart-BSV": "beatus vir qui in sapientia sua morietur et qui in iustitia sua meditabitur et in sensu cogitabit circumspectionem Dei"
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "14:22",
-        "VulgHetzenauer (1906)": "14:22",
-        "VulgConte (2009)": "14:22",
-        "VulgSistina (1590)": "14:22"
+        "Clem-Saints": "14:20"
       },
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "morabitur,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "sua morietur",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 5,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "morabitur",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 14:22 (re-aligned by content).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
     },
     {
-      "id": 81566,
-      "verse": 21,
+      "id": 81567,
+      "verse": 23,
       "critical_text": "qui excogitat vias illius in corde suo, et in absconditis suis intelligens, vadens post illam quasi investigator, et in viis illius consistens:",
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
@@ -636,30 +1123,147 @@
         "Clem-Saints": "qui excogitat vias illius in corde suo, et in absconditis suis intelligens, vadens post illam quasi investigator, et in viis illius consistens:",
         "VulgHetzenauer (1906)": "Qui excogitat vias illius in corde suo, et in absconditis suis intelligens, vadens post illam quasi investigator, et in viis illius consistens:",
         "VulgConte (2009)": "Qui excogitat vias illius in corde suo, et in absconditis suis intelligens, vadens post illam quasi investigator, et in viis illius consistens:",
-        "VulgSistina (1590)": "Qui excogitat vias illius in corde suo, et in absconditis suis intelligens, vadens post illam quasi investigator, et in viis illius consistens:"
+        "VulgSistina (1590)": "Qui excogitat vias illius in corde suo, et in absconditis suis intelligens, vadens post illam quasi investigator, et in viis illius consistens:",
+        "Stuttgart-BSV": "qui excogitat vias illius in suo corde et in absconsis illius intellegens vadens post illam quasi vestigator et in viis illius consistens"
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "14:23",
-        "VulgHetzenauer (1906)": "14:23",
-        "VulgConte (2009)": "14:23",
-        "VulgSistina (1590)": "14:23"
+        "Clem-Saints": "14:21"
       },
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "suo",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 5,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "suo,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 6,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "suo",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "absconditis suis intelligens,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "absconsis illius intellegens",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 9,
+          "word_count": 3,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "absconditis suis intelligens",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "investigator,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "vestigator",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 16,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "inuestigator",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 14:23 (re-aligned by content).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
     },
     {
-      "id": 81567,
-      "verse": 23,
+      "id": 81568,
+      "verse": 24,
       "critical_text": "qui respicit per fenestras illius, et in januis illius audiens:",
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
@@ -668,30 +1272,89 @@
         "Clem-Saints": "qui respicit per fenestras illius, et in januis illius audiens:",
         "VulgHetzenauer (1906)": "qui respicit per fenestras illius, et in ianuis illius audiens:",
         "VulgConte (2009)": "qui respicit per fenestras illius, et in ianuis illius audiens:",
-        "VulgSistina (1590)": "qui respicit per fenestras illius, et in ianuis illius audiens:"
+        "VulgSistina (1590)": "qui respicit per fenestras illius, et in ianuis illius audiens:",
+        "Stuttgart-BSV": "qui respicit per fenestras et in ianuas illius audiens"
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "14:24",
-        "VulgHetzenauer (1906)": "14:24",
-        "VulgConte (2009)": "14:24",
-        "VulgSistina (1590)": "14:24"
+        "Clem-Saints": "14:23"
       },
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "illius,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 4,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "illius",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "januis",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "ianuas",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 7,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ianuis",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 14:24 (re-aligned by content).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
     },
     {
-      "id": 81568,
-      "verse": 24,
+      "id": 493439,
+      "verse": 25,
       "critical_text": "qui requiescit juxta domum illius, et in parietibus illius figens palum, statuet casulam suam ad manus illius, et requiescent in casula illius bona per ævum.",
       "confidence": 0.99,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
@@ -700,23 +1363,82 @@
         "Clem-Saints": "qui requiescit juxta domum illius, et in parietibus illius figens palum, statuet casulam suam ad manus illius, et requiescent in casula illius bona per ævum.",
         "VulgHetzenauer (1906)": "qui requiescit iuxta domum illius, et in parietibus illius figens palum statuet casulam suam ad manus illius, et requiescent in casula illius bona per ævum:",
         "VulgConte (2009)": "qui requiescit iuxta domum illius, et in parietibus illius figens palum statuet casulam suam ad manus illius, et requiescent in casula illius bona per ævum:",
-        "VulgSistina (1590)": "qui requiescit iuxta domum illius, et in parietibus illius figens palum statuet casulam suam ad manus illius, et requiescent in casula illius bona per aevum:"
+        "VulgSistina (1590)": "qui requiescit iuxta domum illius, et in parietibus illius figens palum statuet casulam suam ad manus illius, et requiescent in casula illius bona per aevum:",
+        "Stuttgart-BSV": "qui requiescit iuxta domum illius et in parietibus illius figens palum statuet casulam suam ad manus illius et requiescunt in casula eius bona per aevum"
       },
       "absent_witnesses": [],
       "witness_refs": {
-        "Clem1598-USFX": "14:25",
-        "VulgHetzenauer (1906)": "14:25",
-        "VulgConte (2009)": "14:25",
-        "VulgSistina (1590)": "14:25"
+        "Clem-Saints": "14:24"
       },
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "requiescent",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "requiescunt",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 18,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "requiescent",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "illius",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "eius",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 21,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "illius",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Substantively unanimous across Clem1598-USFX, Clem-Saints. Versification: Clem1598-USFX numbers this verse 14:25 (re-aligned by content).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -732,18 +1454,80 @@
         "Clem-Saints": "Statuet filios suos sub tegmine illius, et sub ramis ejus morabitur.",
         "VulgHetzenauer (1906)": "statuet filios suos sub tegmine illius, et sub ramis eius morabitur.",
         "VulgConte (2009)": "statuet filios suos sub tegmine illius, et sub ramis eius morabitur.",
-        "VulgSistina (1590)": "statuet filios suos sub tegmine illius, et sub ramis eius morabitur."
+        "VulgSistina (1590)": "statuet filios suos sub tegmine illius, et sub ramis eius morabitur.",
+        "Stuttgart-BSV": "statuet filios suos sub tegimen illius et sub ramis illius morabitur"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "tegmine",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "tegimen",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 4,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "tegmine",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "ejus",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "illius",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 9,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "eius",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -759,18 +1543,51 @@
         "Clem-Saints": "Protegetur sub tegmine illius a fervore, et in gloria ejus requiescet.",
         "VulgHetzenauer (1906)": "protegetur sub tegmine illius a fervore, et in gloria eius requiescet.",
         "VulgConte (2009)": "Protegetur sub tegmine illius a fervore, et in gloria eius requiescet.",
-        "VulgSistina (1590)": "protegetur sub tegmine illius a fervore, et in gloria eius requiescet."
+        "VulgSistina (1590)": "protegetur sub tegmine illius a fervore, et in gloria eius requiescet.",
+        "Stuttgart-BSV": "protegetur in subtegmine illius a fervore et in gloria eius requiescet"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "sub tegmine",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "in subtegmine",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 1,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "sub tegmine",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false

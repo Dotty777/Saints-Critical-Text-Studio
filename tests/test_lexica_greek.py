@@ -661,6 +661,92 @@ class TestGreekTagger(unittest.TestCase):
         self.assertTrue(self.tg.linked("G3403", "G3415"))                    # μιμνήσκω / μνάομαι
 
 
+@unittest.skipUnless(_CORE, "Greek gold corpora (TAGNT, TBESG, LxxLemmas, Greek Word List) not present")
+class TestGreekParsing(unittest.TestCase):
+    """TokenTag.morph / .src: the TAGNT parse of the aligned word (NT), None in the Septuagint."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        greek.AUTO_PREPARE = False
+        cls.tg = greek.get_tagger()
+
+    def _verse(self, slug: str, ch: int, vs: int, text: str):
+        return greek.tag_chapter(slug, ch, {vs: text})[vs]
+
+    def test_nt_tokens_carry_the_tagnt_parse_and_word_id(self) -> None:
+        res = self._verse("john", 1, 1, "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος.")
+        self.assertEqual([t.morph for t in res[:5]], ["R:PREP", "R:N-DSF", "R:V-IAI-3S", "R:T-NSM", "R:N-NSM"])
+        self.assertEqual([t.src for t in res[:3]], ["tagnt:Jhn.1.1#01", "tagnt:Jhn.1.1#02", "tagnt:Jhn.1.1#03"])
+        self.assertEqual(_tag_of(res, "θεὸς").morph, "R:N-NSM-T")
+        res = self._verse("matthew", 1, 1, "Βίβλος γενέσεως Ἰησοῦ χριστοῦ υἱοῦ Δαυὶδ υἱοῦ Ἀβραάμ.")
+        self.assertEqual((res[0].morph, res[0].src), ("R:N-NSF", "tagnt:Mat.1.1#01"))
+        self.assertEqual((res[2].morph, res[2].src), ("R:N-GSM-P", "tagnt:Mat.1.1#03"))
+        for t in res:
+            self.assertEqual(t.method, "gold-aligned")
+            self.assertEqual(t.notes, [f"TAGNT {t.src[len('tagnt:'):]}"])     # src and the note agree
+
+    def test_crasis_joins_the_parses(self) -> None:
+        res = self._verse("matthew", 2, 8, "καὶ πέμψας αὐτοὺς εἰς Βηθλέεμ εἶπεν· Πορευθέντες ἐξετάσατε ἀκριβῶς περὶ "
+                          "τοῦ παιδίου· ἐπὰν δὲ εὕρητε, ἀπαγγείλατέ μοι, ὅπως κἀγὼ ἐλθὼν προσκυνήσω αὐτῷ.")
+        t = _tag_of(res, "κἀγὼ")
+        self.assertEqual((t.morph, t.src), ("R:P-1NS+CONJ", "tagnt:Mat.2.8#19"))
+        self.assertEqual(greek._tag_parse("G1473=P-1NS + G2532=CONJ"), "P-1NS+CONJ")
+        self.assertEqual(greek._tag_parse("G0746=N-DSF"), "N-DSF")
+        self.assertIsNone(greek._tag_parse("G0746"))
+
+    def test_another_editions_word_has_its_own_parse(self) -> None:
+        # NA28 prints υἱὸς (N-NSM) at Mat 9:27; the Studio's υἱὲ is the TR/Byz word, vocative
+        res = self._verse("matthew", 9, 27, "Καὶ παράγοντι ἐκεῖθεν τῷ Ἰησοῦ ἠκολούθησαν αὐτῷ δύο τυφλοὶ κράζοντες "
+                          "καὶ λέγοντες· Ἐλέησον ἡμᾶς, υἱὲ Δαυίδ.")
+        t = _tag_of(res, "υἱὲ")
+        self.assertEqual((t.morph, t.src), ("R:N-VSM", "tagnt:Mat.9.27#15"))
+        w = next(w for w in self.tg.nt.verses[("matthew", 9, 27)] if w.ref == "Mat.9.27#15")
+        self.assertEqual(w.parse, "N-NSM")                                    # the printed word's own
+
+    def test_spelling_that_is_another_word_has_no_parse(self) -> None:
+        # Mark 3:4: ἀγαθοποιῆσαι is listed as a 'spelling' of ποιῆσαι but is another word
+        res = self._verse("mark", 3, 4, "καὶ λέγει αὐτοῖς· Ἔξεστιν τοῖς σάββασιν ἀγαθοποιῆσαι ἢ κακοποιῆσαι, ψυχὴν "
+                          "σῶσαι ἢ ἀποκτεῖναι; οἱ δὲ ἐσιώπων.")
+        t = _tag_of(res, "ἀγαθοποιῆσαι")
+        self.assertEqual(t.lemma_key, "G0015")
+        self.assertIsNone(t.morph)
+        self.assertEqual(t.src, "tagnt:Mrk.3.4#08")
+        self.assertEqual(_tag_of(res, "κακοποιῆσαι").morph, "R:V-AAN")
+
+    def test_form_table_and_untagged_tokens_have_no_parse(self) -> None:
+        res = self._verse("matthew", 1, 99, "λόγου ζζζ")                      # no TAGNT words for 1:99
+        self.assertEqual((res[0].method, res[0].lemma_key, res[0].morph, res[0].src), ("gold-form", "G3056", None, None))
+        self.assertEqual((res[1].method, res[1].morph, res[1].src), ("untagged", None, None))
+
+    def test_septuagint_has_no_parse(self) -> None:
+        res = self._verse("genesis", 1, 1, "Ἐν ἀρχῇ ἐποίησεν ὁ θεὸς τὸν οὐρανὸν καὶ τὴν γῆν.")
+        self.assertTrue(all(t.lemma_key for t in res))
+        self.assertEqual({(t.morph, t.src) for t in res}, {(None, None)})
+
+    @unittest.skipUnless(greek._tegmc_file() is not None, "STEPBible TEGMC not present")
+    def test_morph_legend(self) -> None:
+        leg = greek.morph_legend(["R:N-DSF", "V-AAI-3S", "R:P-1NS+CONJ", "R:PRT-N", "R:NOT-A-CODE", ""])
+        self.assertEqual(leg, {
+            "R:N-DSF": "Noun Dative Singular Feminine",
+            "R:P-1NS+CONJ": "Personal pronoun 1st Nominative Singular + Conjunction",
+            "R:PRT-N": "Negative Particle Negative",                     # TEGMC repeats 'Negative'
+            "R:V-AAI-3S": "Verb Aorist Active Indicative 3rd Singular",
+        })
+        full = greek.morph_legend()                                       # every parse TAGNT can give
+        self.assertGreater(len(full), 1100)
+        for code, text in full.items():
+            self.assertTrue(code.startswith("R:"), code)
+            self.assertTrue(text and text == text.strip() and '"' not in text, code)
+        used = set()
+        for words in self.tg.nt.verses.values():
+            for w in words:
+                used.update(f"R:{p}" for p in w.morphs.values() if p)
+        self.assertEqual(used - set(full), set())                         # no code without a legend
+        # every code a chapter emits is described
+        res = greek.tag_chapter("john", 1, {1: "Ἐν ἀρχῇ ἦν ὁ λόγος, καὶ ὁ λόγος ἦν πρὸς τὸν θεόν, καὶ θεὸς ἦν ὁ λόγος."})
+        self.assertTrue({t.morph for t in res[1]} <= set(full))
+
+
 # A small Greek OT corpus in the Studio's schema (real Studio verses, 18 Nov 2026) for the LXX-wide
 # form table: call-order independence and what the first pass may feed back.
 _FIXTURE_VERSES = {
@@ -833,6 +919,113 @@ class TestGreekTaggerOnLiveText(unittest.TestCase):
             for t in tags:
                 if t.lemma_key:
                     self.assertIn(t.lemma_key, self.lex)
+
+    def test_live_nt_parsing_coverage(self) -> None:
+        legend = greek.morph_legend() if greek._tegmc_file() is not None else None
+        for slug, ch in (("john", 1), ("romans", 16), ("revelation", 22)):
+            res = greek.tag_chapter(slug, ch, self._chapter(slug, ch))
+            tags = [t for vs in res.values() for t in vs]
+            aligned = [t for t in tags if t.method == "gold-aligned"]
+            with_morph = [t for t in aligned if t.morph]
+            self.assertGreaterEqual(len(with_morph) / max(1, len(aligned)), 0.995, f"{slug} {ch}")
+            for t in tags:
+                if t.method == "gold-aligned":
+                    self.assertTrue(t.src and t.src.startswith("tagnt:"), (slug, ch, t.surface))
+                    self.assertEqual(t.notes[0].split(" ")[1], t.src[len("tagnt:"):])
+                else:
+                    self.assertIsNone(t.morph)
+                if t.morph:
+                    self.assertRegex(t.morph, r"^R:[A-Z0-9]+(-[A-Z0-9]+)*(\+[A-Z0-9]+(-[A-Z0-9]+)*)*$")
+                    if legend is not None:
+                        self.assertIn(t.morph, legend)
+        res = greek.tag_chapter("psalms", 1, self._chapter("psalms", 1))
+        self.assertEqual({t.morph for vs in res.values() for t in vs}, {None})
+
+
+@unittest.skipUnless(_CORE, "Greek gold corpora (TAGNT, TBESG, LxxLemmas, Greek Word List) not present")
+class TestUntaggedResolutionFixes(unittest.TestCase):
+    """Regressions for the 19 Nov 2026 Greek untagged-token pass (NT detached/compound/split, LXX stems/augments)."""
+
+    @classmethod
+    def setUpClass(cls) -> None:
+        greek.AUTO_PREPARE = False
+        cls.tg = greek.get_tagger()
+
+    def test_nt_detached_variants_and_compounds(self) -> None:
+        res = greek.tag_chapter("acts", 21, {15: "Μετὰ δὲ τὰς ἡμέρας ταύτας ἐπισκευασάμενοι ἀνεβαίνομεν εἰς Ἱεροσόλυμα·"})[15]
+        t = _tag_of(res, "ἐπισκευασάμενοι")
+        self.assertEqual(t.lemma_key, "G7447")
+        self.assertEqual(t.morph, "R:V-ADP-NPM")
+
+        res = greek.tag_chapter("luke", 16, {21: "καὶ ἐπιθυμῶν χορτασθῆναι ἀπὸ τῶν πιπτόντων ἀπὸ τῆς τραπέζης τοῦ πλουσίου· ἀλλὰ καὶ οἱ κύνες ἐρχόμενοι ἐπέλειχον τὰ ἕλκη αὐτοῦ."})[21]
+        t = _tag_of(res, "ἐπέλειχον")
+        self.assertEqual(t.lemma_key, "grc:ἐπιλείχω")
+        self.assertEqual(t.morph, "R:V-IAI-3P")
+
+        res = greek.tag_chapter("1-thessalonians", 3, {10: "νυκτὸς καὶ ἡμέρας ὑπερεκπερισσοῦ δεόμενοι εἰς τὸ ἰδεῖν ὑμῶν τὸ πρόσωπον καὶ καταρτίσαι τὰ ὑστερήματα τῆς πίστεως ὑμῶν;"})[10]
+        self.assertEqual(_tag_of(res, "ὑπερεκπερισσοῦ").lemma_key, "G6087")
+
+        res = greek.tag_chapter("1-corinthians", 16, {22: "εἴ τις οὐ φιλεῖ τὸν κύριον, ἤτω ἀνάθεμα. Μαράνα θά."})[22]
+        self.assertEqual(_tag_of(res, "Μαράνα").lemma_key, "G3134")
+        self.assertEqual(_tag_of(res, "θά").lemma_key, "G3134")
+
+    def test_lxx_stems_and_temporal_augments(self) -> None:
+        self.assertIn("οικισεν", greek._strip_augment("ωκισεν", "οικιζω"))
+        self.assertIn("κραξαν", greek._strip_augment("εκεκραξαν", "κραζω"))
+        self.assertIn("φαγ", greek._compute_stems("εσθιω"))
+        self.assertIn("οισ", greek._compute_stems("φερω"))
+
+    def test_nt_joined_enclitic_mege(self) -> None:
+        res = greek.tag_chapter("matthew", 6, {1: "Προσέχετε δὲ τὴν δικαιοσύνην ὑμῶν μὴ ποιεῖν ἔμπροσθεν τῶν "
+                                                  "ἀνθρώπων πρὸς τὸ θεαθῆναι αὐτοῖς· εἰ δὲ μήγε, μισθὸν οὐκ ἔχετε "
+                                                  "παρὰ τῷ πατρὶ ὑμῶν τῷ ἐν τοῖς οὐρανοῖς."})[1]
+        t = _tag_of(res, "μήγε")
+        self.assertEqual(t.lemma_key, "G3361")
+        self.assertEqual(t.morph, "R:PRT-N")
+
+    def test_lxx_numerals_word_order_ortho_and_compounds(self) -> None:
+        # Milesian alphabetic numerals
+        self.assertEqual(greek._milesian_numeral_key("μ᾽"), "G5062")
+        self.assertEqual(greek._milesian_numeral_key("ιβ᾽"), "G1427")
+        self.assertIsNone(greek._milesian_numeral_key("δ᾽"))       # elided δέ, never numeral
+        # Elided α-initial compound verb & double augment
+        self.assertGreaterEqual(greek.stem_similarity("διηρπασεν", "διαρπαζω"), 0.85)
+        self.assertGreaterEqual(greek.stem_similarity("εσυνεθετο", "συντιθημι"), 0.78)
+        # Swapped word order in same verse (Hos 6:2 ἀναστησόμεθα, Isa 13:16 ῥάξουσιν)
+        res = greek.tag_chapter("hosea", 6, {2: "ὑγιάσει ἡμᾶς μετὰ δύο ἡμέρας· ἐν τῇ ἡμέρᾳ τῇ τρίτῃ καὶ ἀναστησόμεθα,"})[2]
+        self.assertEqual(_tag_of(res, "ἀναστησόμεθα").lemma_key, "G0450")
+        res = greek.tag_chapter("isaiah", 13, {16: "καὶ τὰ τέκνα αὐτῶν ῥάξουσιν ἐνώπιον αὐτῶν, καὶ τὰς οἰκίας αὐτῶν "
+                                                   "προνομεύσουσιν, καὶ τὰς γυναῖκας αὐτῶν ἕξουσιν."})[16]
+        self.assertEqual(_tag_of(res, "ῥάξουσιν").lemma_key, "G9015")
+        # 1-to-1 gap homograph (1 Sam 28:2 γνώσει -> γινώσκω, Mal 3:2 ποία -> πόα) & closed forms (Ezra 5:3 τοῖα)
+        res = greek.tag_chapter("1-samuel", 28, {2: "καὶ εἶπεν Δαυὶδ πρὸς Ἀγχούς Οὕτω νῦν γνώσει ἃ ποιήσει ὁ δοῦλός σου·"})[2]
+        self.assertEqual(_tag_of(res, "γνώσει").lemma_key, "G1097")
+        res = greek.tag_chapter("ezra", 5, {3: "ἐν αὐτῷ τῷ καιρῷ ἦλθεν ἐπ᾽ αὐτοὺς Θαναναὶ ἔπαρχος πέραν τοῦ ποταμοῦ "
+                                               "καὶ Σαθαρβουζανὰ καὶ οἱ σύνδουλοι αὐτῶν, καὶ τοῖα εἶπαν αὐτοῖς"})[3]
+        self.assertEqual(_tag_of(res, "τοῖα").lemma_key, "G21422")
+        # Smooth-breathing αὐταί (G0846), verse-boundary οἴῃ (G3633), aspirated ἐπεῖδον (G1896)
+        res = greek.tag_chapter("psalms", 22, {4: "ἡ ῥάβδος σου καὶ ἡ βακτηρία σου, αὐταί με παρεκάλεσαν."})[4]
+        self.assertEqual(_tag_of(res, "αὐταί").lemma_key, "G0846")
+        res = greek.tag_chapter("job", 34, {12: "οἴῃ δὲ τὸν κύριον ἄτοπα ποιήσειν; ἢ ὁ παντοκράτωρ ταράξει κρίσιν,"})[12]
+        self.assertEqual(_tag_of(res, "οἴῃ").lemma_key, "G3633")
+        res = greek.tag_chapter("psalms", 111, {8: "ἐστήρικται ἡ καρδία αὐτοῦ, οὐ φοβηθήσεται, ἕως οὗ ἐφίδῃ τοὺς ἐχθροὺς αὐτοῦ."})[8]
+        self.assertEqual(_tag_of(res, "ἐφίδῃ").lemma_key, "G1896")
+        # Asseverative μήν (G3375), prepositional ἐξ οὗ (G3739), sentence-opener headword (Sir 18:30)
+        res = greek.tag_chapter("job", 28, {13: "οὐκ οἶδεν βροτὸς ὁδὸν αὐτῆς, οὐδὲ μὴν εὑρέθη ἐν ἀνθρώποις."})[13]
+        self.assertEqual(_tag_of(res, "μὴν").lemma_key, "G3375")
+        res = greek.tag_chapter("micah", 5, {1: "ἐξ οὗ μοι ἐξελεύσεται τοῦ εἶναι εἰς ἄρχοντα τοῦ Ἰσραήλ"})[1]
+        self.assertEqual(_tag_of(res, "οὗ").lemma_key, "G3739")
+        res = greek.tag_chapter("sirach", 18, {30: "Ἐγκράτεια ψυχῆς. Ὀπίσω τῶν ἐπιθυμιῶν σου μὴ πορεύου, καὶ ἀπὸ τῶν ὀρέξεών σου κωλύου·"})[30]
+        self.assertEqual(_tag_of(res, "Ἐγκράτεια").lemma_key, "G1466")
+        # Split compound proper name (both halves tagged) and mid-verse Lam 3:45 Ἄιν acrostic stays untagged
+        res = greek.tag_chapter("judges", 3, {3: "καὶ τὸν Εὐαῖον τὸν κατοικοῦντα τὸν Λίβανον ἀπὸ τοῦ ὄρους τοῦ "
+                                                 "Ἀερμὼν ἕως Λαβὼ Ἑμάθ."})[3]
+        self.assertIsNotNone(_tag_of(res, "Λαβὼ").lemma_key)
+        self.assertEqual(_tag_of(res, "Λαβὼ").lemma_key, _tag_of(res, "Ἑμάθ").lemma_key)
+        res = greek.tag_chapter("lamentations", 3, {45: "καμμύσαι με καὶ ἀπωσθῆναι. Ἄιν. Ἔθηκας ἡμᾶς ἐν μέσῳ τῶν λαῶν,"})[45]
+        t_ain = _tag_of(res, "Ἄιν")
+        self.assertIsNone(t_ain.lemma_key)
+        self.assertIn("acrostic letter name", t_ain.notes)
 
 
 if __name__ == "__main__":

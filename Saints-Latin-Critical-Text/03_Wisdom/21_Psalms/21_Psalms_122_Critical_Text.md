@@ -1,8 +1,8 @@
 # Psalms 122 — Saints Latin Critical Text
 
-**Division:** `03_Wisdom` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:17:24Z`
+**Division:** `03_Wisdom` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:25:20Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,18 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
+| **Psalt-Pianum (1945)** | Psalterium Pianum — Pontifical Biblical Institute Hebrew-Based Psalter (1945) | Tier 3 | Public Domain (DivinumOfficium Latin-Bea) | Modern Hebrew-Based Latin Psalter (Psalms 1–150, Apparatus Witness) |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -43,7 +40,27 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
-*No substantive or orthographic variants detected across admitted witnesses in this chapter.*
+### Psalms 122:1
+- **Apparatus:** `Canticum graduum.` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Psalt-Pianum (1945)
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints Psalt-Pianum (1945) VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **canticum graduum ad te levavi oculos meos qui habitas in caelo** Stuttgart-BSV
+- **Apparatus:** `levavi` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **attóllo** Psalt-Pianum (1945)
+
+### Psalms 122:2
+- **Apparatus:** `in manibus` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **ad manus** Psalt-Pianum (1945)
+- **Apparatus:** `in manibus` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **ad manus** Psalt-Pianum (1945)
+- **Apparatus:** `suæ:` Clem1598-USFX Clem-Saints Psalt-Pianum (1945) VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **eius** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints Psalt-Pianum (1945) VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **ecce sicut oculi servorum ad manum dominorum suorum sicut oculi ancillae ad manum dominae suae sic oculi nostri ad Dominum Deum nostrum donec misereatur nostri** Stuttgart-BSV
+
+### Psalms 122:3
+- **Apparatus:** `repleti` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **satiáti** Psalt-Pianum (1945)
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints Psalt-Pianum (1945) VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **miserere nostri Domine miserere nostri quoniam multum repleti sumus despectione** Stuttgart-BSV
+
+### Psalms 122:4
+- **Apparatus:** `quia` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Psalt-Pianum (1945)
+- **Apparatus:** `repleta` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **satiáta** Psalt-Pianum (1945)
+- **Apparatus:** `opprobrium abundantibus, et despectio superbis.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **irrisióne abundántium, despectióne superbórum.** Psalt-Pianum (1945) ; **obprobrium abundantibus et despectio superbis multum repleta est anima nostra obprobrii abundantium et despectionis superborum** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints Psalt-Pianum (1945) VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **multum repleta est anima nostra obprobrii abundantium et despectionis superborum** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `opprobrium / obprobrium` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -54,33 +71,41 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem1598-USFX`: Canticum graduum. Ad te levavi oculos meos, qui habitas in cælis.
   - `Clem-Saints`: Canticum graduum. Ad te levavi oculos meos, qui habitas in cælis.
   - `VulgHetzenauer (1906)`: Canticum graduum. Ad te levavi oculos meos, qui habitas in cælis.
+  - `Psalt-Pianum (1945)`: Ad te attóllo óculos meos, qui hábitas in cælis.
   - `VulgConte (2009)`: Canticum graduum. Ad te levavi oculos meos, qui habitas in cælis.
   - `VulgSistina (1590)`: Canticum graduum. Ad te levavi oculos meos, qui habitas in caelis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: canticum graduum ad te levavi oculos meos qui habitas in caelo canticum graduum ad te levavi oculos meos qui habitas in caelis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ecce sicut oculi servorum in manibus dominorum suorum; sicut oculi ancillæ in manibus dominæ suæ: ita oculi nostri ad Dominum Deum nostrum, donec misereatur nostri.
   - `Clem1598-USFX`: Ecce sicut oculi servorum in manibus dominorum suorum; sicut oculi ancillæ in manibus dominæ suæ: ita oculi nostri ad Dominum Deum nostrum, donec misereatur nostri.
   - `Clem-Saints`: Ecce sicut oculi servorum in manibus dominorum suorum; sicut oculi ancillæ in manibus dominæ suæ: ita oculi nostri ad Dominum Deum nostrum, donec misereatur nostri.
   - `VulgHetzenauer (1906)`: Ecce sicut oculi servorum, in manibus dominorum suorum, Sicut oculi ancillæ in manibus dominæ suæ: ita oculi nostri ad Dominum Deum nostrum donec misereatur nostri.
+  - `Psalt-Pianum (1945)`: Ecce, sicut óculi servórum ad manus dominórum suórum, Sicut óculi ancíllæ ad manus dóminæ suæ: Ita óculi nostri ad Dóminum Deum nostrum, donec misereátur nostri.
   - `VulgConte (2009)`: Ecce sicut oculi servorum, in manibus dominorum suorum, Sicut oculi ancillæ in manibus dominæ suæ: ita oculi nostri ad Dominum Deum nostrum donec misereatur nostri.
   - `VulgSistina (1590)`: Ecce sicut oculi servorum, in manibus dominorum suorum, Sicut oculi ancillae in manibus dominae suae: ita oculi nostri ad Dominum Deum nostrum donec misereatur nostri.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ecce sicut oculi servorum in manibus dominorum suorum sicut oculi ancillae in manibus dominae eius ita oculi nostri ad Dominum Deum nostrum donec misereatur nostri ecce sicut oculi servorum ad manum dominorum suorum sicut oculi ancillae ad manum dominae suae sic oculi nostri ad Dominum Deum nostrum donec misereatur nostri
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Miserere nostri, Domine, miserere nostri, quia multum repleti sumus despectione;
   - `Clem1598-USFX`: Miserere nostri, Domine, miserere nostri, quia multum repleti sumus despectione;
   - `Clem-Saints`: Miserere nostri, Domine, miserere nostri, quia multum repleti sumus despectione;
   - `VulgHetzenauer (1906)`: Miserere nostri Domine, miserere nostri: quia multum repleti sumus despectione:
+  - `Psalt-Pianum (1945)`: Miserére nostri, Dómine, miserére nostri, quia multum satiáti sumus despectióne;
   - `VulgConte (2009)`: Miserere nostri Domine, miserere nostri: quia multum repleti sumus despectione:
   - `VulgSistina (1590)`: Miserere nostri Domine, miserere nostri: quia multum repleti sumus despectione:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: miserere nostri Domine miserere nostri quia multum repleti sumus despectione miserere nostri Domine miserere nostri quoniam multum repleti sumus despectione
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** quia multum repleta est anima nostra opprobrium abundantibus, et despectio superbis.
   - `Clem1598-USFX`: quia multum repleta est anima nostra opprobrium abundantibus, et despectio superbis.
   - `Clem-Saints`: quia multum repleta est anima nostra opprobrium abundantibus, et despectio superbis.
   - `VulgHetzenauer (1906)`: Quia multum repleta est anima nostra: opprobrium abundantibus, et despectio superbis.
+  - `Psalt-Pianum (1945)`: Multum satiáta est ánima nostra irrisióne abundántium, despectióne superbórum.
   - `VulgConte (2009)`: Quia multum repleta est anima nostra: opprobrium abundantibus, et despectio superbis.
   - `VulgSistina (1590)`: Quia multum repleta est anima nostra: opprobrium abundantibus, et despectio superbis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quia multum repleta est anima nostra obprobrium abundantibus et despectio superbis multum repleta est anima nostra obprobrii abundantium et despectionis superborum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

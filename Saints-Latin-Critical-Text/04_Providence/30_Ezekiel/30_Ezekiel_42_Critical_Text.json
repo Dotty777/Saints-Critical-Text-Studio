@@ -7,9 +7,9 @@
   "usfm_code": "EZK",
   "chapter": 42,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-18T03:18:11Z",
-  "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
-  "versification_anchor": "Clem-Saints",
+  "updated_at": "2026-11-24T23:26:25Z",
+  "versification": "Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py.",
+  "versification_anchor": "Clem1598-USFX",
   "orthographic_base": "Clem1598-USFX",
   "versification_notes": [],
   "admitted_witnesses": [
@@ -19,16 +19,16 @@
       "tier": 1,
       "weight": 0.88,
       "license": "Public Domain"
-    },
+    }
+  ],
+  "apparatus_witnesses": [
     {
       "siglum": "Clem-Saints",
       "title": "Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering)",
       "tier": 1,
-      "weight": 0.86,
-      "license": "Public Domain"
-    }
-  ],
-  "apparatus_witnesses": [
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
     {
       "siglum": "VulgHetzenauer (1906)",
       "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
@@ -49,6 +49,13 @@
       "tier": 3,
       "license": "Public Domain",
       "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "Stuttgart-BSV",
+      "title": "Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized)",
+      "tier": 5,
+      "license": "Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness)",
+      "role": "apparatus only (recorded, not voting)"
     }
   ],
   "verses": [
@@ -63,18 +70,63 @@
         "Clem-Saints": "Et eduxit me in atrium exterius, per viam ducentem ad aquilonem, et introduxit me in gazophylacium quod erat contra separatum ædificium, et contra ædem vergentem ad aquilonem.",
         "VulgHetzenauer (1906)": "Et eduxit me in atrium exterius per viam ducentem ad Aquilonem, et introduxit me in gazophylacium, quod erat contra separatum ædificium, et contra ædem vergentem ad Aquilonem.",
         "VulgConte (2009)": "Et eduxit me in atrium exterius per viam ducentem ad Aquilonem, et introduxit me in gazophylacium, quod erat contra separatum ædificium, et contra ædem vergentem ad Aquilonem.",
-        "VulgSistina (1590)": "Et eduxit me in atrium exterius per viam ducentem ad Aquilonem, et introduxit me in gazophylacium, quod erat contra separatum aedificium, et contra aedem vergentem ad Aquilonem."
+        "VulgSistina (1590)": "Et eduxit me in atrium exterius per viam ducentem ad Aquilonem, et introduxit me in gazophylacium, quod erat contra separatum aedificium, et contra aedem vergentem ad Aquilonem.",
+        "Stuttgart-BSV": "et eduxit me in atrium exterius per viam ducentem ad aquilonem et eduxit me in gazofilacium quod erat contra separatum aedificium et contra aedem vergentem ad aquilonem"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "introduxit",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "eduxit",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 12,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "introduxit",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "gazophylacium / gazofilacium"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -90,18 +142,21 @@
         "Clem-Saints": "In facie longitudinis, centum cubitos ostii aquilonis, et latitudinis quinquaginta cubitos,",
         "VulgHetzenauer (1906)": "In facie longitudinis, centum cubitos ostii Aquilonis: et latitudinis quinquaginta cubitos,",
         "VulgConte (2009)": "In facie longitudinis, centum cubitos ostii Aquilonis: et latitudinis quinquaginta cubitos,",
-        "VulgSistina (1590)": "In facie longitudinis, centum cubitos ostii Aquilonis: et latitudinis quinquaginta cubitos,"
+        "VulgSistina (1590)": "In facie longitudinis, centum cubitos ostii Aquilonis: et latitudinis quinquaginta cubitos,",
+        "Stuttgart-BSV": "in facie longitudinis centum cubitos ostii aquilonis et latitudinis quinquaginta cubitos"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -117,18 +172,21 @@
         "Clem-Saints": "contra viginti cubitos atrii interioris, et contra pavimentum stratum lapide atrii exterioris, ubi erat porticus juncta porticui triplici.",
         "VulgHetzenauer (1906)": "contra viginti cubitos atrii interioris, et contra pavimentum stratum lapide atrii exterioris, ubi erat porticus iuncta porticui triplici.",
         "VulgConte (2009)": "contra viginti cubitos atrii interioris, et contra pavimentum stratum lapide atrii exterioris, ubi erat porticus iuncta porticui triplici.",
-        "VulgSistina (1590)": "contra viginti cubitos atrii interioris, et contra pavimentum stratum lapide atrii exterioris, ubi erat porticus iuncta porticui triplici."
+        "VulgSistina (1590)": "contra viginti cubitos atrii interioris, et contra pavimentum stratum lapide atrii exterioris, ubi erat porticus iuncta porticui triplici.",
+        "Stuttgart-BSV": "contra viginti cubitos atrii interioris et contra pavimentum stratum lapide atrii exterioris ubi erat porticus iuncta porticui triplici"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -144,18 +202,63 @@
         "Clem-Saints": "Et ante gazophylacia deambulatio decem cubitorum latitudinis, ad interiora respiciens viæ cubiti unius. Et ostia eorum ad aquilonem:",
         "VulgHetzenauer (1906)": "Et ante gazophylacia deambulatio decem cubitorum latitudinis, ad interiora respiciens viæ cubiti unius. Et ostia eorum ad Aquilonem:",
         "VulgConte (2009)": "Et ante gazophylacia deambulatio decem cubitorum latitudinis, ad interiora respiciens viæ cubiti unius. Et ostia eorum ad Aquilonem:",
-        "VulgSistina (1590)": "Et ante gazophylacia deambulatio decem cubitorum latitudinis, ad interiora respiciens viae cubiti unius. Et ostia eorum ad Aquilonem:"
+        "VulgSistina (1590)": "Et ante gazophylacia deambulatio decem cubitorum latitudinis, ad interiora respiciens viae cubiti unius. Et ostia eorum ad Aquilonem:",
+        "Stuttgart-BSV": "et ante gazofilacia deambulatio decem cubitorum latitudinis ad interiora respiciens viae cubiti unius et ostia earum ad aquilonem"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "eorum",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "earum",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 15,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "eorum",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "gazophylacia / gazofilacia"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -171,18 +274,34 @@
         "Clem-Saints": "ubi erant gazophylacia in superioribus humiliora, quia supportabant porticus quæ ex illis eminebant de inferioribus, et de mediis ædificii.",
         "VulgHetzenauer (1906)": "Ubi erant gazophylacia in superioribus humiliora: quia supportabant porticus, quæ ex illis eminebant de inferioribus, et de mediis ædificii.",
         "VulgConte (2009)": "Ubi erant gazophylacia in superioribus humiliora: quia supportabant porticus, quæ ex illis eminebant de inferioribus, et de mediis ædificii.",
-        "VulgSistina (1590)": "Ubi erant gazophylacia in superioribus humiliora: quia supportabant porticus, quae ex illis eminebant de inferioribus, et de mediis aedificii."
+        "VulgSistina (1590)": "Ubi erant gazophylacia in superioribus humiliora: quia supportabant porticus, quae ex illis eminebant de inferioribus, et de mediis aedificii.",
+        "Stuttgart-BSV": "ubi erant gazofilacia in superioribus humiliora quia subportabant porticus quae ex illis eminebant de inferioribus et de mediis aedificii"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "gazophylacia / gazofilacia",
+            "supportabant / subportabant"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -198,18 +317,51 @@
         "Clem-Saints": "Tristega enim erant, et non habebant columnas, sicut erant columnæ atriorum: propterea eminebant de inferioribus, et de mediis a terra cubitis quinquaginta.",
         "VulgHetzenauer (1906)": "Tristega enim erant, et non habebant columnas, sicut erant columnæ atriorum: propterea eminebant de inferioribus, et de mediis a terra cubitis quinquaginta.",
         "VulgConte (2009)": "Tristega enim erant, et non habebant columnas, sicut erant columnæ atriorum: propterea eminebant de inferioribus, et de mediis a terra cubitis quinquaginta.",
-        "VulgSistina (1590)": "Tristega enim erant, et non habebant columnas, sicut erant columnae atriorum: propterea eminebant de inferioribus, et de mediis a terra cubitis quinquaginta."
+        "VulgSistina (1590)": "Tristega enim erant, et non habebant columnas, sicut erant columnae atriorum: propterea eminebant de inferioribus, et de mediis a terra cubitis quinquaginta.",
+        "Stuttgart-BSV": "tristega enim erant et non habebant columnas sicut erant columnae atriorum propterea eminebant de inferioribus et de mediis a terra"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "cubitis quinquaginta.",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 20,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "cubitis quinquaginta",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -225,18 +377,34 @@
         "Clem-Saints": "Et peribolus exterior secundum gazophylacia, quæ erant in via atrii exterioris ante gazophylacia: longitudo ejus quinquaginta cubitorum:",
         "VulgHetzenauer (1906)": "Et peribolus exterior secundum gazophylacia, quæ erant in via atrii exterioris ante gazophylacia: longitudo eius quinquaginta cubitorum.",
         "VulgConte (2009)": "Et peribolus exterior secundum gazophylacia, quæ erant in via atrii exterioris ante gazophylacia: longitudo eius quinquaginta cubitorum.",
-        "VulgSistina (1590)": "Et peribolus exterior secundum gazophylacia, quae erant in via atrii exterioris ante gazophylacia: longitudo eius quinquaginta cubitorum."
+        "VulgSistina (1590)": "Et peribolus exterior secundum gazophylacia, quae erant in via atrii exterioris ante gazophylacia: longitudo eius quinquaginta cubitorum.",
+        "Stuttgart-BSV": "et peribolus exterior secundum gazofilacia quae erant in via atrii exterioris ante gazofilacia longitudo eius quinquaginta cubitorum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "gazophylacia, / gazofilacia",
+            "gazophylacia: / gazofilacia"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -252,18 +420,33 @@
         "Clem-Saints": "quia longitudo erat gazophylaciorum atrii exterioris quinquaginta cubitorum, et longitudo ante faciem templi, centum cubitorum.",
         "VulgHetzenauer (1906)": "Quia longitudo erat gazophylaciorum atrii exterioris quinquaginta cubitorum: et longitudo ante faciem templi, centum cubitorum.",
         "VulgConte (2009)": "Quia longitudo erat gazophylaciorum atrii exterioris quinquaginta cubitorum: et longitudo ante faciem templi, centum cubitorum.",
-        "VulgSistina (1590)": "Quia longitudo erat gazophylaciorum atrii exterioris quinquaginta cubitorum: et longitudo ante faciem templi, centum cubitorum."
+        "VulgSistina (1590)": "Quia longitudo erat gazophylaciorum atrii exterioris quinquaginta cubitorum: et longitudo ante faciem templi, centum cubitorum.",
+        "Stuttgart-BSV": "quia longitudo erat gazofilaciorum atrii exterioris quinquaginta cubitorum et longitudo ante faciem templi centum cubitorum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "gazophylaciorum / gazofilaciorum"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -279,18 +462,33 @@
         "Clem-Saints": "Et erat subter gazophylacia hæc introitus ab oriente, ingredientium in ea de atrio exteriori.",
         "VulgHetzenauer (1906)": "Et erat subter gazophylacia hæc introitus ab Oriente ingredientium in ea de atrio exteriori.",
         "VulgConte (2009)": "Et erat subter gazophylacia hæc introitus ab Oriente ingredientium in ea de atrio exteriori.",
-        "VulgSistina (1590)": "Et erat subter gazophylacia haec introitus ab Oriente ingredientium in ea de atrio exteriori."
+        "VulgSistina (1590)": "Et erat subter gazophylacia haec introitus ab Oriente ingredientium in ea de atrio exteriori.",
+        "Stuttgart-BSV": "et erat subter gazofilacia haec introitus ab oriente ingredientium in ea de atrio exteriori"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "gazophylacia / gazofilacia"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -306,18 +504,63 @@
         "Clem-Saints": "In latitudine periboli atrii quod erat contra viam orientalem, in faciem ædificii separati, et erant ante ædificium gazophylacia.",
         "VulgHetzenauer (1906)": "In latitudine periboli atrii, quod erat contra viam Orientalem, in faciem ædificii separati, et erant ante ædificium gazophylacia.",
         "VulgConte (2009)": "In latitudine periboli atrii, quod erat contra viam Orientalem, in faciem ædificii separati, et erant ante ædificium gazophylacia.",
-        "VulgSistina (1590)": "In latitudine periboli atrii, quod erat contra viam Orientalem, in faciem aedificii separati, et erant ante aedificium gazophylacia."
+        "VulgSistina (1590)": "In latitudine periboli atrii, quod erat contra viam Orientalem, in faciem aedificii separati, et erant ante aedificium gazophylacia.",
+        "Stuttgart-BSV": "in latitudine periboli atrii quod erat contra viam orientalem in facie aedificii separati et erant ante aedificium gazofilacia"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "faciem",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "facie",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 10,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "faciem",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "gazophylacia. / gazofilacia"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -333,18 +576,33 @@
         "Clem-Saints": "Et via ante faciem eorum, juxta similitudinem gazophylaciorum quæ erant in via aquilonis: secundum longitudinem eorum, sic et latitudo eorum, et omnis introitus eorum, et similitudines, et ostia eorum.",
         "VulgHetzenauer (1906)": "Et via ante faciem eorum iuxta similitudinem gazophylaciorum, quæ erant in via Aquilonis: secundum longitudinem eorum, sic et latitudo eorum: et omnis introitus eorum, et similitudines, et ostia eorum.",
         "VulgConte (2009)": "Et via ante faciem eorum iuxta similitudinem gazophylaciorum, quæ erant in via Aquilonis: secundum longitudinem eorum, sic et latitudo eorum: et omnis introitus eorum, et similitudines, et ostia eorum",
-        "VulgSistina (1590)": "Et via ante faciem eorum iuxta similitudinem gazophylaciorum, quae erant in via Aquilonis: secundum longitudinem eorum, sic et latitudo eorum: et omnis introitus eorum, et similitudines, et ostia eorum."
+        "VulgSistina (1590)": "Et via ante faciem eorum iuxta similitudinem gazophylaciorum, quae erant in via Aquilonis: secundum longitudinem eorum, sic et latitudo eorum: et omnis introitus eorum, et similitudines, et ostia eorum.",
+        "Stuttgart-BSV": "et via ante faciem eorum iuxta similitudinem gazofilaciorum quae erant in via aquilonis secundum longitudinem eorum sic et latitudo eorum et omnis introitus eorum et similitudines et ostia eorum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "gazophylaciorum / gazofilaciorum"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -360,18 +618,33 @@
         "Clem-Saints": "Secundum ostia gazophylaciorum, quæ erant in via respiciente ad notum: ostium in capite viæ, quæ via erat ante vestibulum separatum per viam orientalem ingredientibus.",
         "VulgHetzenauer (1906)": "secundum ostia gazophylaciorum, quæ erant in via respiciente ad Notum: ostium in capite viæ: quæ via erat ante vestibulum separatum per viam Orientalem ingredientibus.",
         "VulgConte (2009)": "secundum ostia gazophylaciorum, quæ erant in via respiciente ad Notum: ostium in capite viæ: quæ via erat ante vestibulum separatum per viam Orientalem ingredientibus.",
-        "VulgSistina (1590)": "secundum ostia gazophylaciorum, quae erant in via respiciente ad Notum: ostium in capite viae: quae via erat ante vestibulum separatum per viam Orientalem ingredientibus."
+        "VulgSistina (1590)": "secundum ostia gazophylaciorum, quae erant in via respiciente ad Notum: ostium in capite viae: quae via erat ante vestibulum separatum per viam Orientalem ingredientibus.",
+        "Stuttgart-BSV": "secundum ostia gazofilaciorum quae erant in via respiciente ad notum ostium in capite viae quae via erat ante vestibulum separatum per viam orientalem ingredientibus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "gazophylaciorum, / gazofilaciorum"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -387,18 +660,36 @@
         "Clem-Saints": "Et dixit ad me: Gazophylacia aquilonis, et gazophylacia austri, quæ sunt ante ædificium separatum, hæc sunt gazophylacia sancta, in quibus vescuntur sacerdotes qui appropinquant ad Dominum in Sancta sanctorum: ibi ponent Sancta sanctorum et oblationem pro peccato et pro delicto: locus enim sanctus est.",
         "VulgHetzenauer (1906)": "Et dixit ad me: Gazophylacia Aquilonis, et gazophylacia Austri, quæ sunt ante ædificium separatum: hæc sunt gazophylacia sancta: in quibus vescuntur sacerdotes, qui appropinquant ad Dominum in sancta sanctorum: ibi ponent sancta sanctorum, et oblationem pro peccato, et pro delicto: locus enim sanctus est.",
         "VulgConte (2009)": "Et dixit ad me: Gazophylacia Aquilonis, et gazophylacia Austri, quæ sunt ante ædificium separatum: hæc sunt gazophylacia sancta: in quibus vescuntur sacerdotes, qui appropinquant ad Dominum in Sancta Sanctorum: ibi ponent Sancta Sanctorum, et oblationem pro peccato, et pro delicto: locus enim sanctus est.",
-        "VulgSistina (1590)": "Et dixit ad me: Gazophylacia Aquilonis, et gazophylacia Austri, quae sunt ante aedificium separatum: haec sunt gazophylacia sancta: in quibus vescuntur sacerdotes, qui appropinquant ad Dominum in sancta sanctorum: ibi ponent sancta sanctorum, et oblationem pro peccato, et pro delicto: locus enim sanctus est."
+        "VulgSistina (1590)": "Et dixit ad me: Gazophylacia Aquilonis, et gazophylacia Austri, quae sunt ante aedificium separatum: haec sunt gazophylacia sancta: in quibus vescuntur sacerdotes, qui appropinquant ad Dominum in sancta sanctorum: ibi ponent sancta sanctorum, et oblationem pro peccato, et pro delicto: locus enim sanctus est.",
+        "Stuttgart-BSV": "et dixit ad me gazofilacia aquilonis et gazofilacia austri quae sunt ante aedificium separatum haec sunt gazofilacia sancta in quibus vescuntur sacerdotes qui adpropinquant ad Dominum in sancta sanctorum ibi ponent sancta sanctorum et oblationem pro peccato et pro delicto locus enim sanctus est"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Gazophylacia / gazofilacia",
+            "gazophylacia / gazofilacia",
+            "gazophylacia / gazofilacia",
+            "appropinquant / adpropinquant"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -414,18 +705,21 @@
         "Clem-Saints": "Cum autem ingressi fuerint sacerdotes, non egredientur de sanctis in atrium exterius: et ibi reponent vestimenta sua in quibus ministrant, quia sancta sunt, vestienturque vestimentis aliis: et sic procedent ad populum.",
         "VulgHetzenauer (1906)": "Cum autem ingressi fuerint sacerdotes, non egredientur de sanctis in atrium exterius: et ibi reponent vestimenta sua, in quibus ministrant, quia sancta sunt: vestienturque vestimentis aliis, et sic procedent ad populum.",
         "VulgConte (2009)": "Cum autem ingressi fuerint sacerdotes, non egredientur de sanctis in atrium exterius: et ibi reponent vestimenta sua, in quibus ministrant, quia sancta sunt: vestienturque vestimentis aliis, et sic procedent ad populum.",
-        "VulgSistina (1590)": "Cum autem ingressi fuerint sacerdotes, non egredientur de sanctis in atrium exterius: et ibi reponent vestimenta sua, in quibus ministrant, quia sancta sunt: vestienturque vestimentis aliis, et sic procedent ad populum."
+        "VulgSistina (1590)": "Cum autem ingressi fuerint sacerdotes, non egredientur de sanctis in atrium exterius: et ibi reponent vestimenta sua, in quibus ministrant, quia sancta sunt: vestienturque vestimentis aliis, et sic procedent ad populum.",
+        "Stuttgart-BSV": "cum autem ingressi fuerint sacerdotes non egredientur de sanctis in atrium exterius et ibi reponent vestimenta sua in quibus ministrant quia sancta sunt vestienturque vestimentis aliis et sic procedent ad populum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -441,18 +735,33 @@
         "Clem-Saints": "Cumque complesset mensuras domus interioris, eduxit me per viam portæ quæ respiciebat ad viam orientalem: et mensus est eam undique per circuitum.",
         "VulgHetzenauer (1906)": "Cumque complesset mensuras domus interioris, eduxit me per viam portæ, quæ respiciebat ad viam Orientalem: et mensus est eam undique per circuitum.",
         "VulgConte (2009)": "Cumque complesset mensuras domus interioris, eduxit me per viam portæ, quæ respiciebat ad viam Orientalem: et mensus est eam undique per circuitum.",
-        "VulgSistina (1590)": "Cumque complesset mensuras domus interioris, eduxit me per viam portae, quae respiciebat ad viam Orientalem: et mensus est eam undique per circuitum."
+        "VulgSistina (1590)": "Cumque complesset mensuras domus interioris, eduxit me per viam portae, quae respiciebat ad viam Orientalem: et mensus est eam undique per circuitum.",
+        "Stuttgart-BSV": "cumque conplesset mensuras domus interioris eduxit me per viam portae quae respiciebat ad viam orientalem et mensus est eam undique per circuitum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "complesset / conplesset"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -468,18 +777,80 @@
         "Clem-Saints": "Mensus est autem contra ventum orientalem calamo mensuræ, quingentos calamos in calamo mensuræ per circuitum.",
         "VulgHetzenauer (1906)": "Mensus est autem contra ventum Orientalem calamo mensuræ, quingentos calamos in calamo mensuræ per circuitum.",
         "VulgConte (2009)": "Mensus est autem contra ventum Orientalem calamo mensuræ, quingentos calamos in calamo mensuræ per circuitum.",
-        "VulgSistina (1590)": "Mensus est autem contra ventum Orientalem calamo mensurae, quingentos calamos in calamo mensurae per circuitum."
+        "VulgSistina (1590)": "Mensus est autem contra ventum Orientalem calamo mensurae, quingentos calamos in calamo mensurae per circuitum.",
+        "Stuttgart-BSV": "mensus autem est contra ventum orientalem calamo mensurae quingentos calamos in calamo mensurae per circuitum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "autem",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 1,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "autem",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 2,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "autem",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -495,18 +866,51 @@
         "Clem-Saints": "Et mensus est contra ventum aquilonis quingentos calamos in calamo mensuræ per gyrum.",
         "VulgHetzenauer (1906)": "Et mensus est contra ventum Aquilonis quingentos calamos in calamo mensuræ per gyrum.",
         "VulgConte (2009)": "Et mensus est contra ventum Aquilonis quingentos calamos in calamo mensuræ per gyrum.",
-        "VulgSistina (1590)": "Et mensus est contra ventum Aquilonis quingentos calamos in calamo mensurae per gyrum."
+        "VulgSistina (1590)": "Et mensus est contra ventum Aquilonis quingentos calamos in calamo mensurae per gyrum.",
+        "Stuttgart-BSV": "et mensus est contra ventum aquilonem quingentos calamos in calamo mensurae per gyrum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "aquilonis",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "aquilonem",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 5,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "aquilonis",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -522,18 +926,21 @@
         "Clem-Saints": "Et ad ventum australem mensus est quingentos calamos in calamo mensuræ per circuitum.",
         "VulgHetzenauer (1906)": "Et ad ventum Australem mensus est quingentos calamos in calamo mensuræ per circuitum.",
         "VulgConte (2009)": "Et ad ventum Australem mensus est quingentos calamos in calamo mensuræ per circuitum.",
-        "VulgSistina (1590)": "Et ad ventum Australem mensus est quingentos calamos in calamo mensurae per circuitum."
+        "VulgSistina (1590)": "Et ad ventum Australem mensus est quingentos calamos in calamo mensurae per circuitum.",
+        "Stuttgart-BSV": "et ad ventum australem mensus est quingentos calamos in calamo mensurae per circuitum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -549,18 +956,21 @@
         "Clem-Saints": "Et ad ventum occidentalem mensus est quingentos calamos in calamo mensuræ.",
         "VulgHetzenauer (1906)": "Et ad ventum Occidentalem mensus est quingentos calamos in calamo mensuræ.",
         "VulgConte (2009)": "Et ad ventum Occidentalem mensus est quingentos calamos in calamo mensuræ.",
-        "VulgSistina (1590)": "Et ad ventum Occidentalem mensus est quingentos calamos in calamo mensurae."
+        "VulgSistina (1590)": "Et ad ventum Occidentalem mensus est quingentos calamos in calamo mensurae.",
+        "Stuttgart-BSV": "et ad ventum occidentalem mensus est quingentos calamos in calamo mensurae"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -576,16 +986,107 @@
         "Clem-Saints": "Per quatuor ventos mensus est murum ejus undique per circuitum, longitudinem quingentorum cubitorum, et latitudinem quingentorum cubitorum, dividentem inter sanctuarium et vulgi locum.",
         "VulgHetzenauer (1906)": "Per quattuor ventos mensus est murum eius undique per circuitum, longitudinem quingentorum cubitorum, et latitudinem quingentorum cubitorum dividentem inter sanctuarium et vulgi locum.",
         "VulgConte (2009)": "Per quattuor ventos mensus est murum eius undique per circuitum, longitudinem quingentorum cubitorum, et latitudinem quingentorum cubitorum dividentem inter sanctuarium et vulgi locum.",
-        "VulgSistina (1590)": "Per quattuor ventos mensus est murum eius undique per circuitum, longitudinem quingentorum cubitorum, et latitudinem quingentorum cubitorum dividentem inter sanctuarium et vulgi locum."
+        "VulgSistina (1590)": "Per quattuor ventos mensus est murum eius undique per circuitum, longitudinem quingentorum cubitorum, et latitudinem quingentorum cubitorum dividentem inter sanctuarium et vulgi locum.",
+        "Stuttgart-BSV": "per quattuor ventos mensus est illud murum eius undique per circuitum longitudine quingentorum cubitorum et latitudine quingentorum cubitorum dividentem inter sanctuarium et vulgi locum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "illud",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 5,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "longitudinem",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "longitudine",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 10,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "longitudinem",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "latitudinem",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "latitudine",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 14,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "latitudinem",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": -1,
@@ -593,9 +1094,11 @@
           "disregarded_forms": [
             "quatuor / quattuor",
             "quatuor / quattuor",
+            "quatuor / quattuor",
             "quatuor / quattuor"
           ],
           "witnesses": [
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)",
             "VulgSistina (1590)"
@@ -603,7 +1106,7 @@
           "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false

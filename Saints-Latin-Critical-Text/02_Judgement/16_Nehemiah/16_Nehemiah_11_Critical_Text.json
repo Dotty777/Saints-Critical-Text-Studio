@@ -7,9 +7,9 @@
   "usfm_code": "NEH",
   "chapter": 11,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-18T03:17:03Z",
-  "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
-  "versification_anchor": "Clem-Saints",
+  "updated_at": "2026-11-24T23:24:47Z",
+  "versification": "Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py.",
+  "versification_anchor": "Clem1598-USFX",
   "orthographic_base": "Clem1598-USFX",
   "versification_notes": [],
   "admitted_witnesses": [
@@ -19,16 +19,16 @@
       "tier": 1,
       "weight": 0.88,
       "license": "Public Domain"
-    },
+    }
+  ],
+  "apparatus_witnesses": [
     {
       "siglum": "Clem-Saints",
       "title": "Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering)",
       "tier": 1,
-      "weight": 0.86,
-      "license": "Public Domain"
-    }
-  ],
-  "apparatus_witnesses": [
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
     {
       "siglum": "VulgHetzenauer (1906)",
       "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
@@ -49,6 +49,13 @@
       "tier": 3,
       "license": "Public Domain",
       "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "Stuttgart-BSV",
+      "title": "Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized)",
+      "tier": 5,
+      "license": "Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness)",
+      "role": "apparatus only (recorded, not voting)"
     }
   ],
   "verses": [
@@ -63,18 +70,63 @@
         "Clem-Saints": "Habitaverunt autem principes populi in Jerusalem: reliqua vero plebs misit sortem, ut tollerent unam partem de decem qui habitaturi essent in Jerusalem civitate sancta, novem vero partes in civitatibus.",
         "VulgHetzenauer (1906)": "Habitaverunt autem principes populi in Ierusalem: reliqua vero plebs misit sortem, ut tollerent unam partem de decem qui habitaturi essent in Ierusalem civitate sancta, novem vero partes in civitatibus.",
         "VulgConte (2009)": "Habitaverunt autem principes populi in Ierusalem: reliqua vero plebs misit sortem, ut tollerent unam partem de decem qui habitaturi essent in Ierusalem civitate sancta, novem vero partes in civitatibus.",
-        "VulgSistina (1590)": "Habitaverunt autem principes populi in Ierusalem: reliqua vero plebs misit sortem, ut tollerent unam partem de decem qui habitaturi essent in Ierusalem civitate sancta, novem vero partes in civitatibus."
+        "VulgSistina (1590)": "Habitaverunt autem principes populi in Ierusalem: reliqua vero plebs misit sortem, ut tollerent unam partem de decem qui habitaturi essent in Ierusalem civitate sancta, novem vero partes in civitatibus.",
+        "Stuttgart-BSV": "habitaverunt autem principes populi in Hierusalem reliqua vero plebs misit sortem ut tollerent unam partem de decem qui habitaturi essent in Hierusalem in civitate sancta novem vero partes in civitatibus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Jerusalem",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Hierusalem in",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 21,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ierusalem",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Jerusalem: / Hierusalem"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -90,18 +142,63 @@
         "Clem-Saints": "Benedixit autem populus omnibus viris qui se sponte obtulerant ut habitarent in Jerusalem.",
         "VulgHetzenauer (1906)": "Benedixit autem populus omnibus viris qui se sponte obtulerant ut habitarent in Ierusalem.",
         "VulgConte (2009)": "Benedixit autem populus omnibus viris qui se sponte obtulerant ut habitarent in Ierusalem.",
-        "VulgSistina (1590)": "Benedixit autem populus omnibus viris qui se sponte obtulerant ut habitarent in Ierusalem."
+        "VulgSistina (1590)": "Benedixit autem populus omnibus viris qui se sponte obtulerant ut habitarent in Ierusalem.",
+        "Stuttgart-BSV": "benedixit autem populus omnibus viris qui se sponte obtulerunt ut habitarent in Hierusalem"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "obtulerant",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "obtulerunt",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 8,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "obtulerant",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Jerusalem. / Hierusalem"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -117,18 +214,66 @@
         "Clem-Saints": "Hi sunt itaque principes provinciæ qui habitaverunt in Jerusalem, et in civitatibus Juda. Habitavit autem unusquisque in possessione sua, in urbibus suis, Israël, sacerdotes, Levitæ, Nathinæi, et filii servorum Salomonis.",
         "VulgHetzenauer (1906)": "Hi sunt itaque principes provinciæ qui habitaverunt in Ierusalem, et in civitatibus Iuda. Habitavit autem unusquisque in possessione sua, in urbibus suis, Israel, Sacerdotes, Levitæ, Nathinæi, et filii servorum Salomonis.",
         "VulgConte (2009)": "Hi sunt itaque principes provinciæ qui habitaverunt in Ierusalem, et in civitatibus Iuda. Habitavit autem unusquisque in possessione sua, in urbibus suis, Israel, Sacerdotes, Levitæ, Nathinæi, et filii servorum Salomonis.",
-        "VulgSistina (1590)": "Hi sunt itaque principes provinciae qui habitaverunt in Ierusalem, et in civitatibus Iuda. Habitavit autem unusquisque in possessione sua, in urbibus suis, Israel, Sacerdotes, Levitae, Nathinaei, et filii servorum Salomonis."
+        "VulgSistina (1590)": "Hi sunt itaque principes provinciae qui habitaverunt in Ierusalem, et in civitatibus Iuda. Habitavit autem unusquisque in possessione sua, in urbibus suis, Israel, Sacerdotes, Levitae, Nathinaei, et filii servorum Salomonis.",
+        "Stuttgart-BSV": "hii sunt itaque principes provinciae qui habitaverunt in Hierusalem et in civitatibus Iuda habitavit unusquisque in possessione sua in urbibus suis Israhel sacerdotes Levitae Nathinnei et filii servorum Salomonis"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "autem",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 14,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "autem",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Hi / hii",
+            "Jerusalem, / Hierusalem",
+            "Israël, / Israhel",
+            "Nathinæi, / Nathinnei"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -144,11 +289,14 @@
         "Clem-Saints": "Et in Jerusalem habitaverunt de filiis Juda, et de filiis Benjamin: de filiis Juda, Athaias filius Aziam, filii Zachariæ, filii Amariæ, filii Saphatiæ, filii Melaleel: de filiis Phares,",
         "VulgHetzenauer (1906)": "Et in Ierusalem habitaverunt de filiis Iuda, et de filiis Beniamin: de filiis Iuda, Athaias filius Aziam, filii Zachariæ, filii Amariæ, filii Saphatiæ, filii Malaleel: de filiis Phares,",
         "VulgConte (2009)": "Et in Ierusalem habitaverunt de filiis Iuda, et de filiis Beniamin: de filiis Iuda, Athaias filius Aziam, filii Zachariæ, filii Amariæ, filii Saphatiæ, filii Malaleel: de filiis Phares,",
-        "VulgSistina (1590)": "Et in Ierusalem habitaverunt de filiis Iuda, et de filiis Beniamin: de filiis Iuda, Athaias filius Aziam, filii Zachariae, filii Amariae, filii Saphatiae, filii Malaleel: de filiis Phares,"
+        "VulgSistina (1590)": "Et in Ierusalem habitaverunt de filiis Iuda, et de filiis Beniamin: de filiis Iuda, Athaias filius Aziam, filii Zachariae, filii Amariae, filii Saphatiae, filii Malaleel: de filiis Phares,",
+        "Stuttgart-BSV": "et in Hierusalem habitaverunt de filiis Iuda et de filiis Beniamin de filiis Iuda Athaias filius Aziam filii Zacchariae filii Amariae filii Saphatia filii Malelehel de filiis Phares"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -156,12 +304,48 @@
       "apparatus": [
         {
           "slot_index": -1,
-          "lemma": "Melaleel:",
+          "lemma": "Saphatiæ,",
           "lemma_witnesses": [
+            "Clem1598-USFX",
             "Clem-Saints",
-            "Clem1598-USFX"
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
           ],
           "variants": [
+            {
+              "reading": "Saphatia",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 22,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "saphatiae",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Melaleel:",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints"
+          ],
+          "variants": [
+            {
+              "reading": "Malelehel",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            },
             {
               "reading": "Malaleel:",
               "witnesses": [
@@ -172,7 +356,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 24,
           "word_count": 1,
           "kind": "word",
@@ -183,8 +367,21 @@
           "credited_witnesses": []
         }
       ],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Jerusalem / Hierusalem",
+            "Zachariæ, / Zacchariae"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -200,18 +397,94 @@
         "Clem-Saints": "Maasia filius Baruch, filius Cholhoza, filius Hazia, filius Adaia, filius Jojarib, filius Zachariæ, filius Silonitis:",
         "VulgHetzenauer (1906)": "Maasia filius Baruch, filius Cholhoza, filius Hazia, filius Adaia, filius Ioiarib, filius Zachariæ, filius Silonitis:",
         "VulgConte (2009)": "Maasia filius Baruch, filius Cholhoza, filius Hazia, filius Adaia, filius Ioiarib, filius Zachariæ, filius Silonitis:",
-        "VulgSistina (1590)": "Maasia filius Baruch, filius Cholhoza, filius Hazia, filius Adaia, filius Ioiarib, filius Zachariae, filius Silonitis:"
+        "VulgSistina (1590)": "Maasia filius Baruch, filius Cholhoza, filius Hazia, filius Adaia, filius Ioiarib, filius Zachariae, filius Silonitis:",
+        "Stuttgart-BSV": "Imaasia filius Baruch filius Coloza filius Azia filius Adaia filius Ioiarib filius Zacchariae filius Silonites"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Maasia",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Imaasia",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 0,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "maasia",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Silonitis:",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Silonites",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 14,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "silonitis",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Cholhoza, / Coloza",
+            "Hazia, / Azia",
+            "Zachariæ, / Zacchariae"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -227,18 +500,63 @@
         "Clem-Saints": "omnes hi filii Phares, qui habitaverunt in Jerusalem, quadringenti sexaginta octo viri fortes.",
         "VulgHetzenauer (1906)": "omnes hi filii Phares, qui habitaverunt in Ierusalem, quadringenti sexaginta octo viri fortes.",
         "VulgConte (2009)": "omnes hi filii Phares, qui habitaverunt in Ierusalem, quadringenti sexaginta octo viri fortes.",
-        "VulgSistina (1590)": "omnes hi filii Phares, qui habitaverunt in Ierusalem, quadringenti sexaginta octo viri fortes."
+        "VulgSistina (1590)": "omnes hi filii Phares, qui habitaverunt in Ierusalem, quadringenti sexaginta octo viri fortes.",
+        "Stuttgart-BSV": "omnes filii Phares qui habitaverunt in Hierusalem quadringenti sexaginta octo viri fortes"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "hi",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 1,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "hi",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Jerusalem, / Hierusalem"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -254,18 +572,34 @@
         "Clem-Saints": "Hi sunt autem filii Benjamin: Sellum filius Mosollam, filius Joëd, filius Phadaia, filius Colaia, filius Masia, filius Etheel, filius Isaia,",
         "VulgHetzenauer (1906)": "Hi sunt autem filii Beniamin: Sellum filius Mosollam, filius Ioed, filius Phadaia, filius Colaia, filius Masia, filius Etheel, filius Isaia,",
         "VulgConte (2009)": "Hi sunt autem filii Beniamin: Sellum filius Mosollam, filius Ioed, filius Phadaia, filius Colaia, filius Masia, filius Etheel, filius Isaia,",
-        "VulgSistina (1590)": "Hi sunt autem filii Beniamin: Sellum filius Mosollam, filius Ioed, filius Phadaia, filius Colaia, filius Masia, filius Etheel, filius Isaia,"
+        "VulgSistina (1590)": "Hi sunt autem filii Beniamin: Sellum filius Mosollam, filius Ioed, filius Phadaia, filius Colaia, filius Masia, filius Etheel, filius Isaia,",
+        "Stuttgart-BSV": "hii sunt autem filii Beniamin Sellum filius Mosollam filius Ioed filius Phadaia filius Colaia filius Masia filius Ethehel filius Isaia"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Hi / hii",
+            "Etheel, / Ethehel"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -281,16 +615,49 @@
         "Clem-Saints": "et post eum Gebbai, Sellai, nongenti viginti octo,",
         "VulgHetzenauer (1906)": "et post eum Gebbai, Sellai, nongenti vigintiocto,",
         "VulgConte (2009)": "et post eum Gebbai, Sellai, nongenti vigintiocto,",
-        "VulgSistina (1590)": "et post eum Gebbai, Sellai, nongenti vigintiocto,"
+        "VulgSistina (1590)": "et post eum Gebbai, Sellai, nongenti vigintiocto,",
+        "Stuttgart-BSV": "et post eum Gabbai Sellai nongenti viginti octo"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Gebbai,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Gabbai",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 3,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "gebbai",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": -1,
@@ -308,7 +675,7 @@
           "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -324,18 +691,64 @@
         "Clem-Saints": "et Joël filius Zechri præpositus eorum, et Judas filius Senua super civitatem secundus.",
         "VulgHetzenauer (1906)": "et Ioel filius Zechri præpositus eorum, et Iudas filius Senua super civitatem secundus.",
         "VulgConte (2009)": "et Ioel filius Zechri præpositus eorum, et Iudas filius Senua super civitatem secundus.",
-        "VulgSistina (1590)": "et Ioel filius Zechri praepositus eorum, et Iudas filius Senua super civitatem secundus."
+        "VulgSistina (1590)": "et Ioel filius Zechri praepositus eorum, et Iudas filius Senua super civitatem secundus.",
+        "Stuttgart-BSV": "et Iohel filius Zechri praepositus eorum et Iuda filius Sennua super civitatem secundus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Judas",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Iuda",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 7,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "iudas",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Joël / Iohel",
+            "Senua / Sennua"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -351,18 +764,21 @@
         "Clem-Saints": "Et de sacerdotibus, Idaia filius Joarib, Jachin,",
         "VulgHetzenauer (1906)": "Et de sacerdotibus, Idaia filius Ioarib, Iachin,",
         "VulgConte (2009)": "Et de sacerdotibus, Idaia filius Ioarib, Iachin,",
-        "VulgSistina (1590)": "Et de sacerdotibus, Idaia filius Ioarib, Iachin,"
+        "VulgSistina (1590)": "Et de sacerdotibus, Idaia filius Ioarib, Iachin,",
+        "Stuttgart-BSV": "et de sacerdotibus Idaia filius Ioarib Iachin"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -378,18 +794,109 @@
         "Clem-Saints": "Saraia filius Helciæ, filius Mosollam, filius Sadoc, filius Meraioth, filius Achitob princeps domus Dei,",
         "VulgHetzenauer (1906)": "Saraia filius Helciæ, filius Mosollam, filius Sadoc, filius Meraioth, filius Achitob princeps domus Dei,",
         "VulgConte (2009)": "Saraia filius Helciæ, filius Mosollam, filius Sadoc, filius Meraioth, filius Achitob princeps domus Dei,",
-        "VulgSistina (1590)": "Saraia filius Helciae, filius Mosollam, filius Sadoc, filius Meraioth, filius Achitob princeps domus Dei,"
+        "VulgSistina (1590)": "Saraia filius Helciae, filius Mosollam, filius Sadoc, filius Meraioth, filius Achitob princeps domus Dei,",
+        "Stuttgart-BSV": "Saraia filius Elcia filius Mesollam filius Sadoc filius Meraioth filius Ahitub princeps domus Dei"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Helciæ,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Elcia",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 2,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "helciae",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Mosollam,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Mesollam",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 4,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "mosollam",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Achitob",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Ahitub",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 10,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "achitob",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -405,17 +912,34 @@
         "Clem-Saints": "et fratres eorum facientes opera templi: octingenti viginti duo. Et Adaia filius Jeroham, filius Phelelia, filius Amsi, filius Zachariæ, filius Pheshur, filius Melchiæ,",
         "VulgHetzenauer (1906)": "et fratres eorum facientes opera templi: octingenti viginti duo. Et Adaia filius Ieroham, filius Phelelia, filius Amsi, filius Zachariæ, filius Pheshur, filius Melchiæ,",
         "VulgConte (2009)": "et fratres eorum facientes opera templi: octingenti vigintiduo. Et Adaia filius Ieroham, filius Phelelia, filius Amsi, filius Zachariæ, filius Pheshur, filius Melchiæ,",
-        "VulgSistina (1590)": "et fratres eorum facientes opera templi: octingenti viginti duo. Et Adaia filius Ieroham, filius Phelelia, filius Amsi, filius Zachariae, filius Pheshur, filius Melchiae,"
+        "VulgSistina (1590)": "et fratres eorum facientes opera templi: octingenti viginti duo. Et Adaia filius Ieroham, filius Phelelia, filius Amsi, filius Zachariae, filius Pheshur, filius Melchiae,",
+        "Stuttgart-BSV": "et fratres eorum facientes opera templi octingenti viginti duo et Adaia filius Ieroam filius Felelia filius Amsi filius Zacchariae filius Phessur filius Melchiae"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Jeroham, / Ieroam",
+            "Phelelia, / Felelia",
+            "Zachariæ, / Zacchariae",
+            "Pheshur, / Phessur"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        },
         {
           "slot_index": -1,
           "kept_form": "(adopted text)",
@@ -428,7 +952,7 @@
           "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -444,17 +968,61 @@
         "Clem-Saints": "et fratres ejus principes patrum: ducenti quadraginta duo. Et Amassai filius Azreel, filius Ahazi, filius Mosollamoth, filius Emmer,",
         "VulgHetzenauer (1906)": "et fratres eius principes patrum: ducenti quadragintaduo. Et Amassai filius Azreel, filius Ahazi, filius Mosollamoth, filius Emmer,",
         "VulgConte (2009)": "et fratres eius principes patrum: ducenti quadragintaduo. Et Amassai filius Azreel, filius Ahazi, filius Mosollamoth, filius Emmer,",
-        "VulgSistina (1590)": "et fratres eius principes patrum: ducenti quadragintaduo. Et Amassai filius Azreel, filius Ahazi, filius Mosollamoth, filius Emmer,"
+        "VulgSistina (1590)": "et fratres eius principes patrum: ducenti quadragintaduo. Et Amassai filius Azreel, filius Ahazi, filius Mosollamoth, filius Emmer,",
+        "Stuttgart-BSV": "et fratres eius principes patrum ducenti quadraginta duo et Amassai filius Azrihel filius Aazi filius Mosollamoth filius Emmer"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Azreel,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Azrihel",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 11,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "azreel",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Ahazi, / Aazi"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        },
         {
           "slot_index": -1,
           "kept_form": "(adopted text)",
@@ -471,7 +1039,7 @@
           "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -487,17 +1055,31 @@
         "Clem-Saints": "et fratres eorum potentes nimis: centum viginti octo, et præpositus eorum Zabdiel filius potentium.",
         "VulgHetzenauer (1906)": "et fratres eorum potentes nimis: centum vigintiocto, et præpositus eorum Zabdiel filius potentium.",
         "VulgConte (2009)": "et fratres eorum potentes nimis: centum vigintiocto, et præpositus eorum Zabdiel filius potentium.",
-        "VulgSistina (1590)": "et fratres eorum potentes nimis: centum vigintiocto, et praepositus eorum Zabdiel filius potentium."
+        "VulgSistina (1590)": "et fratres eorum potentes nimis: centum vigintiocto, et praepositus eorum Zabdiel filius potentium.",
+        "Stuttgart-BSV": "et fratres eorum potentes nimis centum viginti octo et praepositus eorum Zabdihel filius potentium"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Zabdiel / Zabdihel"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        },
         {
           "slot_index": -1,
           "kept_form": "(adopted text)",
@@ -514,7 +1096,7 @@
           "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -530,18 +1112,92 @@
         "Clem-Saints": "Et de Levitis, Semeia filius Hasub, filius Azaricam, filius Hasabia, filius Boni,",
         "VulgHetzenauer (1906)": "Et de Levitis Semeia filius Hasub, filius Azaricam, filius Hasabia, filius Boni,",
         "VulgConte (2009)": "Et de Levitis Semeia filius Hasub, filius Azaricam, filius Hasabia, filius Boni,",
-        "VulgSistina (1590)": "Et de Levitis Semeia filius Hasub, filius Azaricam, filius Hasabia, filius Boni,"
+        "VulgSistina (1590)": "Et de Levitis Semeia filius Hasub, filius Azaricam, filius Hasabia, filius Boni,",
+        "Stuttgart-BSV": "et de Levitis Sebenia filius Asob filius Azaricam filius Asabia filius Boni"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Semeia",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Sebenia",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 3,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "semeia",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Hasub,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Asob",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 5,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "hasub",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Hasabia, / Asabia"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -556,16 +1212,47 @@
         "Clem1598-USFX": "et Sabathai et Jozabed, super omnia opera quæ erant forinsecus in domo Dei, a principibus Levitarum.",
         "VulgHetzenauer (1906)": "et Sabathai et Iozabed, super omnia opera, quæ erant forinsecus in domo Dei, a principibus Levitarum.",
         "VulgConte (2009)": "et Sabathai et Iozabed, super omnia opera, quæ erant forinsecus in domo Dei, a principibus Levitarum.",
-        "VulgSistina (1590)": "et Sabathai et Iozabed, super omnia opera, quae erant forinsecus in domo Dei, a principibus Levitarum."
+        "VulgSistina (1590)": "et Sabathai et Iozabed, super omnia opera, quae erant forinsecus in domo Dei, a principibus Levitarum.",
+        "Stuttgart-BSV": "et Sabathai et Iozabed super opera quae erant forinsecus in domo Dei a principibus Levitarum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "omnia",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 5,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "omnia",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -583,18 +1270,92 @@
         "Clem-Saints": "Et Mathania filius Micha, filius Zebedei, filius Asaph, princeps ad laudandum et ad confitendum in oratione, et Becbecia secundus de fratribus ejus, et Abda filius Samua, filius Galal, filius Idithun:",
         "VulgHetzenauer (1906)": "Et Mathania filius Micha, filius Zebedei, filius Asaph princeps ad laudandum, et ad confitendum in oratione, et Becbecia secundus de fratribus eius, et Abda filius Samua, filius Galal, filius Idithun:",
         "VulgConte (2009)": "Et Mathania filius Micha, filius Zebedei, filius Asaph princeps ad laudandum, et ad confitendum in oratione, et Becbecia secundus de fratribus eius, et Abda filius Samua, filius Galal, filius Idithun:",
-        "VulgSistina (1590)": "Et Mathania filius Micha, filius Zebedei, filius Asaph princeps ad laudandum, et ad confitendum in oratione, et Becbecia secundus de fratribus eius, et Abda filius Samua, filius Galal, filius Idithun:"
+        "VulgSistina (1590)": "Et Mathania filius Micha, filius Zebedei, filius Asaph princeps ad laudandum, et ad confitendum in oratione, et Becbecia secundus de fratribus eius, et Abda filius Samua, filius Galal, filius Idithun:",
+        "Stuttgart-BSV": "et Mathania filius Micha filius Zebdaei filius Asaph princeps ad laudandum et confitendum in oratione et Becbecia secundus de fratribus eius et Abda filius Sammua filius Galal filius Idithun"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Zebedei,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Zebdaei",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 5,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "zebedei",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "ad",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 12,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ad",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Samua, / Sammua"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -610,11 +1371,14 @@
         "Clem-Saints": "omnes Levitæ in civitate sancta ducenti octoginta quatuor.",
         "VulgHetzenauer (1906)": "omnes Levitæ in civitate sancta ducenti octogintaquattuor.",
         "VulgConte (2009)": "omnes Levitæ in civitate sancta ducenti octoginta quattuor.",
-        "VulgSistina (1590)": "omnes Levitae in civitate sancta ducenti octogintaquattuor."
+        "VulgSistina (1590)": "omnes Levitae in civitate sancta ducenti octogintaquattuor.",
+        "Stuttgart-BSV": "omnes Levitae in civitate sancta ducenti octoginta quattuor"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -625,9 +1389,11 @@
           "slot_index": -1,
           "kept_form": "(adopted text)",
           "disregarded_forms": [
+            "quatuor. / quattuor",
             "quatuor. / quattuor."
           ],
           "witnesses": [
+            "Stuttgart-BSV",
             "VulgConte (2009)"
           ],
           "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
@@ -646,7 +1412,7 @@
           "reason": "Apparatus witness, not a variant: Word division differs, with a spelling difference"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -662,18 +1428,51 @@
         "Clem-Saints": "Et janitores, Accub, Telmon, et fratres eorum, qui custodiebant ostia: centum septuaginta duo.",
         "VulgHetzenauer (1906)": "Et ianitores, Accub, Telmon, et fratres eorum, qui custodiebant ostia: centum septuaginta duo.",
         "VulgConte (2009)": "Et ianitores, Accub, Telmon, et fratres eorum, qui custodiebant ostia: centum septuaginta duo.",
-        "VulgSistina (1590)": "Et ianitores, Accub, Telmon, et fratres eorum, qui custodiebant ostia: centum septuaginta duo."
+        "VulgSistina (1590)": "Et ianitores, Accub, Telmon, et fratres eorum, qui custodiebant ostia: centum septuaginta duo.",
+        "Stuttgart-BSV": "et ianitores Accob Telmon et fratres eorum qui custodiebant ostia centum septuaginta duo"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Accub,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Accob",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 2,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "accub",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -688,17 +1487,31 @@
         "Clem1598-USFX": "Et reliqui ex Israël sacerdotes et Levitæ in universis civitatibus Juda, unusquisque in possessione sua.",
         "VulgHetzenauer (1906)": "Et reliqui ex Israel Sacerdotes et Levitæ in universis civitatibus Iuda, unusquisque in possessione sua.",
         "VulgConte (2009)": "Et reliqui ex Israel Sacerdotes et Levitæ in universis civitatibus Iuda, unusquisque in possessione sua.",
-        "VulgSistina (1590)": "Et reliqui ex Israel Sacerdotes et Levitae in universis civitatibus Iuda, unusquisque in possessione sua."
+        "VulgSistina (1590)": "Et reliqui ex Israel Sacerdotes et Levitae in universis civitatibus Iuda, unusquisque in possessione sua.",
+        "Stuttgart-BSV": "et reliqui ex Israhel sacerdotes et Levitae in universis civitatibus Iuda unusquisque in possessione sua"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Israël / Israhel"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -714,17 +1527,33 @@
         "Clem1598-USFX": "Et Nathinæi, qui habitabant in Ophel, et Siaha, et Gaspha de Nathinæis.",
         "VulgHetzenauer (1906)": "Et Nathinæi, qui habitabant in Ophel, et Siaha, et Gaspha de Nathinæis.",
         "VulgConte (2009)": "Et Nathinæi, qui habitabant in Ophel, et Siaha, et Gaspha de Nathinæis.",
-        "VulgSistina (1590)": "Et Nathinaei, qui habitabant in Ophel, et Siaha, et Gaspha de Nathinaeis."
+        "VulgSistina (1590)": "Et Nathinaei, qui habitabant in Ophel, et Siaha, et Gaspha de Nathinaeis.",
+        "Stuttgart-BSV": "et Nathinnei qui habitabant in Ofel et Siaha et Gaspha de Nathinneis"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Nathinæi, / Nathinnei",
+            "Ophel, / Ofel",
+            "Nathinæis. / Nathinneis"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -741,18 +1570,35 @@
         "Clem-Saints": "Et episcopus Levitarum in Jerusalem, Azzi filius Bani, filius Hasabiæ, filius Mathaniæ, filius Michæ. De filiis Asaph, cantores in ministerio domus Dei.",
         "VulgHetzenauer (1906)": "Et episcopus Levitarum in Ierusalem, Azzi filius Bani, filius Hasabiæ, filius Mathaniæ, filius Michæ. De filiis Asaph, cantores in ministerio domus Dei.",
         "VulgConte (2009)": "Et episcopus Levitarum in Ierusalem, Azzi filius Bani, filius Hasabiæ, filius Mathaniæ, filius Michæ. De filiis Asaph, cantores in ministerio domus Dei.",
-        "VulgSistina (1590)": "Et episcopus Levitarum in Ierusalem, Azzi filius Bani, filius Hasabiae, filius Mathaniae, filius Michae. De filiis Asaph, cantores in ministerio domus Dei."
+        "VulgSistina (1590)": "Et episcopus Levitarum in Ierusalem, Azzi filius Bani, filius Hasabiae, filius Mathaniae, filius Michae. De filiis Asaph, cantores in ministerio domus Dei.",
+        "Stuttgart-BSV": "et episcopus Levitarum in Hierusalem Azzi filius Bani filius Asabiae filius Matthaniae filius Michae de filiis Asaph cantores in ministerio domus Dei"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Jerusalem, / Hierusalem",
+            "Hasabiæ, / Asabiae",
+            "Mathaniæ, / Matthaniae"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -768,18 +1614,21 @@
         "Clem-Saints": "Præceptum quippe regis super eos erat, et ordo in cantoribus per dies singulos,",
         "VulgHetzenauer (1906)": "Præceptum quippe regis super eos erat, et ordo in cantoribus per dies singulos,",
         "VulgConte (2009)": "Præceptum quippe regis super eos erat, et ordo in cantoribus per dies singulos,",
-        "VulgSistina (1590)": "Praeceptum quippe regis super eos erat, et ordo in cantoribus per dies singulos,"
+        "VulgSistina (1590)": "Praeceptum quippe regis super eos erat, et ordo in cantoribus per dies singulos,",
+        "Stuttgart-BSV": "praeceptum quippe regis super eos erat et ordo in cantoribus per dies singulos"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -795,11 +1644,14 @@
         "Clem-Saints": "et Phathahia filius Mesezebel, de filiis Zara filii Juda in manu regis, juxta omne verbum populi,",
         "VulgHetzenauer (1906)": "et Phathahia filius Mesezebel, de filiis Zara filii Iuda in manu regis, iuxta omne verbum populi,",
         "VulgConte (2009)": "et Phathahia filius Mesezebel, de filiis Zara filii Iuda in manu regis, iuxta omne verbum populi,",
-        "VulgSistina (1590)": "et Phathahia filius Mesezebel, de filiis Zara filii Iudae in manu regis, iuxta omne verbum populi,"
+        "VulgSistina (1590)": "et Phathahia filius Mesezebel, de filiis Zara filii Iudae in manu regis, iuxta omne verbum populi,",
+        "Stuttgart-BSV": "et Fataia filius Mesezebel de filiis Zera filii Iuda in manu regis iuxta omne verbum populi"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -807,10 +1659,40 @@
       "apparatus": [
         {
           "slot_index": -1,
+          "lemma": "Zara",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Zera",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 6,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "zara",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
           "lemma": "Juda",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)"
           ],
@@ -823,7 +1705,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 8,
           "word_count": 1,
           "kind": "word",
@@ -834,8 +1716,20 @@
           "credited_witnesses": []
         }
       ],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Phathahia / Fataia"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -851,11 +1745,14 @@
         "Clem-Saints": "et in domibus per omnes regiones eorum. De filiis Juda habitaverunt in Cariatharbe et in filiabus ejus: et in Dibon, et in filiabus ejus: et in Cabseel, et in viculis ejus:",
         "VulgHetzenauer (1906)": "et in domibus per omnes regiones eorum. De filiis Iuda habitaverunt in Cariatharbe et in filiabus eius: et in Dibon, et in filiabus eius: et in Cabseel, et in viculis eius,",
         "VulgConte (2009)": "et in domibus per omnes regiones eorum. De filiis Iuda habitaverunt in Cariatharbe et in filiabus eius: et in Dibon, et in filiabus eius: et in Cabseel, et in viculis eius,",
-        "VulgSistina (1590)": "et in domibus per omnes regiones eorum. De filiis Iudae habitaverunt in Cariatharbe et in filiabus eius: et in Dibon, et in filiabus eius: et in Cabseel, et in viculis eius,"
+        "VulgSistina (1590)": "et in domibus per omnes regiones eorum. De filiis Iudae habitaverunt in Cariatharbe et in filiabus eius: et in Dibon, et in filiabus eius: et in Cabseel, et in viculis eius,",
+        "Stuttgart-BSV": "et in domibus per omnes regiones eorum de filiis Iuda habitaverunt in Cariatharbe et in filiabus eius et in Dibon et in filiabus eius et in Capsel et in viculis eius"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -865,8 +1762,9 @@
           "slot_index": -1,
           "lemma": "Juda",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)"
           ],
@@ -879,7 +1777,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 9,
           "word_count": 1,
           "kind": "word",
@@ -888,10 +1786,39 @@
           "lemma_key": "iuda",
           "confidence": 0.99,
           "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Cabseel,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Capsel",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 26,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "cabseel",
+          "confidence": 0.99,
+          "credited_witnesses": []
         }
       ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -907,18 +1834,33 @@
         "Clem-Saints": "et in Jesue, et in Molada, et in Bethphaleth,",
         "VulgHetzenauer (1906)": "et in Iesue, et in Molada, et in Bethphaleth,",
         "VulgConte (2009)": "et in Iesue, et in Molada, et in Bethphaleth,",
-        "VulgSistina (1590)": "et in Iesue, et in Molada, et in Bethphaleth,"
+        "VulgSistina (1590)": "et in Iesue, et in Molada, et in Bethphaleth,",
+        "Stuttgart-BSV": "et in Iesue et in Molada et in Bethfaleth"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Bethphaleth, / Bethfaleth"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -934,18 +1876,33 @@
         "Clem-Saints": "et in Hasersual, et in Bersabee, et in filiabus ejus,",
         "VulgHetzenauer (1906)": "et in Hasersual, et in Bersabee, et in filiabus eius,",
         "VulgConte (2009)": "et in Hasersual, et in Bersabee, et in filiabus eius,",
-        "VulgSistina (1590)": "et in Hasersual, et in Bersabee, et in filiabus eius,"
+        "VulgSistina (1590)": "et in Hasersual, et in Bersabee, et in filiabus eius,",
+        "Stuttgart-BSV": "et in Asersual et in Bersabee et in filiabus eius"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Hasersual, / Asersual"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -960,11 +1917,13 @@
         "Clem1598-USFX": "et in Siceleg, et in Mochona, et in filiabus ejus,",
         "VulgHetzenauer (1906)": "et in Siceleg, et in Mochona, et in filiabus eius,",
         "VulgConte (2009)": "et in Siceleg, et in Mochona, et in filiabus eius,",
-        "VulgSistina (1590)": "et in Siceleg, et in Mochona, et in filiabus eius,"
+        "VulgSistina (1590)": "et in Siceleg, et in Mochona, et in filiabus eius,",
+        "Stuttgart-BSV": "et in Siceleg et in Mochona et in filiabus eius"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -986,16 +1945,103 @@
         "Clem1598-USFX": "et in Remmon, et in Saraa, et in Jerimuth,",
         "VulgHetzenauer (1906)": "et in Remmon, et in Saraa, et in Ierimuth,",
         "VulgConte (2009)": "et in Remmon, et in Saraa, et in Ierimuth,",
-        "VulgSistina (1590)": "et in Remmon, et in Saraa, et in Ierimuth,"
+        "VulgSistina (1590)": "et in Remmon, et in Saraa, et in Ierimuth,",
+        "Stuttgart-BSV": "et in Ainremmon et in Sara et in Irimuth"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Remmon,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Ainremmon",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 2,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "remmon",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Saraa,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Sara",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 5,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "saraa",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Jerimuth,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Irimuth",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 8,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ierimuth",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -1013,11 +2059,14 @@
         "Clem-Saints": "Zanoa, Odollam, et in villis earum, Lachis et regionibus ejus, et Azeca, et filiabus ejus. Et manserunt in Bersabee usque ad vallem Ennom.",
         "VulgHetzenauer (1906)": "Zanoa, Odollam, et in villis earum, Lachis et regionibus eius, et Azeca, et filiabus eius. Et manserunt in Bersabee usque ad vallem Ennom.",
         "VulgConte (2009)": "Zanoa, Odollam, et in villis earum, Lachis et regionibus eius, et Azeca, et filiabus eius. Et manserunt in Bersabee usque ad vallem Ennom.",
-        "VulgSistina (1590)": "Zanoa, Odollam, et in villis earum, in Lachis et regionibus eius, et in Azeca, et filiabus eius. Et manserunt in Bersabee usque ad vallem Ennom."
+        "VulgSistina (1590)": "Zanoa, Odollam, et in villis earum, in Lachis et regionibus eius, et in Azeca, et filiabus eius. Et manserunt in Bersabee usque ad vallem Ennom.",
+        "Stuttgart-BSV": "Zanoa Odollam et villis earum Lachis et regionibus eius Azeca et filiabus eius et manserunt in Bersabee usque ad vallem Ennom"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -1025,10 +2074,40 @@
       "apparatus": [
         {
           "slot_index": -1,
+          "lemma": "in",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 3,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "in",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
           "lemma": "om.",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)"
           ],
@@ -1041,7 +2120,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 6,
           "word_count": 0,
           "kind": "word",
@@ -1053,10 +2132,46 @@
         },
         {
           "slot_index": -1,
+          "lemma": "et",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            },
+            {
+              "reading": "et in",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 10,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "et",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
           "lemma": "om.",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)"
           ],
@@ -1069,7 +2184,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 11,
           "word_count": 0,
           "kind": "word",
@@ -1081,7 +2196,7 @@
         }
       ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -1097,18 +2212,51 @@
         "Clem-Saints": "Filii autem Benjamin, a Geba, Mechmas, et Hai, et Bethel, et filiabus ejus",
         "VulgHetzenauer (1906)": "Filii autem Beniamin, a Geba, Mechmas, et Hai, et Bethel et filiabus eius:",
         "VulgConte (2009)": "Filii autem Beniamin, a Geba, Mechmas, et Hai, et Bethel et filiabus eius:",
-        "VulgSistina (1590)": "Filii autem Beniamin, a Geba, Mechmas, et Hai, et Bethel et filiabus eius:"
+        "VulgSistina (1590)": "Filii autem Beniamin, a Geba, Mechmas, et Hai, et Bethel et filiabus eius:",
+        "Stuttgart-BSV": "filii autem Beniamin a Geba Mechmas et Aia et Bethel et filiabus eius"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Hai,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Aia",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 7,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "hai",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -1123,11 +2271,13 @@
         "Clem1598-USFX": "Anathoth, Nob, Anania,",
         "VulgHetzenauer (1906)": "Anathoth, Nob, Anania,",
         "VulgConte (2009)": "Anathoth, Nob, Anania,",
-        "VulgSistina (1590)": "Anathoth, Nob, Anania,"
+        "VulgSistina (1590)": "Anathoth, Nob, Anania,",
+        "Stuttgart-BSV": "Anathoth Nob Anania"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -1149,17 +2299,31 @@
         "Clem1598-USFX": "Asor, Rama, Gethaim,",
         "VulgHetzenauer (1906)": "Asor, Rama, Gethaim,",
         "VulgConte (2009)": "Asor, Rama, Gethaim,",
-        "VulgSistina (1590)": "Asor, Rama, Gethaim,"
+        "VulgSistina (1590)": "Asor, Rama, Gethaim,",
+        "Stuttgart-BSV": "Asor Rama Getthaim"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Gethaim, / Getthaim"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -1175,17 +2339,60 @@
         "Clem1598-USFX": "Hadid, Seboim, et Neballat, Lod,",
         "VulgHetzenauer (1906)": "Hadid, Seboim, et Neballat, Lod",
         "VulgConte (2009)": "Hadid, Seboim, et Neballat, Lod",
-        "VulgSistina (1590)": "Hadid, Seboim, et Neballat, Lod"
+        "VulgSistina (1590)": "Hadid, Seboim, et Neballat, Lod",
+        "Stuttgart-BSV": "Adid Seboim Neballa Loth"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "et Neballat, Lod,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Neballa Loth",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 2,
+          "word_count": 3,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "et neballat lod",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Hadid, / Adid"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
       "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -1201,11 +2408,13 @@
         "Clem1598-USFX": "et Ono valle artificum.",
         "VulgHetzenauer (1906)": "et Ono valle artificum.",
         "VulgConte (2009)": "et Ono valle artificum.",
-        "VulgSistina (1590)": "et Ono valle artificum."
+        "VulgSistina (1590)": "et Ono valle artificum.",
+        "Stuttgart-BSV": "et Ono valle Artificum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -1228,11 +2437,14 @@
         "Clem-Saints": "Et de Levitis portiones Judæ et Benjamin.",
         "VulgHetzenauer (1906)": "Et de Levitis portiones Iudæ et Beniamin.",
         "VulgConte (2009)": "Et de Levitis portiones Iudæ et Beniamin.",
-        "VulgSistina (1590)": "Et de Levitis portiones Iuda et Beniamin."
+        "VulgSistina (1590)": "Et de Levitis portiones Iuda et Beniamin.",
+        "Stuttgart-BSV": "et de Levitis partitiones Iuda et Beniamin"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -1240,10 +2452,45 @@
       "apparatus": [
         {
           "slot_index": -1,
+          "lemma": "portiones Judæ",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "partitiones Iuda",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            },
+            {
+              "reading": "portiones Iuda",
+              "witnesses": [
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 3,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "portiones iudae",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
           "lemma": "Judæ",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)"
           ],
@@ -1251,12 +2498,13 @@
             {
               "reading": "Iuda",
               "witnesses": [
-                "VulgSistina (1590)"
+                "VulgSistina (1590)",
+                "Stuttgart-BSV"
               ],
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 4,
           "word_count": 1,
           "kind": "word",
@@ -1268,7 +2516,7 @@
         }
       ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false

@@ -1,6 +1,6 @@
 # Psalms 61 — Saints Hebrew Critical Text
 
-**Division:** `03_Wisdom` · **Language:** `Hebrew` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:15:26Z`
+**Division:** `03_Wisdom` · **Language:** `Hebrew` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:22:13Z`
 
 **Versification:** Masoretic (MT) numbering. Psalms 10–147 carry MT numbers, one higher than the Septuagint/Vulgate psalm numbers used by the Greek and Latin editions. Numbering anchor for this chapter: `WLC (L)`. Spelling and punctuation follow `MAM (Aleppo)` where it attests the adopted reading.
 
@@ -16,18 +16,129 @@
 | **MAM (Aleppo)** | Miqra 'al-pi ha-Mesorah (Aleppo Codex Tradition, OSIS XML) | Tier 1 | `0.98` | CC BY-SA 3.0 | Ben Asher Tiberian Masoretic (Aleppo-Weighted) |
 | **WLC (L)** | Westminster Leningrad Codex (Firkovich B 19A, 1008 CE) | Tier 1 | `0.96` | Public Domain | Ben Asher Tiberian Masoretic (Leningradensis) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
 | **BenChayyim (1525)** | Jacob ben Chayyim Masoretic Majority Text (Second Rabbinic Bible Tradition) | Tier 3 | Public Domain | Medieval Masoretic Majority / Rabbinic Bible Textus Receptus |
 | **Letteris (1852)** | Meir Halevi Letteris Masoretic Hebrew Bible (1852 / 1866 Edition) | Tier 3 | Public Domain / GPL-3.0 | Van der Hooght / Ben Chayyim / Erfurt Masoretic Majority |
+| **BHS (BHSA)** | Biblia Hebraica Stuttgartensia — ETCBC BHSA 2021 (Owner-Authorized) | Tier 5 | CC BY-NC 4.0 (ETCBC / VU Amsterdam — Owner-Authorized Apparatus) | Academic BHS Masoretic Reference Text (Apparatus Witness) |
 
 ### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
 | Source | Status | Reason Excluded from Open Critical Text |
 | :--- | :---: | :--- |
 | Leningrad-USFX [DISREGARDED] | `DISREGARDED_CORRUPT` | AI GATEKEEPER CATCH — DISREGARDED (Corrupt Transcription): Word-boundary spaces were stripped during upstream USFX export and '/' morpheme dividers remain glued inside tokens (e.g., בִּ/שְׁנַ֤תשְׁתַּ֙יִם֙). Superseded by clean WLC TSV and MAM OSIS XML. |
+
+### Versification & Alignment Notes
+- MAM (Aleppo): 60:1 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 60:2 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 60:3 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 60:4 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 60:5 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 60:6 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 60:7 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 60:8 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 60:9 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 60:10 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 60:11 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 60:12 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 60:13 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 60:14 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 62:1 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 62:2 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 62:3 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 62:4 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 62:5 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 62:6 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 62:7 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 62:8 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 62:9 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 62:10 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 62:11 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 62:12 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 62:13 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 60:1 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 60:2 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 60:3 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 60:4 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 60:5 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 60:6 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 60:7 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 60:8 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 60:9 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 60:10 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 60:11 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 60:12 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 60:13 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 60:14 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 62:1 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 62:2 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 62:3 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 62:4 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 62:5 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 62:6 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 62:7 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 62:8 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 62:9 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 62:10 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 62:11 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 62:12 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 62:13 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 60:1 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 60:2 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 60:3 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 60:4 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 60:5 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 60:6 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 60:7 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 60:8 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 60:9 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 60:10 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 60:11 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 60:12 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 60:13 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 60:14 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 62:1 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 62:2 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 62:3 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 62:4 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 62:5 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 62:6 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 62:7 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 62:8 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 62:9 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 62:10 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 62:11 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 62:12 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 62:13 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 60:1 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 60:2 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 60:3 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 60:4 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 60:5 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 60:6 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 60:7 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 60:8 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 60:9 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 60:10 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 60:11 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 60:12 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 60:13 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 60:14 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 62:1 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 62:2 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 62:3 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 62:4 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 62:5 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 62:6 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 62:7 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 62:8 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 62:9 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 62:10 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 62:11 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 62:12 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 62:13 kept in its own chapter (stronger match to its own reference verse)
 
 ---
 
@@ -50,11 +161,6 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 ### Psalms 61:5
 - *Disregarded Surface Variant:* kept `בְ֭אׇהׇלְךָ` over `בְ֭אָהָלְךָ` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `אֶ֥חֱסֶ֨ה` over `אֶֽחֱסֶ֨ה` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `בְסֵ֖תֶר / בְּסֵ֖תֶר`, `סֶּֽלָה׃ / סֶֽלָה׃` (Letteris (1852)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
-
-### Psalms 61:7
-- *Disregarded Surface Variant:* kept `(adopted text)` over `תּוֹסִ֑יף / תֹּוסִ֑יף` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `וָדֹֽר׃ / וָדֽוֹר׃` (Letteris (1852)) — *Apparatus witness, not a variant: Plene / defective spelling (vav or yod as a vowel letter)*
 
 ---
 
@@ -66,6 +172,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: לַמְנַצֵּ֬חַ ׀ עַֽל־נְגִינַ֬ת לְדָוִֽד׃
   - `BenChayyim (1525)`: לַמְנַצֵּ֬חַ ׀ עַֽל־נְגִינַ֬ת לְדָוִֽד׃
   - `Letteris (1852)`: לַֽמְנַצֵּ֬חַ ׀ עַל־נְגִינַ֬ת לְדָוִֽד׃
+  - `BHS (BHSA)`: לַמְנַצֵּ֬חַ׀ עַֽל־נְגִינַ֬ת לְדָוִֽד׃
 - **Philological Rationale:** Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -74,6 +181,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: שִׁמְעָ֣ה אֱ֭לֹהִים רִנָּתִ֑י הַ֝קְשִׁ֗יבָה תְּפִלָּתִֽי׃
   - `BenChayyim (1525)`: שִׁמְעָ֣ה אֱ֭לֹהִים רִנָּתִ֑י הַ֝קְשִׁ֗יבָה תְּפִלָּתִֽי׃
   - `Letteris (1852)`: שִׁמְעָ֣ה אֱ֭לֹהִים רִנָּתִ֑י הַ֝קְשִׁ֗יבָה תְּפִלָּתִֽי׃
+  - `BHS (BHSA)`: שִׁמְעָ֣ה אֱ֭לֹהִים רִנָּתִ֑י הַ֝קְשִׁ֗יבָה תְּפִלָּתִֽי׃
 - **Philological Rationale:** Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -82,6 +190,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: מִקְצֵ֤ה הָאָ֨רֶץ ׀ אֵלֶ֣יךָ אֶ֭קְרָא בַּעֲטֹ֣ף לִבִּ֑י בְּצוּר־יָר֖וּם מִמֶּ֣נִּי תַנְחֵֽנִי׃
   - `BenChayyim (1525)`: מִקְצֵ֤ה הָאָ֨רֶץ ׀ אֵלֶ֣יךָ אֶ֭קְרָא בַּעֲטֹ֣ף לִבִּ֑י בְּצוּר־יָר֖וּם מִמֶּ֣נִּי תַנְחֵֽנִי׃
   - `Letteris (1852)`: מִקְצֵ֤ה הָאָ֨רֶץ ׀ אֵלֶ֣יךָ אֶ֭קְרָא בַּֽעֲטֹ֣ף לִבִּ֑י בְּצֽוּר־יָר֖וּם מִמֶּ֣נִּי תַנְחֵֽנִי׃
+  - `BHS (BHSA)`: מִקְצֵ֤ה הָאָ֨רֶץ׀ אֵלֶ֣יךָ אֶ֭קְרָא בַּעֲטֹ֣ף לִבִּ֑י בְּצוּר־יָר֖וּם מִמֶּ֣נִּי תַנְחֵֽנִי׃
 - **Philological Rationale:** Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -90,6 +199,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: כִּֽי־הָיִ֣יתָ מַחְסֶ֣ה לִ֑י מִגְדַּל־עֹ֝֗ז מִפְּנֵ֥י אוֹיֵֽב׃
   - `BenChayyim (1525)`: כִּֽי־הָיִ֣יתָ מַחְסֶ֣ה לִ֑י מִגְדַּל־עֹ֝֗ז מִפְּנֵ֥י אוֹיֵֽב׃
   - `Letteris (1852)`: כִּֽי־הָיִ֣יתָ מַחְסֶ֣ה לִ֑י מִגְדַּל־עֹ֝֗ז מִפְּנֵ֥י אוֹיֵֽב׃
+  - `BHS (BHSA)`: כִּֽי־הָיִ֣יתָ מַחְסֶ֣ה לִ֑י מִגְדַּל־עֹ֝֗ז מִפְּנֵ֥י אֹויֵֽב׃
 - **Philological Rationale:** Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -98,6 +208,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: אָג֣וּרָה בְ֭אָהָלְךָ עוֹלָמִ֑ים אֶֽחֱסֶ֨ה בְסֵ֖תֶר כְּנָפֶ֣יךָ סֶּֽלָה׃
   - `BenChayyim (1525)`: אָג֣וּרָה בְ֭אָהָלְךָ עוֹלָמִ֑ים אֶֽחֱסֶ֨ה בְסֵ֖תֶר כְּנָפֶ֣יךָ סֶּֽלָה׃
   - `Letteris (1852)`: אָג֣וּרָה בְ֭אָהָלְךָ עֽוֹלָמִ֑ים אֶֽחֱסֶ֨ה בְּסֵ֖תֶר כְּנָפֶ֣יךָ סֶֽלָה׃
+  - `BHS (BHSA)`: אָג֣וּרָה בְ֭אָהָלְךָ עֹולָמִ֑ים אֶֽחֱסֶ֨ה בְסֵ֖תֶר כְּנָפֶ֣יךָ סֶּֽלָה׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 2 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -106,6 +217,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: כִּֽי־אַתָּ֣ה אֱ֭לֹהִים שָׁמַ֣עְתָּ לִנְדָרָ֑י נָתַ֥תָּ יְ֝רֻשַּׁ֗ת יִרְאֵ֥י שְׁמֶֽךָ׃
   - `BenChayyim (1525)`: כִּֽי־אַתָּ֣ה אֱ֭לֹהִים שָׁמַ֣עְתָּ לִנְדָרָ֑י נָתַ֥תָּ יְ֝רֻשַּׁ֗ת יִרְאֵ֥י שְׁמֶֽךָ׃
   - `Letteris (1852)`: כִּֽי־אַתָּ֣ה אֱ֭לֹהִים שָׁמַ֣עְתָּ לִנְדָרָ֑י נָתַ֥תָּ יְ֜רֻשַּׁ֗ת יִרְאֵ֥י שְׁמֶֽךָ׃
+  - `BHS (BHSA)`: כִּֽי־אַתָּ֣ה אֱ֭לֹהִים שָׁמַ֣עְתָּ לִנְדָרָ֑י נָתַ֥תָּ יְ֝רֻשַּׁ֗ת יִרְאֵ֥י שְׁמֶֽךָ׃
 - **Philological Rationale:** Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -114,6 +226,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: יָמִ֣ים עַל־יְמֵי־מֶ֣לֶךְ תּוֹסִ֑יף שְׁ֝נוֹתָ֗יו כְּמוֹ־דֹ֥ר וָדֹֽר׃
   - `BenChayyim (1525)`: יָמִ֣ים עַל־יְמֵי־מֶ֣לֶךְ תֹּוסִ֑יף שְׁ֝נוֹתָ֗יו כְּמוֹ־דֹ֥ר וָדֹֽר׃
   - `Letteris (1852)`: יָמִ֣ים עַל־יְֽמֵי־מֶ֣לֶךְ תּוֹסִ֑יף שְׁ֜נוֹתָ֗יו כְּמוֹ־דֹ֥ר וָדֽוֹר׃
+  - `BHS (BHSA)`: יָמִ֣ים עַל־יְמֵי־מֶ֣לֶךְ תֹּוסִ֑יף שְׁ֝נֹותָ֗יו כְּמֹו־דֹ֥ר וָדֹֽר׃
 - **Philological Rationale:** Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -122,6 +235,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: יֵשֵׁ֣ב ע֭וֹלָם לִפְנֵ֣י אֱלֹהִ֑ים חֶ֥סֶד וֶ֝אֱמֶ֗ת מַ֣ן יִנְצְרֻֽהוּ׃
   - `BenChayyim (1525)`: יֵשֵׁ֣ב ע֭וֹלָם לִפְנֵ֣י אֱלֹהִ֑ים חֶ֥סֶד וֶ֝אֱמֶ֗ת מַ֣ן יִנְצְרֻֽהוּ׃
   - `Letteris (1852)`: יֵשֵׁ֣ב ע֭וֹלָם לִפְנֵ֣י אֱלֹהִ֑ים חֶ֥סֶד וֶֽ֜אֱמֶ֗ת מַ֣ן יִנְצְרֻֽהוּ׃
+  - `BHS (BHSA)`: יֵשֵׁ֣ב עֹ֭ולָם לִפְנֵ֣י אֱלֹהִ֑ים חֶ֥סֶד וֶ֝אֱמֶ֗ת מַ֣ן יִנְצְרֻֽהוּ׃
 - **Philological Rationale:** Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -130,4 +244,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: כֵּ֤ן אֲזַמְּרָ֣ה שִׁמְךָ֣ לָעַ֑ד לְֽשַׁלְּמִ֥י נְדָרַ֗י י֣וֹם ׀ יֽוֹם׃
   - `BenChayyim (1525)`: כֵּ֤ן אֲזַמְּרָ֣ה שִׁמְךָ֣ לָעַ֑ד לְֽשַׁלְּמִ֥י נְדָרַ֗י י֣וֹם ׀ יֽוֹם׃
   - `Letteris (1852)`: כֵּ֤ן אֲזַמְּרָ֣ה שִׁמְךָ֣ לָעַ֑ד לְשַׁלְּמִ֥י נְדָרַ֗י י֣וֹם ׀ יֽוֹם׃
+  - `BHS (BHSA)`: כֵּ֤ן אֲזַמְּרָ֣ה שִׁמְךָ֣ לָעַ֑ד לְֽשַׁלְּמִ֥י נְדָרַ֗י יֹ֣ום׀ יֹֽום׃
 - **Philological Rationale:** Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).

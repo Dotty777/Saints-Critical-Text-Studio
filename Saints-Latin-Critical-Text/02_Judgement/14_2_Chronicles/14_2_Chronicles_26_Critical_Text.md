@@ -1,8 +1,8 @@
 # 2 Chronicles 26 — Saints Latin Critical Text
 
-**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:16:59Z`
+**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:24:41Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -62,14 +58,66 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
+### 2 Chronicles 26:1
+- **Apparatus:** `Amasia` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Amasia** Stuttgart-BSV
+
+### 2 Chronicles 26:2
+- **Apparatus:** `ditioni Juda,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **dicioni Iudae** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Ailath, / Ahilath` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### 2 Chronicles 26:3
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jerusalem: / Hierusalem`, `Jechelia / Hiechelia`, `Jerusalem. / Hierusalem` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quinquaginta duobus / quinquagintaduobus`, `quinquaginta duobus / quinquagintaduobus` (VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
+### 2 Chronicles 26:5
+- **Apparatus:** `Dominum` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Deum** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Zachariæ intelligentis / Zacchariae intellegentis` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Chronicles 26:6
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Philisthiim, / Philisthim`, `Philisthiim. / Philisthim` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Chronicles 26:7
+- **Apparatus:** `Arabes` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Arabas** Stuttgart-BSV
+- **Apparatus:** `Ammonitas.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Ammanitas** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Philisthiim, / Philisthim` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Chronicles 26:8
+- **Apparatus:** `Appendebantque Ammonitæ` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **pendebantque Ammanitae** Stuttgart-BSV
+
+### 2 Chronicles 26:9
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jerusalem / Hierusalem` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### 2 Chronicles 26:10
-- *Disregarded Surface Variant:* kept `(adopted text)` over `Exstruxit / Extruxit`, `Exstruxit / Extruxit`, `Exstruxit / Extruxit` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- **Apparatus:** `effodit` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **fodit** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Exstruxit / extruxit`, `eremi / heremi`, `Exstruxit / Extruxit`, `Exstruxit / Extruxit`, `Exstruxit / Extruxit` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Chronicles 26:11
+- *Disregarded Surface Variant:* kept `(adopted text)` over `prælia / proelia`, `Jehiel / Hiehihel`, `Hananiæ, / Ananiae` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Chronicles 26:12
+- **Apparatus:** `duorum millium sexcentorum.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **duum milium sescentorum** Stuttgart-BSV
+
+### 2 Chronicles 26:13
+- *Disregarded Surface Variant:* kept `(adopted text)` over `millium / milium` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Chronicles 26:15
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jerusalem / Hierusalem`, `collocavit / conlocavit` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Chronicles 26:19
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **est** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **et** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `thuribulum / turibulum` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### 2 Chronicles 26:20
-- **Apparatus:** `acceleravit` Clem-Saints Clem1598-USFX VulgConte (2009) VulgSistina (1590) **]** **acceleravt** VulgHetzenauer (1906)
+- **Apparatus:** `acceleravit` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgSistina (1590) **]** **acceleravt** VulgHetzenauer (1906)
+- *Disregarded Surface Variant:* kept `(adopted text)` over `acceleravit / adceleravit`, `illico / ilico` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Chronicles 26:21
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **et** Stuttgart-BSV
+
+### 2 Chronicles 26:22
+- **Apparatus:** `Isaias` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Esaias** Stuttgart-BSV
 
 ---
 
@@ -82,7 +130,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Omnis autem populus Iuda filium eius Oziam annorum sedecim, constituit regem pro Amasia patre suo.
   - `VulgConte (2009)`: Omnis autem populus Iuda filium eius Oziam annorum sedecim, constituit regem pro Amasia patre suo.
   - `VulgSistina (1590)`: Omnis autem populus Iuda filium eius Oziam annorum sedecim, constituit regem pro Amasia patre suo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: omnis autem populus Iuda filium eius Oziam annorum sedecim constituit regem pro patre suo Amasia
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ipse ædificavit Ailath, et restituit eam ditioni Juda, postquam dormivit rex cum patribus suis.
@@ -91,7 +140,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ipse ædificavit Ailath, et restituit eam ditioni Iuda, postquam dormivit rex cum patribus suis.
   - `VulgConte (2009)`: Ipse ædificavit Ailath, et restituit eam ditioni Iuda, postquam dormivit rex cum patribus suis.
   - `VulgSistina (1590)`: Ipse aedificavit Ailath, et restituit eam ditioni Iuda, postquam dormivit rex cum patribus suis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ipse aedificavit Ahilath et restituit eam dicioni Iudae postquam dormivit rex cum patribus suis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Sedecim annorum erat Ozias cum regnare cœpisset, et quinquaginta duobus annis regnavit in Jerusalem: nomen matris ejus Jechelia de Jerusalem.
@@ -100,7 +150,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Sedecim annorum erat Ozias cum regnare cœpisset, et quinquagintaduobus annis regnavit in Ierusalem, nomen matris eius Iechelia de Ierusalem.
   - `VulgConte (2009)`: Sedecim annorum erat Ozias cum regnare cœpisset, et quinquaginta duobus annis regnavit in Ierusalem, nomen matris eius Iechelia de Ierusalem.
   - `VulgSistina (1590)`: Sedecim annorum erat Ozias cum regnare coepisset, et quinquagintaduobus annis regnavit in Ierusalem, nomen matris eius Iechelia de Ierusalem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: sedecim annorum erat Ozias cum regnare coepisset et quinquaginta duobus annis regnavit in Hierusalem nomen matris eius Hiechelia de Hierusalem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Fecitque quod erat rectum in oculis Domini, juxta omnia quæ fecerat Amasias pater ejus.
@@ -109,7 +160,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Fecitque quod erat rectum in oculis Domini iuxta omnia, quæ fecerat Amasias pater eius.
   - `VulgConte (2009)`: Fecitque quod erat rectum in oculis Domini iuxta omnia, quæ fecerat Amasias pater eius.
   - `VulgSistina (1590)`: Fecitque quod erat rectum in oculis Domini iuxta omnia, quae fecerat Amasias pater eius.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: fecitque quod erat rectum in oculis Domini iuxta omnia quae fecerat Amasias pater eius
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et exquisivit Dominum in diebus Zachariæ intelligentis et videntis Deum: cumque requireret Dominum, direxit eum in omnibus.
@@ -118,7 +170,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et exquisivit Dominum in diebus Zachariæ intelligentis et videntis Deum: cumque requireret Dominum, direxit eum in omnibus.
   - `VulgConte (2009)`: Et exquisivit Dominum in diebus Zachariæ intelligentis et videntis Deum: cumque requireret Dominum, direxit eum in omnibus.
   - `VulgSistina (1590)`: Et exquisivit Dominum in diebus Zachariae intelligentis et videntis Deum: cumque requireret Dominum, direxit eum in omnibus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et exquisivit Deum in diebus Zacchariae intellegentis et videntis Deum cumque requireret Dominum direxit eum in omnibus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Denique egressus est, et pugnavit contra Philisthiim, et destruxit murum Geth, et murum Jabniæ, murumque Azoti: ædificavit quoque oppida in Azoto et in Philisthiim.
@@ -127,7 +180,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Denique egressus est, et pugnavit contra Philisthiim, et destruxit murum Geth, et murum Iabniæ, murumque Azoti: ædificavit quoque oppida in Azoto, et in Philisthiim.
   - `VulgConte (2009)`: Denique egressus est, et pugnavit contra Philisthiim, et destruxit murum Geth, et murum Iabniæ, murumque Azoti: ædificavit quoque oppida in Azoto, et in Philisthiim.
   - `VulgSistina (1590)`: Denique egressus est, et pugnavit contra Philisthiim, et destruxit murum Geth, et murum Iabniae, murumque Azoti: aedificavit quoque oppida in Azoto, et in Philisthiim.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: denique egressus est et pugnavit contra Philisthim et destruxit murum Geth et murum Iabniae murumque Azoti aedificavit quoque oppida in Azoto et in Philisthim
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et adjuvit eum Deus contra Philisthiim, et contra Arabes qui habitabant in Gurbaal, et contra Ammonitas.
@@ -136,7 +190,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et adiuvit eum Deus contra Philisthiim, et contra Arabes, qui habitabant in Gurbaal, et contra Ammonitas.
   - `VulgConte (2009)`: Et adiuvit eum Deus contra Philisthiim, et contra Arabes, qui habitabant in Gurbaal, et contra Ammonitas.
   - `VulgSistina (1590)`: Et adiuvit eum Deus contra Philisthiim, et contra Arabes, qui habitabant in Gurbaal, et contra Ammonitas.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et adiuvit eum Deus contra Philisthim et contra Arabas qui habitabant in Gurbaal et contra Ammanitas
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Appendebantque Ammonitæ munera Oziæ: et divulgatum est nomen ejus usque ad introitum Ægypti propter crebras victorias.
@@ -145,7 +200,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Appendebantque Ammonitæ munera Oziæ: et divulgatum est nomen eius usque ad introitum Ægypti propter crebras victorias.
   - `VulgConte (2009)`: Appendebantque Ammonitæ munera Oziæ: et divulgatum est nomen eius usque ad introitum Ægypti propter crebras victorias.
   - `VulgSistina (1590)`: Appendebantque Ammonitae munera Oziae: et divulgatum est nomen eius usque ad introitum Aegypti propter crebras victorias.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: pendebantque Ammanitae munera Oziae et divulgatum est nomen eius usque ad introitum Aegypti propter crebras victorias
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ædificavitque Ozias turres in Jerusalem super portam anguli, et super portam vallis, et reliquas in eodem muri latere, firmavitque eas.
@@ -154,7 +210,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ædificavitque Ozias turres in Ierusalem super portam anguli, et super portam vallis, et reliquas in eodem muri latere, firmavitque eas.
   - `VulgConte (2009)`: Ædificavitque Ozias turres in Ierusalem super portam anguli, et super portam vallis, et reliquas in eodem muri latere, firmavitque eas.
   - `VulgSistina (1590)`: Aedificavitque Ozias turres in Ierusalem super portam anguli, et super portam vallis, et reliquas in eodem muri latere, firmavitque eas.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: aedificavitque Ozias turres in Hierusalem super portam Anguli et super portam Vallis et reliquas in eodem muri latere firmavitque eas
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Exstruxit etiam turres in solitudine, et effodit cisternas plurimas, eo quod haberet multa pecora tam in campestribus quam in eremi vastitate: vineas quoque habuit et vinitores, in montibus et in Carmelo: erat quippe homo agriculturæ deditus.
@@ -163,7 +220,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Extruxit etiam turres in solitudine, et effodit cisternas plurimas, eo quod haberet multa pecora tam in campestribus, quam in eremi vastitate: vineas quoque habuit et vinitores in montibus, et in carmelo: erat quippe homo agriculturæ deditus.
   - `VulgConte (2009)`: Extruxit etiam turres in solitudine, et effodit cisternas plurimas, eo quod haberet multa pecora tam in campestribus, quam in eremi vastitate: vineas quoque habuit et vinitores in montibus, et in Carmelo: erat quippe homo agriculturæ deditus.
   - `VulgSistina (1590)`: Extruxit etiam turres in solitudine, et effodit cisternas plurimas, eo quod haberet multa pecora tam in campestribus, quam in eremi vastitate: vineas quoque habuit et vinitores in montibus, et in carmelo: erat quippe homo agriculturae deditus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: extruxit etiam turres in solitudine et fodit cisternas plurimas eo quod haberet multa pecora tam in campestribus quam in heremi vastitate vineas quoque habuit et vinitores in montibus et in Carmelo erat quippe homo agriculturae deditus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Fuit autem exercitus bellatorum ejus, qui procedebant ad prælia sub manu Jehiel scribæ, Maasiæque doctoris, et sub manu Hananiæ, qui erat de ducibus regis.
@@ -172,7 +230,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Fuit autem exercitus bellatorum eius, qui procedebant ad prælia sub manu Iehiel scribæ, Maasiæque doctoris, et sub manu Hananiæ, qui erat de ducibus regis.
   - `VulgConte (2009)`: Fuit autem exercitus bellatorum eius, qui procedebant ad prælia sub manu Iehiel scribæ, Maasiæque doctoris, et sub manu Hananiæ, qui erat de ducibus regis.
   - `VulgSistina (1590)`: Fuit autem exercitus bellatorum eius, qui procedebant ad praelia sub manu Iehiel scribae, Maasiaeque doctoris, et sub manu Hananiae, qui erat de ducibus regis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: fuit autem exercitus bellatorum eius qui procedebant ad proelia sub manu Hiehihel scribae Maasiaeque doctoris et sub manu Ananiae qui erat de ducibus regis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Omnisque numerus principum per familias, virorum fortium duorum millium sexcentorum.
@@ -181,7 +240,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Omnisque numerus principum per familias virorum fortium, duorum millium sexcentorum.
   - `VulgConte (2009)`: Omnisque numerus principum per familias virorum fortium, duorum millium sexcentorum.
   - `VulgSistina (1590)`: Omnisque numerus principum per familias virorum fortium, duorum millium sexcentorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: omnisque numerus principum per familias virorum fortium duum milium sescentorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et sub eis universus exercitus trecentorum et septem millium quingentorum, qui erant apti ad bella, et pro rege contra adversarios dimicabant.
@@ -190,7 +250,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et sub eis universus exercitus trecentorum et septem millium quingentorum: qui erant apti ad bella, et pro rege contra adversarios dimicabant.
   - `VulgConte (2009)`: Et sub eis universus exercitus trecentorum et septem millium quingentorum: qui erant apti ad bella, et pro rege contra adversarios dimicabant.
   - `VulgSistina (1590)`: Et sub eis universus exercitus trecentorum et septem millium quingentorum: qui erant apti ad bella, et pro rege contra adversarios dimicabant.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et sub eis universus exercitus trecentorum et septem milium quingentorum qui erant apti ad bella et pro rege contra adversarios dimicabant
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Præparavit quoque eis Ozias, id est, cuncto exercitui, clypeos, et hastas, et galeas, et loricas, arcusque et fundas ad jaciendos lapides.
@@ -199,7 +260,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Præparavit quoque eis Ozias, id est, cuncto exercitui, clypeos, et hastas, et galeas, et loricas, arcusque et fundas ad iaciendos lapides.
   - `VulgConte (2009)`: Præparavit quoque eis Ozias, id est, cuncto exercitui, clypeos, et hastas, et galeas, et loricas, arcusque et fundas ad iaciendos lapides.
   - `VulgSistina (1590)`: Praeparavit quoque eis Ozias, id est, cuncto exercitui, clypeos, et hastas, et galeas, et loricas, arcusque et fundas ad iaciendos lapides.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: praeparavit quoque eis Ozias id est cuncto exercitui clypeos et hastas et galeas et loricas arcusque et fundas ad iaciendos lapides
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et fecit in Jerusalem diversi generis machinas, quas in turribus collocavit et in angulis murorum, ut mitterent sagittas, et saxa grandia: egressumque est nomen ejus procul, eo quod auxiliaretur ei Dominus, et corroborasset illum.
@@ -208,7 +270,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et fecit in Ierusalem diversi generis machinas, quas in turribus collocavit, et in angulis murorum ut mitterent sagittas, et saxa grandia: egressumque est nomen eius procul, eo quod auxiliaretur ei Dominus, et corroborasset illum.
   - `VulgConte (2009)`: Et fecit in Ierusalem diversi generis machinas, quas in turribus collocavit, et in angulis murorum ut mitterent sagittas, et saxa grandia: egressumque est nomen eius procul, eo quod auxiliaretur ei Dominus, et corroborasset illum.
   - `VulgSistina (1590)`: Et fecit in Ierusalem diversi generis machinas, quas in turribus collocavit, et in angulis murorum ut mitterent sagittas, et saxa grandia: egressumque est nomen eius procul, eo quod auxiliaretur ei Dominus, et corroborasset illum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et fecit in Hierusalem diversi generis machinas quas in turribus conlocavit et in angulis murorum ut mitterent sagittas et saxa grandia egressumque est nomen eius procul eo quod auxiliaretur ei Dominus et corroborasset illum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Sed cum roboratus esset, elevatum est cor ejus in interitum suum, et neglexit Dominum Deum suum: ingressusque templum Domini, adolere voluit incensum super altare thymiamatis.
@@ -217,7 +280,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Sed cum roboratus esset, elevatum est cor eius in interitum suum, et neglexit Dominum Deum suum: ingressusque templum Domini, adolere voluit incensum super altare thymiamatis.
   - `VulgConte (2009)`: Sed cum roboratus esset, elevatum est cor eius in interitum suum, et neglexit Dominum Deum suum: ingressusque templum Domini, adolere voluit incensum super altare thymiamatis.
   - `VulgSistina (1590)`: Sed cum roboratus esset, elevatum est cor eius in interitum suum, et neglexit Dominum Deum suum: ingressusque templum Domini, adolere voluit incensum super altare thymiamatis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: sed cum roboratus esset elevatum est cor eius in interitum suum et neglexit Dominum Deum suum ingressusque templum Domini adolere voluit incensum super altare thymiamatis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Statimque ingressus post eum Azarias sacerdos, et cum eo sacerdotes Domini octoginta, viri fortissimi,
@@ -226,7 +290,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Statimque ingressus post eum Azarias sacerdos, et cum eo Sacerdotes Domini octoginta, viri fortissimi,
   - `VulgConte (2009)`: Statimque ingressus post eum Azarias sacerdos, et cum eo Sacerdotes Domini octoginta, viri fortissimi,
   - `VulgSistina (1590)`: Statimque ingressus post eum Azarias sacerdos, et cum eo Sacerdotes Domini octoginta, viri fortissimi,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: statimque ingressus post eum Azarias sacerdos et cum eo sacerdotes Domini octoginta viri fortissimi
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** restiterunt regi, atque dixerunt: Non est tui officii, Ozia, ut adoleas incensum Domino, sed sacerdotum, hoc est, filiorum Aaron, qui consecrati sunt ad hujuscemodi ministerium: egredere de sanctuario, ne contempseris: quia non reputabitur tibi in gloriam hoc a Domino Deo.
@@ -235,7 +300,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: restiterunt regi, atque dixerunt: Non est tui officii Ozia ut adoleas incensum Domino, sed Sacerdotum, hoc est, filiorum Aaron, qui consecrati sunt ad huiuscemodi ministerium: egredere de sanctuario, ne contempseris: quia non reputabitur tibi in gloriam hoc a Domino Deo.
   - `VulgConte (2009)`: restiterunt regi, atque dixerunt: Non est tui officii Ozia ut adoleas incensum Domino, sed Sacerdotum, hoc est, filiorum Aaron, qui consecrati sunt ad huiuscemodi ministerium: egredere de sanctuario, ne contempseris: quia non reputabitur tibi in gloriam hoc a Domino Deo.
   - `VulgSistina (1590)`: restiterunt regi, atque dixerunt: Non est tui officii Ozia ut adoleas incensum Domino, sed Sacerdotum, hoc est, filiorum Aaron, qui consecrati sunt ad huiuscemodi ministerium: egredere de sanctuario, ne contempseris: quia non reputabitur tibi in gloriam hoc a Domino Deo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: restiterunt regi atque dixerunt non est tui officii Ozia ut adoleas incensum Domino sed sacerdotum hoc est filiorum Aaron qui consecrati sunt ad huiuscemodi ministerium egredere de sanctuario ne contempseris quia non reputabitur tibi in gloriam hoc a Domino Deo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Iratusque Ozias, tenens in manu thuribulum ut adoleret incensum, minabatur sacerdotibus. Statimque orta est lepra in fronte ejus coram sacerdotibus, in domo Domini super altare thymiamatis.
@@ -244,7 +310,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Iratusque Ozias, tenens in manu thuribulum ut adoleret incensum, minabatur Sacerdotibus. Statimque orta est lepra in fronte eius coram Sacerdotibus, in domo Domini super altare thymiamatis.
   - `VulgConte (2009)`: Iratusque Ozias, tenens in manu thuribulum ut adoleret incensum, minabatur Sacerdotibus. Statimque orta est lepra in fronte eius coram Sacerdotibus, in domo Domini super altare thymiamatis.
   - `VulgSistina (1590)`: Iratusque Ozias, tenens in manu thuribulum ut adoleret incensum, minabatur Sacerdotibus. Statimque orta est lepra in fronte eius coram Sacerdotibus, in domo Domini super altare thymiamatis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: iratusque est Ozias et tenens in manu turibulum ut adoleret incensum minabatur sacerdotibus statimque orta est lepra in fronte eius coram sacerdotibus in domo Domini super altare thymiamatis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cumque respexisset eum Azarias pontifex, et omnes reliqui sacerdotes, viderunt lepram in fronte ejus, et festinato expulerunt eum. Sed et ipse perterritus, acceleravit egredi, eo quod sensisset illico plagam Domini.
@@ -253,7 +320,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cumque respexisset eum Azarias pontifex, et omnes reliqui Sacerdotes, viderunt lepram in fronte eius, et festinato expulerunt eum. Sed et ipse perterritus, acceleravt egredi, eo quod sensisset illico plagam Domini.
   - `VulgConte (2009)`: Cumque respexisset eum Azarias pontifex, et omnes reliqui Sacerdotes, viderunt lepram in fronte eius, et festinato expulerunt eum. Sed et ipse perterritus, acceleravit egredi, eo quod sensisset illico plagam Domini.
   - `VulgSistina (1590)`: Cumque respexisset eum Azarias pontifex, et omnes reliqui Sacerdotes, viderunt lepram in fronte eius, et festinato expulerunt eum. Sed et ipse perterritus, acceleravit egredi, eo quod sensisset illico plagam Domini.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cumque respexisset eum Azarias pontifex et omnes reliqui sacerdotes viderunt lepram in fronte eius et festinato expulerunt eum sed et ipse perterritus adceleravit egredi eo quod sensisset ilico plagam Domini
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Fuit igitur Ozias rex leprosus usque ad diem mortis suæ, et habitavit in domo separata plenus lepra, ob quam ejectus fuerat de domo Domini. Porro Joatham filius ejus rexit domum regis, et judicabat populum terræ.
@@ -262,7 +330,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Fuit igitur Ozias rex leprosus usque ad diem mortis suæ, et habitavit in domo separata plenus lepra, ob quam eiectus fuerat de domo Domini. Porro Ioatham filius eius rexit domum regis, et iudicabat populum terræ.
   - `VulgConte (2009)`: Fuit igitur Ozias rex leprosus usque ad diem mortis suæ, et habitavit in domo separata plenus lepra, ob quam eiectus fuerat de domo Domini. Porro Ioatham filius eius rexit domum regis, et iudicabat populum terræ.
   - `VulgSistina (1590)`: Fuit igitur Ozias rex leprosus usque ad diem mortis suae, et habitavit in domo separata plenus lepra, ob quam eiectus fuerat de domo Domini. Porro Ioatham filius eius rexit domum regis, et iudicabat populum terrae.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: fuit igitur Ozias rex leprosus usque ad diem mortis suae et habitavit in domo separata plenus lepra ob quam et eiectus fuerat de domo Domini porro Ioatham filius eius rexit domum regis et iudicabat populum terrae
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Reliqua autem sermonum Oziæ priorum et novissimorum scripsit Isaias filius Amos propheta.
@@ -271,7 +340,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Reliqua autem sermonum Oziæ priorum et novissimorum scripsit Isaias filius Amos, propheta.
   - `VulgConte (2009)`: Reliqua autem sermonum Oziæ priorum et novissimorum scripsit Isaias filius Amos, propheta.
   - `VulgSistina (1590)`: Reliqua autem sermonum Oziae priorum et novissimorum scripsit Isaias filius Amos, propheta.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: reliqua autem sermonum Oziae priorum et novissimorum scripsit Esaias filius Amos propheta
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dormivitque Ozias cum patribus suis, et sepelierunt eum in agro regalium sepulchrorum, eo quod esset leprosus: regnavitque Joatham filius ejus pro eo.
@@ -280,4 +350,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dormivitque Ozias cum patribus suis, et sepelierunt eum in agro regalium sepulchrorum, eo quod esset leprosus: regnavitque Ioatham filius eius pro eo.
   - `VulgConte (2009)`: Dormivitque Ozias cum patribus suis, et sepelierunt eum in agro regalium sepulchrorum, eo quod esset leprosus: regnavitque Ioatham filius eius pro eo.
   - `VulgSistina (1590)`: Dormivitque Ozias cum patribus suis, et sepelierunt eum in agro regalium sepulchrorum, eo quod esset leprosus: regnavitque Ioatham filius eius pro eo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dormivitque Ozias cum patribus suis et sepelierunt eum in agro regalium sepulchrorum eo quod esset leprosus regnavitque Ioatham filius eius pro eo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

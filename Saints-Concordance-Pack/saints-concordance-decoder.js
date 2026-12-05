@@ -52,10 +52,11 @@
     if (!pack || pack.schema !== SCHEMA) throw new Error('Saints Concordance: unsupported pack ' + (pack && pack.schema));
     (pack.books || []).forEach(function (b) { self.books[b[0]] = { order: b[0], slug: b[1], usfm: b[2], title: b[3] }; });
     (pack.roots || []).forEach(function (r) {
-      self.roots[r[0]] = { id: r[0], lang: r[1], label: r[2], homograph: r[3], gloss: r[4], source: r[5] };
+      self.roots[r[0]] = { id: r[0], lang: r[1], label: r[2], homograph: r[3], gloss: r[4], source: r[5], translit: r[6] || '' };
     });
     (pack.lemmas || []).forEach(function (l) {
-      var o = { id: l[0], lang: l[1], lemma: l[2], key: l[3], rootId: l[4], pos: l[5], gloss: l[6], formula: l[7] };
+      var o = { id: l[0], lang: l[1], lemma: l[2], key: l[3], rootId: l[4], pos: l[5], gloss: l[6], formula: l[7],
+                content: l[8] !== 0, verseCount: l[9] || 0, translit: l[10] || '' };
       self.lemmas[o.id] = o;
       if (o.key) self.byKey[o.key] = o;
       (self.rootMembers[o.rootId] = self.rootMembers[o.rootId] || []).push(o.id);
@@ -102,7 +103,8 @@
     for (id in this.lemmas) {
       if (!this.lemmas.hasOwnProperty(id)) continue;
       l = this.lemmas[id];
-      if (bare(l.lemma).indexOf(q) === 0 || String(l.key).toLowerCase() === q || bare(l.gloss).indexOf(q) !== -1) out.push(l);
+      if (bare(l.lemma).indexOf(q) === 0 || (l.translit && bare(l.translit).indexOf(q) === 0) ||
+          String(l.key).toLowerCase() === q || bare(l.gloss).indexOf(q) !== -1) out.push(l);
       if (out.length >= (limit || 50)) break;
     }
     return out;

@@ -156,6 +156,25 @@ Glosses
     not Ῥώμη, πέτρος 'rock' not Πέτρος), and TBESG's lower-case 'N:' (name-class) words are common
     nouns (κοιλάς, λοβός, νάβλα, οἰφί, τήγανον, ἐλαιών).
 
+Parsing (``TokenTag.morph`` / ``TokenTag.src``, added 18 Nov 2026)
+    A New Testament token aligned to a TAGNT word (method 'gold-aligned') carries that word's
+    parse from TAGNT column 4 with the scheme prefix ``R:`` ('G0746=N-DSF' -> 'R:N-DSF'; a word
+    TAGNT tags with several numbers, crasis such as κἀγώ 'G1473=P-1NS + G2532=CONJ', joins the
+    parses with '+': 'R:P-1NS+CONJ') and ``src = 'tagnt:<ref>'`` ('tagnt:Mat.1.1#01').  The parse
+    is the one of the form the token matched: the printed word's own (also for its listed
+    spellings), or that of another edition's word in the same place when the token is that word
+    (Acts 1:10 ἐσθῆτι 'N-DSF' beside NA's ἐσθήσεσι 'N-DPF').  A listed 'spelling' that is another
+    word printed elsewhere with its own lemma has no parse here.  When a token is found in another
+    word order / verse number / neighbouring verse and the matching TAGNT words disagree on the
+    parse, ``morph`` stays None (``src`` still names the first word).  Tokens resolved by the NT-wide
+    form table ('gold-form') and untagged tokens have neither: no single TAGNT word stands behind
+    them.  The Septuagint has no openly licensed parsing source, so every LXX token has
+    ``morph = None`` (the Rahlfs/CCAT morphology is non-commercial; GLAUx is an owner decision; no
+    parse is guessed from forms).  ``morph_legend()`` gives the English description of every code
+    from STEPBible TEGMC (Translators Expansion of Greek Morphology Codes, Tyndale House /
+    STEPBible.org, CC BY 4.0), see SRC_TEGMC for the note of changes.  Lemma choices do not depend
+    on any of this.
+
 Licences: only CC BY / CC BY-SA / CC0 / public-domain data is read here (since 18 Nov 2026 also
 Abbott-Smith's TEI lexicon, public domain, for its hyphenated headwords, '(< X)' etymology notes
 and first senses; TBESH and TFLSJ-extra, CC BY, columns 1-7; Perseus LSJ XML, CC BY-SA 4.0, for
@@ -166,6 +185,7 @@ TFLSJ are read in columns 1-7 only.
 
 from __future__ import annotations
 
+import difflib
 import glob
 import json
 import os
@@ -236,6 +256,11 @@ def _tbesg_file() -> Optional[Path]:
     return Path(hits[0]) if hits else None
 
 
+def _tegmc_file() -> Optional[Path]:
+    hits = sorted(glob.glob(str(_step_dir() / "Morphology codes" / "TEGMC*.txt")))
+    return Path(hits[0]) if hits else None
+
+
 def _ossp_dir() -> Path:
     return _open_dir() / "OT_NT_OpenScriptures_Lemmas"
 
@@ -266,6 +291,12 @@ SRC_TAGNT = "STEPBible TAGNT + TBESG cols 1-7 (Tyndale House/STEPBible.org, CC B
 SRC_OSSP = "Open Scriptures Septuagint Project LxxLemmas + Greek Word List (CC BY 4.0)"
 SRC_STRONGS = "Strong's Greek Dictionary XML, U. Sandborg-Petersen (CC0)"
 SRC_MORPHGNT = "MorphGNT morphological-lexicon derivation.yaml (CC BY-SA 3.0)"
+SRC_TEGMC = ("STEPBible TEGMC, Translators Expansion of Greek Morphology Codes (Tyndale House/STEPBible.org, "
+             "CC BY 4.0, https://STEPBible.github.io/STEPBible-Data); changes: the summary phrase (line 2 "
+             "of each full code) only, quotes and extra spaces removed, a word repeated next to itself "
+             "given once ('Negative Particle Negative Negative' -> 'Negative Particle Negative'), "
+             "crasis codes joined with ' + '")
+MORPH_SCHEME = "R"        # TokenTag.morph prefix of TAGNT (Robinson-style) parses: 'R:N-DSF'
 
 # ---------------------------------------------------------------------------
 # Normalisation helpers
@@ -452,6 +483,8 @@ class _FormTable:
                 out.extend(sorted(self.by_bare.get(full, ())))
             return out
         if ak == bare:                       # the token carries no breathing or accent at all
+            if len(bare) == 1 or _has_elision(token) or any(m in token for m in ("͵", "ʹ", "ʹ", "΄")):
+                return out                   # bare single letter (α = 1000) or keraia numeral (ας᾽ = 1200) is never ἅ / ἅς (G3739)
             for b in [bare] + _nu_variants(bare):
                 out.extend(sorted(self.by_bare.get(b, ())))
         return out
@@ -2086,6 +2119,102 @@ class _Lexicon:
             return ent["lemma"] if ent and ent.get("lemma") else base + "-"
         return self.headword(k)
 
+    def ensure_entry(self, key: str, *, head: str = "", gloss: str = "", pos: Optional[str] = None,
+                     source: str = "", gwl_key: Optional[str] = None) -> LemmaEntry:
+        """Register ``key`` if needed and return its LemmaEntry (keeping ``self.entries`` in sync)."""
+        if key not in self._entry_info:
+            self.note_lemma(key, head=head, gloss=gloss, pos=pos, source=source, gwl_key=gwl_key)
+        if self.entries and key not in self.entries:
+            self.entries[key] = self.build_entry(key)
+        return self.entries[key] if key in self.entries else self.build_entry(key)
+
+    def resolve_external_lemma(self, head: str, pos_hint: Optional[str] = None,
+                               allow_propn: bool = True, allow_lsj: bool = True) -> Optional[str]:
+        """Find or register a canonical Greek lemma key for a headword from TBESG, GWL, TFLSJ-extra
+        or (for common words with an English gloss) Perseus LSJ XML.  Used when an aligned open
+        corpus (e.g. GLAUx) attests a genuine Greek word absent from TAGNT / LxxLemmas."""
+        clean = unicodedata.normalize("NFC", re.sub(r"\d+$", "", head or "").strip())
+        if not clean:
+            return None
+        want_cap = clean[:1].isupper()
+        if want_cap and not allow_propn:
+            return None
+        b = greek_bare(clean)
+        if not b:
+            return None
+
+        def _pos_ok(k: str) -> bool:
+            if not pos_hint:
+                return True
+            p = self.pos(k)
+            if pos_hint == "V":
+                return p == "V"
+            if pos_hint == "N":
+                return p in ("N", "PROPN", "ADJ")
+            if pos_hint == "ADJ":
+                return p in ("ADJ", "N", "PROPN")
+            if pos_hint == "ADV":
+                return p in ("ADV", "PREP", "PART", "CONJ")
+            return True
+
+        # 1. TBESG exact accented headword (same capitalisation; verbs never names)
+        k = self.key_for_headword(clean, same_case=True)
+        if k and _pos_ok(k):
+            self.ensure_entry(k, source=SRC_TAGNT)
+            return k
+        # 2. TBESG bare headword (unique match with same capitalisation & compatible POS)
+        t_hits = [self.canonical(e) or e for e in self.tbesg.by_bare.get(b, ())]
+        t_hits = list(dict.fromkeys(
+            e for e in t_hits
+            if (self._tbesg_head_case(e) == want_cap or self.pos(e) == "V") and _pos_ok(e)
+        ))
+        if len(t_hits) == 1:
+            self.ensure_entry(t_hits[0], source=SRC_TAGNT)
+            return t_hits[0]
+        # 3. Open Scriptures Greek Word List entry
+        gwl_cands = []
+        for gk_try in (b, b[:-1] + "ς" if b.endswith("σ") else b):
+            if gk_try in self.gwl:
+                gwl_cands.append(gk_try)
+        gwl_cands = list(dict.fromkeys(gwl_cands))
+        if len(gwl_cands) == 1:
+            gk = gwl_cands[0]
+            ent = self.gwl[gk]
+            lk = self.gwl_lemma_key(gk)
+            gpos = _gwl_pos(ent)
+            if (not want_cap or (ent.get("lemma", "")[:1].isupper() or gpos == "PROPN")) and (
+                    not pos_hint or not gpos or gpos == pos_hint or (pos_hint == "N" and gpos in ("N", "PROPN", "ADJ"))):
+                self.ensure_entry(lk, head=ent.get("lemma", ""), pos=gpos, source=SRC_OSSP, gwl_key=gk)
+                return lk
+        # 4. TFLSJ-extra (STEPBible formatted LSJ columns 1-7)
+        tf_hits = [r for r in self.tflsj.by_bare.get(b, ())
+                   if r["head"][:1].isupper() == want_cap or r["morph"].startswith("G:V")]
+        if len(tf_hits) == 1:
+            r = tf_hits[0]
+            ek = self.canonical(r["estrong"]) or r["estrong"]
+            if _pos_ok(ek):
+                self.ensure_entry(ek, head=r["head"], gloss=r["gloss"], pos=_pos_from_morph(r["morph"]),
+                                  source=SRC_TAGNT)
+                return ek
+        # 5. Perseus LSJ XML (common words with a real English gloss only)
+        if allow_lsj and not want_cap:
+            lsj_g = self.lsj.gloss(clean)
+            if lsj_g:
+                use_head = clean
+                if accent_key(clean) == b:
+                    ents = self.lsj._load().get(b, [])
+                    if ents:
+                        cand_h = _beta_to_greek(ents[0][0])
+                        if cand_h.endswith("σ"):
+                            cand_h = cand_h[:-1] + "ς"
+                        if cand_h and not cand_h.startswith("-"):
+                            use_head = cand_h
+                lk = "grc:" + use_head
+                self.ensure_entry(lk, head=use_head, gloss=lsj_g, pos=pos_hint or "N",
+                                  source=_GLOSS_SOURCE_NOTES["LSJ"])
+                return lk
+        return None
+
     def build_entry(self, key: str) -> LemmaEntry:
         root, src, formula, _ = self.root_of(key)
         info = self._entry_info.get(key) or {}
@@ -2141,17 +2270,37 @@ _TAGNT_BOOKS = {
 }
 _TAGNT_ROW = re.compile(r"^(\d?[A-Z][a-z]+)\.(\d+)\.(\d+)(?:([\[\(\{])(\d+)\.(\d+)[\]\)\}])?#(\d+)=(\S*)\t")
 _TAG_RE = re.compile(r"(G\d+[A-Z]?)=")
+_TAG_PARSE_RE = re.compile(r"(G\d+[A-Z]?)=([A-Z0-9]+(?:-[A-Z0-9]+)*)")
+
+
+def _tag_parse(tagcol: str) -> Optional[str]:
+    """TAGNT parse code(s) of a 'dStrongs=Grammar' cell: 'G0746=N-DSF' -> 'N-DSF'; crasis
+    'G1473=P-1NS + G2532=CONJ' -> 'P-1NS+CONJ'.  None unless every tag carries a parse."""
+    tags = _TAG_RE.findall(tagcol)
+    parts = _TAG_PARSE_RE.findall(tagcol)
+    if not tags or len(parts) != len(tags):
+        return None
+    return "+".join(p for _t, p in parts)
 
 
 class _TagntWord:
-    __slots__ = ("ref", "surface", "key", "alts", "akey")
+    __slots__ = ("ref", "surface", "key", "alts", "akey", "parse", "morphs")
 
-    def __init__(self, ref: str, surface: str, key: Optional[str], alts: Dict[str, str], akey: str):
+    def __init__(self, ref: str, surface: str, key: Optional[str], alts: Dict[str, str], akey: str,
+                 parse: Optional[str] = None, morphs: Optional[Dict[str, Optional[str]]] = None):
         self.ref = ref
         self.surface = surface
         self.key = key            # lemma key of the printed word (None if unresolvable)
         self.alts = alts          # bare form -> lemma key (printed word, spellings, variant words)
         self.akey = akey          # accent key of the printed word
+        self.parse = parse        # TAGNT parse of the printed word ('N-DSF'), None if TAGNT gives none
+        # bare form -> parse of the word that form is (same keys as ``alts``; None = no parse)
+        self.morphs: Dict[str, Optional[str]] = morphs if morphs is not None else {}
+
+    def morph_of(self, bare_form: str) -> Optional[str]:
+        """Parse of the form ``bare_form`` (a key of ``alts``) with the scheme prefix: 'R:N-DSF'."""
+        p = self.morphs.get(bare_form)
+        return f"{MORPH_SCHEME}:{p}" if p else None
 
 
 class _NT:
@@ -2205,7 +2354,9 @@ class _NT:
                 # TAGNT gives the printed (NA) word the lemma of another edition's word: Acts
                 # 21:15 ἐπισκευασάμενοι 'G0643 ἀποσκευάζω' (TR ἀποσκευασάμενοι), Luke 16:21
                 # ἐπέλειχον 'ἀπολείχω' (TR ἀπέλειχον).  The tag stays with the variant; the
-                # printed word keeps only a lemma TAGNT prints it with elsewhere.
+                # printed word takes a lemma TAGNT prints it with elsewhere, or its own GWL
+                # headword when GWL explicitly records the variant/compound (ἐπισκευάζω G7447,
+                # ἐπιλείχω, διαπαρατριβή G6856, στασιαστής, παρεδρεύω G8645).
                 c = printed.get(accent_key(surface))
                 other = Counter({k: n for k, n in (c or {}).items() if k != key})
                 surface_key = None
@@ -2213,9 +2364,22 @@ class _NT:
                     k2, n2 = other.most_common(1)[0]
                     if n2 >= 0.95 * sum(other.values()):
                         surface_key = k2
+                if surface_key is None:
+                    gmatch = self._gwl_for_detached(surface, key, cols[4])
+                    if gmatch is not None:
+                        gk, lk = gmatch
+                        surface_key = lk
+                        gent = lex.gwl.get(gk, {})
+                        lex.note_lemma(lk, head=gent.get("lemma", ""), pos=_gwl_pos(gent),
+                                       source=SRC_OSSP, gwl_key=gk)
                 self.detached.append(f"{book}.{m.group(2)}.{m.group(3)}#{m.group(7)}")
+            # the printed word's parse (column 4); it describes the word in this place, so it also
+            # stands when the lemma was detached above (the variants differ only in the preverb)
+            parse = _tag_parse(cols[3])
+            morphs: Dict[str, Optional[str]] = {}      # mirrors alts: the parse of each form
             if surface_key and b:
                 alts[b] = surface_key
+                morphs[b] = parse
             for sp in sps:
                 sk = key
                 c = printed.get(accent_key(sp))
@@ -2225,7 +2389,11 @@ class _NT:
                     k2, n2 = c.most_common(1)[0]
                     if k2 != key and n2 >= 0.95 * sum(c.values()):
                         sk = k2
-                alts.setdefault(greek_bare(sp), sk)
+                spb = greek_bare(sp)
+                if spb not in alts:
+                    alts[spb] = sk
+                    # a spelling of this word has its parse; another word printed elsewhere has none here
+                    morphs[spb] = parse if sk == key else None
                 spellings.append((sp, sk))
             if len(cols) > 6 and cols[6].strip():
                 # other editions' words in this place: one word with one tag only
@@ -2239,10 +2407,12 @@ class _NT:
                     vk = lex.key_for_dstrong(vtags[0])
                     bw = greek_bare(mv.group(1))
                     if bw and vk:
-                        alts.setdefault(bw, vk)
+                        if bw not in alts:
+                            alts[bw] = vk
+                            morphs[bw] = _tag_parse(mv.group(3))   # the variant word's own parse
                         lex.note_lemma(vk, source=SRC_TAGNT)   # every key a tag can carry is listed
             ref = f"{book}.{m.group(2)}.{m.group(3)}#{m.group(7)}"
-            w = _TagntWord(ref, surface, surface_key, alts, accent_key(surface))
+            w = _TagntWord(ref, surface, surface_key, alts, accent_key(surface), parse, morphs)
             self.verses[(slug, ch, vs)].append(w)
             if m.group(4) in ("[", "{"):
                 # KJV / other editions' place of the same words (the Romans doxology also
@@ -2289,6 +2459,41 @@ class _NT:
             if not _spelling_variant(surface, sp):
                 return True             # an added preposition (συ-στασιαστής), not a spelling
         return False
+
+    def _gwl_for_detached(self, surface: str, detached_key: str, dictcol: str) -> Optional[Tuple[str, str]]:
+        """Find the Open Scriptures Greek Word List headword for a printed NA word whose TR-variant
+        lemma was detached (Acts 21:15 ἐπισκευασάμενοι -> ἐπισκευάζω G7447, Luke 16:21 ἐπέλειχον ->
+        ἐπιλείχω, 1 Tim 6:5 διαπαρατριβαὶ -> διαπαρατριβή G6856, Mark 15:7 στασιαστῶν -> στασιαστής,
+        1 Cor 9:13 παρεδρεύοντες -> παρεδρεύω G8645)."""
+        sb = greek_bare(surface)
+        if not sb:
+            return None
+        s_pre, s_core = _preverb_split(sb)
+        dforms = {greek_bare(h.strip()) for h in dictcol.split("=")[0].split(",") if h.strip()}
+        dforms.add(greek_bare(self.lex.headword(detached_key)))
+        d_cores = {_preverb_split(f)[1] for f in dforms if f}
+        best: Optional[Tuple[float, str, str]] = None
+        for gk, ent in self.lex.gwl.items():
+            lb = _lemma_bare(gk)
+            if not lb or lb in dforms:
+                continue
+            g_pre, g_core = _preverb_split(lb)
+            if g_pre != s_pre and not (g_pre and s_pre[:len(g_pre)] == g_pre):
+                continue
+            v_match = _lemma_bare(ent.get("v") or "") in dforms
+            core_match = any(stem_similarity(g_core, dc) >= 0.85 for dc in d_cores if dc)
+            if not (v_match or core_match):
+                continue
+            sim = stem_similarity(sb, gk)
+            if sim < 0.85:
+                continue
+            lk = self.lex.gwl_lemma_key(gk)
+            if lk == detached_key:
+                continue
+            score = sim + (0.2 if v_match else 0.0)
+            if best is None or score > best[0]:
+                best = (score, gk, lk)
+        return (best[1], best[2]) if best is not None else None
 
     def _key_from_tag(self, tagcol: str, dictcol: str, surface: str = "") -> Optional[str]:
         """Lemma key of a TAGNT word.  TAGNT tags some words with the unified number of a word
@@ -2337,6 +2542,11 @@ class _NT:
             hits = lex.strongs.by_refs.get(order)
             if hits and len(hits) == 1:
                 return lex.canonical(_gkey(hits[0]))
+        if surface:
+            clean_surf = surface.strip(".,;·:?!()[]\"'¶")
+            k = lex.key_for_headword(clean_surf, same_case=True)
+            if k:
+                return k
         return None
 
     def lookup(self, token: str, min_share: float = 0.95, min_count: int = 2, exclude=None) -> Optional[Tuple[str, float]]:
@@ -2359,7 +2569,8 @@ _LXX_FILES: Dict[str, List[Tuple[str, int]]] = {
     "job": [("Job", 0)], "psalms": [("Ps", 0)], "proverbs": [("Prov", 0)],
     "ecclesiastes": [("Eccl", 0)], "song-of-songs": [("Song", 0)], "lamentations": [("Lam", 0)],
     "wisdom-of-solomon": [("Wis", 0)], "sirach": [("Sir", 0)], "isaiah": [("Isa", 0)],
-    "jeremiah": [("Jer", 0)], "ezekiel": [("Ezek", 0)], "daniel": [("DanTh", 0), ("DanOG", 0)],
+    "jeremiah": [("Jer", 0)], "ezekiel": [("Ezek", 0)], "daniel": [("DanTh", 0), ("DanOG", 0),
+               ("SusTh", -12), ("SusOG", -12), ("BelTh", -13), ("BelOG", -13)],  # Daniel 13 = Susanna, 14 = Bel
     "hosea": [("Hos", 0)], "joel": [("Joel", 0)], "amos": [("Amos", 0)], "obadiah": [("Obad", 0)],
     "jonah": [("Jonah", 0)], "micah": [("Mic", 0)], "nahum": [("Nah", 0)], "habakkuk": [("Hab", 0)],
     "zephaniah": [("Zeph", 0)], "haggai": [("Hag", 0)], "zechariah": [("Zech", 0)],
@@ -2466,7 +2677,170 @@ def _stems(lemma_bare: str) -> List[str]:
     return hit
 
 
+# Irregular / suppletive principal-part stems used ONLY by stem_similarity() to pair a Studio
+# LXX token with a lemma already present in that same verse's gold LxxLemmas list.
+_IRREG_LXX_STEMS: Dict[str, Tuple[str, ...]] = {
+    "λειπω": ("λιπ", "λοιπ"), "φευγω": ("φυγ",), "πειθω": ("πιθ", "ποιθ"),
+    "τρεπω": ("τραπ",), "στρεφω": ("στραφ",), "τρεφω": ("τραφ",),
+    "τεμνω": ("ταμ", "τμη"), "καμνω": ("καμ",), "βαινω": ("βη", "βα"),
+    "εχω": ("σχ", "εξ"), "φερω": ("οισ", "ενεγκ", "ηνεγκ", "ενηνοχ"),
+    "εσθιω": ("φαγ", "εδ"), "φαγω": ("φαγ", "εδ"), "τρωγω": ("φαγ",),
+    "λαμβανω": ("λαβ", "ληφ", "λημφ", "λημψ", "ληψ"),
+    "λανθανω": ("λαθ", "λησ"), "μανθανω": ("μαθ",), "τυγχανω": ("τυχ", "τευξ"),
+    "πιπτω": ("πεσ", "πτω"), "τρεχω": ("δραμ",), "πινω": ("πι", "ποθ"),
+    "οραω": ("ιδε", "ιδη", "ιδει", "ιδο", "ειδ", "οφθ", "οψ", "εορακ", "εωρακ", "ωρακ"),
+    "λεγω": ("ειπ", "ερ", "ρηθ"), "επω": ("ειπ",),
+    "ερχομαι": ("ελθ", "ελευσ"), "γινομαι": ("γεν",), "γινωσκω": ("γνω",),
+    "ζαω": ("ζα", "ζη", "ζησ", "ζω"), "ετοσ": ("ετου", "ετη", "ετων", "ετεσ"),
+    "κλινω": ("κλιθ",), "κρινω": ("κριθ",), "πλυνω": ("πλυθ",),
+    "τελλω": ("ταλ", "τειλ"), "στελλω": ("σταλ", "στειλ"),
+    "αιρω": ("αρ", "ηρ", "αρθ", "ηρθ"), "αιρεω": ("ειλ", "ελ"),
+    "κραζω": ("κραξ", "κραγ"), "ρηγνυμι": ("ραγ", "ρηξ"),
+    "ολεθρευω": ("ολεθρ", "ωλεθρ", "ολοθρ", "ωλοθρ"),
+    "ολοθρευω": ("ολοθρ", "ωλοθρ", "ολεθρ", "ωλεθρ"),
+    "χαιρω": ("χαρ",), "θνησκω": ("θαν", "θνη"), "καλεω": ("κλη",),
+    "βαλλω": ("βαλ", "βλη"), "απολλυμι": ("απολ", "απωλ"), "ολλυμι": ("ολ", "ωλ"),
+    "ομνυμι": ("ομ", "ωμ"),
+    "ευρισκω": ("ευρ", "ηυρ"), "ρυομαι": ("ρυσ", "ερρυσ", "ερυσ"),
+    "αγω": ("αγ", "ηγ", "αξ", "ηξ", "αχθ", "ηχθ", "αγιοχ"),
+    "αδω": ("αδ", "ασ", "ησ"), "θυω": ("θυ", "θυσ", "τυθ"),
+    "απτω": ("απτ", "αψ", "αφ", "ηψ", "ηφ"), "απτομαι": ("απτ", "αψ", "αφ", "ηψ", "ηφ"),
+    "ιαομαι": ("ια", "ιασ", "ιαθ"), "κτεινω": ("κτειν", "κταν", "κτον"),
+    "μναομαι": ("μνα", "μνησ", "μνη"), "χραω": ("χρα", "χρη", "χρησ"),
+    "στρωννυμι": ("στρω", "στρωσ", "στορ"), "ζωννυμι": ("ζωσ", "ζων"),
+    "νιπτω": ("νιπ", "νιψ", "νιφ"), "εαω": ("εα", "ειασ", "εασ"),
+    "χεω": ("χε", "χευ", "χυθ", "χυ"), "καταραομαι": ("κατηρ", "καταρ"),
+    "σπειρω": ("σπερ", "σπαρ", "σπορ"), "φαινω": ("φαν", "φην"),
+    "κρεμαννυμι": ("κρεμα", "κρεμασ"), "ελαυνω": ("ελα", "ελασ", "ηλα"),
+    "δεικνυμι": ("δεικ", "δειξ", "δειγ"), "κολαπτω": ("κολαπ", "κολαμ", "κολαφ", "κολαψ"),
+    "ερευναω": ("ερευν", "εραυν", "ηραυν"), "οσφραινομαι": ("οσφραν", "οσφρη"),
+    "συνιημι": ("συνι", "συνη", "συνει"), "ενοχλεω": ("ενοχλ", "ηνοχλ", "ηνωχλ"),
+    "λυω": ("λυ", "λυσ", "λυθ"), "ρεω": ("ρε", "ρυ", "ρρυ"),
+    "δυναμαι": ("δυνα", "ηδυνα", "δυνη", "ηδυνη"), "δυναμοω": ("δυναμ", "ηδυναμ"),
+    "ωθεω": ("ωθ", "ωσ"), "πηγνυμι": ("πηγ", "παγ", "πηξ"),
+    "μιαινω": ("μιαν", "μιαμ"), "κλαιω": ("κλαυ", "κλαι"),
+    "μαινομαι": ("μαν",), "αφικνεομαι": ("αφικ",), "δυνω": ("δυ",),
+    "ψαω": ("ψη", "ψα"), "ευχομαι": ("ευχ", "ευξ", "ηυξ"),
+    "πεταμαι": ("πετ", "πτ", "ιπτ"), "επειδον": ("εφιδ", "επιδ"),
+    "διαρραινω": ("διερραγκ", "διαρραν"), "ανασωζω": ("ανασω", "ανασεσω"),
+    "προιημι": ("προι", "προη", "προω"),
+    "γηρασ": ("γηρ",), "ναυσ": ("ναυ", "νη", "νε"), "ρισ": ("ριν",),
+    "ωδη": ("ωδ",), "αρα": ("αρ",), "ροα": ("ροα",), "γη": ("γη", "γαι"),
+    "εγγυσ": ("εγγυ", "εγγιστ", "εγγυτ"),
+    "περαν": ("περα",), "παισ": ("παιδ", "παισ"), "ιβησ": ("ιβ", "ειβ"), "ιν": ("ειν", "ιν"),
+    "τιθημι": ("θη", "θε", "τεθ"), "τιθεμαι": ("θη", "θε", "τεθ"),
+    "διδωμι": ("δω", "δο", "δοθ"), "ιημι": ("ι", "η", "εθ", "εικ"),
+    "ιστημι": ("στη", "στα", "στ"), "ισταμαι": ("στη", "στα", "στ"),
+}
+
+# Closed-class pronoun / indefinite forms rarely or never printed in TAGNT, used ONLY when
+# the target lemma key is already in the verse's gold LxxLemmas slots.
+_CLOSED_LXX_FORMS: Dict[str, Set[str]] = {
+    "G4572": {"σαυτου", "σαυτω", "σαυτον", "σαυτησ", "σαυτη", "σαυτην",
+              "σεαυτησ", "σεαυτη", "σεαυτην"},
+    "G4674": {"σοσ", "ση", "σον", "σησ", "σω", "σην", "σαι", "σα", "σων", "σοισ", "σαισ", "σουσ", "σασ"},
+    "G3745": {"οσοσ", "οση", "οσον", "οσου", "οσησ", "οσω", "οσην", "οσοι", "οσαι", "οσα",
+              "οσων", "οσοισ", "οσαισ", "οσουσ", "οσασ"},
+    "G3762": {"ουθεισ", "ουθεν", "ουθενοσ", "ουθενι", "ουθενα"},
+    "G3367": {"μηθεισ", "μηθεν", "μηθενοσ", "μηθενι", "μηθενα"},
+    "G3592": {"οδε", "ηδε", "τοδε", "τουδε", "τησδε", "τωδε", "τηδε", "τονδε", "τηνδε",
+              "οιδε", "αιδε", "ταδε", "τωνδε", "τοισδε", "ταισδε", "τουσδε", "τασδε"},
+    "G3746": {"οσπερ", "ηπερ", "οπερ", "ουπερ", "ησπερ", "ωπερ", "ονπερ", "ηνπερ",
+              "οιπερ", "αιπερ", "απερ"},
+    "G21422": {"τοιοσ", "τοια", "τοιον", "τοιου", "τοιασ", "τοιω",
+               "τοιοι", "τοιαι", "τοιων", "τοιοισ", "τοιαισ", "τοιουσ"},
+}
+
+# Unambiguous Koine aspirated aorist forms of ἐπεῖδον (G1896 = ἐφοράω 'to look upon':
+# ἐφιδεῖν, ἐφίδῃ, ἔφιδε, Ἐφίδοι).
+_EPIDON_BARE = frozenset({"εφιδειν", "εφιδη", "εφιδε", "εφιδοι", "εφιδησ", "εφιδον", "εφιδωσιν"})
+
+# Contracted reflexive forms of ἑαυτοῦ (G1438) distinguished from αὐτός (G0846) by rough breathing.
+_CONTRACTED_REFLEXIVE_BARE = frozenset({
+    "αυτου", "αυτησ", "αυτω", "αυτη", "αυτον", "αυτην",
+    "αυτων", "αυτοισ", "αυταισ", "αυτουσ", "αυτασ",
+})
+
+# Milesian (alphabetic) Greek numerals printed with keraia in Swete (e.g. μ᾽ = 40, ιδ᾽ = 14,
+# γ᾽ = 3 before consonant/pause, δ᾽ = 4 before consonant, ͵α = 1,000, ͵ασ᾽ = 1,200) -> canonical
+# TBESG numeral lemma key.
+_GREEK_NUMERALS: Dict[str, str] = {
+    "α": "G1520", "β": "G1417", "γ": "G5140", "δ": "G5064", "ε": "G4002", "ζ": "G2033",
+    "η": "G3638", "θ": "G1767",
+    "ι": "G1176", "ια": "G1733", "ιβ": "G1427", "ιδ": "G1180", "ιε": "G1178",
+    "κ": "G1501", "λ": "G5144", "μ": "G5062", "ν": "G4004", "ξ": "G1835",
+    "ο": "G1440", "π": "G3589", "ρ": "G1540", "σ": "G1250", "υ": "G5071",
+    "φ": "G4001", "χ": "G1812",
+}
+_GREEK_THOUSAND_NUMERALS: Dict[str, str] = {
+    "α": "G5507",    # ͵α = 1,000 (χίλιοι)
+    "ασ": "G5507",   # ͵ασ = 1,200 (χίλιοι διακόσιοι, Neh 7:41)
+    "β": "G1367",    # ͵β = 2,000 (δισχίλιοι)
+}
+_NUMERAL_KERAIA_MARKS = _ELISION_MARKS + "ʹʹ΄"
+
+
+def _starts_greek_vowel(token: str) -> bool:
+    for ch in unicodedata.normalize("NFD", token.lower()):
+        if unicodedata.category(ch) != "Mn" and ch.isalpha():
+            return ch in "αεηιουω"
+    return False
+
+
+def _milesian_numeral_key(token: str, next_token: str = "", *, at_end: bool = False) -> Optional[str]:
+    """If ``token`` is an unaccented Greek alphabetic numeral with keraia (e.g. μ᾽, ιδ᾽, χ᾽,
+    ͵α, ͵ασ᾽, or consonant-followed / clause-final γ᾽ = 3 / δ᾽ = 4), return its canonical TBESG
+    lemma key; else None. Without a following token (``next_token == ""`` and ``at_end=False``),
+    ambiguous elisions like ``δ᾽`` return None."""
+    if not token:
+        return None
+    b = greek_bare(token)
+    if not b or accent_key(token) != b:
+        return None
+    if token.startswith("͵"):
+        return _GREEK_THOUSAND_NUMERALS.get(b)
+    if token[-1] not in _NUMERAL_KERAIA_MARKS:
+        return None
+    if b == "ασ":
+        # Swete Neh 7:41 ας᾽/ας΄ (dropped lower keraia ͵ on ͵ασ = 1,200); never G3739 ἅς.
+        return "G5507"
+    if b in _ELIDED:
+        # γ᾽ (Job 1:17 'κεφαλὰς γ᾽, καὶ') and δ᾽ (Judg 19:2 'ἡμέρας δ᾽ μηνῶν') before a consonant
+        # or at verse end are alphabetic numerals 3 / 4, never elided γέ (G1065) / δέ (G1161).
+        if b in ("γ", "δ") and ((next_token and not _starts_greek_vowel(next_token)) or at_end):
+            return _GREEK_NUMERALS[b]
+        return None
+    return _GREEK_NUMERALS.get(b)
+
+
+def _is_contracted_reflexive(token: str) -> bool:
+    """True for rough-breathing contracted forms of ἑαυτοῦ (αὑτοῦ, αὑτῇ, αὑτόν), never αὐτοῦ."""
+    b = greek_bare(token)
+    if b not in _CONTRACTED_REFLEXIVE_BARE:
+        return False
+    nfd = unicodedata.normalize("NFD", accent_key(token))
+    return "̔" in nfd[:5]
+
+
+def _is_smooth_autai(token: str) -> bool:
+    """True for smooth-breathing αὐταί / αὐταὶ (G0846 αὐτός), never rough-breathing αὗται (G3778)."""
+    if greek_bare(token) != "αυται":
+        return False
+    nfd = unicodedata.normalize("NFD", accent_key(token))
+    return "̓" in nfd[:5] and "̔" not in nfd[:5]
+
+
+def _is_crasis_autos(token: str) -> bool:
+    """True for crasis ταὐτά / ταὐτό / ταὐτοῦ (= τὰ αὐτά, coronis/smooth breathing over υ)."""
+    b = greek_bare(token)
+    if b not in ("ταυτα", "ταυτο", "ταυτου", "ταυτω", "ταυτον"):
+        return False
+    return "ὐ" in token.lower() or "ὔ" in token.lower() or "ὒ" in token.lower() or "ὖ" in token.lower()
+
+
 def _compute_stems(lemma_bare: str) -> List[str]:
+    if lemma_bare == "πασ":
+        return ["πασ", "παντ", "παν"]
     out = [lemma_bare]
     for e in _LEMMA_ENDINGS:
         if lemma_bare.endswith(e) and len(lemma_bare) - len(e) >= 2:
@@ -2474,10 +2848,26 @@ def _compute_stems(lemma_bare: str) -> List[str]:
             if st not in out:
                 out.append(st)
             break
-    # contract verbs lengthen the stem vowel (ποιε- -> ποιη-, τιμα- -> τιμη-)
+    # contract verbs lengthen the stem vowel (ποιε- -> ποιη-, τιμα- -> τιμη-); -ιζω Attic futures (-ιω/-ιεις)
     for full, short in (("εω", "η"), ("αω", "η"), ("οω", "ω")):
         if lemma_bare.endswith(full) and len(lemma_bare) > 3:
             out.append(lemma_bare[:-2] + short)
+    if lemma_bare.endswith("ιζω") and len(lemma_bare) >= 6:
+        st = lemma_bare[:-3] + "ι"
+        if st not in out:
+            out.append(st)
+    # sigmatic / passive verb stems: -πτω -> -ψ/-φ, -σσω/-ττω -> -ξ/-χ/-γ, -χω/-γω/-κω -> -ξ/-χθ
+    for suf, repls in (("πτω", ("ψ", "φ", "β")), ("πτομαι", ("ψ", "φ", "β")),
+                       ("σσω", ("ξ", "χ", "γ", "κ")), ("ττω", ("ξ", "χ", "γ", "κ")),
+                       ("σσομαι", ("ξ", "χ", "γ", "κ")), ("ττομαι", ("ξ", "χ", "γ", "κ")),
+                       ("χω", ("ξ", "χθ")), ("γω", ("ξ", "χθ")), ("κω", ("ξ", "χθ"))):
+        if lemma_bare.endswith(suf) and len(lemma_bare) - len(suf) >= 2:
+            base = lemma_bare[:-len(suf)]
+            for r in repls:
+                st = base + r
+                if st not in out:
+                    out.append(st)
+            break
     # reduplicated -μι presents: τί-θη-μι, δί-δω-μι, ἵ-στη-μι -> θη/θε, δω/δο, στη/στα
     if lemma_bare.endswith(("ημι", "ωμι")) and len(lemma_bare) >= 5:
         core = lemma_bare[2:-2] if lemma_bare[1] == "ι" and lemma_bare[0] != "ι" else lemma_bare[1:-2]
@@ -2486,6 +2876,27 @@ def _compute_stems(lemma_bare: str) -> List[str]:
             for st in (core, short, core[:-1] + "α" if core.endswith("στη") else None):
                 if st and st not in out:
                     out.append(st)
+    # reduplicated -σκω presents: βιβρώσκω -> βρω, διδράσκω -> δρα, μιμνήσκω -> μνη, τιτρώσκω -> τρω
+    if lemma_bare.endswith(("σκω", "σκομαι")) and len(lemma_bare) >= 6 and lemma_bare[1] == "ι":
+        cut = 3 if lemma_bare.endswith("σκω") else 6
+        core = lemma_bare[2:-cut]
+        if len(core) >= 3 and core not in out:
+            out.append(core)
+    # -ννυμι / -νυμι presents: σβέννυμι -> σβεσ, ζώννυμι -> ζωσ, σκεδάννυμι -> σκεδασ, δείκνυμι -> δεικ
+    if lemma_bare.endswith(("ννυμι", "ννυμαι")) and len(lemma_bare) >= 7:
+        cut = 5 if lemma_bare.endswith("ννυμι") else 6
+        s = lemma_bare[:-cut]
+        for st in (s, s + "σ"):
+            if len(st) >= 3 and st not in out:
+                out.append(st)
+    elif lemma_bare.endswith(("νυμι", "νυμαι")) and len(lemma_bare) >= 6:
+        cut = 4 if lemma_bare.endswith("νυμι") else 5
+        s = lemma_bare[:-cut]
+        if len(s) >= 3 and s not in out:
+            out.append(s)
+    for st in _IRREG_LXX_STEMS.get(lemma_bare, ()):
+        if st not in out:
+            out.append(st)
     return out
 
 
@@ -2506,21 +2917,28 @@ def _strip_augment(t: str, lemma_core: str) -> List[str]:
     ἐφορᾷ is never read as an augmented form of the noun φορά)."""
     outs = [t]
     if len(t) > 3 and _is_verb_lemma(lemma_core):
-        if t[0] == "ε" and not lemma_core.startswith("ε"):
+        if t[0] == "ε" and (not lemma_core.startswith("ε") or lemma_core in _IRREG_LXX_STEMS):
             outs.append(t[1:])
         if t[:2] == "ει" and not lemma_core.startswith("ει"):
             outs.append(t[2:])
         if t[0] == "η" and lemma_core[:1] in ("α", "ε"):
             outs.append(lemma_core[0] + t[1:])
+        if t[0] == "η" and lemma_core[:2] in ("αι", "ει"):
+            outs.append(lemma_core[:2] + t[1:])
         if t[0] == "ω" and lemma_core[:1] == "ο":
             outs.append("ο" + t[1:])
+        if t[0] == "ω" and lemma_core[:2] == "οι":
+            outs.append("οι" + t[1:])
         if t[:2] == "ηυ" and lemma_core[:2] in ("ευ", "αυ"):
             outs.append(lemma_core[:2] + t[2:])
-        # reduplication: λε-λυκα, πε-ποιηκα, γε-γραφα
+        # reduplication: λε-λυκα, πε-ποιηκα, γε-γραφα; pluperfect / reduplicated aorist ἐ-κέ-κραξαν
         if len(t) > 4 and t[1] == "ε" and t[0] == lemma_core[:1]:
             outs.append(t[2:])
         if len(t) > 4 and t[1] == "ε" and t[0] in "πτκ" and lemma_core[:1] in "φθχ":
             outs.append(t[2:])
+        if len(t) > 5 and t[0] == "ε" and t[2] == "ε" and (
+                t[1] == lemma_core[:1] or (t[1] in "πτκ" and lemma_core[:1] in "φθχ")):
+            outs.append(t[3:])
     return outs
 
 
@@ -2571,29 +2989,222 @@ def stem_similarity(token_bare: str, lemma_bare: str) -> float:
     return v
 
 
+# Preverb families used by _stem_similarity() to peel 1-2 matching preverbs (including elided
+# preverbs in vowel-initial compound lemmas like ἀπ-αντάω, ἀν-οικοδομέω, δι-αρπάζω, ἐπ-ελπίζω,
+# and εὐ- compounds like εὐ-οδόω / εὐωδώθη).  Ordered longest-first within each family.
+_STEM_PREVERBS: Tuple[Tuple[str, ...], ...] = (
+    ("αντι", "αντ", "ανθ"), ("απο", "απ", "αφ"), ("ανα", "αν"),
+    ("δια", "δι"), ("εισ",), ("εξ", "εκ"),
+    ("εν", "εμ", "εγ", "ελ"), ("επι", "επ", "εφ"),
+    ("κατα", "κατ", "καθ"), ("μετα", "μετ", "μεθ"),
+    ("παρα", "παρ"), ("περι",), ("προσ",), ("προ", "πρου"),
+    ("συν", "συμ", "συγ", "συλ", "συσ", "συ"),
+    ("υπερ",), ("υπο", "υπ", "υφ"), ("ευ",),
+    ("παν", "παγ", "παμ"),
+)
+
+_NASAL_VELAR = re.compile(r"ν(?=[κγχξ])")
+_NASAL_LABIAL = re.compile(r"ν(?=[πβφψμ])")
+_DBL_CONS = re.compile(r"([βγδζθκλμνξπρστφχψ])\1")
+
+
+@lru_cache(maxsize=200000)
+def _ortho_norm(s: str) -> str:
+    """Normalise Codex B / Koine orthographic variants (unassimilated nasals νκ/νπ/νλ/συνσ,
+    μπτ/μφ/μψ, ει/ι, γιγν/γιν, ολοθρ/ολεθρ, doubled consonants)."""
+    x = s.replace("ει", "ι").replace("γιγν", "γιν").replace("ολοθρ", "ολεθρ")
+    if "ν" in x:
+        x = _NASAL_VELAR.sub("γ", x)
+        x = _NASAL_LABIAL.sub("μ", x)
+        x = x.replace("νλ", "λλ").replace("συνσ", "συσ")
+    if "μ" in x:
+        x = x.replace("μπτ", "πτ").replace("μφ", "φ").replace("μψ", "ψ")
+    return _DBL_CONS.sub(r"\1", x)
+
+
+@lru_cache(maxsize=100000)
+def _propn_norm(s: str) -> str:
+    """Normalise Codex B / Swete proper-name spelling variants (ει/ι, αι/ε, ω/ο, doubled letters)."""
+    x = s.replace("ει", "ι").replace("αι", "ε").replace("ω", "ο")
+    return _DBL_CONS.sub(r"\1", x)
+
+
+_PROPN_CONS_TABLE = str.maketrans({
+    "φ": "β", "π": "β",
+    "θ": "τ", "δ": "τ",
+    "χ": "κ", "γ": "κ",
+    "ζ": "σ",
+    "ρ": "λ",
+    "μ": "ν",
+    "ε": "α", "η": "ι", "υ": "ι", "ω": "ο",
+})
+
+
+@lru_cache(maxsize=100000)
+def _propn_cons_norm(s: str) -> str:
+    """Coarser Hebrew-transliteration class normalisation for same-verse proper-name alignment
+    (catches Codex B consonant interchanges β/φ/π, δ/θ/τ, γ/κ/χ, ζ/σ, λ/ρ, μ/ν)."""
+    x = s.replace("ει", "ι").replace("αι", "α").replace("ου", "ο").replace("οι", "ι")
+    x = _DBL_CONS.sub(r"\1", x)
+    return _DBL_CONS.sub(r"\1", x.translate(_PROPN_CONS_TABLE))
+
+
+def _propn_similarity(tb: str, lb: str) -> float:
+    """Edit-based similarity (0..1) for a capitalised token facing a proper-name lemma in the
+    same verse (catches prosthetic vowels Ἐρειφάθ/Ῥιφάθ, Ἰουδαδάν/Οὐδαδάν, Ζαρειά/Ἀζαρία)."""
+    nx, ny = _propn_norm(tb), _propn_norm(lb)
+    if not nx or not ny:
+        return 0.0
+    if nx == ny:
+        return 0.96
+    return difflib.SequenceMatcher(None, nx, ny, autojunk=False).ratio()
+
+
+def _propn_cons_sim(tb: str, lb: str) -> float:
+    """Consonant-class edit similarity for a same-verse proper-name / Hebrew-transliteration pair."""
+    nx, ny = _propn_cons_norm(tb), _propn_cons_norm(lb)
+    if not nx or not ny:
+        return 0.0
+    if nx == ny:
+        return 0.92
+    return difflib.SequenceMatcher(None, nx, ny, autojunk=False).ratio()
+
+
+_GAP_VOWELS = frozenset("αεηιουω")
+
+
+@lru_cache(maxsize=100000)
+def _gap_ortho_norm(s: str) -> str:
+    """Normalise Codex B / Koine spelling variants for 1-to-1 same-verse gap confirmation
+    (ει/ι/η/υι, αι/ε, ω/ο, μβ/β, μπ/π, ντ/τ, εγ/εκ, doubled consonants)."""
+    x = _ortho_norm(s)
+    x = x.replace("υι", "ι").replace("αι", "ε").replace("η", "ι").replace("ω", "ο")
+    x = x.replace("μβ", "β").replace("μπ", "π").replace("ντ", "τ")
+    if x.startswith("εγ"):
+        x = "εκ" + x[2:]
+    return _DBL_CONS.sub(r"\1", x)
+
+
+def _gap_ortho_match(tb: str, lb: str) -> bool:
+    """True when an unattested token and a single unused content lemma in a 1-to-1 gap are
+    orthographic / Codex B spelling variants (μιερὸς/μιαρός, ἐφνιδίως/αἰφνιδίως, ἀρωδιὸν/ἐρωδιός,
+    ῥιτίνης/ῥητίνη, βοββήσει/βομβέω, ῥοβοπῶλαι/ῥωποπώλης, or lowercase Hebrew transliterations)."""
+    if not tb or not lb:
+        return False
+    if tb in _EPIDON_BARE:
+        return lb == "επειδον"
+    if lb == "ποα" and tb in ("ποια", "ποιαν", "ποιασ", "ποιαι"):
+        return True
+    if lb == "ιβισ" and tb in ("ειβιν", "ειβισ", "ειβι"):
+        return True
+    if len(tb) < 4 or len(lb) < 4:
+        return False
+    nt, nl = _gap_ortho_norm(tb), _gap_ortho_norm(lb)
+    # 1. Full orthographic form match (e.g. μιερος/μιαρος, εφνιδιως/αιφνιδιως, ριτινης/ρητινη)
+    full_r = difflib.SequenceMatcher(None, nt, nl, autojunk=False).ratio()
+    same_start = (nt[0] == nl[0]) or (nt[0] in _GAP_VOWELS and nl[0] in _GAP_VOWELS)
+    if full_r >= 0.80 and same_start:
+        return True
+    # 2. Stem-prefix match under orthographic normalisation (handles verb/noun inflectional endings)
+    for st in _stems(lb):
+        if len(st) < 4:
+            continue
+        nst = _gap_ortho_norm(st)
+        if len(nst) < 4:
+            continue
+        pref = nt[:len(nst)]
+        if len(pref) >= 4:
+            r = difflib.SequenceMatcher(None, pref, nst, autojunk=False).ratio()
+            if r >= 0.82 and (pref[0] == nst[0] or (pref[0] in _GAP_VOWELS and nst[0] in _GAP_VOWELS)):
+                return True
+            # single vowel-to-vowel swap on a 4+ letter stem with all consonants identical
+            # (μιεραῖς/μιαρός, ἀρωδιὸν/ἐρωδιός, ὀμείρονται/ἱμείρομαι)
+            if len(pref) == len(nst):
+                diffs = [(x, y) for x, y in zip(pref, nst) if x != y]
+                if len(diffs) == 1 and diffs[0][0] in _GAP_VOWELS and diffs[0][1] in _GAP_VOWELS:
+                    return True
+            # labial / dental voicing or aspiration shift inside a 5+ letter stem (εφισος/επισος, ροβοπωλ/ρωποπωλ)
+            if len(nst) >= 5 and _propn_cons_norm(pref) == _propn_cons_norm(nst):
+                return True
+    # 3. Indeclinable lowercase Hebrew transliterations (θοαμαὶ/θολμαι, σαλημὼθ/σαδημωθ, ταβείν/γαβιν)
+    if not _is_verb_lemma(lb) and not lb.endswith(("οσ", "ησ", "ον", "μα", "ισ", "υσ", "ωσ", "ων")):
+        if len(tb) >= 4 and len(lb) >= 4 and _propn_cons_sim(tb, lb) >= 0.78:
+            return True
+    return False
+
+
+def _peel_preverbs(t: str, l: str, depth: int = 0) -> Tuple[List[Tuple[str, str, int]], int]:
+    """Strip 1-2 matching preverbs from ``(t, l)``; returns (list of (rest_t, rest_l, pv_len),
+    leading lemma preverb length for the preverb-only guard)."""
+    out: List[Tuple[str, str, int]] = []
+    pv0 = 0
+    is_verb = _is_verb_lemma(l)
+    for fam in _STEM_PREVERBS:
+        matched_fam = False
+        for lv in fam:
+            if l.startswith(lv) and len(l) > len(lv) + 2:
+                matched_fam = True
+                if pv0 == 0:
+                    pv0 = len(lv)
+                rest_l = l[len(lv):]
+                for tv in fam:
+                    t_cands: List[str] = []
+                    if t.startswith(tv) and len(t) > len(tv) + 1:
+                        t_cands.append(t[len(tv):])
+                    # Koine double augment before preverb (ἐ-συν-έθετο, ἐ-κατ-έλαβεν, δι-ε-παρ-ε-τηροῦντο)
+                    if is_verb and t.startswith("ε" + tv) and len(t) > len(tv) + 2:
+                        t_cands.append(t[len(tv) + 1:])
+                    for rest_t in t_cands:
+                        out.append((rest_t, rest_l, len(lv)))
+                        if tv.endswith("σ") and rest_l == "εχω" and rest_t.startswith("χ"):
+                            out.append(("σ" + rest_t, rest_l, len(lv)))   # προσ-σχες -> πρόσχες
+                        if depth == 0:
+                            sub, _ = _peel_preverbs(rest_t, rest_l, depth=1)
+                            for st, sl, spv in sub:
+                                out.append((st, sl, len(lv) + spv))
+                # If lv ended in a vowel (e.g. 'δια' on 'διαρπαζω'), also try the elided variant
+                # ('δι' leaving 'αρπαζω') so augmented α-initial stems (διήρπασεν) match.
+                if lv[-1] not in "αειο":
+                    break
+        if matched_fam:
+            break
+    return out, pv0
+
+
 def _stem_similarity(t: str, l: str) -> float:
     if not t or not l:
         return 0.0
     if t == l:
         return 1.0
     best = 0.0
-    cores = [(t, l, False)]
+    cores: List[Tuple[str, str, bool]] = [(t, l, False)]
     if "ει" in t or "ει" in l:
         # Codex B's itacistic spellings (Λευεῖται / Λευίτης, Ἐλεισαῖε / Ἐλισαιε)
         ti, li = t.replace("ει", "ι"), l.replace("ει", "ι")
         if ti == li:
             return 0.95
         cores.append((ti, li, False))
-    pv = 0
-    for full, variants in _PREVERBS:
-        if l.startswith(full) and len(l) > len(full) + 2:
-            pv = len(full)
-            rest_l = l[len(full):]
-            for v in variants:
-                if t.startswith(v) and len(t) > len(v) + 1:
-                    cores.append((t[len(v):], rest_l, True))
-            break
+    # Codex B unassimilated nasals, nasal-labial spellings (συνελήμφθη, ἀντιλήμπτωρ), Attic γιγν-,
+    # ολοθρ/ολεθρ, and doubled consonants (οἴμμοι / οἴμοι)
+    tn, ln = _ortho_norm(t), _ortho_norm(l)
+    if tn != t or ln != l:
+        if tn == ln:
+            return 0.95
+        cores.append((tn, ln, False))
+    peeled, pv = _peel_preverbs(t, l)
+    for rest_t, rest_l, _ in peeled:
+        cores.append((rest_t, rest_l, True))
+    if tn != t or ln != l:
+        peeled_n, pv_n = _peel_preverbs(tn, ln)
+        if not pv:
+            pv = pv_n
+        for rest_t, rest_l, _ in peeled_n:
+            cores.append((rest_t, rest_l, True))
+    seen_cores: Set[Tuple[str, str, bool]] = set()
     for tc, lc, compound in cores:
+        if (tc, lc, compound) in seen_cores:
+            continue
+        seen_cores.add((tc, lc, compound))
         for st in _stems(lc):
             if len(st) < 1:
                 continue
@@ -2652,16 +3263,25 @@ _ACROSTIC_LETTERS = {
 
 def _acrostic_letter(slug: str, ch: int, text: str, tokens: Sequence[str]) -> Optional[int]:
     """Index of the acrostic letter name that opens a verse of Lamentations 1-4 ('Ἥ. Ἐγένοντο'),
-    or None.  The name stands first and is followed by a full stop."""
+    or None.  The name stands first and is followed by a full stop (in Lam 1:1, where Swete prints
+    the LXX prologue before Ἄλεφ., and in Lam 3:45, where Swete prints Ἄιν. mid-verse after a full
+    stop, the letter stands immediately after that period)."""
     if slug != "lamentations" or not tokens or not (1 <= ch <= 4):
         return None
     first = tokens[0]
-    if greek_bare(first) not in _ACROSTIC_LETTERS or not first[:1].isupper():
-        return None
-    m = re.match(r"\s*(\S+?)\s*[.·]", text or "")
-    if not m or m.group(1).strip("".join(_ELISION_MARKS)) != first:
-        return None
-    return 0
+    if greek_bare(first) in _ACROSTIC_LETTERS and first[:1].isupper():
+        m = re.match(r"\s*(\S+?)\s*[.·]", text or "")
+        if m and m.group(1).strip("".join(_ELISION_MARKS)) == first:
+            return 0
+    if ch == 1 and "Ἄλεφ." in (text or ""):
+        for idx, tok in enumerate(tokens):
+            if tok == "Ἄλεφ":
+                return idx
+    if ch == 3 and ". Ἄιν." in (text or ""):
+        for idx, tok in enumerate(tokens):
+            if tok == "Ἄιν":
+                return idx
+    return None
 
 
 def _one_edit(a: str, b: str) -> bool:
@@ -2845,9 +3465,12 @@ class GreekTagger:
             pairs = _align_exact(tokens, words)
             for i, j, w_key, exact in pairs:
                 used.add(j)
+                w = words[j]
+                bk = _matched_form(tokens[i], w)          # the form _align_exact paired on
                 tags[i] = TokenTag(index=i + 1, surface=tokens[i], lemma_key=w_key, method="gold-aligned",
                                    confidence=0.99 if exact else 0.97, is_content=self.is_content(w_key),
-                                   notes=[f"TAGNT {words[j].ref}"])
+                                   notes=[f"TAGNT {w.ref}"],
+                                   morph=w.morph_of(bk) if bk else None, src=f"tagnt:{w.ref}")
         # 1. the same verse in another word order (the DP keeps one order only)
         # 2. the same words filed under another edition's verse number (Rom 16:25-27 = 14:24-26)
         # 3. the neighbouring verses (words that cross a verse boundary between editions)
@@ -2864,20 +3487,97 @@ class GreekTagger:
                     continue
                 keys: Set[str] = set()
                 refs: List[str] = []
+                parses: Set[Optional[str]] = set()
                 for w in pool:
                     for bk in _form_keys(tok):
                         if bk in w.alts:
                             keys.add(w.alts[bk])
                             refs.append(w.ref)
+                            parses.add(w.morph_of(bk))
                             break
                 if len(keys) == 1:
                     k = next(iter(keys))
+                    # the parse only when every matching TAGNT word gives the same one
+                    morph = next(iter(parses)) if len(parses) == 1 else None
                     tags[i] = TokenTag(index=i + 1, surface=tok, lemma_key=k, method="gold-aligned", confidence=conf,
-                                       is_content=self.is_content(k), notes=[f"TAGNT {refs[0]}{label or ' (word order)'}"])
+                                       is_content=self.is_content(k), notes=[f"TAGNT {refs[0]}{label or ' (word order)'}"],
+                                       morph=morph, src=f"tagnt:{refs[0]}")
+        # 4. Two Studio tokens that split one multi-word TAGNT entry (1 Cor 16:22 Μαράνα θά -> μαράνα θά G3134)
+        unused_words = [w for j, w in enumerate(words) if j not in used]
+        if unused_words and any(t is None for t in tags):
+            for i in range(len(tokens) - 1):
+                if tags[i] is not None or tags[i + 1] is not None:
+                    continue
+                joined = greek_bare(tokens[i] + tokens[i + 1])
+                for w in unused_words:
+                    if " " in w.surface and w.key and greek_bare(w.surface) == joined:
+                        for k_idx in (i, i + 1):
+                            tags[k_idx] = TokenTag(
+                                index=k_idx + 1, surface=tokens[k_idx], lemma_key=w.key,
+                                method="gold-aligned", confidence=0.95, is_content=self.is_content(w.key),
+                                notes=[f"TAGNT {w.ref} (split word)"], morph=None, src=f"tagnt:{w.ref}")
+                        break
+        # 4b. One Studio token that joins two consecutive unused TAGNT words (e.g. μήγε = μή G3361 + γε G1065)
+        if len(words) >= 2 and any(t is None for t in tags):
+            _ENCLITIC_PARTICLES = frozenset({"G1065", "G5037", "G4007", "G1211"})
+            for i, tok in enumerate(tokens):
+                if tags[i] is not None:
+                    continue
+                tb = greek_bare(tok)
+                for j in range(len(words) - 1):
+                    if j in used or (j + 1) in used:
+                        continue
+                    w1, w2 = words[j], words[j + 1]
+                    if greek_bare(w1.surface + w2.surface) != tb:
+                        continue
+                    k = None
+                    if w1.key and w2.key:
+                        comb = self.lex.tbesg.combination.get(frozenset({w1.key, w2.key}))
+                        k = self.lex.canonical(comb) if comb else (w1.key if w2.key in _ENCLITIC_PARTICLES else None)
+                    if k:
+                        morph = w1.morph_of(greek_bare(w1.surface))
+                        tags[i] = TokenTag(
+                            index=i + 1, surface=tok, lemma_key=k, method="gold-aligned", confidence=0.96,
+                            is_content=self.is_content(k), notes=[f"TAGNT {w1.ref} (joined with {w2.ref})"],
+                            morph=morph, src=f"tagnt:{w1.ref}")
+                        used.add(j)
+                        used.add(j + 1)
+                        break
+        # 5. Same-verse spelling / Koine acc.-ν / proper-name variant against an unused TAGNT word
+        if unused_words and any(t is None for t in tags):
+            for i, tok in enumerate(tokens):
+                if tags[i] is not None:
+                    continue
+                tb = greek_bare(tok)
+                tbi = tb.replace("ει", "ι")
+                for w in unused_words:
+                    akeys = set(w.alts.values())
+                    if len(akeys) != 1:
+                        continue
+                    k = next(iter(akeys))
+                    matched_alt: Optional[str] = None
+                    for ab in w.alts:
+                        if ab.replace("ει", "ι") == tbi or ab == tb + "ν" or tb == ab + "ν":
+                            matched_alt = ab
+                            break
+                        if tok[:1].isupper() and self.is_propn(k) and (
+                                stem_similarity(tb, ab) >= 0.78
+                                or (abs(len(tb) - len(ab)) <= 1 and len(tb) >= 5
+                                    and (tb[0] == ab[0] and tb[-2:] == ab[-2:]))):
+                            matched_alt = ab
+                            break
+                    if matched_alt is not None:
+                        tags[i] = TokenTag(
+                            index=i + 1, surface=tok, lemma_key=k, method="gold-aligned", confidence=0.95,
+                            is_content=self.is_content(k), notes=[f"TAGNT {w.ref} (spelling variant)"],
+                            morph=w.morph_of(matched_alt), src=f"tagnt:{w.ref}")
+                        break
         for i, tok in enumerate(tokens):
             if tags[i] is not None:
                 continue
             hit = self.nt.lookup(tok, self.DICT_SHARE, self.DICT_MIN)
+            if not hit and len(greek_bare(tok)) >= 5 and accent_key(tok) in self.nt.forms.acc:
+                hit = self.nt.lookup(tok, 1.0, 1)
             if hit:
                 k, share = hit
                 tags[i] = TokenTag(index=i + 1, surface=tok, lemma_key=k, method="gold-form",
@@ -2889,25 +3589,57 @@ class GreekTagger:
 
     # -- Septuagint ---------------------------------------------------------------------------
     def _slot_score(self, token: str, tbare: str, gkey: str, lkey: str, known: Set[str],
-                    excl: Set[str] = frozenset()) -> Tuple[float, str]:
+                    excl: Set[str] = frozenset(), next_token: str = "", at_end: bool = False) -> Tuple[float, str]:
         if excl and (lkey in excl or "*" in excl):
             return 0.0, "stem"
+        num_k = _milesian_numeral_key(token, next_token, at_end=at_end)
+        if num_k is not None:
+            return (1.0, "stem") if num_k == lkey else (0.0, "stem")
+        if tbare == "α" and accent_key(token) == "α":
+            # Bare unaccented α (dropped thousands-keraia ͵α = 1,000 in Ezra 2:37-38, Neh 7:70):
+            # matches χίλιοι (G5507) if in gold slots, never G3739 ἅ.
+            return (1.0, "stem") if lkey == "G5507" else (0.0, "stem")
         lb = _lemma_bare(gkey)
         if lkey in known:
             if tbare == lb and self.is_closed_class(lkey) and not self.head_accents_agree(token, gkey):
                 return 0.0, "stem"        # ἦ μήν is not ἤ 'or'
             return 1.0, "known"           # (TAGNT or LXX first pass: told apart when tagging)
+        if lkey in _CLOSED_LXX_FORMS and tbare in _CLOSED_LXX_FORMS[lkey]:
+            return 0.95, "stem"
+        if lkey == "G1438" and _is_contracted_reflexive(token):
+            return 0.95, "stem"
+        if lkey == "G0846" and (_is_crasis_autos(token) or _is_smooth_autai(token)):
+            return 0.95, "stem"
+        if tbare in _EPIDON_BARE:
+            return (0.95, "stem") if lkey == "G1896" else (0.0, "stem")
         closed = self.is_closed_class(lkey)
         if closed or len(lb) <= 3:
             # function words, prepositions and three-letter lemmas are paired only by an attested
             # form or by the same letters (for function words with agreeing breathing and accent):
             # their short stems would also match compounds (ἀπέθανεν / ἀπό, ἐπωνόμασεν / ἔπω).  A
             # capitalised name in its dictionary form is that name even where the form is attested
-            # for another word (Ὤν the city, not ὤν).
+            # for another word (Ὤν the city, not ὤν; Εἰοὺ = Ιου).
             if (tbare == lb and (not known or (token[:1].isupper() and self.is_propn(lkey)))
                     and (not closed or self.head_accents_agree(token, gkey))):
                 return 1.0, "stem"
+            if (not closed and token[:1].isupper() and self.is_propn(lkey)
+                    and _propn_norm(tbare) == _propn_norm(lb)):
+                return 0.95, "stem"
+            if not closed and lb in _IRREG_LXX_STEMS and not known:
+                # 3-letter content verbs/nouns with explicit principal-part stems (ζάω, ᾠδή, θύω,
+                # ᾄδω, ἄγω, ῥίς, ἀρά, ἐάω, χέω, εἵν): match only exact stems with short inflection
+                # and no preverb prefix (so ἐπωνόμασεν still never matches ἔπω).
+                for st in _IRREG_LXX_STEMS[lb]:
+                    for tv in _strip_augment(tbare, lb):
+                        if tv.startswith(st) and len(tv) - len(st) <= (6 if _is_verb_lemma(lb) else 4):
+                            return 0.85, "stem"
             return 0.0, "stem"
+        if token[:1].isupper() and self.is_propn(lkey):
+            if tbare == lb or _propn_norm(tbare) == _propn_norm(lb):
+                return 1.0, "stem"        # Ἰεροσόλυμα / Ἱεροσόλυμα, Ἀφεσή / Ἀφεσσή, Ναβδαιήλ / Ναβδεήλ
+            psim = _propn_similarity(tbare, lb)
+            if psim >= 0.80:
+                return min(0.95, psim), "stem"
         if tbare == lb:
             # the very headword (a name in its dictionary form), unless the form is attested for
             # another lemma and the accents say it is that other word (ὄρος is not ὅρος)
@@ -2917,7 +3649,12 @@ class GreekTagger:
                 return 1.0, "stem"
         s = stem_similarity(tbare, gkey)
         if known:
-            s *= 0.5          # the form is attested for another lemma
+            # Do not penalise when the attested lemma is linked to the verse's gold lemma
+            # (φαγω/ἐσθίω, μιμνῄσκομαι/μνάομαι, ὁράω/εἴδω), or when a capitalised name faces
+            # only lower-case common-word attestations (Λείας 'Leah' vs λεῖος 'smooth').
+            if not any(self.linked(k, lkey) for k in known) and not (
+                    token[:1].isupper() and self.is_propn(lkey) and all(not self.is_propn(k) for k in known)):
+                s *= 0.5          # the form is attested for another lemma
         return s, "stem"
 
     def _align_lxx(self, tokens: List[str], slots: List[Tuple[str, str, Tuple[int, int], float]],
@@ -2936,11 +3673,13 @@ class GreekTagger:
         K: List[List[str]] = [[""] * m for _ in range(n)]
         for i in range(n):
             memo: Dict[str, Tuple[float, str]] = {}
+            nxt_tok = tokens[i + 1] if i + 1 < n else ""
+            is_last = i == n - 1
             for j in range(m):
                 gk, lk, _, wt = slots[j]
                 got = memo.get(gk)
                 if got is None:
-                    got = memo[gk] = self._slot_score(tokens[i], tb[i], gk, lk, known[i], excl[i])
+                    got = memo[gk] = self._slot_score(tokens[i], tb[i], gk, lk, known[i], excl[i], nxt_tok, is_last)
                 s, kind = got
                 attested = kind == "known"
                 if attested or s >= self.STEM_ACCEPT:
@@ -3085,6 +3824,43 @@ class GreekTagger:
             for i, tok in enumerate(tokens):
                 if tags[i] is not None or "*" in excl[i]:
                     continue
+                nxt_tok = tokens[i + 1] if i + 1 < len(tokens) else ""
+                num_k = _milesian_numeral_key(tok, nxt_tok, at_end=(i == len(tokens) - 1))
+                if num_k is not None:
+                    self.lex.ensure_entry(num_k, source=SRC_TAGNT)
+                    tags[i] = TokenTag(index=i + 1, surface=tok, lemma_key=num_k, method="gold-form",
+                                       confidence=0.95, is_content=self.is_content(num_k),
+                                       notes=["Greek alphabetic numeral"])
+                    continue
+                if _is_contracted_reflexive(tok):
+                    tags[i] = TokenTag(index=i + 1, surface=tok, lemma_key="G1438", method="gold-form",
+                                       confidence=0.95, is_content=self.is_content("G1438"),
+                                       notes=["contracted reflexive (ἑαυτοῦ)"])
+                    continue
+                if _is_crasis_autos(tok) or _is_smooth_autai(tok):
+                    tags[i] = TokenTag(index=i + 1, surface=tok, lemma_key="G0846", method="gold-form",
+                                       confidence=0.95, is_content=self.is_content("G0846"),
+                                       notes=["crasis / smooth-breathing form (αὐτός)"])
+                    continue
+                tb_i = greek_bare(tok)
+                if tb_i in _EPIDON_BARE and "G1896" not in excl[i]:
+                    self.lex.ensure_entry("G1896", source=SRC_TAGNT)
+                    tags[i] = TokenTag(index=i + 1, surface=tok, lemma_key="G1896", method="gold-form",
+                                       confidence=0.95, is_content=self.is_content("G1896"),
+                                       notes=["Koine aspirated aorist (ἐπεῖδον)"])
+                    continue
+                if accent_key(tok) == "μήν" and i > 0 and greek_bare(tokens[i - 1]) in ("ει", "ουδε", "μηδε", "η"):
+                    self.lex.ensure_entry("G3375", source=SRC_TAGNT)
+                    tags[i] = TokenTag(index=i + 1, surface=tok, lemma_key="G3375", method="gold-form",
+                                       confidence=0.95, is_content=self.is_content("G3375"),
+                                       notes=["asseverative particle (μήν)"])
+                    continue
+                if accent_key(tok) == "οὗ" and i > 0 and greek_bare(tokens[i - 1]) in ("εξ", "εκ", "απο", "προ"):
+                    self.lex.ensure_entry("G3739", source=SRC_TAGNT)
+                    tags[i] = TokenTag(index=i + 1, surface=tok, lemma_key="G3739", method="gold-form",
+                                       confidence=0.95, is_content=self.is_content("G3739"),
+                                       notes=["prepositional relative (ἐξ οὗ / ἀφ' οὗ)"])
+                    continue
                 hit = None
                 src = ""
                 # a proper name comes from the LXX's own pairings and only for a capitalised token
@@ -3102,6 +3878,35 @@ class GreekTagger:
                     hit = self.nt.lookup(tok, self.DICT_SHARE, self.DICT_MIN,
                                          exclude=lambda k, e=ex_i: k in e or self.is_propn(k))
                     src = "TAGNT NT-wide form table"
+                if not hit and len(tb_i) >= 5:
+                    ak = accent_key(tok)
+                    if self._lxx_dict_ready and ak in self.lxx_table.acc:
+                        hit = self.lxx_table.lookup(tok, 1.0, 1, exclude=excl_fn)
+                        src = "LXX-wide form table"
+                    if not hit and ak in self.nt.forms.acc:
+                        hit = self.nt.lookup(tok, 1.0, 1, exclude=lambda k, e=ex_i: k in e or self.is_propn(k))
+                        src = "TAGNT NT-wide form table"
+                if not hit and len(tb_i) >= 4:
+                    if tok[:1].islower():
+                        hk = self._exact_headword_lookup(tok, ex_i)
+                        if hk is not None:
+                            hit = (hk, 1.0)
+                            src = "Greek lexicon headword"
+                    elif i == 0 and not self._has_propn_bare(tb_i):
+                        hk = self._exact_headword_lookup(tok.lower(), ex_i)
+                        if hk is not None:
+                            hit = (hk, 1.0)
+                            src = "Greek lexicon headword"
+                if not hit and tok[:1].isupper() and len(tb_i) >= 3:
+                    pk = self._exact_propn_headword_lookup(tok, ex_i)
+                    if pk is not None:
+                        hit = (pk, 0.96)
+                        src = "Greek proper-name lexicon headword"
+                if not hit and len(tb_i) >= 6 and (tok[:1].islower() or not self._has_propn_bare(tb_i)):
+                    ck = self._resolve_compound_by_preverb(tok, ex_i, verbs_only=tok[:1].isupper())
+                    if ck is not None:
+                        hit = (ck, 0.95)
+                        src = "Greek compound preverb + attested simplex"
                 if hit and best is not None and self._table_contradicted(
                         i, tok, hit[0], slots, open_slots, anchors, unpaired, window_keys,
                         from_nt=src.startswith("TAGNT")):
@@ -3165,16 +3970,48 @@ class GreekTagger:
     def _gap_fill(self, tokens, tags, slots, pairs, book, excl=None) -> Dict[int, int]:
         """A single unpaired token between two paired tokens, facing a single unpaired lemma
         between the same two lemmas, is that lemma's word when the form is attested for that
-        lemma, or when it is not attested for another lemma and either its letters continue the
-        lemma's stem (stem similarity >= GAP_FILL_STEM) or it shares a stem with a form attested
-        for the lemma (continues_attested_form: ὀφθήτω / ὤφθη for ὁράω).  ᾔνεσεν is not ἐγγίζω,
-        δικάσωμεν not δοκιμάζω.  A capitalised token facing a proper name keeps the lax rule (any
-        shared stem letter), because Codex B spells names its own way (Δαμνιήλ for Δανιήλ).
-        Returns token -> slot."""
+        lemma, or when it is not attested for another lemma (or the attested lemma does not appear
+        in the verse at all and this word strongly matches the verse's gold lemma) and either its
+        letters continue the lemma's stem (stem similarity >= GAP_FILL_STEM) or it shares a stem
+        with a form attested for the lemma (continues_attested_form: ὀφθήτω / ὤφθη for ὁράω).
+        ᾔνεσεν is not ἐγγίζω, δικάσωμεν not δοκιμάζω.  A capitalised token facing a proper name
+        uses proper-name similarity too, because Codex B spells names its own way (Δαμνιήλ /
+        Δανιήλ, Ἐρειφάθ / Ῥιφάθ).  A contiguous k-to-k gap of capitalised proper names facing k
+        proper-name slots in order is also paired when every pair matches.  Returns token -> slot."""
         filled: Dict[int, int] = {}
         anchors = sorted((i, j) for i, (j, _, _) in pairs.items())
+        window_keys = {s[1] for s in slots}
         for (i0, j0), (i1, j1) in zip(anchors, anchors[1:]):
-            if i1 - i0 != 2 or j1 - j0 != 2:
+            gap_len = i1 - i0 - 1
+            if gap_len <= 0 or (j1 - j0 - 1) != gap_len:
+                continue
+            if gap_len > 1:
+                # k-to-k gap of consecutive proper names in genealogies (e.g. 1 Chr 1:40)
+                if gap_len > 6 or slots[j0][2] != slots[j1][2]:
+                    continue
+                ok_all = True
+                for k in range(1, gap_len + 1):
+                    i, j = i0 + k, j0 + k
+                    if excl is not None and excl[i] and ("*" in excl[i] or slots[j][1] in excl[i]):
+                        ok_all = False
+                        break
+                    g, lk, _gref, wt = slots[j]
+                    tok = tokens[i]
+                    if wt < 1.0 or not tok[:1].isupper() or not (self.is_propn(lk) or self.lex.headword(lk)[:1].isupper()):
+                        ok_all = False
+                        break
+                    tb = greek_bare(tok)
+                    if not (stem_similarity(tb, g) > self.GAP_FILL_MIN or _propn_similarity(tb, _lemma_bare(g)) >= 0.45):
+                        ok_all = False
+                        break
+                if ok_all:
+                    for k in range(1, gap_len + 1):
+                        i, j = i0 + k, j0 + k
+                        g, lk, gref, _wt = slots[j]
+                        tags[i] = TokenTag(index=i + 1, surface=tokens[i], lemma_key=lk, method="gold-aligned",
+                                           confidence=0.8, is_content=self.is_content(lk),
+                                           notes=[f"LXX {book.name} {gref[0]}:{gref[1]} {g} (between aligned words)"])
+                        filled[i] = j
                 continue
             i, j = i0 + 1, j0 + 1
             if excl is not None and excl[i]:
@@ -3184,22 +4021,455 @@ class GreekTagger:
             if wt < 1.0 or slots[j0][2] != slots[j1][2] or self.is_closed_class(lk):
                 continue
             tok = tokens[i]
-            known = self.known_keys(tok)
-            if known and lk not in known:
+            tb = greek_bare(tok)
+            if tb in _EPIDON_BARE and lk != "G1896":
                 continue
-            if lk not in known:
-                s = stem_similarity(greek_bare(tok), g)
-                if tok[:1].isupper() and (self.is_propn(lk) or self.lex.headword(lk)[:1].isupper()):
-                    ok = s > self.GAP_FILL_MIN      # a name or title (Ῥαβσάκης / Ῥαψάκης)
+            known = self.known_keys(tok)
+            is_name = tok[:1].isupper() and (self.is_propn(lk) or self.lex.headword(lk)[:1].isupper())
+            centre_keys = {s[1] for s in slots if s[2] == gref}
+            if known and lk not in known:
+                # Allow a 1-to-1 gap homograph (γνώσει -> γινώσκω, δοκῶν -> δοκός, ἀνῆκεν -> ἀνίημι,
+                # ποία/ποίαν -> πόα) or a Codex B proper name when the attested lemma is NOT in this
+                # verse's gold slots and the token strongly matches this verse's own gold lemma.
+                if known & centre_keys:
+                    continue
+                s = stem_similarity(tb, g)
+                if is_name:
+                    ok = (s > self.GAP_FILL_MIN or _propn_similarity(tb, _lemma_bare(g)) >= 0.40
+                          or _propn_cons_sim(tb, _lemma_bare(g)) >= 0.72)
                 else:
-                    ok = s >= self.GAP_FILL_STEM or self.continues_attested_form(tok, lk)
+                    ok = (s >= self.STEM_ACCEPT or self.continues_attested_form(tok, lk, strict=True)
+                          or _gap_ortho_match(tb, _lemma_bare(g)))
+                if not ok:
+                    continue
+            elif lk not in known:
+                s = stem_similarity(tb, g)
+                if is_name:
+                    ok = (s > self.GAP_FILL_MIN or _propn_similarity(tb, _lemma_bare(g)) >= 0.40
+                          or _propn_cons_sim(tb, _lemma_bare(g)) >= 0.72)
+                else:
+                    ok = (s >= self.GAP_FILL_STEM or self.continues_attested_form(tok, lk)
+                          or _gap_ortho_match(tb, _lemma_bare(g)))
                 if not ok:
                     continue
             tags[i] = TokenTag(index=i + 1, surface=tok, lemma_key=lk, method="gold-aligned", confidence=0.8,
                                is_content=self.is_content(lk),
                                notes=[f"LXX {book.name} {gref[0]}:{gref[1]} {g} (between aligned words)"])
             filled[i] = j
+        # 2. Verse-boundary pairing (start / end of verse: proper names e.g. 1 Chr 3:13 Ἀχὰς,
+        #    or unattested content words e.g. Job 34:12 οἴῃ -> οἴομαι)
+        if anchors:
+            centre = slots[anchors[0][1]][2]
+            centre_js = [j for j, s in enumerate(slots) if s[2] == centre]
+            centre_keys = {slots[j][1] for j in centre_js}
+            if centre_js:
+                c_lo, c_hi = centre_js[0], centre_js[-1]
+                used_js = {j for j, _, _ in pairs.values()} | set(filled.values())
+                # Start / end boundary helper
+                for b_i, b_j in ((0, anchors[0][1] - 1) if anchors[0][0] == 1 else (-1, -1),
+                                 (len(tokens) - 1, anchors[-1][1] + 1) if anchors[-1][0] == len(tokens) - 2 else (-1, -1)):
+                    if b_i < 0 or not (c_lo <= b_j <= c_hi) or b_j in used_js or tags[b_i] is not None:
+                        continue
+                    g, lk, gref, wt = slots[b_j]
+                    tok = tokens[b_i]
+                    if wt < 1.0 or (excl is not None and excl[b_i] and ("*" in excl[b_i] or lk in excl[b_i])):
+                        continue
+                    tb = greek_bare(tok)
+                    is_name = tok[:1].isupper() and (self.is_propn(lk) or self.lex.headword(lk)[:1].isupper())
+                    if is_name:
+                        ok = (stem_similarity(tb, g) > self.GAP_FILL_MIN
+                              or _propn_similarity(tb, _lemma_bare(g)) >= 0.50
+                              or _propn_cons_sim(tb, _lemma_bare(g)) >= 0.72)
+                        label = "verse-boundary name"
+                    elif not self.is_closed_class(lk) and not self.known_keys(tok):
+                        ok = stem_similarity(tb, g) >= 0.70 or _gap_ortho_match(tb, _lemma_bare(g))
+                        label = "verse-boundary word"
+                    else:
+                        ok = False
+                        label = ""
+                    if ok:
+                        tags[b_i] = TokenTag(index=b_i + 1, surface=tok, lemma_key=lk, method="gold-aligned",
+                                             confidence=0.8, is_content=self.is_content(lk),
+                                             notes=[f"LXX {book.name} {gref[0]}:{gref[1]} {g} ({label})"])
+                        filled[b_i] = b_j
+                        used_js.add(b_j)
+                # 3. Same-verse swapped-order & orthographic-variant content words
+                #    (e.g. Hos 6:2 ἀναστησόμεθα, Isa 13:16 ῥάξουσιν, Lev 11:17 εἶβιν, 2 Macc 5:16 μιεραῖς)
+                open_content = [(j, slots[j]) for j in centre_js
+                                if j not in used_js and slots[j][3] >= 1.0
+                                and not self.is_closed_class(slots[j][1])
+                                and not self.is_propn(slots[j][1])]
+                if open_content:
+                    for i, tok in enumerate(tokens):
+                        if tags[i] is not None:
+                            continue
+                        if excl is not None and excl[i] and "*" in excl[i]:
+                            continue
+                        tb = greek_bare(tok)
+                        if len(tb) < 4:
+                            continue
+                        known = self.known_keys(tok)
+                        scored = []
+                        for j, s in open_content:
+                            if j in used_js:
+                                continue
+                            if excl is not None and excl[i] and s[1] in excl[i]:
+                                continue
+                            if tb in _EPIDON_BARE and s[1] != "G1896":
+                                continue
+                            lb = _lemma_bare(s[0])
+                            sim = stem_similarity(tb, s[0])
+                            ortho = _gap_ortho_match(tb, lb) or (
+                                len(tb) >= 8 and len(lb) >= 8
+                                and difflib.SequenceMatcher(None, tb[1:], lb[1:], autojunk=False).ratio() >= 0.85
+                            )
+                            if known and s[1] not in known:
+                                if known & centre_keys:
+                                    continue
+                                if not any(self.linked(k, s[1]) for k in known) and sim < 0.88 and not ortho:
+                                    continue
+                            if sim >= 0.85:
+                                scored.append((sim, j, s))
+                            elif ortho:
+                                scored.append((0.83, j, s))
+                        if scored:
+                            scored.sort(key=lambda x: x[0], reverse=True)
+                            if len(scored) == 1 or scored[0][0] >= scored[1][0] + 0.05 or scored[0][2][1] == scored[1][2][1]:
+                                _sim, j, (g, lk, gref, _wt) = scored[0]
+                                tags[i] = TokenTag(index=i + 1, surface=tok, lemma_key=lk, method="gold-aligned",
+                                                   confidence=0.85 if _sim >= 0.85 else 0.8,
+                                                   is_content=self.is_content(lk),
+                                                   notes=[f"LXX {book.name} {gref[0]}:{gref[1]} {g} (same-verse word order)"])
+                                filled[i] = j
+                                used_js.add(j)
+                # 4. Same-verse swapped-order, consonant-variant & compound proper names
+                open_propn = [(j, slots[j]) for j in centre_js
+                              if j not in used_js and slots[j][3] >= 1.0
+                              and (self.is_propn(slots[j][1]) or self.lex.headword(slots[j][1])[:1].isupper())]
+                if open_propn:
+                    for i, tok in enumerate(tokens):
+                        if tags[i] is not None or not tok[:1].isupper():
+                            continue
+                        if excl is not None and excl[i] and "*" in excl[i]:
+                            continue
+                        tb = greek_bare(tok)
+                        scored = []
+                        for j, s in open_propn:
+                            if j in used_js:
+                                continue
+                            if excl is not None and excl[i] and s[1] in excl[i]:
+                                continue
+                            lb = _lemma_bare(s[0])
+                            ps = _propn_similarity(tb, lb)
+                            cs = _propn_cons_sim(tb, lb) if len(tb) >= 4 and len(lb) >= 4 else 0.0
+                            score = max(ps, cs - 0.04)
+                            if ps >= 0.65 or cs >= 0.70:
+                                scored.append((score, ps, cs, j, s))
+                        if scored:
+                            scored.sort(key=lambda x: x[0], reverse=True)
+                            top_sc, top_ps, top_cs, j, (g, lk, gref, _wt) = scored[0]
+                            strong = top_ps >= 0.72 or top_cs >= 0.76
+                            unique_clear = (len(scored) == 1 or top_sc >= scored[1][0] + 0.12
+                                            or scored[0][4][1] == scored[1][4][1])
+                            if (strong and (len(scored) == 1 or top_sc >= scored[1][0] + 0.05
+                                            or scored[0][4][1] == scored[1][4][1])) or unique_clear:
+                                tags[i] = TokenTag(index=i + 1, surface=tok, lemma_key=lk, method="gold-aligned",
+                                                   confidence=0.8, is_content=self.is_content(lk),
+                                                   notes=[f"LXX {book.name} {gref[0]}:{gref[1]} {g} (same-verse name)"])
+                                filled[i] = j
+                                used_js.add(j)
+                    # Compound split / merged proper names in the same centre verse
+                    # (e.g. Φαρσὰν + Νεσταὶν -> φαρσαννεσταιν, Λαβὼ + Ἑμάθ -> λαβωεμαθ,
+                    # Φασράθ + Ἁσεβωείν -> φαχεραθ-ασεβωιν, 2 Chr 20:2 Θαμαρά -> ασασανθαμαρ).
+                    # Keep long/hyphenated compound slots available even if one half paired above.
+                    comp_propn = [(j, s) for j, s in open_propn
+                                  if (j not in used_js) or ("-" in s[0])
+                                  or len(_propn_norm(_lemma_bare(s[0]))) >= 7]
+                    for i, tok in enumerate(tokens):
+                        if tags[i] is not None:
+                            continue
+                        if excl is not None and excl[i] and "*" in excl[i]:
+                            continue
+                        tb = greek_bare(tok)
+                        is_cap = tok[:1].isupper()
+                        if len(tb) < (2 if is_cap else 4):
+                            continue
+                        pn_t = _propn_norm(tb)
+                        hit_slot = None
+                        for j, s in comp_propn:
+                            if excl is not None and excl[i] and s[1] in excl[i]:
+                                continue
+                            g, lk, gref, _wt = s
+                            lb = _lemma_bare(g)
+                            pn_l = _propn_norm(lb)
+                            has_hyphen = "-" in g
+                            if not is_cap and not (has_hyphen or len(pn_l) >= 8):
+                                continue
+                            parts = [greek_bare(p) for p in g.split(".")[0].split("-") if p]
+                            # 1) token matches a hyphen-separated part or is a substring of a long compound slot
+                            if len(pn_l) >= 7 or has_hyphen:
+                                pn_t_stem = pn_t[:-1] if len(pn_t) >= 5 and pn_t.endswith("α") else ""
+                                if ((len(pn_t) >= 3 and pn_t in pn_l)
+                                        or (pn_t_stem and pn_t_stem in pn_l)
+                                        or any(
+                                            (len(p) >= 2 and _propn_norm(p) == pn_t)
+                                            or (len(p) >= 4 and len(tb) >= 4
+                                                and (_propn_similarity(tb, p) >= 0.72 or _propn_cons_sim(tb, p) >= 0.78))
+                                            for p in parts)):
+                                    hit_slot = (j, s)
+                                    break
+                                # 2) prefix/suffix of compound slot with consonant-class match (e.g. Ἁσὰμ / Θαμαρά in ασασανθαμαρ)
+                                if is_cap and len(pn_t) >= 4 and len(pn_l) >= len(pn_t) + 3:
+                                    wlen = len(pn_t)
+                                    if (_propn_cons_sim(tb, lb[:wlen + 1]) >= 0.78
+                                            or _propn_cons_sim(tb, lb[-(wlen + 1):]) >= 0.78):
+                                        hit_slot = (j, s)
+                                        break
+                            # 3) Swete merged compound token containing an unused Rahlfs name (Ἀναμεσιρδάθαι -> σιρδαθα)
+                            if is_cap and len(pn_t) >= 9 and len(pn_l) >= 4:
+                                if pn_l in pn_t or _propn_cons_sim(tb[-len(lb):], lb) >= 0.78:
+                                    hit_slot = (j, s)
+                                    break
+                        if hit_slot is not None:
+                            j, (g, lk, gref, _wt) = hit_slot
+                            tags[i] = TokenTag(index=i + 1, surface=tok, lemma_key=lk, method="gold-aligned",
+                                               confidence=0.8, is_content=self.is_content(lk),
+                                               notes=[f"LXX {book.name} {gref[0]}:{gref[1]} {g} (compound name)"])
+                            filled[i] = j
         return filled
+
+    def _has_propn_bare(self, bare: str) -> bool:
+        """True if TBESG or GWL holds any proper-name entry with these bare letters."""
+        for e in self.lex.tbesg.by_bare.get(bare, ()):
+            ce = self.lex.canonical(e) or e
+            if self.is_propn(ce) or self.lex._tbesg_head_case(ce):
+                return True
+        for gk in (bare, bare[:-1] + "ς" if bare.endswith("σ") else bare):
+            ent = self.lex.gwl.get(gk)
+            if ent and (ent.get("lemma", "")[:1].isupper() or _gwl_pos(ent) == "PROPN"):
+                return True
+        return False
+
+    def _exact_propn_headword_lookup(self, tok: str, excl: Set[str]) -> Optional[str]:
+        """Match a capitalised proper-name token (len >= 3) against a unique PROPN headword in
+        TBESG or GWL under _propn_norm (e.g. Ἰεθέτ, Ἐλιὰκ, Σουφεὶ, Ὀζείου, Ἡλειά), only when
+        no lowercase common word shares the token's bare letters."""
+        bare = greek_bare(tok)
+        if len(bare) < 3:
+            return None
+        # Refuse if any common word has the same bare letters (protects Γάζης, Βόες, Ὤν, etc.)
+        for e in self.lex.tbesg.by_bare.get(bare, ()):
+            ce = self.lex.canonical(e) or e
+            if not self.is_propn(ce) and not self.lex._tbesg_head_case(ce):
+                return None
+        for gk in (bare, bare[:-1] + "ς" if bare.endswith("σ") else bare):
+            ent = self.lex.gwl.get(gk)
+            if ent and _gwl_pos(ent) != "PROPN" and not ent.get("lemma", "")[:1].isupper():
+                return None
+        idx = getattr(self, "_propn_pn_index", None)
+        if idx is None:
+            idx = defaultdict(list)
+            seen_k: Dict[str, Set[str]] = defaultdict(set)
+            for gk, ent in self.lex.gwl.items():
+                if _gwl_pos(ent) == "PROPN":
+                    lk = self.lex.gwl_lemma_key(gk)
+                    pn = _propn_norm(_lemma_bare(gk))
+                    if pn and lk not in seen_k[pn]:
+                        seen_k[pn].add(lk)
+                        idx[pn].append((lk, gk, ent))
+            for e in self.lex.tbesg.by_estrong:
+                ce = self.lex.canonical(e) or e
+                if self.is_propn(ce):
+                    pn = _propn_norm(greek_bare(self.lex.headword(ce)))
+                    if pn and ce not in seen_k[pn]:
+                        seen_k[pn].add(ce)
+                        idx[pn].append((ce, None, None))
+            self._propn_pn_index = dict(idx)
+        hits = [(lk, gk, ent) for lk, gk, ent in idx.get(_propn_norm(bare), ()) if lk not in excl]
+        if len(hits) != 1:
+            return None
+        lk, gk, ent = hits[0]
+        if lk not in self.lex._entry_info:
+            if gk and ent:
+                self.lex.ensure_entry(lk, head=ent.get("lemma", ""), pos="PROPN",
+                                      source=SRC_OSSP, gwl_key=gk)
+            else:
+                self.lex.ensure_entry(lk, pos="PROPN", source=SRC_TAGNT)
+        return lk
+
+    def _resolve_compound_by_preverb(self, tok: str, excl: Set[str], verbs_only: bool = False) -> Optional[str]:
+        """Resolve an unaligned Greek compound form (e.g. συνέθλιβεν, ἐνκαλύπτει, προσδεχθήσεται,
+        παρεβιάζετο, ὑποστρέψουσιν, συνπολεμήσω) by peeling a standard preverb, verifying the
+        remainder against attested simplex forms in TAGNT / lxx_table, and confirming that the
+        recomposed Greek headword exists in TBESG, GWL, TFLSJ-extra, or Perseus LSJ."""
+        bare = greek_bare(tok)
+        if len(bare) < 6:
+            return None
+        # 0. Koine double-augment before a compound already attested in TAGNT / lxx_table (ἐπροσηύξατο)
+        if bare.startswith("ε") and len(bare) >= 7:
+            sub_b = bare[1:]
+            sub_c: Counter = Counter()
+            for tbl in (self.nt.forms, self.lxx_table):
+                for ak in tbl.by_bare.get(sub_b, ()):
+                    for k, n in tbl.acc[ak].items():
+                        if k not in excl and not self.is_propn(k) and self.lex.pos(k) == "V":
+                            sub_c[k] += n
+            if sub_c:
+                top_k, n = sub_c.most_common(1)[0]
+                if n / sum(sub_c.values()) >= 0.95:
+                    return top_k
+
+        # Helper to look up a bare simplex form in TAGNT + lxx_table
+        def _lookup_simplex(sb: str, need_verb: bool) -> Optional[Tuple[str, str]]:
+            c: Counter = Counter()
+            for tbl in (self.nt.forms, self.lxx_table):
+                for ak in tbl.by_bare.get(sb, ()):
+                    for k, n in tbl.acc[ak].items():
+                        if self.is_propn(k) or self.is_closed_class(k):
+                            continue
+                        p = self.lex.pos(k)
+                        if need_verb and p != "V":
+                            continue
+                        c[k] += n
+            if not c:
+                return None
+            top_k, n = c.most_common(1)[0]
+            if n / sum(c.values()) < 0.95:
+                return None
+            return top_k, (self.lex.pos(top_k) or "V")
+
+        # Try peeling each preverb family (longest spelling first)
+        pv_fams = (
+            ("αντι", ("αντι", "αντ", "ανθ")),
+            ("απο", ("απο", "απ", "αφ")),
+            ("ανα", ("ανα", "αν")),
+            ("δια", ("δια", "δι")),
+            ("εισ", ("εισ",)),
+            ("εκ", ("εξ", "εκ")),
+            ("εν", ("εν", "εμ", "εγ", "ελ")),
+            ("επι", ("επι", "επ", "εφ")),
+            ("κατα", ("κατα", "κατ", "καθ")),
+            ("μετα", ("μετα", "μετ", "μεθ")),
+            ("παρα", ("παρα", "παρ")),
+            ("περι", ("περι",)),
+            ("προσ", ("προσ",)),
+            ("προ", ("προ",)),
+            ("συν", ("συν", "συμ", "συγ", "συλ", "συσ", "συ")),
+            ("υπερ", ("υπερ",)),
+            ("υπο", ("υπο", "υπ", "υφ")),
+            ("ευ", ("ευ",)),
+        )
+        # Canonical spelling variants of each preverb when forming a Greek dictionary headword
+        head_pvs = {
+            "αντι": ("αντι", "αντ", "ανθ"), "απο": ("απο", "απ", "αφ"),
+            "ανα": ("ανα", "αν"), "δια": ("δια", "δι"), "εισ": ("εισ",),
+            "εκ": ("εκ", "εξ"), "εν": ("εν", "εμ", "εγ", "ελ"),
+            "επι": ("επι", "επ", "εφ"), "κατα": ("κατα", "κατ", "καθ"),
+            "μετα": ("μετα", "μετ", "μεθ"), "παρα": ("παρα", "παρ"),
+            "περι": ("περι",), "προσ": ("προσ",), "προ": ("προ",),
+            "συν": ("συν", "συμ", "συγ", "συλ", "συσ", "συ"),
+            "υπερ": ("υπερ",), "υπο": ("υπο", "υπ", "υφ"), "ευ": ("ευ",),
+        }
+        matches: Set[str] = set()
+        for canon_pv, forms in pv_fams:
+            for fv in forms:
+                if not bare.startswith(fv) or len(bare) < len(fv) + 4:
+                    continue
+                rem = bare[len(fv):]
+                # Build candidate simplex forms (direct, augmented, or de-augmented)
+                rem_tries: List[Tuple[str, bool]] = [(rem, verbs_only)]
+                if rem.startswith("ε") and len(rem) >= 5:
+                    rem_tries.append((rem[1:], True))
+                elif rem[:2] == "ηυ" and len(rem) >= 6:
+                    rem_tries.append(("ευ" + rem[2:], True))
+                    rem_tries.append(("αυ" + rem[2:], True))
+                elif rem.startswith("η") and len(rem) >= 5:
+                    for v in ("α", "ε", "αι", "ει"):
+                        rem_tries.append((v + rem[1:], True))
+                elif rem.startswith("ω") and len(rem) >= 5:
+                    for v in ("ο", "οι"):
+                        rem_tries.append((v + rem[1:], True))
+                # Also try adding ε- augment if rem looks unaugmented (e.g. προσ-δεχθησεται)
+                if rem[0] not in "αεηιουω":
+                    rem_tries.append(("ε" + rem, True))
+                sim_hit = None
+                for sb, need_v in rem_tries:
+                    sim_hit = _lookup_simplex(sb, need_v)
+                    if sim_hit is not None:
+                        break
+                if sim_hit is None:
+                    continue
+                sim_k, sim_pos = sim_hit
+                if verbs_only and sim_pos != "V":
+                    continue
+                sim_head = greek_bare(self.lex.headword(sim_k))
+                if not sim_head or len(sim_head) < 3:
+                    continue
+                # Recompose canonical Greek compound headword and check open dictionaries
+                sim_heads = [sim_head]
+                if sim_head.endswith("ομαι"):
+                    sim_heads.append(sim_head[:-4] + "ω")
+                elif sim_head.endswith("ω"):
+                    sim_heads.append(sim_head[:-1] + "ομαι")
+                for hpv in head_pvs[canon_pv]:
+                    for sh in sim_heads:
+                        cand_heads = [hpv + sh]
+                        if sh.startswith("ρ") and hpv[-1] in "αεηιουω":
+                            cand_heads.append(hpv + "ρ" + sh)
+                        for ch_b in cand_heads:
+                            rk = self.lex.resolve_external_lemma(
+                                ch_b, pos_hint=sim_pos, allow_propn=False, allow_lsj=True)
+                            if rk and rk not in excl:
+                                matches.add(rk)
+                break  # longest spelling matched in this family
+        return next(iter(matches)) if len(matches) == 1 else None
+
+    def _exact_headword_lookup(self, tok: str, excl: Set[str]) -> Optional[str]:
+        """Match a lowercase token of length >= 4 that is literally the accented dictionary
+        headword (allowing enclitic throw-back) of a single non-PROPN lemma in TBESG or GWL."""
+        ak = accent_key(tok)
+        bk, tpos = _accent_sig(ak)
+        bare = greek_bare(tok)
+        if not bare:
+            return None
+        cands: Set[str] = set()
+        # 1. TBESG entries with the same bare form and compatible accent/breathing
+        for e in self.lex.tbesg.by_bare.get(bare, ()):
+            ce = self.lex.canonical(e) or e
+            if ce in excl or self.is_propn(ce) or self.lex._tbesg_head_case(ce):
+                continue
+            head = self.lex.headword(ce)
+            hb, hpos = _accent_sig(accent_key(head))
+            if hb == bk and _accents_compatible(tpos, hpos):
+                cands.add(ce)
+        # 2. GWL exact key with compatible accent/breathing (only if not ambiguous with TBESG)
+        for gk in (bare, bare[:-1] + "ς" if bare.endswith("σ") else bare):
+            ent = self.lex.gwl.get(gk)
+            if not ent:
+                continue
+            head = ent.get("lemma", "")
+            if not head or head[:1].isupper():
+                continue
+            lk = self.lex.gwl_lemma_key(gk)
+            if lk in excl or self.is_propn(lk):
+                continue
+            hb, hpos = _accent_sig(accent_key(head))
+            if (hb == bk or accent_key(head) == greek_bare(head)) and _accents_compatible(tpos, hpos):
+                cands.add(lk)
+        if len(cands) == 1:
+            k = next(iter(cands))
+            if k not in self.lex._entry_info:
+                # Register via ensure_entry so it is always present in load_lexicon()
+                gk_hit = next((g for g in (bare, bare[:-1] + "ς" if bare.endswith("σ") else bare)
+                               if g in self.lex.gwl and self.lex.gwl_lemma_key(g) == k), None)
+                if gk_hit:
+                    ent = self.lex.gwl[gk_hit]
+                    self.lex.ensure_entry(k, head=ent.get("lemma", ""), pos=_gwl_pos(ent),
+                                          source=SRC_OSSP, gwl_key=gk_hit)
+                else:
+                    self.lex.ensure_entry(k, source=SRC_TAGNT)
+            return k
+        return None
 
     def build_lxx_form_table(self, verses: Iterable[Tuple[str, int, int, str]]) -> None:
         """LXX-wide form -> lemma table from the aligned pairings of the whole Greek OT (first
@@ -3329,6 +4599,15 @@ def _is_nt(slug: str) -> bool:
     return slug in set(_TAGNT_BOOKS.values())
 
 
+def _matched_form(token: str, w: _TagntWord) -> Optional[str]:
+    """The bare form of ``w`` that ``token`` pairs with: the first of _form_keys(token) that is a
+    key of ``w.alts`` (the same choice _align_exact makes), or None."""
+    for bk in _form_keys(token):
+        if w.alts.get(bk):
+            return bk
+    return None
+
+
 def _align_exact(tokens: List[str], words: List[_TagntWord]) -> List[Tuple[int, int, str, bool]]:
     """Order-preserving alignment of Studio tokens to TAGNT words by bare form (printed word,
     its spellings or variant words).  Exact accent agreement wins ties (ἡ/ἤ, εἰ/εἶ)."""
@@ -3389,6 +4668,69 @@ def get_tagger() -> GreekTagger:
 def load_lexicon() -> Dict[str, LemmaEntry]:
     """Every lemma the Greek tagger can emit, keyed by lemma_key (cached)."""
     return get_tagger().lexicon()
+
+
+@lru_cache(maxsize=1)
+def _tegmc_codes() -> Dict[str, str]:
+    """TEGMC full morphology codes -> summary phrase ('N-DSF' -> 'Noun Dative Singular Feminine').
+
+    The 'FULL MORPHOLOGY CODES' part of the file is a list of blocks: a line 'CODE<TAB>Function=...'
+    followed by tab-indented lines (summary phrase, description, example) and a '$' line."""
+    path = _tegmc_file()
+    if path is None:
+        return {}
+    with open(_fs(path), encoding="utf-8-sig") as fh:
+        lines = fh.read().replace("\r", "").split("\n")
+    out: Dict[str, str] = {}
+    in_full = False
+    code_re = re.compile(r"^[A-Z0-9]+(?:-[A-Z0-9]+)*$")
+    for i, line in enumerate(lines[:-1]):
+        if line.startswith("FULL MORPHOLOGY CODES"):
+            in_full = True
+            continue
+        if not in_full or not line or line[0].isspace() or "\t" not in line:
+            continue
+        code, rest = line.split("\t", 1)
+        nxt = lines[i + 1]
+        if not code_re.match(code) or "Function=" not in rest or not nxt.startswith("\t"):
+            continue
+        words = nxt.strip().strip('"').replace("‚", ",").split()
+        phrase = [wd for k, wd in enumerate(words) if k == 0 or wd != words[k - 1]]
+        if phrase:
+            out[code] = " ".join(phrase)
+    return out
+
+
+def _bare_code(code: str) -> str:
+    prefix = MORPH_SCHEME + ":"
+    return code[len(prefix):] if code.startswith(prefix) else code
+
+
+def morph_legend(codes: Optional[Iterable[str]] = None) -> Dict[str, str]:
+    """English description of Greek parse codes, keyed exactly as ``TokenTag.morph`` ('R:N-DSF'):
+    ``{'R:N-DSF': 'Noun Dative Singular Feminine', 'R:P-1NS+CONJ': 'Personal pronoun 1st
+    Nominative Singular + Conjunction', ...}`` from STEPBible TEGMC (CC BY 4.0, see SRC_TEGMC).
+
+    ``codes``: the codes to describe (with or without the 'R:' prefix); None = every parse the
+    TAGNT words can give a token (printed words and other editions' words; builds the tagger).
+    A code TEGMC does not describe is left out, so ``set(codes) - set(result)`` lists the gaps."""
+    table = _tegmc_codes()
+    if codes is None:
+        nt = get_tagger().nt
+        seen: Set[str] = set()
+        for words in nt.verses.values():
+            for w in words:
+                seen.update(p for p in w.morphs.values() if p)
+        codes = seen
+    out: Dict[str, str] = {}
+    for code in codes:
+        if not code:
+            continue
+        bare = _bare_code(code)
+        parts = bare.split("+")
+        if all(p in table for p in parts):
+            out[f"{MORPH_SCHEME}:{bare}"] = " + ".join(table[p] for p in parts)
+    return dict(sorted(out.items()))
 
 
 # The LXX-wide form table is one fixed function of the Greek OT corpus, built once per process by

@@ -1,8 +1,8 @@
 # Joshua 15 — Saints Latin Critical Text
 
-**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:16:31Z`
+**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:24:04Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -103,22 +99,205 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
 ### Joshua 15:1
-- **Apparatus:** `om.` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **usque ad** VulgSistina (1590)
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) **]** **usque ad** VulgSistina (1590)
+
+### Joshua 15:3
+- **Apparatus:** `Esron,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Esrom** Stuttgart-BSV
+- **Apparatus:** `ad Addar,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Addara** Stuttgart-BSV
+- **Apparatus:** `circuiens Carcaa,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **circumiens Caricaa** Stuttgart-BSV
 
 ### Joshua 15:5
+- **Apparatus:** `ad` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `eumdem Jordanis` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **eundem Iordanem** Stuttgart-BSV
 - *Disregarded Surface Variant:* kept `(adopted text)` over `eumdem / eundem`, `eumdem / eundem` (VulgConte (2009), VulgHetzenauer (1906)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Joshua 15:6
-- *Disregarded Surface Variant:* kept `(adopted text)` over `Beth Hagla, / Beth-hagla,` (VulgConte (2009)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
+- **Apparatus:** `Boën` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Boem** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Beth Hagla, / Bethagla` (Stuttgart-BSV) — *Apparatus witness, not a variant: Word division differs, with a spelling difference*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Beth Araba, / Betharaba`, `Beth Hagla, / Beth-hagla,` (Stuttgart-BSV, VulgConte (2009)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
+
+### Joshua 15:8
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jebusæi / Iebusei`, `Jerusalem: / Hierusalem`, `Geennom / Gehennom`, `Raphaim / Rafaim` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:9
+- **Apparatus:** `Nephtoa:` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Nepthoa** Stuttgart-BSV
+- **Apparatus:** `Baala,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Bala** Stuttgart-BSV
+
+### Joshua 15:10
+- **Apparatus:** `Baala` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Bala** Stuttgart-BSV
+
+### Joshua 15:11
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **maris** Stuttgart-BSV
+- **Apparatus:** `maris` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jebneel, / Iebnehel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:12
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hi / hii` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:13
+- **Apparatus:** `Jephone` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Iepphonne** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Caleb / Chaleb`, `Enac, / Enach` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Cariath Arbe / Cariatharbe` (Stuttgart-BSV) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
+
+### Joshua 15:14
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Caleb / Chaleb`, `Enac, / Enach`, `Enac. / Enach` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:15
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Cariath Sepher, / Cariathsepher` (Stuttgart-BSV) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
+
+### Joshua 15:16
+- **Apparatus:** `ei` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **illi** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Caleb: / Chaleb` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Cariath Sepher, / Cariathsepher` (Stuttgart-BSV) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
+
+### Joshua 15:17
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Othoniel / Othonihel`, `Caleb / Chaleb` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:18
+- **Apparatus:** `suasa est a` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **suasit** Stuttgart-BSV
+- **Apparatus:** `suo` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Caleb: / Chaleb` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:19
+- *Disregarded Surface Variant:* kept `(adopted text)` over `irriguam. / inriguam`, `Caleb irriguum / Chaleb inriguum` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:21
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Cabseel / Cabsehel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:22
+- **Apparatus:** `et Adada,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Adeda** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Cyna / Cina` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:23
+- **Apparatus:** `Cades` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Cedes** Stuttgart-BSV
+- **Apparatus:** `et Jethnam,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Iethnan** Stuttgart-BSV
+
+### Joshua 15:24
+- **Apparatus:** `Telem et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Thelem** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Ziph / Zif` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:25
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **et** Stuttgart-BSV
+- **Apparatus:** `Carioth, Hesron,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Cariothesrom** Stuttgart-BSV
+
+### Joshua 15:26
+- **Apparatus:** `Amam, Sama,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Aman Same** Stuttgart-BSV
+
+### Joshua 15:27
+- **Apparatus:** `Hassemon et Bethphelet,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Asemon Bethfeleth** Stuttgart-BSV
+
+### Joshua 15:28
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hasersual / Asersual` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Joshua 15:29
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Bala** Stuttgart-BSV
+- **Apparatus:** `Baala et Jim et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Hiim** Stuttgart-BSV
 - *Disregarded Surface Variant:* kept `(adopted text)` over `Jim / Im` (VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
+### Joshua 15:30
+- **Apparatus:** `Eltholad et Cesil` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Heltholad Exiil** Stuttgart-BSV
+
+### Joshua 15:31
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
 ### Joshua 15:32
+- **Apparatus:** `Aën et Remon.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Aenremmon** Stuttgart-BSV
 - *Disregarded Surface Variant:* kept `(adopted text)` over `viginti novem, / vigintinovem,`, `viginti novem, / vigintinovem,`, `viginti novem, / vigintinovem,` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
+### Joshua 15:33
+- **Apparatus:** `Estaol` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Esthaul** Stuttgart-BSV
+- **Apparatus:** `Sarea` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Saraa** Stuttgart-BSV
+
+### Joshua 15:34
+- **Apparatus:** `Zanoë` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Azanoe** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Thaffua** Stuttgart-BSV
+- **Apparatus:** `Taphua et Enaim,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Aenaim** Stuttgart-BSV
+
+### Joshua 15:35
+- **Apparatus:** `Jerimoth et Adullam, Socho` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Hierimoth Adulam Soccho** Stuttgart-BSV
+
 ### Joshua 15:36
-- *Disregarded Surface Variant:* kept `(adopted text)` over `quatuordecim, / quattuordecim,`, `quatuordecim, / quattuordecim,`, `quatuordecim, / quattuordecim,` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `Gederothaim:` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Giderothaim** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `quatuordecim, / quattuordecim`, `quatuordecim, / quattuordecim,`, `quatuordecim, / quattuordecim,`, `quatuordecim, / quattuordecim,` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:37
+- **Apparatus:** `Hadassa` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Adesa** Stuttgart-BSV
+
+### Joshua 15:38
+- **Apparatus:** `Masepha` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Mesfa** Stuttgart-BSV
+
+### Joshua 15:39
+- **Apparatus:** `Eglon,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Aglon** Stuttgart-BSV
+
+### Joshua 15:40
+- **Apparatus:** `Chebbon` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Thebbon** Stuttgart-BSV
+- **Apparatus:** `Leheman` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Lehemas** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Cethlis, / Chethlis` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:41
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `Naama` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Neema** Stuttgart-BSV
+
+### Joshua 15:42
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Ether / Aether` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:43
+- **Apparatus:** `Jephtha` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Ieptha** Stuttgart-BSV
+
+### Joshua 15:44
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Joshua 15:47
+- **Apparatus:** `vicis` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **viculis** Stuttgart-BSV
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Joshua 15:48
+- **Apparatus:** `Socoth` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Soccho** Stuttgart-BSV
+
+### Joshua 15:49
+- **Apparatus:** `Danna et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Edenna** Stuttgart-BSV
+
+### Joshua 15:50
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Istemo / Isthemo` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:52
+- **Apparatus:** `Ruma` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Roma** Stuttgart-BSV
+
+### Joshua 15:53
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Beththaphua / Bethafua`, `Apheca, / Afeca` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:54
+- **Apparatus:** `Athmatha,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Ammatha** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Cariath Arbe, / Cariatharbe` (Stuttgart-BSV) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
+
+### Joshua 15:55
+- **Apparatus:** `Carmel` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Chermel** Stuttgart-BSV
+- **Apparatus:** `Jota,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Iotae** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Ziph / Zif` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:56
+- **Apparatus:** `Jezraël` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Iezrehel** Stuttgart-BSV
+
+### Joshua 15:57
+- **Apparatus:** `Accain, Gabaa` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Accaim Gebaa** Stuttgart-BSV
+
+### Joshua 15:58
+- **Apparatus:** `Besur,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Bethsur** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Halhul, / Alul` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Joshua 15:59
+- **Apparatus:** `Eltecon:` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Elthecen** Stuttgart-BSV
+
+### Joshua 15:61
+- **Apparatus:** `Sachacha,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Schacha** Stuttgart-BSV
+
+### Joshua 15:62
+- **Apparatus:** `et Nebsan,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Anepsan** Stuttgart-BSV
+
+### Joshua 15:63
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jebusæum / Iebuseum`, `Jerusalem / Hierusalem`, `Jebusæus / Iebuseus`, `Jerusalem / Hierusalem` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -131,7 +310,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Igitur sors filiorum Iudæ per cognationes suas ista fuit: A termino Edom, desertum Sin contra Meridiem, et usque ad extremam partem australis plagæ.
   - `VulgConte (2009)`: Igitur sors filiorum Iudæ per cognationes suas ista fuit: A termino Edom, desertum Sin contra Meridiem, et usque ad extremam partem australis plagæ.
   - `VulgSistina (1590)`: Igitur sors filiorum Iudae per cognationes suas ista fuit: A termino Edom, usque ad desertum Sin contra Meridiem, et usque ad extremam partem australis plagae.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: igitur sors filiorum Iudae per cognationes suas ista fuit a termino Edom desertum Sin contra meridiem et usque ad extremam partem australis plagae
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Initium ejus a summitate maris salsissimi, et a lingua ejus, quæ respicit meridiem.
@@ -140,7 +320,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: initium eius a summitate maris salsissimi, et a lingua eius, quæ respicit Meridiem.
   - `VulgConte (2009)`: Initium eius a summitate maris salsissimi, et a lingua eius, quæ respicit Meridiem.
   - `VulgSistina (1590)`: initium eius a summitate maris salsissimi, et a lingua eius, quae respicit Meridiem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: initium eius a summitate maris Salsissimi et a lingua eius quae respicit meridiem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Egrediturque contra ascensum Scorpionis, et pertransit in Sina: ascenditque in Cadesbarne, et pervenit in Esron, ascendens ad Addar, et circuiens Carcaa,
@@ -149,7 +330,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Egrediturque contra Ascensum Scorpionis, et pertransit in Sina: ascenditque in Cadesbarne, et pervenit in Esron, ascendens ad Addar, et circuiens Carcaa,
   - `VulgConte (2009)`: Egrediturque contra Ascensum Scorpionis, et pertransit in Sina: ascenditque in Cadesbarne, et pervenit in Esron, ascendens ad Addar, et circuiens Carcaa,
   - `VulgSistina (1590)`: Egrediturque contra Ascensum Scorpionis, et pertransit in Sina: ascenditque in Cadesbarne, et pervenit in Esron, ascendens ad Addar, et circuiens Carcaa,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: egrediturque contra ascensum Scorpionis et pertransit in Sina ascenditque in Cadesbarne et pervenit in Esrom ascendens Addara et circumiens Caricaa
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** atque inde pertransiens in Asemona, et perveniens ad torrentem Ægypti: eruntque termini ejus mare magnum. Hic erit finis meridianæ plagæ.
@@ -158,7 +340,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: atque inde pertransiens in Asemona, et perveniens ad Torrentem Ægypti: eruntque termini eius mare magnum. hic erit finis meridianæ plagæ.
   - `VulgConte (2009)`: atque inde pertransiens in Asemona, et perveniens ad Torrentem Ægypti: eruntque termini eius mare magnum. Hic erit finis meridianæ plagæ.
   - `VulgSistina (1590)`: atque inde pertransiens in Asemona, et perveniens ad Torrentem Aegypti: eruntque termini eius mare magnum. hic erit finis meridianae plagae.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: atque inde pertransiens in Asemona et perveniens ad torrentem Aegypti eruntque termini eius mare Magnum hic erit finis meridianae plagae
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ab oriente vero erit initium, mare salsissimum usque ad extrema Jordanis: et ea quæ respiciunt ad aquilonem, a lingua maris usque ad eumdem Jordanis fluvium.
@@ -167,7 +350,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ab Oriente vero erit initium, mare salsissimum usque ad extrema Iordanis: et ea quæ respiciunt ad Aquilonem a lingua maris usque ad eundem Iordanis fluvium.
   - `VulgConte (2009)`: Ab Oriente vero erit initium, mare salsissimum usque ad extrema Iordanis: et ea quæ respiciunt ad Aquilonem a lingua maris usque ad eundem Iordanis fluvium.
   - `VulgSistina (1590)`: Ab Oriente vero erit initium, mare salsissimum usque ad extrema Iordanis: et ea quae respiciunt ad Aquilonem a lingua maris usque ad eumdem Iordanis fluvium.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ab oriente vero erit initium mare Salsissimum usque ad extrema Iordanis et ea quae respiciunt aquilonem a lingua maris usque ad eundem Iordanem fluvium
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ascenditque terminus in Beth Hagla, et transit ab aquilone in Beth Araba, ascendens ad lapidem Boën filii Ruben:
@@ -176,7 +360,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: ascenditque terminus in Beth hagla, et transit ab Aquilone in Beth Araba: ascendens ad lapidem Boen filii Ruben.
   - `VulgConte (2009)`: Ascenditque terminus in Beth-hagla, et transit ab Aquilone in Beth Araba: ascendens ad lapidem Boen filii Ruben.
   - `VulgSistina (1590)`: ascenditque terminus in Beth hagla, et transit ab Aquilone in Beth Araba: ascendens ad lapidem Boen filii Ruben.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ascenditque terminus in Bethagla et transit ab aquilone in Betharaba ascendens ad lapidem Boem filii Ruben
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et tendens usque ad terminos Debera de valle Achor, contra aquilonem respiciens Galgala, quæ est ex adverso ascensionis Adommim, ab australi parte torrentis: transitque aquas, quæ vocantur fons solis: et erunt exitus ejus ad fontem Rogel.
@@ -185,7 +370,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et tendens usque ad terminos Debera de Valle Achor, contra Aquilonem respiciens Galgala, quæ est ex adverso Ascensionis Adommim, ab australi parte torrentis: transitque aquas, quæ vocantur Fons solis: et erunt exitus eius ad Fontem rogel.
   - `VulgConte (2009)`: Et tendens usque ad terminos Debera de Valle Achor, contra Aquilonem respiciens Galgala, quæ est ex adverso Ascensionis Adommim, ab australi parte torrentis: transitque aquas, quæ vocantur Fons Solis: et erunt exitus eius ad Fontem Rogel.
   - `VulgSistina (1590)`: et tendens usque ad terminos Debera de Valle Achor, contra Aquilonem respiciens Galgala, quae est ex adverso Ascensionis Adommim, ab australi parte torrentis: transitque aquas, quae vocantur Fons solis: et erunt exitus eius ad Fontem rogel.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et tendens usque ad terminos Debera de valle Achor contra aquilonem respiciens Galgala quae est ex adverso ascensionis Adommim ab australi parte torrentis transitque aquas quae vocantur fons Solis et erunt exitus eius ad fontem Rogel
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ascenditque per convallem filii Ennom ex latere Jebusæi ad meridiem, hæc est Jerusalem: et inde se erigens ad verticem montis, qui est contra Geennom ad occidentem in summitate vallis Raphaim contra aquilonem:
@@ -194,7 +380,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: ascenditque per convallem filii Ennom ex latere Iebusæi ad Meridiem, hæc est Ierusalem: et inde se erigens ad verticem montis, qui est contra Geennom ad Occidentem in summitate Vallis Raphaim contra Aquilonem.
   - `VulgConte (2009)`: Ascenditque per convallem filii Ennom ex latere Iebusæi ad Meridiem, hæc est Ierusalem: et inde se erigens ad verticem montis, qui est contra Geennom ad Occidentem in summitate Vallis Raphaim contra Aquilonem.
   - `VulgSistina (1590)`: ascenditque per convallem filii Ennom ex latere Iebusaei ad Meridiem, haec est Ierusalem: et inde se erigens ad verticem montis, qui est contra Geennom ad Occidentem in summitate Vallis Raphaim contra Aquilonem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ascenditque per convallem filii Ennom ex latere Iebusei ad meridiem haec est Hierusalem et inde se erigens ad verticem montis qui est contra Gehennom ad occidentem in summitate vallis Rafaim contra aquilonem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** pertransitque a vertice montis usque ad fontem aquæ Nephtoa: et pervenit usque ad vicos montis Ephron: inclinaturque in Baala, quæ est Cariathiarim, id est, urbs silvarum.
@@ -203,7 +390,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: pertransitque a vertice montis usque ad fontem aquæ Nephtoa: et pervenit usque ad vicos montis Ephron: inclinaturque in Baala, quæ est Cariathiarim, id est, urbs silvarum.
   - `VulgConte (2009)`: Pertransitque a vertice montis usque ad fontem aquæ Nephtoa: et pervenit usque ad vicos montis Ephron: inclinaturque in Baala, quæ est Cariathiarim, id est, urbs silvarum.
   - `VulgSistina (1590)`: pertransitque a vertice montis usque ad fontem aquae Nephtoa: et pervenit usque ad vicos montis Ephron: inclinaturque in Baala, quae est Cariathiarim, id est, urbs silvarum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: pertransitque a vertice montis usque ad fontem aquae Nepthoa et pervenit usque ad vicos montis Ephron inclinaturque in Bala quae est Cariathiarim id est urbs Silvarum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et circuit de Baala contra occidentem, usque ad montem Seir: transitque juxta latus montis Jarim ad aquilonem in Cheslon: et descendit in Bethsames, transitque in Thamna.
@@ -212,7 +400,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et circuit de Baala contra Occidentem, usque ad montem Seir: transitque iuxta latus montis Iarim ad Aquilonem in Cheslon: et descendit in Bethsames, transitque in Thamna.
   - `VulgConte (2009)`: Et circuit de Baala contra Occidentem, usque ad montem Seir: transitque iuxta latus montis Iarim ad Aquilonem in Cheslon: et descendit in Bethsames, transitque in Thamna.
   - `VulgSistina (1590)`: et circuit de Baala contra Occidentem, usque ad montem Seir: transitque iuxta latus montis Iarim ad Aquilonem in Cheslon: et descendit in Bethsames, transitque in Thamna.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et circuit de Bala contra occidentem usque ad montem Seir transitque iuxta latus montis Iarim ad aquilonem in Cheslon et descendit in Bethsames transitque in Thamna
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et pervenit contra aquilonem partis Accaron ex latere: inclinaturque Sechrona, et transit montem Baala: pervenitque in Jebneel, et magni maris contra occidentem fine concluditur.
@@ -221,7 +410,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et pervenit contra Aquilonem partis Accaron ex latere: inclinaturque Sechrona, et transit montem Baala: pervenitque in Iebneel, et magni maris contra occidentem fine concluditur.
   - `VulgConte (2009)`: Et pervenit contra Aquilonem partis Accaron ex latere: inclinaturque Sechrona, et transit montem Baala: pervenitque in Iebneel, et magni maris contra Occidentem fine concluditur.
   - `VulgSistina (1590)`: et pervenit contra Aquilonem partis Accaron ex latere: inclinaturque Sechrona, et transit montem Baala: pervenitque in Iebneel, et magni maris contra occidentem fine concluditur.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et pervenit contra aquilonem partis Accaron ex latere inclinaturque Sechrona et transit montem Baala pervenitque in Iebnehel et maris Magni contra occidentem fine concluditur
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Hi sunt termini filiorum Juda per circuitum in cognationibus suis.
@@ -230,7 +420,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: hi sunt termini filiorum Iuda per circuitum in cognationibus suis.
   - `VulgConte (2009)`: Hi sunt termini filiorum Iuda per circuitum in cognationibus suis.
   - `VulgSistina (1590)`: hi sunt termini filiorum Iuda per circuitum in cognationibus suis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: hii sunt termini filiorum Iuda per circuitum in cognationibus suis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Caleb vero filio Jephone dedit partem in medio filiorum Juda, sicut præceperat ei Dominus: Cariath Arbe patris Enac, ipsa est Hebron.
@@ -239,7 +430,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Caleb vero filio Iephone dedit partem in medio filiorum Iuda, sicut præceperat ei Dominus: Cariath Arbe patris Enac, ipsa est Hebron.
   - `VulgConte (2009)`: Caleb vero filio Iephone dedit partem in medio filiorum Iuda, sicut præceperat ei Dominus: Cariath Arbe patris Enac, ipsa est Hebron.
   - `VulgSistina (1590)`: Caleb vero filio Iephone dedit partem in medio filiorum Iuda, sicut praeceperat ei Dominus: Cariath Arbe patris Enac, ipsa est Hebron.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Chaleb vero filio Iepphonne dedit partem in medio filiorum Iuda sicut praeceperat ei Dominus Cariatharbe patris Enach ipsa est Hebron
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Delevitque ex ea Caleb tres filios Enac, Sesai et Ahiman et Tholmai de stirpe Enac.
@@ -248,7 +440,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Delevitque ex ea Caleb tres filios Enac, Sesai et Ahiman et Tholmai de stirpe Enac.
   - `VulgConte (2009)`: Delevitque ex ea Caleb tres filios Enac, Sesai et Ahiman et Tholmai de stirpe Enac.
   - `VulgSistina (1590)`: Delevitque ex ea Caleb tres filios Enac, Sesai et Ahiman et Tholmai de stirpe Enac.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: delevitque ex ea Chaleb tres filios Enach Sesai et Ahiman et Tholmai de stirpe Enach
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Atque inde conscendens venit ad habitatores Dabir, quæ prius vocabatur Cariath Sepher, id est, civitas litterarum.
@@ -257,7 +450,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Atque inde conscendens venit ad habitatores Dabir, quæ prius vocabatur Cariath Sepher, id est, civitas litterarum.
   - `VulgConte (2009)`: Atque inde conscendens venit ad habitatores Dabir, quæ prius vocabatur Cariath Sepher, id est, civitas litterarum.
   - `VulgSistina (1590)`: Atque inde conscendens venit ad habitatores Dabir, quae prius vocabatur Cariath Sepher, id est, civitas litterarum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: atque inde conscendens venit ad habitatores Dabir quae prius vocabatur Cariathsepher id est civitas Litterarum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dixitque Caleb: Qui percusserit Cariath Sepher, et ceperit eam, dabo ei Axam filiam meam uxorem.
@@ -266,7 +460,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dixitque Caleb: Qui percusserit Cariath Sepher, et ceperit eam, dabo ei Axam filiam meam uxorem.
   - `VulgConte (2009)`: Dixitque Caleb: Qui percusserit Cariath Sepher, et ceperit eam, dabo ei Axam filiam meam uxorem.
   - `VulgSistina (1590)`: Dixitque Caleb: Qui percusserit Cariath Sepher, et ceperit eam, dabo ei Axam filiam meam uxorem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dixitque Chaleb qui percusserit Cariathsepher et ceperit eam dabo illi Axam filiam meam uxorem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cepitque eam Othoniel filius Cenez frater Caleb junior: deditque ei Axam filiam suam uxorem.
@@ -275,7 +470,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cepitque eam Othoniel filius Cenez frater Caleb iunior: deditque ei Axam filiam suam uxorem.
   - `VulgConte (2009)`: Cepitque eam Othoniel filius Cenez frater Caleb iunior: deditque ei Axam filiam suam uxorem.
   - `VulgSistina (1590)`: Cepitque eam Othoniel filius Cenez frater Caleb iunior: deditque ei Axam filiam suam uxorem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cepitque eam Othonihel filius Cenez frater Chaleb iunior deditque ei Axam filiam suam uxorem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quæ, cum pergerent simul, suasa est a viro suo ut peteret a patre suo agrum. Suspiravitque ut sedebat in asino: cui Caleb: Quid habes? inquit.
@@ -284,7 +480,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quæ, cum pergerent simul, suasa est a viro suo ut peteret a patre suo agrum, suspiravitque ut sedebat in asino. Cui Caleb: Quid habes, inquit?
   - `VulgConte (2009)`: Quæ, cum pergerent simul, suasa est a viro suo ut peteret a patre suo agrum, suspiravitque ut sedebat in asino. Cui Caleb: Quid habes, inquit?
   - `VulgSistina (1590)`: Quae, cum pergerent simul, suasa est a viro suo ut peteret a patre suo agrum, suspiravitque ut sedebat in asino. Cui Caleb: Quid habes, inquit?
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quae cum pergerent simul suasit viro ut peteret a patre suo agrum suspiravitque ut sedebat in asino cui Chaleb quid habes inquit
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** At illa respondit: Da mihi benedictionem: terram australem et arentem dedisti mihi; junge et irriguam. Dedit itaque ei Caleb irriguum superius et inferius.
@@ -293,7 +490,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: At illa respondit: Da mihi benedictionem: Terram australem et arentem dedisti mihi, iunge et irriguam. Dedit itaque ei Caleb irriguum superius et inferius.
   - `VulgConte (2009)`: At illa respondit: Da mihi benedictionem: Terram australem et arentem dedisti mihi, iunge et irriguam. Dedit itaque ei Caleb irriguum superius et inferius.
   - `VulgSistina (1590)`: At illa respondit: Da mihi benedictionem: Terram australem et arentem dedisti mihi, iunge et irriguam. Dedit itaque ei Caleb irriguum superius et inferius.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: at illa respondit da mihi benedictionem terram australem et arentem dedisti mihi iunge et inriguam dedit itaque ei Chaleb inriguum superius et inferius
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Hæc est possessio tribus filiorum Juda per cognationes suas.
@@ -302,7 +500,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Hæc est possessio tribus filiorum Iuda per cognationes suas.
   - `VulgConte (2009)`: Hæc est possessio tribus filiorum Iuda per cognationes suas.
   - `VulgSistina (1590)`: Haec est possessio tribus filiorum Iuda per cognationes suas.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: haec est possessio tribus filiorum Iuda per cognationes suas
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Erantque civitates ab extremis partibus filiorum Juda juxta terminos Edom a meridie: Cabseel et Eder et Jagur,
@@ -311,7 +510,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Erantque civitates ab extremis partibus filiorum Iuda iuxta terminos Edom a Meridie: Cabseel et Eder et Iagur,
   - `VulgConte (2009)`: Erantque civitates ab extremis partibus filiorum Iuda iuxta terminos Edom a Meridie: Cabseel et Eder et Iagur,
   - `VulgSistina (1590)`: Erantque civitates ab extremis partibus filiorum Iuda iuxta terminos Edom a Meridie: Cabseel et Eder et Iagur,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: erantque civitates ab extremis partibus filiorum Iuda iuxta terminos Edom a meridie Cabsehel et Eder et Iagur
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Cyna et Dimona et Adada,
@@ -320,7 +520,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Cyna et Dimona et Adada,
   - `VulgConte (2009)`: et Cyna et Dimona et Adada,
   - `VulgSistina (1590)`: et Cyna et Dimona et Adada,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et Cina et Dimona Adeda
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Cades et Asor et Jethnam,
@@ -329,7 +530,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Cades, et Asor, et Iethnam,
   - `VulgConte (2009)`: et Cades, et Asor, et Iethnam,
   - `VulgSistina (1590)`: et Cades, et Asor, et Iethnam,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et Cedes et Asor Iethnan
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 24 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ziph et Telem et Baloth,
@@ -338,7 +540,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ziph et Telem et Baloth,
   - `VulgConte (2009)`: Ziph et Telem et Baloth,
   - `VulgSistina (1590)`: Ziph et Telem et Baloth,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Zif et Thelem Baloth
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 25 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Asor nova et Carioth, Hesron, hæc est Asor;
@@ -347,7 +550,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Asor nova et Carioth, Hesron, hæc est Asor.
   - `VulgConte (2009)`: Asor nova et Carioth Hesron, hæc est Asor,
   - `VulgSistina (1590)`: Asor nova et Carioth, Hesron, haec est Asor.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et Asor nova et Cariothesrom haec est Asor
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 26 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Amam, Sama, et Molada,
@@ -356,7 +560,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Amam, Sama, et Molada,
   - `VulgConte (2009)`: Amam, Sama, et Molada,
   - `VulgSistina (1590)`: Amam, Sama, et Molada,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Aman Same et Molada
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 27 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Asergadda et Hassemon et Bethphelet,
@@ -365,7 +570,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Asergadda et Hassemon et Bethphelet,
   - `VulgConte (2009)`: et Asergadda et Hassemon et Bethphelet,
   - `VulgSistina (1590)`: et Asergadda et Hassemon et Bethphelet,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et Asergadda et Asemon Bethfeleth
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 28 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Hasersual et Bersabee et Baziothia,
@@ -374,7 +580,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Hasersual et Bersabee et Baziothia,
   - `VulgConte (2009)`: et Hasersual et Bersabee et Baziothia,
   - `VulgSistina (1590)`: et Hasersual et Bersabee et Baziothia,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et Asersual et Bersabee et Baziothia
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 29 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Baala et Jim et Esem,
@@ -383,7 +590,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Baala et Iim et Esem,
   - `VulgConte (2009)`: et Baala et Iim et Esem,
   - `VulgSistina (1590)`: et Baala et Im et Esem,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Bala et Hiim Esem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 30 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Eltholad et Cesil et Harma,
@@ -392,7 +600,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Eltholad et Cesil et Harma,
   - `VulgConte (2009)`: et Eltholad et Cesil et Harma,
   - `VulgSistina (1590)`: et Eltholad et Cesil et Harma,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et Heltholad Exiil et Harma
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 31 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Siceleg et Medemena et Sensenna,
@@ -401,7 +610,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Siceleg et Medemena et Sensenna,
   - `VulgConte (2009)`: et Siceleg et Medemena et Sensenna,
   - `VulgSistina (1590)`: et Siceleg et Medemena et Sensenna,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Siceleg et Medemena et Sensenna
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 32 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Lebaoth et Selim et Aën et Remon. Omnes civitates viginti novem, et villæ earum.
@@ -410,7 +620,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Lebaoth et Selim et Aen et Remon. omnes civitates vigintinovem, et villæ earum.
   - `VulgConte (2009)`: Lebaoth et Selim et Aen et Remon. Omnes civitates vigintinovem, et villæ earum.
   - `VulgSistina (1590)`: Lebaoth et Selim et Aen et Remon. omnes civitates vigintinovem, et villae earum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Lebaoth et Selim et Aenremmon omnes civitates viginti novem et villae earum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 33 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** In campestribus vero: Estaol et Sarea et Asena,
@@ -419,7 +630,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: In campestribus vero: Estaol et Sarea et Asena,
   - `VulgConte (2009)`: In campestribus vero: Estaol et Sarea et Asena,
   - `VulgSistina (1590)`: In campestribus vero: Estaol et Sarea et Asena,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: in campestribus vero Esthaul et Saraa et Asena
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 34 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Zanoë et Ængannim et Taphua et Enaim,
@@ -428,7 +640,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Zanoe et Ængannim et Taphua et Enaim,
   - `VulgConte (2009)`: et Zanoe et Ængannim et Taphua et Enaim,
   - `VulgSistina (1590)`: et Zanoe et Aengannim et Taphua et Enaim,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et Azanoe et Aengannim Thaffua et Aenaim
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 35 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Jerimoth et Adullam, Socho et Azeca,
@@ -437,7 +650,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Ierimoth et Adullam, Socho et Azeca,
   - `VulgConte (2009)`: et Ierimoth et Adullam, Socho et Azeca,
   - `VulgSistina (1590)`: et Ierimoth et Adullam, Socho et Azeca,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et Hierimoth Adulam Soccho et Azeca
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 36 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Saraim et Adithaim et Gedera et Gederothaim: urbes quatuordecim, et villæ earum.
@@ -446,7 +660,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Saraim et Adithaim et Gedera et Gederothaim: urbes quattuordecim, et villæ earum.
   - `VulgConte (2009)`: et Saraim et Adithaim et Gedera et Gederothaim: urbes quattuordecim, et villæ earum.
   - `VulgSistina (1590)`: et Saraim et Adithaim et Gedera et Gederothaim: urbes quattuordecim, et villae earum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et Saraim Adithaim et Gedera et Giderothaim urbes quattuordecim et villae earum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 37 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Sanan et Hadassa et Magdalgad,
@@ -455,7 +670,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Sanan et Hadassa et Magdalgad,
   - `VulgConte (2009)`: Sanan et Hadassa et Magdalgad,
   - `VulgSistina (1590)`: Sanan et Hadassa et Magdalgad,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Sanan et Adesa et Magdalgad
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 38 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Delean et Masepha et Jecthel,
@@ -464,7 +680,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Delean et Masepha et Iecthel,
   - `VulgConte (2009)`: Delean et Masepha et Iecthel,
   - `VulgSistina (1590)`: Delean et Masepha et Iecthel,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Delean et Mesfa et Iecthel
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 39 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Lachis et Bascath et Eglon,
@@ -473,7 +690,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Lachis et Bascath et Eglon,
   - `VulgConte (2009)`: Lachis et Bascath et Eglon,
   - `VulgSistina (1590)`: Lachis et Bascath et Eglon,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Lachis et Bascath et Aglon
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 40 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Chebbon et Leheman et Cethlis,
@@ -482,7 +700,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Chebbon et Leheman et Cethlis
   - `VulgConte (2009)`: Chebbon et Leheman et Cethlis,
   - `VulgSistina (1590)`: Chebbon et Leheman et Cethlis
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Thebbon et Lehemas et Chethlis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 41 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Gideroth et Bethdagon et Naama et Maceda: civitates sedecim, et villæ earum.
@@ -491,7 +710,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Gideroth et Bethdagon et Naama et Maceda: civitates sedecim, et villæ earum.
   - `VulgConte (2009)`: et Gideroth et Bethdagon et Naama et Maceda: civitates sedecim, et villæ earum.
   - `VulgSistina (1590)`: et Gideroth et Bethdagon et Naama et Maceda: civitates sedecim, et villae earum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et Gideroth Bethdagon et Neema et Maceda civitates sedecim et villae earum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 42 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Labana et Ether et Asan,
@@ -500,7 +720,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Labana et Ether et Asan,
   - `VulgConte (2009)`: Labana et Ether et Asan,
   - `VulgSistina (1590)`: Labana et Ether et Asan,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Labana et Aether et Asan
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 43 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Jephtha et Esna et Nesib,
@@ -509,7 +730,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Iephtha et Esna et Nesib,
   - `VulgConte (2009)`: Iephtha et Esna et Nesib,
   - `VulgSistina (1590)`: Iephtha et Esna et Nesib,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Ieptha et Esna et Nesib
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 44 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Ceila et Achzib et Maresa: civitates novem, et villæ earum.
@@ -518,7 +740,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Ceila et Achzib et Maresa: civitates novem, et villæ earum.
   - `VulgConte (2009)`: et Ceila et Achzib et Maresa: civitates novem, et villæ earum.
   - `VulgSistina (1590)`: et Ceila et Achzib et Maresa: civitates novem, et villae earum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Ceila et Achzib et Maresa civitates novem et villae earum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 45 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Accaron cum vicis et villulis suis.
@@ -527,7 +750,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Accaron cum vicis et villulis suis.
   - `VulgConte (2009)`: Accaron cum vicis et villulis suis.
   - `VulgSistina (1590)`: Accaron cum vicis et villulis suis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Accaron cum vicis et villulis suis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 46 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ab Accaron usque ad mare: omnia quæ vergunt ad Azotum et viculos ejus.
@@ -536,7 +760,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ab Accaron usque ad mare: omnia quæ vergunt ad Azotum et viculos eius.
   - `VulgConte (2009)`: Ab Accaron usque ad mare: omnia quæ vergunt ad Azotum et viculos eius.
   - `VulgSistina (1590)`: Ab Accaron usque ad mare: omnia quae vergunt ad Azotum et viculos eius.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ab Accaron usque ad mare omnia quae vergunt ad Azotum et viculos eius
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 47 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Azotus cum vicis et villulis suis. Gaza cum vicis et villulis suis, usque ad torrentem Ægypti, et mare magnum terminus ejus.
@@ -545,7 +770,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Azotus cum vicis et villulis suis. Gaza cum vicis et villulis suis, usque ad torrentem Ægypti, et mare magnum terminus eius.
   - `VulgConte (2009)`: Azotus cum vicis et villulis suis. Gaza cum vicis et villulis suis, usque ad torrentem Ægypti, et mare magnum terminus eius.
   - `VulgSistina (1590)`: Azotus cum vicis et villulis suis. Gaza cum vicis et villulis suis, usque ad torrentem Aegypti, et mare magnum terminus eius.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Azotus cum vicis et villulis suis Gaza cum viculis et villulis suis usque ad torrentem Aegypti mare Magnum terminus eius
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 48 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et in monte: Samir et Jether et Socoth
@@ -554,7 +780,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et in monte: Samir et Iether et Socoth
   - `VulgConte (2009)`: Et in monte: Samir et Iether et Socoth,
   - `VulgSistina (1590)`: Et in monte: Samir et Iether et Socoth
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et in monte Samir et Iether et Soccho
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 49 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Danna et Cariathsenna, hæc est Dabir:
@@ -563,7 +790,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Danna et Cariathsenna, hæc est Dabir:
   - `VulgConte (2009)`: et Danna et Cariathsenna, hæc est Dabir:
   - `VulgSistina (1590)`: et Danna et Cariathsenna, haec est Dabir:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et Edenna Cariathsenna haec est Dabir
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 50 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Anab et Istemo et Anim,
@@ -572,7 +800,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Anab et Istemo et Anim,
   - `VulgConte (2009)`: Anab et Istemo et Anim,
   - `VulgSistina (1590)`: Anab et Istemo et Anim,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Anab et Isthemo et Anim
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 51 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Gosen et Olon et Gilo: civitates undecim et villæ earum.
@@ -581,7 +810,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Gosen et Olon et Gilo: civitates undecim et villæ earum.
   - `VulgConte (2009)`: Gosen et Olon et Gilo: civitates undecim et villæ earum.
   - `VulgSistina (1590)`: Gosen et Olon et Gilo: civitates undecim et villae earum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Gosen et Olon et Gilo civitates undecim et villae earum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 52 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Arab et Ruma et Esaan,
@@ -590,7 +820,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Arab et Ruma et Esaan,
   - `VulgConte (2009)`: Arab et Ruma et Esaan,
   - `VulgSistina (1590)`: Arab et Ruma et Esaan,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Arab et Roma et Esaan
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 53 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Janum et Beththaphua et Apheca,
@@ -599,7 +830,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Ianum et Beththaphua et Apheca,
   - `VulgConte (2009)`: et Ianum et Beththaphua et Apheca,
   - `VulgSistina (1590)`: et Ianum et Beththaphua et Apheca,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Ianum et Bethafua et Afeca
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 54 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Athmatha, et Cariath Arbe, hæc est Hebron, et Sior: civitates novem, et villæ earum.
@@ -608,7 +840,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Athmatha et Cariath Arbe, hæc est Hebron, et Sior: civitates novem, et villæ earum.
   - `VulgConte (2009)`: Athmatha et Cariath Arbe, hæc est Hebron, et Sior: civitates novem, et villæ earum.
   - `VulgSistina (1590)`: Athmatha et Cariath Arbe, haec est Hebron, et Sior: civitates novem, et villae earum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Ammatha et Cariatharbe haec est Hebron et Sior civitates novem et villae earum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 55 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Maon et Carmel et Ziph et Jota,
@@ -617,7 +850,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Maon et Carmel et Ziph et Iota,
   - `VulgConte (2009)`: Maon et Carmel et Ziph et Iota,
   - `VulgSistina (1590)`: Maon et Carmel et Ziph et Iota,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Maon et Chermel et Zif et Iotae
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 56 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Jezraël et Jucadam et Zanoë,
@@ -626,7 +860,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Iezrael et Iucadam et Zanoe,
   - `VulgConte (2009)`: Iezrael et Iucadam et Zanoe,
   - `VulgSistina (1590)`: Iezrael et Iucadam et Zanoe,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Iezrehel et Iucadam et Zanoe
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 57 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Accain, Gabaa et Thamna: civitates decem et villæ earum.
@@ -635,7 +870,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Accain Gabaa et Thamna: civitates decem, et villæ earum.
   - `VulgConte (2009)`: Accain, Gabaa et Thamna: civitates decem, et villæ earum.
   - `VulgSistina (1590)`: Accain Gabaa et Thamna: civitates decem, et villae earum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Accaim Gebaa et Thamna civitates decem et villae earum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 58 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Halhul, et Besur, et Gedor,
@@ -644,7 +880,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Halhul, et Besur, et Gedor,
   - `VulgConte (2009)`: Halhul, et Besur, et Gedor,
   - `VulgSistina (1590)`: Halhul, et Besur, et Gedor,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Alul et Bethsur et Gedor
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 59 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Mareth, et Bethanoth, et Eltecon: civitates sex et villæ earum.
@@ -653,7 +890,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Mareth, et Bethanoth, et Eltecon: civitates sex et villæ earum.
   - `VulgConte (2009)`: Mareth, et Bethanoth, et Eltecon: civitates sex et villæ earum.
   - `VulgSistina (1590)`: Mareth, et Bethanoth, et Eltecon: civitates sex et villae earum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Mareth et Bethanoth et Elthecen civitates sex et villae earum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 60 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cariathbaal, hæc est Cariathiarim urbs silvarum, et Arebba: civitates duæ, et villæ earum.
@@ -662,7 +900,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cariathbaal, hæc est Cariathiarim urbs silvarum, et Arebba: civitates duæ, et villæ earum.
   - `VulgConte (2009)`: Cariathbaal, hæc est Cariathiarim urbs silvarum, et Arebba: civitates duæ, et villæ earum.
   - `VulgSistina (1590)`: Cariathbaal, haec est Cariathiarim urbs silvarum, et Arebba: civitates duae, et villae earum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Cariathbaal haec est Cariathiarim urbs Silvarum et Arebba civitates duae et villae earum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 61 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** In deserto Betharaba, Meddin, et Sachacha,
@@ -671,7 +910,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: In deserto Betharaba, Meddin, et Sachacha
   - `VulgConte (2009)`: In deserto Betharaba, Meddin, et Sachacha,
   - `VulgSistina (1590)`: In deserto Betharaba, Meddin, et Sachacha
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: in deserto Betharaba Meddin et Schacha
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 62 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Nebsan, et civitas salis, et Engaddi: civitates sex, et villæ earum.
@@ -680,7 +920,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Nebsan, et civitas salis, et Engaddi: civitates sex, et villæ earum.
   - `VulgConte (2009)`: et Nebsan, et civitas salis, et Engaddi: civitates sex, et villæ earum.
   - `VulgSistina (1590)`: et Nebsan, et civitas salis, et Engaddi: civitates sex, et villae earum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Anepsan et civitas Salis et Engaddi civitates sex et villae earum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 63 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Jebusæum autem habitatorem Jerusalem non potuerunt filii Juda delere: habitavitque Jebusæus cum filiis Juda in Jerusalem usque in præsentem diem.
@@ -689,4 +930,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Iebusæum autem habitatorem Ierusalem non potuerunt filii Iuda delere: habitavitque Iebusæus cum filiis Iuda in Ierusalem usque in præsentem diem.
   - `VulgConte (2009)`: Iebusæum autem habitatorem Ierusalem non potuerunt filii Iuda delere: habitavitque Iebusæus cum filiis Iuda in Ierusalem usque in præsentem diem.
   - `VulgSistina (1590)`: Iebusaeum autem habitatorem Ierusalem non potuerunt filii Iuda delere: habitavitque Iebusaeus cum filiis Iuda in Ierusalem usque in praesentem diem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Iebuseum autem habitatorem Hierusalem non potuerunt filii Iuda delere habitavitque Iebuseus cum filiis Iuda in Hierusalem usque in praesentem diem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

@@ -1,8 +1,8 @@
 # Jeremiah 18 — Saints Latin Critical Text
 
-**Division:** `04_Providence` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:17:54Z`
+**Division:** `04_Providence` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:26:01Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -62,7 +58,49 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
-*No substantive or orthographic variants detected across admitted witnesses in this chapter.*
+### Jeremiah 18:1
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jeremiam / Hieremiam` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Jeremiah 18:6
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **facere** Stuttgart-BSV
+- **Apparatus:** `facere,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël? / Israhel`, `Israël. / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Jeremiah 18:7
+- **Apparatus:** `adversus` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **adversum** Stuttgart-BSV
+
+### Jeremiah 18:8
+- **Apparatus:** `adversus` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **adversum** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `pœnitentiam / paenitentiam`, `pœnitentiam / paenitentiam` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Jeremiah 18:9
+- **Apparatus:** `de` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **ut** Stuttgart-BSV
+
+### Jeremiah 18:10
+- *Disregarded Surface Variant:* kept `(adopted text)` over `pœnitentiam / paenitentiam` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Jeremiah 18:11
+- **Apparatus:** `Juda,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Iudae** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jerusalem, / Hierusalem` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Jeremiah 18:13
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël? / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Jeremiah 18:15
+- *Disregarded Surface Variant:* kept `(adopted text)` over `impingentes / inpingentes` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Jeremiah 18:16
+- **Apparatus:** `præterierit` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **praeterit** Stuttgart-BSV
+
+### Jeremiah 18:18
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jeremiam / Hieremiam`, `attendamus / adtendamus` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Jeremiah 18:19
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Attende, / adtende` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Jeremiah 18:21
+- *Disregarded Surface Variant:* kept `(adopted text)` over `prælio: / proelio` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -75,7 +113,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Verbum, quod factum est ad Ieremiam a Domino, dicens:
   - `VulgConte (2009)`: Verbum, quod factum est ad Ieremiam a Domino, dicens:
   - `VulgSistina (1590)`: Verbum, quod factum est ad Ieremiam a Domino, dicens:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: verbum quod factum est ad Hieremiam a Domino dicens
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Surge, et descende in domum figuli, et ibi audies verba mea.
@@ -84,7 +123,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Surge, et descende in domum figuli, et ibi audies verba mea.
   - `VulgConte (2009)`: Surge, et descende in domum figuli, et ibi audies verba mea.
   - `VulgSistina (1590)`: Surge, et descende in domum figuli, et ibi audies verba mea.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: surge et descende in domum figuli et ibi audies verba mea
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et descendi in domum figuli, et ecce ipse faciebat opus super rotam.
@@ -93,7 +133,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et descendi in domum figuli, et ecce ipse faciebat opus super rotam.
   - `VulgConte (2009)`: Et descendi in domum figuli, et ecce ipse faciebat opus super rotam.
   - `VulgSistina (1590)`: Et descendi in domum figuli, et ecce ipse faciebat opus super rotam.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et descendi in domum figuli et ecce ipse faciebat opus super rotam
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et dissipatum est vas quod ipse faciebat e luto manibus suis: conversusque fecit illud vas alterum, sicut placuerat in oculis ejus ut faceret.
@@ -102,7 +143,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et dissipatum est vas, quod ipse faciebat e luto manibus suis: conversusque fecit illud vas alterum, sicut placuerat in oculis eius ut faceret.
   - `VulgConte (2009)`: Et dissipatum est vas, quod ipse faciebat e luto manibus suis: conversusque fecit illud vas alterum, sicut placuerat in oculis eius ut faceret.
   - `VulgSistina (1590)`: Et dissipatum est vas, quod ipse faciebat e luto manibus suis: conversusque fecit illud vas alterum, sicut placuerat in oculis eius ut faceret.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et dissipatum est vas quod ipse faciebat e luto manibus suis conversusque fecit illud vas alterum sicut placuerat in oculis eius ut faceret
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et factum est verbum Domini ad me, dicens:
@@ -111,7 +153,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et factum est verbum Domini ad me, dicens:
   - `VulgConte (2009)`: Et factum est verbum Domini ad me, dicens:
   - `VulgSistina (1590)`: Et factum est verbum Domini ad me, dicens:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et factum est verbum Domini ad me dicens
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Numquid sicut figulus iste, non potero vobis facere, domus Israël? ait Dominus: ecce sicut lutum in manu figuli, sic vos in manu mea, domus Israël.
@@ -120,7 +163,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Numquid sicut figulus iste, non potero vobis facere, domus Israel, ait Dominus? ecce sicut lutum in manu figuli, sic vos in manu mea, domus Israel.
   - `VulgConte (2009)`: Numquid sicut figulus iste, non potero vobis facere, domus Israel, ait Dominus? Ecce sicut lutum in manu figuli, sic vos in manu mea, domus Israel.
   - `VulgSistina (1590)`: Numquid sicut figulus iste, non potero vobis facere, domus Israel, ait Dominus? ecce sicut lutum in manu figuli, sic vos in manu mea, domus Israel.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: numquid sicut figulus iste non potero facere vobis domus Israhel ait Dominus ecce sicut lutum in manu figuli sic vos in manu mea domus Israhel
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Repente loquar adversum gentem et adversus regnum, ut eradicem, et destruam, et disperdam illud:
@@ -129,7 +173,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Repente loquar adversum gentem et adversus regnum, ut eradicem, et destruam, et disperdam illud.
   - `VulgConte (2009)`: Repente loquar adversum gentem et adversus regnum, ut eradicem, et destruam, et disperdam illud.
   - `VulgSistina (1590)`: Repente loquar adversum gentem et adversus regnum, ut eradicem, et destruam, et disperdam illud.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: repente loquar adversum gentem et adversum regnum ut eradicem et destruam et disperdam illud
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** si pœnitentiam egerit gens illa a malo suo quod locutus sum adversus eam, agam et ego pœnitentiam super malo quod cogitavi ut facerem ei.
@@ -138,7 +183,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Si pœnitentiam egerit gens illa a malo suo, quod locutus sum adversus eam: agam et ego pœnitentiam super malo, quod cogitavi ut facerem ei.
   - `VulgConte (2009)`: Si pœnitentiam egerit gens illa a malo suo, quod locutus sum adversus eam: agam et ego pœnitentiam super malo, quod cogitavi ut facerem ei.
   - `VulgSistina (1590)`: Si poenitentiam egerit gens illa a malo suo, quod locutus sum adversus eam: agam et ego poenitentiam super malo, quod cogitavi ut facerem ei.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: si paenitentiam egerit gens illa a malo suo quod locutus sum adversum eam agam et ego paenitentiam super malo quod cogitavi ut facerem ei
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et subito loquar de gente et de regno, ut ædificem et plantem illud.
@@ -147,7 +193,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et subito loquar de gente et de regno, ut ædificem et plantem illud.
   - `VulgConte (2009)`: Et subito loquar de gente et de regno, ut ædificem et plantem illud.
   - `VulgSistina (1590)`: Et subito loquar de gente et de regno, ut aedificem et plantem illud.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et subito loquar de gente et regno ut aedificem et ut plantem illud
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Si fecerit malum in oculis meis, ut non audiat vocem meam, pœnitentiam agam super bono quod locutus sum ut facerem ei.
@@ -156,7 +203,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Si fecerit malum in oculis meis, ut non audiat vocem meam: pœnitentiam agam super bono, quod locutus sum ut facerem ei.
   - `VulgConte (2009)`: Si fecerit malum in oculis meis, ut non audiat vocem meam: pœnitentiam agam super bono, quod locutus sum ut facerem ei.
   - `VulgSistina (1590)`: Si fecerit malum in oculis meis, ut non audiat vocem meam: poenitentiam agam super bono, quod locutus sum ut facerem ei.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: si fecerit malum in oculis meis ut non audiat vocem meam paenitentiam agam super bono quod locutus sum ut facerem ei
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Nunc ergo dic viro Juda, et habitatoribus Jerusalem, dicens: Hæc dicit Dominus: Ecce ego fingo contra vos malum, et cogito contra vos cogitationem: revertatur unusquisque a via sua mala, et dirigite vias vestras et studia vestra.
@@ -165,7 +213,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Nunc ergo dic viro Iuda, et habitatoribus Ierusalem, dicens: Hæc dicit Dominus: Ecce ego fingo contra vos malum, et cogito contra vos cogitationem: revertatur unusquisque a via sua mala, et dirigite vias vestras et studia vestra.
   - `VulgConte (2009)`: Nunc ergo dic viro Iuda, et habitatoribus Ierusalem, dicens: Hæc dicit Dominus: Ecce ego fingo contra vos malum, et cogito contra vos cogitationem: revertatur unusquisque a via sua mala, et dirigite vias vestras et studia vestra.
   - `VulgSistina (1590)`: Nunc ergo dic viro Iuda, et habitatoribus Ierusalem, dicens: Haec dicit Dominus: Ecce ego fingo contra vos malum, et cogito contra vos cogitationem: revertatur unusquisque a via sua mala, et dirigite vias vestras et studia vestra.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: nunc ergo dic viro Iudae et habitatoribus Hierusalem dicens haec dicit Dominus ecce ego fingo contra vos malum et cogito contra vos cogitationem revertatur unusquisque a via sua mala et dirigite vias vestras et studia vestra
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Qui dixerunt: Desperavimus: post cogitationes enim nostras ibimus, et unusquisque pravitatem cordis sui mali faciemus.
@@ -174,7 +223,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Qui dixerunt: Desperavimus: post cogitationes enim nostras ibimus, et unusquisque pravitatem cordis sui mali faciemus.
   - `VulgConte (2009)`: Qui dixerunt: Desperavimus: post cogitationes enim nostras ibimus, et unusquisque pravitatem cordis sui mali faciemus.
   - `VulgSistina (1590)`: Qui dixerunt: Desperavimus: post cogitationes enim nostras ibimus, et unusquisque pravitatem cordis sui mali faciemus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: qui dixerunt desperavimus post cogitationes enim nostras ibimus et unusquisque pravitatem cordis sui mali faciemus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ideo hæc dicit Dominus: Interrogate gentes: Quis audivit talia horribilia, quæ fecit nimis virgo Israël?
@@ -183,7 +233,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ideo hæc dicit Dominus: Interrogate Gentes: Quis audivit talia horribilia, quæ fecit nimis virgo Israel?
   - `VulgConte (2009)`: Ideo hæc dicit Dominus: Interrogate Gentes: Quis audivit talia horribilia, quæ fecit nimis virgo Israel?
   - `VulgSistina (1590)`: Ideo haec dicit Dominus: Interrogate Gentes: Quis audivit talia horribilia, quae fecit nimis virgo Israel?
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ideo haec dicit Dominus interrogate gentes quis audivit talia horribilia quae fecit nimis virgo Israhel
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Numquid deficiet de petra agri nix Libani? aut evelli possunt aquæ erumpentes frigidæ, et defluentes?
@@ -192,7 +243,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Numquid deficiet de petra agri nix Libani? aut evelli possunt aquæ erumpentes frigidæ, et defluentes?
   - `VulgConte (2009)`: Numquid deficiet de petra agri nix Libani? Aut evelli possunt aquæ erumpentes frigidæ, et defluentes?
   - `VulgSistina (1590)`: Numquid deficiet de petra agri nix Libani? aut evelli possunt aquae erumpentes frigidae, et defluentes?
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: numquid deficiet de petra agri nix Libani aut evelli possunt aquae erumpentes frigidae et defluentes
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quia oblitus est mei populus meus, frustra libantes, et impingentes in viis suis, in semitis sæculi, ut ambularent per eas in itinere non trito,
@@ -201,7 +253,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quia oblitus est mei populus meus, frustra libantes, et impingentes in viis suis, in semitis sæculi, ut ambularent per eas in itinere non trito:
   - `VulgConte (2009)`: Quia oblitus est mei populus meus, frustra libantes, et impingentes in viis suis, in semitis sæculi, ut ambularent per eas in itinere non trito:
   - `VulgSistina (1590)`: Quia oblitus est mei populus meus, frustra libantes, et impingentes in viis suis, in semitis saeculi, ut ambularent per eas in itinere non trito:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quia oblitus est mei populus meus frustra libantes et inpingentes in viis suis in semitis saeculi ut ambularent per eas in itinere non trito
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** ut fieret terra eorum in desolationem, et in sibilum sempiternum: omnis qui præterierit per eam obstupescet, et movebit caput suum.
@@ -210,7 +263,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: ut fieret terra eorum in desolationem, et in sibilum sempiternum: omnis qui præterierit per eam obstupescet, et movebit caput suum.
   - `VulgConte (2009)`: ut fieret terra eorum in desolationem, et in sibilum sempiternum: omnis qui præterierit per eam obstupescet, et movebit caput suum.
   - `VulgSistina (1590)`: ut fieret terra eorum in desolationem, et in sibilum sempiternum: omnis qui praeterierit per eam obstupescet, et movebit caput suum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ut fieret terra eorum in desolationem et in sibilum sempiternum omnis qui praeterit per eam obstupescet et movebit caput suum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Sicut ventus urens dispergam eos coram inimico: dorsum, et non faciem, ostendam eis in die perditionis eorum.
@@ -219,7 +273,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Sicut ventus urens dispergam eos coram inimico: dorsum, et non faciem ostendam eis in die perditionis eorum.
   - `VulgConte (2009)`: Sicut ventus urens dispergam eos coram inimico: dorsum, et non faciem ostendam eis in die perditionis eorum.
   - `VulgSistina (1590)`: Sicut ventus urens dispergam eos coram inimico: dorsum, et non faciem ostendam eis in die perditionis eorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: sicut ventus urens dispergam eos coram inimico dorsum et non faciem ostendam eis in die perditionis eorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et dixerunt: Venite, et cogitemus contra Jeremiam cogitationes: non enim peribit lex a sacerdote, neque consilium a sapiente, nec sermo a propheta: venite, et percutiamus eum lingua, et non attendamus ad universos sermones ejus.
@@ -228,7 +283,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et dixerunt: Venite, et cogitemus contra Ieremiam cogitationes: non enim peribit lex a sacerdote, neque consilium a sapiente, nec sermo a propheta: venite, et percutiamus eum lingua, et non attendamus ad universos sermones eius.
   - `VulgConte (2009)`: Et dixerunt: Venite, et cogitemus contra Ieremiam cogitationes: non enim peribit lex a sacerdote, neque consilium a sapiente, nec sermo a propheta: venite, et percutiamus eum lingua, et non attendamus ad universos sermones eius.
   - `VulgSistina (1590)`: Et dixerunt: Venite, et cogitemus contra Ieremiam cogitationes: non enim peribit lex a sacerdote, neque consilium a sapiente, nec sermo a propheta: venite, et percutiamus eum lingua, et non attendamus ad universos sermones eius.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et dixerunt venite et cogitemus contra Hieremiam cogitationes non enim peribit lex a sacerdote neque consilium a sapiente nec sermo a propheta venite et percutiamus eum lingua et non adtendamus ad universos sermones eius
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Attende, Domine, ad me, et audi vocem adversariorum meorum.
@@ -237,7 +293,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Attende Domine ad me, et audi vocem adversariorum meorum.
   - `VulgConte (2009)`: Attende Domine ad me, et audi vocem adversariorum meorum.
   - `VulgSistina (1590)`: Attende Domine ad me, et audi vocem adversariorum meorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: adtende Domine ad me et audi vocem adversariorum meorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Numquid redditur pro bono malum, quia foderunt foveam animæ meæ? Recordare quod steterim in conspectu tuo ut loquerer pro eis bonum, et averterem indignationem tuam ab eis.
@@ -246,7 +303,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Numquid redditur pro bono malum, quia foderunt foveam animæ meæ? Recordare quod steterim in conspectu tuo, ut loquerer pro eis bonum, et averterem indignationem tuam ab eis.
   - `VulgConte (2009)`: Numquid redditur pro bono malum, quia foderunt foveam animæ meæ? Recordare quod steterim in conspectu tuo, ut loquerer pro eis bonum, et averterem indignationem tuam ab eis.
   - `VulgSistina (1590)`: Numquid redditur pro bono malum, quia foderunt foveam animae meae? Recordare quod steterim in conspectu tuo, ut loquerer pro eis bonum, et averterem indignationem tuam ab eis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: numquid redditur pro bono malum quia foderunt foveam animae meae recordare quod steterim in conspectu tuo ut loquerer pro eis bonum et averterem indignationem tuam ab eis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Propterea da filios eorum in famem, et deduc eos in manus gladii: fiant uxores eorum absque liberis, et viduæ: et viri earum interficiantur morte: juvenes eorum confodiantur gladio in prælio:
@@ -255,7 +313,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Propterea da filios eorum in famem, et deduc eos in manus gladii: fiant uxores eorum absque liberis, et viduæ: et viri earum interficiantur morte: iuvenes eorum confodiantur gladio in prælio.
   - `VulgConte (2009)`: Propterea da filios eorum in famem, et deduc eos in manus gladii: fiant uxores eorum absque liberis, et viduæ: et viri earum interficiantur morte: iuvenes eorum confodiantur gladio in prælio.
   - `VulgSistina (1590)`: Propterea da filios eorum in famem, et deduc eos in manus gladii: fiant uxores eorum absque liberis, et viduae: et viri earum interficiantur morte: iuvenes eorum confodiantur gladio in praelio.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: propterea da filios eorum in famem et deduc eos in manus gladii fiant uxores eorum absque liberis et viduae et viri earum interficiantur morte iuvenes eorum confodiantur gladio in proelio
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** audiatur clamor de domibus eorum: adduces enim super eos latronem repente, quia foderunt foveam ut caperent me, et laqueos absconderunt pedibus meis.
@@ -264,7 +323,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Audiatur clamor de domibus eorum: adduces enim super eos latronem repente: quia foderunt foveam ut caperent me, et laqueos absconderunt pedibus meis.
   - `VulgConte (2009)`: Audiatur clamor de domibus eorum: adduces enim super eos latronem repente: quia foderunt foveam ut caperent me, et laqueos absconderunt pedibus meis.
   - `VulgSistina (1590)`: Audiatur clamor de domibus eorum: adduces enim super eos latronem repente: quia foderunt foveam ut caperent me, et laqueos absconderunt pedibus meis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: audiatur clamor de domibus eorum adduces enim super eos latronem repente quia foderunt foveam ut caperent me et laqueos absconderunt pedibus meis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tu autem, Domine, scis omne consilium eorum adversum me in mortem: ne propitieris iniquitati eorum, et peccatum eorum a facie tua non deleatur: fiant corruentes in conspectu tuo; in tempore furoris tui abutere eis.
@@ -273,4 +333,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tu autem Domine scis omne consilium eorum adversum me in mortem: ne propitieris iniquitati eorum, et peccatum eorum a facie tua non deleatur: fiant corruentes in conspectu tuo, in tempore furoris tui abutere eis.
   - `VulgConte (2009)`: Tu autem Domine scis omne consilium eorum adversum me in mortem: ne propitieris iniquitati eorum, et peccatum eorum a facie tua non deleatur: fiant corruentes in conspectu tuo, in tempore furoris tui abutere eis.
   - `VulgSistina (1590)`: Tu autem Domine scis omne consilium eorum adversum me in mortem: ne propitieris iniquitati eorum, et peccatum eorum a facie tua non deleatur: fiant corruentes in conspectu tuo, in tempore furoris tui abutere eis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tu autem Domine scis omne consilium eorum adversum me in mortem ne propitieris iniquitati eorum et peccatum eorum a facie tua non deleatur fiant corruentes in conspectu tuo in tempore furoris tui abutere eis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

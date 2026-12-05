@@ -7,7 +7,7 @@
   "usfm_code": "AMO",
   "chapter": 7,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-18T03:12:59Z",
+  "updated_at": "2026-11-24T23:16:19Z",
   "versification": "Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62.",
   "versification_anchor": "Sixtine/Brenton",
   "orthographic_base": "Swete-Amicarelli",
@@ -110,6 +110,10 @@
     "LXX-Orthodox (Οʹ): 6:8 kept in its own chapter (stronger match to its own reference verse)",
     "LXX-Orthodox (Οʹ): 6:9 kept in its own chapter (stronger match to its own reference verse)",
     "LXX-Orthodox (Οʹ): 6:10 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 6:12 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 6:13 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 6:14 kept in its own chapter (stronger match to its own reference verse)",
+    "LXX-Orthodox (Οʹ): 6:15 kept in its own chapter (stronger match to its own reference verse)",
     "LXX-Orthodox (Οʹ): 8:1 kept in its own chapter (stronger match to its own reference verse)",
     "LXX-Orthodox (Οʹ): 8:2 kept in its own chapter (stronger match to its own reference verse)",
     "LXX-Orthodox (Οʹ): 8:3 kept in its own chapter (stronger match to its own reference verse)",
@@ -123,7 +127,34 @@
     "LXX-Orthodox (Οʹ): 8:11 kept in its own chapter (stronger match to its own reference verse)",
     "LXX-Orthodox (Οʹ): 8:12 kept in its own chapter (stronger match to its own reference verse)",
     "LXX-Orthodox (Οʹ): 8:13 kept in its own chapter (stronger match to its own reference verse)",
-    "LXX-Orthodox (Οʹ): 8:14 kept in its own chapter (stronger match to its own reference verse)"
+    "LXX-Orthodox (Οʹ): 8:14 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 6:1 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 6:2 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 6:3 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 6:4 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 6:5 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 6:6 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 6:7 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 6:8 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 6:9 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 6:10 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 6:11 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 6:12 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 6:13 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 6:14 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 8:2 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 8:3 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 8:4 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 8:5 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 8:6 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 8:7 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 8:8 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 8:9 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 8:10 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 8:11 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 8:12 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 8:13 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 8:14 kept in its own chapter (stronger match to its own reference verse)"
   ],
   "admitted_witnesses": [
     {
@@ -162,6 +193,13 @@
       "tier": 3,
       "license": "Public Domain",
       "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "Rahlfs (1935)",
+      "title": "Rahlfs Septuaginta 1935 Critical Edition (Owner-Authorized Study Apparatus)",
+      "tier": 5,
+      "license": "Copyrighted / Study-Only (Tier 5 — Owner-Authorized Apparatus)",
+      "role": "apparatus only (recorded, not voting)"
     }
   ],
   "verses": [
@@ -176,14 +214,46 @@
         "1st1K-LXX": "Οὕτως ἔδειξέν μοι Κύριος ὁ θεός, καὶ ἰδοὺ ἐπιγονὴ ἀκρίδων ἐρχομένη ἑωθινή, καὶ ἰδοὺ βροῦχος εἷς Γὼγ ὁ βασιλεύς.",
         "Swete (B/A/א)": "Οὕτως ἔδειξέν μοι Κύριος ὁ θεός, καὶ ἰδοὺ ἐπιγονὴ ἀκρίδων ἐρχομένη ἑωθινή, καὶ ἰδοὺ βροῦχος εἷς Γὼγ ὁ βασιλεύς.",
         "Sixtine/Brenton": "Οὕτως ἔδειξέ μοι Κύριος ὁ Θεός· καὶ ἰδοὺ ἐπιγονὴ ἀκρίδων ἐρχομένη ἑωθινὴ, καὶ ἰδοὺ βροῦχος εἷς, Γὼγ ὁ βασιλεύς.",
-        "LXX-Orthodox (Οʹ)": "ΟΥΤΩΣ ἔδειξέ μοι Κύριος ὁ Θεός, καὶ ἰδοὺ ἐπιγονὴ ἀκρίδων ἐρχομένη ἑωθινή, καὶ ἰδοὺ βροῦχος εἷς Γὼγ ὁ βασιλεύς."
+        "LXX-Orthodox (Οʹ)": "ΟΥΤΩΣ ἔδειξέ μοι Κύριος ὁ Θεός, καὶ ἰδοὺ ἐπιγονὴ ἀκρίδων ἐρχομένη ἑωθινή, καὶ ἰδοὺ βροῦχος εἷς Γὼγ ὁ βασιλεύς.",
+        "Rahlfs (1935)": "οὕτως ἔδειξέν μοι κύριος καὶ ἰδοὺ ἐπιγονὴ ἀκρίδων ἐρχομένη ἑωθινή καὶ ἰδοὺ βροῦχος εἷς Γωγ ὁ βασιλεύς"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "ὁ θεός,",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 4,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ο θεοσ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 1,
@@ -241,17 +311,6 @@
             "Swete (B/A/א)"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "ἔδειξέν / ἔδειξέ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 5 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).",
@@ -270,12 +329,14 @@
         "1st1K-LXX": "καὶ ἔσται ἐὰν συντελέσῃ τοῦ καταφαγεῖν τὸν χόρτον τῆς γῆς, καὶ εἶπα Κύριε Κύριε, ἵλεως γενοῦ· τίς ἀναστήσει τὸν Ἰακώβ; ὅτι ὀλιγοστός ἐστιν·",
         "Swete (B/A/א)": "καὶ ἔσται ἐὰν συντελέσῃ τοῦ καταφαγεῖν τὸν χόρτον τῆς γῆς, καὶ εἶπα Κύριε Κύριε, ἵλεως γενοῦ· τίς ἀναστήσει τὸν Ἰακώβ; ὅτι ὀλιγοστός ἐστιν·",
         "Sixtine/Brenton": "Καὶ ἔσται ἐὰν συντελέσῃ τοῦ καταφαγεῖν τὸν χόρτον τῆς γῆς, καὶ εἶπα, Κύριε Κύριε, ἵλεως γενοῦ· τίς ἀναστήσει τὸν Ἰακώβ; ὅτι ὀλιγοστός ἐστι.",
-        "LXX-Orthodox (Οʹ)": "καὶ ἔσται ἐὰν συντελέσῃ τοῦ καταφαγεῖν τὸν χόρτον τῆς γῆς, καὶ εἶπα· Κύριε Κύριε, ἵλεως γενοῦ· τίς ἀναστήσει τὸν Ἰακώβ; ὅτι ὀλιγοστός ἐστι·"
+        "LXX-Orthodox (Οʹ)": "καὶ ἔσται ἐὰν συντελέσῃ τοῦ καταφαγεῖν τὸν χόρτον τῆς γῆς, καὶ εἶπα· Κύριε Κύριε, ἵλεως γενοῦ· τίς ἀναστήσει τὸν Ἰακώβ; ὅτι ὀλιγοστός ἐστι·",
+        "Rahlfs (1935)": "καὶ ἔσται ἐὰν συντελέσῃ τοῦ καταφαγεῖν τὸν χόρτον τῆς γῆς καὶ εἶπα κύριε κύριε ἵλεως γενοῦ τίς ἀναστήσει τὸν Ιακωβ ὅτι ὀλιγοστός ἐστιν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -311,17 +372,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Euphonic movable-nu (-ν) variation"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "ἐστιν· / ἐστι·"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).",
@@ -340,12 +390,14 @@
         "1st1K-LXX": "μετανόησον, Κύριε, ἐπὶ τούτῳ. Καὶ τοῦτο οὐκ ἔσται, λέγει Κύριος.",
         "Swete (B/A/א)": "μετανόησον, Κύριε, ἐπὶ τούτῳ. Καὶ τοῦτο οὐκ ἔσται, λέγει Κύριος.",
         "Sixtine/Brenton": "Μετανόησον Κύριε ἐπὶ τούτῳ. Καὶ τοῦτο οὐκ ἔσται, λέγει Κύριος.",
-        "LXX-Orthodox (Οʹ)": "μετανόησον, Κύριε, ἐπὶ τούτῳ. καὶ τοῦτο οὐκ ἔσται, λέγει Κύριος."
+        "LXX-Orthodox (Οʹ)": "μετανόησον, Κύριε, ἐπὶ τούτῳ. καὶ τοῦτο οὐκ ἔσται, λέγει Κύριος.",
+        "Rahlfs (1935)": "μετανόησον κύριε ἐπὶ τούτῳ καὶ τοῦτο οὐκ ἔσται λέγει κύριος"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -388,14 +440,46 @@
         "1st1K-LXX": "Οὕτως ἔδειξέν μοι Κύριος, καὶ ἰδοὺ ἐκάλεσεν τὴν δίκην ἐν πυρὶ Κύριος, καὶ κατέφαγε τὴν ἄβυσσον τὴν πολλήν, καὶ κατέφαγεν τὴν μερίδα Κυρίου.",
         "Swete (B/A/א)": "Οὕτως ἔδειξέν μοι Κύριος, καὶ ἰδοὺ ἐκάλεσεν τὴν δίκην ἐν πυρὶ Κύριος, καὶ κατέφαγε τὴν ἄβυσσον τὴν πολλήν, καὶ κατέφαγεν τὴν μερίδα Κυρίου.",
         "Sixtine/Brenton": "Οὕτως ἔδειξέ μοι Κύριος· καὶ ἰδοὺ ἐκάλεσε τὴν δίκην ἐν πυρὶ Κύριος, καὶ κατέφαγε τὴν ἄβυσσον τὴν πολλὴν, καὶ κατέφαγε τὴν μερίδα Κυρίου.",
-        "LXX-Orthodox (Οʹ)": "Οὕτως ἔδειξέ μοι Κύριος, καὶ ἰδοὺ ἐκάλεσε τὴν δίκην ἐν πυρὶ Κύριος, καὶ κατέφαγε τὴν ἄβυσσον τὴν πολλὴν καὶ κατέφαγε τὴν μερίδα Κυρίου."
+        "LXX-Orthodox (Οʹ)": "Οὕτως ἔδειξέ μοι Κύριος, καὶ ἰδοὺ ἐκάλεσε τὴν δίκην ἐν πυρὶ Κύριος, καὶ κατέφαγε τὴν ἄβυσσον τὴν πολλὴν καὶ κατέφαγε τὴν μερίδα Κυρίου.",
+        "Rahlfs (1935)": "οὕτως ἔδειξέν μοι κύριος καὶ ἰδοὺ ἐκάλεσεν τὴν δίκην ἐν πυρὶ κύριος καὶ κατέφαγε τὴν ἄβυσσον τὴν πολλὴν καὶ κατέφαγεν τὴν μερίδα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Κυρίου.",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 22,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "κυριου",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 1,
@@ -451,19 +535,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Euphonic movable-nu (-ν) variation"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "ἔδειξέν / ἔδειξέ",
-            "ἐκάλεσεν / ἐκάλεσε",
-            "κατέφαγεν / κατέφαγε"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 5 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).",
@@ -482,14 +553,46 @@
         "1st1K-LXX": "καὶ εἶπα Κύριε, κόπασον δή· τίς ἀναστήσει τὸν Ἰακώβ; ὅτι ὀλιγοστός ἐστιν·",
         "Swete (B/A/א)": "καὶ εἶπα Κύριε, κόπασον δή· τίς ἀναστήσει τὸν Ἰακώβ; ὅτι ὀλιγοστός ἐστιν·",
         "Sixtine/Brenton": "Καὶ εἶπα, Κύριε κόπασον δὴ, τίς ἀναστήσει τὸν Ἰακώβ; ὅτι ὀλιγοστός ἐστι.",
-        "LXX-Orthodox (Οʹ)": "καὶ εἶπα· Κύριε, κόπασον δή, τίς ἀναστήσει τὸν Ἰακώβ; ὅτι ὀλιγοστός ἐστι·"
+        "LXX-Orthodox (Οʹ)": "καὶ εἶπα· Κύριε, κόπασον δή, τίς ἀναστήσει τὸν Ἰακώβ; ὅτι ὀλιγοστός ἐστι·",
+        "Rahlfs (1935)": "καὶ εἶπα κύριε κύριε κόπασον δή τίς ἀναστήσει τὸν Ιακωβ ὅτι ὀλιγοστός ἐστιν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "κύριε",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 2,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -545,17 +648,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Euphonic movable-nu (-ν) variation"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "ἐστιν· / ἐστι·"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 5 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).",
@@ -574,12 +666,14 @@
         "1st1K-LXX": "μετανόησον, Κύριε, ἐπὶ τούτῳ. Καὶ τοῦτο οὐ μὴ γένηται, λέγει Κύριος.",
         "Swete (B/A/א)": "μετανόησον, Κύριε, ἐπὶ τούτῳ. Καὶ τοῦτο οὐ μὴ γένηται, λέγει Κύριος.",
         "Sixtine/Brenton": "Μετανόησον Κύριε ἐπὶ τούτῳ. Καὶ τοῦτο οὐ μὴ γένηται, λέγει Κύριος.",
-        "LXX-Orthodox (Οʹ)": "μετανόησον, Κύριε, ἐπὶ τούτῳ. καὶ τοῦτο οὐ μὴ γένηται, λέγει Κύριος."
+        "LXX-Orthodox (Οʹ)": "μετανόησον, Κύριε, ἐπὶ τούτῳ. καὶ τοῦτο οὐ μὴ γένηται, λέγει Κύριος.",
+        "Rahlfs (1935)": "μετανόησον κύριε ἐπὶ τούτῳ καὶ τοῦτο οὐ μὴ γένηται λέγει κύριος"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -622,14 +716,46 @@
         "1st1K-LXX": "Οὕτως ἔδειξέν μοι Κύριος, καὶ ἰδοὺ ἑστηκὼς ἐπὶ τείχους ἀδαμαντίνου, καὶ ἐν τῇ χειρὶ αὐτοῦ ἀδάμας.",
         "Swete (B/A/א)": "Οὕτως ἔδειξέν μοι Κύριος, καὶ ἰδοὺ ἑστηκὼς ἐπὶ τείχους ἀδαμαντίνου, καὶ ἐν τῇ χειρὶ αὐτοῦ ἀδάμας.",
         "Sixtine/Brenton": "Οὕτως ἔδειξέ μοι Κύριος· καὶ ἰδοὺ ἑστηκὼς ἐπὶ τείχους ἀδαμαντίνου, καὶ ἐν τῇ χειρὶ αὐτοῦ ἀδάμας.",
-        "LXX-Orthodox (Οʹ)": "Οὕτως ἔδειξέ μοι Κύριος, καὶ ἰδοὺ ἑστηκὼς ἐπὶ τείχους ἀδαμαντίνου, καὶ ἐν τῇ χειρὶ αὐτοῦ ἀδάμας."
+        "LXX-Orthodox (Οʹ)": "Οὕτως ἔδειξέ μοι Κύριος, καὶ ἰδοὺ ἑστηκὼς ἐπὶ τείχους ἀδαμαντίνου, καὶ ἐν τῇ χειρὶ αὐτοῦ ἀδάμας.",
+        "Rahlfs (1935)": "οὕτως ἔδειξέν μοι κύριος καὶ ἰδοὺ ἀνὴρ ἑστηκὼς ἐπὶ τείχους ἀδαμαντίνου καὶ ἐν τῇ χειρὶ αὐτοῦ ἀδάμας"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "ἀνὴρ",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 6,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 1,
@@ -652,17 +778,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Punctuation / spacing difference only"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "ἔδειξέν / ἔδειξέ"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 2 surface variation(s) (Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).",
@@ -681,12 +796,14 @@
         "1st1K-LXX": "καὶ εἶπεν Κύριος πρὸς μέ Τί σὺ ὁρᾷς. Ἀμώς καὶ εἶπα Ἀδάμαντα. καὶ εἶπεν Κύριος πρὸς μέ Ἰδοὺ ἐγὼ ἐντάσσω ἀδάμαντα ἐν μέσῳ λαοῦ μου Ἰσραήλ, οὐκ ἔτι μὴ προσθῶ τοῦ παρελθεῖν αὐτόν·",
         "Swete (B/A/א)": "καὶ εἶπεν Κύριος πρὸς μέ Τί σὺ ὁρᾷς. Ἀμώς καὶ εἶπα Ἀδάμαντα. καὶ εἶπεν Κύριος πρὸς μέ Ἰδοὺ ἐγὼ ἐντάσσω ἀδάμαντα ἐν μέσῳ λαοῦ μου Ἰσραήλ, οὐκ ἔτι μὴ προσθῶ τοῦ παρελθεῖν αὐτόν·",
         "Sixtine/Brenton": "Καὶ εἶπε Κύριος πρὸς μὲ, τί σὺ ὁρᾷς Ἀμώς; καὶ εἶπα, ἀδάμαντα· καὶ εἶπε Κύριος πρὸς μὲ, ἰδοὺ ἐγὼ ἐντάσσω ἀδάμαντα ἐν μέσῳ λαοῦ μου Ἰσραὴλ, οὐκ ἔτι μὴ προσθῶ τοῦ παρελθεῖν αὐτόν.",
-        "LXX-Orthodox (Οʹ)": "καὶ εἶπε Κύριος πρός με· τί σὺ ὁρᾷς, Ἀμώς; καὶ εἶπα· ἀδάμαντα· καὶ εἶπε Κύριος πρός με· ἰδοὺ ἐγὼ ἐντάσσω ἀδάμαντα ἐν μέσῳ λαοῦ μου Ἰσραήλ, οὐκέτι μὴ προσθῶ τοῦ παρελθεῖν αὐτόν·"
+        "LXX-Orthodox (Οʹ)": "καὶ εἶπε Κύριος πρός με· τί σὺ ὁρᾷς, Ἀμώς; καὶ εἶπα· ἀδάμαντα· καὶ εἶπε Κύριος πρός με· ἰδοὺ ἐγὼ ἐντάσσω ἀδάμαντα ἐν μέσῳ λαοῦ μου Ἰσραήλ, οὐκέτι μὴ προσθῶ τοῦ παρελθεῖν αὐτόν·",
+        "Rahlfs (1935)": "καὶ εἶπεν κύριος πρός με τί σὺ ὁρᾷς Αμως καὶ εἶπα ἀδάμαντα καὶ εἶπεν κύριος πρός με ἰδοὺ ἐγὼ ἐντάσσω ἀδάμαντα ἐν μέσῳ λαοῦ μου Ισραηλ οὐκέτι μὴ προσθῶ τοῦ παρελθεῖν αὐτόν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -849,18 +966,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Punctuation / spacing difference only"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "εἶπεν / εἶπε",
-            "εἶπεν / εἶπε"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 14 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only; Word division differs (same letters written as one word or two)).",
@@ -879,14 +984,46 @@
         "1st1K-LXX": "καὶ ἀφανισθήσονται βωμοὶ τοῦ γέλωτος, καὶ αἱ τελεταὶ τοῦ Ἰσραὴλ ἐρημωθήσονται, καὶ ἀναστήσομαι ἐπὶ τὸν οἶκον Ἰεροβοὰμ ἐν όομφαίᾳ.",
         "Swete (B/A/א)": "καὶ ἀφανισθήσονται βωμοὶ τοῦ γέλωτος, καὶ αἱ τελεταὶ τοῦ Ἰσραὴλ ἐρημωθήσονται, καὶ ἀναστήσομαι ἐπὶ τὸν οἶκον Ἰεροβοὰμ ἐν όομφαίᾳ.",
         "Sixtine/Brenton": "Καὶ ἀφανισθήσονται βωμοὶ τοῦ γέλωτος, καὶ αἱ τελεταὶ τοῦ Ἰσραὴλ ἐρημωθήσονται, καὶ ἀναστήσομαι ἐπὶ τὸν οἶκον Ἱεροβοὰμ ἐν ῥομφαίᾳ.",
-        "LXX-Orthodox (Οʹ)": "καὶ ἀφανισθήσονται βωμοὶ τοῦ γέλωτος, καὶ αἱ τελεταί τοῦ Ἰσραὴλ ἐρημωθήσονται, καὶ ἀναστήσομαι ἐπὶ τὸν οἶκον Ἱεροβοὰμ ἐν ρομφαίᾳ."
+        "LXX-Orthodox (Οʹ)": "καὶ ἀφανισθήσονται βωμοὶ τοῦ γέλωτος, καὶ αἱ τελεταί τοῦ Ἰσραὴλ ἐρημωθήσονται, καὶ ἀναστήσομαι ἐπὶ τὸν οἶκον Ἱεροβοὰμ ἐν ρομφαίᾳ.",
+        "Rahlfs (1935)": "καὶ ἀφανισθήσονται βωμοὶ τοῦ γέλωτος καὶ αἱ τελεταὶ τοῦ Ισραηλ ἐξερημωθήσονται καὶ ἀναστήσομαι ἐπὶ τὸν οἶκον Ιεροβοαμ ἐν ῥομφαίᾳ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "ἐρημωθήσονται,",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "ἐξερημωθήσονται",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 10,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ερημωθησονται",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -939,14 +1076,46 @@
         "1st1K-LXX": "Καὶ ἐξαπέστειλεν Ἀμασίας ὁ ἱερεὺς Βαιθὴλ πρὸς Ἰεροβοὰμ βασιλέα Ἰσραὴλ λέγων Συστροφὰς ποιεῖται κατὰ σοῦ Ἀμὼς ἐν μέσῳ οἵκου Ἰσραήλ· οὐ μὴ δύνηται ἡ γῆ ὑπενεγκεῖν πάντας τοὺς λόγους αὐτοῦ.",
         "Swete (B/A/א)": "Καὶ ἐξαπέστειλεν Ἀμασίας ὁ ἱερεὺς Βαιθὴλ πρὸς Ἰεροβοὰμ βασιλέα Ἰσραὴλ λέγων Συστροφὰς ποιεῖται κατὰ σοῦ Ἀμὼς ἐν μέσῳ οἵκου Ἰσραήλ· οὐ μὴ δύνηται ἡ γῆ ὑπενεγκεῖν πάντας τοὺς λόγους αὐτοῦ.",
         "Sixtine/Brenton": "Καὶ ἐξαπέστειλεν Ἀμασίας ὁ ἱερεὺς Βαιθὴλ πρὸς Ἱεροβοὰμ βασιλέα Ἰσραὴλ, λέγων, συστροφὰς ποιεῖται κατὰ σοῦ Ἀμὼς ἐν μέσῳ οἴκου Ἰσραὴλ, οὐ μὴ δύνηται ἡ γῆ ὑπενεγκεῖν πάντας τοὺς λόγους αὐτοῦ.",
-        "LXX-Orthodox (Οʹ)": "Καὶ ἐξαπέστειλεν Ἀμασίας ὁ ἱερεὺς Βαιθὴλ πρὸς Ἱεροβοὰμ βασιλέα Ἰσραὴλ λέγων· συστροφὰς ποιεῖται κατὰ σοῦ Ἀμὼς ἐν μέσῳ οἴκου Ἰσραήλ· οὐ μὴ δύνηται ἡ γῆ ὑπενεγκεῖν πάντας τοὺς λόγους αὐτοῦ,"
+        "LXX-Orthodox (Οʹ)": "Καὶ ἐξαπέστειλεν Ἀμασίας ὁ ἱερεὺς Βαιθὴλ πρὸς Ἱεροβοὰμ βασιλέα Ἰσραὴλ λέγων· συστροφὰς ποιεῖται κατὰ σοῦ Ἀμὼς ἐν μέσῳ οἴκου Ἰσραήλ· οὐ μὴ δύνηται ἡ γῆ ὑπενεγκεῖν πάντας τοὺς λόγους αὐτοῦ,",
+        "Rahlfs (1935)": "καὶ ἐξαπέστειλεν Αμασιας ὁ ἱερεὺς Βαιθηλ πρὸς Ιεροβοαμ βασιλέα Ισραηλ λέγων συστροφὰς ποιεῖται κατὰ σοῦ Αμως ἐν μέσῳ οἴκου Ισραηλ οὐ μὴ δύνηται ἡ γῆ ὑπενεγκεῖν ἅπαντας τοὺς λόγους αὐτοῦ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "πάντας",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "ἅπαντας",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 26,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "παντασ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 7,
@@ -1032,12 +1201,14 @@
         "1st1K-LXX": "διότι τάδε λέγει Ἀμώς Ἐν όομφαίᾳ τελευτήσει Ἰεροβοάμ, ὁ δὲ Ἰσραὴλ αἰχμάλωτος ἀχθήσεται ἀπὸ τῆς γῆς αὐτοῦ.",
         "Swete (B/A/א)": "διότι τάδε λέγει Ἀμώς Ἐν όομφαίᾳ τελευτήσει Ἰεροβοάμ, ὁ δὲ Ἰσραὴλ αἰχμάλωτος ἀχθήσεται ἀπὸ τῆς γῆς αὐτοῦ.",
         "Sixtine/Brenton": "Διότι τάδε λέγει Ἀμὼς, ἐν ῥομφαίᾳ τελευτήσει Ἱεροβοὰμ, ὁ δὲ Ἰσραὴλ αἰχμάλωτος ἀχθήσεται ἀπὸ τῆς γῆς αὐτοῦ.",
-        "LXX-Orthodox (Οʹ)": "διότι τάδε λέγει Ἀμώς· ἐν ρομφαίᾳ τελευτήσει Ἱεροβοάμ, ὁ δὲ Ἰσραὴλ αἰχμάλωτος ἀχθήσεται ἀπὸ τῆς γῆς αὐτοῦ."
+        "LXX-Orthodox (Οʹ)": "διότι τάδε λέγει Ἀμώς· ἐν ρομφαίᾳ τελευτήσει Ἱεροβοάμ, ὁ δὲ Ἰσραὴλ αἰχμάλωτος ἀχθήσεται ἀπὸ τῆς γῆς αὐτοῦ.",
+        "Rahlfs (1935)": "διότι τάδε λέγει Αμως ἐν ῥομφαίᾳ τελευτήσει Ιεροβοαμ ὁ δὲ Ισραηλ αἰχμάλωτος ἀχθήσεται ἀπὸ τῆς γῆς αὐτοῦ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -1114,14 +1285,46 @@
         "1st1K-LXX": "καὶ εἶπεν Ἀμασίας πρὸς Ἀμώς Ὁ ὁρῶν, βάδιζε, ἐκχώρησον σὺ εἰς γῆν Ἰούδα, καὶ ἐκεῖ καταβίου, καὶ ἐκεῖ προφητεύσεις·",
         "Swete (B/A/א)": "καὶ εἶπεν Ἀμασίας πρὸς Ἀμώς Ὁ ὁρῶν, βάδιζε, ἐκχώρησον σὺ εἰς γῆν Ἰούδα, καὶ ἐκεῖ καταβίου, καὶ ἐκεῖ προφητεύσεις·",
         "Sixtine/Brenton": "Καὶ εἶπεν Ἀμασίας πρὸς Ἀμὼς ὁ ὁρῶν βάδιζε, ἐκχῶρησον σὺ εἰς γῆν Ἰούδα, καὶ ἐκεῖ καταβίου, καὶ ἐκεῖ προφητεύσεις,",
-        "LXX-Orthodox (Οʹ)": "καὶ εἶπεν Ἀμασίας πρὸς Ἀμώς· ὁ ὁρῶν, βάδιζε ἐκχώρησον σὺ εἰς γῆν Ἰούδα καὶ ἐκεῖ καταβίου καὶ ἐκεῖ προφητεύσεις,"
+        "LXX-Orthodox (Οʹ)": "καὶ εἶπεν Ἀμασίας πρὸς Ἀμώς· ὁ ὁρῶν, βάδιζε ἐκχώρησον σὺ εἰς γῆν Ἰούδα καὶ ἐκεῖ καταβίου καὶ ἐκεῖ προφητεύσεις,",
+        "Rahlfs (1935)": "καὶ εἶπεν Αμασιας πρὸς Αμως ὁ ὁρῶν βάδιζε ἐκχώρησον εἰς γῆν Ιουδα καὶ ἐκεῖ καταβίου καὶ ἐκεῖ προφητεύσεις"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "σὺ",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 9,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "συ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -1206,14 +1409,46 @@
         "1st1K-LXX": "εἰς δὲ Βαιθὴλ οὐκέτι προσθήσεις τοῦ προφητεῦσαι, ὅτι ἁγίασμα βασιλέως ἐστίν, καὶ οἶκος βασιλείας ἐστίν.",
         "Swete (B/A/א)": "εἰς δὲ Βαιθὴλ οὐκέτι προσθήσεις τοῦ προφητεῦσαι, ὅτι ἁγίασμα βασιλέως ἐστίν, καὶ οἶκος βασιλείας ἐστίν.",
         "Sixtine/Brenton": "εἰς δὲ Βαιθὴλ οὐκ ἔτι προσθήσεις τοῦ προφητεῦσαι, ὅτι ἁγίασμα βασιλέως ἐστὶ, καὶ οἶκος βασιλείας ἐστί.",
-        "LXX-Orthodox (Οʹ)": "εἰς δὲ Βαιθὴλ οὐκέτι προσθήσεις τοῦ προφητεῦσαι, ὅτι ἁγίασμα βασιλέως ἐστὶ καὶ οἶκος βασιλείας ἐστί."
+        "LXX-Orthodox (Οʹ)": "εἰς δὲ Βαιθὴλ οὐκέτι προσθήσεις τοῦ προφητεῦσαι, ὅτι ἁγίασμα βασιλέως ἐστὶ καὶ οἶκος βασιλείας ἐστί.",
+        "Rahlfs (1935)": "εἰς δὲ Βαιθηλ οὐκέτι μὴ προσθῇς τοῦ προφητεῦσαι ὅτι ἁγίασμα βασιλέως ἐστὶν καὶ οἶκος βασιλείας ἐστίν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "προσθήσεις",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)"
+          ],
+          "variants": [
+            {
+              "reading": "μὴ προσθῇς",
+              "witnesses": [
+                "Rahlfs (1935)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 4,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "προσθησεισ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 3,
@@ -1247,18 +1482,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Euphonic movable-nu (-ν) variation"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "ἐστίν, / ἐστὶ",
-            "ἐστίν. / ἐστί."
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Euphonic movable-nu (-ν) variation; Word division differs (same letters written as one word or two)).",
@@ -1277,12 +1500,14 @@
         "1st1K-LXX": "καὶ ἀπεκρίθη Ἀμὼς καὶ εἶπεν πρὸς Ἀμασίαν Οὐκ ἤμην προφήτης ἐγὼ οὐδὲ υἱὸς προφήτου, ἀλλʼ ἢ αἰπόλος ἤμην καὶ κνίζων συκάμινα.",
         "Swete (B/A/א)": "καὶ ἀπεκρίθη Ἀμὼς καὶ εἶπεν πρὸς Ἀμασίαν Οὐκ ἤμην προφήτης ἐγὼ οὐδὲ υἱὸς προφήτου, ἀλλʼ ἢ αἰπόλος ἤμην καὶ κνίζων συκάμινα.",
         "Sixtine/Brenton": "Καὶ ἀπεκρίθη Ἀμὼς καὶ εἶπε πρὸς Ἀμασίαν, οὐκ ἤμην προφήτης ἐγὼ, οὐδὲ υἱὸς προφήτου, ἀλλʼ ἢ αἰπόλος ἤμην, καὶ κνίζων συκάμινα·",
-        "LXX-Orthodox (Οʹ)": "καὶ ἀπεκρίθη Ἀμὼς καὶ εἶπε πρὸς Ἀμασίαν· οὐκ ἤμην προφήτης ἐγὼ οὐδὲ υἱὸς προφήτου, ἀλλ᾿ ἢ αἰπόλος ἤμην καὶ κνίζων συκάμινα·"
+        "LXX-Orthodox (Οʹ)": "καὶ ἀπεκρίθη Ἀμὼς καὶ εἶπε πρὸς Ἀμασίαν· οὐκ ἤμην προφήτης ἐγὼ οὐδὲ υἱὸς προφήτου, ἀλλ᾿ ἢ αἰπόλος ἤμην καὶ κνίζων συκάμινα·",
+        "Rahlfs (1935)": "καὶ ἀπεκρίθη Αμως καὶ εἶπεν πρὸς Αμασιαν οὐκ ἤμην προφήτης ἐγὼ οὐδὲ υἱὸς προφήτου ἀλλ᾿ ἢ αἰπόλος ἤμην καὶ κνίζων συκάμινα"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [],
       "disregarded": [
@@ -1375,17 +1600,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Punctuation / spacing difference only"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "εἶπεν / εἶπε"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 8 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).",
@@ -1404,12 +1618,14 @@
         "1st1K-LXX": "καὶ ἀνέλαβέν με Κύριος ἐκ τῶν προβάτων, καὶ εἶπεν Κύριος πρὸς μέ Βάδιζε, προφήτευσον ἐπὶ τὸν λαόν μου Ἰσραήλ.",
         "Swete (B/A/א)": "καὶ ἀνέλαβέν με Κύριος ἐκ τῶν προβάτων, καὶ εἶπεν Κύριος πρὸς μέ Βάδιζε, προφήτευσον ἐπὶ τὸν λαόν μου Ἰσραήλ.",
         "Sixtine/Brenton": "καὶ ἀνέλαβέ με Κύριος ἐκ τῶν προβάτων, καὶ εἶπε Κύριος πρὸς μὲ, βάδιζε, καὶ προφήτευσον ἐπὶ τὸν λαόν μου Ἰσραήλ.",
-        "LXX-Orthodox (Οʹ)": "καὶ ἀνέλαβέ με Κύριος ἐκ τῶν προβάτων, καὶ εἶπε Κύριος πρός με· βάδιζε προφήτευσον ἐπὶ τὸν λαὸν μου Ἰσραήλ."
+        "LXX-Orthodox (Οʹ)": "καὶ ἀνέλαβέ με Κύριος ἐκ τῶν προβάτων, καὶ εἶπε Κύριος πρός με· βάδιζε προφήτευσον ἐπὶ τὸν λαὸν μου Ἰσραήλ.",
+        "Rahlfs (1935)": "καὶ ἀνέλαβέν με κύριος ἐκ τῶν προβάτων καὶ εἶπεν κύριος πρός με βάδιζε προφήτευσον ἐπὶ τὸν λαόν μου Ισραηλ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -1419,7 +1635,8 @@
             "Swete-Amicarelli",
             "1st1K-LXX",
             "Swete (B/A/א)",
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -1503,18 +1720,6 @@
             "Sixtine/Brenton"
           ],
           "reason": "Accentuation / capitalisation / breathing convention"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "ἀνέλαβέν / ἀνέλαβέ",
-            "εἶπεν / εἶπε"
-          ],
-          "witnesses": [
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "reason": "Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation"
         }
       ],
       "rationale": "[Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over καὶ (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).",
@@ -1542,12 +1747,14 @@
         "1st1K-LXX": "καὶ νῦν ἄκουε λόγον Κυρίου Σὺ λέγεις Μὴ προφήτευε ἐπὶ τὸν Ἰσραήλ, καὶ οὐ μὴ ὀχλαγωγήσεις ἐπὶ τὸν οἶκον Ἰακώβ·",
         "Swete (B/A/א)": "καὶ νῦν ἄκουε λόγον Κυρίου Σὺ λέγεις Μὴ προφήτευε ἐπὶ τὸν Ἰσραήλ, καὶ οὐ μὴ ὀχλαγωγήσεις ἐπὶ τὸν οἶκον Ἰακώβ·",
         "Sixtine/Brenton": "Καὶ νῦν ἄκουε λόγον Κυρίου· σὺ λέγεις, μὴ προφήτευε ἐπὶ τὸν Ἰσραὴλ, καὶ οὐ μὴ ὀχλαγωγήσῃς ἐπὶ τὸν οἶκον Ἰακώβ.",
-        "LXX-Orthodox (Οʹ)": "καὶ νῦν ἄκουε λόγον Κυρίου. σὺ λέγεις· μὴ προφήτευε ἐπὶ τὸν Ἰσραὴλ καὶ οὐ μὴ ὀχλαγωγήσῃς ἐπὶ τὸν οἶκον Ἰακώβ·"
+        "LXX-Orthodox (Οʹ)": "καὶ νῦν ἄκουε λόγον Κυρίου. σὺ λέγεις· μὴ προφήτευε ἐπὶ τὸν Ἰσραὴλ καὶ οὐ μὴ ὀχλαγωγήσῃς ἐπὶ τὸν οἶκον Ἰακώβ·",
+        "Rahlfs (1935)": "καὶ νῦν ἄκουε λόγον κυρίου σὺ λέγεις μὴ προφήτευε ἐπὶ τὸν Ισραηλ καὶ οὐ μὴ ὀχλαγωγήσῃς ἐπὶ τὸν οἶκον Ιακωβ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -1564,7 +1771,8 @@
               "adopt_text": "ὀχλαγωγήσῃς",
               "witnesses": [
                 "Sixtine/Brenton",
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.84
             }
@@ -1701,12 +1909,14 @@
         "1st1K-LXX": "διὰ τοῦτο τάδε λέγει Κύριος Ἡ γυνή σου ἐν τῇ πόλει πορνεύσει, καὶ οἱ υἱοί σου καὶ αἱ θυγατέρες σου ἐν ῥομφαίᾳ πεσοῦνται, καὶ ἡ γῆ σου ἐν σχοινίῳ καταμετρηθήσεται, καὶ σὺ ἐν γῇ ἀκαθάρτῳ τελευτήσεις, ὁ δὲ Ἰσραὴλ αἰχμάλωτος ἀχθήσεται ἀπὸ τῆς γῆς αὐτοῦ. Οὕτως ἔδειξέν μοι κύριος Κύριος,",
         "Swete (B/A/א)": "διὰ τοῦτο τάδε λέγει Κύριος Ἡ γυνή σου ἐν τῇ πόλει πορνεύσει, καὶ οἱ υἱοί σου καὶ αἱ θυγατέρες σου ἐν ῥομφαίᾳ πεσοῦνται, καὶ ἡ γῆ σου ἐν σχοινίῳ καταμετρηθήσεται, καὶ σὺ ἐν γῇ ἀκαθάρτῳ τελευτήσεις, ὁ δὲ Ἰσραὴλ αἰχμάλωτος ἀχθήσεται ἀπὸ τῆς γῆς αὐτοῦ. Οὕτως ἔδειξέν μοι κύριος Κύριος,",
         "Sixtine/Brenton": "Διὰ τοῦτο τάδε λέγει Κύριος, ἡ γυνή σου ἐν τῇ πόλει πορνεύσει, καὶ οἱ υἱοί σου καὶ αἱ θυγατέρες σου ἐν ῥομφαίᾳ πεσοῦνται, καὶ ἡ γῆ σου ἐν σχοινίῳ καταμετρηθήσεται, καὶ σὺ ἐν γῇ ἀκαθάρτῳ τελευτήσεις, ὁ δὲ Ἰσραὴλ αἰχμάλωτος ἀχθήσεται ἀπὸ τῆς γῆς αὐτοῦ· οὕτως ἔδειξέ μοι Κύριος Κύριος.",
-        "LXX-Orthodox (Οʹ)": "διὰ τοῦτο τάδε λέγει Κύριος· ἡ γυνή σου ἐν τῇ πόλει πορνεύσει, καὶ οἱ υἱοί σου καὶ αἱ θυγατέρες σου ἐν ρομφαίᾳ πεσοῦνται, καὶ ἡ γῆ σου ἐν σχοινίῳ καταμετρηθήσεται, καὶ σὺ ἐν γῇ ἀκαθάρτῳ τελευτήσεις, ὁ δὲ Ἰσραὴλ αἰχμάλωτος ἀχθήσεται ἀπὸ γῆς γῆς αὐτοῦ."
+        "LXX-Orthodox (Οʹ)": "διὰ τοῦτο τάδε λέγει Κύριος· ἡ γυνή σου ἐν τῇ πόλει πορνεύσει, καὶ οἱ υἱοί σου καὶ αἱ θυγατέρες σου ἐν ρομφαίᾳ πεσοῦνται, καὶ ἡ γῆ σου ἐν σχοινίῳ καταμετρηθήσεται, καὶ σὺ ἐν γῇ ἀκαθάρτῳ τελευτήσεις, ὁ δὲ Ἰσραὴλ αἰχμάλωτος ἀχθήσεται ἀπὸ γῆς γῆς αὐτοῦ.",
+        "Rahlfs (1935)": "διὰ τοῦτο τάδε λέγει κύριος ἡ γυνή σου ἐν τῇ πόλει πορνεύσει καὶ οἱ υἱοί σου καὶ αἱ θυγατέρες σου ἐν ῥομφαίᾳ πεσοῦνται καὶ ἡ γῆ σου ἐν σχοινίῳ καταμετρηθήσεται καὶ σὺ ἐν γῇ ἀκαθάρτῳ τελευτήσεις ὁ δὲ Ισραηλ αἰχμάλωτος ἀχθήσεται ἀπὸ τῆς γῆς αὐτοῦ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)"
       ],
       "apparatus": [
         {
@@ -1716,7 +1926,8 @@
             "1st1K-LXX",
             "Sixtine/Brenton",
             "Swete (B/A/א)",
-            "Swete-Amicarelli"
+            "Swete-Amicarelli",
+            "Rahlfs (1935)"
           ],
           "variants": [
             {
@@ -1727,7 +1938,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 42,
           "word_count": 1,
           "kind": "word",
@@ -1750,12 +1961,13 @@
             {
               "reading": "om.",
               "witnesses": [
-                "LXX-Orthodox (Οʹ)"
+                "LXX-Orthodox (Οʹ)",
+                "Rahlfs (1935)"
               ],
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 45,
           "word_count": 5,
           "kind": "word",

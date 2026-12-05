@@ -7,11 +7,40 @@
   "usfm_code": "PSA",
   "chapter": 132,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-18T03:15:30Z",
+  "updated_at": "2026-11-24T23:22:21Z",
   "versification": "Masoretic (MT) numbering. Psalms 10–147 carry MT numbers, one higher than the Septuagint/Vulgate psalm numbers used by the Greek and Latin editions.",
   "versification_anchor": "WLC (L)",
   "orthographic_base": "MAM (Aleppo)",
-  "versification_notes": [],
+  "versification_notes": [
+    "MAM (Aleppo): 131:1 kept in its own chapter (stronger match to its own reference verse)",
+    "MAM (Aleppo): 131:2 kept in its own chapter (stronger match to its own reference verse)",
+    "MAM (Aleppo): 131:3 kept in its own chapter (stronger match to its own reference verse)",
+    "MAM (Aleppo): 133:1 kept in its own chapter (stronger match to its own reference verse)",
+    "MAM (Aleppo): 133:2 kept in its own chapter (stronger match to its own reference verse)",
+    "MAM (Aleppo): 133:3 kept in its own chapter (stronger match to its own reference verse)",
+    "BenChayyim (1525): 131:1 kept in its own chapter (stronger match to its own reference verse)",
+    "BenChayyim (1525): 131:2 kept in its own chapter (stronger match to its own reference verse)",
+    "BenChayyim (1525): 131:3 kept in its own chapter (stronger match to its own reference verse)",
+    "BenChayyim (1525): 133:1 kept in its own chapter (stronger match to its own reference verse)",
+    "BenChayyim (1525): 133:2 kept in its own chapter (stronger match to its own reference verse)",
+    "BenChayyim (1525): 133:3 kept in its own chapter (stronger match to its own reference verse)",
+    "Letteris (1852): 131:1 kept in its own chapter (stronger match to its own reference verse)",
+    "Letteris (1852): 131:2 kept in its own chapter (stronger match to its own reference verse)",
+    "Letteris (1852): 131:3 kept in its own chapter (stronger match to its own reference verse)",
+    "Letteris (1852): 133:1 kept in its own chapter (stronger match to its own reference verse)",
+    "Letteris (1852): 133:2 kept in its own chapter (stronger match to its own reference verse)",
+    "Letteris (1852): 133:3 kept in its own chapter (stronger match to its own reference verse)",
+    "11QPsᵃ (11Q5): 131:1 kept in its own chapter (stronger match to its own reference verse)",
+    "11QPsᵃ (11Q5): 133:1 kept in its own chapter (stronger match to its own reference verse)",
+    "11QPsᵃ (11Q5): 133:2 kept in its own chapter (stronger match to its own reference verse)",
+    "11QPsᵃ (11Q5): 133:3 kept in its own chapter (stronger match to its own reference verse)",
+    "BHS (BHSA): 131:1 kept in its own chapter (stronger match to its own reference verse)",
+    "BHS (BHSA): 131:2 kept in its own chapter (stronger match to its own reference verse)",
+    "BHS (BHSA): 131:3 kept in its own chapter (stronger match to its own reference verse)",
+    "BHS (BHSA): 133:1 kept in its own chapter (stronger match to its own reference verse)",
+    "BHS (BHSA): 133:2 kept in its own chapter (stronger match to its own reference verse)",
+    "BHS (BHSA): 133:3 kept in its own chapter (stronger match to its own reference verse)"
+  ],
   "admitted_witnesses": [
     {
       "siglum": "MAM (Aleppo)",
@@ -42,6 +71,20 @@
       "tier": 3,
       "license": "Public Domain / GPL-3.0",
       "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "11QPsᵃ (11Q5)",
+      "title": "Great Psalms Scroll — Qumran Cave 11 (ETCBC DSS TF, Owner-Authorized)",
+      "tier": 5,
+      "license": "CC BY-NC 4.0 (Abegg / ETCBC DSS — Owner-Authorized Apparatus)",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "BHS (BHSA)",
+      "title": "Biblia Hebraica Stuttgartensia — ETCBC BHSA 2021 (Owner-Authorized)",
+      "tier": 5,
+      "license": "CC BY-NC 4.0 (ETCBC / VU Amsterdam — Owner-Authorized Apparatus)",
+      "role": "apparatus only (recorded, not voting)"
     }
   ],
   "verses": [
@@ -55,11 +98,13 @@
         "MAM (Aleppo)": "שִׁ֗יר הַֽמַּ֫עֲל֥וֹת זְכוֹר־יְהֹוָ֥ה לְדָוִ֑ד אֵ֝֗ת כׇּל־עֻנּוֹתֽוֹ׃",
         "WLC (L)": "שִׁ֗יר הַֽמַּ֫עֲל֥וֹת זְכוֹר־יְהוָ֥ה לְדָוִ֑ד אֵ֝ת כָּל־עֻנּוֹתֽוֹ׃",
         "BenChayyim (1525)": "שִׁ֗יר הַֽמַּ֫עֲל֥וֹת זְכוֹר־יְהוָ֥ה לְדָוִ֑ד אֵ֝ת כָּל־עֻנֹּותֽוֹ׃",
-        "Letteris (1852)": "שִׁ֗יר הַמַּֽ֫עֲל֥וֹת זְכֽוֹר־יְהֹוָ֥ה לְדָוִ֑ד אֵ֝֗ת כָּל־עֻנּוֹתֽוֹ׃"
+        "Letteris (1852)": "שִׁ֗יר הַמַּֽ֫עֲל֥וֹת זְכֽוֹר־יְהֹוָ֥ה לְדָוִ֑ד אֵ֝֗ת כָּל־עֻנּוֹתֽוֹ׃",
+        "BHS (BHSA)": "שִׁ֗יר הַֽמַּ֫עֲלֹ֥ות זְכֹור־יְהוָ֥ה לְדָוִ֑ד אֵ֝ת כָּל־עֻנֹּותֹֽו׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
@@ -97,17 +142,6 @@
             "WLC (L)"
           ],
           "reason": "Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "עֻנּוֹתֽוֹ׃ / עֻנֹּותֽוֹ׃"
-          ],
-          "witnesses": [
-            "BenChayyim (1525)"
-          ],
-          "reason": "Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)"
         }
       ],
       "rationale": "Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 3 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).",
@@ -125,11 +159,13 @@
         "MAM (Aleppo)": "אֲשֶׁ֣ר נִ֭שְׁבַּע לַֽיהֹוָ֑ה נָ֝דַ֗ר לַאֲבִ֥יר יַעֲקֹֽב׃",
         "WLC (L)": "אֲשֶׁ֣ר נִ֭שְׁבַּע לַיהוָ֑ה נָ֝דַ֗ר לַאֲבִ֥יר יַעֲקֹֽב׃",
         "BenChayyim (1525)": "אֲשֶׁ֣ר נִ֭שְׁבַּע לַיהוָ֑ה נָ֝דַ֗ר לַאֲבִ֥יר יַעֲקֹֽב׃",
-        "Letteris (1852)": "אֲשֶׁ֣ר נִ֭שְׁבַּע לַֽיהֹוָ֑ה נָ֝דַ֗ר לַֽאֲבִ֥יר יַֽעֲקֹֽב׃"
+        "Letteris (1852)": "אֲשֶׁ֣ר נִ֭שְׁבַּע לַֽיהֹוָ֑ה נָ֝דַ֗ר לַֽאֲבִ֥יר יַֽעֲקֹֽב׃",
+        "BHS (BHSA)": "אֲשֶׁ֣ר נִ֭שְׁבַּע לַיהוָ֑ה נָ֝דַ֗ר לַאֲבִ֥יר יַעֲקֹֽב׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
@@ -162,11 +198,13 @@
         "MAM (Aleppo)": "אִם־אָ֭בֹא בְּאֹ֣הֶל בֵּיתִ֑י אִם־אֶ֝עֱלֶ֗ה עַל־עֶ֥רֶשׂ יְצוּעָֽי׃",
         "WLC (L)": "אִם־אָ֭בֹא בְּאֹ֣הֶל בֵּיתִ֑י אִם־אֶ֝עֱלֶ֗ה עַל־עֶ֥רֶשׂ יְצוּעָֽי׃",
         "BenChayyim (1525)": "אִם־אָ֭בֹא בְּאֹ֣הֶל בֵּיתִ֑י אִם־אֶ֝עֱלֶ֗ה עַל־עֶ֥רֶשׂ יְצוּעָֽי׃",
-        "Letteris (1852)": "אִם־אָ֭בֹא בְּאֹ֣הֶל בֵּיתִ֑י אִם־אֶֽ֝עֱלֶ֗ה עַל־עֶ֥רֶשׂ יְצוּעָֽי׃"
+        "Letteris (1852)": "אִם־אָ֭בֹא בְּאֹ֣הֶל בֵּיתִ֑י אִם־אֶֽ֝עֱלֶ֗ה עַל־עֶ֥רֶשׂ יְצוּעָֽי׃",
+        "BHS (BHSA)": "אִם־אָ֭בֹא בְּאֹ֣הֶל בֵּיתִ֑י אִם־אֶ֝עֱלֶ֗ה עַל־עֶ֥רֶשׂ יְצוּעָֽי׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
@@ -187,11 +225,13 @@
         "MAM (Aleppo)": "אִם־אֶתֵּ֣ן שְׁנַ֣ת לְעֵינָ֑י לְֽעַפְעַפַּ֥י תְּנוּמָֽה׃",
         "WLC (L)": "אִם־אֶתֵּ֣ן שְׁנַ֣ת לְעֵינָ֑י לְֽעַפְעַפַּ֥י תְּנוּמָֽה׃",
         "BenChayyim (1525)": "אִם־אֶתֵּ֣ן שְׁנַ֣ת לְעֵינָ֑י לְֽעַפְעַפַּ֥י תְּנוּמָֽה׃",
-        "Letteris (1852)": "אִם־אֶתֵּ֣ן שְׁנַ֣ת לְעֵינָ֑י לְֽעַפְעַפַּ֥י תְּנוּמָֽה׃"
+        "Letteris (1852)": "אִם־אֶתֵּ֣ן שְׁנַ֣ת לְעֵינָ֑י לְֽעַפְעַפַּ֥י תְּנוּמָֽה׃",
+        "BHS (BHSA)": "אִם־אֶתֵּ֣ן שְׁנַ֣ת לְעֵינָ֑י לְֽעַפְעַפַּ֥י תְּנוּמָֽה׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
@@ -212,11 +252,13 @@
         "MAM (Aleppo)": "עַד־אֶמְצָ֣א מָ֭קוֹם לַיהֹוָ֑ה מִ֝שְׁכָּנ֗וֹת לַאֲבִ֥יר יַעֲקֹֽב׃",
         "WLC (L)": "עַד־אֶמְצָ֣א מָ֭קוֹם לַיהוָ֑ה מִ֝שְׁכָּנ֗וֹת לַאֲבִ֥יר יַעֲקֹֽב׃",
         "BenChayyim (1525)": "עַד־אֶמְצָ֣א מָ֭קוֹם לַיהוָ֑ה מִ֝שְׁכָּנ֗וֹת לַאֲבִ֥יר יַעֲקֹֽב׃",
-        "Letteris (1852)": "עַד־אֶמְצָ֣א מָ֭קוֹם לַֽיהֹוָ֑ה מִ֝שְׁכָּנ֗וֹת לַֽאֲבִ֥יר יַֽעֲקֹֽב׃"
+        "Letteris (1852)": "עַד־אֶמְצָ֣א מָ֭קוֹם לַֽיהֹוָ֑ה מִ֝שְׁכָּנ֗וֹת לַֽאֲבִ֥יר יַֽעֲקֹֽב׃",
+        "BHS (BHSA)": "עַד־אֶמְצָ֣א מָ֭קֹום לַיהוָ֑ה מִ֝שְׁכָּנֹ֗ות לַאֲבִ֥יר יַעֲקֹֽב׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
@@ -249,11 +291,13 @@
         "MAM (Aleppo)": "הִנֵּֽה־שְׁמַעֲנ֥וּהָ בְאֶפְרָ֑תָה מְ֝צָאנ֗וּהָ בִּשְׂדֵי־יָֽעַר׃",
         "WLC (L)": "הִנֵּֽה־שְׁמַֽעֲנ֥וּהָ בְאֶפְרָ֑תָה מְ֝צָאנ֗וּהָ בִּשְׂדֵי־יָֽעַר׃",
         "BenChayyim (1525)": "הִנֵּֽה־שְׁמַֽעֲנ֥וּהָ בְאֶפְרָ֑תָה מְ֝צָאנ֗וּהָ בִּשְׂדֵי־יָֽעַר׃",
-        "Letteris (1852)": "הִ֭נֵּֽה־שְׁמַֽעֲנ֥וּהָ בְאֶפְרָ֑תָה מְ֝צָאנ֗וּהָ בִּשְׂדֵי־יָֽעַר׃"
+        "Letteris (1852)": "הִ֭נֵּֽה־שְׁמַֽעֲנ֥וּהָ בְאֶפְרָ֑תָה מְ֝צָאנ֗וּהָ בִּשְׂדֵי־יָֽעַר׃",
+        "BHS (BHSA)": "הִנֵּֽה־שְׁמַֽעֲנ֥וּהָ בְאֶפְרָ֑תָה מְ֝צָאנ֗וּהָ בִּשְׂדֵי־יָֽעַר׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
@@ -286,11 +330,13 @@
         "MAM (Aleppo)": "נָב֥וֹאָה לְמִשְׁכְּנוֹתָ֑יו נִ֝שְׁתַּחֲוֶ֗ה לַהֲדֹ֥ם רַגְלָֽיו׃",
         "WLC (L)": "נָב֥וֹאָה לְמִשְׁכְּנוֹתָ֑יו נִ֝שְׁתַּחֲוֶ֗ה לַהֲדֹ֥ם רַגְלָֽיו׃",
         "BenChayyim (1525)": "נָב֥וֹאָה לְמִשְׁכְּנוֹתָ֑יו נִ֝שְׁתַּחֲוֶ֗ה לַהֲדֹ֥ם רַגְלָֽיו׃",
-        "Letteris (1852)": "נָב֥וֹאָה לְמִשְׁכְּנוֹתָ֑יו נִ֝שְׁתַּֽחֲוֶ֗ה לַֽהֲדֹ֥ם רַגְלָֽיו׃"
+        "Letteris (1852)": "נָב֥וֹאָה לְמִשְׁכְּנוֹתָ֑יו נִ֝שְׁתַּֽחֲוֶ֗ה לַֽהֲדֹ֥ם רַגְלָֽיו׃",
+        "BHS (BHSA)": "נָבֹ֥ואָה לְמִשְׁכְּנֹותָ֑יו נִ֝שְׁתַּחֲוֶ֗ה לַהֲדֹ֥ם רַגְלָֽיו׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
@@ -311,15 +357,49 @@
         "MAM (Aleppo)": "קוּמָ֣ה יְ֭הֹוָה לִמְנוּחָתֶ֑ךָ אַ֝תָּ֗ה וַאֲר֥וֹן עֻזֶּֽךָ׃",
         "WLC (L)": "קוּמָ֣ה יְ֭הוָה לִמְנוּחָתֶ֑ךָ אַ֝תָּ֗ה וַאֲר֥וֹן עֻזֶּֽךָ׃",
         "BenChayyim (1525)": "קוּמָ֣ה יְ֭הוָה לִמְנוּחָתֶ֑ךָ אַ֝תָּ֗ה וַאֲר֥וֹן עֻזֶּֽךָ׃",
-        "Letteris (1852)": "קוּמָ֣ה יְ֭הֹוָה לִמְנֽוּחָתֶ֑ךָ אַ֝תָּ֗ה וַֽאֲר֥וֹן עֻזֶּֽךָ׃"
+        "Letteris (1852)": "קוּמָ֣ה יְ֭הֹוָה לִמְנֽוּחָתֶ֑ךָ אַ֝תָּ֗ה וַֽאֲר֥וֹן עֻזֶּֽךָ׃",
+        "11QPsᵃ (11Q5)": "למנוחתכה אתה […] […]",
+        "BHS (BHSA)": "קוּמָ֣ה יְ֭הוָה לִמְנוּחָתֶ֑ךָ אַ֝תָּ֗ה וַאֲרֹ֥ון עֻזֶּֽךָ׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "קוּמָ֣ה יְ֭הֹוָה לִמְנוּחָתֶ֑ךָ",
+          "lemma_witnesses": [
+            "MAM (Aleppo)",
+            "WLC (L)",
+            "BHS (BHSA)",
+            "BenChayyim (1525)",
+            "Letteris (1852)"
+          ],
+          "variants": [
+            {
+              "reading": "למנוחתכה",
+              "witnesses": [
+                "11QPsᵃ (11Q5)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 0,
+          "word_count": 3,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "קוּמָה יהוה לִמְנוּחָתֶךָ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 1,
@@ -348,15 +428,78 @@
         "MAM (Aleppo)": "כֹּהֲנֶ֥יךָ יִלְבְּשׁוּ־צֶ֑דֶק וַחֲסִידֶ֥יךָ יְרַנֵּֽנוּ׃",
         "WLC (L)": "כֹּהֲנֶ֥יךָ יִלְבְּשׁוּ־צֶ֑דֶק וַחֲסִידֶ֥יךָ יְרַנֵּֽנוּ׃",
         "BenChayyim (1525)": "כֹּהֲנֶ֥יךָ יִלְבְּשׁוּ־צֶ֑דֶק וַחֲסִידֶ֥יךָ יְרַנֵּֽנוּ׃",
-        "Letteris (1852)": "כֹּֽהֲנֶ֥יךָ יִלְבְּשׁוּ־צֶ֑דֶק וַֽחֲסִידֶ֥יךָ יְרַנֵּֽנוּ׃"
+        "Letteris (1852)": "כֹּֽהֲנֶ֥יךָ יִלְבְּשׁוּ־צֶ֑דֶק וַֽחֲסִידֶ֥יךָ יְרַנֵּֽנוּ׃",
+        "11QPsᵃ (11Q5)": "כוהניכה ילבשו צדק וחסידיכה ירננו׃",
+        "BHS (BHSA)": "כֹּהֲנֶ֥יךָ יִלְבְּשׁוּ־צֶ֑דֶק וַחֲסִידֶ֥יךָ יְרַנֵּֽנוּ׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "כֹּהֲנֶ֥יךָ",
+          "lemma_witnesses": [
+            "MAM (Aleppo)",
+            "WLC (L)",
+            "BHS (BHSA)",
+            "BenChayyim (1525)",
+            "Letteris (1852)"
+          ],
+          "variants": [
+            {
+              "reading": "כוהניכה",
+              "witnesses": [
+                "11QPsᵃ (11Q5)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 0,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "כֹּהֲנֶיךָ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "וַחֲסִידֶ֥יךָ",
+          "lemma_witnesses": [
+            "MAM (Aleppo)",
+            "WLC (L)",
+            "BHS (BHSA)",
+            "BenChayyim (1525)",
+            "Letteris (1852)"
+          ],
+          "variants": [
+            {
+              "reading": "וחסידיכה",
+              "witnesses": [
+                "11QPsᵃ (11Q5)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 3,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "וַחֲסִידֶיךָ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -373,15 +516,78 @@
         "MAM (Aleppo)": "בַּֽ֭עֲבוּר דָּוִ֣ד עַבְדֶּ֑ךָ אַל־תָּ֝שֵׁ֗ב פְּנֵ֣י מְשִׁיחֶֽךָ׃",
         "WLC (L)": "בַּ֭עֲבוּר דָּוִ֣ד עַבְדֶּ֑ךָ אַל־תָּ֝שֵׁ֗ב פְּנֵ֣י מְשִׁיחֶֽךָ׃",
         "BenChayyim (1525)": "בַּ֭עֲבוּר דָּוִ֣ד עַבְדֶּ֑ךָ אַל־תָּ֝שֵׁ֗ב פְּנֵ֣י מְשִׁיחֶֽךָ׃",
-        "Letteris (1852)": "בַּ֭עֲבוּר דָּוִ֣ד עַבְדֶּ֑ךָ אַל־תָּ֝שֵׁ֗ב פְּנֵ֣י מְשִׁיחֶֽךָ׃"
+        "Letteris (1852)": "בַּ֭עֲבוּר דָּוִ֣ד עַבְדֶּ֑ךָ אַל־תָּ֝שֵׁ֗ב פְּנֵ֣י מְשִׁיחֶֽךָ׃",
+        "11QPsᵃ (11Q5)": "בעבור דויד עבדכה אל תשב פני משיחכה׃",
+        "BHS (BHSA)": "בַּ֭עֲבוּר דָּוִ֣ד עַבְדֶּ֑ךָ אַל־תָּ֝שֵׁ֗ב פְּנֵ֣י מְשִׁיחֶֽךָ׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "עַבְדֶּ֑ךָ",
+          "lemma_witnesses": [
+            "MAM (Aleppo)",
+            "WLC (L)",
+            "BHS (BHSA)",
+            "BenChayyim (1525)",
+            "Letteris (1852)"
+          ],
+          "variants": [
+            {
+              "reading": "עבדכה",
+              "witnesses": [
+                "11QPsᵃ (11Q5)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 2,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "עַבְדֶּךָ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "מְשִׁיחֶֽךָ׃",
+          "lemma_witnesses": [
+            "MAM (Aleppo)",
+            "WLC (L)",
+            "BHS (BHSA)",
+            "BenChayyim (1525)",
+            "Letteris (1852)"
+          ],
+          "variants": [
+            {
+              "reading": "משיחכה׃",
+              "witnesses": [
+                "11QPsᵃ (11Q5)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 6,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "מְשִׁיחֶךָ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -410,15 +616,107 @@
         "MAM (Aleppo)": "נִשְׁבַּֽע־יְהֹוָ֨ה ׀ לְדָוִ֡ד אֱמֶת֮ לֹא־יָשׁ֢וּב מִ֫מֶּ֥נָּה מִפְּרִ֥י בִטְנְךָ֑ אָ֝שִׁ֗ית לְכִסֵּא־לָֽךְ׃",
         "WLC (L)": "נִשְׁבַּֽע־יְהוָ֨ה ׀ לְדָוִ֡ד אֱמֶת֮ לֹֽא־יָשׁ֪וּב מִ֫מֶּ֥נָּה מִפְּרִ֥י בִטְנְךָ֑ אָ֝שִׁ֗ית לְכִסֵּא־לָֽךְ׃",
         "BenChayyim (1525)": "נִשְׁבַּֽע־יְהוָ֨ה ׀ לְדָוִ֡ד אֱמֶת֮ לֹֽא־יָשׁ֪וּב מִ֫מֶּ֥נָּה מִפְּרִ֥י בִטְנְךָ֑ אָ֝שִׁ֗ית לְכִסֵּא־לָֽךְ׃",
-        "Letteris (1852)": "נִשְׁבַּֽע־יְהֹוָ֨ה ׀ לְדָוִ֡ד אֱמֶת֘ לֹֽא־יָשׁ֪וּב מִ֫מֶּ֥נָּה מִפְּרִ֥י בִטְנְךָ֑ אָ֝שִׁ֗ית לְכִסֵּא־לָֽךְ׃"
+        "Letteris (1852)": "נִשְׁבַּֽע־יְהֹוָ֨ה ׀ לְדָוִ֡ד אֱמֶת֘ לֹֽא־יָשׁ֪וּב מִ֫מֶּ֥נָּה מִפְּרִ֥י בִטְנְךָ֑ אָ֝שִׁ֗ית לְכִסֵּא־לָֽךְ׃",
+        "11QPsᵃ (11Q5)": "נשבע יהוה לדויד […] […] ישוב ממנה כי מפרי בטנכה אשית על כסא לכה׃",
+        "BHS (BHSA)": "נִשְׁבַּֽע־יְהוָ֨ה׀ לְדָוִ֡ד אֱמֶת֮ לֹֽא־יָשׁ֢וּב מִ֫מֶּ֥נָּה מִפְּרִ֥י בִטְנְךָ֑ אָ֝שִׁ֗ית לְכִסֵּא־לָֽךְ׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "MAM (Aleppo)",
+            "WLC (L)",
+            "BHS (BHSA)",
+            "BenChayyim (1525)",
+            "Letteris (1852)"
+          ],
+          "variants": [
+            {
+              "reading": "כי",
+              "witnesses": [
+                "11QPsᵃ (11Q5)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 8,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "בִטְנְךָ֑",
+          "lemma_witnesses": [
+            "MAM (Aleppo)",
+            "WLC (L)",
+            "BHS (BHSA)",
+            "BenChayyim (1525)",
+            "Letteris (1852)"
+          ],
+          "variants": [
+            {
+              "reading": "בטנכה",
+              "witnesses": [
+                "11QPsᵃ (11Q5)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 9,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "בִטְנְךָ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "לְכִסֵּא־ לָֽךְ׃",
+          "lemma_witnesses": [
+            "MAM (Aleppo)",
+            "WLC (L)",
+            "BHS (BHSA)",
+            "BenChayyim (1525)",
+            "Letteris (1852)"
+          ],
+          "variants": [
+            {
+              "reading": "על כסא לכה׃",
+              "witnesses": [
+                "11QPsᵃ (11Q5)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 11,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "לְכִסֵּא לָךְ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 1,
@@ -469,15 +767,107 @@
         "MAM (Aleppo)": "אִֽם־יִשְׁמְר֬וּ בָנֶ֨יךָ ׀ בְּרִיתִי֮ וְעֵדֹתִ֥י ז֗וֹ אֲלַ֫מְּדֵ֥ם גַּם־בְּנֵיהֶ֥ם עֲדֵי־עַ֑ד יֵ֝שְׁב֗וּ לְכִסֵּא־לָֽךְ׃",
         "WLC (L)": "אִֽם־יִשְׁמְר֬וּ בָנֶ֨יךָ ׀ בְּרִיתִי֮ וְעֵדֹתִ֥י ז֗וֹ אֲלַ֫מְּדֵ֥ם גַּם־בְּנֵיהֶ֥ם עֲדֵי־עַ֑ד יֵ֝שְׁב֗וּ לְכִסֵּא־לָֽךְ׃",
         "BenChayyim (1525)": "אִֽם־יִשְׁמְר֬וּ בָנֶ֨יךָ ׀ בְּרִיתִי֮ וְעֵדֹתִ֥י ז֗וֹ אֲלַ֫מְּדֵ֥ם גַּם־בְּנֵיהֶ֥ם עֲדֵי־עַ֑ד יֵ֝שְׁב֗וּ לְכִסֵּא־לָֽךְ׃",
-        "Letteris (1852)": "אִֽם־יִשְׁמְר֬וּ בָנֶ֨יךָ ׀ בְּרִיתִי֘ וְעֵדֹתִ֥י ז֗וֹ אֲלַ֫מְּדֵ֥ם גַּם־בְּנֵיהֶ֥ם עֲדֵי־עַ֑ד יֵֽ֝שְׁב֗וּ לְכִסֵּא־לָֽךְ׃"
+        "Letteris (1852)": "אִֽם־יִשְׁמְר֬וּ בָנֶ֨יךָ ׀ בְּרִיתִי֘ וְעֵדֹתִ֥י ז֗וֹ אֲלַ֫מְּדֵ֥ם גַּם־בְּנֵיהֶ֥ם עֲדֵי־עַ֑ד יֵֽ֝שְׁב֗וּ לְכִסֵּא־לָֽךְ׃",
+        "11QPsᵃ (11Q5)": "[…] […] בניכה בריתי ועדוותי זה אלמדם גם […] עודי עד יעלו לכסא לכה׃",
+        "BHS (BHSA)": "אִֽם־יִשְׁמְר֬וּ בָנֶ֨יךָ׀ בְּרִיתִי֮ וְעֵדֹתִ֥י זֹ֗ו אֲלַ֫מְּדֵ֥ם גַּם־בְּנֵיהֶ֥ם עֲדֵי־עַ֑ד יֵ֝שְׁב֗וּ לְכִסֵּא־לָֽךְ׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "ז֗וֹ",
+          "lemma_witnesses": [
+            "MAM (Aleppo)",
+            "WLC (L)",
+            "BHS (BHSA)",
+            "BenChayyim (1525)",
+            "Letteris (1852)"
+          ],
+          "variants": [
+            {
+              "reading": "זה",
+              "witnesses": [
+                "11QPsᵃ (11Q5)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 6,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "זוֹ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "יֵ֝שְׁב֗וּ",
+          "lemma_witnesses": [
+            "MAM (Aleppo)",
+            "WLC (L)",
+            "BHS (BHSA)",
+            "BenChayyim (1525)",
+            "Letteris (1852)"
+          ],
+          "variants": [
+            {
+              "reading": "יעלו",
+              "witnesses": [
+                "11QPsᵃ (11Q5)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 12,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "יֵשְׁבוּ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "לָֽךְ׃",
+          "lemma_witnesses": [
+            "MAM (Aleppo)",
+            "WLC (L)",
+            "BHS (BHSA)",
+            "BenChayyim (1525)",
+            "Letteris (1852)"
+          ],
+          "variants": [
+            {
+              "reading": "לכה׃",
+              "witnesses": [
+                "11QPsᵃ (11Q5)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 14,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "לָךְ",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -494,11 +884,15 @@
         "MAM (Aleppo)": "כִּי־בָחַ֣ר יְהֹוָ֣ה בְּצִיּ֑וֹן אִ֝וָּ֗הּ לְמוֹשָׁ֥ב לֽוֹ׃",
         "WLC (L)": "כִּֽי־בָחַ֣ר יְהוָ֣ה בְּצִיּ֑וֹן אִ֝וָּ֗הּ לְמוֹשָׁ֥ב לֽוֹ׃",
         "BenChayyim (1525)": "כִּֽי־בָחַ֣ר יְהוָ֣ה בְּצִיֹּ֑ון אִ֝וָּ֗הּ לְמוֹשָׁ֥ב לֽוֹ׃",
-        "Letteris (1852)": "כִּֽי־בָחַ֣ר יְהֹוָ֣ה בְּצִיּ֑וֹן אִ֝וָּ֗הּ לְמוֹשָׁ֥ב לֽוֹ׃"
+        "Letteris (1852)": "כִּֽי־בָחַ֣ר יְהֹוָ֣ה בְּצִיּ֑וֹן אִ֝וָּ֗הּ לְמוֹשָׁ֥ב לֽוֹ׃",
+        "11QPsᵃ (11Q5)": "כי בחר יהוה בציון […] למושב לו׃",
+        "BHS (BHSA)": "כִּֽי־בָחַ֣ר יְהוָ֣ה בְּצִיֹּ֑ון אִ֝וָּ֗הּ לְמֹושָׁ֥ב לֹֽו׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
@@ -525,17 +919,6 @@
             "WLC (L)"
           ],
           "reason": "Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention"
-        },
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "בְּצִיּ֑וֹן / בְּצִיֹּ֑ון"
-          ],
-          "witnesses": [
-            "BenChayyim (1525)"
-          ],
-          "reason": "Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)"
         }
       ],
       "rationale": "Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 2 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).",
@@ -553,11 +936,15 @@
         "MAM (Aleppo)": "זֹאת־מְנוּחָתִ֥י עֲדֵי־עַ֑ד פֹּה־אֵ֝שֵׁ֗ב כִּ֣י אִוִּתִֽיהָ׃",
         "WLC (L)": "זֹאת־מְנוּחָתִ֥י עֲדֵי־עַ֑ד פֹּֽה־אֵ֝שֵׁ֗ב כִּ֣י אִוִּתִֽיהָ׃",
         "BenChayyim (1525)": "זֹאת־מְנוּחָתִ֥י עֲדֵי־עַ֑ד פֹּֽה־אֵ֝שֵׁ֗ב כִּ֣י אִוִּתִֽיהָ׃",
-        "Letteris (1852)": "זֹֽאת־מְנֽוּחָתִ֥י עֲדֵי־עַ֑ד פֹּ֥ה אֵ֝שֵׁ֗ב כִּ֣י אִוִּתִֽיהָ׃"
+        "Letteris (1852)": "זֹֽאת־מְנֽוּחָתִ֥י עֲדֵי־עַ֑ד פֹּ֥ה אֵ֝שֵׁ֗ב כִּ֣י אִוִּתִֽיהָ׃",
+        "11QPsᵃ (11Q5)": "זואת מנוחתי עדי עד פה אשב כי […]",
+        "BHS (BHSA)": "זֹאת־מְנוּחָתִ֥י עֲדֵי־עַ֑ד פֹּֽה־אֵ֝שֵׁ֗ב כִּ֣י אִוִּתִֽיהָ׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
@@ -590,11 +977,15 @@
         "MAM (Aleppo)": "צֵ֭ידָהּ בָּרֵ֣ךְ אֲבָרֵ֑ךְ אֶ֝בְיוֹנֶ֗יהָ אַשְׂבִּ֥יעַֽ לָֽחֶם׃",
         "WLC (L)": "צֵ֭ידָהּ בָּרֵ֣ךְ אֲבָרֵ֑ךְ אֶ֝בְיוֹנֶ֗יהָ אַשְׂבִּ֥יעַֽ לָֽחֶם׃",
         "BenChayyim (1525)": "צֵ֭ידָהּ בָּרֵ֣ךְ אֲבָרֵ֑ךְ אֶ֝בְיוֹנֶ֗יהָ אַשְׂבִּ֥יעַֽ לָֽחֶם׃",
-        "Letteris (1852)": "צֵ֭ידָהּ בָּרֵ֣ךְ אֲבָרֵ֑ךְ אֶ֝בְיוֹנֶ֗יהָ אַשְׂבִּ֥יעַֽ לָֽחֶם׃"
+        "Letteris (1852)": "צֵ֭ידָהּ בָּרֵ֣ךְ אֲבָרֵ֑ךְ אֶ֝בְיוֹנֶ֗יהָ אַשְׂבִּ֥יעַֽ לָֽחֶם׃",
+        "11QPsᵃ (11Q5)": "[…] ברך אברך אביוניה אשביע לחם׃",
+        "BHS (BHSA)": "צֵ֭ידָהּ בָּרֵ֣ךְ אֲבָרֵ֑ךְ אֶ֝בְיֹונֶ֗יהָ אַשְׂבִּ֥יעַֽ לָֽחֶם׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
@@ -615,15 +1006,49 @@
         "MAM (Aleppo)": "וְֽ֭כֹהֲנֶיהָ אַלְבִּ֣ישׁ יֶ֑שַׁע וַ֝חֲסִידֶ֗יהָ רַנֵּ֥ן יְרַנֵּֽנוּ׃",
         "WLC (L)": "וְֽ֭כֹהֲנֶיהָ אַלְבִּ֣ישׁ יֶ֑שַׁע וַ֝חֲסִידֶ֗יהָ רַנֵּ֥ן יְרַנֵּֽנוּ׃",
         "BenChayyim (1525)": "וְֽ֭כֹהֲנֶיהָ אַלְבִּ֣ישׁ יֶ֑שַׁע וַ֝חֲסִידֶ֗יהָ רַנֵּ֥ן יְרַנֵּֽנוּ׃",
-        "Letteris (1852)": "וְ֭כֹֽהֲנֶיהָ אַלְבִּ֣ישׁ יֶ֑שַׁע וַֽ֜חֲסִידֶ֗יהָ רַנֵּ֥ן יְרַנֵּֽנוּ׃"
+        "Letteris (1852)": "וְ֭כֹֽהֲנֶיהָ אַלְבִּ֣ישׁ יֶ֑שַׁע וַֽ֜חֲסִידֶ֗יהָ רַנֵּ֥ן יְרַנֵּֽנוּ׃",
+        "11QPsᵃ (11Q5)": "וכוהניה […] ישע וחסידיה ירננו׃",
+        "BHS (BHSA)": "וְֽ֭כֹהֲנֶיהָ אַלְבִּ֣ישׁ יֶ֑שַׁע וַ֝חֲסִידֶ֗יהָ רַנֵּ֥ן יְרַנֵּֽנוּ׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "רַנֵּ֥ן",
+          "lemma_witnesses": [
+            "MAM (Aleppo)",
+            "WLC (L)",
+            "BHS (BHSA)",
+            "BenChayyim (1525)",
+            "Letteris (1852)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "11QPsᵃ (11Q5)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 4,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "רַנֵּן",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
       "rationale": "Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
@@ -640,28 +1065,20 @@
         "MAM (Aleppo)": "שָׁ֤ם אַצְמִ֣יחַ קֶ֣רֶן לְדָוִ֑ד עָרַ֥כְתִּי נֵ֝֗ר לִמְשִׁיחִֽי׃",
         "WLC (L)": "שָׁ֤ם אַצְמִ֣יחַ קֶ֣רֶן לְדָוִ֑ד עָרַ֥כְתִּי נֵ֝֗ר לִמְשִׁיחִֽי׃",
         "BenChayyim (1525)": "שָׁ֤ם אַצְמִ֣יחַ קֶ֣רֶן לְדָוִ֑ד עָרַ֥כְתִּי נֵ֝֗ר לִמְשִׁיחִֽי׃",
-        "Letteris (1852)": "שָׁ֤ם ׀ אַצְמִ֣יחַ קֶ֣רֶן לְדָוִ֑ד עָרַ֥כְתִּי נֵ֝֗ר לִמְשִׁיחִֽי׃"
+        "Letteris (1852)": "שָׁ֤ם ׀ אַצְמִ֣יחַ קֶ֣רֶן לְדָוִ֑ד עָרַ֥כְתִּי נֵ֝֗ר לִמְשִׁיחִֽי׃",
+        "11QPsᵃ (11Q5)": "שם אצמיח קרן לדויד […] […] למשיחי׃",
+        "BHS (BHSA)": "שָׁ֤ם אַצְמִ֣יחַ קֶ֣רֶן לְדָוִ֑ד עָרַ֥כְתִּי נֵ֝֗ר לִמְשִׁיחִֽי׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
       "apparatus": [],
-      "disregarded": [
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            " / ׀"
-          ],
-          "witnesses": [
-            "Letteris (1852)"
-          ],
-          "reason": "Apparatus witness, not a variant: Paseq / legarmeh stroke (an accent sign) printed by one edition only"
-        }
-      ],
+      "disregarded": [],
       "rationale": "Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
@@ -677,28 +1094,20 @@
         "MAM (Aleppo)": "א֭וֹיְבָיו אַלְבִּ֣ישׁ בֹּ֑שֶׁת וְ֝עָלָ֗יו יָצִ֥יץ נִזְרֽוֹ׃",
         "WLC (L)": "א֭וֹיְבָיו אַלְבִּ֣ישׁ בֹּ֑שֶׁת וְ֝עָלָ֗יו יָצִ֥יץ נִזְרֽוֹ׃",
         "BenChayyim (1525)": "א֭וֹיְבָיו אַלְבִּ֣ישׁ בֹּ֑שֶׁת וְ֝עָלָ֗יו יָצִ֥יץ נִזְרֽוֹ׃",
-        "Letteris (1852)": "א֖וֹיְבָיו אַלְבִּ֣ישׁ בּ֑שֶׁת וְ֝עָלָ֗יו יָצִ֥יץ נִזְרֽוֹ׃"
+        "Letteris (1852)": "א֖וֹיְבָיו אַלְבִּ֣ישׁ בּ֑שֶׁת וְ֝עָלָ֗יו יָצִ֥יץ נִזְרֽוֹ׃",
+        "11QPsᵃ (11Q5)": "אויביו אלביש בושת ועליו יציץ נזרו׃",
+        "BHS (BHSA)": "אֹ֭ויְבָיו אַלְבִּ֣ישׁ בֹּ֑שֶׁת וְ֝עָלָ֗יו יָצִ֥יץ נִזְרֹֽו׃"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "11QPsᵃ (11Q5)",
+        "BHS (BHSA)",
         "BenChayyim (1525)",
         "Letteris (1852)"
       ],
       "apparatus": [],
-      "disregarded": [
-        {
-          "slot_index": -1,
-          "kept_form": "(adopted text)",
-          "disregarded_forms": [
-            "בֹּ֑שֶׁת / בּ֑שֶׁת"
-          ],
-          "witnesses": [
-            "Letteris (1852)"
-          ],
-          "reason": "Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)"
-        }
-      ],
+      "disregarded": [],
       "rationale": "Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],

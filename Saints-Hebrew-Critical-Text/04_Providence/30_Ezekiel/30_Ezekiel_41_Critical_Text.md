@@ -1,6 +1,6 @@
 # Ezekiel 41 — Saints Hebrew Critical Text
 
-**Division:** `04_Providence` · **Language:** `Hebrew` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:15:53Z`
+**Division:** `04_Providence` · **Language:** `Hebrew` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:23:15Z`
 
 **Versification:** Masoretic (MT) numbering. Psalms 10–147 carry MT numbers, one higher than the Septuagint/Vulgate psalm numbers used by the Greek and Latin editions. Numbering anchor for this chapter: `WLC (L)`. Spelling and punctuation follow `MAM (Aleppo)` where it attests the adopted reading.
 
@@ -16,18 +16,286 @@
 | **MAM (Aleppo)** | Miqra 'al-pi ha-Mesorah (Aleppo Codex Tradition, OSIS XML) | Tier 1 | `0.98` | CC BY-SA 3.0 | Ben Asher Tiberian Masoretic (Aleppo-Weighted) |
 | **WLC (L)** | Westminster Leningrad Codex (Firkovich B 19A, 1008 CE) | Tier 1 | `0.96` | Public Domain | Ben Asher Tiberian Masoretic (Leningradensis) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
 | **BenChayyim (1525)** | Jacob ben Chayyim Masoretic Majority Text (Second Rabbinic Bible Tradition) | Tier 3 | Public Domain | Medieval Masoretic Majority / Rabbinic Bible Textus Receptus |
 | **Letteris (1852)** | Meir Halevi Letteris Masoretic Hebrew Bible (1852 / 1866 Edition) | Tier 3 | Public Domain / GPL-3.0 | Van der Hooght / Ben Chayyim / Erfurt Masoretic Majority |
+| **BHS (BHSA)** | Biblia Hebraica Stuttgartensia — ETCBC BHSA 2021 (Owner-Authorized) | Tier 5 | CC BY-NC 4.0 (ETCBC / VU Amsterdam — Owner-Authorized Apparatus) | Academic BHS Masoretic Reference Text (Apparatus Witness) |
 
 ### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
 | Source | Status | Reason Excluded from Open Critical Text |
 | :--- | :---: | :--- |
 | Leningrad-USFX [DISREGARDED] | `DISREGARDED_CORRUPT` | AI GATEKEEPER CATCH — DISREGARDED (Corrupt Transcription): Word-boundary spaces were stripped during upstream USFX export and '/' morpheme dividers remain glued inside tokens (e.g., בִּ/שְׁנַ֤תשְׁתַּ֙יִם֙). Superseded by clean WLC TSV and MAM OSIS XML. |
+
+### Versification & Alignment Notes
+- MAM (Aleppo): 40:1 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:2 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:3 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:4 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:5 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:6 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:7 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:8 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:9 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:10 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:11 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:12 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:13 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:14 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:15 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:16 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:17 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:18 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:19 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:20 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:21 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:22 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:23 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:24 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:25 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:26 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:27 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:28 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:29 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:30 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:31 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:32 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:33 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:34 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:35 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:36 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:37 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:38 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:39 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:40 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:41 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:42 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:43 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:44 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:45 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:46 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:47 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:48 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 40:49 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:1 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:2 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:3 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:4 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:5 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:6 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:7 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:8 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:9 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:10 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:11 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:12 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:13 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:14 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:15 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:16 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:17 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:18 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:19 kept in its own chapter (stronger match to its own reference verse)
+- MAM (Aleppo): 42:20 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:1 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:2 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:3 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:4 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:5 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:6 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:7 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:8 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:9 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:10 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:11 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:12 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:13 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:14 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:15 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:16 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:17 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:18 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:19 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:20 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:22 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:23 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:25 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:27 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:28 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:30 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:31 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:32 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:35 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:38 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:39 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:40 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:41 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:42 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:43 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:44 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:45 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:46 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:47 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:48 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 40:49 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:1 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:2 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:3 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:4 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:5 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:6 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:7 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:8 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:10 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:11 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:12 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:13 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:14 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:15 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:16 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:17 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:18 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:19 kept in its own chapter (stronger match to its own reference verse)
+- BenChayyim (1525): 42:20 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:1 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:2 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:3 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:4 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:5 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:6 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:7 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:8 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:9 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:10 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:11 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:12 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:13 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:14 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:15 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:16 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:17 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:18 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:19 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:20 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:21 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:22 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:23 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:24 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:25 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:26 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:27 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:28 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:29 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:30 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:31 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:32 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:33 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:34 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:35 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:36 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:37 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:38 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:39 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:40 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:41 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:42 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:43 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:44 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:45 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:46 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:47 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:48 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 40:49 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:1 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:2 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:3 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:4 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:5 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:6 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:7 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:8 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:9 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:10 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:11 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:12 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:13 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:14 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:15 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:16 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:17 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:18 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:19 kept in its own chapter (stronger match to its own reference verse)
+- Letteris (1852): 42:20 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:1 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:2 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:3 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:4 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:5 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:6 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:7 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:8 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:9 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:10 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:11 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:12 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:13 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:14 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:15 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:16 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:17 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:18 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:19 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:20 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:21 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:22 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:23 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:24 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:25 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:26 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:27 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:28 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:29 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:30 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:32 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:33 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:34 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:35 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:36 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:37 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:38 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:39 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:40 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:41 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:42 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:43 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:44 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:45 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:46 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:47 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:48 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 40:49 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:1 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:2 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:3 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:4 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:6 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:7 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:8 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:9 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:10 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:11 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:12 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:13 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:14 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:15 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:16 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:17 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:18 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:19 kept in its own chapter (stronger match to its own reference verse)
+- BHS (BHSA): 42:20 kept in its own chapter (stronger match to its own reference verse)
 
 ---
 
@@ -67,53 +335,38 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 ### Ezekiel 41:1
 - *Disregarded Surface Variant:* kept `וַיָּ֣מׇד` over `וַיָּ֣מָד` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `רֹ֧חַב` over `רֹ֧חַב־` (WLC (L)) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `אַמּ֨וֹת / אַמֹּ֨ות`, `מִפּ֛וֹ / מִפֹּ֛ו`, `אַמּֽוֹת־ / אַמֹּֽות־`, `מִפּ֖וֹ / מִפֹּ֖ו` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ### Ezekiel 41:2
 - *Disregarded Surface Variant:* kept `הַפֶּ֘תַח֮` over `הַפֶּתַח֮` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `וַיָּ֤מׇד` over `וַיָּ֤מָד` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `אׇרְכּוֹ֙` over `אָרְכּוֹ֙` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `אַמּוֹת֒ / אַמֹּות֒`, `אַמּוֹת֙ מִפּ֔וֹ / אַמֹּות֙ מִפֹּ֔ו`, `אַמּ֖וֹת מִפּ֑וֹ / אַמֹּ֖ות מִפֹּ֑ו`, `אׇרְכּוֹ֙ / אָרְכֹּו֙` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ### Ezekiel 41:3
 - *Disregarded Surface Variant:* kept `וַיָּ֥מׇד` over `וַיָּ֥מָד` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `אַמּ֑וֹת / אַמֹּ֑ות`, `אַמּ֔וֹת / אַמֹּ֔ות`, `אַמּֽוֹת׃ / אַמֹּֽות׃` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ### Ezekiel 41:4
 - *Disregarded Surface Variant:* kept `וַיָּ֨מׇד` over `וַיָּ֨מָד` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `אׇרְכּ֜וֹ` over `אָרְכּ֜וֹ` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `הַהֵיכָ֑ל` over `הַֽהֵיכָ֑ל` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `אׇרְכּ֜וֹ / אָרְכֹּ֜ו` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ### Ezekiel 41:5
 - *Disregarded Surface Variant:* kept `וַיָּ֥מׇד` over `וַיָּ֥מָד` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `אַמּ֑וֹת / אַמֹּ֑ות`, `אַמּ֜וֹת / אַמֹּ֜ות` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ### Ezekiel 41:6
 - *Disregarded Surface Variant:* kept `וּ֠בָא֠וֹת` over `וּ֠בָאוֹת` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `וּשְׁלֹשִׁ֣ים / וּשְׁלשִׁ֣ים` (Letteris (1852)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ### Ezekiel 41:7
 - *Disregarded Surface Variant:* kept `הַ֠בַּ֠יִת` over `הַ֠בַּיִת` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `רֹחַב־` over `רֹֽחַב־` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `הַתַּחְתּוֹנָ֛ה / הַתַּחְתֹּונָ֛ה` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ### Ezekiel 41:8
 - *Disregarded Surface Variant:* kept `(מיסדות)` over `מיסדות` (WLC (L)) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `מוּסְד֤וֹת` over `om.` (WLC (L)) — *Qere (read form) printed after the ketiv; the WLC export carries the ketiv only*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `(מיסדות) / *מְיֻסְּדוֹת`, `אַמּ֖וֹת / אַמֹּ֖ות` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `(מיסדות) מוּסְד֤וֹת / מֽיּסְד֤וֹת` (Letteris (1852)) — *Apparatus witness, not a variant: Ketiv / qere presentation (the editions print the written and the read form differently)*
-
-### Ezekiel 41:9
-- *Disregarded Surface Variant:* kept `(adopted text)` over `אַמּ֑וֹת / אַמֹּ֑ות` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
-
-### Ezekiel 41:11
-- *Disregarded Surface Variant:* kept `(adopted text)` over `אַמּ֖וֹת / אַמֹּ֖ות` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
+- *Disregarded Surface Variant:* kept `מוּסְד֤וֹת` over `om.` (WLC (L)) — *Ketiv / qere presentation: MAM prints both written and read forms; WLC export carries ketiv only*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `(מיסדות) / `, `(מיסדות) / ` (BHS (BHSA), Letteris (1852)) — *Apparatus witness, not a variant: Ketiv / qere presentation (one edition prints the written form in brackets)*
 
 ### Ezekiel 41:12
 - *Disregarded Surface Variant:* kept `חָמֵשׁ־` over `חָֽמֵשׁ־` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `וְאׇרְכּ֖וֹ` over `וְאָרְכּ֖וֹ` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `אַמּ֥וֹת / אַמֹּ֥ות`, `וְאׇרְכּ֖וֹ / וְאָרְכֹּ֖ו` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ### Ezekiel 41:14
 - *Disregarded Surface Variant:* kept `וְרֹ֩חַב֩` over `וְרֹחַב֩` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
@@ -121,11 +374,10 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 ### Ezekiel 41:15
 - *Disregarded Surface Variant:* kept `הַ֠בִּנְיָ֠ן` over `הַ֠בִּנְיָן` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `(ואתוקיהא)` over `ואתוקיהא` (WLC (L)) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `וְאַתִּיקֶ֛יהָא` over `om.` (WLC (L)) — *Qere (read form) printed after the ketiv; the WLC export carries the ketiv only*
+- *Disregarded Surface Variant:* kept `וְאַתִּיקֶ֛יהָא` over `om.` (WLC (L)) — *Ketiv / qere presentation: MAM prints both written and read forms; WLC export carries ketiv only*
 - *Disregarded Surface Variant:* kept `וְהַהֵיכָל֙` over `וְהַֽהֵיכָל֙` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `וְאֻלַמֵּ֖י` over `וְאֻֽלַמֵּ֖י` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `(ואתוקיהא) / *וְאַתּוּקֵיהָא`, `מִפּ֥וֹ וּמִפּ֖וֹ / מִפֹּ֥ו וּמִפֹּ֖ו` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `(ואתוקיהא) וְאַתִּיקֶ֛יהָא / וְאַתִּוקֶ֛יהָא` (Letteris (1852)) — *Apparatus witness, not a variant: Ketiv / qere presentation (the editions print the written and the read form differently)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `וְאַתִּיקֶ֛יהָא / `, `וְאַתִּיקֶ֛יהָא / ` (BHS (BHSA), Letteris (1852)) — *Apparatus witness, not a variant: Ketiv / qere presentation (edition prints the written form only)*
 
 ### Ezekiel 41:16
 - *Disregarded Surface Variant:* kept `הָ֠אֲטֻמ֠וֹת` over `הָ֠אֲטֻמוֹת` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
@@ -133,13 +385,10 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `לִשְׁלׇשְׁתָּ֔ם` over `לִשְׁלָשְׁתָּ֔ם` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `הַֽחַלּוֹנ֔וֹת` over `הַֽחַלֹּנ֔וֹת` (WLC (L)) — *Plene / defective spelling (mater lectionis)*
 - *Disregarded Surface Variant:* kept `וְהַחַלֹּנ֖וֹת` over `וְהַֽחַלֹּנ֖וֹת` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `וְהַחַלּוֹנִ֣ים / וְהַחַלֹּונִ֣ים`, `מְכֻסּֽוֹת׃ / מְכֻסֹּֽות׃` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `הַֽחַלּוֹנ֔וֹת / הַֽחַלֹּנ֔וֹת` (BenChayyim (1525)) — *Apparatus witness, not a variant: Plene / defective spelling (vav or yod as a vowel letter)*
 
 ### Ezekiel 41:17
 - *Disregarded Surface Variant:* kept `הַבַּ֩יִת֩` over `הַבַּיִת֩` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `כׇּל־` over `כָּל־` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `מִדּֽוֹת׃ / מִדֹּֽות׃` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ### Ezekiel 41:18
 - *Disregarded Surface Variant:* kept `וְתִמֹרִ֑ים` over `וְתִֽמֹרִ֑ים` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
@@ -148,7 +397,6 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `וּפְנֵי־` over `וּפְנֵֽי־` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `הַתִּמֹרָ֖ה` over `הַתִּֽמֹרָ֖ה` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `כׇּל־` over `כָּל־` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `מִפּ֔וֹ / מִפֹּ֔ו`, `מִפּ֑וֹ / מִפֹּ֑ו` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ### Ezekiel 41:20
 - *Disregarded Surface Variant:* kept `וְהַתִּמֹרִ֖ים` over `וְהַתִּֽמֹרִ֖ים` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
@@ -161,14 +409,12 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `וְאׇרְכּ֥וֹ` over `וְאָרְכּ֥וֹ` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `וְקִירֹתָ֖יו` over `וְקִֽירֹתָ֖יו` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 - *Disregarded Surface Variant:* kept `יְהֹוָֽה׃` over `יְהוָֽה׃` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `אַמּ֨וֹת / אַמֹּ֨ות`, `וְאׇרְכּ֣וֹ / וְאָרְכֹּ֣ו`, `אַמּ֗וֹת / אַמֹּ֗ות`, `וְאׇרְכּ֥וֹ / וְאָרְכֹּ֥ו` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ### Ezekiel 41:23
 - *Disregarded Surface Variant:* kept `לַהֵיכָ֖ל` over `לַֽהֵיכָ֖ל` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
 
 ### Ezekiel 41:24
 - *Disregarded Surface Variant:* kept `מֽוּסַבּ֣וֹת` over `מוּסַבּ֣וֹת` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `מֽוּסַבּ֣וֹת / מוּסַבֹּ֣ות` (BenChayyim (1525)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ### Ezekiel 41:25
 - *Disregarded Surface Variant:* kept `הַהֵיכָל֙` over `הַֽהֵיכָל֙` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
@@ -176,7 +422,6 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ### Ezekiel 41:26
 - *Disregarded Surface Variant:* kept `הָאוּלָ֑ם` over `הָֽאוּלָ֑ם` (WLC (L)) — *Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `וְחַלּוֹנִ֨ים / וְחַלֹּונִ֨ים`, `מִפּ֣וֹ וּמִפּ֔וֹ / מִפֹּ֣ו וּמִפֹּ֔ו`, `אֲטֻמ֤וֹת / אֲטֻמֹֿ֤ות` (BenChayyim (1525), Letteris (1852)) — *Apparatus witness, not a variant: Masoretic pointing / cantillation convention of the edition (same consonants)*
 
 ---
 
@@ -188,6 +433,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וַיְבִיאֵ֖נִי אֶל־הַהֵיכָ֑ל וַיָּ֣מָד אֶת־הָאֵילִ֗ים שֵׁשׁ־אַמּ֨וֹת רֹ֧חַב־מִפּ֛וֹ וְשֵׁשׁ־אַמּֽוֹת־רֹ֥חַב מִפּ֖וֹ רֹ֥חַב הָאֹֽהֶל׃
   - `BenChayyim (1525)`: וַיְבִיאֵ֖נִי אֶל־הַהֵיכָ֑ל וַיָּ֣מָד אֶת־הָאֵילִ֗ים שֵׁשׁ־אַמֹּ֨ות רֹ֧חַב־מִפֹּ֛ו וְשֵׁשׁ־אַמֹּֽות־רֹ֥חַב מִפֹּ֖ו רֹ֥חַב הָאֹֽהֶל׃
   - `Letteris (1852)`: וַיְבִיאֵ֖נִי אֶל־הַֽהֵיכָ֑ל וַיָּ֣מָד אֶת־הָֽאֵילִ֗ים שֵֽׁשׁ־אַמּ֨וֹת רֹ֧חַב מִפּ֛וֹ וְשֵֽׁשׁ־אַמּ֥וֹת רֹֽחַב־מִפּ֖וֹ רֹ֥חַב הָאֹֽהֶל׃
+  - `BHS (BHSA)`: וַיְבִיאֵ֖נִי אֶל־הַהֵיכָ֑ל וַיָּ֣מָד אֶת־הָאֵילִ֗ים שֵׁשׁ־אַמֹּ֨ות רֹ֧חַב־מִפֹּ֛ו וְשֵׁשׁ־אַמֹּֽות־רֹ֥חַב מִפֹּ֖ו רֹ֥חַב הָאֹֽהֶל׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 2 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention; Punctuation / spacing difference only).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -196,6 +442,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וְרֹ֣חַב הַפֶּתַח֮ עֶ֣שֶׂר אַמּוֹת֒ וְכִתְפ֣וֹת הַפֶּ֔תַח חָמֵ֤שׁ אַמּוֹת֙ מִפּ֔וֹ וְחָמֵ֥שׁ אַמּ֖וֹת מִפּ֑וֹ וַיָּ֤מָד אָרְכּוֹ֙ אַרְבָּעִ֣ים אַמָּ֔ה וְרֹ֖חַב עֶשְׂרִ֥ים אַמָּֽה׃
   - `BenChayyim (1525)`: וְרֹ֣חַב הַפֶּתַח֮ עֶ֣שֶׂר אַמֹּות֒ וְכִתְפ֣וֹת הַפֶּ֔תַח חָמֵ֤שׁ אַמֹּות֙ מִפֹּ֔ו וְחָמֵ֥שׁ אַמֹּ֖ות מִפֹּ֑ו וַיָּ֤מָד אָרְכֹּו֙ אַרְבָּעִ֣ים אַמָּ֔ה וְרֹ֖חַב עֶשְׂרִ֥ים אַמָּֽה׃
   - `Letteris (1852)`: וְרֹ֣חַב הַפֶּתַח֮ עֶ֣שֶׂר אַמּוֹת֒ וְכִתְפ֣וֹת הַפֶּ֔תַח חָמֵ֤שׁ אַמּוֹת֙ מִפּ֔וֹ וְחָמֵ֥שׁ אַמּ֖וֹת מִפּ֑וֹ וַיָּ֤מָד אָרְכּוֹ֙ אַרְבָּעִ֣ים אַמָּ֔ה וְרֹ֖חַב עֶשְׂרִ֥ים אַמָּֽה׃
+  - `BHS (BHSA)`: וְרֹ֣חַב הַפֶּתַח֮ עֶ֣שֶׂר אַמֹּות֒ וְכִתְפֹ֣ות הַפֶּ֔תַח חָמֵ֤שׁ אַמֹּות֙ מִפֹּ֔ו וְחָמֵ֥שׁ אַמֹּ֖ות מִפֹּ֑ו וַיָּ֤מָד אָרְכֹּו֙ אַרְבָּעִ֣ים אַמָּ֔ה וְרֹ֖חַב עֶשְׂרִ֥ים אַמָּֽה׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 3 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -204,6 +451,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וּבָ֣א לִפְנִ֔ימָה וַיָּ֥מָד אֵֽיל־הַפֶּ֖תַח שְׁתַּ֣יִם אַמּ֑וֹת וְהַפֶּ֙תַח֙ שֵׁ֣שׁ אַמּ֔וֹת וְרֹ֥חַב הַפֶּ֖תַח שֶׁ֥בַע אַמּֽוֹת׃
   - `BenChayyim (1525)`: וּבָ֣א לִפְנִ֔ימָה וַיָּ֥מָד אֵֽיל־הַפֶּ֖תַח שְׁתַּ֣יִם אַמֹּ֑ות וְהַפֶּ֙תַח֙ שֵׁ֣שׁ אַמֹּ֔ות וְרֹ֥חַב הַפֶּ֖תַח שֶׁ֥בַע אַמֹּֽות׃
   - `Letteris (1852)`: וּבָ֣א לִפְנִ֔ימָה וַיָּ֥מָד אֵֽיל־הַפֶּ֖תַח שְׁתַּ֣יִם אַמּ֑וֹת וְהַפֶּ֨תַח֙ שֵׁ֣שׁ אַמּ֔וֹת וְרֹ֥חַב הַפֶּ֖תַח שֶׁ֥בַע אַמּֽוֹת׃
+  - `BHS (BHSA)`: וּבָ֣א לִפְנִ֔ימָה וַיָּ֥מָד אֵֽיל־הַפֶּ֖תַח שְׁתַּ֣יִם אַמֹּ֑ות וְהַפֶּ֨תַח֙ שֵׁ֣שׁ אַמֹּ֔ות וְרֹ֥חַב הַפֶּ֖תַח שֶׁ֥בַע אַמֹּֽות׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 1 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -212,6 +460,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וַיָּ֨מָד אֶת־אָרְכּ֜וֹ עֶשְׂרִ֣ים אַמָּ֗ה וְרֹ֛חַב עֶשְׂרִ֥ים אַמָּ֖ה אֶל־פְּנֵ֣י הַֽהֵיכָ֑ל וַיֹּ֣אמֶר אֵלַ֔י זֶ֖ה קֹ֥דֶשׁ הַקֳּדָשִֽׁים׃
   - `BenChayyim (1525)`: וַיָּ֨מָד אֶת־אָרְכֹּ֜ו עֶשְׂרִ֣ים אַמָּ֗ה וְרֹ֛חַב עֶשְׂרִ֥ים אַמָּ֖ה אֶל־פְּנֵ֣י הַֽהֵיכָ֑ל וַיֹּ֣אמֶר אֵלַ֔י זֶ֖ה קֹ֥דֶשׁ הַקֳּדָשִֽׁים׃
   - `Letteris (1852)`: וַיָּ֨מָד אֶת־אָרְכּ֜וֹ עֶשְׂרִ֣ים אַמָּ֗ה וְרֹ֛חַב עֶשְׂרִ֥ים אַמָּ֖ה אֶל־פְּנֵ֣י הַֽהֵיכָ֑ל וַיֹּ֣אמֶר אֵלַ֔י זֶ֖ה קֹ֥דֶשׁ הַקֳּדָשִֽׁים׃
+  - `BHS (BHSA)`: וַיָּ֨מָד אֶת־אָרְכֹּ֜ו עֶשְׂרִ֣ים אַמָּ֗ה וְרֹ֛חַב עֶשְׂרִ֥ים אַמָּ֖ה אֶל־פְּנֵ֣י הַֽהֵיכָ֑ל וַיֹּ֣אמֶר אֵלַ֔י זֶ֖ה קֹ֥דֶשׁ הַקֳּדָשִֽׁים׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 3 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -220,6 +469,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וַיָּ֥מָד קִֽיר־הַבַּ֖יִת שֵׁ֣שׁ אַמּ֑וֹת וְרֹ֣חַב הַצֵּלָע֩ אַרְבַּ֨ע אַמּ֜וֹת סָבִ֧יב ׀ סָבִ֛יב לַבַּ֖יִת סָבִֽיב׃
   - `BenChayyim (1525)`: וַיָּ֥מָד קִֽיר־הַבַּ֖יִת שֵׁ֣שׁ אַמֹּ֑ות וְרֹ֣חַב הַצֵּלָע֩ אַרְבַּ֨ע אַמֹּ֜ות סָבִ֧יב ׀ סָבִ֛יב לַבַּ֖יִת סָבִֽיב׃
   - `Letteris (1852)`: וַיָּ֥מָד קִ֥יר הַבַּ֖יִת שֵׁ֣שׁ אַמּ֑וֹת וְרֹ֣חַב הַצֵּלָע֩ אַרְבַּ֨ע אַמּ֜וֹת סָבִ֧יב ׀ סָבִ֛יב לַבַּ֖יִת סָבִֽיב׃
+  - `BHS (BHSA)`: וַיָּ֥מָד קִֽיר־הַבַּ֖יִת שֵׁ֣שׁ אַמֹּ֑ות וְרֹ֣חַב הַצֵּלָע֩ אַרְבַּ֨ע אַמֹּ֜ות סָבִ֧יב׀ סָבִ֛יב לַבַּ֖יִת סָבִֽיב׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 1 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -228,6 +478,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וְהַצְּלָעוֹת֩ צֵלָ֨ע אֶל־צֵלָ֜ע שָׁל֧וֹשׁ וּשְׁלֹשִׁ֣ים פְּעָמִ֗ים וּ֠בָאוֹת בַּקִּ֨יר אֲשֶׁר־לַבַּ֧יִת לַצְּלָע֛וֹת סָבִ֥יב ׀ סָבִ֖יב לִהְי֣וֹת אֲחוּזִ֑ים וְלֹֽא־יִהְי֥וּ אֲחוּזִ֖ים בְּקִ֥יר הַבָּֽיִת׃
   - `BenChayyim (1525)`: וְהַצְּלָעוֹת֩ צֵלָ֨ע אֶל־צֵלָ֜ע שָׁל֧וֹשׁ וּשְׁלֹשִׁ֣ים פְּעָמִ֗ים וּ֠בָאוֹת בַּקִּ֨יר אֲשֶׁר־לַבַּ֧יִת לַצְּלָע֛וֹת סָבִ֥יב ׀ סָבִ֖יב לִהְי֣וֹת אֲחוּזִ֑ים וְלֹֽא־יִהְי֥וּ אֲחוּזִ֖ים בְּקִ֥יר הַבָּֽיִת׃
   - `Letteris (1852)`: וְהַצְּלָעוֹת֩ צֵלָ֨ע אֶל־צֵלָ֜ע שָׁל֧וֹשׁ וּשְׁלשִׁ֣ים פְּעָמִ֗ים וּ֠בָאוֹת בַּקִּ֨יר אֲשֶׁר־לַבַּ֧יִת לַצְּלָע֛וֹת סָבִ֥יב ׀ סָבִ֖יב לִֽהְי֣וֹת אֲחוּזִ֑ים וְלֹא־יִֽהְי֥וּ אֲחוּזִ֖ים בְּקִ֥יר הַבָּֽיִת׃
+  - `BHS (BHSA)`: וְהַצְּלָעֹות֩ צֵלָ֨ע אֶל־צֵלָ֜ע שָׁלֹ֧ושׁ וּשְׁלֹשִׁ֣ים פְּעָמִ֗ים וּ֠בָאֹות בַּקִּ֨יר אֲשֶׁר־לַבַּ֧יִת לַצְּלָעֹ֛ות סָבִ֥יב׀ סָבִ֖יב לִהְיֹ֣ות אֲחוּזִ֑ים וְלֹֽא־יִהְי֥וּ אֲחוּזִ֖ים בְּקִ֥יר הַבָּֽיִת׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 1 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -236,15 +487,17 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וְֽרָחֲבָ֡ה וְֽנָסְבָה֩ לְמַ֨עְלָה לְמַ֜עְלָה לַצְּלָע֗וֹת כִּ֣י מֽוּסַב־הַ֠בַּיִת לְמַ֨עְלָה לְמַ֜עְלָה סָבִ֤יב ׀ סָבִיב֙ לַבַּ֔יִת עַל־כֵּ֥ן רֹֽחַב־לַבַּ֖יִת לְמָ֑עְלָה וְכֵ֧ן הַתַּחְתּוֹנָ֛ה יַעֲלֶ֥ה עַל־הָעֶלְיוֹנָ֖ה לַתִּיכוֹנָֽה׃
   - `BenChayyim (1525)`: וְֽרָחֲבָ֡ה וְֽנָסְבָה֩ לְמַ֨עְלָה לְמַ֜עְלָה לַצְּלָע֗וֹת כִּ֣י מֽוּסַב־הַ֠בַּיִת לְמַ֨עְלָה לְמַ֜עְלָה סָבִ֤יב ׀ סָבִיב֙ לַבַּ֔יִת עַל־כֵּ֥ן רֹֽחַב־לַבַּ֖יִת לְמָ֑עְלָה וְכֵ֧ן הַתַּחְתֹּונָ֛ה יַעֲלֶ֥ה עַל־הָעֶלְיוֹנָ֖ה לַתִּיכוֹנָֽה׃
   - `Letteris (1852)`: וְֽרָֽחֲבָ֡ה וְֽנָֽסְבָה֩ לְמַ֨עְלָה לְמַ֜עְלָה לַצְּלָע֗וֹת כִּ֣י מֽוּסַב־הַ֠בַּיִת לְמַ֨עְלָה לְמַ֜עְלָה סָבִ֤יב ׀ סָבִיב֨ לַבַּ֔יִת עַל־כֵּ֛ן רֹ֥חַב לַבַּ֖יִת לְמָ֑עְלָה וְכֵ֧ן הַתַּחְתּוֹנָ֛ה יַֽעֲלֶ֥ה עַל־הָֽעֶלְיוֹנָ֖ה לַתִּֽיכוֹנָֽה׃
+  - `BHS (BHSA)`: וְֽרָחֲבָ֡ה וְֽנָסְבָה֩ לְמַ֨עְלָה לְמַ֜עְלָה לַצְּלָעֹ֗ות כִּ֣י מֽוּסַב־הַ֠בַּיִת לְמַ֨עְלָה לְמַ֜עְלָה סָבִ֤יב׀ סָבִיב֙ לַבַּ֔יִת עַל־כֵּ֥ן רֹֽחַב־לַבַּ֖יִת לְמָ֑עְלָה וְכֵ֧ן הַתַּחְתֹּונָ֛ה יַעֲלֶ֥ה עַל־הָעֶלְיֹונָ֖ה לַתִּיכֹונָֽה׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 2 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** וְרָאִ֧יתִי לַבַּ֛יִת גֹּ֖בַהּ סָבִ֣יב ׀ סָבִ֑יב (מיסדות) מוּסְד֤וֹת הַצְּלָעוֹת֙ מְל֣וֹ הַקָּנֶ֔ה שֵׁ֥שׁ אַמּ֖וֹת אַצִּֽילָה׃
   - `MAM (Aleppo)`: וְרָאִ֧יתִי לַבַּ֛יִת גֹּ֖בַהּ סָבִ֣יב ׀ סָבִ֑יב (מיסדות) מוּסְד֤וֹת הַצְּלָעוֹת֙ מְל֣וֹ הַקָּנֶ֔ה שֵׁ֥שׁ אַמּ֖וֹת אַצִּֽילָה׃
   - `WLC (L)`: וְרָאִ֧יתִי לַבַּ֛יִת גֹּ֖בַהּ סָבִ֣יב ׀ סָבִ֑יב מיסדות הַצְּלָעוֹת֙ מְל֣וֹ הַקָּנֶ֔ה שֵׁ֥שׁ אַמּ֖וֹת אַצִּֽילָה׃
-  - `BenChayyim (1525)`: וְרָאִ֧יתִי לַבַּ֛יִת גֹּ֖בַהּ סָבִ֣יב ׀ סָבִ֑יב *מְיֻסְּדוֹת (מוּסְד֤וֹת) הַצְּלָעוֹת֙ מְל֣וֹ הַקָּנֶ֔ה שֵׁ֥שׁ אַמֹּ֖ות אַצִּֽילָה׃
+  - `BenChayyim (1525)`: וְרָאִ֧יתִי לַבַּ֛יִת גֹּ֖בַהּ סָבִ֣יב ׀ סָבִ֑יב מְיֻסְּדוֹת (מוּסְד֤וֹת) הַצְּלָעוֹת֙ מְל֣וֹ הַקָּנֶ֔ה שֵׁ֥שׁ אַמֹּ֖ות אַצִּֽילָה׃
   - `Letteris (1852)`: וְרָאִ֧יתִי לַבַּ֛יִת גֹּ֖בַהּ סָבִ֣יב ׀ סָבִ֑יב מֽיּסְד֤וֹת הַצְּלָעוֹת֙ מְל֣וֹ הַקָּנֶ֔ה שֵׁ֥שׁ אַמּ֖וֹת אַצִּֽילָה׃
-- **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 2 surface variation(s) (Punctuation / spacing difference only; Qere (read form) printed after the ketiv; the WLC export carries the ketiv only).
+  - `BHS (BHSA)`: וְרָאִ֧יתִי לַבַּ֛יִת גֹּ֖בַהּ סָבִ֣יב׀ סָבִ֑יב מיסדות הַצְּלָעֹות֙ מְלֹ֣ו הַקָּנֶ֔ה שֵׁ֥שׁ אַמֹּ֖ות אַצִּֽילָה׃
+- **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 2 surface variation(s) (Ketiv / qere presentation: MAM prints both written and read forms; WLC export carries ketiv only; Punctuation / spacing difference only).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** רֹ֣חַב הַקִּ֧יר אֲֽשֶׁר־לַצֵּלָ֛ע אֶל־הַח֖וּץ חָמֵ֣שׁ אַמּ֑וֹת וַאֲשֶׁ֣ר מֻנָּ֔ח בֵּ֥ית צְלָע֖וֹת אֲשֶׁ֥ר לַבָּֽיִת׃
@@ -252,6 +505,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: רֹ֣חַב הַקִּ֧יר אֲֽשֶׁר־לַצֵּלָ֛ע אֶל־הַח֖וּץ חָמֵ֣שׁ אַמּ֑וֹת וַאֲשֶׁ֣ר מֻנָּ֔ח בֵּ֥ית צְלָע֖וֹת אֲשֶׁ֥ר לַבָּֽיִת׃
   - `BenChayyim (1525)`: רֹ֣חַב הַקִּ֧יר אֲ‍ֽשֶׁר־לַצֵּלָ֛ע אֶל־הַח֖וּץ חָמֵ֣שׁ אַמֹּ֑ות וַאֲשֶׁ֣ר מֻנָּ֔ח בֵּ֥ית צְלָע֖וֹת אֲשֶׁ֥ר לַבָּֽיִת׃
   - `Letteris (1852)`: רֹ֣חַב הַקִּ֧יר אֲשֶׁר־לַצֵּלָ֛ע אֶל־הַח֖וּץ חָמֵ֣שׁ אַמּ֑וֹת וַֽאֲשֶׁ֣ר מֻנָּ֔ח בֵּ֥ית צְלָע֖וֹת אֲשֶׁ֥ר לַבָּֽיִת׃
+  - `BHS (BHSA)`: רֹ֣חַב הַקִּ֧יר אֲֽשֶׁר־לַצֵּלָ֛ע אֶל־הַח֖וּץ חָמֵ֣שׁ אַמֹּ֑ות וַאֲשֶׁ֣ר מֻנָּ֔ח בֵּ֥ית צְלָעֹ֖ות אֲשֶׁ֥ר לַבָּֽיִת׃
 - **Philological Rationale:** Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -260,6 +514,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וּבֵ֨ין הַלְּשָׁכ֜וֹת רֹ֣חַב עֶשְׂרִ֥ים אַמָּ֛ה סָבִ֥יב לַבַּ֖יִת סָבִ֥יב ׀ סָבִֽיב׃
   - `BenChayyim (1525)`: וּבֵ֨ין הַלְּשָׁכ֜וֹת רֹ֣חַב עֶשְׂרִ֥ים אַמָּ֛ה סָבִ֥יב לַבַּ֖יִת סָבִ֥יב ׀ סָבִֽיב׃
   - `Letteris (1852)`: וּבֵ֨ין הַלְּשָׁכ֜וֹת רֹ֣חַב עֶשְׂרִ֥ים אַמָּ֛ה סָבִ֥יב לַבַּ֖יִת סָבִ֥יב ׀ סָבִֽיב׃
+  - `BHS (BHSA)`: וּבֵ֨ין הַלְּשָׁכֹ֜ות רֹ֣חַב עֶשְׂרִ֥ים אַמָּ֛ה סָבִ֥יב לַבַּ֖יִת סָבִ֥יב׀ סָבִֽיב׃
 - **Philological Rationale:** Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -268,6 +523,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וּפֶ֤תַח הַצֵּלָע֙ לַמֻּנָּ֔ח פֶּ֤תַח אֶחָד֙ דֶּ֣רֶךְ הַצָּפ֔וֹן וּפֶ֥תַח אֶחָ֖ד לַדָּר֑וֹם וְרֹ֙חַב֙ מְק֣וֹם הַמֻּנָּ֔ח חָמֵ֥שׁ אַמּ֖וֹת סָבִ֥יב ׀ סָבִֽיב׃
   - `BenChayyim (1525)`: וּפֶ֤תַח הַצֵּלָע֙ לַמֻּנָּ֔ח פֶּ֤תַח אֶחָד֙ דֶּ֣רֶךְ הַצָּפ֔וֹן וּפֶ֥תַח אֶחָ֖ד לַדָּר֑וֹם וְרֹ֙חַב֙ מְק֣וֹם הַמֻּנָּ֔ח חָמֵ֥שׁ אַמֹּ֖ות סָבִ֥יב ׀ סָבִֽיב׃
   - `Letteris (1852)`: וּפֶ֤תַח הַצֵּלָע֨ לַמֻּנָּ֔ח פֶּ֤תַח אֶחָד֙ דֶּ֣רֶךְ הַצָּפ֔וֹן וּפֶ֥תַח אֶחָ֖ד לַדָּר֑וֹם וְרֹ֨חַב֨ מְק֣וֹם הַמֻּנָּ֔ח חָמֵ֥שׁ אַמּ֖וֹת סָבִ֥יב ׀ סָבִֽיב׃
+  - `BHS (BHSA)`: וּפֶ֤תַח הַצֵּלָע֙ לַמֻּנָּ֔ח פֶּ֤תַח אֶחָד֙ דֶּ֣רֶךְ הַצָּפֹ֔ון וּפֶ֥תַח אֶחָ֖ד לַדָּרֹ֑ום וְרֹ֨חַב֙ מְקֹ֣ום הַמֻּנָּ֔ח חָמֵ֥שׁ אַמֹּ֖ות סָבִ֥יב׀ סָבִֽיב׃
 - **Philological Rationale:** Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -276,6 +532,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וְהַבִּנְיָ֡ן אֲשֶׁר֩ אֶל־פְּנֵ֨י הַגִּזְרָ֜ה פְּאַ֣ת דֶּֽרֶךְ־הַיָּ֗ם רֹ֚חַב שִׁבְעִ֣ים אַמָּ֔ה וְקִ֧יר הַבִּנְיָ֛ן חָֽמֵשׁ־אַמּ֥וֹת רֹ֖חַב סָבִ֣יב ׀ סָבִ֑יב וְאָרְכּ֖וֹ תִּשְׁעִ֥ים אַמָּֽה׃
   - `BenChayyim (1525)`: וְהַבִּנְיָ֡ן אֲשֶׁר֩ אֶל־פְּנֵ֨י הַגִּזְרָ֜ה פְּאַ֣ת דֶּֽרֶךְ־הַיָּ֗ם רֹ֚חַב שִׁבְעִ֣ים אַמָּ֔ה וְקִ֧יר הַבִּנְיָ֛ן חָֽמֵשׁ־אַמֹּ֥ות רֹ֖חַב סָבִ֣יב ׀ סָבִ֑יב וְאָרְכֹּ֖ו תִּשְׁעִ֥ים אַמָּֽה׃
   - `Letteris (1852)`: וְהַבִּנְיָ֡ן אֲשֶׁר֩ אֶל־פְּנֵ֨י הַגִּזְרָ֜ה פְּאַ֣ת דֶּֽרֶךְ־הַיָּ֗ם רֹ֚חַב שִׁבְעִ֣ים אַמָּ֔ה וְקִ֧יר הַבִּנְיָ֛ן חָמֵֽשׁ־אַמּ֥וֹת רֹ֖חַב סָבִ֣יב ׀ סָבִ֑יב וְאָרְכּ֖וֹ תִּשְׁעִ֥ים אַמָּֽה׃
+  - `BHS (BHSA)`: וְהַבִּנְיָ֡ן אֲשֶׁר֩ אֶל־פְּנֵ֨י הַגִּזְרָ֜ה פְּאַ֣ת דֶּֽרֶךְ־הַיָּ֗ם רֹ֚חַב שִׁבְעִ֣ים אַמָּ֔ה וְקִ֧יר הַבִּנְיָ֛ן חָֽמֵשׁ־אַמֹּ֥ות רֹ֖חַב סָבִ֣יב׀ סָבִ֑יב וְאָרְכֹּ֖ו תִּשְׁעִ֥ים אַמָּֽה׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 2 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -284,6 +541,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וּמָדַ֣ד אֶת־הַבַּ֔יִת אֹ֖רֶךְ מֵאָ֣ה אַמָּ֑ה וְהַגִּזְרָ֤ה וְהַבִּנְיָה֙ וְקִ֣ירוֹתֶ֔יהָ אֹ֖רֶךְ מֵאָ֥ה אַמָּֽה׃
   - `BenChayyim (1525)`: וּמָדַ֣ד אֶת־הַבַּ֔יִת אֹ֖רֶךְ מֵאָ֣ה אַמָּ֑ה וְהַגִּזְרָ֤ה וְהַבִּנְיָה֙ וְקִ֣ירוֹתֶ֔יהָ אֹ֖רֶךְ מֵאָ֥ה אַמָּֽה׃
   - `Letteris (1852)`: וּמָדַ֣ד אֶת־הַבַּ֔יִת אֹ֖רֶךְ מֵאָ֣ה אַמָּ֑ה וְהַגִּזְרָ֤ה וְהַבִּנְיָה֙ וְקִ֣ירוֹתֶ֔יהָ אֹ֖רֶךְ מֵאָ֥ה אַמָּֽה׃
+  - `BHS (BHSA)`: וּמָדַ֣ד אֶת־הַבַּ֔יִת אֹ֖רֶךְ מֵאָ֣ה אַמָּ֑ה וְהַגִּזְרָ֤ה וְהַבִּנְיָה֙ וְקִ֣ירֹותֶ֔יהָ אֹ֖רֶךְ מֵאָ֥ה אַמָּֽה׃
 - **Philological Rationale:** Unanimous witness agreement across MAM (Aleppo), WLC (L) (2 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -292,15 +550,17 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וְרֹחַב֩ פְּנֵ֨י הַבַּ֧יִת וְהַגִּזְרָ֛ה לַקָּדִ֖ים מֵאָ֥ה אַמָּֽה׃
   - `BenChayyim (1525)`: וְרֹחַב֩ פְּנֵ֨י הַבַּ֧יִת וְהַגִּזְרָ֛ה לַקָּדִ֖ים מֵאָ֥ה אַמָּֽה׃
   - `Letteris (1852)`: וְרֹחַב֩ פְּנֵ֨י הַבַּ֧יִת וְהַגִּזְרָ֛ה לַקָּדִ֖ים מֵאָ֥ה אַמָּֽה׃
+  - `BHS (BHSA)`: וְרֹחַב֩ פְּנֵ֨י הַבַּ֧יִת וְהַגִּזְרָ֛ה לַקָּדִ֖ים מֵאָ֥ה אַמָּֽה׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 1 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** וּמָדַ֣ד אֹֽרֶךְ־הַ֠בִּנְיָ֠ן אֶל־פְּנֵ֨י הַגִּזְרָ֜ה אֲשֶׁ֨ר עַל־אַחֲרֶ֧יהָ (ואתוקיהא) וְאַתִּיקֶ֛יהָא מִפּ֥וֹ וּמִפּ֖וֹ מֵאָ֣ה אַמָּ֑ה וְהַהֵיכָל֙ הַפְּנִימִ֔י וְאֻלַמֵּ֖י הֶחָצֵֽר׃
   - `MAM (Aleppo)`: וּמָדַ֣ד אֹֽרֶךְ־הַ֠בִּנְיָ֠ן אֶל־פְּנֵ֨י הַגִּזְרָ֜ה אֲשֶׁ֨ר עַל־אַחֲרֶ֧יהָ (ואתוקיהא) וְאַתִּיקֶ֛יהָא מִפּ֥וֹ וּמִפּ֖וֹ מֵאָ֣ה אַמָּ֑ה וְהַהֵיכָל֙ הַפְּנִימִ֔י וְאֻלַמֵּ֖י הֶחָצֵֽר׃
   - `WLC (L)`: וּמָדַ֣ד אֹֽרֶךְ־הַ֠בִּנְיָן אֶל־פְּנֵ֨י הַגִּזְרָ֜ה אֲשֶׁ֨ר עַל־אַחֲרֶ֧יהָ ואתוקיהא מִפּ֥וֹ וּמִפּ֖וֹ מֵאָ֣ה אַמָּ֑ה וְהַֽהֵיכָל֙ הַפְּנִימִ֔י וְאֻֽלַמֵּ֖י הֶחָצֵֽר׃
-  - `BenChayyim (1525)`: וּמָדַ֣ד אֹֽרֶךְ־הַ֠בִּנְיָן אֶל־פְּנֵ֨י הַגִּזְרָ֜ה אֲשֶׁ֨ר עַל־אַחֲרֶ֧יהָ *וְאַתּוּקֵיהָא (וְאַתִּיקֶ֛יהָא) מִפֹּ֥ו וּמִפֹּ֖ו מֵאָ֣ה אַמָּ֑ה וְהַֽהֵיכָל֙ הַפְּנִימִ֔י וְאֻֽלַמֵּ֖י הֶחָצֵֽר׃
+  - `BenChayyim (1525)`: וּמָדַ֣ד אֹֽרֶךְ־הַ֠בִּנְיָן אֶל־פְּנֵ֨י הַגִּזְרָ֜ה אֲשֶׁ֨ר עַל־אַחֲרֶ֧יהָ וְאַתּוּקֵיהָא (וְאַתִּיקֶ֛יהָא) מִפֹּ֥ו וּמִפֹּ֖ו מֵאָ֣ה אַמָּ֑ה וְהַֽהֵיכָל֙ הַפְּנִימִ֔י וְאֻֽלַמֵּ֖י הֶחָצֵֽר׃
   - `Letteris (1852)`: וּמָדַ֣ד אֹֽרֶךְ־הַ֠בִּנְיָן אֶל־פְּנֵ֨י הַגִּזְרָ֜ה אֲשֶׁ֨ר עַל־אַחֲרֶ֧יהָ וְאַתִּוקֶ֛יהָא מִפּ֥וֹ וּמִפּ֖וֹ מֵאָ֣ה אַמָּ֑ה וְהַֽהֵיכָל֨ הַפְּנִימִ֔י וְאֻלַמֵּ֖י הֶֽחָצֵֽר׃
-- **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 5 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention; Punctuation / spacing difference only; Qere (read form) printed after the ketiv; the WLC export carries the ketiv only).
+  - `BHS (BHSA)`: וּמָדַ֣ד אֹֽרֶךְ־הַ֠בִּנְיָן אֶל־פְּנֵ֨י הַגִּזְרָ֜ה אֲשֶׁ֨ר עַל־אַחֲרֶ֧יהָ ואתוקיהא מִפֹּ֥ו וּמִפֹּ֖ו מֵאָ֣ה אַמָּ֑ה וְהַֽהֵיכָל֙ הַפְּנִימִ֔י וְאֻֽלַמֵּ֖י הֶחָצֵֽר׃
+- **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 5 surface variation(s) (Ketiv / qere presentation: MAM prints both written and read forms; WLC export carries ketiv only; Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention; Punctuation / spacing difference only).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** הַסִּפִּ֡ים וְהַחַלּוֹנִ֣ים הָ֠אֲטֻמ֠וֹת וְהָֽאַתִּיקִ֤ים ׀ סָבִיב֙ לִשְׁלׇשְׁתָּ֔ם נֶ֧גֶד הַסַּ֛ף שְׂחִ֥יף עֵ֖ץ סָבִ֣יב ׀ סָבִ֑יב וְהָאָ֙רֶץ֙ עַד־הַֽחַלּוֹנ֔וֹת וְהַחַלֹּנ֖וֹת מְכֻסּֽוֹת׃
@@ -308,6 +568,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: הַסִּפִּ֡ים וְהַחַלּוֹנִ֣ים הָ֠אֲטֻמוֹת וְהָאַתִּיקִ֤ים ׀ סָבִיב֙ לִשְׁלָשְׁתָּ֔ם נֶ֧גֶד הַסַּ֛ף שְׂחִ֥יף עֵ֖ץ סָבִ֣יב ׀ סָבִ֑יב וְהָאָ֙רֶץ֙ עַד־הַֽחַלֹּנ֔וֹת וְהַֽחַלֹּנ֖וֹת מְכֻסּֽוֹת׃
   - `BenChayyim (1525)`: הַסִּפִּ֡ים וְהַחַלֹּונִ֣ים הָ֠אֲטֻמוֹת וְהָאַתִּיקִ֤ים ׀ סָבִיב֙ לִשְׁלָשְׁתָּ֔ם נֶ֧גֶד הַסַּ֛ף שְׂחִ֥יף עֵ֖ץ סָבִ֣יב ׀ סָבִ֑יב וְהָאָ֙רֶץ֙ עַד־הַֽחַלֹּנ֔וֹת וְהַֽחַלֹּנ֖וֹת מְכֻסֹּֽות׃
   - `Letteris (1852)`: הַסִּפִּ֡ים וְהַֽחַלּוֹנִ֣ים הָֽ֠אֲטֻמוֹת וְהָֽאַתִּיקִ֤ים ׀ סָבִיב֙ לִשְׁלָשְׁתָּ֔ם נֶ֧גֶד הַסַּ֛ף שְׂחִ֥יף עֵ֖ץ סָבִ֣יב ׀ סָבִ֑יב וְהָאָ֨רֶץ֨ עַד־הַ֣חַלּוֹנ֔וֹת וְהַֽחַלֹּנ֖וֹת מְכֻסּֽוֹת׃
+  - `BHS (BHSA)`: הַסִּפִּ֡ים וְהַחַלֹּונִ֣ים הָ֠אֲטֻמֹות וְהָאַתִּיקִ֤ים׀ סָבִיב֙ לִשְׁלָשְׁתָּ֔ם נֶ֧גֶד הַסַּ֛ף שְׂחִ֥יף עֵ֖ץ סָבִ֣יב׀ סָבִ֑יב וְהָאָ֨רֶץ֙ עַד־הַֽחַלֹּנֹ֔ות וְהַֽחַלֹּנֹ֖ות מְכֻסֹּֽות׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 5 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention; Plene / defective spelling (mater lectionis)).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -316,6 +577,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: עַל־מֵעַ֣ל הַפֶּ֡תַח וְעַד־הַבַּיִת֩ הַפְּנִימִ֨י וְלַח֜וּץ וְאֶל־כָּל־הַקִּ֨יר סָבִ֧יב ׀ סָבִ֛יב בַּפְּנִימִ֥י וּבַחִיצ֖וֹן מִדּֽוֹת׃
   - `BenChayyim (1525)`: עַל־מֵעַ֣ל הַפֶּ֡תַח וְעַד־הַבַּיִת֩ הַפְּנִימִ֨י וְלַח֜וּץ וְאֶל־כָּל־הַקִּ֨יר סָבִ֧יב ׀ סָבִ֛יב בַּפְּנִימִ֥י וּבַחִיצ֖וֹן מִדֹּֽות׃
   - `Letteris (1852)`: עַל־מֵעַ֣ל הַפֶּ֡תַח וְעַד־הַבַּיִת֩ הַפְּנִימִ֨י וְלַח֜וּץ וְאֶל־כָּל־הַקִּ֗יר סָבִ֧יב ׀ סָבִ֛יב בַּפְּנִימִ֥י וּבַֽחִיצ֖וֹן מִדּֽוֹת׃
+  - `BHS (BHSA)`: עַל־מֵעַ֣ל הַפֶּ֡תַח וְעַד־הַבַּיִת֩ הַפְּנִימִ֨י וְלַח֜וּץ וְאֶל־כָּל־הַקִּ֨יר סָבִ֧יב׀ סָבִ֛יב בַּפְּנִימִ֥י וּבַחִיצֹ֖ון מִדֹּֽות׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 2 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -324,6 +586,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וְעָשׂ֥וּי כְּרוּבִ֖ים וְתִֽמֹרִ֑ים וְתִֽמֹרָה֙ בֵּין־כְּר֣וּב לִכְר֔וּב וּשְׁנַ֥יִם פָּנִ֖ים לַכְּרֽוּב׃
   - `BenChayyim (1525)`: וְעָשׂ֥וּי כְּרוּבִ֖ים וְתִֽמֹרִ֑ים וְתִֽמֹרָה֙ בֵּין־כְּר֣וּב לִכְר֔וּב וּשְׁנַ֥יִם פָּנִ֖ים לַכְּרֽוּב׃
   - `Letteris (1852)`: וְעָשׂ֥וּי כְּרוּבִ֖ים וְתִֽמֹרִ֑ים וְתִֽמֹרָה֙ בֵּֽין־כְּר֣וּב לִכְר֔וּב וּשְׁנַ֥יִם פָּנִ֖ים לַכְּרֽוּב׃
+  - `BHS (BHSA)`: וְעָשׂ֥וּי כְּרוּבִ֖ים וְתִֽמֹרִ֑ים וְתִֽמֹרָה֙ בֵּין־כְּר֣וּב לִכְר֔וּב וּשְׁנַ֥יִם פָּנִ֖ים לַכְּרֽוּב׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 1 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -332,6 +595,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וּפְנֵ֨י אָדָ֤ם אֶל־הַתִּֽמֹרָה֙ מִפּ֔וֹ וּפְנֵֽי־כְפִ֥יר אֶל־הַתִּֽמֹרָ֖ה מִפּ֑וֹ עָשׂ֥וּי אֶל־כָּל־הַבַּ֖יִת סָבִ֥יב ׀ סָבִֽיב׃
   - `BenChayyim (1525)`: וּפְנֵ֨י אָדָ֤ם אֶל־הַתִּֽמֹרָה֙ מִפֹּ֔ו וּפְנֵֽי־כְפִ֥יר אֶל־הַתִּֽמֹרָ֖ה מִפֹּ֑ו עָשׂ֥וּי אֶל־כָּל־הַבַּ֖יִת סָבִ֥יב ׀ סָבִֽיב׃
   - `Letteris (1852)`: וּפְנֵ֨י אָדָ֤ם אֶל־הַתִּֽמֹרָה֙ מִפּ֔וֹ וּפְנֵֽי־כְפִ֥יר אֶל־הַתִּֽמֹרָ֖ה מִפּ֑וֹ עָשׂ֥וּי אֶל־כָּל־הַבַּ֖יִת סָבִ֥יב ׀ סָבִֽיב׃
+  - `BHS (BHSA)`: וּפְנֵ֨י אָדָ֤ם אֶל־הַתִּֽמֹרָה֙ מִפֹּ֔ו וּפְנֵֽי־כְפִ֥יר אֶל־הַתִּֽמֹרָ֖ה מִפֹּ֑ו עָשׂ֥וּי אֶל־כָּל־הַבַּ֖יִת סָבִ֥יב׀ סָבִֽיב׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 3 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -340,6 +604,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: מֵהָאָ֙רֶץ֙ עַד־מֵעַ֣ל הַפֶּ֔תַח הַכְּרוּבִ֥ים וְהַתִּֽמֹרִ֖ים עֲשׂוּיִ֑ם וְקִ֖יר הַׄהֵׄיׄכָֽׄלׄ׃
   - `BenChayyim (1525)`: מֵהָאָ֙רֶץ֙ עַד־מֵעַ֣ל הַפֶּ֔תַח הַכְּרוּבִ֥ים וְהַתִּֽמֹרִ֖ים עֲשׂוּיִ֑ם וְקִ֖יר הַׄהֵׄיׄכָֽׄלׄ׃
   - `Letteris (1852)`: מֵֽהָאָ֨רֶץ֨ עַד־מֵעַ֣ל הַפֶּ֔תַח הַכְּרוּבִ֥ים וְהַתִּֽמֹרִ֖ים עֲשׂוּיִ֑ם וְקִ֖יר הַֽׄהֵׄיכָֽׄלׄ׃
+  - `BHS (BHSA)`: מֵהָאָ֨רֶץ֙ עַד־מֵעַ֣ל הַפֶּ֔תַח הַכְּרוּבִ֥ים וְהַתִּֽמֹרִ֖ים עֲשׂוּיִ֑ם וְקִ֖יר הַׄהֵׄיׄכָֽׄלׄ׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 1 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -348,6 +613,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: הַֽהֵיכָ֖ל מְזוּזַ֣ת רְבֻעָ֑ה וּפְנֵ֣י הַקֹּ֔דֶשׁ הַמַּרְאֶ֖ה כַּמַּרְאֶֽה׃
   - `BenChayyim (1525)`: הַֽהֵיכָ֖ל מְזוּזַ֣ת רְבֻעָ֑ה וּפְנֵ֣י הַקֹּ֔דֶשׁ הַמַּרְאֶ֖ה כַּמַּרְאֶֽה׃
   - `Letteris (1852)`: הַֽהֵיכָ֖ל מְזוּזַ֣ת רְבֻעָ֑ה וּפְנֵ֣י הַקֹּ֔דֶשׁ הַמַּרְאֶ֖ה כַּמַּרְאֶֽה׃
+  - `BHS (BHSA)`: הַֽהֵיכָ֖ל מְזוּזַ֣ת רְבֻעָ֑ה וּפְנֵ֣י הַקֹּ֔דֶשׁ הַמַּרְאֶ֖ה כַּמַּרְאֶֽה׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 1 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -356,6 +622,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: הַמִּזְבֵּ֡חַ עֵ֣ץ שָׁלוֹשׁ֩ אַמּ֨וֹת גָּבֹ֜הַּ וְאָרְכּ֣וֹ שְׁתַּֽיִם־אַמּ֗וֹת וּמִקְצֹֽעוֹתָיו֙ ל֔וֹ וְאָרְכּ֥וֹ וְקִֽירֹתָ֖יו עֵ֑ץ וַיְדַבֵּ֣ר אֵלַ֔י זֶ֚ה הַשֻּׁלְחָ֔ן אֲשֶׁ֖ר לִפְנֵ֥י יְהוָֽה׃
   - `BenChayyim (1525)`: הַמִּזְבֵּ֡חַ עֵ֣ץ שָׁלוֹשׁ֩ אַמֹּ֨ות גָּבֹ֜הַּ וְאָרְכֹּ֣ו שְׁתַּֽיִם־אַמֹּ֗ות וּמִקְצֹֽעוֹתָיו֙ ל֔וֹ וְאָרְכֹּ֥ו וְקִֽירֹתָ֖יו עֵ֑ץ וַיְדַבֵּ֣ר אֵלַ֔י זֶ֚ה הַשֻּׁלְחָ֔ן אֲשֶׁ֖ר לִפְנֵ֥י יְהוָֽה׃
   - `Letteris (1852)`: הַמִּזְבֵּ֡חַ עֵ֣ץ שָׁלוֹשׁ֩ אַמּ֨וֹת גָּבֹ֜הַּ וְאָרְכּ֣וֹ שְׁתַּ֣יִם אַמּ֗וֹת וּמִקְצֹֽעוֹתָי֙ו ל֔וֹ וְאָרְכּ֥וֹ וְקִֽירֹתָ֖יו עֵ֑ץ וַיְדַבֵּ֣ר אֵלַ֔י זֶ֚ה הַשֻּׁלְחָ֔ן אֲשֶׁ֖ר לִפְנֵ֥י יְהֹוָֽה׃
+  - `BHS (BHSA)`: הַמִּזְבֵּ֡חַ עֵ֣ץ שָׁלֹושׁ֩ אַמֹּ֨ות גָּבֹ֜הַּ וְאָרְכֹּ֣ו שְׁתַּֽיִם־אַמֹּ֗ות וּמִקְצֹֽעֹותָיו֙ לֹ֔ו וְאָרְכֹּ֥ו וְקִֽירֹתָ֖יו עֵ֑ץ וַיְדַבֵּ֣ר אֵלַ֔י זֶ֚ה הַשֻּׁלְחָ֔ן אֲשֶׁ֖ר לִפְנֵ֥י יְהוָֽה׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 4 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -364,6 +631,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וּשְׁתַּ֧יִם דְּלָת֛וֹת לַֽהֵיכָ֖ל וְלַקֹּֽדֶשׁ׃
   - `BenChayyim (1525)`: וּשְׁתַּ֧יִם דְּלָת֛וֹת לַֽהֵיכָ֖ל וְלַקֹּֽדֶשׁ׃
   - `Letteris (1852)`: וּשְׁתַּ֧יִם דְּלָת֛וֹת לַֽהֵיכָ֖ל וְלַקֹּֽדֶשׁ׃
+  - `BHS (BHSA)`: וּשְׁתַּ֧יִם דְּלָתֹ֛ות לַֽהֵיכָ֖ל וְלַקֹּֽדֶשׁ׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 1 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 24 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -372,6 +640,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וּשְׁתַּ֥יִם דְּלָת֖וֹת לַדְּלָת֑וֹת שְׁ֚תַּיִם מוּסַבּ֣וֹת דְּלָת֔וֹת שְׁ֚תַּיִם לְדֶ֣לֶת אֶחָ֔ת וּשְׁתֵּ֥י דְלָת֖וֹת לָאַחֶֽרֶת׃
   - `BenChayyim (1525)`: וּשְׁתַּ֥יִם דְּלָת֖וֹת לַדְּלָת֑וֹת שְׁ֚תַּיִם מוּסַבֹּ֣ות דְּלָת֔וֹת שְׁ֚תַּיִם לְדֶ֣לֶת אֶחָ֔ת וּשְׁתֵּ֥י דְלָת֖וֹת לָאַחֶֽרֶת׃
   - `Letteris (1852)`: וּשְׁתַּ֥יִם דְּלָת֖וֹת לַדְּלָת֑וֹת שְׁתַּ֨יִם֨ מֽוּסַבּ֣וֹת דְּלָת֔וֹת שְׁתַּ֨יִם֙ לְדֶ֣לֶת אֶחָ֔ת וּשְׁתֵּ֥י דְלָת֖וֹת לָֽאַחֶֽרֶת׃
+  - `BHS (BHSA)`: וּשְׁתַּ֥יִם דְּלָתֹ֖ות לַדְּלָתֹ֑ות שְׁ֚תַּיִם מוּסַבֹּ֣ות דְּלָתֹ֔ות שְׁ֚תַּיִם לְדֶ֣לֶת אֶחָ֔ת וּשְׁתֵּ֥י דְלָתֹ֖ות לָאַחֶֽרֶת׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 1 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 25 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -380,6 +649,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וַעֲשׂוּיָ֨ה אֲלֵיהֶ֜ן אֶל־דַּלְת֤וֹת הַֽהֵיכָל֙ כְּרוּבִ֣ים וְתִֽמֹרִ֔ים כַּאֲשֶׁ֥ר עֲשׂוּיִ֖ם לַקִּיר֑וֹת וְעָ֥ב עֵ֛ץ אֶל־פְּנֵ֥י הָאוּלָ֖ם מֵהַחֽוּץ׃
   - `BenChayyim (1525)`: וַעֲשׂוּיָ֨ה אֲלֵיהֶ֜ן אֶל־דַּלְת֤וֹת הַֽהֵיכָל֙ כְּרוּבִ֣ים וְתִֽמֹרִ֔ים כַּאֲשֶׁ֥ר עֲשׂוּיִ֖ם לַקִּיר֑וֹת וְעָ֥ב עֵ֛ץ אֶל־פְּנֵ֥י הָאוּלָ֖ם מֵהַחֽוּץ׃
   - `Letteris (1852)`: וַֽעֲשׂוּיָ֙ה אֲלֵיהֶ֜ן אֶל־דַּלְת֤וֹת הַֽהֵיכָל֨ כְּרוּבִ֣ים וְתִֽמֹֿרִ֔ים כַּֽאֲשֶׁ֥ר עֲשׂוּיִ֖ם לַקִּיר֑וֹת וְעָ֥ב עֵ֛ץ אֶל־פְּנֵ֥י הָֽאוּלָ֖ם מֵֽהַחֽוּץ׃
+  - `BHS (BHSA)`: וַעֲשׂוּיָ֨ה אֲלֵיהֶ֜ן אֶל־דַּלְתֹ֤ות הַֽהֵיכָל֙ כְּרוּבִ֣ים וְתִֽמֹרִ֔ים כַּאֲשֶׁ֥ר עֲשׂוּיִ֖ם לַקִּירֹ֑ות וְעָ֥ב עֵ֛ץ אֶל־פְּנֵ֥י הָאוּלָ֖ם מֵהַחֽוּץ׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 2 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).
 
 ### Verse 26 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -388,4 +658,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `WLC (L)`: וְחַלּוֹנִ֨ים אֲטֻמ֤וֹת וְתִֽמֹרִים֙ מִפּ֣וֹ וּמִפּ֔וֹ אֶל־כִּתְפ֖וֹת הָֽאוּלָ֑ם וְצַלְע֥וֹת הַבַּ֖יִת וְהָעֻבִּֽים׃
   - `BenChayyim (1525)`: וְחַלֹּונִ֨ים אֲטֻמ֤וֹת וְתִֽמֹרִים֙ מִפֹּ֣ו וּמִפֹּ֔ו אֶל־כִּתְפ֖וֹת הָֽאוּלָ֑ם וְצַלְע֥וֹת הַבַּ֖יִת וְהָעֻבִּֽים׃
   - `Letteris (1852)`: וְחַלּוֹנִ֨ים אֲטֻמֹֿ֤ות וְתִֽמֹֿרִים֨ מִפּ֣וֹ וּמִפּ֔וֹ אֶל־כִּתְפ֖וֹת הָֽאוּלָ֑ם וְצַלְע֥וֹת הַבַּ֖יִת וְהָֽעֻבִּֽים׃
+  - `BHS (BHSA)`: וְחַלֹּונִ֨ים אֲטֻמֹ֤ות וְתִֽמֹרִים֙ מִפֹּ֣ו וּמִפֹּ֔ו אֶל־כִּתְפֹ֖ות הָֽאוּלָ֑ם וְצַלְעֹ֥ות הַבַּ֖יִת וְהָעֻבִּֽים׃
 - **Philological Rationale:** Substantively unanimous across MAM (Aleppo), WLC (L). Normalised 1 surface variation(s) (Masoretic cantillation / meteg / qamats-qatan / divine-name pointing convention).

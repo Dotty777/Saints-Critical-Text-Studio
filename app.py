@@ -21,6 +21,7 @@ from studio.catalog import (
     CRITICAL_OUTPUT_ROOTS,
     DIVISIONS,
     BookSpec,
+    chapters_for_language,
     get_books_for_language,
 )
 from studio.engine import CriticalTextEngine
@@ -61,6 +62,7 @@ class CriticalTextDesktopApp:
         self.current_book_slug = tk.StringVar(value="genesis")
         self.current_chapter = tk.IntVar(value=1)
         self.home_view_mode = tk.StringVar(value="scripture")
+        self.show_translit_var = tk.BooleanVar(value=True)
 
         self.brain_var = tk.StringVar(value=self.engine.config.provider_id)
         self.offline_lock_var = tk.BooleanVar(value=self.engine.config.offline_locked)
@@ -260,6 +262,13 @@ class CriticalTextDesktopApp:
                 command=self._render_home_reader,
             ).pack(side="left", padx=(0, 12))
 
+        ttk.Checkbutton(
+            actions,
+            text="Aa Transliteration (Greek/Hebrew)",
+            variable=self.show_translit_var,
+            command=self._on_translit_toggled,
+        ).pack(side="left", padx=(4, 10))
+
         ttk.Button(
             actions,
             text="📂 Open Edition Home Folder",
@@ -335,6 +344,15 @@ class CriticalTextDesktopApp:
         self.home_reader_text.tag_configure("locked", background="#DCFCE7")
         self.home_reader_text.tag_configure("mono", font=self.font_mono)
         self.home_reader_text.tag_configure("rtl", justify="right")
+        self.home_reader_text.tag_configure("ltr", justify="left")
+        self.home_reader_text.tag_configure(
+            "translit",
+            font=("Segoe UI", 10, "italic"),
+            foreground="#475569",
+            lmargin1=24,
+            lmargin2=24,
+            spacing3=8,
+        )
         self.home_reader_text.pack(side="left", fill="both", expand=True)
         hr_scroll.pack(side="right", fill="y")
         split.add(reader_box, weight=4)
@@ -387,7 +405,14 @@ class CriticalTextDesktopApp:
             bar,
             text="📂 Open Edition Home Folder",
             command=self._open_output_folder,
-        ).pack(side="left", padx=(0, 6))
+        ).pack(side="left", padx=(0, 8))
+
+        ttk.Checkbutton(
+            bar,
+            text="Aa Transliteration",
+            variable=self.show_translit_var,
+            command=self._on_translit_toggled,
+        ).pack(side="left", padx=(4, 8))
 
         ttk.Button(
             bar,
@@ -423,6 +448,15 @@ class CriticalTextDesktopApp:
         self.continuous_text.tag_configure("contested", background="#FEF3C7")
         self.continuous_text.tag_configure("locked", background="#DCFCE7")
         self.continuous_text.tag_configure("rtl", justify="right")
+        self.continuous_text.tag_configure("ltr", justify="left")
+        self.continuous_text.tag_configure(
+            "translit",
+            font=("Segoe UI", 9, "italic"),
+            foreground="#475569",
+            lmargin1=18,
+            lmargin2=18,
+            spacing3=6,
+        )
         self.continuous_text.pack(side="left", fill="both", expand=True)
         r_scroll.pack(side="right", fill="y")
         left_pane.add(reader_frame, weight=2)
@@ -462,7 +496,27 @@ class CriticalTextDesktopApp:
         edit_frame = ttk.LabelFrame(right_pane, text=" Reconstructed Critical Text (Editable / Lockable) ", padding=6)
         edit_frame.pack(fill="x", pady=(0, 8))
         self.verse_edit_text = tk.Text(edit_frame, height=3, wrap="word", font=self.font_scripture, padx=6, pady=4)
-        self.verse_edit_text.pack(fill="x", pady=(0, 6))
+        self.verse_edit_text.pack(fill="x", pady=(0, 4))
+
+        ttk.Label(
+            edit_frame,
+            text="Latinized Pronunciation (English-Friendly Transliteration):",
+            font=("Segoe UI", 8, "bold"),
+            foreground="#475569",
+        ).pack(anchor="w")
+        self.verse_translit_text = tk.Text(
+            edit_frame,
+            height=2,
+            wrap="word",
+            font=("Segoe UI", 10, "italic"),
+            bg="#F8FAFC",
+            fg="#334155",
+            padx=6,
+            pady=3,
+            relief="flat",
+            state="disabled",
+        )
+        self.verse_translit_text.pack(fill="x", pady=(2, 6))
 
         btn_row = ttk.Frame(edit_frame)
         btn_row.pack(fill="x")
@@ -508,6 +562,7 @@ class CriticalTextDesktopApp:
         self.witness_matrix_text.configure(yscrollcommand=wm_scroll.set)
         self.witness_matrix_text.tag_configure("sig", font=self.font_ui_bold, foreground="#1E3A8A")
         self.witness_matrix_text.tag_configure("grk", font=self.font_scripture)
+        self.witness_matrix_text.tag_configure("tr", font=("Segoe UI", 9, "italic"), foreground="#475569", lmargin1=16, lmargin2=16)
         self.witness_matrix_text.tag_configure("noise_hdr", font=self.font_ui_bold, foreground="#B91C1C")
         self.witness_matrix_text.pack(side="left", fill="both", expand=True)
         wm_scroll.pack(side="right", fill="y")
@@ -762,7 +817,7 @@ class CriticalTextDesktopApp:
             if not div_books:
                 continue
             div_saved_cnt = sum(len(saved_by_book.get(b.slug, [])) for b in div_books)
-            div_tot_cnt = sum(b.chapters for b in div_books)
+            div_tot_cnt = sum(chapters_for_language(b, lang) for b in div_books)
             div_iid = f"div:{div['id']}"
             self.lib_tree.insert(
                 "",
@@ -783,7 +838,7 @@ class CriticalTextDesktopApp:
                     "end",
                     iid=b_iid,
                     text=f"{b.order:02d} · {b.title}",
-                    values=(f"{len(b_saved)}/{b.chapters}", status_txt),
+                    values=(f"{len(b_saved)}/{chapters_for_language(b, lang)}", status_txt),
                     open=bool(b_saved),
                     tags=(b_tag,),
                 )
@@ -883,14 +938,38 @@ class CriticalTextDesktopApp:
                 f"{ch_data['variant_verse_count']} Apparatus Units  ·  Updated {ch_data['updated_at']}\n\n",
                 ("meta",),
             )
+            show_tr = bool(self.show_translit_var.get()) and lang in ("greek", "hebrew")
             for vr in ch_data.get("verses", []):
-                self.home_reader_text.insert("end", f"{vr['verse']} ", ("vnum",))
-                tags = ("locked",) if vr.get("human_locked") else ()
-                self.home_reader_text.insert("end", f"{vr['critical_text']}\n", tags)
-            if lang == "hebrew":
-                self.home_reader_text.tag_add("rtl", "3.0", "end")
+                v_tags = ("vnum", "rtl") if lang == "hebrew" else ("vnum",)
+                self.home_reader_text.insert("end", f"{vr['verse']} ", v_tags)
+                t_tags: List[str] = []
+                if vr.get("human_locked"):
+                    t_tags.append("locked")
+                if lang == "hebrew":
+                    t_tags.append("rtl")
+                self.home_reader_text.insert("end", f"{vr['critical_text']}\n", tuple(t_tags))
+                if show_tr:
+                    tr = self.engine.transliterate(str(vr["critical_text"]), lang)
+                    if tr:
+                        self.home_reader_text.insert("end", f"{tr}\n", ("translit", "ltr"))
 
         self.home_reader_text.configure(state="disabled")
+
+    def _on_translit_toggled(self) -> None:
+        """Refresh Library Reader, Collation Workbench, and Tab 5 Concordance when transliteration is toggled."""
+        self._render_home_reader()
+        if self.loaded_chapter_data:
+            sel_v = int(self.selected_verse_obj["verse"]) if self.selected_verse_obj else None
+            self._render_chapter(self.loaded_chapter_data)
+            if sel_v is not None and self.verse_tree.exists(str(sel_v)):
+                self.verse_tree.selection_set(str(sel_v))
+                self.verse_tree.see(str(sel_v))
+                self._on_verse_selected()
+        if hasattr(self, "conc_atom_tree"):
+            self._refresh_concordance_atoms()
+        if hasattr(self, "conc_canvas") and self.conc_loaded_graph:
+            self._draw_concordance_graph()
+            self._populate_concordance_occurrences()
 
     def _jump_from_home_to_workbench(self) -> None:
         slug = self.home_selected_book_slug
@@ -908,7 +987,7 @@ class CriticalTextDesktopApp:
             if b.slug == slug:
                 self.book_combo.current(idx)
                 self.current_book_slug.set(slug)
-                self.ch_spin.configure(to=b.chapters)
+                self.ch_spin.configure(to=chapters_for_language(b, self.current_lang.get()))
                 break
         self.current_chapter.set(ch_num)
         self.notebook.select(self.tab_workbench)
@@ -921,7 +1000,7 @@ class CriticalTextDesktopApp:
             return
         book = BOOKS_BY_SLUG[slug]
         saved_nums = {int(r["chapter"]) for r in self.engine.list_saved_chapters(lang) if r["book_slug"] == slug}
-        next_ch = next((c for c in range(1, book.chapters + 1) if c not in saved_nums), 1)
+        next_ch = next((c for c in range(1, chapters_for_language(book, lang) + 1) if c not in saved_nums), 1)
 
         def _work() -> Dict[str, Any]:
             return self.engine.collate_and_adjudicate(lang, slug, next_ch, preserve_human_locks=True)
@@ -1020,7 +1099,7 @@ class CriticalTextDesktopApp:
         if self.books_in_div:
             self.book_combo.current(0)
             self.current_book_slug.set(self.books_in_div[0].slug)
-            self.ch_spin.configure(to=self.books_in_div[0].chapters)
+            self.ch_spin.configure(to=chapters_for_language(self.books_in_div[0], lang))
             self.current_chapter.set(1)
 
     def _on_division_changed(self, _event: Any = None) -> None:
@@ -1032,7 +1111,7 @@ class CriticalTextDesktopApp:
         if 0 <= idx < len(self.books_in_div):
             b = self.books_in_div[idx]
             self.current_book_slug.set(b.slug)
-            self.ch_spin.configure(to=b.chapters)
+            self.ch_spin.configure(to=chapters_for_language(b, self.current_lang.get()))
             self.current_chapter.set(1)
             self._on_chapter_selected()
 
@@ -1083,9 +1162,10 @@ class CriticalTextDesktopApp:
         lang = self.current_lang.get()
         slug = self.current_book_slug.get()
         book = BOOKS_BY_SLUG[slug]
+        total_ch = chapters_for_language(book, lang)
         if not messagebox.askyesno(
             "Batch Collate Book",
-            f"Collate and adjudicate all {book.chapters} chapters of {book.title} ({lang.title()}) offline and save them into Saints-{lang.title()}-Critical-Text?",
+            f"Collate and adjudicate all {total_ch} chapters of {book.title} ({lang.title()}) offline and save them into Saints-{lang.title()}-Critical-Text?",
             parent=self.root,
         ):
             return
@@ -1093,10 +1173,10 @@ class CriticalTextDesktopApp:
         def _work() -> tuple[int, List[str]]:
             count = 0
             skipped: List[str] = []
-            for c in range(1, book.chapters + 1):
+            for c in range(1, total_ch + 1):
                 self.ui_queue.put(
                     lambda ch_n=c: self.status_var.set(
-                        f"Batch Collating {book.title}: Chapter {ch_n} of {book.chapters}..."
+                        f"Batch Collating {book.title}: Chapter {ch_n} of {total_ch}..."
                     )
                 )
                 try:
@@ -1113,7 +1193,7 @@ class CriticalTextDesktopApp:
             skipped_txt = ("\n\nSkipped:\n" + "\n".join(skipped[:12])) if skipped else ""
             messagebox.showinfo(
                 "Batch Collation Complete",
-                f"Collated {done_count} of {book.chapters} chapters of {book.title} ({lang.title()}).\n\nSaved inside Studio at:\n{CRITICAL_OUTPUT_ROOTS[lang] / book.division / book.folder_name}{skipped_txt}",
+                f"Collated {done_count} of {total_ch} chapters of {book.title} ({lang.title()}).\n\nSaved inside Studio at:\n{CRITICAL_OUTPUT_ROOTS[lang] / book.division / book.folder_name}{skipped_txt}",
                 parent=self.root,
             )
 
@@ -1124,18 +1204,26 @@ class CriticalTextDesktopApp:
         verses = data.get("verses", [])
 
         # Render continuous text
+        lang = str(data.get("language", ""))
+        show_tr = bool(self.show_translit_var.get()) and lang in ("greek", "hebrew")
         self.continuous_text.configure(state="normal")
         self.continuous_text.delete("1.0", "end")
         for vr in verses:
-            self.continuous_text.insert("end", f"{vr['verse']} ", ("vnum",))
-            tags = ()
+            v_tags = ("vnum", "rtl") if lang == "hebrew" else ("vnum",)
+            self.continuous_text.insert("end", f"{vr['verse']} ", v_tags)
+            t_tags: List[str] = []
             if vr.get("human_locked"):
-                tags = ("locked",)
+                t_tags.append("locked")
             elif vr.get("apparatus"):
-                tags = ("contested",)
-            self.continuous_text.insert("end", f"{vr['critical_text']}  ", tags)
-        if str(data.get("language", "")) == "hebrew":
-            self.continuous_text.tag_add("rtl", "1.0", "end")
+                t_tags.append("contested")
+            if lang == "hebrew":
+                t_tags.append("rtl")
+            suffix = "\n" if show_tr else "  "
+            self.continuous_text.insert("end", f"{vr['critical_text']}{suffix}", tuple(t_tags))
+            if show_tr:
+                tr = self.engine.transliterate(str(vr["critical_text"]), lang)
+                if tr:
+                    self.continuous_text.insert("end", f"{tr}\n", ("translit", "ltr"))
         self.continuous_text.configure(state="disabled")
 
         # Render verse table
@@ -1190,11 +1278,25 @@ class CriticalTextDesktopApp:
         lock_badge = " [HUMAN LOCKED]" if vr.get("human_locked") else (" [⚑ NEEDS REVIEW]" if vr.get("needs_review") else "")
         self.inspector_hdr.configure(text=f"{ch_title} {ch_num}:{vr['verse']}{lock_badge}")
 
+        lang = str(self.loaded_chapter_data.get("language", "")) if self.loaded_chapter_data else ""
+        show_tr = bool(self.show_translit_var.get()) and lang in ("greek", "hebrew")
+
         self.verse_edit_text.delete("1.0", "end")
         self.verse_edit_text.insert("1.0", vr["critical_text"])
         self.verse_edit_text.tag_configure("rtl", justify="right")
-        if self.loaded_chapter_data and self.loaded_chapter_data.get("language") == "hebrew":
+        if lang == "hebrew":
             self.verse_edit_text.tag_add("rtl", "1.0", "end")
+
+        # Populate Latinized Pronunciation strip
+        self.verse_translit_text.configure(state="normal")
+        self.verse_translit_text.delete("1.0", "end")
+        if show_tr:
+            self.verse_translit_text.insert("1.0", self.engine.transliterate(str(vr["critical_text"]), lang))
+        elif lang == "latin":
+            self.verse_translit_text.insert("1.0", "— Latin text (already in the Latin alphabet) —")
+        else:
+            self.verse_translit_text.insert("1.0", "— Transliteration hidden (enable 'Aa Transliteration' above) —")
+        self.verse_translit_text.configure(state="disabled")
 
         # Populate Apparatus Listbox
         self.app_listbox.delete(0, "end")
@@ -1202,11 +1304,13 @@ class CriticalTextDesktopApp:
         for a_idx, a in enumerate(vr.get("apparatus", [])):
             lemma = a["lemma"]
             lwits = " ".join(a.get("lemma_witnesses", []))
+            l_tr = f" [{self.engine.transliterate(str(lemma), lang)}]" if show_tr and lemma else ""
             for v_idx, var in enumerate(a.get("variants", [])):
                 rdg = var["reading"]
                 vwits = " ".join(var.get("witnesses", []))
+                r_tr = f" [{self.engine.transliterate(str(rdg), lang)}]" if show_tr and rdg else ""
                 prefix = "[whole verse] " if a.get("kind") == "verse" else ""
-                self.app_listbox.insert("end", f"{prefix}{lemma} ({lwits})  ]  {rdg} ({vwits})")
+                self.app_listbox.insert("end", f"{prefix}{lemma}{l_tr} ({lwits})  ]  {rdg}{r_tr} ({vwits})")
                 self._current_variant_choices.append((a_idx, v_idx))
         if not self._current_variant_choices:
             self.app_listbox.insert("end", "No substantive variants — witnesses agree on underlying wording.")
@@ -1220,6 +1324,10 @@ class CriticalTextDesktopApp:
             ref_note = f" [numbered {refs[sig]} in this witness]" if sig in refs else ""
             self.witness_matrix_text.insert("end", f"• {sig}{ref_note}: ", ("sig",))
             self.witness_matrix_text.insert("end", f"{wtxt}\n", ("grk",))
+            if show_tr and wtxt:
+                w_tr = self.engine.transliterate(str(wtxt), lang)
+                if w_tr:
+                    self.witness_matrix_text.insert("end", f"↳ {w_tr}\n", ("tr",))
         for sig in vr.get("absent_witnesses", []) or []:
             self.witness_matrix_text.insert("end", f"• {sig}: ", ("sig",))
             self.witness_matrix_text.insert("end", "— verse absent from this witness —\n")
@@ -1588,30 +1696,15 @@ class CriticalTextDesktopApp:
         banner.pack(fill="x", padx=8, pady=(8, 6))
 
         self.conc_banner_title_var = tk.StringVar(
-            value="THE SAINTS CONCORDANCE — lemmas & roots from tagged Hebrew, Greek and Latin editions (Saints.Bible verse numbers)"
+            value="THE SAINTS CONCORDANCE — lemmas, roots & parses from tagged Hebrew, Greek and Latin editions (Saints.Bible verse numbers)"
         )
         self.conc_banner_metrics_var = tk.StringVar(value="Loading Concordance statistics...")
+        self.conc_banner_submetrics_var = tk.StringVar(value="")
         self.conc_savings_badge_var = tk.StringVar(value="Pack: not exported yet")
 
-        left_b = tk.Frame(banner, bg="#1E293B")
-        left_b.pack(side="left", fill="x", expand=True)
-        tk.Label(
-            left_b,
-            textvariable=self.conc_banner_title_var,
-            fg="#F8FAFC",
-            bg="#1E293B",
-            font=("Segoe UI Semibold", 11),
-        ).pack(anchor="w")
-        tk.Label(
-            left_b,
-            textvariable=self.conc_banner_metrics_var,
-            fg="#93C5FD",
-            bg="#1E293B",
-            font=("Consolas", 9),
-        ).pack(anchor="w")
-
+        # Pack the right-hand badge first so wide metrics text never pushes it off-screen.
         badge = tk.Frame(banner, bg="#0F172A", padx=12, pady=6, highlightthickness=1, highlightbackground="#334155")
-        badge.pack(side="right")
+        badge.pack(side="right", padx=(12, 0))
         tk.Label(
             badge,
             textvariable=self.conc_savings_badge_var,
@@ -1620,39 +1713,87 @@ class CriticalTextDesktopApp:
             font=("Segoe UI", 9, "bold"),
         ).pack()
 
+        left_b = tk.Frame(banner, bg="#1E293B")
+        left_b.pack(side="left", fill="x", expand=True)
+        self._conc_banner_title_lbl = tk.Label(
+            left_b,
+            textvariable=self.conc_banner_title_var,
+            fg="#F8FAFC",
+            bg="#1E293B",
+            font=("Segoe UI Semibold", 11),
+            anchor="w",
+            justify="left",
+        )
+        self._conc_banner_title_lbl.pack(anchor="w", fill="x")
+        self._conc_banner_metrics_lbl = tk.Label(
+            left_b,
+            textvariable=self.conc_banner_metrics_var,
+            fg="#93C5FD",
+            bg="#1E293B",
+            font=("Consolas", 9),
+            anchor="w",
+            justify="left",
+        )
+        self._conc_banner_metrics_lbl.pack(anchor="w", fill="x")
+        self._conc_banner_submetrics_lbl = tk.Label(
+            left_b,
+            textvariable=self.conc_banner_submetrics_var,
+            fg="#CBD5E1",
+            bg="#1E293B",
+            font=("Consolas", 8),
+            anchor="w",
+            justify="left",
+        )
+        self._conc_banner_submetrics_lbl.pack(anchor="w", fill="x")
+
+        def _sync_conc_banner_wrap(event: Any) -> None:
+            wrap = max(int(event.width) - 8, 320)
+            self._conc_banner_title_lbl.configure(wraplength=wrap)
+            self._conc_banner_metrics_lbl.configure(wraplength=wrap)
+            self._conc_banner_submetrics_lbl.configure(wraplength=wrap)
+
+        left_b.bind("<Configure>", _sync_conc_banner_wrap)
+
         # 2. Search, Filter & Offline Pipeline Toolbar
         tbar = ttk.Frame(self.tab_concordance, padding=(8, 2))
         tbar.pack(fill="x")
 
-        ttk.Label(tbar, text="Search Root / Sense / Strong's:", font=self.font_ui_bold).pack(side="left", padx=(0, 4))
-        self.conc_search_entry = ttk.Entry(tbar, textvariable=self.conc_search_var, width=24, font=self.font_ui)
+        ttk.Label(tbar, text="Search Root / Translit / Strong's:", font=self.font_ui_bold).pack(side="left", padx=(0, 4))
+        self.conc_search_entry = ttk.Entry(tbar, textvariable=self.conc_search_var, width=22, font=self.font_ui)
         self.conc_search_entry.pack(side="left", padx=(0, 4))
         self.conc_search_entry.bind("<Return>", lambda _e: self._refresh_concordance_tab())
 
         ttk.Button(tbar, text="🔍 Search", command=self._refresh_concordance_tab).pack(side="left", padx=(0, 3))
-        ttk.Button(tbar, text="✕", width=3, command=self._clear_concordance_search).pack(side="left", padx=(0, 10))
+        ttk.Button(tbar, text="✕", width=3, command=self._clear_concordance_search).pack(side="left", padx=(0, 8))
 
         ttk.Label(tbar, text="Lang:", font=self.font_ui_bold).pack(side="left", padx=(0, 4))
         self.conc_lang_combo = ttk.Combobox(
             tbar,
             state="readonly",
-            width=12,
+            width=9,
             values=["all", "heb", "arc", "grc", "lat"],
             textvariable=self.conc_lang_var,
         )
-        self.conc_lang_combo.pack(side="left", padx=(0, 8))
+        self.conc_lang_combo.pack(side="left", padx=(0, 6))
         self.conc_lang_combo.bind("<<ComboboxSelected>>", lambda _e: self._refresh_concordance_tab())
 
         ttk.Label(tbar, text="Theme:", font=self.font_ui_bold).pack(side="left", padx=(0, 4))
         self.conc_col_combo = ttk.Combobox(
             tbar,
             state="readonly",
-            width=15,
+            width=14,
             values=["all", "curated_rainbow", "indigo", "blue", "violet", "yellow", "orange", "green", "red"],
             textvariable=self.conc_colour_var,
         )
         self.conc_col_combo.pack(side="left", padx=(0, 8))
         self.conc_col_combo.bind("<<ComboboxSelected>>", lambda _e: self._refresh_concordance_tab())
+
+        ttk.Checkbutton(
+            tbar,
+            text="Aa Transliteration",
+            variable=self.show_translit_var,
+            command=self._on_translit_toggled,
+        ).pack(side="left", padx=(2, 6))
 
         ttk.Button(
             tbar,
@@ -1745,8 +1886,8 @@ class CriticalTextDesktopApp:
         self.conc_atom_tree.heading("detail", text="Core Image / Morpheme Function")
         self.conc_atom_tree.heading("count", text="Stems")
         self.conc_atom_tree.column("lang", width=48, anchor="center", stretch=False)
-        self.conc_atom_tree.column("key", width=115, anchor="w", stretch=False)
-        self.conc_atom_tree.column("detail", width=225, anchor="w")
+        self.conc_atom_tree.column("key", width=155, anchor="w", stretch=False)
+        self.conc_atom_tree.column("detail", width=195, anchor="w")
         self.conc_atom_tree.column("count", width=55, anchor="center", stretch=False)
 
         at_scroll = ttk.Scrollbar(tab_atoms, orient="vertical", command=self.conc_atom_tree.yview)
@@ -1877,18 +2018,34 @@ class CriticalTextDesktopApp:
         lemmas = st.get("lemmas_used_by_lang") or {}
         roots = st.get("roots_used_by_lang") or {}
         parts = []
+        tot_content = 0
+        tot_func = 0
+        tot_indexed = 0
+        tot_morph = 0
         for lang in ("hebrew", "greek", "latin"):
             c = (st.get("coverage") or {}).get(lang)
             if c and c.get("tokens"):
                 pct = 100.0 * c["indexed"] / c["tokens"]
-                parts.append(f"{lang.title()} {c['indexed']:,}/{c['tokens']:,} words ({pct:.0f}%), {c['untagged']:,} untagged")
-        lr = " · ".join(f"{k.upper()} {lemmas.get(k, 0):,}/{roots.get(k, 0):,}" for k in sorted(set(lemmas) | set(roots)))
-        when = f"  |  Built {st['last_build_at']} in {st['last_build_seconds']:.0f} s" if st.get("last_build_at") else ""
+                parts.append(f"{lang.title()} {c['indexed']:,}/{c['tokens']:,} ({pct:.1f}%, {c['untagged']:,} untagged)")
+                tot_indexed += int(c.get("indexed", 0))
+                tot_content += int(c.get("content_words", c.get("indexed", 0)))
+                tot_func += int(c.get("function_words", 0))
+                tot_morph += int(c.get("with_morph", 0))
         self.conc_banner_metrics_var.set(
-            (" | ".join(parts) or "Not built yet — click 🔄 Rebuild All Books")
-            + (f"  |  Lemmas/roots in use: {lr}" if lr else "")
-            + f"  |  Hub alignments: {st['total_alignments']:,} ({st['locked_tokens']} 🔒)" + when
+            ("Indexed: " + "  |  ".join(parts)) if parts else "Not built yet — click 🔄 Rebuild All Books"
         )
+        sub_parts = []
+        if tot_indexed:
+            sub_parts.append(f"Content/func: {tot_content:,} / {tot_func:,}")
+            if tot_morph:
+                sub_parts.append(f"Parsed: {tot_morph:,} ({100.0 * tot_morph / tot_indexed:.1f}%)")
+        lr = " · ".join(f"{k.upper()} {lemmas.get(k, 0):,}/{roots.get(k, 0):,}" for k in sorted(set(lemmas) | set(roots)))
+        if lr:
+            sub_parts.append(f"Lemmas/roots: {lr}")
+        sub_parts.append(f"Hub alignments: {st['total_alignments']:,} ({st['locked_tokens']} 🔒)")
+        if st.get("last_build_at"):
+            sub_parts.append(f"Built {st['last_build_at']} ({st['last_build_seconds']:.0f} s)")
+        self.conc_banner_submetrics_var.set("  |  ".join(sub_parts))
         if st["exported_gz_bytes"] > 0:
             self.conc_savings_badge_var.set(f"Pack: {st['exported_gz_bytes'] / 1024.0:,.0f} KB gzip (measured)")
         else:
@@ -1972,15 +2129,18 @@ class CriticalTextDesktopApp:
                     values=(r["lang"].upper(), disp, f"[{r['morph_slot']}] {r['grammatical_fn']}", r["morph_id"]),
                 )
         else:
-            self.conc_atom_tree.heading("key", text="Core Root")
+            show_tr = bool(self.show_translit_var.get())
+            self.conc_atom_tree.heading("key", text="Core Root (Translit)" if show_tr else "Core Root")
             self.conc_atom_tree.heading("detail", text="Irreducible Core Image")
             self.conc_atom_tree.heading("count", text="Stems")
             for r in rows:
                 hno = f"[{r['homograph_no']}]" if int(r["homograph_no"]) > 1 else ""
+                tr = str(r.get("translit") or "").strip()
+                disp = f"{r['root_key']}{hno}  ({tr})" if (show_tr and tr and tr != r["root_key"]) else f"{r['root_key']}{hno}"
                 self.conc_atom_tree.insert(
                     "",
                     "end",
-                    values=(r["lang"].upper(), f"{r['root_key']}{hno}", r["core_idea"], r["stem_count"]),
+                    values=(r["lang"].upper(), disp, r["core_idea"], r["stem_count"]),
                 )
 
     def _on_atom_double_clicked(self, _event: Any = None) -> None:
@@ -1989,7 +2149,7 @@ class CriticalTextDesktopApp:
             return
         vals = self.conc_atom_tree.item(sel[0], "values")
         if len(vals) >= 2:
-            raw_root = str(vals[1]).split("[")[0].strip()
+            raw_root = str(vals[1]).split("(")[0].split("[")[0].strip()
             self.conc_search_var.set(raw_root)
             self._refresh_concordance_tab()
 
@@ -2046,6 +2206,7 @@ class CriticalTextDesktopApp:
             return
 
         active_sid = self.conc_active_sense_id
+        show_tr = bool(self.show_translit_var.get())
         for occ in self.conc_loaded_graph["occurrences"]:
             if active_sid is not None and int(occ["sense_id"]) != active_sid:
                 continue
@@ -2056,6 +2217,8 @@ class CriticalTextDesktopApp:
                 tags.append("locked_occ")
             elif occ.get("alignment_state") not in ("unified", "grc_lat_only"):
                 tags.append("divergent_occ")
+            heb_val = occ.get("heb_formula_translit", occ["heb_formula"]) if show_tr else occ["heb_formula"]
+            grc_val = occ.get("grc_formula_translit", occ["grc_formula"]) if show_tr else occ["grc_formula"]
             self.conc_occ_tree.insert(
                 "",
                 "end",
@@ -2065,8 +2228,8 @@ class CriticalTextDesktopApp:
                     occ["rendered_word"],
                     occ["sense_role"],
                     occ["alignment_state"],
-                    occ["heb_formula"],
-                    occ["grc_formula"],
+                    heb_val,
+                    grc_val,
                     occ["lat_formula"],
                     "🔒" if occ.get("human_locked") else "auto",
                 ),
@@ -2232,18 +2395,26 @@ class CriticalTextDesktopApp:
             line_w = 2.8 if is_active else 1.7
             c.create_line(hx2, hy2, mx, hy2, mx, sy1, sx1, sy1, smooth=True, width=line_w, fill=line_col)
 
+        show_tr = bool(self.show_translit_var.get())
+
         # Draw Column 1: Core Roots
         for i, r in enumerate(roots):
             ry = top_y + i * (root_h + root_gap)
             bg, bd, fg, badge_lbl = lang_styles.get(str(r["lang"]), ("#F1F5F9", "#64748B", "#0F172A", "ROOT"))
             c.create_rectangle(col1_x, ry, col1_x + col1_w, ry + root_h, fill=bg, outline=bd, width=1.5)
             hno = f"[{r['homograph_no']}]" if int(r["homograph_no"]) > 1 else ""
+            r_tr = str(r.get("translit") or "").strip()
+            r_lbl = f"{badge_lbl} · {r['root_key']}{hno}"
+            if show_tr and r_tr and r_tr != r["root_key"]:
+                r_lbl = f"{r_lbl} ({r_tr})"
+            if len(r_lbl) > 28:
+                r_lbl = r_lbl[:27] + "…"
             c.create_text(
                 col1_x + 8, ry + 15,
                 anchor="w",
-                text=f"{badge_lbl} · {r['root_key']}{hno}",
+                text=r_lbl,
                 fill=fg,
-                font=("Segoe UI", 10, "bold"),
+                font=("Segoe UI", 9 if (show_tr and r_tr) else 10, "bold"),
             )
             idea = str(r["core_idea"])
             if len(idea) > 30:
@@ -2256,12 +2427,19 @@ class CriticalTextDesktopApp:
             _, bd, _, _ = lang_styles.get(str(st["lang"]), ("#FFFFFF", "#64748B", "#0F172A", ""))
             c.create_rectangle(col2_x, sy, col2_x + col2_w, sy + stem_h, fill="#FFFFFF", outline=bd, width=1.2)
             strongs_lbl = f" ({st['ext_strongs']})" if st.get("ext_strongs") else ""
+            s_tr = str(st.get("stem_translit") or "").strip()
+            if show_tr and s_tr and s_tr != st["canonical_stem"]:
+                stem_hdr = f"{st['canonical_stem']} · {s_tr}{strongs_lbl}"
+            else:
+                stem_hdr = f"{st['canonical_stem']}{strongs_lbl}"
+            if len(stem_hdr) > 30:
+                stem_hdr = stem_hdr[:29] + "…"
             c.create_text(
                 col2_x + 8, sy + 14,
                 anchor="w",
-                text=f"{st['canonical_stem']}{strongs_lbl}",
+                text=stem_hdr,
                 fill="#0F172A",
-                font=("Palatino Linotype", 10, "bold"),
+                font=("Palatino Linotype", 9 if (show_tr and s_tr) else 10, "bold"),
             )
             form_txt = str(st.get("structural_formula") or st["base_gloss"])
             if len(form_txt) > 32:
@@ -2349,11 +2527,20 @@ class CriticalTextDesktopApp:
             return
         book = BOOKS_BY_SLUG[slug]
         s_ch, s_vs = int(occ["chapter"]), int(occ["verse"])
+        sub = int(occ.get("subverse") or 0)
         lang = self._STREAM_LANG.get(str(occ.get("lang_stream") or ""))
         if occ.get("align_id") is not None or lang is None:
             cur = self.current_lang.get()
             lang = cur if any(b.slug == slug for b in get_books_for_language(cur)) else "greek"
-        targets = self.engine.concordance_verse_in_language(lang, slug, s_ch, s_vs)
+        targets = self.engine.concordance_verse_in_language(lang, slug, s_ch, s_vs, subverse=sub)
+        if not targets and sub:
+            for cand_lang in ("hebrew", "latin", "greek"):
+                if cand_lang == lang:
+                    continue
+                cand_targets = self.engine.concordance_verse_in_language(cand_lang, slug, s_ch, s_vs, subverse=sub)
+                if cand_targets:
+                    lang, targets = cand_lang, cand_targets
+                    break
         if not targets:
             self.status_var.set(f"{book.title} {s_ch}:{s_vs} (Saints.Bible numbering) has no counterpart in the {lang.title()} text.")
             return
@@ -2372,7 +2559,7 @@ class CriticalTextDesktopApp:
             if b.slug == slug:
                 self.book_combo.current(idx)
                 self.current_book_slug.set(slug)
-                self.ch_spin.configure(to=b.chapters)
+                self.ch_spin.configure(to=chapters_for_language(b, lang))
                 break
         self.current_chapter.set(ch_num)
         self.notebook.select(self.tab_workbench)
@@ -2398,8 +2585,11 @@ class CriticalTextDesktopApp:
         info = self.engine.get_verse_concordance(slug, ch_num, vs_num, language=lang)
         self.notebook.select(self.tab_concordance)
         if info["tokens"]:
-            cid = int(info["tokens"][0]["concept_id"])
-            sid = int(info["tokens"][0]["sense_id"])
+            pick = next((t for t in info["tokens"] if t.get("theme_colour")), None) or next(
+                (t for t in info["tokens"] if t.get("is_content", 1)), info["tokens"][0]
+            )
+            cid = int(pick["concept_id"])
+            sid = int(pick["sense_id"])
             self._refresh_concordance_tab(select_concept_id=cid)
             # after the queued <<TreeviewSelect>> of the refresh, so the sense filter is not reset
             self.root.after_idle(lambda: self._load_concordance_concept(cid, active_sense_id=sid))
@@ -2438,10 +2628,18 @@ class CriticalTextDesktopApp:
         lines = []
         for lang, c in (res.get("languages") or {}).items():
             tok = int(c.get("tokens", 0)) or 1
+            cont = int(c.get("content_words", c.get("indexed", 0)))
+            func = int(c.get("function_words", 0))
+            morph = int(c.get("with_morph", 0))
+            extra_v = int(c.get("extra_site_verses", 0))
+            dup_v = int(c.get("skipped_duplicate_verses", 0))
+            dup_tok = int(c.get("tokens_in_duplicate_verses", 0))
+            extra_note = f"; {extra_v:,} extra-site verses" if extra_v else ""
+            dup_note = f"; {dup_v:,} dup/placeholder verses skipped ({dup_tok:,} words)" if dup_v else ""
             lines.append(
                 f"• {lang.title()}: {c.get('indexed', 0):,} of {c.get('tokens', 0):,} words indexed "
-                f"({100.0 * c.get('indexed', 0) / tok:.1f}%); {c.get('function_words', 0):,} function words skipped; "
-                f"{c.get('untagged', 0):,} left untagged; {c.get('tokens_in_unmapped_verses', 0):,} in verses without a Saints.Bible counterpart"
+                f"({100.0 * c.get('indexed', 0) / tok:.1f}% — {cont:,} content + {func:,} function); "
+                f"{morph:,} parsed; {c.get('untagged', 0):,} untagged{extra_note}{dup_note}"
             )
         lines.append(f"• Colour-hub alignment units: {sum((res.get('alignments') or {}).values()):,}")
         if res.get("hub_links_missing"):

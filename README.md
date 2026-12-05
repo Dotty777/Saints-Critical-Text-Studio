@@ -1,8 +1,12 @@
 # Saints Critical Text Studio
 
-**Self-contained, offline-capable desktop app, edition library, and witness gatekeeper for building the open-source Saints Critical Texts of the Bible in Greek, Hebrew and Latin.**
+**Self-contained, offline-capable desktop app, edition library, Saints Concordance, and witness gatekeeper for building the open-source Saints Critical Texts of the Bible in Greek, Hebrew and Latin.**
 
-Licensed under the [MIT License](LICENSE).
+- **Studio Code:** [MIT License](LICENSE)
+- **Saints Concordance Pack:** CC BY 4.0 (Hebrew & Hubs) · CC BY-SA 4.0 (Greek & Latin) · MIT (`saints-concordance-decoder.js`)
+- **Reconstructed Critical Texts (Voting Text / `.tsv`):** Greek OT under [GNU GPL-3.0](LICENSES/GPL-3.0.txt) · Greek NT, Hebrew & Latin under CC BY-SA 4.0 (with GPL-3.0 compatibility where apparatus witnesses use GPL-3.0 repos)
+- **Witness Catalogue (`SEED_VERSION = 9`):** **114 ADMITTED witnesses** (`66` Greek, `21` Hebrew/Aramaic, `27` Latin) — `91` open-licence Tiers 1–4 witnesses plus `23` owner-authorized Tier 5 local study-only apparatus witnesses (kept strictly non-voting on the 3,510 canonical chapters so the voting critical text and Saints Concordance Pack stay 100% open-licence).
+- **Full Attributions, Licence Ledger & Accuracy Audit:** See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md), [docs/OPEN-LICENCE-ACQUISITION-PLAN.md](docs/OPEN-LICENCE-ACQUISITION-PLAN.md), [docs/ACCURACY-AUDIT-2026-11-21.md](docs/ACCURACY-AUDIT-2026-11-21.md), and [`Saints-Concordance-Pack/manifest.json`](Saints-Concordance-Pack/manifest.json).
 
 ---
 
@@ -24,16 +28,16 @@ Licensed under the [MIT License](LICENSE).
 5. **Lets a human decide.** Any verse can be edited and locked; locked verses survive re-collation. "Adopt variant" swaps exactly the lemma's words by position.
 6. **Houses & Exports** each chapter as Markdown (four-section edition), JSON (full collation and provenance) and TSV (for translation pipelines) directly inside `Saints-{Greek,Hebrew,Latin}-Critical-Text/<division>/<book>/` within the Studio folder, and displays them in the built-in **Saints Critical Text Home (Library)** tab.
 
-### Witnesses on disk (as registered by default)
+### Witnesses on disk (`SEED_VERSION = 9` · 114 ADMITTED)
 
-| Language | Admitted | Notes |
-| :--- | :--- | :--- |
-| Greek OT | Swete's edition in three copies that vote once: the Amicarelli transcription (`Swete-Amicarelli`, the BibleWorks text published as CSV by LXX-Swete-1930, **GPL-3.0**, accepted by the owner on 17 Nov 2026; keyed, not OCR, weight 0.93, supplies the spelling), First1KGreek tlg0527 (0.92) and Swete Clean (0.90, a conversion of First1KGreek — the last two share one OCR); Brenton/Sixtine | Only two independent families. Where the copies of Swete disagree, the one another edition supports is kept, else the transcription, so the OCR's misreadings no longer reach the text wherever the transcription has the verse; the corpus-frequency and grammar checks below remain for the rest. Daniel uses Theodotion. In Isaiah, Swete Clean's file is really Ottley's Codex A and is left out (the transcription's Isaiah is Swete's own, Codex B); in Sirach, First1KGreek is read from Swete's file, not Hart's minuscule 248. Ecclesiastes has Swete's text only from the transcription (First1KGreek has no Ecclesiastes). A Swete-vs-Brenton split is labelled a policy decision (two prints of Vaticanus), not independent evidence. |
-| Greek NT | SRGNT, SBLGNT, BHP, Nestle 1904, Robinson–Pierpont 2018, KJTR, Codex Sinaiticus (01), Codex Vaticanus (03) | CNTR manuscript markup (corrections, lacunae, nomina sacra, numerals) is decoded; "verse absent" lines count as omission votes. |
-| Hebrew | MAM (Aleppo tradition), WLC (Leningrad) | A ketiv is printed in parentheses before its qere, as MAM does: `(הוצא) הַיְצֵ֣א`. Pointing conventions (a dagesh or shewa one edition leaves out, hataf vs full vowel, holem placement, bare ketiv vs pointed form) are logged as conventions; vowel-quality differences (אַל/אֶל), shewa against a full vowel (שְׁמַע/שָׁמַע), a suffix mappiq and shin/sin swaps stay in the apparatus. MAM's deliberate absence of WLC's Joshua 21:36–37 is recorded (the verses are bracketed). |
-| Latin | Clementine (USFX) + Saints.Bible Latin column (one edition), Codex Amiatinus (Genesis only) | Amiatinus is read as the manuscript stands; its `#c/#r/#s` source tags name printed editions (Clementine 1906, Rome, Stuttgart) and are never substituted into its text. Words the transcription supplies (scribal omissions, letters added inside a word) cast no vote. Adopted Amiatinus readings are re-spelt in the Clementine orthography (inluminent → illuminent, uobis → vobis); b/u interchanges (corbum/corvum) are logged with a tense warning. Each Amiatinus-vs-Clementine unit is labelled a policy decision (one manuscript against one edition). |
+| Language | Voting Witnesses | Apparatus-Only Witnesses (`catalog.APPARATUS_ONLY`) | Notes |
+| :--- | :--- | :--- | :--- |
+| **Greek OT** | Swete in 3 copies voting once (`Swete-Amicarelli`, `1st1K-LXX`, `Swete (B/A/א)`) + `Sixtine/Brenton` | **Open (3):** `OG-Daniel` (`tlg056`), `A-Ottley (Isaiah)`, `LXX-Orthodox (Οʹ)` · **Tier 5 Local (2):** `Rahlfs (1935)`, `א (01) [CSP-OT]` | Diplomatic Vaticanus (Swete) vs Sixtine/Brenton; Rahlfs 1935 & Sinaiticus OT recorded in apparatus. Daniel uses Theodotion with Old Greek in apparatus; Theodotion's Susanna and Bel are printed as Daniel 13–14, matching the Vulgate (since 4 Dec 2026, [docs/SUSANNA-BEL-2026-12-04.md](docs/SUSANNA-BEL-2026-12-04.md)). |
+| **Greek NT** | `SRGNT`, `SBLGNT`, `BHP`, `Nestle1904`, `RP2018 (Byz)`, `TR (KJTR)`, `א (01)`, `B (03)` | **Open (47):** `NA28 (TAGNT)`, `THGNT`, `WH1881`, `Tisch8`, `PT1904`, `TCGNT`, `TR-Boyd`, `TR-Elzevir (1624)`, `TR-Scrivener (1894)`, `TR-Stephanus (1550)`, 18 CNTR early MSS (`A/02, C/04, D/05, T/029, W/032, 0171, 0189, 𝔓1, 𝔓4, 𝔓37, 𝔓45–𝔓75`), 5 IGNTP Pauline MSS (`Dᵖ/06, Fᵖ/010, Gᵖ/012, 81, 1881`), 13 INTF NTVMR MSS (`L/019, N/022, Δ/037, Θ/038, Ψ/044, 1/f¹, 13/f¹³, 33, 565, 700, 892, 1424, 1739`), `Ξ (040)` · **Tier 5 Local (2):** `Tregelles (1879)`, `Pickering-f35` | **99.50%** exact agreement with ≥1 of 6 major critical editions (`NA28`/`THGNT`/`SBL`/`SR`/`Treg`/`WH`). CNTR MES & INTF/IGNTP TEI-NTMSS markup decoded cleanly. |
+| **Hebrew & Aramaic** | Canonical OT (929 ch.): `MAM (Aleppo)`, `WLC (L)` · On-demand deuterocanon: 8 Hebrew Ben Sira MSS (`BenSira-A..F`, `Mas1h`, `11QPsᵃ (Sir)`, 46 extant ch.) + `11QPsᵃ (Ps 151)` | **Open (2):** `BenChayyim (1525)`, `Letteris (1852)` · **Tier 5 Local (8):** `BHS (BHSA 2021)`, `SP (Samaritan Pentateuch v7.5.0)`, `1QIsaᵃ`, `1QIsaᵇ (1Q8)`, `4QSamᵃ (4Q51)`, `4QJerᵇ,ᵈ`, `11QPsᵃ (11Q5)`, `DSS-Torah (4Q)` | **99.16%** exact consonantal/Ketiv–Qere/plene–defective match with `BHS (BHSA)`; ketiv printed in parentheses before qere. Disregarded: `Leningrad-USFX` (corrupt). |
+| **Latin** | `Clem1598-USFX` + `Clem-Saints` (1 family), `Amiatinus (A)` (Genesis) | **Open (14):** `Amiatinus (A)` (all 27 NT books), `VulgHetzenauer (1906)`, `VulgConte (2009)`, `VulgSistina (1590)`, `Psalt-Pianum (1945)`, 9 COMPAUL Old Latin Pauline MSS (`AMst, PEL, VL 51/61/64/75/77/78/89`) · **Tier 5 Local (10):** `Stuttgart-BSV`, `VL 5 (d)` (Bezae Latin), 8 *Vetus Latina Iohannes* MSS (`VL 2/3/4/6/8/10/14/15`) | **93.65%** exact match with Hetzenauer (1906) or Stuttgart BSV; Roman numerals in Amiatinus Gen 5 normalised to spelled-out Latin numbers; `ę → æ`, safe `u → v`, and proper-name capitalisation applied. |
 
-Quarantined by default: Rahlfs 1935 suite, Pickering f35 (CC BY-NC-ND), the Codex Sinaiticus Project XML (CC BY-NC-SA); disregarded: the eBible Leningrad USFX (glued words).
+Disregarded: eBible `Leningrad-USFX` (glued words). All Tier 5 witnesses are strictly non-voting (`catalog.APPARATUS_ONLY`) for the 3,510 canonical chapters; see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and [docs/ACCURACY-AUDIT-2026-11-21.md](docs/ACCURACY-AUDIT-2026-11-21.md).
 
 ### Corpus-frequency safeguard (Greek)
 
@@ -45,10 +49,10 @@ Two grammar checks catch OCR slips that make another common form, where counts c
 
 **Three copies of Swete, one vote.** Where the Amicarelli transcription and the two OCR copies of Swete disagree, one reading stands for the edition (logged as an encoding difference): the one another edition shares; else the one that is another edition's reading in another spelling (Μαχεὶρ ~ Brenton's Μαχὶρ); else words against a gap when another edition has words there; else, when the transcription's form occurs nowhere else in the corpus and the OCR copies' form one or two letters away is common, the OCR copies' (keying slips such as Ἰεδᾶε for Ἰωδᾶε); else the transcription. Swete's own word division (ἀνὰ μέσον, ἵνα τί, διὰ τοῦτο, τὸ πρωί) is printed, not Brenton's joined forms. A spelling that the transcription and the OCR share is Swete's own and is never replaced by Brenton's (Ἰεροσολύμων in 2 Maccabees, θάλασσαι in Dan 3:77).
 
-**Documented repairs of the Swete copies** (`studio/source_repairs.py`; evidence in `docs/RAHLFS-CHECK-2026-11-17.md`). About 40 known slips are mended at import, each only while the copy reads exactly as recorded, and each logged with the chapter. These include keying slips of the transcription (Σαμονὴλ, a skipped clause in Judg 11:19), words in the OCR copies that follow Rahlfs rather than Swete (3 Kgdms 2:3, 21:25, 21:32), and places where Swete divides verses differently from Brenton (Judg 2:14–15, Song 7:1, Prov 31:26–27, Eccl 7–9, Num 16:36–17:28, Dan 3:77–78, Josh 12:20–22). A wrong word becomes a gap that casts no vote, so the other copies of Swete decide. No word is ever supplied, and the original files are untouched.
+**Documented repairs of the Swete copies** (`studio/source_repairs.py`). About 40 known slips are mended at import, each only while the copy reads exactly as recorded, and each logged with the chapter. These include keying slips of the transcription (Σαμονὴλ, a skipped clause in Judg 11:19), isolated words in the OCR copies that diverged from Swete's printed Codex B text (3 Kgdms 2:3, 21:25, 21:32), and places where Swete divides verses differently from Brenton (Judg 2:14–15, Song 7:1, Prov 31:26–27, Eccl 7–9, Num 16:36–17:28, Dan 3:77–78, Josh 12:20–22). A wrong word becomes a gap that casts no vote, so the other copies of Swete decide. No word is ever supplied, and the original files are untouched.
 
-**Majority and ecclesiastical editions are apparatus witnesses** (`catalog.APPARATUS_ONLY`, `studio/apparatus_witnesses.py`).
-- **The editions:** the Orthodox Septuagint; Boyd's TCGNT, the 1904 Patriarchal text, and Scrivener's and Boyd's TR in the NT; Ben Chayyim (1525) and Letteris (1852) in Hebrew; Hetzenauer (1906), Conte (2009) and the Sixtine Vulgate (1590) in Latin.
+**Apparatus-only editions & direct manuscripts** (`catalog.APPARATUS_ONLY`, `studio/apparatus_witnesses.py`).
+- **The witnesses (88 apparatus-only across all 3 languages):** 50 open + 4 Tier 5 local Greek witnesses (including `NA28 (TAGNT)`, `THGNT`, `Rahlfs (1935)`, `OG-Daniel`, `A-Ottley`, `א (01) [CSP-OT]`, `Tregelles`, `Tisch8`, `WH1881`, `Pickering-f35`, `PT1904`, `TCGNT`, `TR*`, 18 CNTR early papyri/uncials, 5 IGNTP Pauline MSS, 13 INTF NTVMR MSS, and `Ξ (040)`); 2 open + 8 Tier 5 local Hebrew witnesses (`BenChayyim`, `Letteris`, `BHS (BHSA)`, `SP (Samaritan)`, and 6 Qumran DSS scroll groups); and 14 open + 10 Tier 5 local Latin witnesses (`Amiatinus NT`, `Hetzenauer`, `Conte`, `Sistina`, `Psalt-Pianum`, `Stuttgart-BSV`, 9 COMPAUL Old Latin Pauline MSS, `VL 5 (d)` Bezae Latin, and 8 *Vetus Latina Iohannes* MSS). See [docs/OPEN-LICENCE-ACQUISITION-PLAN.md](docs/OPEN-LICENCE-ACQUISITION-PLAN.md) and [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
 - **How they are collated:** each is re-aligned to the numbering anchor like every witness. It is then collated against the adopted text and added to every apparatus unit on the side it supports. Where it differs in substance from a text the voting editions agree on, a new unit records its reading. Spelling, accent and pointing differences go to the disregarded log; in Hebrew a unit is made only when the consonants differ or a word is added or missing. A verse only these editions print is noted with the chapter, not printed.
 - **What they never do:** vote, choose a spelling or feed the lexicon. So the edition keeps its basis: Swete's Codex Vaticanus, reasoned eclecticism in the NT (the Byzantine stream keeps its two votes, RP2018 and the TR), MAM's pointing, and the Saints Clementine.
 
@@ -95,7 +99,10 @@ python cli.py collate --lang greek --book matthew --chapters 1 --brain openai_re
 
 For exhausted credits, restore the balance for the organization that owns the saved key in [API Billing](https://platform.openai.com/settings/organization/billing/). Eligible Pro/Business subscriptions may offer an [API credit benefit that must be activated](https://help.openai.com/en/articles/20001626-api-credits-benefit-for-eligible-chatgpt-subscriptions). For spend/usage limits, inspect the named organization's or project's controls; retries do not restore credits or raise limits. See [OpenAI's troubleshooting guide](https://help.openai.com/en/articles/6614457-troubleshooting-api-usage-and-spend-limits). After resolving the account issue, restart Studio to load updated code and re-collate the chapter to request fresh reviews.
 
-The [initial Codex audit](docs/OPENAI-REVIEW-2026-11-17.md) records the integration checks and a five-verse inspection across Greek, Hebrew, and Latin.
+### Saints Concordance & English-Friendly Transliteration (`studio/concordance*.py`, `studio/translit.py`)
+
+- **Trilingual Concordance (Tab 5):** Indexes **99.83%** of all `1,564,800` original-language tokens across Hebrew/Aramaic (`100.0%`), Greek (`99.95%`), and Latin (`99.61%`) under Saints.Bible verse numbers, using strictly open-licence tagged editions, Lewis & Short, GLAUx Septuagint parses (`CC BY-SA 4.0`), and parallel-verse Latin disambiguation (`studio/lexica/latin_parallel.py`).
+- **Latinized Transliteration (Tabs 1, 2 & 5):** Optional English-friendly Latinized transliteration for polytonic Greek and pointed Hebrew/Aramaic (`studio/translit.py`) with toggleable interlinear reading in the Edition Home and Workbench, plus transliterated roots, lemmas, and aligned occurrences in the Saints Concordance and exported pack.
 
 ---
 
@@ -155,17 +162,20 @@ The test suite sets `CTS_OUTPUT_ROOT` and `CTS_DATA_DIR` to a temporary folder, 
 Saints-Critical-Text-Studio/
 ├── app.py                          # Tk desktop GUI (1 · Edition Home, 2 · Workbench, 3 · Gatekeeper, 4 · Settings, 5 · Saints Concordance)
 ├── cli.py                          # headless CLI (status, library, reexport, collate, gatekeep, concordance)
-├── gemini-code-1795017603985.sql   # Gemini's SQL v2.0 sketch of the Concordance schema (reference only; the Python DDL is canonical)
+├── LICENSE                         # MIT License (Studio application & tooling code)
+├── LICENSES/GPL-3.0.txt            # GNU GPL-3.0 (Greek OT & GPL-3.0-compatible apparatus files)
+├── THIRD_PARTY_NOTICES.md          # Complete per-component licence & upstream attribution ledger
+├── gemini-code-1795017603985.sql   # SQL v2.0 sketch of the Concordance schema (reference only; the Python DDL is canonical)
 ├── Launch-Saints-Critical-Text-Studio.vbs
-├── Saints-Concordance-Pack/        # exported website pack (per-language .json.gz, hubs, JS decoder, manifest, report)
-├── Saints-Greek-Critical-Text/     # Priority 1 Greek Critical Text + Greek research corpora
-├── Saints-Hebrew-Critical-Text/    # Priority 2 Hebrew Critical Text + Hebrew research corpora
-├── Saints-Latin-Critical-Text/     # Priority 3 Latin Critical Text + Latin research corpora & saints-latin-column
+├── Saints-Concordance-Pack/        # exported website pack (per-language .json.gz, lexica, hubs, JS decoder, manifest, report)
+├── Saints-Greek-Critical-Text/     # Priority 1 Greek Critical Text (70 books, 1,291 chapters; raw corpora git-ignored)
+├── Saints-Hebrew-Critical-Text/    # Priority 2 Hebrew Critical Text (39 books, 929 chapters; raw corpora git-ignored)
+├── Saints-Latin-Critical-Text/     # Priority 3 Latin Critical Text (70 books, 1,290 chapters; raw corpora git-ignored)
 ├── studio/
 │   ├── catalog.py          # 70-book canon, paths, versification anchors, edition families
-│   ├── concordance.py      # Concordance schema, queries, curation API, LEB128 delta-varint postings
-│   ├── concordance_gold.py # Concordance build from tagged editions + website pack export
-│   ├── lexica/             # hebrew.py (OSHB+BDB), greek.py (TAGNT, LXX lemmas, Strong's), latin.py (Lewis & Short), versification.py
+│   ├── translit.py         # English-friendly Latinized transliteration for polytonic Greek and pointed Hebrew/Aramaic
+│   ├── concordance*.py     # Concordance schema, gold builder, alignment, site export, LEB128 delta-varint postings
+│   ├── lexica/             # hebrew.py (OSHB+BDB), greek.py (TAGNT, LXX), glaux.py, latin.py (L&S), latin_parallel.py, versification.py
 │   ├── db.py               # SQLite store and built-in witness catalogue (refreshed on upgrade; human overrides kept)
 │   ├── parsers.py          # witness readers (Swete Clean, Swete CSV transcription, First1K TEI, USFM, CNTR, SBLGNT, Nestle, RP, WLC, MAM, USFX, Saints JSON, Amiatinus TEI, uploads)
 │   ├── collator.py         # word alignment, comparison keys, orthographic rules, verse re-alignment
@@ -175,6 +185,7 @@ Saints-Critical-Text-Studio/
 │   └── brains/             # offline, local-LLM and cloud adjudicators
 └── tests/
     ├── test_studio.py      # offline unit and corpus regression tests (sandboxed)
-    ├── test_concordance.py # Concordance accuracy regressions, verse numbering, pack licence hygiene, Tab 5 (sandboxed)
-    └── test_lexica_*.py    # Hebrew, Greek, Latin and versification tagger tests
+    ├── test_translit.py    # Greek & Hebrew/Aramaic transliteration tests
+    ├── test_concordance*.py# Concordance accuracy, alignment, site export & licence hygiene tests (sandboxed)
+    └── test_lexica_*.py    # Hebrew, Greek, GLAUx, Latin, Latin-parallel and versification tagger tests
 ```

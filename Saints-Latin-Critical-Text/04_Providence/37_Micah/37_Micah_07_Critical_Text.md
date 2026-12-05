@@ -1,8 +1,8 @@
 # Micah 07 — Saints Latin Critical Text
 
-**Division:** `04_Providence` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:18:17Z`
+**Division:** `04_Providence` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:26:34Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -59,22 +55,47 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
+### Micah 7:2
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **venatur** Stuttgart-BSV
+- **Apparatus:** `venatur.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Micah 7:6
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `adversus` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **contra** Stuttgart-BSV
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
 ### Micah 7:7
-- *Disregarded Surface Variant:* kept `(adopted text)` over `exspectabo / expectabo` (VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `exspectabo / expectabo`, `exspectabo / expectabo` (Stuttgart-BSV, VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Micah 7:9
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **iudicet** Stuttgart-BSV
+- **Apparatus:** `judicet,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **in** Stuttgart-BSV
 
 ### Micah 7:12
-- **Apparatus:** `et` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **om.** VulgSistina (1590)
-- **Apparatus:** `de` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **om.** VulgSistina (1590)
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) **]** **om.** VulgSistina (1590)
+- **Apparatus:** `de` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **om.** Stuttgart-BSV VulgSistina (1590)
+
+### Micah 7:13
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **erit** Stuttgart-BSV
+- **Apparatus:** `erit` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
 
 ### Micah 7:14
-- *Disregarded Surface Variant:* kept `(adopted text)` over `hæreditatis / hereditatis`, `hæreditatis / hereditatis`, `hæreditatis / hereditatis` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `hæreditatis / hereditatis`, `hæreditatis / hereditatis`, `hæreditatis / hereditatis`, `hæreditatis / hereditatis` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Micah 7:16
+- **Apparatus:** `manum` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **manus** Stuttgart-BSV
 
 ### Micah 7:17
-- **Apparatus:** `perturbabuntur in` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **turbabuntur de** VulgSistina (1590)
-- **Apparatus:** `formidabunt,` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **desiderabunt,** VulgSistina (1590)
+- **Apparatus:** `serpentes;` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **serpens** Stuttgart-BSV
+- **Apparatus:** `perturbabuntur in` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **proturbabuntur de** Stuttgart-BSV ; **turbabuntur de** VulgSistina (1590)
+- **Apparatus:** `formidabunt,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **desiderabunt** Stuttgart-BSV VulgSistina (1590)
 
 ### Micah 7:18
-- *Disregarded Surface Variant:* kept `(adopted text)` over `hæreditatis / hereditatis`, `hæreditatis / hereditatis`, `hæreditatis / hereditatis` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `hæreditatis / hereditatis`, `immittet / inmittet`, `hæreditatis / hereditatis`, `hæreditatis / hereditatis`, `hæreditatis / hereditatis` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Micah 7:19
+- *Disregarded Surface Variant:* kept `(adopted text)` over `projiciet / proiciet` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -87,7 +108,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Væ mihi, quia factus sum sicut qui colligit in autumno racemos vindemiæ: non est botrus ad comedendum, præcoquas ficus desideravit anima mea.
   - `VulgConte (2009)`: Væ mihi, quia factus sum sicut qui colligit in autumno racemos vindemiæ: non est botrus ad comedendum, præcoquas ficus desideravit anima mea.
   - `VulgSistina (1590)`: Vae mihi, quia factus sum sicut qui colligit in autumno racemos vindemiae: non est botrus ad comedendum, praecoquas ficus desideravit anima mea.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: vae mihi quia factus sum sicut qui colligit in autumno racemos vindemiae non est botrus ad comedendum praecoquas ficus desideravit anima mea
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Periit sanctus de terra, et rectus in hominibus non est: omnes in sanguine insidiantur; vir fratrem suum ad mortem venatur.
@@ -96,7 +118,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Periit sanctus de terra, et rectus in hominibus non est: omnes in sanguine insidiantur, vir fratrem suum ad mortem venatur.
   - `VulgConte (2009)`: Periit sanctus de terra, et rectus in hominibus non est: omnes in sanguine insidiantur, vir fratrem suum ad mortem venatur.
   - `VulgSistina (1590)`: Periit sanctus de terra, et rectus in hominibus non est: omnes in sanguine insidiantur, vir fratrem suum ad mortem venatur.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: periit sanctus de terra et rectus in hominibus non est omnes in sanguine insidiantur vir fratrem suum venatur ad mortem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Malum manuum suarum dicunt bonum: princeps postulat, et judex in reddendo est; et magnus locutus est desiderium animæ suæ, et conturbaverunt eam.
@@ -105,7 +128,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Malum manuum suarum dicunt bonum: princeps postulat, et iudex in reddendo est: et magnus locutus est desiderium animæ suæ, et conturbaverunt eam.
   - `VulgConte (2009)`: Malum manuum suarum dicunt bonum: princeps postulat, et iudex in reddendo est: et magnus locutus est desiderium animæ suæ, et conturbaverunt eam.
   - `VulgSistina (1590)`: Malum manuum suarum dicunt bonum: princeps postulat, et iudex in reddendo est: et magnus locutus est desiderium animae suae, et conturbaverunt eam.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: malum manuum suarum dicunt bonum princeps postulat et iudex in reddendo est et magnus locutus est desiderium animae suae et conturbaverunt eam
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Qui optimus in eis est, quasi paliurus, et qui rectus, quasi spina de sepe. Dies speculationis tuæ, visitatio tua venit: nunc erit vastitas eorum.
@@ -114,7 +138,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Qui optimus in eis est, quasi paliurus: et qui rectus, quasi spina de sepe. Dies speculationis tuæ, visitatio tua venit: nunc erit vastitas eorum.
   - `VulgConte (2009)`: Qui optimus in eis est, quasi paliurus: et qui rectus, quasi spina de sepe. Dies speculationis tuæ, visitatio tua venit: nunc erit vastitas eorum.
   - `VulgSistina (1590)`: Qui optimus in eis est, quasi paliurus: et qui rectus, quasi spina de sepe. Dies speculationis tuae, visitatio tua venit: nunc erit vastitas eorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: qui optimus in eis est quasi paliurus et qui rectus quasi spina de sepe dies speculationis tuae visitatio tua venit nunc erit vastitas eorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Nolite credere amico, et nolite confidere in duce: ab ea quæ dormit in sinu tuo custodi claustra oris tui.
@@ -123,7 +148,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Nolite credere amico: et nolite confidere in duce: ab ea, quæ dormit in sinu tuo, custodi claustra oris tui.
   - `VulgConte (2009)`: Nolite credere amico: et nolite confidere in duce: ab ea, quæ dormit in sinu tuo, custodi claustra oris tui.
   - `VulgSistina (1590)`: Nolite credere amico: et nolite confidere in duce: ab ea, quae dormit in sinu tuo, custodi claustra oris tui.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: nolite credere amico et nolite confidere in duce ab ea quae dormit in sinu tuo custodi claustra oris tui
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quia filius contumeliam facit patri, et filia consurgit adversus matrem suam: nurus adversus socrum suam, et inimici hominis domestici ejus.
@@ -132,7 +158,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quia filius contumeliam facit patri, et filia consurgit adversus matrem suam, nurus adversus socrum suam: et inimici hominis domestici eius.
   - `VulgConte (2009)`: Quia filius contumeliam facit patri, et filia consurgit adversus matrem suam, nurus adversus socrum suam: et inimici hominis domestici eius.
   - `VulgSistina (1590)`: Quia filius contumeliam facit patri, et filia consurgit adversus matrem suam, nurus adversus socrum suam: et inimici hominis domestici eius.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quia filius contumeliam facit patri filia consurgit adversus matrem suam nurus contra socrum suam inimici hominis domestici eius
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ego autem ad Dominum aspiciam; exspectabo Deum, salvatorem meum: audiet me Deus meus.
@@ -141,7 +168,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ego autem ad Dominum aspiciam, exspectabo Deum salvatorem meum: audiet me Deus meus.
   - `VulgConte (2009)`: Ego autem ad Dominum aspiciam, exspectabo Deum salvatorem meum: audiet me Deus meus.
   - `VulgSistina (1590)`: Ego autem ad Dominum aspiciam, expectabo Deum salvatorem meum: audiet me Deus meus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ego autem ad Dominum aspiciam expectabo Deum salvatorem meum audiet me Deus meus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ne læteris, inimica mea, super me, quia cecidi: consurgam cum sedero in tenebris: Dominus lux mea est.
@@ -150,7 +178,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ne læteris inimica mea super me, quia cecidi: consurgam, cum sedero in tenebris, Dominus lux mea est.
   - `VulgConte (2009)`: Ne læteris inimica mea super me, quia cecidi: consurgam, cum sedero in tenebris, Dominus lux mea est.
   - `VulgSistina (1590)`: Ne laeteris inimica mea super me, quia cecidi: consurgam, cum sedero in tenebris, Dominus lux mea est.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ne laeteris inimica mea super me quia cecidi consurgam cum sedero in tenebris Dominus lux mea est
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Iram Domini portabo, quoniam peccavi ei, donec causam meam judicet, et faciat judicium meum. Educet me in lucem: videbo justitiam ejus.
@@ -159,7 +188,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Iram Domini portabo, quoniam peccavi ei, donec causam meam iudicet, et faciat iudicium meum: educet me in lucem, videbo iustitiam eius.
   - `VulgConte (2009)`: Iram Domini portabo, quoniam peccavi ei, donec causam meam iudicet, et faciat iudicium meum: educet me in lucem, videbo iustitiam eius.
   - `VulgSistina (1590)`: Iram Domini portabo, quoniam peccavi ei, donec causam meam iudicet, et faciat iudicium meum: educet me in lucem, videbo iustitiam eius.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: iram Domini portabo quoniam peccavi ei donec iudicet causam meam et faciat iudicium meum educet me in lucem videbo in iustitiam eius
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et aspiciet inimica mea, et operietur confusione, quæ dicit ad me: Ubi est Dominus Deus tuus? Oculi mei videbunt in eam: nunc erit in conculcationem ut lutum platearum.
@@ -168,7 +198,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et aspiciet inimica mea, et operietur confusione, quæ dicit ad me: Ubi est Dominus Deus tuus? Oculi mei videbunt in eam: nunc erit in conculcationem ut lutum platearum.
   - `VulgConte (2009)`: Et aspiciet inimica mea, et operietur confusione, quæ dicit ad me: Ubi est Dominus Deus tuus? Oculi mei videbunt in eam: nunc erit in conculcationem ut lutum platearum.
   - `VulgSistina (1590)`: Et aspiciet inimica mea, et operietur confusione, quae dicit ad me: Ubi est Dominus Deus tuus? Oculi mei videbunt in eam: nunc erit in conculcationem ut lutum platearum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et aspiciet inimica mea et operietur confusione quae dicit ad me ubi est Dominus Deus tuus oculi mei videbunt in eam nunc erit in conculcationem ut lutum platearum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dies, ut ædificentur maceriæ tuæ; in die illa longe fiet lex.
@@ -177,7 +208,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dies, ut ædificentur maceriæ tuæ: in die illa longe fiet lex.
   - `VulgConte (2009)`: Dies, ut ædificentur maceriæ tuæ: in die illa longe fiet lex.
   - `VulgSistina (1590)`: Dies, ut aedificentur maceriae tuae: in die illa longe fiet lex.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dies ut aedificentur maceriae tuae in die illa longe fiet lex
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** In die illa et usque ad te veniet de Assur, et usque ad civitates munitas, et a civitatibus munitis usque ad flumen, et ad mare de mari, et ad montem de monte.
@@ -186,7 +218,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: In die illa et usque ad te veniet de Assur, et usque ad civitates munitas: et a civitatibus munitis usque ad flumen, et ad mare de mari, et ad montem de monte.
   - `VulgConte (2009)`: In die illa et usque ad te veniet de Assur, et usque ad civitates munitas: et a civitatibus munitis usque ad flumen, et ad mare de mari, et ad montem de monte.
   - `VulgSistina (1590)`: In die illa usque ad te veniet Assur, et usque ad civitates munitas: et a civitatibus munitis usque ad flumen, et ad mare de mari, et ad montem de monte.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: in die illa et usque ad te veniet Assur et usque ad civitates munitas et a civitatibus munitis usque ad flumen et ad mare de mari et ad montem de monte
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et terra erit in desolationem propter habitatores suos, et propter fructum cogitationum eorum.
@@ -195,7 +228,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et terra erit in desolationem propter habitatores suos, et propter fructum cogitationum eorum.
   - `VulgConte (2009)`: Et terra erit in desolationem propter habitatores suos, et propter fructum cogitationum eorum.
   - `VulgSistina (1590)`: Et terra erit in desolationem propter habitatores suos, et propter fructum cogitationum eorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et erit terra in desolationem propter habitatores suos et propter fructum cogitationum eorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Pasce populum tuum in virga tua, gregem hæreditatis tuæ, habitantes solos, in saltu, in medio Carmeli. Pascentur Basan et Galaad juxta dies antiquos.
@@ -204,7 +238,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Pasce populum tuum in virga tua, gregem hereditatis tuæ habitantes solos in saltu, in medio Carmeli: pascentur Basan et Galaad iuxta dies antiquos.
   - `VulgConte (2009)`: Pasce populum tuum in virga tua, gregem hereditatis tuæ habitantes solos in saltu, in medio Carmeli: pascentur Basan et Galaad iuxta dies antiquos.
   - `VulgSistina (1590)`: Pasce populum tuum in virga tua, gregem hereditatis tuae habitantes solos in saltu, in medio Carmeli: pascentur Basan et Galaad iuxta dies antiquos.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: pasce populum tuum in virga tua gregem hereditatis tuae habitantes solos in saltu in medio Carmeli pascentur Basan et Galaad iuxta dies antiquos
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Secundum dies egressionis tuæ de terra Ægypti, ostendam ei mirabilia.
@@ -213,7 +248,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Secundum dies egressionis tuæ de Terra Ægypti ostendam ei mirabilia.
   - `VulgConte (2009)`: Secundum dies egressionis tuæ de Terra Ægypti ostendam ei mirabilia.
   - `VulgSistina (1590)`: Secundum dies egressionis tuae de Terra Aegypti ostendam ei mirabilia.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: secundum dies egressionis tuae de terra Aegypti ostendam ei mirabilia
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Videbunt gentes, et confundentur super omni fortitudine sua. Ponent manum super os, aures eorum surdæ erunt.
@@ -222,7 +258,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Videbunt gentes, et confundentur super omni fortitudine sua: ponent manum super os, aures eorum surdæ erunt.
   - `VulgConte (2009)`: Videbunt gentes, et confundentur super omni fortitudine sua: ponent manum super os, aures eorum surdæ erunt.
   - `VulgSistina (1590)`: Videbunt gentes, et confundentur super omni fortitudine sua: ponent manum super os, aures eorum surdae erunt.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: videbunt gentes et confundentur super omni fortitudine sua ponent manus super os aures eorum surdae erunt
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Lingent pulverem sicut serpentes; velut reptilia terræ perturbabuntur in ædibus suis. Dominum Deum nostrum formidabunt, et timebunt te.
@@ -231,7 +268,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Lingent pulverem sicut serpentes, velut reptilia terræ perturbabuntur in ædibus suis: Dominum Deum nostrum formidabunt, et timebunt te.
   - `VulgConte (2009)`: Lingent pulverem sicut serpentes, velut reptilia terræ perturbabuntur in ædibus suis: Dominum Deum nostrum formidabunt, et timebunt te.
   - `VulgSistina (1590)`: Lingent pulverem sicut serpentes, velut reptilia terrae turbabuntur de aedibus suis: Dominum Deum nostrum desiderabunt, et timebunt te.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: lingent pulverem sicut serpens velut reptilia terrae proturbabuntur de aedibus suis Dominum Deum nostrum desiderabunt et timebunt te
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quis, Deus, similis tui, qui aufers iniquitatem, et transis peccatum reliquiarum hæreditatis tuæ? Non immittet ultra furorem suum, quoniam volens misericordiam est.
@@ -240,7 +278,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quis Deus similis tui, qui aufers iniquitatem, et transis peccatum reliquiarum hereditatis tuæ? non immittet ultra furorem suum, quoniam volens misericordiam est.
   - `VulgConte (2009)`: Quis Deus similis tui, qui aufers iniquitatem, et transis peccatum reliquiarum hereditatis tuæ? non immittet ultra furorem suum, quoniam volens misericordiam est.
   - `VulgSistina (1590)`: Quis Deus similis tui, qui aufers iniquitatem, et transis peccatum reliquiarum hereditatis tuae? non immittet ultra furorem suum, quoniam volens misericordiam est.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quis Deus similis tui qui aufers iniquitatem et transis peccatum reliquiarum hereditatis tuae non inmittet ultra furorem suum quoniam volens misericordiam est
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Revertetur, et miserebitur nostri; deponet iniquitates nostras, et projiciet in profundum maris omnia peccata nostra.
@@ -249,7 +288,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Revertetur, et miserebitur nostri: deponet iniquitates nostras, et proiiciet in profundum maris omnia peccata nostra.
   - `VulgConte (2009)`: Revertetur, et miserebitur nostri: deponet iniquitates nostras, et proiiciet in profundum maris omnia peccata nostra.
   - `VulgSistina (1590)`: Revertetur, et miserebitur nostri: deponet iniquitates nostras, et proiiciet in profundum maris omnia peccata nostra.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: revertetur et miserebitur nostri deponet iniquitates nostras et proiciet in profundum maris omnia peccata nostra
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dabis veritatem Jacob, misericordiam Abraham, quæ jurasti patribus nostris a diebus antiquis.
@@ -258,4 +298,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dabis veritatem Iacob, misericordiam Abraham: quæ iurasti patribus nostris a diebus antiquis.
   - `VulgConte (2009)`: Dabis veritatem Iacob, misericordiam Abraham: quæ iurasti patribus nostris a diebus antiquis.
   - `VulgSistina (1590)`: Dabis veritatem Iacob, misericordiam Abraham: quae iurasti patribus nostris a diebus antiquis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dabis veritatem Iacob misericordiam Abraham quae iurasti patribus nostris a diebus antiquis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

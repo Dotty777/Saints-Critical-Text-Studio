@@ -1,6 +1,6 @@
 # Sirach 49 — Saints Greek Critical Text
 
-**Division:** `03_Wisdom` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:12:03Z`
+**Division:** `03_Wisdom` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:14:53Z`
 
 **Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
 
@@ -18,18 +18,14 @@
 | **Swete (B/A/א)** | Swete Septuagint Diplomatic Uncial Text (Cambridge 1909–1930) | Tier 1 | `0.90` | Public Domain / CC BY-SA 4.0 | Diplomatic Uncial (Codex Vaticanus B; Alexandrinus A in Gen 1:1–46:28a) |
 | **Sixtine/Brenton** | Sixtine-Vaticanus Septuagint (1587 / Brenton 1851 USFM) | Tier 2 | `0.84` | Public Domain | Sixtine Ecclesiastical & Vaticanus Printed Tradition |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
 | **LXX-Orthodox (Οʹ)** | Orthodox Ecclesiastical Septuagint (Η Παλαιά Διαθήκη κατά τους Εβδομήκοντα) | Tier 3 | Public Domain | Greek Orthodox Ecclesiastical / Majority Septuagint |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Rahlfs1935 [QUARANTINED] | `QUARANTINED_NC` | DISREGARDED FROM OPEN CRITICAL TEXT (Tier 5 Quarantine): Protected editorial edition (Deutsche Bibelgesellschaft). Blocked from direct ingestion to guarantee 100% clean open-source copyright status for the Saints Critical Text. |
-| CSP-XML [NC-NOTICE] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although placed in Tier 4, XML header <availability> declares CC BY-NC-SA (NonCommercial). CNTR CC BY-SA 01.txt is used instead for clean open-license NT Sinaiticus collation; enable only if ShareAlike/NC is acceptable. |
+| **א (01) [CSP-OT]** | Codex Sinaiticus Project Full TEI-XML v1.95 — Greek OT (Owner-Authorized) | Tier 5 | CC BY-NC-SA (Tier 5 — Owner-Authorized Apparatus) | Direct 4th-c. Alexandrian Septuagint Uncial (Codex Sinaiticus OT) |
+| **Rahlfs (1935)** | Rahlfs Septuaginta 1935 Critical Edition (Owner-Authorized Study Apparatus) | Tier 5 | Copyrighted / Study-Only (Tier 5 — Owner-Authorized Apparatus) | Eclectic Critical Septuagint (B / א / A) |
 
 ### Versification & Alignment Notes
 - Swete-Amicarelli: 43:1 kept in its own chapter (stronger match to its own reference verse)
@@ -62,6 +58,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete-Amicarelli: 43:28 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 43:29 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 43:30 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 43:31 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 43:32 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 43:33 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 44:1 kept in its own chapter (stronger match to its own reference verse)
@@ -86,6 +83,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete-Amicarelli: 44:20 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 44:21 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 44:22 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 44:23 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 45:1 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 45:2 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 45:3 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 45:4 kept in its own chapter (stronger match to its own reference verse)
@@ -98,6 +97,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete-Amicarelli: 45:11 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 45:12 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 45:13 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 45:14 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 45:15 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 45:16 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 45:17 kept in its own chapter (stronger match to its own reference verse)
@@ -130,6 +130,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete-Amicarelli: 46:18 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 46:19 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 46:20 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 47:1 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 47:2 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 47:3 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 47:4 kept in its own chapter (stronger match to its own reference verse)
@@ -137,6 +138,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete-Amicarelli: 47:6 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 47:7 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 47:8 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 47:9 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 47:10 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 47:11 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 47:12 kept in its own chapter (stronger match to its own reference verse)
@@ -170,11 +172,14 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete-Amicarelli: 48:15 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 48:16 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 48:17 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 48:18 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 48:19 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 48:20 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 48:21 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 48:22 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 48:23 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 48:24 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 48:25 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 50:1 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 50:2 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 50:3 kept in its own chapter (stronger match to its own reference verse)
@@ -227,6 +232,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete-Amicarelli: 51:21 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 51:22 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 51:23 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 51:24 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 51:25 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 51:26 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 51:27 kept in its own chapter (stronger match to its own reference verse)
@@ -264,6 +270,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - 1st1K-LXX: 43:28 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 43:29 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 43:30 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 43:31 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 43:32 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 43:33 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 44:1 kept in its own chapter (stronger match to its own reference verse)
@@ -277,6 +284,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - 1st1K-LXX: 44:9 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 44:10 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 44:11 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 44:12 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 44:13 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 44:14 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 44:15 kept in its own chapter (stronger match to its own reference verse)
@@ -287,6 +295,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - 1st1K-LXX: 44:20 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 44:21 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 44:22 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 44:23 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 45:1 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 45:2 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 45:3 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 45:4 kept in its own chapter (stronger match to its own reference verse)
@@ -299,10 +309,12 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - 1st1K-LXX: 45:11 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 45:12 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 45:13 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 45:14 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 45:15 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 45:16 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 45:17 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 45:18 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 45:19 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 45:20 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 45:21 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 45:22 kept in its own chapter (stronger match to its own reference verse)
@@ -330,6 +342,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - 1st1K-LXX: 46:18 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 46:19 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 46:20 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 47:1 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 47:2 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 47:3 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 47:4 kept in its own chapter (stronger match to its own reference verse)
@@ -337,6 +350,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - 1st1K-LXX: 47:6 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 47:7 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 47:8 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 47:9 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 47:10 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 47:11 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 47:12 kept in its own chapter (stronger match to its own reference verse)
@@ -361,6 +375,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - 1st1K-LXX: 48:6 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 48:7 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 48:8 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 48:9 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 48:10 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 48:11 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 48:12 kept in its own chapter (stronger match to its own reference verse)
@@ -369,11 +384,14 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - 1st1K-LXX: 48:15 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 48:16 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 48:17 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 48:18 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 48:19 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 48:20 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 48:21 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 48:22 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 48:23 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 48:24 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 48:25 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 50:1 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 50:2 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 50:3 kept in its own chapter (stronger match to its own reference verse)
@@ -426,6 +444,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - 1st1K-LXX: 51:21 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 51:22 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 51:23 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 51:24 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 51:25 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 51:26 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 51:27 kept in its own chapter (stronger match to its own reference verse)
@@ -463,6 +482,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete (B/A/א): 43:28 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 43:29 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 43:30 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 43:31 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 43:32 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 43:33 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 44:1 kept in its own chapter (stronger match to its own reference verse)
@@ -476,6 +496,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete (B/A/א): 44:9 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 44:10 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 44:11 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 44:12 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 44:13 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 44:14 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 44:15 kept in its own chapter (stronger match to its own reference verse)
@@ -486,6 +507,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete (B/A/א): 44:20 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 44:21 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 44:22 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 44:23 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 45:1 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 45:2 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 45:3 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 45:4 kept in its own chapter (stronger match to its own reference verse)
@@ -498,10 +521,12 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete (B/A/א): 45:11 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 45:12 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 45:13 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 45:14 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 45:15 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 45:16 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 45:17 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 45:18 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 45:19 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 45:20 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 45:21 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 45:22 kept in its own chapter (stronger match to its own reference verse)
@@ -529,6 +554,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete (B/A/א): 46:18 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 46:19 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 46:20 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 47:1 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 47:2 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 47:3 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 47:4 kept in its own chapter (stronger match to its own reference verse)
@@ -536,6 +562,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete (B/A/א): 47:6 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 47:7 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 47:8 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 47:9 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 47:10 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 47:11 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 47:12 kept in its own chapter (stronger match to its own reference verse)
@@ -560,6 +587,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete (B/A/א): 48:6 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 48:7 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 48:8 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 48:9 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 48:10 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 48:11 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 48:12 kept in its own chapter (stronger match to its own reference verse)
@@ -568,11 +596,14 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete (B/A/א): 48:15 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 48:16 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 48:17 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 48:18 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 48:19 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 48:20 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 48:21 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 48:22 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 48:23 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 48:24 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 48:25 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 50:1 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 50:2 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 50:3 kept in its own chapter (stronger match to its own reference verse)
@@ -625,6 +656,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete (B/A/א): 51:21 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 51:22 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 51:23 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 51:24 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 51:25 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 51:26 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 51:27 kept in its own chapter (stronger match to its own reference verse)
@@ -647,10 +679,13 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - LXX-Orthodox (Οʹ): 43:14 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 43:15 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 43:16 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 43:17 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 43:18 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 43:19 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 43:20 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 43:21 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 43:22 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 43:23 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 43:24 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 43:25 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 43:26 kept in its own chapter (stronger match to its own reference verse)
@@ -672,6 +707,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - LXX-Orthodox (Οʹ): 44:9 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 44:10 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 44:11 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 44:12 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 44:13 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 44:14 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 44:15 kept in its own chapter (stronger match to its own reference verse)
@@ -838,6 +874,425 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - LXX-Orthodox (Οʹ): 51:28 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 51:29 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 51:30 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: verse 48:16 runs into its neighbour across the anchor's division between 48:15 and 48:16; re-divided there
+- א (01) [CSP-OT]: verse 49:7 runs into its neighbour across the anchor's division between 49:6 and 49:7; re-divided there
+- א (01) [CSP-OT]: 43:1 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:2 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:3 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:4 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:5 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:6 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:8 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:9 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:10 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:11 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:12 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:13 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:14 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:15 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:16 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:18 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:19 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:20 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:21 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:22 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:23 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:24 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:25 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:26 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:27 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:28 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:29 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:30 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:32 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 43:33 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:1 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:2 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:3 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:4 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:5 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:6 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:7 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:8 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:9 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:10 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:11 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:12 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:13 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:14 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:15 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:16 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:17 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:18 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:19 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:20 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:21 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:22 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 44:23 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:1 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:2 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:3 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:4 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:5 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:6 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:7 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:8 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:9 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:10 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:12 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:13 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:14 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:15 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:16 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:17 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:18 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:19 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:20 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:21 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:22 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:23 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:24 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:25 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 45:26 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:1 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:2 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:3 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:4 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:5 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:6 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:7 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:8 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:9 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:10 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:11 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:12 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:13 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:14 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:15 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:16 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:17 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:18 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:19 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 46:20 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:1 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:2 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:3 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:4 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:5 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:6 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:7 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:8 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:10 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:11 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:12 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:13 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:14 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:15 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:16 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:17 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:18 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:19 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:20 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:21 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:22 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:24 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 47:25 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:1 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:2 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:3 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:4 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:5 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:6 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:7 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:8 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:9 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:10 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:11 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:12 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:13 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:14 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:15 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:16 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:17 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:18 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:19 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:20 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:21 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:22 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:23 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:24 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 48:25 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:1 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:2 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:3 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:4 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:5 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:6 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:7 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:8 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:9 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:10 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:11 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:12 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:13 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:14 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:15 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:16 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:17 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:18 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:19 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:20 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:21 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:22 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:23 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:24 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:25 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:26 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:27 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:28 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 50:29 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:1 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:2 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:3 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:5 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:6 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:7 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:8 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:9 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:10 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:11 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:12 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:13 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:14 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:15 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:16 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:17 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:18 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:19 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:20 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:21 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:22 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:23 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:24 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:25 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:26 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:27 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:28 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:29 kept in its own chapter (stronger match to its own reference verse)
+- א (01) [CSP-OT]: 51:30 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): verse 48:16 runs into its neighbour across the anchor's division between 48:15 and 48:16; re-divided there
+- Rahlfs (1935): verse 49:7 runs into its neighbour across the anchor's division between 49:6 and 49:7; re-divided there
+- Rahlfs (1935): 43:1 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:2 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:3 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:4 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:5 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:6 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:7 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:8 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:9 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:10 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:11 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:12 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:13 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:14 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:15 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:16 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:17 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:18 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:19 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:20 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:21 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:22 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:23 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:24 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:25 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:26 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:27 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:28 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:29 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:30 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:31 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:32 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 43:33 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:1 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:2 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:3 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:4 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:5 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:6 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:7 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:8 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:9 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:10 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:11 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:12 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:13 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:14 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:15 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:16 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:17 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:18 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:19 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:20 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:21 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:22 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 44:23 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:1 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:2 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:3 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:4 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:5 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:6 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:7 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:8 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:9 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:10 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:11 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:12 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:13 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:14 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:15 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:16 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:17 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:18 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:19 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:20 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:21 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:22 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:23 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:24 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:25 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 45:26 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:1 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:2 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:3 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:4 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:5 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:6 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:7 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:8 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:9 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:10 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:11 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:12 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:13 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:14 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:15 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:16 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:17 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:18 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:19 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 46:20 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:1 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:2 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:3 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:4 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:5 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:6 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:7 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:8 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:9 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:10 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:11 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:12 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:13 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:14 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:15 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:16 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:17 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:18 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:19 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:20 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:21 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:22 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:23 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:24 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 47:25 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:1 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:2 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:3 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:4 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:5 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:6 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:7 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:8 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:9 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:10 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:11 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:12 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:13 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:14 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:15 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:16 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:17 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:18 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:19 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:20 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:21 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:22 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:23 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:24 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 48:25 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:1 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:2 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:3 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:4 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:5 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:6 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:7 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:8 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:9 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:10 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:11 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:12 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:13 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:14 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:15 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:16 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:17 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:18 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:19 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:20 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:21 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:22 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:23 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:24 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:25 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:26 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:27 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:28 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 50:29 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:1 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:2 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:3 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:4 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:5 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:6 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:7 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:8 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:9 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:10 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:11 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:12 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:13 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:14 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:15 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:16 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:17 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:18 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:19 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:20 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:21 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:22 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:23 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:24 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:25 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:26 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:27 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:28 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:29 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 51:30 kept in its own chapter (stronger match to its own reference verse)
 
 ---
 
@@ -865,22 +1320,21 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
 ### Sirach 49:1
+- **Apparatus:** `ἐσκευασμένον` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli LXX-Orthodox (Οʹ) Rahlfs (1935) **]** **εϲκευαϲμενου** א (01) [CSP-OT]
 - *Disregarded Surface Variant:* kept `μνημόσυνον` over `Μνημόσυνον` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ἰωσείου` over `Ἰωσίου` (Sixtine/Brenton) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
 - *Disregarded Surface Variant:* kept `μυρεψοῦ·` over `μυρεψοῦ,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `Ἰωσείου / Ἰωσίου` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### Sirach 49:2
-- **Apparatus:** `κατευθύνθη` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **κατηυθύνθη** LXX-Orthodox (Οʹ)
+- **Apparatus:** `κατευθύνθη` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli Rahlfs (1935) **]** **κατηυθύνθη** LXX-Orthodox (Οʹ) א (01) [CSP-OT]
+- **Apparatus:** `λαοῦ,` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli LXX-Orthodox (Οʹ) Rahlfs (1935) **]** **αυτου** א (01) [CSP-OT]
 - *Disregarded Surface Variant:* kept `αὐτὸς` over `Αὐτὸς` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἐξῆρεν` over `ἐξῇρε` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
 - *Disregarded Surface Variant:* kept `ἀνομίας·` over `ἀνομίας.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `ἐξῆρεν / ἐξῇρε` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Sirach 49:3
 - *Disregarded Surface Variant:* kept `κατεύθυνεν` over `Κατεύθυνε` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
 - *Disregarded Surface Variant:* kept `κατίσχυσεν` over `κατίσχυσε` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `κατεύθυνεν / κατεύθυνε`, `κατίσχυσεν / κατίσχυσε` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Sirach 49:4
 - *Disregarded Surface Variant:* kept `παρὲξ` over `παρέξ`, `Πάρεξ` (1st1K-LXX, Sixtine/Brenton, Swete (B/A/א)) — *Accent or breathing differs between accented editions (editorial interpretation)*
@@ -888,7 +1342,6 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `Ἐζεκίου` over `Ἑζεκίου` (Swete-Amicarelli) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `Ἰωσείου` over `Ἰωσίου,` (Sixtine/Brenton) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
 - *Disregarded Surface Variant:* kept `πλημμελίαν` over `πλημμέλειαν` (Sixtine/Brenton) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `Ἰωσείου / Ἰωσίου,`, `πλημμελίαν / πλημμέλειαν` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### Sirach 49:5
 - *Disregarded Surface Variant:* kept `ἔδωκαν` over `Ἔδωκαν` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
@@ -896,57 +1349,67 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `ἀλλοτρίῳ·` over `ἀλλοτρίῳ.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### Sirach 49:6
-- **Apparatus:** `ἐνεπύρισεν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἐνεπύρισαν** Sixtine/Brenton LXX-Orthodox (Οʹ) *(inflection or spelling (same stem))*
+- **Apparatus:** `ἐνεπύρισεν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἐνεπύρισαν** Sixtine/Brenton LXX-Orthodox (Οʹ) Rahlfs (1935) א (01) [CSP-OT] *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Ἰερεμίου·` over `Ἱερεμίου.` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### Sirach 49:7
+- **Apparatus:** `καταφυτεύειν.` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli LXX-Orthodox (Οʹ) Rahlfs (1935) **]** **φυτευειν** א (01) [CSP-OT]
 - *Disregarded Surface Variant:* kept `ἐκάκωσαν` over `Ἐκάκωσαν` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `αὐτόν,` over `αὐτὸν,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `προφήτης,` over `προφήτης` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### Sirach 49:8
+- **Apparatus:** `χερουβείμ·` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli LXX-Orthodox (Οʹ) **]** **χερουβιν** Rahlfs (1935) א (01) [CSP-OT]
 - *Disregarded Surface Variant:* kept `Ἰεζεκιήλ,` over `Ἰεζεκιὴλ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `δόξης` over `δὸξης` (Swete-Amicarelli) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `ἅρματος` over `ἄρματος` (1st1K-LXX, Swete (B/A/א)) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `χερουβείμ·` over `χερουβίμ.` (Sixtine/Brenton) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `χερουβείμ· / Χερουβίμ·` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### Sirach 49:9
+- **Apparatus:** `om.` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli LXX-Orthodox (Οʹ) Rahlfs (1935) **]** **ταϲ** א (01) [CSP-OT]
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Sirach 49:10
-- **Apparatus:** `δώδεκα` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) **]** **δώδεκα** Sixtine/Brenton *(inflection or spelling (same stem))*
+- **Apparatus:** `δώδεκα` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) Rahlfs (1935) א (01) [CSP-OT] **]** **δώδεκα** Sixtine/Brenton *(inflection or spelling (same stem))*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
+- **Apparatus:** `παρεκάλεσεν δὲ` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli LXX-Orthodox (Οʹ) א (01) [CSP-OT] **]** **παρεκάλεσαν γὰρ** Rahlfs (1935)
+- **Apparatus:** `ἐλυτρώσατο` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli LXX-Orthodox (Οʹ) א (01) [CSP-OT] **]** **ἐλυτρώσαντο** Rahlfs (1935)
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `αὐτῶν.` over `αὐτῶν·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `παρεκάλεσεν` over `παρεκάλεσε` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
 - *Disregarded Surface Variant:* kept `Ἰακώβ,` over `Ἰακὼβ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `παρεκάλεσεν / παρεκάλεσε` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### Sirach 49:11
+- **Apparatus:** `μεγαλύνωμεν` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli LXX-Orthodox (Οʹ) Rahlfs (1935) **]** **μεγαλυνομεν** א (01) [CSP-OT]
 - *Disregarded Surface Variant:* kept `πῶς` over `Πῶς` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ζοροβαβέλ;` over `Ζοροβάβελ;` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### Sirach 49:12
-- **Apparatus:** `οἰκοδόμησαν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **ᾠκοδόμησαν** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+- **Apparatus:** `οὕτως Ἰησοῦς` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli LXX-Orthodox (Οʹ) Rahlfs (1935) **]** **ουτοϲ ιηϲ** א (01) [CSP-OT]
+- **Apparatus:** `οἰκοδόμησαν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) א (01) [CSP-OT] **]** **ᾠκοδόμησαν** Sixtine/Brenton LXX-Orthodox (Οʹ) Rahlfs (1935) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
+- **Apparatus:** `λαὸν` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli LXX-Orthodox (Οʹ) א (01) [CSP-OT] **]** **ναὸν** Rahlfs (1935)
 - *Disregarded Surface Variant:* kept `οὕτως` over `Οὕτως` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `Ἰωσεδέκ·` over `Ἰωσεδὲκ·` (1st1K-LXX, Swete (B/A/א)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `οἶκον` over `οἴκον,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### Sirach 49:13
-- **Apparatus:** `νέμουσιν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Νεεμίου** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+- **Apparatus:** `νέμουσιν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) א (01) [CSP-OT] **]** **Νεεμίου** Sixtine/Brenton LXX-Orthodox (Οʹ) Rahlfs (1935) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
+- **Apparatus:** `ἡμῖν τείχη` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli LXX-Orthodox (Οʹ) Rahlfs (1935) **]** **ημων χειλη** א (01) [CSP-OT]
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `μνημόσυνον` over `μνημόσυνον,` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `μοχλούς,` over `μοχλοὺς,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Sirach 49:14
+- **Apparatus:** `οὐδὲ εἷς` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli LXX-Orthodox (Οʹ) **]** **οὐδεὶς** Rahlfs (1935) א (01) [CSP-OT]
+- **Apparatus:** `οἷος Ἑνὼχ τοιοῦτος` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli LXX-Orthodox (Οʹ) **]** **om.** Rahlfs (1935) א (01) [CSP-OT]
+- **Apparatus:** `om.` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli LXX-Orthodox (Οʹ) **]** **τοιοῦτος οἷος Ενωχ** Rahlfs (1935) א (01) [CSP-OT]
 - *Disregarded Surface Variant:* kept `οὐδὲ` over `Οὐδὲ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `εἷς` over `εἶς` (1st1K-LXX, Swete (B/A/א)) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `Ἑνὼχ` over `Ἐνὼχ` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
@@ -956,16 +1419,14 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `(adopted text)` over `ἀνελήμφθη / ἀνελήφθη` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Nasal spelling (λημψ- / ληψ-)*
 
 ### Sirach 49:15
-- **Apparatus:** `ὁ δὲ Ἰωσὴφ ἐγενήθη` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Οὐδὲ ὡς Ἰωσὴφ ἐγεννήθη** Sixtine/Brenton LXX-Orthodox (Οʹ) *(partial substitution)*
+- **Apparatus:** `ὁ δὲ Ἰωσὴφ ἐγενήθη` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Οὐδὲ ὡς Ἰωσὴφ ἐγεννήθη** Sixtine/Brenton LXX-Orthodox (Οʹ) Rahlfs (1935) ; **ουδε ωϲ ϊωϲηφ εγενηθη** א (01) [CSP-OT] *(partial substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `ἀνήρ,` over `ἀνὴρ,` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### Sirach 49:16
-- **Apparatus:** `ζῷον` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) **]** **ζῶον** Sixtine/Brenton *(inflection or spelling (same stem))*
-  - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
-  - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `ὑπὲρ` over `ὑπέρ` (1st1K-LXX, Swete (B/A/א)) — *Accentuation / capitalisation / breathing convention*
+- *Disregarded Surface Variant:* kept `ζῷον` over `ζῶον` (Sixtine/Brenton) — *Non-morphological iota-subscript convention (αἴρω aorist / κἀγώ / ἀθῷος / ζῷον / ᾠδή / σῴζω)*
 
 ---
 
@@ -978,6 +1439,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: μνημόσυνον Ἰωσείου εἰς σύνθεσιν θυμιάματος, ἐσκευασμένον ἔργῳ μυρεψοῦ· ἐν παντὶ στόματι ὡς μέλι γλυκανθήσεται, καὶ ὡς μουσικὰ ἐν συμποσίῳ οἴνου.
   - `Sixtine/Brenton`: Μνημόσυνον Ἰωσίου εἰς σύνθεσιν θυμιάματος, ἐσκευασμένον ἔργῳ μυρεψοῦ, ἐν παντὶ στόματι ὡς μέλι γλυκανθήσεται, καὶ ὡς μουσικὰ ἐν συμποσίῳ οἴνου.
   - `LXX-Orthodox (Οʹ)`: ΜΝΗΜΟΣΥΝΟΝ Ἰωσίου εἰς σύνθεσιν θυμιάματος ἐσκευασμένον ἔργῳ μυρεψοῦ· ἐν παντὶ στόματι ὡς μέλι γλυκανθήσεται καὶ ὡς μουσικὰ ἐν συμποσίῳ οἴνου.
+  - `א (01) [CSP-OT]`: μνημοϲυνον ϊωϲειου ειϲ ϲυνθεϲιν θυμιαματοϲ εϲκευαϲμενου εργω μυρεψου εν παντι ϲτοματι ωϲ μελι γλυκανθηϲεται και ωϲ μουϲικα εν ϲυμποϲιω οινου
+  - `Rahlfs (1935)`: μνημόσυνον Ιωσιου εἰς σύνθεσιν θυμιάματος ἐσκευασμένον ἔργῳ μυρεψοῦ ἐν παντὶ στόματι ὡς μέλι γλυκανθήσεται καὶ ὡς μουσικὰ ἐν συμποσίῳ οἴνου
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Koine/Uncial itacistic spelling (ει / ι equivalence); Punctuation / spacing difference only).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -987,6 +1450,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: αὐτὸς κατευθύνθη ἐν ἐπιστροφῇ λαοῦ, καὶ ἐξῆρεν βδελύγματα ἀνομίας·
   - `Sixtine/Brenton`: Αὐτὸς κατευθύνθη ἐν ἐπιστροφῇ λαοῦ, καὶ ἐξῇρε βδελύγματα ἀνομίας.
   - `LXX-Orthodox (Οʹ)`: αὐτὸς κατηυθύνθη ἐν ἐπιστροφῇ λαοῦ καὶ ἐξῇρε βδελύγματα ἀνομίας·
+  - `א (01) [CSP-OT]`: αυτοϲ κατηυθυνθη εν επιϲτροφη αυτου και εξηρεν βδελυγματα ανομιαϲ
+  - `Rahlfs (1935)`: αὐτὸς κατευθύνθη ἐν ἐπιστροφῇ λαοῦ καὶ ἐξῆρεν βδελύγματα ἀνομίας
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Euphonic movable-nu (-ν) variation; Punctuation / spacing difference only).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -996,6 +1461,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: κατεύθυνεν πρὸς Κύριον τὴν καρδίαν αὐτοῦ, ἐν ἡμέραις ἀνόμων κατίσχυσεν τὴν εὐσέβειαν.
   - `Sixtine/Brenton`: Κατεύθυνε πρὸς Κύριον τὴν καρδίαν αὐτοῦ, ἐν ἡμέραις ἀνόμων κατίσχυσε τὴν εὐσέβειαν.
   - `LXX-Orthodox (Οʹ)`: κατεύθυνε πρὸς Κύριον τὴν καρδίαν αὐτοῦ, ἐν ἡμέραις ἀνόμων κατίσχυσε τὴν εὐσέβειαν.
+  - `א (01) [CSP-OT]`: κατευθυνεν προϲ κν̅ την καρδιαν αυτου εν ημεραιϲ ανομων κατιϲχυϲεν την ευϲεβειαν
+  - `Rahlfs (1935)`: κατεύθυνεν πρὸς κύριον τὴν καρδίαν αὐτοῦ ἐν ἡμέραις ἀνόμων κατίσχυσεν τὴν εὐσέβειαν
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 2 surface variation(s) (Euphonic movable-nu (-ν) variation).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1005,6 +1472,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: παρέξ Δαυεὶδ καὶ Ἐζεκίου καὶ Ἰωσείου πάντες πλημμελίαν ἐπλημμέλησαν· κατέλιπον γὰρ τὸν νόμον τοῦ ὑψίστου, οἱ βασιλεῖς Ἰούδα ἐξέλιπον.
   - `Sixtine/Brenton`: Πάρεξ Δαυὶδ, καὶ Ἐζεκίου, καὶ Ἰωσίου, πάντες πλημμέλειαν ἐπλημμέλησαν· κατέλιπον γὰρ τὸν νόμον τοῦ ὑψίστου, οἱ βασιλεῖς Ἰούδα ἐξέλιπον.
   - `LXX-Orthodox (Οʹ)`: Πάρεξ Δαυὶδ καὶ Ἐζεκίου καὶ Ἰωσίου, πάντες πλημμέλειαν ἐπλημμέλησαν· κατέλιπον γὰρ τὸν νόμον τοῦ Ὑψίστου, οἱ βασιλεῖς Ἰούδα ἐξέλιπον·
+  - `א (01) [CSP-OT]`: παρεξ δαδ̅ και εζεκιου και ϊωϲειου παντεϲ πλημμελιαν επλημμεληϲαν κατελιπον γαρ τον νομον του ϋψιϲτου οι βαϲιλειϲ ιουδα εξελιπον
+  - `Rahlfs (1935)`: πάρεξ Δαυιδ καὶ Εζεκιου καὶ Ιωσιου πάντες πλημμέλειαν ἐπλημμέλησαν κατέλιπον γὰρ τὸν νόμον τοῦ ὑψίστου οἱ βασιλεῖς Ιουδα ἐξέλιπον
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 5 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Koine/Uncial itacistic spelling (ει / ι equivalence)).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1014,6 +1483,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: ἔδωκαν γὰρ τὸ κέρας αὐτῶν ἑτέροις καὶ τὴν δόξαν αὐτῶν ἔθνει ἀλλοτρίῳ·
   - `Sixtine/Brenton`: Ἔδωκαν γὰρ τὸ κέρας αὐτῶν ἑτέροις, καὶ τὴν δόξαν αὐτῶν ἔθνει ἀλλοτρίῳ.
   - `LXX-Orthodox (Οʹ)`: ἔδωκαν γὰρ τὸ κέρας αὐτῶν ἑτέροις καὶ τὴν δόξαν αὐτῶν ἔθνει ἀλλοτρίῳ.
+  - `א (01) [CSP-OT]`: εδωκαν γαρ το κεραϲ αυτων ετεροιϲ και την δοξαν αυτων εθνι αλλοτριω
+  - `Rahlfs (1935)`: ἔδωκαν γὰρ τὸ κέρας αὐτῶν ἑτέροις καὶ τὴν δόξαν αὐτῶν ἔθνει ἀλλοτρίῳ
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only).
 
 ### Verse 6 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1023,6 +1494,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: ἐνεπύρισεν ἐκλεκτὴν πόλιν ἁγιάσματος, καὶ ἠρήμωσαν τὰς ὁδοὺς αὐτῆς ἐν χειρὶ Ἰερεμίου·
   - `Sixtine/Brenton`: Ἐνεπύρισαν ἐκλεκτὴν πόλιν ἁγιάσματος, καὶ ἠρήμωσαν τὰς ὁδοὺς αὐτῆς ἐν χειρὶ Ἱερεμίου.
   - `LXX-Orthodox (Οʹ)`: ἐνεπύρισαν ἐκλεκτὴν πόλιν ἁγιάσματος καὶ ἠρήμωσαν τὰς ὁδοὺς αὐτῆς ἐν χειρὶ Ἱερεμίου·
+  - `א (01) [CSP-OT]`: ενεπυριϲαν εκλεκτην πολιν αγιαϲματοϲ και ηρημωϲαν ταϲ οδουϲ αυτηϲ εν χειρι ιερεμιου
+  - `Rahlfs (1935)`: ἐνεπύρισαν ἐκλεκτὴν πόλιν ἁγιάσματος καὶ ἠρήμωσαν τὰς ὁδοὺς αὐτῆς ἐν χειρὶ Ιερεμιου
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'ἐνεπύρισεν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἐνεπύρισαν (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1033,6 +1506,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: ἐκάκωσαν γὰρ αὐτόν, καὶ αὐτὸς ἐν μήτρᾳ ἡγιάσθη προφήτης, ἐκριζοῦν καὶ κακοῦν καὶ ἀπολλύειν, ὡσαύτως οἰκοδομεῖν καὶ καταφυτεύειν.
   - `Sixtine/Brenton`: Ἐκάκωσαν γὰρ αὐτὸν, καὶ αὐτὸς ἐν μήτρᾳ ἡγιάσθη προφήτης ἐκριζοῦν καὶ κακοῦν καὶ ἀπολλύειν, ὡσαύτως οἰκοδομεῖν καὶ καταφυτεύειν.
   - `LXX-Orthodox (Οʹ)`: ἐκάκωσαν γὰρ αὐτόν, καὶ αὐτὸς ἐν μήτρᾳ ἡγιάσθη προφήτης ἐκριζοῦν καὶ κακοῦν καὶ ἀπολλύειν, ὡσαύτως οἰκοδομεῖν καὶ καταφυτεύειν.
+  - `א (01) [CSP-OT]`: εκακωϲαν γαρ αυτον και αυτοϲ εν μητρα ηγιαϲθη προφητηϲ εκριζουν και κακουν και απολλυειν ωϲαυτωϲ οικοδομιν και φυτευειν
+  - `Rahlfs (1935)`: ἐκάκωσαν γὰρ αὐτόν καὶ αὐτὸς ἐν μήτρᾳ ἡγιάσθη προφήτης ἐκριζοῦν καὶ κακοῦν καὶ ἀπολλύειν ὡσαύτως οἰκοδομεῖν καὶ καταφυτεύειν
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 3 surface variation(s) (Accentuation / capitalisation / breathing convention; Punctuation / spacing difference only).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1042,6 +1517,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: Ἰεζεκιήλ, ὃς εἶδεν ὅρασιν δόξης ἣν ὑπέδειξεν αὐτῷ ἐπὶ ἄρματος χερουβείμ·
   - `Sixtine/Brenton`: Ἰεζεκιὴλ ὃς εἶδεν ὅρασιν δόξης, ἣν ὑπέδειξεν αὐτῷ ἐπὶ ἅρματος χερουβίμ.
   - `LXX-Orthodox (Οʹ)`: Ἰεζεκιὴλ ὃς εἶδεν ὅρασιν δόξης, ἣν ὑπέδειξεν αὐτῷ ἐπὶ ἅρματος Χερουβίμ·
+  - `א (01) [CSP-OT]`: ϊεζεκιηλ οϲ ειδεν οραϲιν δοξηϲ ην υπεδιξεν αυτω επι αρματοϲ χερουβειν
+  - `Rahlfs (1935)`: Ιεζεκιηλ ὃς εἶδεν ὅρασιν δόξης ἣν ὑπέδειξεν αὐτῷ ἐπὶ ἅρματος χερουβιν
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 4 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Koine/Uncial itacistic spelling (ει / ι equivalence)).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1051,6 +1528,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: καὶ γὰρ ἐμνήσθη τῶν ἐχθρῶν ἐν ὄμβρῳ, καὶ ἀγαθῶσαι τοὺς εὐθύνοντας ὁδούς.
   - `Sixtine/Brenton`: Καὶ γὰρ ἐμνήσθη τῶν ἐχθρῶν ἐν ὄμβρῳ, καὶ ἀγαθῶσαι τοὺς εὐθύνοντας ὁδούς.
   - `LXX-Orthodox (Οʹ)`: καὶ γὰρ ἐμνήσθη τῶν ἐχθρῶν ἐν ὄμβρῳ καὶ ἀγαθῶσαι τοὺς εὐθύνοντας ὁδούς.
+  - `א (01) [CSP-OT]`: και γαρ εμνηϲθη των εχθρων εν ομβρω και αγαθωϲαι τουϲ ευθυνονταϲ ταϲ οδουϲ
+  - `Rahlfs (1935)`: καὶ γὰρ ἐμνήσθη τῶν ἐχθρῶν ἐν ὄμβρῳ καὶ ἀγαθῶσαι τοὺς εὐθύνοντας ὁδούς
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 1 surface variation(s) (Accentuation / capitalisation / breathing convention).
 
 ### Verse 10 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1060,6 +1539,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: καὶ τῶν ιβʼ προφητῶν τὰ ὀστᾶ ἀναθάλοι ἐκ τοῦ τόπου αὐτῶν. παρεκάλεσεν δὲ τὸν Ἰακώβ, καὶ ἐλυτρώσατο αὐτοὺς ἐν πίστει ἐλπίδος.
   - `Sixtine/Brenton`: Καὶ τῶν δώδεκα προφητῶν τὰ ὀστᾶ ἀναθάλοι ἐκ τοῦ τόπου αὐτῶν· παρεκάλεσε δὲ τὸν Ἰακὼβ, καὶ ἐλυτρώσατο αὐτοὺς ἐν πίστει ἐλπίδος.
   - `LXX-Orthodox (Οʹ)`: καὶ τῶν δώδεκα προφητῶν τὰ ὀστᾶ ἀναθάλοι ἐκ τοῦ τόπου αὐτῶν· παρεκάλεσε δὲ τὸν Ἰακὼβ καὶ ἐλυτρώσατο αὐτοὺς ἐν πίστει ἐλπίδος.
+  - `א (01) [CSP-OT]`: και των ιβʹ προφητων τα οϲτα αναθαλοι εκ του τοπου αυτων παρεκαλεϲεν δε τον ιακωβ και ελυτρωϲατο αυτουϲ εν πιϲτι ελπιδοϲ
+  - `Rahlfs (1935)`: καὶ τῶν δώδεκα προφητῶν τὰ ὀστᾶ ἀναθάλοι ἐκ τοῦ τόπου αὐτῶν παρεκάλεσαν γὰρ τὸν Ιακωβ καὶ ἐλυτρώσαντο αὐτοὺς ἐν πίστει ἐλπίδος
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'δώδεκα' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over δώδεκα (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1070,6 +1551,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: πῶς μεγαλύνωμεν τὸν Ζοροβαβέλ; καὶ αὐτὸς ὡς σφραγὶς ἐπὶ δεξιᾶς χειρός.
   - `Sixtine/Brenton`: Πῶς μεγαλύνωμεν τὸν Ζοροβάβελ; καὶ αὐτὸς ὡς σφραγὶς ἐπὶ δεξιᾶς χειρός.
   - `LXX-Orthodox (Οʹ)`: Πῶς μεγαλύνωμεν τὸν Ζοροβάβελ; καὶ αὐτὸς ὡς σφραγὶς ἐπὶ δεξιᾶς χειρός,
+  - `א (01) [CSP-OT]`: πωϲ μεγαλυνομεν τον ζοροβαβελ και αυτοϲ ωϲ ϲφραγιϲ επι δεξιαϲ χειροϲ
+  - `Rahlfs (1935)`: πῶς μεγαλύνωμεν τὸν Ζοροβαβελ καὶ αὐτὸς ὡς σφραγὶς ἐπὶ δεξιᾶς χειρός
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 2 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention).
 
 ### Verse 12 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1079,6 +1562,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: οὕτως Ἰησοῦς υἱὸς Ἰωσεδὲκ· οἳ ἐν ἡμέραις αὐτῶν οἰκοδόμησαν οἶκον καὶ ἀνύψωσαν λαὸν ἅγιον Κυρίῳ ἡτοιμασμένον εἰς δόξαν αἰῶνος.
   - `Sixtine/Brenton`: Οὕτως Ἰησοῦς υἱὸς Ἰωσεδέκ· οἳ ἐν ἡμέραις αὐτῶν ᾠκοδόμησαν οἴκον, καὶ ἀνύψωσαν λαὸν ἅγιον Κυρίῳ ἡτοιμασμένον εἰς δόξαν αἰῶνος.
   - `LXX-Orthodox (Οʹ)`: οὕτως Ἰησοῦς υἱὸς Ἰωσεδέκ, οἳ ἐν ἡμέραις αὐτῶν ᾠκοδόμησαν οἶκον καὶ ἀνύψωσαν λαὸν ἅγιον Κυρίῳ ἡτοιμασμένον εἰς δόξαν αἰῶνος.
+  - `א (01) [CSP-OT]`: ουτοϲ ιηϲ υϊοϲ ϊωϲεδεκ οι εν ημεραιϲ αυτων οικοδομηϲαν οικον και ανυψωϲαν λαον αγιον κω̅ ητοιμαϲμενον ειϲ δοξαν αιωνοϲ
+  - `Rahlfs (1935)`: οὕτως Ἰησοῦς υἱὸς Ιωσεδεκ οἳ ἐν ἡμέραις αὐτῶν ᾠκοδόμησαν οἶκον καὶ ἀνύψωσαν ναὸν ἅγιον κυρίῳ ἡτοιμασμένον εἰς δόξαν αἰῶνος
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'οἰκοδόμησαν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ᾠκοδόμησαν (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1089,6 +1574,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: καὶ νέμουσιν ἐπὶ πολὺ τὸ μνημόσυνον τοῦ ἐγείραντος ἡμῖν τείχη πεπτωκότα, καὶ στήσαντος πύλας καὶ μοχλούς, καὶ ἀνεγείραντος τὰ οἰκόπεδα ἡμῶν.
   - `Sixtine/Brenton`: Καὶ Νεεμίου ἐπὶ πολὺ τὸ μνημόσυνον, τοῦ ἐγείραντος ἡμῖν τείχη πεπτωκότα, καὶ στήσαντος πύλας καὶ μοχλοὺς, καὶ ἀνεγείραντος τὰ οἰκόπεδα ἡμῶν.
   - `LXX-Orthodox (Οʹ)`: καὶ Νεεμίου ἐπὶ πολὺ τὸ μνημόσυνον τοῦ ἐγείραντος ἡμῖν τείχη πεπτωκότα καὶ στήσαντος πύλας καὶ μοχλοὺς καὶ ἀνεγείραντος τὰ οἰκόπεδα ἡμῶν.
+  - `א (01) [CSP-OT]`: και νεμουϲι επι πολυ το μνημοϲυνον του εγειραντοϲ ημων χειλη πεπτωκοτα και ϲτηϲαντοϲ πυλαϲ και μοχλουϲ και ανεγειραντοϲ τα οικοπεδα ημων
+  - `Rahlfs (1935)`: καὶ Νεεμιου ἐπὶ πολὺ τὸ μνημόσυνον τοῦ ἐγείραντος ἡμῖν τείχη πεπτωκότα καὶ στήσαντος πύλας καὶ μοχλοὺς καὶ ἀνεγείραντος τὰ οἰκόπεδα ἡμῶν
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'νέμουσιν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Νεεμίου (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -1099,6 +1586,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: οὐδὲ εἶς ἐκτίσθη οἷος Ἑνὼχ τοιοῦτος ἐπὶ τῆς γῆς. καὶ γὰρ αὐτὸς ἀνελήμφθη ἀπὸ τῆς γῆς·
   - `Sixtine/Brenton`: Οὐδὲ εἷς ἐκτίσθη οἷος Ἐνὼχ τοιοῦτος ἐπὶ τῆς γῆς, καὶ γὰρ αὐτὸς ἀνελήφθη ἀπὸ τῆς γῆς.
   - `LXX-Orthodox (Οʹ)`: Οὐδὲ εἷς ἐκτίσθη οἷος Ἐνὼχ τοιοῦτος ἐπὶ τῆς γῆς· καὶ γὰρ αὐτὸς ἀνελήφθη ἀπὸ τῆς γῆς.
+  - `א (01) [CSP-OT]`: ουδειϲ εκτιϲθη επι τηϲ γηϲ τοιουτοϲ οιοϲ ενωχ και γαρ αυτοϲ ανελημφθη απο τηϲ γηϲ
+  - `Rahlfs (1935)`: οὐδεὶς ἐκτίσθη ἐπὶ τῆς γῆς τοιοῦτος οἷος Ενωχ καὶ γὰρ αὐτὸς ἀνελήμφθη ἀπὸ τῆς γῆς
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 6 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Nasal spelling (λημψ- / ληψ-); Punctuation / spacing difference only).
 
 ### Verse 15 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -1108,15 +1597,18 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: ὁ δὲ Ἰωσὴφ ἐγενήθη ἀνήρ. ἡγούμενος ἀδελφῶν, στήριγμα λαοῦ, καὶ τὰ ὀστᾶ αὐτοῦ ἐπεσκέπησαν.
   - `Sixtine/Brenton`: Οὐδὲ ὡς Ἰωσὴφ ἐγεννήθη ἀνὴρ, ἡγούμενος ἀδελφῶν, στήριγμα λαοῦ, καὶ τὰ ὀστᾶ αὐτοῦ ἐπεσκέπησαν.
   - `LXX-Orthodox (Οʹ)`: οὐδὲ ὡς Ἰωσὴφ ἐγεννήθη ἀνὴρ ἡγούμενος ἀδελφῶν, στήριγμα λαοῦ, καὶ τὰ ὀστᾶ αὐτοῦ ἐπεσκέπησαν.
+  - `א (01) [CSP-OT]`: ουδε ωϲ ϊωϲηφ εγενηθη ανηρ ηγουμενοϲ αδελφων ϲτηριγμα λαου και τα οϲτα αυτου επεϲκεπηϲαν
+  - `Rahlfs (1935)`: οὐδὲ ὡς Ιωσηφ ἐγεννήθη ἀνὴρ ἡγούμενος ἀδελφῶν στήριγμα λαοῦ καὶ τὰ ὀστᾶ αὐτοῦ ἐπεσκέπησαν
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'ὁ δὲ Ἰωσὴφ ἐγενήθη' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Οὐδὲ ὡς Ἰωσὴφ ἐγεννήθη (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
-### Verse 16 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
+### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Σὴμ καὶ Σὴθ ἐν ἀνθρώποις ἐδοξάσθησαν, καὶ ὑπὲρ πᾶν ζῷον ἐν τῇ κτίσει Ἀδάμ.
   - `Swete-Amicarelli`: Σὴμ καὶ Σὴθ ἐν ἀνθρώποις ἐδοξάσθησαν, καὶ ὑπὲρ πᾶν ζῷον ἐν τῇ κτίσει Ἀδάμ.
   - `1st1K-LXX`: Σὴμ καὶ Σὴθ ἐν ἀνθρώποις ἐδοξάσθησαν, καὶ ὑπέρ πᾶν ζῷον ἐν τῇ κτίσει Ἀδάμ.
   - `Swete (B/A/א)`: Σὴμ καὶ Σὴθ ἐν ἀνθρώποις ἐδοξάσθησαν, καὶ ὑπέρ πᾶν ζῷον ἐν τῇ κτίσει Ἀδάμ.
   - `Sixtine/Brenton`: Σὴμ καὶ Σὴθ ἐν ἀνθρώποις ἐδοξάσθησαν, καὶ ὑπὲρ πᾶν ζῶον ἐν τῇ κτίσει Ἀδάμ.
   - `LXX-Orthodox (Οʹ)`: Σὴμ καὶ Σὴθ ἐν ἀνθρώποις ἐδοξάσθησαν καὶ ὑπὲρ πᾶν ζῷον ἐν τῇ κτίσει Ἀδάμ.
-- **Philological Rationale:** [Iota subscript differs (a case difference such as γῆ / γῇ, not an accent convention)] Adopted 'ζῷον' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over ζῶον (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
-- *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
+  - `א (01) [CSP-OT]`: ϲημ και ϲηθ εν ανοιϲ̅ εδοξαϲθηϲαν και υπερ παν ζωον εν τη κτειϲει αδαμ
+  - `Rahlfs (1935)`: Σημ καὶ Σηθ ἐν ἀνθρώποις ἐδοξάσθησαν καὶ ὑπὲρ πᾶν ζῷον ἐν τῇ κτίσει Αδαμ
+- **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 2 surface variation(s) (Accentuation / capitalisation / breathing convention; Non-morphological iota-subscript convention (αἴρω aorist / κἀγώ / ἀθῷος / ζῷον / ᾠδή / σῴζω)).

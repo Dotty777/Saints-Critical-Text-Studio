@@ -7,7 +7,7 @@
   "usfm_code": "PSA",
   "chapter": 124,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-18T03:11:35Z",
+  "updated_at": "2026-11-24T23:14:08Z",
   "versification": "Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62.",
   "versification_anchor": "Sixtine/Brenton",
   "orthographic_base": "Swete-Amicarelli",
@@ -43,6 +43,7 @@
     "Swete (B/A/א): 123:1 kept in its own chapter (stronger match to its own reference verse)",
     "Swete (B/A/א): 123:2 kept in its own chapter (stronger match to its own reference verse)",
     "Swete (B/A/א): 123:3 kept in its own chapter (stronger match to its own reference verse)",
+    "Swete (B/A/א): 123:4 kept in its own chapter (stronger match to its own reference verse)",
     "Swete (B/A/א): 123:5 kept in its own chapter (stronger match to its own reference verse)",
     "Swete (B/A/א): 123:6 kept in its own chapter (stronger match to its own reference verse)",
     "Swete (B/A/א): 123:7 kept in its own chapter (stronger match to its own reference verse)",
@@ -53,7 +54,6 @@
     "Swete (B/A/א): 125:4 kept in its own chapter (stronger match to its own reference verse)",
     "Swete (B/A/א): 125:5 kept in its own chapter (stronger match to its own reference verse)",
     "Swete (B/A/א): 125:6 kept in its own chapter (stronger match to its own reference verse)",
-    "Swete (B/A/א): 124:8 folded into verse 1 (the reference prints these words there)",
     "LXX-Orthodox (Οʹ): 123:1 kept in its own chapter (stronger match to its own reference verse)",
     "LXX-Orthodox (Οʹ): 123:2 kept in its own chapter (stronger match to its own reference verse)",
     "LXX-Orthodox (Οʹ): 123:3 kept in its own chapter (stronger match to its own reference verse)",
@@ -67,7 +67,35 @@
     "LXX-Orthodox (Οʹ): 125:3 kept in its own chapter (stronger match to its own reference verse)",
     "LXX-Orthodox (Οʹ): 125:4 kept in its own chapter (stronger match to its own reference verse)",
     "LXX-Orthodox (Οʹ): 125:5 kept in its own chapter (stronger match to its own reference verse)",
-    "LXX-Orthodox (Οʹ): 125:6 kept in its own chapter (stronger match to its own reference verse)"
+    "LXX-Orthodox (Οʹ): 125:6 kept in its own chapter (stronger match to its own reference verse)",
+    "א (01) [CSP-OT]: 123:1 kept in its own chapter (stronger match to its own reference verse)",
+    "א (01) [CSP-OT]: 123:2 kept in its own chapter (stronger match to its own reference verse)",
+    "א (01) [CSP-OT]: 123:3 kept in its own chapter (stronger match to its own reference verse)",
+    "א (01) [CSP-OT]: 123:4 kept in its own chapter (stronger match to its own reference verse)",
+    "א (01) [CSP-OT]: 123:5 kept in its own chapter (stronger match to its own reference verse)",
+    "א (01) [CSP-OT]: 123:6 kept in its own chapter (stronger match to its own reference verse)",
+    "א (01) [CSP-OT]: 123:7 kept in its own chapter (stronger match to its own reference verse)",
+    "א (01) [CSP-OT]: 123:8 kept in its own chapter (stronger match to its own reference verse)",
+    "א (01) [CSP-OT]: 125:1 kept in its own chapter (stronger match to its own reference verse)",
+    "א (01) [CSP-OT]: 125:2 kept in its own chapter (stronger match to its own reference verse)",
+    "א (01) [CSP-OT]: 125:3 kept in its own chapter (stronger match to its own reference verse)",
+    "א (01) [CSP-OT]: 125:4 kept in its own chapter (stronger match to its own reference verse)",
+    "א (01) [CSP-OT]: 125:5 kept in its own chapter (stronger match to its own reference verse)",
+    "א (01) [CSP-OT]: 125:6 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 123:1 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 123:2 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 123:3 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 123:4 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 123:5 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 123:6 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 123:7 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 123:8 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 125:1 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 125:2 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 125:3 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 125:4 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 125:5 kept in its own chapter (stronger match to its own reference verse)",
+    "Rahlfs (1935): 125:6 kept in its own chapter (stronger match to its own reference verse)"
   ],
   "admitted_witnesses": [
     {
@@ -106,6 +134,20 @@
       "tier": 3,
       "license": "Public Domain",
       "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "א (01) [CSP-OT]",
+      "title": "Codex Sinaiticus Project Full TEI-XML v1.95 — Greek OT (Owner-Authorized)",
+      "tier": 5,
+      "license": "CC BY-NC-SA (Tier 5 — Owner-Authorized Apparatus)",
+      "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "Rahlfs (1935)",
+      "title": "Rahlfs Septuaginta 1935 Critical Edition (Owner-Authorized Study Apparatus)",
+      "tier": 5,
+      "license": "Copyrighted / Study-Only (Tier 5 — Owner-Authorized Apparatus)",
+      "role": "apparatus only (recorded, not voting)"
     }
   ],
   "verses": [
@@ -113,67 +155,25 @@
       "id": 21538,
       "verse": 1,
       "critical_text": "ᾨδὴ τῶν ἀναβαθμῶν. Οἱ πεποιθότες ἐπὶ Κύριον ὡς ὄρος Σιών· οὐ σαλευθήσεται εἰς τὸν αἰῶνα ὁ κατοικῶν Ἰερουσαλήμ.",
-      "confidence": 0.28,
+      "confidence": 0.529,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "Swete-Amicarelli": "ᾨδὴ τῶν ἀναβαθμῶν. Οἱ πεποιθότες ἐπὶ Κύριον ὡς ὄρος Σιών· οὐ σαλευθήσεται εἰς τὸν αἰῶνα ὁ κατοικῶν Ἰερουσαλήμ.",
         "1st1K-LXX": "ᾨδὴ τῶν ἀναβαθμῶν. Οἱ πεποιθότες ἐπὶ Κύριον ὡς ὄρος Σιῶν· οὐ σαλευθήσεται εἰς τὸν αἰῶνα ὁ κατοικῶν Ἰερουσαλήμ.",
         "Swete (B/A/א)": "ᾨδὴ τῶν ἀναβαθμῶν. Οἱ πεποιθότες ἐπὶ Κύριον ὡς ὄρος Σιῶν· οὐ σαλευθήσεται εἰς τὸν αἰῶνα ὁ κατοικῶν Ἰερουσαλήμ.",
         "Sixtine/Brenton": "Ὠδὴ τῶν ἀναβαθμῶν. Οἱ πεποιθότες ἐπὶ Κύριον ὡς ὄρος Σιὼν, οὐ σαλευθήσεται εἰς αἰῶνα ὁ κατοικῶν Ἱερουσαλήμ·",
-        "LXX-Orthodox (Οʹ)": "ᾨδὴ τῶν ἀναβαθμῶν. ΟΙ ΠΕΠΟΙΘΟΤΕΣ ἐπὶ Κύριον ὡς ὄρος Σιών· οὐ σαλευθήσεται εἰς τὸν αἰῶνα ὁ κατοικῶν Ἱερουσαλήμ."
+        "LXX-Orthodox (Οʹ)": "ᾨδὴ τῶν ἀναβαθμῶν. ΟΙ ΠΕΠΟΙΘΟΤΕΣ ἐπὶ Κύριον ὡς ὄρος Σιών· οὐ σαλευθήσεται εἰς τὸν αἰῶνα ὁ κατοικῶν Ἱερουσαλήμ.",
+        "א (01) [CSP-OT]": "ωδη των αναβαθμων οι πεποιθοτεϲ επι κν̅ ωϲ οροϲ ϲιων ου ϲαλευθηϲεται ειϲ τον αιωνα ο κατοικων ϊηλμ",
+        "Rahlfs (1935)": "ᾠδὴ τῶν ἀναβαθμῶν οἱ πεποιθότες ἐπὶ κύριον ὡς ὄρος Σιων οὐ σαλευθήσεται εἰς τὸν αἰῶνα ὁ κατοικῶν Ιερουσαλημ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)",
+        "א (01) [CSP-OT]"
       ],
       "apparatus": [
-        {
-          "slot_index": 0,
-          "lemma": "ᾨδὴ",
-          "lemma_witnesses": [
-            "Swete-Amicarelli",
-            "1st1K-LXX",
-            "Swete (B/A/א)",
-            "LXX-Orthodox (Οʹ)"
-          ],
-          "variants": [
-            {
-              "reading": "Ὠδὴ",
-              "adopt_text": "Ὠδὴ",
-              "witnesses": [
-                "Sixtine/Brenton"
-              ],
-              "weight_sum": 0.84
-            }
-          ],
-          "note": "[Iota subscript differs (a case difference such as γῆ / γῇ, not an accent convention)] Adopted 'ᾨδὴ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ὠδὴ (Sixtine/Brenton).",
-          "word_index": 0,
-          "word_count": 1,
-          "kind": "word",
-          "variant_type": "inflection or spelling (same stem)",
-          "analysis": [
-            {
-              "canon": "external: independent streams",
-              "note": "Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.",
-              "favours": "neither",
-              "reading": "",
-              "key": "",
-              "strength": "info"
-            },
-            {
-              "canon": "external: two-stream policy",
-              "note": "Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.",
-              "favours": "neither",
-              "reading": "",
-              "key": "",
-              "strength": "info"
-            }
-          ],
-          "lemma_key": "ωδηι",
-          "confidence": 0.529,
-          "credited_witnesses": []
-        },
         {
           "slot_index": 13,
           "lemma": "τὸν",
@@ -181,7 +181,9 @@
             "Swete-Amicarelli",
             "1st1K-LXX",
             "Swete (B/A/א)",
-            "LXX-Orthodox (Οʹ)"
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)",
+            "א (01) [CSP-OT]"
           ],
           "variants": [
             {
@@ -219,9 +221,50 @@
           "lemma_key": "τον",
           "confidence": 0.529,
           "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Ἰερουσαλήμ.",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
+          ],
+          "variants": [
+            {
+              "reading": "ϊηλμ",
+              "witnesses": [
+                "א (01) [CSP-OT]"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 17,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ιερουσαλημ",
+          "confidence": 0.529,
+          "credited_witnesses": []
         }
       ],
       "disregarded": [
+        {
+          "slot_index": 0,
+          "kept_form": "ᾨδὴ",
+          "disregarded_forms": [
+            "Ὠδὴ"
+          ],
+          "witnesses": [
+            "Sixtine/Brenton"
+          ],
+          "reason": "Non-morphological iota-subscript convention (αἴρω aorist / κἀγώ / ἀθῷος / ζῷον / ᾠδή / σῴζω)"
+        },
         {
           "slot_index": 9,
           "kept_form": "Σιών·",
@@ -248,12 +291,12 @@
           "reason": "Accent or breathing differs between accented editions (editorial interpretation)"
         }
       ],
-      "rationale": "[Iota subscript differs (a case difference such as γῆ / γῇ, not an accent convention)] Adopted 'ᾨδὴ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ὠδὴ (Sixtine/Brenton). [Omission in some witnesses] Adopted 'τὸν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).",
+      "rationale": "[Omission in some witnesses] Adopted 'τὸν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).",
       "human_locked": false,
       "analysis": [
         {
           "canon": "confidence",
-          "note": "Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).",
+          "note": "Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).",
           "favours": "neither",
           "reading": "",
           "strength": "info",
@@ -273,12 +316,16 @@
         "1st1K-LXX": "ὄρη κύκλῳ αὐτῆς, καὶ Κύριος κύκλῳ τοῦ λαοῦ αὐτοῦ ἀπὸ τοῦ νῦν καὶ ἕως τοῦ αἰῶνος.",
         "Swete (B/A/א)": "ὄρη κύκλῳ αὐτῆς, καὶ Κύριος κύκλῳ τοῦ λαοῦ αὐτοῦ ἀπὸ τοῦ νῦν καὶ ἕως τοῦ αἰῶνος.",
         "Sixtine/Brenton": "ὄρη κύκλῳ αὐτῆς, καὶ ὁ Κύριος κύκλῳ τοῦ λαοῦ αὐτοῦ, ἀπὸ τοῦ νῦν καὶ ἕως τοῦ αἰῶνος.",
-        "LXX-Orthodox (Οʹ)": "ὄρη κύκλῳ αὐτῆς, καὶ ὁ Κύριος κύκλῳ τοῦ λαοῦ αὐτοῦ ἀπὸ τοῦ νῦν καὶ ἕως τοῦ αἰῶνος."
+        "LXX-Orthodox (Οʹ)": "ὄρη κύκλῳ αὐτῆς, καὶ ὁ Κύριος κύκλῳ τοῦ λαοῦ αὐτοῦ ἀπὸ τοῦ νῦν καὶ ἕως τοῦ αἰῶνος.",
+        "א (01) [CSP-OT]": "ορη κυκλω αυτηϲ και κϲ̅ κυκλω του λαου αυτου απο του νυν και εωϲ του αιωνοϲ",
+        "Rahlfs (1935)": "ὄρη κύκλῳ αὐτῆς καὶ κύριος κύκλῳ τοῦ λαοῦ αὐτοῦ ἀπὸ τοῦ νῦν καὶ ἕως τοῦ αἰῶνος"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)",
+        "א (01) [CSP-OT]"
       ],
       "apparatus": [
         {
@@ -287,7 +334,9 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)",
+            "א (01) [CSP-OT]"
           ],
           "variants": [
             {
@@ -366,12 +415,16 @@
         "1st1K-LXX": "ὅτι οὐκ ἀφήσει τὴν ῥάβδον τῶν ἁμαρτωλῶν ἐπὶ τὸν κλῆρον τῶν δικαίων. ὅπως ἂν μὴ ἐκτείνωσιν οἱ δίκαιοι ἐν ἀνομίᾳ χεῖρας αὐτῶν.",
         "Swete (B/A/א)": "ὅτι οὐκ ἀφήσει τὴν ῥάβδον τῶν ἁμαρτωλῶν ἐπὶ τὸν κλῆρον τῶν δικαίων. ὅπως ἂν μὴ ἐκτείνωσιν οἱ δίκαιοι ἐν ἀνομίᾳ χεῖρας αὐτῶν.",
         "Sixtine/Brenton": "Ὅτι οὐκ ἀφήσει Κύριος τὴν ῥάβδον τῶν ἁμαρτωλῶν ἐπὶ τὸν κλῆρον τῶν δικαίων, ὅπως ἂν μὴ ἐκτείνωσιν οἱ δίκαιοι ἐν ἀνομίαις χεῖρας αὐτῶν.",
-        "LXX-Orthodox (Οʹ)": "ὅτι οὐκ ἀφήσει Κύριος τὴν ράβδον τῶν ἁμαρτωλῶν ἐπὶ τὸν κλῆρον τῶν δικαίων, ὅπως ἂν μὴ ἐκτείνωσιν οἱ δίκαιοι ἐν ἀνομίαις χεῖρας αὐτῶν."
+        "LXX-Orthodox (Οʹ)": "ὅτι οὐκ ἀφήσει Κύριος τὴν ράβδον τῶν ἁμαρτωλῶν ἐπὶ τὸν κλῆρον τῶν δικαίων, ὅπως ἂν μὴ ἐκτείνωσιν οἱ δίκαιοι ἐν ἀνομίαις χεῖρας αὐτῶν.",
+        "א (01) [CSP-OT]": "οτι ουκ αφηϲι την ραβδον των αμαρτωλων επι τον κληρον των δικαιων οπωϲ αν μη εκτινωϲιν οι δικαιοι εν ανομια χειραϲ αυτων",
+        "Rahlfs (1935)": "ὅτι οὐκ ἀφήσει τὴν ῥάβδον τῶν ἁμαρτωλῶν ἐπὶ τὸν κλῆρον τῶν δικαίων ὅπως ἂν μὴ ἐκτείνωσιν οἱ δίκαιοι ἐν ἀνομίᾳ χεῖρας αὐτῶν"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)",
+        "א (01) [CSP-OT]"
       ],
       "apparatus": [
         {
@@ -380,7 +433,9 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)",
+            "א (01) [CSP-OT]"
           ],
           "variants": [
             {
@@ -434,7 +489,9 @@
           "lemma_witnesses": [
             "Swete-Amicarelli",
             "1st1K-LXX",
-            "Swete (B/A/א)"
+            "Swete (B/A/א)",
+            "Rahlfs (1935)",
+            "א (01) [CSP-OT]"
           ],
           "variants": [
             {
@@ -525,14 +582,49 @@
         "1st1K-LXX": "ἀγάθυνον, Κύριε, τοῖς ἀγαθοῖς καὶ τοῖς εὐθέσι τῇ καρδίᾳ·",
         "Swete (B/A/א)": "ἀγάθυνον, Κύριε, τοῖς ἀγαθοῖς καὶ τοῖς εὐθέσι τῇ καρδίᾳ·",
         "Sixtine/Brenton": "Ἀγάθυνον, Κύριε, τοῖς ἀγαθοῖς καὶ τοῖς εὐθέσι τῇ καρδίᾳ.",
-        "LXX-Orthodox (Οʹ)": "ἀγάθυνον, Κύριε, τοῖς ἀγαθοῖς καὶ τοῖς εὐθέσι τῇ καρδίᾳ·"
+        "LXX-Orthodox (Οʹ)": "ἀγάθυνον, Κύριε, τοῖς ἀγαθοῖς καὶ τοῖς εὐθέσι τῇ καρδίᾳ·",
+        "א (01) [CSP-OT]": "αγαθυνον κε̅ τοιϲ ευθεϲ αγαθοιϲ και τοιϲ ευθεϲι τη καρδια",
+        "Rahlfs (1935)": "ἀγάθυνον κύριε τοῖς ἀγαθοῖς καὶ τοῖς εὐθέσι τῇ καρδίᾳ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)",
+        "א (01) [CSP-OT]"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "1st1K-LXX",
+            "Sixtine/Brenton",
+            "Swete (B/A/א)",
+            "Swete-Amicarelli",
+            "LXX-Orthodox (Οʹ)",
+            "Rahlfs (1935)"
+          ],
+          "variants": [
+            {
+              "reading": "ευθεϲ",
+              "witnesses": [
+                "א (01) [CSP-OT]"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 3,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": 0,
@@ -573,12 +665,16 @@
         "1st1K-LXX": "τοὺς δὲ ἐκκλίνοντας εἰς τὰς στραγγαλιὰς ἀπάξει Κύριος μετὰ τῶν ἐργαζομένων τὴν ἀνομίαν. εἰρήνη ἐπὶ τὸν Ἰσραήλ.",
         "Swete (B/A/א)": "τοὺς δὲ ἐκκλίνοντας εἰς τὰς στραγγαλιὰς ἀπάξει Κύριος μετὰ τῶν ἐργαζομένων τὴν ἀνομίαν. εἰρήνη ἐπὶ τὸν Ἰσραήλ.",
         "Sixtine/Brenton": "Τοὺς δὲ ἐκκλίνοντας εἰς τὰς στραγγαλιὰς, ἀπάξει Κύριος μετὰ τῶν ἐργαζομένων τὴν ἀνομίαν. εἰρήνη ἐπὶ τὸν Ἰσραήλ.",
-        "LXX-Orthodox (Οʹ)": "τοὺς δὲ ἐκκλίνοντας εἰς τὰς στραγγαλιὰς ἀπάξει Κύριος μετὰ τῶν ἐργαζομένων τὴν ἀνομίαν εἰρήνη ἐπὶ τὸν Ἰσραήλ."
+        "LXX-Orthodox (Οʹ)": "τοὺς δὲ ἐκκλίνοντας εἰς τὰς στραγγαλιὰς ἀπάξει Κύριος μετὰ τῶν ἐργαζομένων τὴν ἀνομίαν εἰρήνη ἐπὶ τὸν Ἰσραήλ.",
+        "א (01) [CSP-OT]": "τουϲ δε εκκλινονταϲ ειϲ ταϲ ϲτραγγαλιαϲ απαξι κϲ̅ μετα των εργαζομενων την ανομιαν ειρηνη επι τον ιϲλ̅",
+        "Rahlfs (1935)": "τοὺς δὲ ἐκκλίνοντας εἰς τὰς στραγγαλιὰς ἀπάξει κύριος μετὰ τῶν ἐργαζομένων τὴν ἀνομίαν εἰρήνη ἐπὶ τὸν Ισραηλ"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
-        "LXX-Orthodox (Οʹ)"
+        "LXX-Orthodox (Οʹ)",
+        "Rahlfs (1935)",
+        "א (01) [CSP-OT]"
       ],
       "apparatus": [],
       "disregarded": [

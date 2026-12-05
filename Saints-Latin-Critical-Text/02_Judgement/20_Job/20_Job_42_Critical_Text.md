@@ -1,8 +1,8 @@
 # Job 42 — Saints Latin Critical Text
 
-**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:17:15Z`
+**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:25:02Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -55,14 +51,42 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
+### Job 42:4
+- **Apparatus:** `te,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `responde` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **ostende** Stuttgart-BSV
+
+### Job 42:6
+- *Disregarded Surface Variant:* kept `(adopted text)` over `pœnitentiam / paenitentiam` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Job 42:7
+- **Apparatus:** `Themanitem:` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Themaniten** Stuttgart-BSV
+
 ### Job 42:8
-- **Apparatus:** `meus` Clem-Saints Clem1598-USFX **]** **meum** VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590)
+- **Apparatus:** `ergo` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **igitur** Stuttgart-BSV
+- **Apparatus:** `meus` Clem1598-USFX Clem-Saints Stuttgart-BSV **]** **meum** VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590)
+- *Disregarded Surface Variant:* kept `(adopted text)` over `imputetur / inputetur` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Job 42:9
+- **Apparatus:** `Dominus` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Dominus** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Suhites, / Suites` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Job 42:10
+- *Disregarded Surface Variant:* kept `(adopted text)` over `pœnitentiam / paenitentiam` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Job 42:12
-- *Disregarded Surface Variant:* kept `(adopted text)` over `quatuordecim / quattuordecim` (VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `quatuordecim millia / quattuordecim milia`, `millia / milia`, `quatuordecim / quattuordecim` (Stuttgart-BSV, VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Job 42:13
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **filiae** Stuttgart-BSV
+- **Apparatus:** `filiæ.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Job 42:14
+- **Apparatus:** `Cassiam,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Cassia** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Cornustibii. / Cornu stibii` (Stuttgart-BSV) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Job 42:15
-- *Disregarded Surface Variant:* kept `(adopted text)` over `hæreditatem / hereditatem`, `hæreditatem / hereditatem`, `hæreditatem / hereditatem` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `hæreditatem / hereditatem`, `hæreditatem / hereditatem`, `hæreditatem / hereditatem`, `hæreditatem / hereditatem` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -75,7 +99,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Respondens autem Iob Domino, dixit:
   - `VulgConte (2009)`: Respondens autem Iob Domino, dixit:
   - `VulgSistina (1590)`: Respondens autem Iob Domino, dixit:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: respondens autem Iob Domino dixit
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Scio quia omnia potes, et nulla te latet cogitatio.
@@ -84,7 +109,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Scio quia omnia potes, et nulla te latet cogitatio.
   - `VulgConte (2009)`: Scio quia omnia potes, et nulla te latet cogitatio.
   - `VulgSistina (1590)`: Scio quia omnia potes, et nulla te latet cogitatio.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: scio quia omnia potes et nulla te latet cogitatio
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quis est iste qui celat consilium absque scientia? ideo insipienter locutus sum, et quæ ultra modum excederent scientiam meam.
@@ -93,7 +119,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quis est iste, qui celat consilium absque scientia? ideo insipienter locutus sum, et quæ ultra modum excederent scientiam meam.
   - `VulgConte (2009)`: Quis est iste, qui celat consilium absque scientia? ideo insipienter locutus sum, et quæ ultra modum excederent scientiam meam.
   - `VulgSistina (1590)`: Quis est iste, qui celat consilium absque scientia? ideo insipienter locutus sum, et quae ultra modum excederent scientiam meam.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quis est iste qui celat consilium absque scientia ideo insipienter locutus sum et quae ultra modum excederent scientiam meam
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Audi, et ego loquar: interrogabo te, et responde mihi.
@@ -102,7 +129,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Audi, et ego loquar: interrogabo te, et responde mihi.
   - `VulgConte (2009)`: Audi, et ego loquar: interrogabo te, et responde mihi.
   - `VulgSistina (1590)`: Audi, et ego loquar: interrogabo te, et responde mihi.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: audi et ego loquar interrogabo et ostende mihi
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Auditu auris audivi te: nunc autem oculus meus videt te.
@@ -111,7 +139,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Auditu auris audivi te, nunc autem oculus meus videt te.
   - `VulgConte (2009)`: Auditu auris audivi te, nunc autem oculus meus videt te.
   - `VulgSistina (1590)`: Auditu auris audivi te, nunc autem oculus meus videt te.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: auditu auris audivi te nunc autem oculus meus videt te
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Idcirco ipse me reprehendo, et ago pœnitentiam in favilla et cinere.
@@ -120,7 +149,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Idcirco ipse me reprehendo, et ago pœnitentiam in favilla et cinere.
   - `VulgConte (2009)`: Idcirco ipse me reprehendo, et ago pœnitentiam in favilla et cinere.
   - `VulgSistina (1590)`: Idcirco ipse me reprehendo, et ago poenitentiam in favilla et cinere.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: idcirco ipse me reprehendo et ago paenitentiam in favilla et cinere
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Postquam autem locutus est Dominus verba hæc ad Job, dixit ad Eliphaz Themanitem: Iratus est furor meus in te, et in duos amicos tuos, quoniam non estis locuti coram me rectum, sicut servus meus Job.
@@ -129,7 +159,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Postquam autem locutus est Dominus verba hæc ad Iob, dixit ad Eliphaz Themanitem: Iratus est furor meus in te, et in duos amicos tuos, quoniam non estis locuti coram me rectum, sicut servus meus Iob.
   - `VulgConte (2009)`: Postquam autem locutus est Dominus verba hæc ad Iob, dixit ad Eliphaz Themanitem: Iratus est furor meus in te, et in duos amicos tuos, quoniam non estis locuti coram me rectum, sicut servus meus Iob.
   - `VulgSistina (1590)`: Postquam autem locutus est Dominus verba haec ad Iob, dixit ad Eliphaz Themanitem: Iratus est furor meus in te, et in duos amicos tuos, quoniam non estis locuti coram me rectum, sicut servus meus Iob.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: postquam autem locutus est Dominus verba haec ad Iob dixit ad Eliphaz Themaniten iratus est furor meus in te et in duos amicos tuos quoniam non estis locuti coram me rectum sicut servus meus Iob
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Sumite ergo vobis septem tauros et septem arietes, et ite ad servum meum Job, et offerte holocaustum pro vobis: Job autem servus meus orabit pro vobis. Faciem ejus suscipiam, ut non vobis imputetur stultitia: neque enim locuti estis ad me recta, sicut servus meus Job.
@@ -138,7 +169,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Sumite ergo vobis septem tauros, et septem arietes, et ite ad servum meum Iob, et offerte holocaustum pro vobis: Iob autem servus meum orabit pro vobis: faciem eius suscipiam ut non vobis imputetur stultitia: neque enim locuti estis ad me recta, sicut servus meus Iob.
   - `VulgConte (2009)`: Sumite ergo vobis septem tauros, et septem arietes, et ite ad servum meum Iob, et offerte holocaustum pro vobis: Iob autem servus meum orabit pro vobis: faciem eius suscipiam ut non vobis imputetur stultitia: neque enim locuti estis ad me recta, sicut servus meus Iob.
   - `VulgSistina (1590)`: Sumite ergo vobis septem tauros, et septem arietes, et ite ad servum meum Iob, et offerte holocaustum pro vobis: Iob autem servus meum orabit pro vobis: faciem eius suscipiam ut non vobis imputetur stultitia: neque enim locuti estis ad me recta, sicut servus meus Iob.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: sumite igitur vobis septem tauros et septem arietes et ite ad servum meum Iob et offerte holocaustum pro vobis Iob autem servus meus orabit pro vobis faciem eius suscipiam ut non vobis inputetur stultitia neque enim locuti estis ad me recta sicut servus meus Iob
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Abierunt ergo Eliphaz Themanites, et Baldad Suhites, et Sophar Naamathites, et fecerunt sicut locutus fuerat Dominus ad eos: et suscepit Dominus faciem Job.
@@ -147,7 +179,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Abierunt ergo Eliphaz Themanites, et Baldad Suhites, et Sophar Naamathites, et fecerunt sicut locutus fuerat Dominus ad eos, et suscepit Dominus faciem Iob.
   - `VulgConte (2009)`: Abierunt ergo Eliphaz Themanites, et Baldad Suhites, et Sophar Naamathites, et fecerunt sicut locutus fuerat Dominus ad eos, et suscepit Dominus faciem Iob.
   - `VulgSistina (1590)`: Abierunt ergo Eliphaz Themanites, et Baldad Suhites, et Sophar Naamathites, et fecerunt sicut locutus fuerat Dominus ad eos, et suscepit Dominus faciem Iob.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: abierunt ergo Eliphaz Themanites et Baldad Suites et Sophar Naamathites et fecerunt sicut locutus fuerat ad eos Dominus et suscepit Dominus faciem Iob
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dominus quoque conversus est ad pœnitentiam Job, cum oraret ille pro amicis suis: et addidit Dominus omnia quæcumque fuerant Job, duplicia.
@@ -156,7 +189,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dominus quoque conversus est ad pœnitentiam Iob, cum oraret ille pro amicis suis. Et addidit Dominus omnia quæcumque fuerant Iob, duplicia.
   - `VulgConte (2009)`: Dominus quoque conversus est ad pœnitentiam Iob, cum oraret ille pro amicis suis. Et addidit Dominus omnia quæcumque fuerant Iob, duplicia.
   - `VulgSistina (1590)`: Dominus quoque conversus est ad poenitentiam Iob, cum oraret ille pro amicis suis. Et addidit Dominus omnia quaecumque fuerant Iob, duplicia.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Dominus quoque conversus est ad paenitentiam Iob cum oraret ille pro amicis suis et addidit Dominus omnia quaecumque fuerant Iob duplicia
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Venerunt autem ad eum omnes fratres sui, et universæ sorores suæ, et cuncti qui noverant eum prius, et comederunt cum eo panem in domo ejus: et moverunt super eum caput, et consolati sunt eum super omni malo quod intulerat Dominus super eum: et dederunt ei unusquisque ovem unam, et inaurem auream unam.
@@ -165,7 +199,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Venerunt autem ad eum omnes fratres sui, et universæ sorores suæ, et cuncti qui noverant eum prius, et comederunt cum eo panem in domo eius: et moverunt super eum caput, et consolati sunt eum super omni malo quod intulerat Dominus super eum: Et dederunt ei unusquisque ovem unam, et inaurem auream unam.
   - `VulgConte (2009)`: Venerunt autem ad eum omnes fratres sui, et universæ sorores suæ, et cuncti qui noverant eum prius, et comederunt cum eo panem in domo eius: et moverunt super eum caput, et consolati sunt eum super omni malo quod intulerat Dominus super eum: Et dederunt ei unusquisque ovem unam, et inaurem auream unam.
   - `VulgSistina (1590)`: Venerunt autem ad eum omnes fratres sui, et universae sorores suae, et cuncti qui noverant eum prius, et comederunt cum eo panem in domo eius: et moverunt super eum caput, et consolati sunt eum super omni malo quod intulerat Dominus super eum: Et dederunt ei unusquisque ovem unam, et inaurem auream unam.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: venerunt autem ad eum omnes fratres sui et universae sorores suae et cuncti qui noverant eum prius et comederunt cum eo panem in domo eius et moverunt super eum caput et consolati sunt eum super omni malo quod intulerat Dominus super eum et dederunt ei unusquisque ovem unam et inaurem auream unam
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dominus autem benedixit novissimis Job magis quam principio ejus: et facta sunt ei quatuordecim millia ovium, et sex millia camelorum, et mille juga boum, et mille asinæ.
@@ -174,7 +209,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dominus autem benedixit novissimis Iob magis quam principio eius. Et facta sunt ei quatuordecim millia ovium, et sex millia camelorum, et mille iuga boum, et mille asinæ.
   - `VulgConte (2009)`: Dominus autem benedixit novissimis Iob magis quam principio eius. Et facta sunt ei quatuordecim millia ovium, et sex millia camelorum, et mille iuga boum, et mille asinæ.
   - `VulgSistina (1590)`: Dominus autem benedixit novissimis Iob magis quam principio eius. Et facta sunt ei quattuordecim millia ovium, et sex millia camelorum, et mille iuga boum, et mille asinae.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Dominus autem benedixit novissimis Iob magis quam principio eius et facta sunt ei quattuordecim milia ovium et sex milia camelorum et mille iuga boum et mille asinae
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et fuerunt ei septem filii, et tres filiæ.
@@ -183,7 +219,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et fuerunt ei septem filii, et tres filiæ.
   - `VulgConte (2009)`: Et fuerunt ei septem filii, et tres filiæ.
   - `VulgSistina (1590)`: Et fuerunt ei septem filii, et tres filiae.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et fuerunt ei septem filii et filiae tres
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et vocavit nomen unius Diem, et nomen secundæ Cassiam, et nomen tertiæ Cornustibii.
@@ -192,7 +229,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et vocavit nomen unius Diem, et nomen secundæ Cassiam, et nomen tertiæ Cornustibii.
   - `VulgConte (2009)`: Et vocavit nomen unius Diem, et nomen secundæ Cassiam, et nomen tertiæ Cornustibii.
   - `VulgSistina (1590)`: Et vocavit nomen unius Diem, et nomen secundae Cassiam, et nomen tertiae Cornustibii.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et vocavit nomen unius Diem et nomen secundae Cassia et nomen tertiae Cornu stibii
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Non sunt autem inventæ mulieres speciosæ sicut filiæ Job in universa terra: deditque eis pater suus hæreditatem inter fratres earum.
@@ -201,7 +239,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Non sunt autem inventæ mulieres speciosæ sicut filiæ Iob in universa terra: deditque eis pater suus hereditatem inter fratres earum.
   - `VulgConte (2009)`: Non sunt autem inventæ mulieres speciosæ sicut filiæ Iob in universa terra: deditque eis pater suus hereditatem inter fratres earum.
   - `VulgSistina (1590)`: Non sunt autem inventae mulieres speciosae sicut filiae Iob in universa terra: deditque eis pater suus hereditatem inter fratres earum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: non sunt autem inventae mulieres speciosae sicut filiae Iob in universa terra deditque eis pater suus hereditatem inter fratres earum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Vixit autem Job post hæc centum quadraginta annis, et vidit filios suos, et filios filiorum suorum usque ad quartam generationem: et mortuus est senex, et plenus dierum.
@@ -210,4 +249,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Vixit autem Iob post hæc, centum quadraginta annis, et vidit filios suos, et filios filiorum suorum usque ad quartam generationem, et mortuus est senex, et plenus dierum.
   - `VulgConte (2009)`: Vixit autem Iob post hæc, centum quadraginta annis, et vidit filios suos, et filios filiorum suorum usque ad quartam generationem, et mortuus est senex, et plenus dierum.
   - `VulgSistina (1590)`: Vixit autem Iob post haec, centum quadraginta annis, et vidit filios suos, et filios filiorum suorum usque ad quartam generationem, et mortuus est senex, et plenus dierum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: vixit autem Iob post haec centum quadraginta annis et vidit filios suos et filios filiorum suorum usque ad quartam generationem et mortuus est senex et plenus dierum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

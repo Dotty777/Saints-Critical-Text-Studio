@@ -7,13 +7,12 @@
   "usfm_code": "HOS",
   "chapter": 1,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-18T03:18:14Z",
-  "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
-  "versification_anchor": "Clem-Saints",
+  "updated_at": "2026-11-24T23:26:30Z",
+  "versification": "Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py.",
+  "versification_anchor": "Clem1598-USFX",
   "orthographic_base": "Clem1598-USFX",
   "versification_notes": [
-    "Clem1598-USFX: verse 10 left out as a versification/conversion duplicate (Clem-Saints prints these words at 2:1)",
-    "Clem1598-USFX: verse 11 left out as a versification/conversion duplicate (Clem-Saints prints these words at 2:2)"
+    "Clem-Saints: 2 verse(s) re-aligned by content (10←2:1, 11←2:2)"
   ],
   "admitted_witnesses": [
     {
@@ -22,16 +21,16 @@
       "tier": 1,
       "weight": 0.88,
       "license": "Public Domain"
-    },
+    }
+  ],
+  "apparatus_witnesses": [
     {
       "siglum": "Clem-Saints",
       "title": "Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering)",
       "tier": 1,
-      "weight": 0.86,
-      "license": "Public Domain"
-    }
-  ],
-  "apparatus_witnesses": [
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
     {
       "siglum": "VulgHetzenauer (1906)",
       "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
@@ -52,6 +51,13 @@
       "tier": 3,
       "license": "Public Domain",
       "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "Stuttgart-BSV",
+      "title": "Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized)",
+      "tier": 5,
+      "license": "Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness)",
+      "role": "apparatus only (recorded, not voting)"
     }
   ],
   "verses": [
@@ -66,18 +72,64 @@
         "Clem-Saints": "Verbum Domini, quod factum est ad Osee, filium Beeri, in diebus Oziæ, Joathan, Achaz, Ezechiæ, regum Juda; et in diebus Jeroboam, filii Joas, regis Israël.",
         "VulgHetzenauer (1906)": "Verbum Domini, quod factum est ad Osee filium Beeri, in diebus Oziæ, Ioathan, Achaz, Ezechiæ regum Iuda, et in diebus Ieroboam filii Ioas regis Israel.",
         "VulgConte (2009)": "Verbum Domini, quod factum est ad Osee filium Beeri, in diebus Oziæ, Ioathan, Achaz, Ezechiæ regum Iuda, et in diebus Ieroboam filii Ioas regis Israel.",
-        "VulgSistina (1590)": "Verbum Domini, quod factum est ad Osee filium Beeri, in diebus Oziae, Ioathan, Achaz, Ezechiae regum Iuda, et in diebus Ieroboam filii Ioas regis Israel."
+        "VulgSistina (1590)": "Verbum Domini, quod factum est ad Osee filium Beeri, in diebus Oziae, Ioathan, Achaz, Ezechiae regum Iuda, et in diebus Ieroboam filii Ioas regis Israel.",
+        "Stuttgart-BSV": "verbum Domini quod factum est ad Osee filium Beeri in diebus Oziae Ioatham Ahaz Ezechiae regum Iuda et in diebus Hieroboam filii Ioas regis Israhel"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Joathan, Achaz,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Ioatham Ahaz",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 12,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ioathan achaz",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Jeroboam, / Hieroboam",
+            "Israël. / Israhel"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -93,18 +145,80 @@
         "Clem-Saints": "Principium loquendi Domino in Osee. Et dixit Dominus ad Osee: Vade, sume tibi uxorem fornicationum, et fac tibi filios fornicationum, quia fornicans fornicabitur terra a Domino.",
         "VulgHetzenauer (1906)": "Principium loquendi Domino in Osee: et dixit Dominus ad Osee: Vade, sume tibi uxorem fornicationum, et fac tibi filios fornicationum: quia fornicans fornicabitur terra a Domino.",
         "VulgConte (2009)": "Principium loquendi Domino in Osee: et dixit Dominus ad Osee: Vade, sume tibi uxorem fornicationum, et fac tibi filios fornicationum: quia fornicans fornicabitur terra a Domino.",
-        "VulgSistina (1590)": "Principium loquendi Domino in Osee: et dixit Dominus ad Osee: Vade, sume tibi uxorem fornicationum, et fac tibi filios fornicationum: quia fornicans fornicabitur terra a Domino."
+        "VulgSistina (1590)": "Principium loquendi Domino in Osee: et dixit Dominus ad Osee: Vade, sume tibi uxorem fornicationum, et fac tibi filios fornicationum: quia fornicans fornicabitur terra a Domino.",
+        "Stuttgart-BSV": "principium loquendi Dominum in Osee et dixit Dominus ad Osee vade sume tibi uxorem fornicationum et filios fornicationum quia fornicans fornicabitur terra a Domino"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Domino",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Dominum",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 2,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "domino",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "fac tibi",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 16,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "fac tibi",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -120,18 +234,51 @@
         "Clem-Saints": "Et abiit, et accepit Gomer, filiam Debelaim: et concepit, et peperit ei filium.",
         "VulgHetzenauer (1906)": "Et abiit, et accepit Gomer filiam Debelaim: et concepit, et peperit ei filium.",
         "VulgConte (2009)": "Et abiit, et accepit Gomer filiam Debelaim: et concepit, et peperit ei filium.",
-        "VulgSistina (1590)": "Et abiit, et accepit Gomer filiam Debelaim: et concepit, et peperit ei filium."
+        "VulgSistina (1590)": "Et abiit, et accepit Gomer filiam Debelaim: et concepit, et peperit ei filium.",
+        "Stuttgart-BSV": "et abiit et accepit Gomer filiam Debelaim et concepit et peperit filium"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "ei",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 11,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ei",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -147,18 +294,36 @@
         "Clem-Saints": "Et dixit Dominus ad eum: Voca nomen ejus Jezrahel, quoniam adhuc modicum, et visitabo sanguinem Jezrahel super domum Jehu, et quiescere faciam regnum domus Israël.",
         "VulgHetzenauer (1906)": "Et dixit Dominus ad eum: Voca nomen eius Iezrahel: quoniam adhuc modicum, et visitabo sanguinem Iezrahel super domum Iehu, et quiescere faciam regnum domus Israel.",
         "VulgConte (2009)": "Et dixit Dominus ad eum: Voca nomen eius Iezrahel: quoniam adhuc modicum, et visitabo sanguinem Iezrahel super domum Iehu, et quiescere faciam regnum domus Israel.",
-        "VulgSistina (1590)": "Et dixit Dominus ad eum: Voca nomen eius Iezrahel: quoniam adhuc modicum, et visitabo sanguinem Iezrahel super domum Iehu, et quiescere faciam regnum domus Israel."
+        "VulgSistina (1590)": "Et dixit Dominus ad eum: Voca nomen eius Iezrahel: quoniam adhuc modicum, et visitabo sanguinem Iezrahel super domum Iehu, et quiescere faciam regnum domus Israel.",
+        "Stuttgart-BSV": "et dixit Dominus ad eum voca nomen eius Hiezrahel quoniam adhuc modicum et visitabo sanguinem Hiezrahel super domum Hieu et quiescere faciam regnum domus Israhel"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Jezrahel, / Hiezrahel",
+            "Jezrahel / Hiezrahel",
+            "Jehu, / Hieu",
+            "Israël. / Israhel"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -174,18 +339,34 @@
         "Clem-Saints": "Et in illa die conteram arcum Israël in valle Jezrahel.",
         "VulgHetzenauer (1906)": "Et in illa die conteram arcum Israel in valle Iezrahel.",
         "VulgConte (2009)": "Et in illa die conteram arcum Israel in valle Iezrahel.",
-        "VulgSistina (1590)": "Et in illa die conteram arcum Israel in valle Iezrahel."
+        "VulgSistina (1590)": "Et in illa die conteram arcum Israel in valle Iezrahel.",
+        "Stuttgart-BSV": "et in illa die conteram arcum Israhel in valle Hiezrahel"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Israël / Israhel",
+            "Jezrahel. / Hiezrahel"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -201,18 +382,33 @@
         "Clem-Saints": "Et concepit adhuc, et peperit filiam. Et dixit ei: Voca nomen ejus, Absque misericordia, quia non addam ultra misereri domui Israël, sed oblivione obliviscar eorum.",
         "VulgHetzenauer (1906)": "Et concepit adhuc, et peperit filiam. Et dixit ei: Voca nomen eius Absque misericordia: quia non addam ultra misereri domui Israel, sed oblivione obliviscar eorum.",
         "VulgConte (2009)": "Et concepit adhuc, et peperit filiam. Et dixit ei: Voca nomen eius Absque Misericordia: quia non addam ultra misereri domui Israel, sed oblivione obliviscar eorum.",
-        "VulgSistina (1590)": "Et concepit adhuc, et peperit filiam. Et dixit ei: Voca nomen eius Absque misericordia: quia non addam ultra misereri domui Israel, sed oblivione obliviscar eorum."
+        "VulgSistina (1590)": "Et concepit adhuc, et peperit filiam. Et dixit ei: Voca nomen eius Absque misericordia: quia non addam ultra misereri domui Israel, sed oblivione obliviscar eorum.",
+        "Stuttgart-BSV": "et concepit adhuc et peperit filiam et dixit ei voca nomen eius Absque misericordia quia non addam ultra misereri domui Israhel sed oblivione obliviscar eorum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Israël, / Israhel"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -228,18 +424,21 @@
         "Clem-Saints": "Et domui Juda miserebor, et salvabo eos in Domino Deo suo; et non salvabo eos in arcu et gladio, et in bello, et in equis, et in equitibus.",
         "VulgHetzenauer (1906)": "Et domui Iuda miserebor, et salvabo eos in Domino Deo suo: et non salvabo eos in arcu, et gladio, et in bello, et in equis, et in equitibus.",
         "VulgConte (2009)": "Et domui Iuda miserebor, et salvabo eos in Domino Deo suo: et non salvabo eos in arcu, et gladio, et in bello, et in equis, et in equitibus.",
-        "VulgSistina (1590)": "Et domui Iuda miserebor, et salvabo eos in Domino Deo suo: et non salvabo eos in arcu, et gladio, et in bello, et in equis, et in equitibus."
+        "VulgSistina (1590)": "Et domui Iuda miserebor, et salvabo eos in Domino Deo suo: et non salvabo eos in arcu, et gladio, et in bello, et in equis, et in equitibus.",
+        "Stuttgart-BSV": "et domui Iuda miserebor et salvabo eos in Domino Deo suo et non salvabo eos in arcu et gladio et in bello et in equis et in equitibus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -255,18 +454,21 @@
         "Clem-Saints": "Et ablactavit eam quæ erat Absque misericordia. Et concepit, et peperit filium.",
         "VulgHetzenauer (1906)": "Et ablactavit eam, quæ erat Absque misericordia. Et concepit, et peperit filium.",
         "VulgConte (2009)": "Et ablactavit eam, quæ erat Absque Misericordia. Et concepit, et peperit filium.",
-        "VulgSistina (1590)": "Et ablactavit eam, quae erat Absque misericordia. Et concepit, et peperit filium."
+        "VulgSistina (1590)": "Et ablactavit eam, quae erat Absque misericordia. Et concepit, et peperit filium.",
+        "Stuttgart-BSV": "et ablactavit eam quae erat absque misericordia et concepit et peperit filium"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -282,11 +484,14 @@
         "Clem-Saints": "Et dixit: Voca nomen ejus, Non populus meus, quia vos non populus meus, et ego non ero vester.",
         "VulgHetzenauer (1906)": "Et dixit: Voca nomen eius: Non populus meus: quia vos non populus meus, et ego non ero vester.",
         "VulgConte (2009)": "Et dixit: Voca nomen eius: Non Populus Meus: quia vos non populus meus, et ego non ero vester.",
-        "VulgSistina (1590)": "Et dixit: Voca nomen eius: Non populus meus: quia vos non populus meus, et ego non ero vester Deus."
+        "VulgSistina (1590)": "Et dixit: Voca nomen eius: Non populus meus: quia vos non populus meus, et ego non ero vester Deus.",
+        "Stuttgart-BSV": "et dixit voca nomen eius Non populus meus quia vos non populus meus et ego non ero vester"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -296,8 +501,9 @@
           "slot_index": -1,
           "lemma": "om.",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)"
           ],
@@ -310,7 +516,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 18,
           "word_count": 0,
           "kind": "word",
@@ -322,7 +528,97 @@
         }
       ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 499078,
+      "verse": 10,
+      "critical_text": "Et erit numerus filiorum Israël quasi arena maris, quæ sine mensura est, et non numerabitur. Et erit in loco ubi dicetur eis: Non populus meus vos: dicetur eis: Filii Dei viventis.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et erit numerus filiorum Israël quasi arena maris, quæ sine mensura est, et non numerabitur. Et erit in loco ubi dicetur eis: Non populus meus vos: dicetur eis: Filii Dei viventis.",
+        "Clem-Saints": "Et erit numerus filiorum Israël quasi arena maris, quæ sine mensura est, et non numerabitur. Et erit in loco ubi dicetur eis: Non populus meus vos: dicetur eis: Filii Dei viventis.",
+        "VulgHetzenauer (1906)": "Et erit numerus filiorum Israel quasi arena maris, quæ sine mensura est, et non numerabitur. Et erit in loco ubi dicetur eis: Non populus meus vos: dicetur eis: Filii Dei viventis.",
+        "VulgConte (2009)": "Et erit numerus filiorum Israel quasi arena maris, quæ sine mensura est, et non numerabitur. Et erit in loco ubi dicetur eis: Non populus meus vos: dicetur eis: Filii Dei viventis.",
+        "VulgSistina (1590)": "Et erit numerus filiorum Israel quasi arena maris, quae sine mensura est, et non numerabitur. Et erit in loco ubi dicetur eis: Non populus meus vos: dicetur eis: Filii Dei viventis.",
+        "Stuttgart-BSV": "et erit numerus filiorum Israhel quasi harena maris quae sine mensura est et non numerabitur et erit in loco ubi dicetur eis non populus meus vos dicetur eis filii Dei viventis"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem-Saints": "2:1"
+      },
+      "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Israël / Israhel",
+            "arena / harena"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
+      "human_locked": false,
+      "analysis": [],
+      "needs_review": false
+    },
+    {
+      "id": 499079,
+      "verse": 11,
+      "critical_text": "Et congregabuntur filii Juda et filii Israël pariter; et ponent sibimet caput unum, et ascendent de terra, quia magnus dies Jezrahel.",
+      "confidence": 0.99,
+      "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
+      "witness_readings": {
+        "Clem1598-USFX": "Et congregabuntur filii Juda et filii Israël pariter; et ponent sibimet caput unum, et ascendent de terra, quia magnus dies Jezrahel.",
+        "Clem-Saints": "Et congregabuntur filii Juda et filii Israël pariter; et ponent sibimet caput unum, et ascendent de terra, quia magnus dies Jezrahel.",
+        "VulgHetzenauer (1906)": "Et congregabuntur filii Iuda, et filii Israel pariter: et ponent sibimet caput unum, et ascendent de terra: quia magnus dies Iezrahel.",
+        "VulgConte (2009)": "Et congregabuntur filii Iuda, et filii Israel pariter: et ponent sibimet caput unum, et ascendent de terra: quia magnus dies Iezrahel.",
+        "VulgSistina (1590)": "Et congregabuntur filii Iuda, et filii Israel pariter: et ponent sibimet caput unum, et ascendent de terra: quia magnus dies Iezrahel.",
+        "Stuttgart-BSV": "et congregabuntur filii Iuda et filii Israhel pariter et ponent sibimet caput unum et ascendent de terra quia magnus dies Hiezrahel"
+      },
+      "absent_witnesses": [],
+      "witness_refs": {
+        "Clem-Saints": "2:2"
+      },
+      "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
+        "VulgConte (2009)",
+        "VulgHetzenauer (1906)",
+        "VulgSistina (1590)"
+      ],
+      "apparatus": [],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Israël / Israhel",
+            "Jezrahel. / Hiezrahel"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false

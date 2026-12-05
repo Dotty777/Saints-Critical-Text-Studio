@@ -36,9 +36,10 @@ Sources (all openly licensed; each is named in the ``LemmaEntry`` fields it feed
 * ``lxx_equivalents()``: MACULA Hebrew (Biblica, CC BY 4.0) ``greek``/``greekstrong`` columns.
 
 OSHB corrections
-    ``OSHB_LEMMA_CORRECTIONS`` replaces 19 OSHB lemma tags that are demonstrably wrong (wrong
+    ``OSHB_LEMMA_CORRECTIONS`` replaces 24 OSHB lemma tags that are demonstrably wrong (wrong
     Strong's number against the word's own letters and OSHB's own morphology; 2 Sam 18:4 יָֽצְאוּ
-    tagged יָרַד, 1 Kgs 7:23 שְׂפָתוֹ tagged "second").  The TokenTag notes say so.
+    tagged יָרַד, 1 Kgs 7:23 שְׂפָתוֹ tagged "second", plus 5 Hebrew/Aramaic language cross-tags).
+    The TokenTag notes say so.
 
 Lemma keys
     ``H`` + four-digit Strong's number + the OSHB augment letter, as OSHB tags the word
@@ -117,6 +118,23 @@ Prefix codes
     From OSHB's lemma prefixes; interrogative הֲ is ``P:i`` also where OSHB writes the article's
     letter 'd' but the morphology says interrogative (``Ti``: 1 Sam 15:22 הַחֵפֶץ).
 
+Parsing (``TokenTag.morph``, ``TokenTag.src``; added 18 Nov 2026 for the per-book word layer)
+    A token tagged from one OSHB word (1:1 alignment, the WLC ketiv, or a bare Strong's number
+    resolved by spelling) carries ``src='oshb:<w id>'`` and ``morph='O:' + OSHB's morph string``
+    with the prefixes (``O:HR/Ncfsa``, ``O:HC/Vqw3ms``) -- but the parse is given only when it
+    describes the Studio's spelling: the pointed forms are equal; or they differ only in what does
+    not change a parse (matres lectionis ו/י as holam / shureq / hiriq / tsere / segol vowel letters,
+    the silent י of -ָיו, hataf for shewa, dagesh, meteg); or OSHB parses the Studio's pointed form
+    that way elsewhere.  Otherwise (Ps 8:4 Studio מַעֲשֵׂה singular, WLC מַעֲשֵׂי plural; Judg 19:4
+    Studio Hiphil pointing, WLC Qal; other proclitics than WLC) ``morph`` is None and a note says
+    why.  One token for 2-3 WLC words (merge) and pieces of one WLC word (split) get no parse (a
+    piece keeps the word's ``src``); form-dictionary tags, a Studio pointing that is another word
+    (``_pointing_conflict``) and untagged tokens get neither.  ``morph_legend()`` expands every code
+    into English from OSHB's own key to its codes, ``parsing/Oshm.xml`` (CC BY 4.0, see
+    ``SRC_MORPH_LEGEND``); STEPBible TEHMC was not used because it codes some verb forms with other
+    letters (its ``c`` + person is a cohortative, OSHB's ``c`` the infinitive construct) and expands
+    586 of the 901 OSHB segment codes.
+
 ``lxx_equivalents()`` maps a lemma to the Greek Strong's numbers MACULA gives the LXX rendering of
 its occurrences (MACULA words matched to OSHB words by verse, word number and consonants).  For a
 content lemma the Greek article, conjunctions, prepositions and pronouns MACULA aligns alongside
@@ -149,6 +167,10 @@ SRC_TBESH_GLOSS = "STEPBible TBESH col. 7 Gloss (CC BY 4.0)"
 SRC_TIPNR = "bearer chosen by STEPBible TIPNR references (CC BY 4.0)"
 SRC_GLOSS_FIX = "gloss corrected in the Studio (hebrew.GLOSS_OVERRIDES)"
 SRC_MACULA = "MACULA Hebrew greek/greekstrong (Biblica, CC BY 4.0)"
+SRC_MORPH_LEGEND = ("OSHB morphology key parsing/Oshm.xml (CC BY 4.0, Original work of the Open Scriptures Hebrew "
+                    "Bible available at https://github.com/openscriptures/morphhb); changes: segments joined with "
+                    "' + ', spacing normalised, 'Adjective adjective' shortened to 'Adjective', codes missing from "
+                    "the key composed from its segment expansions")
 
 ROOT_SRC_BDB = "OSHB-BDB"
 ROOT_SRC_SELF = "self"
@@ -264,6 +286,18 @@ OSHB_LEMMA_CORRECTIONS: Dict[str, Tuple[str, str, str, str]] = {
               "הַפִּסְחִים 'the lame': OSHB's own morph is the adjective (Aampa), BDB פִּסֵּחַ 'lame', not the verb פָּסַח"),
     "11s71": ("1Kgs.7.23", "8145", "8193",
               "שְׂפָתוֹ 'its brim' is שָׂפָה 'lip, edge' (as in מִשְּׂפָתוֹ before it); 8145 is שֵׁנִי 'second'"),
+    # Stage 1 Hebrew/Aramaic Audit (24 Nov 2026) — 5 upstream OSHB Hebrew <-> Aramaic Strong's cross-tags
+    # where OSHB's own morph language prefix (H vs A) confirms the right language:
+    "11pAx": ("1Kgs.22.21", "b/3964", "b/4100",
+              "בַּמָּֽה in Hebrew narrative is Hebrew מָה (H4100; OSHB morph HR/Ti), not Aramaic מָא (H3964)"),
+    "19LQV": ("Ps.60.7", "c/6032", "c/6030 b",
+              "וַעֲנֵֽנִי in Hebrew psalm is Hebrew עָנָה 'to answer' (H6030b; OSHB morph HC/Vqv2ms/Sp1cs), not Aramaic עֲנָה (H6032)"),
+    "28G27": ("Hos.10.11", "6676", "6677 a",
+              "צַוָּארָ֑הּ in Hebrew prophecy is Hebrew צַוָּאר 'neck' (H6677a; OSHB morph HNcmsc/Sp3fs), not Aramaic צַוַּאר (H6676)"),
+    "15cH4": ("Ezra.7.18", "5921 a", "5922",
+              "עֲלָ֨ךְ in Aramaic decree (Ezra 7:12–26) is Aramaic עַל (H5922; OSHB morph AR/Sp2ms, as וְעַל in same verse), not Hebrew עַל (H5921a)"),
+    "27SNT": ("Dan.7.19", "3605", "3606",
+              "כׇּלְּהֵ֑ין in Aramaic vision (Dan 2:4–7:28) is Aramaic כֹּל (H3606; OSHB morph ANcmsc/Sp3fs), not Hebrew כֹּל (H3605)"),
 }
 
 # Display glosses (and, where gloss and part of speech clash, the POS) that the Studio corrects.
@@ -410,6 +444,11 @@ def oshb_lexicon_dir() -> Optional[Path]:
     return _find("OT_OSHB_HebrewLexicon")
 
 
+def oshm_path() -> Optional[Path]:
+    """OSHB's key to its morphology codes (TEI ``entryFree n="HR/Ncfsa"``), CC BY 4.0."""
+    return _find("OT_OSHB_MorphHB", "parsing", "Oshm.xml")
+
+
 def macula_tsv_path() -> Optional[Path]:
     return _find("OT_Macula_Hebrew", "WLC", "tsv", "macula-hebrew.tsv")
 
@@ -489,6 +528,50 @@ def strip_accents(text: str) -> str:
 def skeleton(cons: str) -> str:
     """Consonants without the matres lectionis ו and י (plene/defective tolerant)."""
     return cons.translate(_MATRES)
+
+
+_HIRIQ, _QAMATS, _HOLAM, _QUBUTS, _DAGESH = "ִ", "ָ", "ֹ", "ֻ", "ּ"
+_VOWEL_SIGNS = frozenset(chr(c) for c in range(0x05B0, 0x05BC))      # shewa .. qubuts
+_HATAF_TO_SHEWA = {"ֱ": "ְ", "ֲ": "ְ", "ֳ": "ְ"}
+
+
+@lru_cache(maxsize=None)
+def parse_key(text: str) -> str:
+    """A pointed spelling reduced to what a parse depends on: consonants, sin/shin dot and vowels,
+    with the vowel letters of holam, shureq and hiriq written as the vowel alone (plene =
+    defective: אֲדוֹמִים = אֲדֹמִם), the silent י of -ָיו dropped (מִבְרָחָיו = מִבְרָחָו), hataf
+    vowels read as shewa, dagesh and meteg ignored.  A י after tsere or segol is kept: it can be
+    the plural (Ps 35:21 עֵינֵנוּ "our eye" / עֵינֵינוּ "our eyes", pausal כַּפֶּךָ / כַּפֶּיךָ), and so
+    is a consonantal ו / י (with a vowel, or after patah: רַגְלַהּ / רַגְלַיהּ)."""
+    pk = pointed_key(text)
+    clusters: List[Tuple[str, str]] = []
+    for ch in pk:
+        if "א" <= ch <= "ת" or not clusters:
+            clusters.append((ch, ""))
+        else:
+            clusters[-1] = (clusters[-1][0], clusters[-1][1] + ch)
+    out: List[str] = []
+    prev_vowel: Optional[str] = None      # vowel of the previous letter, '' = none, None = word start
+    for n, (letter, marks) in enumerate(clusters):
+        vowels = [m for m in marks if m in _VOWEL_SIGNS]
+        dagesh = _DAGESH in marks
+        nxt = clusters[n + 1][0] if n + 1 < len(clusters) else ""
+        if letter == "ו" and prev_vowel == "" and not dagesh and vowels == [_HOLAM]:
+            out.append(_HOLAM)                                  # holam male = holam haser
+            prev_vowel = _HOLAM
+            continue
+        if letter == "ו" and prev_vowel == "" and dagesh and not vowels:
+            out.append(_QUBUTS)                                 # shureq = qubuts
+            prev_vowel = _QUBUTS
+            continue
+        if letter == "י" and not vowels and not dagesh and (
+                prev_vowel == _HIRIQ or (prev_vowel == _QAMATS and nxt == "ו")):
+            continue                                            # vowel letter / silent י of -ָיו
+        out.append(letter)
+        out.extend(m for m in marks if m in ("ׁ", "ׂ"))
+        out.extend(_HATAF_TO_SHEWA.get(v, v) for v in vowels)
+        prev_vowel = vowels[-1] if vowels else ""
+    return "".join(out)
 
 
 # ---------------------------------------------------------------------------
@@ -577,6 +660,7 @@ class OshbCorpus:
         self.form_cons: Dict[str, Counter] = defaultdict(Counter)
         self.form_pointed: Dict[str, Counter] = defaultdict(Counter)
         self.form_prefixes: Dict[Tuple[str, str, str], Counter] = defaultdict(Counter)
+        self.form_morph: Dict[str, Counter] = defaultdict(Counter)   # pointed key -> OSHB morph strings
 
 
 def _walk_words(el: ET.Element, in_qere: bool) -> Iterator[Tuple[ET.Element, bool]]:
@@ -641,6 +725,8 @@ def oshb_corpus() -> OshbCorpus:
                 w.bare, w.key = w.key, None
     for words in corpus.all_words.values():
         for w in words:
+            if w.morph:
+                corpus.form_morph[w.pk][w.morph] += 1
             if not w.key:
                 continue
             corpus.key_freq[w.key] += 1
@@ -1680,15 +1766,69 @@ def _tag_from_form(idx: int, tok: str, notes: List[str], lang: Optional[str] = N
                     prefixes=prefixes, is_content=is_content_key(key), notes=notes)
 
 
-def _tag_from_word(idx: int, tok: str, w: OshbWord, conf: float, notes: List[str]) -> TokenTag:
+def _morph_fit(tok: str, w: OshbWord) -> Tuple[Optional[str], Optional[str]]:
+    """(``'O:' + w.morph`` when OSHB's parse of ``w`` describes the Studio token, else None; a note
+    when the parse is withheld).  The parse fits when the pointed forms are equal, differ only in
+    what does not change a parse (``parse_key``), or OSHB parses the Studio's pointed form that way
+    elsewhere."""
+    if not w.morph:
+        return None, None
+    pk = pointed_key(tok)
+    if pk == w.pk or parse_key(tok) == parse_key(w.text) or oshb_corpus().form_morph.get(pk, {}).get(w.morph):
+        return "O:" + w.morph, None
+    if w.morph.split("/")[-1] in ("Np", "HNp", "ANp") and hebrew_consonants(tok) == w.cons:
+        # A proper name has no inflection to parse: other vowels in the name itself (the Studio's
+        # יְהֹוָה, יֱהֹוִה for WLC יְהוָה) leave 'Np'; the proclitics before it must still agree.
+        n = len(_prefix_letters(w))
+        if parse_key(_head_letters(pk, n)) == parse_key(_head_letters(w.pk, n)):
+            return "O:" + w.morph, None
+    return None, (f"OSHB parse {w.morph} of WLC {_wlc(w)} not given: the Studio's pointing differs "
+                  "and OSHB never parses this form so")
+
+
+def _head_letters(pk: str, n: int) -> str:
+    """The first ``n`` letters of a pointed key with their points."""
+    out: List[str] = []
+    seen = 0
+    for ch in pk:
+        if "א" <= ch <= "ת":
+            seen += 1
+            if seen > n:
+                break
+        out.append(ch)
+    return "".join(out)
+
+
+def _set_morph(t: TokenTag, tok: str, w: OshbWord, same_proclitics: bool = True) -> TokenTag:
+    """Give ``t`` the OSHB word's id and, when it fits the Studio token, its parse."""
+    t.src = "oshb:" + w.wid if w.wid else None
+    if not same_proclitics:
+        t.morph = None
+        if w.morph:
+            t.notes.append(f"OSHB parse {w.morph} not given: the proclitics differ from WLC")
+        return t
+    t.morph, note = _morph_fit(tok, w)
+    if note:
+        t.notes.append(note)
+    return t
+
+
+def _tag_from_word(idx: int, tok: str, w: OshbWord, conf: float, notes: List[str],
+                   parse: bool = True) -> TokenTag:
+    """A tag from one OSHB word: its lemma and prefixes, its id (``src``) and -- unless ``parse``
+    is False (pieces of one WLC word, one token for several) -- its parse when that fits."""
     if w.kind == "qere":
         notes.append("qere")
     elif w.kind == "ketiv":
         notes.append("ketiv")
     if w.note:
         notes.append(w.note)
-    return TokenTag(index=idx, surface=tok, lemma_key=w.key, method="gold-aligned", confidence=conf,
-                    prefixes=w.prefixes, is_content=is_content_key(w.key), notes=notes)
+    t = TokenTag(index=idx, surface=tok, lemma_key=w.key, method="gold-aligned", confidence=conf,
+                 prefixes=w.prefixes, is_content=is_content_key(w.key), notes=notes)
+    if parse:
+        return _set_morph(t, tok, w)
+    t.src = "oshb:" + w.wid if w.wid else None
+    return t
 
 
 _LETTER_PREFIX = {"ו": "P:w", "ב": "P:b", "כ": "P:k", "ל": "P:l", "מ": "P:m", "ש": "P:sh"}
@@ -1762,6 +1902,50 @@ def _quiet_skeleton(cons: str) -> str:
     return skeleton(cons).replace("א", "")
 
 
+def _sin_samekh_key(text: str) -> str:
+    """Skeleton with pointed sin (שׂ, U+05E9 + U+05C2) folded to samekh (ס).
+
+    Shin (שׁ, U+05C1) and unpointed ש are left untouched, so only genuine
+    Masoretic שׂ/ס orthographic variants (Isa 44:25 יְסַכֵּל / יְשַׂכֵּל,
+    Job 10:11 תְּשֹׂכְכֵנִי / תְּסֹכְכֵנִי, Job 34:37 יִשְׂפּוֹק / יִסְפּוֹק) match."""
+    nfd = unicodedata.normalize("NFD", text)
+    out: List[str] = []
+    i = 0
+    n = len(nfd)
+    while i < n:
+        ch = nfd[i]
+        if ch == "ש":
+            j = i + 1
+            has_sin = False
+            has_shin = False
+            while j < n and unicodedata.combining(nfd[j]):
+                if nfd[j] == "\u05C2":
+                    has_sin = True
+                elif nfd[j] == "\u05C1":
+                    has_shin = True
+                j += 1
+            out.append("ס" if (has_sin and not has_shin) else "ש")
+            i = j
+        else:
+            out.append(ch)
+            i += 1
+    return skeleton(hebrew_consonants("".join(out)))
+
+
+def _strip_silent_aleph(pk: str) -> str:
+    """Drop an unpointed quiescent א (followed by a consonant or end-of-word,
+    carrying no vowel sign of its own; e.g. Isa 30:5 הֹבִאישׁ -> הֹבִישׁ)."""
+    out: List[str] = []
+    n = len(pk)
+    for i, ch in enumerate(pk):
+        if ch == "א":
+            nxt = pk[i + 1] if i + 1 < n else ""
+            if not nxt or not _POINTED_SIGN.match(nxt):
+                continue
+        out.append(ch)
+    return "".join(out)
+
+
 def _pointing_conflict(idx: int, tok: str, w: OshbWord, in_name: bool) -> Optional[TokenTag]:
     """The token has the WLC word's consonants but other vowels.  When the Studio's pointing makes
     it a different OSHB word (2 Chr 1:5 Studio שָׁם "there", WLC שָׂם "put") the WLC lemma does not
@@ -1790,64 +1974,213 @@ def _pointing_conflict(idx: int, tok: str, w: OshbWord, in_name: bool) -> Option
                            f"pointing is {key} in {share * 100:.0f}% of {total} OSHB occurrences and never {w.key}"])
 
 
+def _strip_prefix_pointed(text: str, n_pre: int) -> str:
+    """Drop the first ``n_pre`` Hebrew consonant letters and their diacritics from ``text``."""
+    if n_pre <= 0:
+        return text
+    seen = 0
+    for i, ch in enumerate(text):
+        if "א" <= ch <= "ת":
+            if seen == n_pre:
+                return text[i:]
+            seen += 1
+    return ""
+
+
+@lru_cache(maxsize=1)
+def _headword_by_pointed() -> Dict[Tuple[str, str, str], List[str]]:
+    """(lang, pos, pointed_key(headword)) -> OSHB lexicon keys for single-word lexical entries."""
+    entries, _aug = _lexical_index()
+    corpus = oshb_corpus()
+    idx: Dict[Tuple[str, str, str], List[str]] = defaultdict(list)
+    for e in entries.values():
+        if not e.w or " " in e.w.strip():
+            continue
+        k = _head_lemma_key(e)
+        if not k or k not in corpus.key_freq:
+            continue
+        pk = pointed_key(e.w)
+        if pk:
+            idx[(e.lang, e.pos, pk)].append(k)
+    return dict(idx)
+
+
 def _tag_one_to_one(idx: int, tok: str, w: OshbWord, kind: str, in_name: bool = False) -> TokenTag:
     if kind == "exact":
         alt = _pointing_conflict(idx, tok, w, in_name)
         return alt if alt is not None else _tag_from_word(idx, tok, w, CONF_EXACT, [])
     if kind == "matres":
-        t = _tag_from_word(idx, tok, w, CONF_MATRES, [f"spelling differs from WLC {_wlc(w)} (plene/defective)"])
+        t = _tag_from_word(idx, tok, w, CONF_MATRES, [f"spelling differs from WLC {_wlc(w)} (plene/defective)"],
+                           parse=False)
         t.prefixes, extra = _token_prefixes(tok, w)
         t.notes[:0] = extra
-        return t
+        return _set_morph(t, tok, w, same_proclitics=not extra)
     # 'similar': the Studio reading differs from WLC beyond matres lectionis.  Keep the WLC lemma
     # when this form is attested for that lemma in OSHB; refuse it when the pointed form is attested
-    # only for other lemmas (a different word); otherwise accept only orthographic differences.
+    # only for other lemmas of the same language (a different word), except proper names differing
+    # only in final א/ה where OSHB attests the Studio's exact proper-name lemma; otherwise accept
+    # only orthographic / lexicon-headword differences.
     corpus = oshb_corpus()
-    pc = corpus.form_pointed.get(pointed_key(tok))
-    cc = corpus.form_cons.get(hebrew_consonants(tok))
+    pk_tok = pointed_key(tok)
+    cons_tok = hebrew_consonants(tok)
+    pc = _same_lang(corpus.form_pointed.get(pk_tok), w.lang)
+    cc = _same_lang(corpus.form_cons.get(cons_tok), w.lang)
     note: Optional[str] = None
     conf = CONF_FORM_CONFIRMED
     if (pc and pc.get(w.key)) or (not pc and cc and cc.get(w.key)):
         note = "this form is attested for the same lemma"
     elif pc:
+        if w.proper and _fold_final_aleph(cons_tok) == _fold_final_aleph(w.cons):
+            propn_hits = [
+                k for k in pc
+                if (li := _entry_for_key(k)) is not None
+                and li.pos == "Np"
+                and " " not in li.w.strip()
+                and _fold_final_aleph(hebrew_consonants(li.w)) == _fold_final_aleph(cons_tok)
+            ]
+            if len(propn_hits) == 1:
+                pkey = propn_hits[0]
+                prefixes, extra = _token_prefixes(tok, w)
+                return TokenTag(
+                    index=idx, surface=tok, lemma_key=pkey, method="gold-form",
+                    confidence=CONF_FORM_CONFIRMED, prefixes=prefixes,
+                    is_content=is_content_key(pkey),
+                    notes=extra + [f"WLC reads {_wlc(w)} ({w.key}); final א/ה proper-name variant attested as {pkey}"],
+                )
         return TokenTag(index=idx, surface=tok, lemma_key=None, method="untagged", confidence=0.0,
                         notes=[f"Studio reading differs from WLC {_wlc(w)} ({w.key}); the Studio form is "
                                f"attested only for {', '.join(pc)}; not resolved"])
     elif _prefix_variant(tok, w) is not None:
         note = "same word with other prefixes"
-    elif (w.lang == "arc" or w.proper) and _fold_final_aleph(hebrew_consonants(tok)) == _fold_final_aleph(w.cons):
+    elif ((li := _entry_for_key(w.key)) is not None and li.w and " " not in li.w.strip()
+            and cons_tok == _prefix_letters(w) + hebrew_consonants(li.w)):
+        note = f"matches the lexicon headword of {w.key} ({strip_accents(li.w)})"
+    elif (w.lang == "arc" or w.proper) and _fold_final_aleph(cons_tok) == _fold_final_aleph(w.cons):
         note = f"final א/ה spelling ({'Aramaic' if w.lang == 'arc' else 'proper name'})"
-    elif len(_quiet_skeleton(w.cons)) >= 3 and _quiet_skeleton(hebrew_consonants(tok)) == _quiet_skeleton(w.cons) \
+    elif w.lang == "arc" and len(_fold_final_aleph(_quiet_skeleton(w.cons))) >= 2 \
+            and _fold_final_aleph(_quiet_skeleton(cons_tok)) == _fold_final_aleph(_quiet_skeleton(w.cons)) \
+            and not (cc and not cc.get(w.key)):
+        note = "Aramaic final א/ה / glide spelling"
+        conf = CONF_QUIESCENT
+    elif _strip_silent_aleph(pk_tok) == _strip_silent_aleph(w.pk):
+        note = "spelling differs only in unpointed quiescent א"
+        conf = CONF_QUIESCENT
+    elif _sin_samekh_key(tok) == _sin_samekh_key(w.text) and _sin_samekh_key(w.text) \
+            and not (cc and not cc.get(w.key)):
+        note = "שׂ/ס orthographic spelling"
+        conf = CONF_FORM_CONFIRMED
+    elif len(_quiet_skeleton(w.cons)) >= 3 and _quiet_skeleton(cons_tok) == _quiet_skeleton(w.cons) \
             and not (cc and not cc.get(w.key)):
         note = "spelling differs only in quiescent א / vowel letters"
         conf = CONF_QUIESCENT
     if note is None:
+        want_pos = ("Np" if w.proper else "N") if w.main_code == "N" else (w.main_code if w.main_code in ("V", "A", "D") else None)
+        if want_pos and not _prefix_letters(w):
+            hw_hits = _headword_by_pointed().get((w.lang, want_pos, pk_tok), [])
+            if len(hw_hits) == 1:
+                hkey = hw_hits[0]
+                return TokenTag(
+                    index=idx, surface=tok, lemma_key=hkey, method="gold-form",
+                    confidence=CONF_FORM_RARE, prefixes=(),
+                    is_content=is_content_key(hkey),
+                    notes=[f"WLC reads {_wlc(w)} ({w.key}); Studio reading is the unique pointed lexicon headword {hkey} ({want_pos})"],
+                )
         return TokenTag(index=idx, surface=tok, lemma_key=None, method="untagged", confidence=0.0,
                         notes=[f"Studio reading differs from WLC {_wlc(w)} ({w.key}); not resolved"])
-    t = _tag_from_word(idx, tok, w, conf, [f"WLC reads {_wlc(w)}; {note}"])
+    t = _tag_from_word(idx, tok, w, conf, [f"WLC reads {_wlc(w)}; {note}"], parse=False)
     t.prefixes, extra = _token_prefixes(tok, w)
     t.notes[:0] = extra
-    return t
+    return _set_morph(t, tok, w, same_proclitics=not extra)
+
+
+def _bare_from_morph(w: OshbWord, num: str) -> Optional[Tuple[str, str]]:
+    """Resolve a bare Strong's number using OSHB's own morphology POS/gender when it uniquely
+    selects a single-word BDB homograph.  Never separates 'A' from 'N' (substantivised adjectives
+    such as Deut 17:12 הָרָע remain ambiguous)."""
+    entries, aug = _lexical_index()
+    homographs: List[Tuple[str, _LiEntry]] = []
+    for a, eid in sorted(aug.items()):
+        if len(a) == len(num) + 1 and a[:-1] == num and a[-1].isalpha():
+            li = entries.get(eid)
+            if li is not None and " " not in li.w.strip():
+                homographs.append((f"H{int(num):04d}{a[-1]}", li))
+    if not homographs:
+        return None
+    want_pos: Optional[str] = None
+    if w.main_code == "V":
+        want_pos = "V"
+    elif w.main_code == "D":
+        want_pos = "D"
+    elif w.main_code == "N":
+        want_pos = "Np" if w.proper else "N"
+    if want_pos is None:
+        return None
+    matched = [(k, li) for k, li in homographs if li.pos == want_pos]
+    if len(matched) == 1:
+        return matched[0][0], f"OSHB morph {w.morph} uniquely selects {matched[0][0]} ({want_pos})"
+    if want_pos == "N" and len(matched) > 1 and w.morph:
+        # Feminine singular noun without suffix (Ncfsa/Ncfsc): match exact headword consonants
+        # (e.g. Job 4:14 וּרְעָדָה -> H7461b רְעָדָה vs H7461a רַעַד).
+        segs = w.morph[1:].split("/")
+        n_pre = max(0, len([p for p in w.lemma.split("/") if p.strip()]) - 1)
+        main_seg = segs[n_pre] if n_pre < len(segs) else ""
+        if main_seg in ("Ncfsa", "Ncfsc") and len(segs) == n_pre + 1:
+            core = _core_cons(w)
+            by_head = [(k, li) for k, li in matched if hebrew_consonants(li.w) == core]
+            if len(by_head) == 1:
+                return by_head[0][0], f"OSHB morph {w.morph} and headword {by_head[0][1].w} select {by_head[0][0]}"
+    return None
 
 
 def _tag_bare(idx: int, tok: str, w: OshbWord, kind: str) -> TokenTag:
     """OSHB tagged this word with a bare Strong's number (``w.bare``) although BDB has several
-    homographs under it.  The OSHB spelling statistics may single one out; otherwise untagged."""
+    homographs under it.  The OSHB spelling statistics or OSHB's own morphology POS may single one
+    out; otherwise untagged."""
     corpus = oshb_corpus()
     num = _aug_code(w.bare or "")
     cand = Counter({k: n for k, n in (corpus.form_pointed.get(pointed_key(tok)) or {}).items()
                     if re.fullmatch(rf"H0*{num}[a-z]", k)})
     key, share, total = _decide(cand)
-    if key is None or total < FORM_MIN_COUNT:
-        return TokenTag(index=idx, surface=tok, lemma_key=None, method="untagged", confidence=0.0,
-                        notes=[f"OSHB gives {w.bare} without the BDB homograph letter"
-                               + (f" ({', '.join(f'{k} {n}' for k, n in cand.most_common())})" if cand else "")
-                               + "; not resolved"])
-    prefixes = w.prefixes if kind == "exact" else _token_prefixes(tok, w)[0]
-    return TokenTag(index=idx, surface=tok, lemma_key=key, method="gold-form", confidence=_form_conf(share, total),
-                    prefixes=prefixes, is_content=is_content_key(key),
-                    notes=[f"OSHB gives {w.bare} without the BDB homograph letter; this spelling is {key} in "
-                           f"{share * 100:.0f}% of {total} OSHB occurrences"])
+    if key is not None and total >= FORM_MIN_COUNT:
+        prefixes, extra = (w.prefixes, []) if kind == "exact" else _token_prefixes(tok, w)
+        t = TokenTag(index=idx, surface=tok, lemma_key=key, method="gold-form", confidence=_form_conf(share, total),
+                     prefixes=prefixes, is_content=is_content_key(key),
+                     notes=[f"OSHB gives {w.bare} without the BDB homograph letter; this spelling is {key} in "
+                            f"{share * 100:.0f}% of {total} OSHB occurrences"])
+        return _set_morph(t, tok, w, same_proclitics=not extra)
+    if not cand:
+        # Full prefixed pointed form not seen in OSHB: check the unprefixed core pointed form
+        # corroborated by the full consonant skeleton (e.g. 2 Sam 16:12 בְּעֵינִי -> עֵינִי 29/29 H5869a).
+        n_pre = len(_prefix_letters(w))
+        core_pk = pointed_key(_strip_prefix_pointed(tok, n_pre)) if n_pre > 0 else ""
+        if core_pk:
+            core_cand = Counter({k: n for k, n in (corpus.form_pointed.get(core_pk) or {}).items()
+                                 if re.fullmatch(rf"H0*{num}[a-z]", k)})
+            cons_cand = Counter({k: n for k, n in (corpus.form_cons.get(hebrew_consonants(tok)) or {}).items()
+                                 if re.fullmatch(rf"H0*{num}[a-z]", k)})
+            ckey, cshare, ctotal = _decide(core_cand)
+            skey, sshare, stotal = _decide(cons_cand)
+            if ckey is not None and ctotal >= FORM_MIN_COUNT and skey == ckey and stotal >= FORM_MIN_COUNT:
+                prefixes, extra = (w.prefixes, []) if kind == "exact" else _token_prefixes(tok, w)
+                t = TokenTag(index=idx, surface=tok, lemma_key=ckey, method="gold-form",
+                             confidence=_form_conf(min(cshare, sshare), ctotal),
+                             prefixes=prefixes, is_content=is_content_key(ckey),
+                             notes=[f"OSHB gives {w.bare} without the BDB homograph letter; core spelling is {ckey} in "
+                                    f"{cshare * 100:.0f}% of {ctotal} OSHB occurrences ({sshare * 100:.0f}% of {stotal} consonantal)"])
+                return _set_morph(t, tok, w, same_proclitics=not extra)
+    by_morph = _bare_from_morph(w, num)
+    if by_morph is not None:
+        mkey, mreason = by_morph
+        prefixes, extra = (w.prefixes, []) if kind == "exact" else _token_prefixes(tok, w)
+        conf = CONF_EXACT if kind == "exact" else CONF_FORM_CONFIRMED
+        t = TokenTag(index=idx, surface=tok, lemma_key=mkey, method="gold-aligned", confidence=conf,
+                     prefixes=prefixes, is_content=is_content_key(mkey),
+                     notes=[f"OSHB gives {w.bare} without the BDB homograph letter; {mreason}"])
+        return _set_morph(t, tok, w, same_proclitics=not extra)
+    return TokenTag(index=idx, surface=tok, lemma_key=None, method="untagged", confidence=0.0,
+                    notes=[f"OSHB gives {w.bare} without the BDB homograph letter"
+                           + (f" ({', '.join(f'{k} {n}' for k, n in cand.most_common())})" if cand else "")
+                           + "; not resolved"])
 
 
 def tag_verse_tokens(tokens: Sequence[str], words: Sequence[OshbWord],
@@ -1867,16 +2200,49 @@ def tag_verse_tokens(tokens: Sequence[str], words: Sequence[OshbWord],
             keys = {w.key for w in ws}
             wl = " ".join(_wlc(w) for w in ws)
             # one lemma for the whole group (OSHB tags a name written in two words, רַב־שָׁקֵה,
-            # "7262+" then "7262"); two lemmas in one token cannot be represented, so untagged
+            # "7262+" then "7262"); two lemmas in one token cannot be represented unless OSHB
+            # itself attests the merged pointed form exclusively as one of those lemmas (e.g.
+            # 2 Sam 2:30 וַעֲשָׂהאֵל = H6214, 2 Sam 21:7 מְפִיבֹשֶׁת = H4648).
             if ws[0].key and len(keys) == 1:
-                t = _tag_from_word(i + 1, tokens[i], ws[0], CONF_MATRES, [f"WLC writes {wl} as {len(ws)} words"])
+                # no single OSHB word owns the token: no parse, no src
+                t = _tag_from_word(i + 1, tokens[i], ws[0], CONF_MATRES, [f"WLC writes {wl} as {len(ws)} words"],
+                                   parse=False)
+                t.src = None
                 t.prefixes = ws[0].prefixes + tuple(c for c in ws[-1].prefixes if c.startswith("S:"))
                 tags[i] = t
             else:
-                tags[i] = TokenTag(index=i + 1, surface=tokens[i], lemma_key=None, method="untagged",
-                                   confidence=0.0,
-                                   notes=[f"one token for WLC {wl} ({', '.join(str(w.key or w.bare) for w in ws)}); "
-                                          "not one lemma, not resolved"])
+                fk, share, total, fpre, _ = form_lookup(tokens[i], ws[0].lang)
+                if fk is not None and fk in keys:
+                    tags[i] = TokenTag(
+                        index=i + 1, surface=tokens[i], lemma_key=fk, method="gold-form",
+                        confidence=_form_conf(share, total), prefixes=fpre, is_content=is_content_key(fk),
+                        notes=[f"WLC splits {wl} ({', '.join(str(w.key or w.bare) for w in ws)}); "
+                               f"OSHB attests the one-word form as {fk} ({share * 100:.0f}% of {total})"])
+                elif (len(ws) == 2 and ws[1].key and not ws[0].prefixes
+                        and len(ws[0].cons) == 2 and ws[0].cons[0] in _LETTER_PREFIX):
+                    # Erroneous WLC split of proclitic + stem into a 2-letter word + truncated stem
+                    # (e.g. Ps 57:10/108:4/149:7 בַּלְאֻמִּים split as בַּל H1077 + אֻמִּים H3816,
+                    # whereas stripping proclitic בַּ gives לְאֻמִּים = 100% H3816 in OSHB).
+                    rest = _strip_prefix_pointed(tokens[i], 1)
+                    rk, rshare, rtotal, rpre, _ = form_lookup(rest, ws[1].lang) if rest else (None, 0.0, 0, (), "p")
+                    if rk == ws[1].key:
+                        prefs = (_LETTER_PREFIX[ws[0].cons[0]],) + tuple(c for c in rpre if c.startswith("P:")) + tuple(
+                            c for c in ws[1].prefixes if c.startswith("S:"))
+                        tags[i] = TokenTag(
+                            index=i + 1, surface=tokens[i], lemma_key=rk, method="gold-form",
+                            confidence=_form_conf(rshare, rtotal), prefixes=prefs, is_content=is_content_key(rk),
+                            notes=[f"WLC splits {wl} ({ws[0].key}, {ws[1].key}); stripping proclitic "
+                                   f"{ws[0].cons[0]} yields {rk} ({rshare * 100:.0f}% of {rtotal} OSHB occurrences)"])
+                    else:
+                        tags[i] = TokenTag(index=i + 1, surface=tokens[i], lemma_key=None, method="untagged",
+                                           confidence=0.0,
+                                           notes=[f"one token for WLC {wl} ({', '.join(str(w.key or w.bare) for w in ws)}); "
+                                                  "not one lemma, not resolved"])
+                else:
+                    tags[i] = TokenTag(index=i + 1, surface=tokens[i], lemma_key=None, method="untagged",
+                                       confidence=0.0,
+                                       notes=[f"one token for WLC {wl} ({', '.join(str(w.key or w.bare) for w in ws)}); "
+                                              "not one lemma, not resolved"])
             continue
         w = ws[0]
         if not w.key:
@@ -1899,8 +2265,9 @@ def tag_verse_tokens(tokens: Sequence[str], words: Sequence[OshbWord],
             for n, i in enumerate(ti):
                 cands = form_candidates(tokens[i])
                 if not cands or cands.get(w.key):
+                    # the WLC word's parse describes the whole word, not this piece: src only
                     t = _tag_from_word(i + 1, tokens[i], w, CONF_FORM_CONFIRMED,
-                                       [f"part of WLC {_wlc(w)}, written as one word there"])
+                                       [f"part of WLC {_wlc(w)}, written as one word there"], parse=False)
                     if n > 0:
                         t.prefixes = ()
                     tags[i] = t
@@ -1961,8 +2328,12 @@ def tag_chapter(book_slug: str, chapter: int, verses: Dict[int, str]) -> Dict[in
     return out
 
 
-def iter_all(conn: Optional[sqlite3.Connection] = None) -> Iterator[Tuple[str, int, Dict[int, List[TokenTag]]]]:
-    """Yield (book_slug, chapter, {verse: [TokenTag]}) for every Hebrew chapter in the Studio DB."""
+def iter_all(conn: Optional[sqlite3.Connection] = None, *, oshb_only: bool = True) -> Iterator[Tuple[str, int, Dict[int, List[TokenTag]]]]:
+    """Yield (book_slug, chapter, {verse: [TokenTag]}) for every Hebrew chapter in the Studio DB.
+
+    When ``oshb_only`` is True (the default), deuterocanonical / extra-Masoretic Hebrew texts
+    outside OSHB (e.g. Hebrew Ben Sira, Psalm 151) are skipped so whole-OT coverage metrics stay
+    pinned to the 929 Masoretic chapters."""
     own = conn is None
     if own:
         conn = open_studio_db_readonly()
@@ -1971,9 +2342,12 @@ def iter_all(conn: Optional[sqlite3.Connection] = None) -> Iterator[Tuple[str, i
             "SELECT id, book_slug, chapter FROM chapters WHERE language = 'hebrew' ORDER BY book_slug, chapter"
         ).fetchall()
         for cid, slug, ch in chapters:
+            s_slug, i_ch = str(slug), int(ch)
+            if oshb_only and (s_slug not in OSHB_BOOK or (s_slug == "psalms" and i_ch > 150)):
+                continue
             verses = {int(v): str(t or "") for v, t in conn.execute(
                 "SELECT verse, critical_text FROM verses WHERE chapter_id = ? ORDER BY verse", (cid,))}
-            yield str(slug), int(ch), tag_chapter(str(slug), int(ch), verses)
+            yield s_slug, i_ch, tag_chapter(s_slug, i_ch, verses)
     finally:
         if own:
             conn.close()
@@ -2061,7 +2435,87 @@ def lxx_equivalents() -> Dict[str, Counter]:
     return _lxx_equivalents()
 
 
+# ---------------------------------------------------------------------------
+# Parse legend (OSHB morphology key, Oshm.xml)
+# ---------------------------------------------------------------------------
+
+_TEI_NS = "{http://www.crosswire.org/2008/TEIOSIS/namespace}"
+
+
+def _clean_morph_text(text: str) -> str:
+    t = re.sub(r"\s+", " ", text or "").strip()
+    return re.sub(r"\bAdjective adjective\b", "Adjective", t)
+
+
+@lru_cache(maxsize=1)
+def _oshm() -> Tuple[Dict[str, str], Dict[str, str], Dict[str, str]]:
+    """OSHB's key to its morphology codes: (full code -> its English as the key gives it, segment
+    code with its language letter ('HR', 'HNcfsa', 'ASp3ms') -> the English of that segment,
+    language letter -> 'Hebrew' / 'Aramaic').  Segments are read from the key's full codes, whose
+    English lists the segments in order, separated by '; '."""
+    p = oshm_path()
+    full: Dict[str, str] = {}
+    seg: Dict[str, str] = {}
+    langs: Dict[str, str] = {}
+    if p is None:
+        return full, seg, langs
+    for e in ET.parse(p).getroot().iter(_TEI_NS + "entryFree"):
+        code = (e.get("n") or "").strip()
+        text = "".join(e.itertext()).strip()
+        if not code or ":" not in text:
+            continue
+        full[code] = text
+        label, _sep, rest = text.partition(":")
+        parts = code[1:].split("/")
+        texts = [s.strip() for s in rest.split(";")]
+        if len(parts) != len(texts) or not all(parts) or not all(texts):
+            continue  # two entries end with a stray '/' ('AC/Ncmpc/'): their segments come from other entries
+        langs.setdefault(code[0], label.strip())
+        for s, t in zip(parts, texts):
+            seg.setdefault(code[0] + s, _clean_morph_text(t))
+    return full, seg, langs
+
+
+def morph_description(code: str) -> Optional[str]:
+    """English for one OSHB morph string ('HR/Ncfsa' or 'O:HR/Ncfsa'): 'Hebrew: Preposition + Noun
+    common feminine singular absolute'.  Composed from the segment expansions of OSHB's key, so
+    combinations the key does not list (8 of the 3,464 in the corpus: HTd/Sp3fs ...) are covered
+    too; None when a segment is unknown."""
+    if code.startswith("O:"):
+        code = code[2:]
+    if len(code) < 2:
+        return None
+    _full, seg, langs = _oshm()
+    lang = code[0]
+    parts = code[1:].split("/")
+    texts = [seg.get(lang + s) for s in parts]
+    if lang not in langs or not all(parts) or any(t is None for t in texts):
+        return None
+    return f"{langs[lang]}: " + " + ".join(texts)
+
+
+@lru_cache(maxsize=1)
+def _morph_legend() -> Dict[str, str]:
+    codes = set(_oshm()[0])
+    if oshb_wlc_dir() is not None:
+        codes.update(w.morph for words in oshb_corpus().all_words.values() for w in words if w.morph)
+    out: Dict[str, str] = {}
+    for code in sorted(codes):
+        desc = morph_description(code)
+        if desc:
+            out["O:" + code] = desc
+    return out
+
+
+def morph_legend() -> Dict[str, str]:
+    """``{'O:HR/Ncfsa': 'Hebrew: Preposition + Noun common feminine singular absolute', ...}`` for
+    every morph string in OSHB (reading and ketiv words) and in OSHB's key -- so every ``morph`` a
+    Studio TokenTag can carry.  Source and changes: ``SRC_MORPH_LEGEND``."""
+    return dict(_morph_legend())
+
+
 __all__ = [
+    "morph_legend", "morph_description", "parse_key", "SRC_MORPH_LEGEND",
     "load_lexicon", "tag_chapter", "tag_all", "iter_all", "lxx_equivalents", "function_word_keys",
     "is_content_key", "form_lookup", "align_tokens", "oshb_corpus", "corpora_available",
     "open_studio_db_readonly", "OSHB_BOOK", "FUNCTION_MORPH_CODES", "FUNCTION_PARTICLE_KEYS",

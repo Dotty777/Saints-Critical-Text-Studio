@@ -7,9 +7,9 @@
   "usfm_code": "2SA",
   "chapter": 9,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-18T03:16:42Z",
-  "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
-  "versification_anchor": "Clem-Saints",
+  "updated_at": "2026-11-24T23:24:18Z",
+  "versification": "Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py.",
+  "versification_anchor": "Clem1598-USFX",
   "orthographic_base": "Clem1598-USFX",
   "versification_notes": [],
   "admitted_witnesses": [
@@ -19,16 +19,16 @@
       "tier": 1,
       "weight": 0.88,
       "license": "Public Domain"
-    },
+    }
+  ],
+  "apparatus_witnesses": [
     {
       "siglum": "Clem-Saints",
       "title": "Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering)",
       "tier": 1,
-      "weight": 0.86,
-      "license": "Public Domain"
-    }
-  ],
-  "apparatus_witnesses": [
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
     {
       "siglum": "VulgHetzenauer (1906)",
       "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
@@ -49,6 +49,13 @@
       "tier": 3,
       "license": "Public Domain",
       "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "Stuttgart-BSV",
+      "title": "Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized)",
+      "tier": 5,
+      "license": "Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness)",
+      "role": "apparatus only (recorded, not voting)"
     }
   ],
   "verses": [
@@ -63,18 +70,21 @@
         "Clem-Saints": "Et dixit David: Putasne est aliquis qui remanserit de domo Saul, ut faciam cum eo misericordiam propter Jonathan?",
         "VulgHetzenauer (1906)": "Et dixit David: Putasne est aliquis qui remanserit de domo Saul, ut faciam cum eo misericordiam propter Ionathan?",
         "VulgConte (2009)": "Et dixit David: Putasne est aliquis qui remanserit de domo Saul, ut faciam cum eo misericordiam propter Ionathan?",
-        "VulgSistina (1590)": "Et dixit David: Putasne est aliquis qui remanserit de domo Saul, ut faciam cum eo misericordiam propter Ionathan?"
+        "VulgSistina (1590)": "Et dixit David: Putasne est aliquis qui remanserit de domo Saul, ut faciam cum eo misericordiam propter Ionathan?",
+        "Stuttgart-BSV": "et dixit David putasne est aliquis qui remanserit de domo Saul ut faciam cum eo misericordiam propter Ionathan"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -90,11 +100,14 @@
         "Clem-Saints": "Erat autem de domo Saul servus nomine Siba: quem cum vocasset rex ad se, dixit ei: Tune es Siba? Et ille respondit: Ego sum servus tuus.",
         "VulgHetzenauer (1906)": "Erat autem de domo Saul, servus nomine Siba: quem cum vocasset rex ad se, dixit ei: Tune es Siba? Et ille respondit: Ego sum servus tuus.",
         "VulgConte (2009)": "Erat autem de domo Saul, servus nomine Siba: quem cum vocasset rex ad se, dixit ei: Tu ne es Siba? Et ille respondit: Ego sum servus tuus.",
-        "VulgSistina (1590)": "Erat autem de domo Saul, servus nomine Siba: quem cum vocasset rex ad se, dixit ei: Tune es Siba? Et ille respondit: Ego sum servus tuus."
+        "VulgSistina (1590)": "Erat autem de domo Saul, servus nomine Siba: quem cum vocasset rex ad se, dixit ei: Tune es Siba? Et ille respondit: Ego sum servus tuus.",
+        "Stuttgart-BSV": "erat autem de domo Saul servus nomine Siba quem cum vocasset rex ad se dixit ei tune es Siba et ille respondit ego sum servus tuus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -113,7 +126,7 @@
           "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -129,18 +142,80 @@
         "Clem-Saints": "Et ait rex: Numquid superest aliquis de domo Saul, ut faciam cum eo misericordiam Dei? Dixitque Siba regi: Superest filius Jonathæ, debilis pedibus.",
         "VulgHetzenauer (1906)": "Et ait rex: Numquid superest aliquis de domo Saul. ut faciam cum eo misericordiam Dei? Dixitque Siba regi: Superest filius Ionathæ, debilis pedibus.",
         "VulgConte (2009)": "Et ait rex: Numquid superest aliquis de domo Saul, ut faciam cum eo misericordiam Dei? Dixitque Siba regi: Superest filius Ionathæ, debilis pedibus.",
-        "VulgSistina (1590)": "Et ait rex: Numquid superest aliquis de domo Saul. ut faciam cum eo misericordiam Dei? Dixitque Siba regi: Superest filius Ionathae, debilis pedibus."
+        "VulgSistina (1590)": "Et ait rex: Numquid superest aliquis de domo Saul. ut faciam cum eo misericordiam Dei? Dixitque Siba regi: Superest filius Ionathae, debilis pedibus.",
+        "Stuttgart-BSV": "et ait rex num superest aliquis de domo Saul ut faciam cum eo misericordiam Dei dixitque Siba regi superest filius Ionathan debilis pedibus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Numquid",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "num",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 3,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "numquid",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "Jonathæ,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Ionathan",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 20,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ionathae",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -156,18 +231,33 @@
         "Clem-Saints": "Ubi, inquit, est? Et Siba ad regem: Ecce, ait, in domo est Machir filii Ammiel, in Lodabar.",
         "VulgHetzenauer (1906)": "Ubi, inquit, est? Et Siba ad regem, Ecce, ait, in domo est Machir filii Ammiel in Lodabar.",
         "VulgConte (2009)": "Ubi, inquit, est? Et Siba ad regem: Ecce, ait, in domo est Machir filii Ammiel in Lodabar.",
-        "VulgSistina (1590)": "Ubi, inquit, est? Et Siba ad regem, Ecce, ait, in domo est Machir filii Ammiel in Lodabar."
+        "VulgSistina (1590)": "Ubi, inquit, est? Et Siba ad regem, Ecce, ait, in domo est Machir filii Ammiel in Lodabar.",
+        "Stuttgart-BSV": "ubi inquit est et Siba ad regem ecce ait in domo est Machir filii Amihel in Lodabar"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Ammiel, / Amihel"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -183,18 +273,33 @@
         "Clem-Saints": "Misit ergo rex David, et tulit eum de domo Machir filii Ammiel, de Lodabar.",
         "VulgHetzenauer (1906)": "Misit ergo rex David, et tulit eum de domo Machir filii Ammiel de Lodabar.",
         "VulgConte (2009)": "Misit ergo rex David, et tulit eum de domo Machir filii Ammiel de Lodabar.",
-        "VulgSistina (1590)": "Misit ergo rex David, et tulit eum de domo Machir filii Ammiel de Lodabar."
+        "VulgSistina (1590)": "Misit ergo rex David, et tulit eum de domo Machir filii Ammiel de Lodabar.",
+        "Stuttgart-BSV": "misit ergo rex David et tulit eum de domo Machir filii Amihel de Lodabar"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Ammiel, / Amihel"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -210,18 +315,64 @@
         "Clem-Saints": "Cum autem venisset Miphiboseth filius Jonathæ filii Saul ad David, corruit in faciem suam, et adoravit. Dixitque David: Miphiboseth? Qui respondit: Adsum servus tuus.",
         "VulgHetzenauer (1906)": "Cum autem venisset Miphiboseth filius Ionathæ filii Saul ad David, corruit in faciem suam, et adoravit. Dixitque David: Miphiboseth? Qui respondit: Adsum servus tuus.",
         "VulgConte (2009)": "Cum autem venisset Miphiboseth filius Ionathæ filii Saul ad David, corruit in faciem suam, et adoravit. Dixitque David: Miphiboseth? Qui respondit: Adsum servus tuus.",
-        "VulgSistina (1590)": "Cum autem venisset Miphiboseth filius Ionathae filii Saul ad David, corruit in faciem suam, et adoravit. Dixitque David: Miphiboseth? Qui respondit: Adsum servus tuus."
+        "VulgSistina (1590)": "Cum autem venisset Miphiboseth filius Ionathae filii Saul ad David, corruit in faciem suam, et adoravit. Dixitque David: Miphiboseth? Qui respondit: Adsum servus tuus.",
+        "Stuttgart-BSV": "cum autem venisset Mifiboseth filius Ionathan filii Saul ad David corruit in faciem suam et adoravit dixitque David Mifiboseth qui respondit adsum servus tuus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Jonathæ",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Ionathan",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 5,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ionathae",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Miphiboseth / Mifiboseth",
+            "Miphiboseth? / Mifiboseth"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -237,18 +388,21 @@
         "Clem-Saints": "Et ait ei David: Ne timeas, quia faciens faciam in te misericordiam propter Jonathan patrem tuum, et restituam tibi omnes agros Saul patris tui: et tu comedes panem in mensa mea semper.",
         "VulgHetzenauer (1906)": "Et ait ei David: Ne timeas, quia faciens faciam in te misericordiam propter Ionathan patrem tuum, et restituam tibi omnes agros Saul patris tui, et tu comedes panem in mensa mea semper.",
         "VulgConte (2009)": "Et ait ei David: Ne timeas, quia faciens faciam in te misericordiam propter Ionathan patrem tuum, et restituam tibi omnes agros Saul patris tui, et tu comedes panem in mensa mea semper.",
-        "VulgSistina (1590)": "Et ait ei David: Ne timeas, quia faciens faciam in te misericordiam propter Ionathan patrem tuum, et restituam tibi omnes agros Saul patris tui, et tu comedes panem in mensa mea semper."
+        "VulgSistina (1590)": "Et ait ei David: Ne timeas, quia faciens faciam in te misericordiam propter Ionathan patrem tuum, et restituam tibi omnes agros Saul patris tui, et tu comedes panem in mensa mea semper.",
+        "Stuttgart-BSV": "et ait ei David ne timeas quia faciens faciam in te misericordiam propter Ionathan patrem tuum et restituam tibi omnes agros Saul patris tui et tu comedes panem in mensa mea semper"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -264,18 +418,21 @@
         "Clem-Saints": "Qui adorans eum, dixit: Quis ego sum servus tuus, quoniam respexisti super canem mortuum similem mei?",
         "VulgHetzenauer (1906)": "Qui adorans eum, dixit: Quis ego sum servus tuus, quoniam respexisti super canem mortuum similem mei?",
         "VulgConte (2009)": "Qui adorans eum, dixit: Quis ego sum servus tuus, quoniam respexisti super canem mortuum similem mei?",
-        "VulgSistina (1590)": "Qui adorans eum, dixit: Quis ego sum servus tuus, quoniam respexisti super canem mortuum similem mei?"
+        "VulgSistina (1590)": "Qui adorans eum, dixit: Quis ego sum servus tuus, quoniam respexisti super canem mortuum similem mei?",
+        "Stuttgart-BSV": "qui adorans eum dixit quis ego sum servus tuus quoniam respexisti super canem mortuum similem mei"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -291,18 +448,21 @@
         "Clem-Saints": "Vocavit itaque rex Sibam puerum Saul, et dixit ei: Omnia quæcumque fuerunt Saul, et universam domum ejus, dedi filio domini tui.",
         "VulgHetzenauer (1906)": "Vocavit itaque rex Sibam puerum Saul, et dixit ei: Omnia quæcumque fuerunt Saul, et universam domum eius, dedi filio domini tui.",
         "VulgConte (2009)": "Vocavit itaque rex Sibam puerum Saul, et dixit ei: Omnia quæcumque fuerunt Saul, et universam domum eius, dedi filio domini tui.",
-        "VulgSistina (1590)": "Vocavit itaque rex Sibam puerum Saul, et dixit ei: Omnia quaecumque fuerunt Saul, et universam domum eius, dedi filio domini tui."
+        "VulgSistina (1590)": "Vocavit itaque rex Sibam puerum Saul, et dixit ei: Omnia quaecumque fuerunt Saul, et universam domum eius, dedi filio domini tui.",
+        "Stuttgart-BSV": "vocavit itaque rex Sibam puerum Saul et dixit ei omnia quaecumque fuerunt Saul et universam domum eius dedi filio domini tui"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -318,18 +478,33 @@
         "Clem-Saints": "Operare igitur ei terram tu, et filii tui, et servi tui, et inferes filio domini tui cibos ut alatur: Miphiboseth autem filius domini tui comedet semper panem super mensam meam. Erant autem Sibæ quindecim filii, et viginti servi.",
         "VulgHetzenauer (1906)": "Operare igitur ei terram tu, et filii tui, et servi tui: et inferes filio domini tui cibos ut alatur: Miphiboseth autem filius domini tui comedet semper panem super mensam meam. Erant autem Sibæ quindecim filii, et viginti servi.",
         "VulgConte (2009)": "Operare igitur ei terram tu, et filii tui, et servi tui: et inferes filio domini tui cibos ut alatur: Miphiboseth autem filius domini tui comedet semper panem super mensam meam. Erant autem Sibæ quindecim filii, et viginti servi.",
-        "VulgSistina (1590)": "Operare igitur ei terram tu, et filii tui, et servi tui: et inferes filio domini tui cibos ut alatur: Miphiboseth autem filius domini tui comedet semper panem super mensam meam. Erant autem Sibae quindecim filii, et viginti servi."
+        "VulgSistina (1590)": "Operare igitur ei terram tu, et filii tui, et servi tui: et inferes filio domini tui cibos ut alatur: Miphiboseth autem filius domini tui comedet semper panem super mensam meam. Erant autem Sibae quindecim filii, et viginti servi.",
+        "Stuttgart-BSV": "operare igitur ei terram tu et filii tui et servi tui et inferes filio domini tui cibos ut alatur Mifiboseth autem filius domini tui comedet semper panem super mensam meam erant autem Sibae quindecim filii et viginti servi"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Miphiboseth / Mifiboseth"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -345,11 +520,14 @@
         "Clem-Saints": "Dixitque Siba ad regem: Sicut jussisti, domine mi rex, servo tuo, sic faciet servus tuus: et Miphiboseth comedet super mensam meam, quasi unus de filiis regis.",
         "VulgHetzenauer (1906)": "Dixitque Siba ad regem: Sicut iussisti domine mi rex servo tuo, sic faciet servus tuus: et Miphiboseth comedet super mensam meam, quasi unus de filiis regis.",
         "VulgConte (2009)": "Dixitque Siba ad regem: Sicut iussisti domine mi rex servo tuo, sic faciet servus tuus: et Miphiboseth comedet super mensam meam, quasi unus de filiis regis.",
-        "VulgSistina (1590)": "Dixitque Siba ad regem: Sicut iussisti domine mi rex servo tuo, sic faciet servus tuus: et Miphiboseth comedet super mensam tuam, quasi unus de filiis regis."
+        "VulgSistina (1590)": "Dixitque Siba ad regem: Sicut iussisti domine mi rex servo tuo, sic faciet servus tuus: et Miphiboseth comedet super mensam tuam, quasi unus de filiis regis.",
+        "Stuttgart-BSV": "dixitque Siba ad regem sicut iussisti domine mi rex servo tuo sic faciet servus tuus et Mifiboseth comedet super mensam tuam quasi unus de filiis regis"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -359,21 +537,22 @@
           "slot_index": -1,
           "lemma": "meam,",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)"
           ],
           "variants": [
             {
-              "reading": "tuam,",
+              "reading": "tuam",
               "witnesses": [
+                "Stuttgart-BSV",
                 "VulgSistina (1590)"
               ],
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 20,
           "word_count": 1,
           "kind": "word",
@@ -384,8 +563,20 @@
           "credited_witnesses": []
         }
       ],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Miphiboseth / Mifiboseth"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -401,18 +592,64 @@
         "Clem-Saints": "Habebat autem Miphiboseth filium parvulum nomine Micha: omnis vero cognatio domus Sibæ serviebat Miphiboseth.",
         "VulgHetzenauer (1906)": "Habebat autem Miphiboseth filium parvulum nomine Micha: omnis vero cognatio domus Sibæ serviebat Miphiboseth.",
         "VulgConte (2009)": "Habebat autem Miphiboseth filium parvulum nomine Micha: omnis vero cognatio domus Sibæ serviebat Miphiboseth.",
-        "VulgSistina (1590)": "Habebat autem Miphiboseth filium parvulum nomine Micha: omnis vero cognatio domus Sibae serviebat Miphiboseth."
+        "VulgSistina (1590)": "Habebat autem Miphiboseth filium parvulum nomine Micha: omnis vero cognatio domus Sibae serviebat Miphiboseth.",
+        "Stuttgart-BSV": "habebat autem Mifiboseth filium parvulum nomine Micha omnis vero cognatio domus Siba serviebat Mifiboseth"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Sibæ",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Siba",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 11,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "sibae",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Miphiboseth / Mifiboseth",
+            "Miphiboseth. / Mifiboseth"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -428,18 +665,34 @@
         "Clem-Saints": "Porro Miphiboseth habitabat in Jerusalem, quia de mensa regis jugiter vescebatur: et erat claudus utroque pede.",
         "VulgHetzenauer (1906)": "Porro Miphiboseth habitabat in Ierusalem: quia de mensa regis iugiter vescebatur: et erat claudus utroque pede.",
         "VulgConte (2009)": "Porro Miphiboseth habitabat in Ierusalem: quia de mensa regis iugiter vescebatur: et erat claudus utroque pede.",
-        "VulgSistina (1590)": "Porro Miphiboseth habitabat in Ierusalem: quia de mensa regis iugiter vescebatur: et erat claudus utroque pede."
+        "VulgSistina (1590)": "Porro Miphiboseth habitabat in Ierusalem: quia de mensa regis iugiter vescebatur: et erat claudus utroque pede.",
+        "Stuttgart-BSV": "porro Mifiboseth habitabat in Hierusalem quia de mensa regis iugiter vescebatur et erat claudus utroque pede"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Miphiboseth / Mifiboseth",
+            "Jerusalem, / Hierusalem"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false

@@ -1,8 +1,8 @@
 # Amos 07 — Saints Latin Critical Text
 
-**Division:** `04_Providence` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:18:16Z`
+**Division:** `04_Providence` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:26:33Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -57,7 +53,48 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
 ### Amos 7:1
-- **Apparatus:** `tonsionem` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **tonsorem** VulgSistina (1590)
+- **Apparatus:** `locustæ` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **lucustae** Stuttgart-BSV
+- **Apparatus:** `tonsionem` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **tonsorem** Stuttgart-BSV VulgSistina (1590)
+
+### Amos 7:2
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **et** Stuttgart-BSV
+
+### Amos 7:7
+- **Apparatus:** `Dominus:` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `cæmentarii. / cementarii` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Amos 7:8
+- *Disregarded Surface Variant:* kept `(adopted text)` over `cæmentarii. / cementarii`, `Israël; / Israhel`, `adjiciam / adiciam` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Amos 7:9
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël / Israhel`, `Jeroboam / Hieroboam` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Amos 7:10
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jeroboam, / Hieroboam`, `Israël, / Israhel`, `Israël; / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Amos 7:11
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jeroboam, / Hieroboam`, `Israël / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Amos 7:12
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **ibi** Stuttgart-BSV
+- **Apparatus:** `ibi.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Amos 7:13
+- *Disregarded Surface Variant:* kept `(adopted text)` over `adjicies / adicies` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Amos 7:14
+- **Apparatus:** `Responditque` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **et respondit** Stuttgart-BSV
+
+### Amos 7:15
+- **Apparatus:** `Dominus` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Dominus** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël. / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Amos 7:16
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël, / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Amos 7:17
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -70,7 +107,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Hæc ostendit mihi Dominus Deus: et ecce fictor locustæ in principio germinantium serotini imbris, et ecce serotinus post tonsionem regis.
   - `VulgConte (2009)`: Hæc ostendit mihi Dominus Deus: et ecce fictor locustæ in principio germinantium serotini imbris, et ecce serotinus post tonsionem regis.
   - `VulgSistina (1590)`: Haec ostendit mihi Dominus Deus: et ecce fictor locustae in principio germinantium serotini imbris, et ecce serotinus post tonsorem regis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: haec ostendit mihi Dominus Deus et ecce fictor lucustae in principio germinantium serotini imbris et ecce serotinus post tonsorem regis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et factum est, cum consummasset comedere herbam terræ, dixi: Domine Deus, propitius esto, obsecro; quis suscitabit Jacob, quia parvulus est?
@@ -79,7 +117,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et factum est: cum consummasset comedere herbam terræ, dixi: Domine Deus propitius esto, obsecro: quis suscitabit Iacob, quia parvulus est?
   - `VulgConte (2009)`: Et factum est: cum consummasset comedere herbam terræ, dixi: Domine Deus propitius esto, obsecro: quis suscitabit Iacob, quia parvulus est?
   - `VulgSistina (1590)`: Et factum est: cum consummasset comedere herbam terrae, dixi: Domine Deus propitius esto, obsecro: quis suscitabit Iacob, quia parvulus est?
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et factum est cum consummasset comedere herbam terrae et dixi Domine Deus propitius esto obsecro quis suscitabit Iacob quia parvulus est
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Misertus est Dominus super hoc: Non erit, dixit Dominus.
@@ -88,7 +127,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Misertus est Dominus super hoc: Non erit, dixit Dominus.
   - `VulgConte (2009)`: Misertus est Dominus super hoc: Non erit, dixit Dominus.
   - `VulgSistina (1590)`: Misertus est Dominus super hoc: Non erit, dixit Dominus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: misertus est Dominus super hoc non erit dixit Dominus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Hæc ostendit mihi Dominus Deus: et ecce vocabat judicium ad ignem Dominus Deus; et devoravit abyssum multam, et comedit simul partem.
@@ -97,7 +137,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Hæc ostendit mihi Dominus Deus: et ecce vocabat iudicium ad ignem Dominus Deus: et devoravit abyssum multam, et comedit simul partem.
   - `VulgConte (2009)`: Hæc ostendit mihi Dominus Deus: et ecce vocabat iudicium ad ignem Dominus Deus: et devoravit abyssum multam, et comedit simul partem.
   - `VulgSistina (1590)`: Haec ostendit mihi Dominus Deus: et ecce vocabat iudicium ad ignem Dominus Deus: et devoravit abyssum multam, et comedit simul partem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: haec ostendit mihi Dominus Deus et ecce vocabat iudicium ad ignem Dominus Deus et devoravit abyssum multam et comedit simul partem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et dixi: Domine Deus, quiesce, obsecro; quis suscitabit Jacob, quia parvulus est?
@@ -106,7 +147,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et dixi: Domine Deus quiesce, obsecro: quis suscitabit Iacob, quia parvulus est?
   - `VulgConte (2009)`: Et dixi: Domine Deus quiesce, obsecro: quis suscitabit Iacob, quia parvulus est?
   - `VulgSistina (1590)`: Et dixi: Domine Deus quiesce, obsecro: quis suscitabit Iacob, quia parvulus est?
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et dixi Domine Deus quiesce obsecro quis suscitabit Iacob quia parvulus est
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Misertus est Dominus super hoc: Sed et istud non erit, dixit Dominus Deus.
@@ -115,7 +157,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Misertus est Dominus super hoc: Sed et istud non erit, dixit Dominus Deus.
   - `VulgConte (2009)`: Misertus est Dominus super hoc: Sed et istud non erit, dixit Dominus Deus.
   - `VulgSistina (1590)`: Misertus est Dominus super hoc: Sed et istud non erit, dixit Dominus Deus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: misertus est Dominus super hoc sed et istud non erit dixit Dominus Deus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Hæc ostendit mihi Dominus: et ecce Dominus stans super murum litum, et in manu ejus trulla cæmentarii.
@@ -124,7 +167,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Hæc ostendit mihi Dominus: et ecce Dominus stans super murum litum, et in manu eius trulla cæmentarii.
   - `VulgConte (2009)`: Hæc ostendit mihi Dominus: et ecce Dominus stans super murum litum, et in manu eius trulla cæmentarii.
   - `VulgSistina (1590)`: Haec ostendit mihi Dominus: et ecce Dominus stans super murum litum, et in manu eius trulla caementarii.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: haec ostendit mihi et ecce Dominus stans super murum litum et in manu eius trulla cementarii
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et dixit Dominus ad me: Quid tu vides, Amos? Et dixi: Trullam cæmentarii. Et dixit Dominus: Ecce ego ponam trullam in medio populi mei Israël; non adjiciam ultra superinducere eum.
@@ -133,7 +177,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et dixit Dominus ad me: Quid tu vides Amos? Et dixi: Trullam cæmentarii. Et dixit Dominus: Ecce ego ponam trullam in medio populi mei Israel: non adiiciam ultra superinducere eum.
   - `VulgConte (2009)`: Et dixit Dominus ad me: Quid tu vides Amos? Et dixi: Trullam cæmentarii. Et dixit Dominus: Ecce ego ponam trullam in medio populi mei Israel: non adiiciam ultra superinducere eum.
   - `VulgSistina (1590)`: Et dixit Dominus ad me: Quid tu vides Amos? Et dixi: Trullam caementarii. Et dixit Dominus: Ecce ego ponam trullam in medio populi mei Israel: non adiiciam ultra superinducere eum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et dixit Dominus ad me quid tu vides Amos et dixi trullam cementarii et dixit Dominus ecce ego ponam trullam in medio populi mei Israhel non adiciam ultra superinducere eum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et demolientur excelsa idoli, et sanctificationes Israël desolabuntur, et consurgam super domum Jeroboam in gladio.
@@ -142,7 +187,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et demolientur excelsa idoli, et sanctificationes Israel desolabuntur: et consurgam super domum Ieroboam in gladio.
   - `VulgConte (2009)`: Et demolientur excelsa idoli, et sanctificationes Israel desolabuntur: et consurgam super domum Ieroboam in gladio.
   - `VulgSistina (1590)`: Et demolientur excelsa idoli, et sanctificationes Israel desolabuntur: et consurgam super domum Ieroboam in gladio.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et demolientur excelsa idoli et sanctificationes Israhel desolabuntur et consurgam super domum Hieroboam in gladio
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et misit Amasias, sacerdos Bethel, ad Jeroboam, regem Israël, dicens: Rebellavit contra te Amos in medio domus Israël; non poterit terra sustinere universos sermones ejus.
@@ -151,7 +197,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et misit Amasias sacerdos Bethel ad Ieroboam regem Israel, dicens: Rebellavit contra te Amos in medio domus Israel: non poterit terra sustinere universos sermones eius.
   - `VulgConte (2009)`: Et misit Amasias sacerdos Bethel ad Ieroboam regem Israel, dicens: Rebellavit contra te Amos in medio domus Israel: non poterit terra sustinere universos sermones eius.
   - `VulgSistina (1590)`: Et misit Amasias sacerdos Bethel ad Ieroboam regem Israel, dicens: Rebellavit contra te Amos in medio domus Israel: non poterit terra sustinere universos sermones eius.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et misit Amasias sacerdos Bethel ad Hieroboam regem Israhel dicens rebellavit contra te Amos in medio domus Israhel non poterit terra sustinere universos sermones eius
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Hæc enim dicit Amos: In gladio morietur Jeroboam, et Israël captivus migrabit de terra sua.
@@ -160,7 +207,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Hæc enim dicit Amos: In gladio morietur Ieroboam, et Israel captivus migrabit de terra sua:
   - `VulgConte (2009)`: Hæc enim dicit Amos: In gladio morietur Ieroboam, et Israel captivus migrabit de terra sua:
   - `VulgSistina (1590)`: Haec enim dicit Amos: In gladio morietur Ieroboam, et Israel captivus migrabit de terra sua:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: haec enim dicit Amos in gladio morietur Hieroboam et Israhel captivus migrabit de terra sua
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et dixit Amasias ad Amos: Qui vides, gradere: fuge in terram Juda, et comede ibi panem, et prophetabis ibi.
@@ -169,7 +217,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et dixit Amasias ad Amos: Qui vides, gradere, fuge in terram Iuda: et comede ibi panem, et prophetabis ibi.
   - `VulgConte (2009)`: Et dixit Amasias ad Amos: Qui vides, gradere, fuge in terram Iuda: et comede ibi panem, et prophetabis ibi.
   - `VulgSistina (1590)`: Et dixit Amasias ad Amos: Qui vides, gradere, fuge in terram Iuda: et comede ibi panem, et prophetabis ibi.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et dixit Amasias ad Amos qui vides gradere fuge in terram Iuda et comede ibi panem et ibi prophetabis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et in Bethel non adjicies ultra ut prophetes, quia sanctificatio regis est, et domus regni est.
@@ -178,7 +227,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et in Bethel non adiicies ultra ut prophetes: quia sanctificatio regis est, et domus regni est.
   - `VulgConte (2009)`: Et in Bethel non adiicies ultra ut prophetes: quia sanctificatio regis est, et domus regni est.
   - `VulgSistina (1590)`: Et in Bethel non adiicies ultra ut prophetes: quia sanctificatio regis est, et domus regni est.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et in Bethel non adicies ultra ut prophetes quia sanctificatio regis est et domus regni est
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Responditque Amos, et dixit ad Amasiam: Non sum propheta, et non sum filius prophetæ: sed armentarius ego sum vellicans sycomoros.
@@ -187,7 +237,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Responditque Amos, et dixit ad Amasiam: Non sum propheta, et non sum filius prophetæ: sed armentarius ego sum vellicans sycomoros.
   - `VulgConte (2009)`: Responditque Amos, et dixit ad Amasiam: Non sum propheta, et non sum filius prophetæ: sed armentarius ego sum vellicans sycomoros.
   - `VulgSistina (1590)`: Responditque Amos, et dixit ad Amasiam: Non sum propheta, et non sum filius prophetae: sed armentarius ego sum vellicans sycomoros.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et respondit Amos et dixit ad Amasiam non sum propheta et non sum filius prophetae sed armentarius ego sum vellicans sycomoros
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et tulit me Dominus cum sequerer gregem, et dixit Dominus ad me: Vade, propheta ad populum meum Israël.
@@ -196,7 +247,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et tulit me Dominus cum sequerer gregem: et dixit Dominus ad me: Vade propheta ad populum meum Israel.
   - `VulgConte (2009)`: Et tulit me Dominus cum sequerer gregem: et dixit Dominus ad me: Vade propheta ad populum meum Israel.
   - `VulgSistina (1590)`: Et tulit me Dominus cum sequerer gregem: et dixit Dominus ad me: Vade propheta ad populum meum Israel.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et tulit me Dominus cum sequerer gregem et dixit ad me Dominus vade propheta ad populum meum Israhel
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et nunc audi verbum Domini: Tu dicis: Non prophetabis super Israël, et non stillabis super domum idoli.
@@ -205,7 +257,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et nunc audi verbum Domini: Tu dicis: Non prophetabis super Israel, et non stillabis super domum idoli.
   - `VulgConte (2009)`: Et nunc audi verbum Domini: Tu dicis: Non prophetabis super Israel, et non stillabis super domum idoli.
   - `VulgSistina (1590)`: Et nunc audi verbum Domini: Tu dicis: Non prophetabis super Israel, et non stillabis super domum idoli.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et nunc audi verbum Domini tu dicis non prophetabis super Israhel et non stillabis super domum idoli
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Propter hoc hæc dicit Dominus: Uxor tua in civitate fornicabitur, et filii tui et filiæ tuæ in gladio cadent, et humus tua funiculo metietur: et tu in terra polluta morieris, et Israël captivus migrabit de terra sua.
@@ -214,4 +267,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Propter hoc hæc dicit Dominus: Uxor tua in civitate fornicabitur: et filii tui, et filiæ tuæ in gladio cadent, et humus tua funiculo metietur: et tu in terra polluta morieris, et Israel captivus migrabit de terra sua.
   - `VulgConte (2009)`: Propter hoc hæc dicit Dominus: Uxor tua in civitate fornicabitur: et filii tui, et filiæ tuæ in gladio cadent, et humus tua funiculo metietur: et tu in terra polluta morieris, et Israel captivus migrabit de terra sua.
   - `VulgSistina (1590)`: Propter hoc haec dicit Dominus: Uxor tua in civitate fornicabitur: et filii tui, et filiae tuae in gladio cadent, et humus tua funiculo metietur: et tu in terra polluta morieris, et Israel captivus migrabit de terra sua.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: propter hoc haec dicit Dominus uxor tua in civitate fornicabitur et filii tui et filiae tuae in gladio cadent et humus tua funiculo metietur et tu in terra polluta morieris et Israhel captivus migrabit de terra sua
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

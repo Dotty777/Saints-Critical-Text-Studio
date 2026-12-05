@@ -1177,11 +1177,13 @@ def get_concordance_dashboard_stats(conn: sqlite3.Connection) -> Dict[str, Any]:
     pack_files = sorted(pack_dir.glob("saints-concordance-*.json.gz")) if pack_dir.exists() else []
     exported_gz_bytes = sum(p.stat().st_size for p in pack_files)
     coverage = {}
-    for lang, c in ((gs.get("last_build") or {}).get("languages") or {}).items():
+    for lang, c in (gs.get("coverage") or (gs.get("last_build") or {}).get("languages") or {}).items():
         coverage[lang] = {
             "tokens": c.get("tokens", 0),
             "indexed": c.get("indexed", 0),
+            "content_words": c.get("content_words", c.get("indexed", 0)),
             "function_words": c.get("function_words", 0),
+            "with_morph": c.get("with_morph", 0),
             "untagged": c.get("untagged", 0),
             "unmapped_verse_tokens": c.get("tokens_in_unmapped_verses", 0),
         }
@@ -1194,6 +1196,8 @@ def get_concordance_dashboard_stats(conn: sqlite3.Connection) -> Dict[str, Any]:
         "total_concepts": q("SELECT COUNT(*) FROM trilingual_concepts"),
         "total_senses": q("SELECT COUNT(*) FROM saints_senses"),
         "total_tokens": q("SELECT COUNT(*) FROM stream_tokens"),
+        "content_tokens_total": gs.get("content_tokens_total", 0),
+        "function_tokens_total": gs.get("function_tokens_total", 0),
         "total_alignments": q("SELECT COUNT(*) FROM trilingual_alignments"),
         "locked_tokens": q("SELECT COUNT(*) FROM stream_tokens WHERE human_locked = 1"),
         "varint_bytes": q("SELECT COALESCE(SUM(LENGTH(delta_varint_blob)), 0) FROM concordance_postings"),
@@ -1264,10 +1268,11 @@ def search_concordance_concepts(
                     WHERE scl.concept_id = tc.concept_id
                       AND (
                           ls.canonical_stem LIKE ?
+                          OR COALESCE(ls.translit, '') LIKE ?
                           OR ls.ext_strongs LIKE ?
                           OR ls.base_gloss LIKE ?
                           OR cr.root_key LIKE ?
-                          OR cr.translit LIKE ?
+                          OR COALESCE(cr.translit, '') LIKE ?
                           OR (? != '' AND REPLACE(cr.root_key, '-', '') LIKE ?)
                           OR (? != '' AND ls.canonical_stem LIKE ?)
                       )
@@ -1278,10 +1283,38 @@ def search_concordance_concepts(
         params.extend([
             like, like, like,
             like, like, like,
-            like, like, like, like, like,
+            like, like, like, like, like, like,
             bare_h, f"%{bare_h}%",
             bare_g, f"%{bare_g}%",
         ])
+
+    if q:
+        order_sql = """
+            CASE WHEN EXISTS (
+                     SELECT 1 FROM stem_concept_links scl
+                     JOIN lexical_stems ls ON ls.stem_id = scl.stem_id
+                     JOIN core_roots cr ON cr.root_id = ls.root_id
+                     WHERE scl.concept_id = tc.concept_id
+                       AND (LOWER(COALESCE(ls.ext_strongs, '')) = LOWER(?)
+                            OR LOWER(ls.canonical_stem) = LOWER(?)
+                            OR LOWER(COALESCE(ls.translit, '')) = LOWER(?)
+                            OR LOWER(COALESCE(cr.translit, '')) = LOWER(?))
+                 ) OR UPPER(tc.concept_slug) = UPPER(?) THEN 0 ELSE 1 END,
+            CASE WHEN tc.theme_colour IS NOT NULL THEN 0 ELSE 1 END,
+            lang_span DESC,
+            hit_count DESC,
+            tc.concept_id ASC
+        """
+        params.extend([q, q, q, q, q])
+    else:
+        order_sql = """
+            CASE WHEN tc.theme_colour IS NOT NULL THEN 0
+                 WHEN COALESCE(has_content, 1) = 1 THEN 1
+                 ELSE 2 END,
+            lang_span DESC,
+            hit_count DESC,
+            tc.concept_id ASC
+        """
 
     params.append(int(limit))
     rows = conn.execute(
@@ -1296,17 +1329,16 @@ def search_concordance_concepts(
             (SELECT COUNT(DISTINCT ls.lang) FROM stem_concept_links scl
              JOIN lexical_stems ls ON ls.stem_id = scl.stem_id
              WHERE scl.concept_id = tc.concept_id) AS lang_span,
+            COALESCE((SELECT MAX(ls.is_content) FROM stem_concept_links scl
+             JOIN lexical_stems ls ON ls.stem_id = scl.stem_id
+             WHERE scl.concept_id = tc.concept_id), 1) AS has_content,
             COALESCE(cp.hit_count, 0) AS hit_count,
             COALESCE(cp.verse_count, 0) AS verse_count
         FROM trilingual_concepts tc
         LEFT JOIN concordance_postings cp
                ON cp.target_kind = 'concept' AND cp.target_id = tc.concept_id
         WHERE {' AND '.join(where)}
-        ORDER BY
-            CASE WHEN tc.theme_colour IS NOT NULL THEN 0 ELSE 1 END,
-            lang_span DESC,
-            hit_count DESC,
-            tc.concept_id ASC
+        ORDER BY {order_sql}
         LIMIT ?
         """,
         params,
@@ -1341,14 +1373,16 @@ def get_concept_visual_graph(conn: sqlite3.Connection, concept_id: int) -> Dict[
     if not tc:
         raise KeyError(f"Concept {concept_id} not found.")
 
+    from .translit import transliterate as _tr
+
     stems = [
         dict(r)
         for r in conn.execute(
             """
             SELECT
                 ls.stem_id, ls.lang, ls.canonical_stem, ls.pos_tag, ls.ext_strongs,
-                ls.structural_formula, ls.base_gloss,
-                cr.root_id, cr.root_key, cr.homograph_no, cr.core_idea, cr.translit,
+                ls.structural_formula, ls.base_gloss, COALESCE(ls.translit, '') AS stem_translit,
+                cr.root_id, cr.root_key, cr.homograph_no, cr.core_idea, COALESCE(cr.translit, '') AS translit,
                 cr2.root_key AS secondary_root_key,
                 ab.bundle_code AS prefix_bundle_code,
                 mp.morph_code AS pattern_code,
@@ -1370,14 +1404,20 @@ def get_concept_visual_graph(conn: sqlite3.Connection, concept_id: int) -> Dict[
         ).fetchall()
     ]
 
-    # Deduplicated roots participating in this concept
+    # Deduplicated roots participating in this concept (ensure translit for heb/arc/grc even on pre-backfill DBs)
     roots_seen: Dict[int, Dict[str, Any]] = {}
     for st in stems:
+        slang = str(st["lang"])
+        if slang in ("heb", "arc", "grc"):
+            if not st.get("stem_translit"):
+                st["stem_translit"] = _tr(str(st["canonical_stem"]), slang)
+            if not st.get("translit"):
+                st["translit"] = _tr(str(st["root_key"]), slang)
         rid = int(st["root_id"])
         if rid not in roots_seen:
             roots_seen[rid] = {
                 "root_id": rid,
-                "lang": st["lang"],
+                "lang": slang,
                 "root_key": st["root_key"],
                 "homograph_no": st["homograph_no"],
                 "core_idea": st["core_idea"],
@@ -1414,6 +1454,7 @@ def get_concept_visual_graph(conn: sqlite3.Connection, concept_id: int) -> Dict[
             bc.book_slug,
             va.chapter,
             va.verse,
+            va.subverse,
             ta.anchor_verse_id,
             ta.sense_id,
             ss.sense_offset,
@@ -1460,17 +1501,27 @@ def get_concept_visual_graph(conn: sqlite3.Connection, concept_id: int) -> Dict[
             (od["align_id"],),
         ).fetchall()
         streams_fmt: Dict[str, str] = {}
+        streams_fmt_tr: Dict[str, str] = {}
         human_locked = False
         for sl in slot_rows:
             pfx = f"({sl['bundle_code']}+)" if sl["bundle_code"] and sl["bundle_code"] != "NONE" else ""
             hno = f"[{sl['homograph_no']}]" if int(sl["homograph_no"]) > 1 else ""
             formula = sl["structural_formula"] or sl["root_key"]
-            streams_fmt[str(sl["lang_stream"])] = f"{sl['surface_text']}  [{pfx}{formula}{hno} · {sl['infl_code']}]"
+            ls_name = str(sl["lang_stream"])
+            streams_fmt[ls_name] = f"{sl['surface_text']}  [{pfx}{formula}{hno} · {sl['infl_code']}]"
+            if ls_name in ("heb_ot", "grc_ot", "grc_nt"):
+                surf_tr = _tr(str(sl["surface_text"]), ls_name)
+                tr_part = f" ({surf_tr})" if surf_tr and surf_tr != sl["surface_text"] else ""
+                streams_fmt_tr[ls_name] = f"{sl['surface_text']}{tr_part}  [{pfx}{formula}{hno} · {sl['infl_code']}]"
+            else:
+                streams_fmt_tr[ls_name] = streams_fmt[ls_name]
             if int(sl["human_locked"]):
                 human_locked = True
         od["heb_formula"] = streams_fmt.get("heb_ot", "—")
         od["grc_formula"] = streams_fmt.get("grc_ot") or streams_fmt.get("grc_nt", "—")
         od["lat_formula"] = streams_fmt.get("lat_bible", "—")
+        od["heb_formula_translit"] = streams_fmt_tr.get("heb_ot", "—")
+        od["grc_formula_translit"] = streams_fmt_tr.get("grc_ot") or streams_fmt_tr.get("grc_nt", "—")
         od["human_locked"] = human_locked
         od["occ_key"] = f"occ:{od['align_id']}"
         od["lang_stream"] = next(iter(streams_fmt), "")
@@ -1480,10 +1531,10 @@ def get_concept_visual_graph(conn: sqlite3.Connection, concept_id: int) -> Dict[
     if not occurrences:
         for trow in conn.execute(
             """
-            SELECT st.slot_id, wa.lang_stream, va.saints_ref, va.book_order, bc.book_slug, va.chapter, va.verse,
+            SELECT st.slot_id, wa.lang_stream, va.saints_ref, va.book_order, bc.book_slug, va.chapter, va.verse, va.subverse,
                    wa.anchor_verse_id, st.sense_id, ss.sense_offset, ss.base_word, ss.sense_role,
                    em.morph_code AS eng_morph_code, sf.surface_text, ab.bundle_code,
-                   ls.structural_formula, cr.root_key, cr.homograph_no, st.human_locked,
+                   ls.structural_formula, cr.root_key, cr.homograph_no, im.morph_code AS infl_code, st.human_locked,
                    va.heb_ref, va.grc_ref, va.lat_ref
             FROM stem_concept_links scl
             JOIN stream_tokens st ON st.stem_id = scl.stem_id
@@ -1495,6 +1546,7 @@ def get_concept_visual_graph(conn: sqlite3.Connection, concept_id: int) -> Dict[
             JOIN lexical_stems ls ON ls.stem_id = st.stem_id
             JOIN core_roots cr ON cr.root_id = ls.root_id
             LEFT JOIN affix_bundles ab ON ab.bundle_id = st.affix_bundle_id
+            LEFT JOIN morpheme_catalog im ON im.morph_id = st.infl_morph_id
             LEFT JOIN morpheme_catalog em ON em.morph_id = st.eng_infl_morph_id
             WHERE scl.concept_id = ?
             ORDER BY wa.anchor_verse_id, wa.lang_stream, wa.slot_seq
@@ -1505,8 +1557,15 @@ def get_concept_visual_graph(conn: sqlite3.Connection, concept_id: int) -> Dict[
             td = dict(trow)
             pfx = f"({td['bundle_code']}+)" if td["bundle_code"] and td["bundle_code"] != "NONE" else ""
             hno = f"[{td['homograph_no']}]" if int(td["homograph_no"]) > 1 else ""
-            cell = f"{td['surface_text']}  [{pfx}{td['structural_formula'] or td['root_key']}{hno}]"
+            infl = f" · {td['infl_code']}" if td.get("infl_code") else ""
             stream = str(td["lang_stream"])
+            cell = f"{td['surface_text']}  [{pfx}{td['structural_formula'] or td['root_key']}{hno}{infl}]"
+            if stream in ("heb_ot", "grc_ot", "grc_nt"):
+                surf_tr = _tr(str(td["surface_text"]), stream)
+                tr_part = f" ({surf_tr})" if surf_tr and surf_tr != td["surface_text"] else ""
+                cell_tr = f"{td['surface_text']}{tr_part}  [{pfx}{td['structural_formula'] or td['root_key']}{hno}{infl}]"
+            else:
+                cell_tr = cell
             source_ref = {"heb_ot": td["heb_ref"], "lat_bible": td["lat_ref"]}.get(stream) or td["grc_ref"]
             occurrences.append({
                 "align_id": None,
@@ -1519,6 +1578,7 @@ def get_concept_visual_graph(conn: sqlite3.Connection, concept_id: int) -> Dict[
                 "book_slug": td["book_slug"],
                 "chapter": td["chapter"],
                 "verse": td["verse"],
+                "subverse": td["subverse"],
                 "anchor_verse_id": td["anchor_verse_id"],
                 "sense_id": td["sense_id"],
                 "sense_offset": td["sense_offset"],
@@ -1530,6 +1590,8 @@ def get_concept_visual_graph(conn: sqlite3.Connection, concept_id: int) -> Dict[
                 "heb_formula": cell if stream == "heb_ot" else "—",
                 "grc_formula": cell if stream in ("grc_ot", "grc_nt") else "—",
                 "lat_formula": cell if stream == "lat_bible" else "—",
+                "heb_formula_translit": cell_tr if stream == "heb_ot" else "—",
+                "grc_formula_translit": cell_tr if stream in ("grc_ot", "grc_nt") else "—",
                 "human_locked": bool(td["human_locked"]),
             })
 
@@ -1570,7 +1632,17 @@ def list_roots_and_morphemes(
                 SELECT morph_id, lang, morph_slot, morph_code, COALESCE(affix_form, '—') AS affix_form, grammatical_fn
                 FROM morpheme_catalog
                 WHERE {' AND '.join(where)}
-                ORDER BY lang, morph_slot, morph_code
+                ORDER BY
+                    CASE morph_slot
+                        WHEN 'proclitic' THEN 1
+                        WHEN 'preverb' THEN 2
+                        WHEN 'stem_pattern' THEN 3
+                        WHEN 'deriv_suffix' THEN 4
+                        WHEN 'enclitic_suffix' THEN 5
+                        ELSE 6
+                    END,
+                    lang,
+                    morph_code
                 LIMIT ?
                 """,
                 params,
@@ -1589,7 +1661,9 @@ def list_roots_and_morphemes(
         )
         params.extend([like, like, like, bare_h, f"%{bare_h}%"])
     params.append(int(limit))
-    return [
+    from .translit import transliterate as _tr
+
+    root_rows = [
         dict(r)
         for r in conn.execute(
             f"""
@@ -1606,6 +1680,10 @@ def list_roots_and_morphemes(
             params,
         ).fetchall()
     ]
+    for r in root_rows:
+        if not r["translit"] and r["lang"] in ("heb", "arc", "grc"):
+            r["translit"] = _tr(str(r["root_key"]), str(r["lang"]))
+    return root_rows
 
 
 def get_verse_concordance_breakdown(
@@ -1627,14 +1705,25 @@ def get_verse_concordance_breakdown(
     from .lexica import versification
 
     targets = versification.to_saints(language, book_slug, int(chapter), int(verse))
-    if not targets:
-        return {
-            "anchor_verse_id": None,
-            "saints_ref": f"{format_saints_ref(book, chapter, verse)} ({language} numbering: no Saints.Bible counterpart)",
-            "tokens": [],
-        }
-    s_ch, s_vs = targets[0]
-    avid = make_anchor_verse_id(book.order, s_ch, s_vs, 0)
+    if targets:
+        s_ch, s_vs = targets[0]
+        sub = 0
+    else:
+        extra = versification.to_extra_site_anchor(language, book_slug, int(chapter), int(verse))
+        if extra is None:
+            reason = (
+                "duplicate or placeholder — not indexed"
+                if versification.is_duplicate_or_placeholder(language, book_slug, int(chapter), int(verse))
+                else "no Saints.Bible counterpart"
+            )
+            return {
+                "anchor_verse_id": None,
+                "saints_ref": f"{format_saints_ref(book, chapter, verse)} ({language} numbering: {reason})",
+                "tokens": [],
+            }
+        s_ch, s_vs = extra
+        sub = versification.EXTRA_SITE_SUBVERSE
+    avid = make_anchor_verse_id(book.order, s_ch, s_vs, sub)
     tokens = [
         dict(r)
         for r in conn.execute(
@@ -1643,10 +1732,11 @@ def get_verse_concordance_breakdown(
                 wa.lang_stream, wa.slot_seq, sf.surface_text,
                 ab.bundle_code, cr.lang AS root_lang, cr.root_key, cr.homograph_no,
                 ls.canonical_stem, ls.structural_formula, ls.ext_strongs,
+                im.morph_code AS infl_code, im.grammatical_fn AS infl_desc,
                 ss.sense_id, ss.sense_offset, ss.base_word, ss.sense_role,
                 em.morph_code AS eng_morph_code,
                 tc.concept_id, tc.concept_slug, tc.theme_colour,
-                st.human_locked
+                st.is_content, st.human_locked
             FROM word_anchors wa
             JOIN stream_tokens st ON st.slot_id = wa.slot_id
             JOIN surface_forms sf ON sf.form_id = st.form_id
@@ -1655,6 +1745,7 @@ def get_verse_concordance_breakdown(
             JOIN saints_senses ss ON ss.sense_id = st.sense_id
             JOIN trilingual_concepts tc ON tc.concept_id = ss.concept_id
             LEFT JOIN affix_bundles ab ON ab.bundle_id = st.affix_bundle_id
+            LEFT JOIN morpheme_catalog im ON im.morph_id = st.infl_morph_id
             LEFT JOIN morpheme_catalog em ON em.morph_id = st.eng_infl_morph_id
             WHERE wa.anchor_verse_id = ?
             ORDER BY wa.lang_stream, wa.slot_seq
@@ -1667,10 +1758,24 @@ def get_verse_concordance_breakdown(
         stream_of_lang = "grc_nt" if book.testament == "NT" else "grc_ot"
     # The Workbench language's own words first
     tokens.sort(key=lambda t: (0 if t["lang_stream"] == stream_of_lang else 1, str(t["lang_stream"]), int(t["slot_seq"])))
+    from .translit import transliterate as _tr
+
     for t in tokens:
         t["rendered_word"] = render_english_sense(str(t["base_word"]), t.get("eng_morph_code"))
-    ref = format_saints_ref(book, s_ch, s_vs)
-    if (s_ch, s_vs) != (int(chapter), int(verse)):
+        ls_name = str(t["lang_stream"])
+        rlang = str(t["root_lang"])
+        if ls_name in ("heb_ot", "grc_ot", "grc_nt"):
+            t["surface_translit"] = _tr(str(t["surface_text"]), ls_name)
+            t["stem_translit"] = _tr(str(t["canonical_stem"]), rlang)
+            t["root_translit"] = _tr(str(t["root_key"]), rlang)
+        else:
+            t["surface_translit"] = ""
+            t["stem_translit"] = ""
+            t["root_translit"] = ""
+    ref = format_saints_ref(book, s_ch, s_vs) + ("*" if sub == versification.EXTRA_SITE_SUBVERSE else "")
+    if sub == versification.EXTRA_SITE_SUBVERSE:
+        ref += f" ({language.title()} {chapter}:{verse}, extra-site)"
+    elif (s_ch, s_vs) != (int(chapter), int(verse)):
         ref += f" (= {language.title()} {chapter}:{verse})"
     return {"anchor_verse_id": avid, "saints_ref": ref, "tokens": tokens}
 

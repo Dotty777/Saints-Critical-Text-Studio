@@ -1,8 +1,8 @@
 # Deuteronomy 02 — Saints Latin Critical Text
 
-**Division:** `01_Law` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:16:25Z`
+**Division:** `01_Law` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:23:56Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -76,11 +72,75 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
+### Deuteronomy 2:1
+- **Apparatus:** `circuivimus` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **circumivimus** Stuttgart-BSV
+
+### Deuteronomy 2:3
+- **Apparatus:** `circuire` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **circumire** Stuttgart-BSV
+
+### Deuteronomy 2:8
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Elath, / Helath` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Deuteronomy 2:9
+- **Apparatus:** `adversus` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **adversum** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `prælium: / proelium`, `quidquam / quicquam` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Deuteronomy 2:12
+- **Apparatus:** `Horrhæi:` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Horim** Stuttgart-BSV
+- **Apparatus:** `illi` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **ei** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Deuteronomy 2:14
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Deuteronomy 2:19
+- *Disregarded Surface Variant:* kept `(adopted text)` over `prælium: / proelium` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Deuteronomy 2:20
+- **Apparatus:** `Ammonitæ` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Ammanitae** Stuttgart-BSV
+
 ### Deuteronomy 2:21
-- **Apparatus:** `et multus,` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **om.** VulgSistina (1590)
+- **Apparatus:** `et multus,` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) **]** **om.** VulgSistina (1590)
+
+### Deuteronomy 2:22
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Horrhæos, / Horreos` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Deuteronomy 2:23
+- **Apparatus:** `Gazan,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Gazam** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hevæos / Eveos`, `Haserim / Aserim` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Deuteronomy 2:24
+- **Apparatus:** `adversus` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **adversum** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Sehon / Seon`, `Hesebon Amorrhæum, / Esebon Amorreum`, `prælium. / proelium` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Deuteronomy 2:25
+- **Apparatus:** `contremiscant,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **contremescant** Stuttgart-BSV
 
 ### Deuteronomy 2:26
-- *Disregarded Surface Variant:* kept `(adopted text)` over `nuntios / nuncios`, `nuntios / nuncios`, `nuntios / nuncios` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Sehon / Seon`, `Hesebon / Esebon`, `nuntios / nuncios`, `nuntios / nuncios`, `nuntios / nuncios` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Deuteronomy 2:27
+- **Apparatus:** `dexteram,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **dextram** Stuttgart-BSV
+
+### Deuteronomy 2:29
+- **Apparatus:** `ad` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **in** Stuttgart-BSV
+
+### Deuteronomy 2:30
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Sehon / Seon`, `Hesebon / Esebon` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Deuteronomy 2:31
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **tradere** Stuttgart-BSV
+- **Apparatus:** `tradere Sehon,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Seon** Stuttgart-BSV
+
+### Deuteronomy 2:32
+- **Apparatus:** `Jasa.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Iesa** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Sehon / Seon`, `prælium / proelium` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Deuteronomy 2:33
+- **Apparatus:** `suis` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Deuteronomy 2:34
+- *Disregarded Surface Variant:* kept `(adopted text)` over `quidquam, / quicquam` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -93,7 +153,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Profectique inde venimus in solitudinem, quæ ducit ad Mare rubrum, sicut mihi dixerat Dominus: et circuivimus montem Seir longo tempore.
   - `VulgConte (2009)`: Profectique inde venimus in solitudinem, quæ ducit ad Mare Rubrum, sicut mihi dixerat Dominus: et circuivimus montem Seir longo tempore.
   - `VulgSistina (1590)`: Profectique inde venimus in solitudinem, quae ducit ad Mare rubrum, sicut mihi dixerat Dominus: et circuivimus montem Seir longo tempore.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: profectique inde venimus in solitudinem quae ducit ad mare Rubrum sicut mihi dixerat Dominus et circumivimus montem Seir longo tempore
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dixitque Dominus ad me:
@@ -102,7 +163,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dixitque Dominus ad me:
   - `VulgConte (2009)`: Dixitque Dominus ad me:
   - `VulgSistina (1590)`: Dixitque Dominus ad me:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dixitque Dominus ad me
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Sufficit vobis circuire montem istum: ite contra aquilonem:
@@ -111,7 +173,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Sufficit vobis circuire montem istum: ite contra Aquilonem:
   - `VulgConte (2009)`: Sufficit vobis circuire montem istum: ite contra Aquilonem:
   - `VulgSistina (1590)`: Sufficit vobis circuire montem istum: ite contra Aquilonem:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: sufficit vobis circumire montem istum ite contra aquilonem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et populo præcipe, dicens: Transibitis per terminos fratrum vestrorum filiorum Esau, qui habitant in Seir, et timebunt vos.
@@ -120,7 +183,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et populo præcipe, dicens: Transibitis per terminos fratrum vestrorum filiorum Esau, qui habitant in Seir, et timebunt vos.
   - `VulgConte (2009)`: et populo præcipe, dicens: Transibitis per terminos fratrum vestrorum filiorum Esau, qui habitant in Seir, et timebunt vos.
   - `VulgSistina (1590)`: et populo praecipe, dicens: Transibitis per terminos fratrum vestrorum filiorum Esau, qui habitant in Seir, et timebunt vos.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et populo praecipe dicens transibitis per terminos fratrum vestrorum filiorum Esau qui habitant in Seir et timebunt vos
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Videte ergo diligenter ne moveamini contra eos. Neque enim dabo vobis de terra eorum quantum potest unius pedis calcare vestigium, quia in possessionem Esau dedi montem Seir.
@@ -129,7 +193,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Videte ergo diligenter ne moveamini contra eos. neque enim dabo vobis de terra eorum quantum potest unius pedis calcare vestigium, quia in possessionem Esau dedi montem Seir.
   - `VulgConte (2009)`: Videte ergo diligenter ne moveamini contra eos. Neque enim dabo vobis de terra eorum quantum potest unius pedis calcare vestigium, quia in possessionem Esau dedi montem Seir.
   - `VulgSistina (1590)`: Videte ergo diligenter ne moveamini contra eos. neque enim dabo vobis de terra eorum quantum potest unius pedis calcare vestigium, quia in possessionem Esau dedi montem Seir.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: videte ergo diligenter ne moveamini contra eos neque enim dabo vobis de terra eorum quantum potest unius pedis calcare vestigium quia in possessionem Esau dedi montem Seir
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cibos emetis ab eis pecunia, et comedetis: aquam emptam haurietis, et bibetis.
@@ -138,7 +203,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cibos emetis ab eis pecunia, et comedetis: aquam emptam haurietis, et bibetis.
   - `VulgConte (2009)`: Cibos emetis ab eis pecunia, et comedetis: aquam emptam haurietis, et bibetis.
   - `VulgSistina (1590)`: Cibos emetis ab eis pecunia, et comedetis: aquam emptam haurietis, et bibetis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cibos emetis ab eis pecunia et comedetis aquam emptam haurietis et bibetis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dominus Deus tuus benedixit tibi in omni opere manuum tuarum: novit iter tuum, quomodo transieris solitudinem hanc magnam, per quadraginta annos habitans tecum Dominus Deus tuus, et nihil tibi defuit.
@@ -147,7 +213,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dominus Deus tuus benedixit tibi in omni opere manuum tuarum: novit iter tuum, quomodo transieris solitudinem hanc magnam, per quadraginta annos habitans tecum Dominus Deus tuus, et nihil tibi defuit.
   - `VulgConte (2009)`: Dominus Deus tuus benedixit tibi in omni opere manuum tuarum: novit iter tuum, quomodo transieris solitudinem hanc magnam, per quadraginta annos habitans tecum Dominus Deus tuus, et nihil tibi defuit.
   - `VulgSistina (1590)`: Dominus Deus tuus benedixit tibi in omni opere manuum tuarum: novit iter tuum, quomodo transieris solitudinem hanc magnam, per quadraginta annos habitans tecum Dominus Deus tuus, et nihil tibi defuit.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Dominus Deus tuus benedixit tibi in omni opere manuum tuarum novit iter tuum quomodo transieris solitudinem hanc magnam per quadraginta annos habitans tecum Dominus Deus tuus et nihil tibi defuit
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cumque transissemus fratres nostros filios Esau, qui habitabant in Seir, per viam campestrem de Elath, et de Asiongaber, venimus ad iter quod ducit in desertum Moab.
@@ -156,7 +223,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cumque transissemus fratres nostros filios Esau, qui habitabant in Seir, per viam campestrem de Elath, et de Asiongaber, venimus ad iter, quod ducit in desertum Moab.
   - `VulgConte (2009)`: Cumque transissemus fratres nostros filios Esau, qui habitabant in Seir, per viam campestrem de Elath, et de Asiongaber, venimus ad iter, quod ducit in desertum Moab.
   - `VulgSistina (1590)`: Cumque transissemus fratres nostros filios Esau, qui habitabant in Seir, per viam campestrem de Elath, et de Asiongaber, venimus ad iter, quod ducit in desertum Moab.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cumque transissemus fratres nostros filios Esau qui habitabant in Seir per viam campestrem de Helath et de Asiongaber venimus ad iter quod ducit in desertum Moab
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dixitque Dominus ad me: Non pugnes contra Moabitas, nec ineas adversus eos prælium: non enim dabo tibi quidquam de terra eorum, quia filiis Loth tradidi Ar in possessionem.
@@ -165,7 +233,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dixitque Dominus ad me: Non pugnes contra Moabitas, nec ineas adversus eos prælium: non enim dabo tibi quidquam de terra eorum, quia filiis Loth tradidi Ar in possessionem.
   - `VulgConte (2009)`: Dixitque Dominus ad me: Non pugnes contra Moabitas, nec ineas adversus eos prælium: non enim dabo tibi quidquam de terra eorum, quia filiis Loth tradidi Ar in possessionem.
   - `VulgSistina (1590)`: Dixitque Dominus ad me: Non pugnes contra Moabitas, nec ineas adversus eos praelium: non enim dabo tibi quidquam de terra eorum, quia filiis Loth tradidi Ar in possessionem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dixitque Dominus ad me non pugnes contra Moabitas nec ineas adversum eos proelium non enim dabo tibi quicquam de terra eorum quia filiis Loth tradidi Ar in possessionem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Emim primi fuerunt habitatores ejus, populus magnus, et validus, et tam excelsus ut de Enacim stirpe,
@@ -174,7 +243,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Emim primi fuerunt habitatores eius, populus magnus, et validus, et tam excelsus ut de Enacim stirpe,
   - `VulgConte (2009)`: Emim primi fuerunt habitatores eius, populus magnus, et validus, et tam excelsus ut de Enacim stirpe,
   - `VulgSistina (1590)`: Emim primi fuerunt habitatores eius, populus magnus, et validus, et tam excelsus ut de Enacim stirpe,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Emim primi fuerunt habitatores eius populus magnus et validus et tam excelsus ut de Enacim stirpe
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** quasi gigantes crederentur, et essent similes filiorum Enacim. Denique Moabitæ appellant eos Emim.
@@ -183,7 +253,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: quasi gigantes crederentur, et essent similes filiorum Enacim. Denique Moabitæ appellant eos Emim.
   - `VulgConte (2009)`: quasi gigantes crederentur, et essent similes filiorum Enacim. Denique Moabitæ appellant eos Emim.
   - `VulgSistina (1590)`: quasi gigantes crederentur, et essent similes filiorum Enacim. Denique Moabitae appellant eos Emim.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quasi gigantes crederentur et essent similes filiorum Enacim denique Moabitae appellant eos Emim
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** In Seir autem prius habitaverunt Horrhæi: quibus expulsis atque deletis, habitaverunt filii Esau, sicut fecit Israël in terra possessionis suæ, quam dedit illi Dominus.
@@ -192,7 +263,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: In Seir autem prius habitaverunt Horrhæi: quibus expulsis atque deletis, habitaverunt filii Esau, sicut fecit Israel in terra possessionis suæ, quam dedit illi Dominus.
   - `VulgConte (2009)`: In Seir autem prius habitaverunt Horrhæi: quibus expulsis atque deletis, habitaverunt filii Esau, sicut fecit Israel in terra possessionis suæ, quam dedit illi Dominus.
   - `VulgSistina (1590)`: In Seir autem prius habitaverunt Horrhaei: quibus expulsis atque deletis, habitaverunt filii Esau, sicut fecit Israel in terra possessionis suae, quam dedit illi Dominus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: in Seir autem prius habitaverunt Horim quibus expulsis atque deletis habitaverunt filii Esau sicut fecit Israhel in terra possessionis suae quam dedit ei Dominus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Surgentes ergo ut transiremus torrentem Zared, venimus ad eum.
@@ -201,7 +273,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Surgentes ergo ut transiremus Torrentem Zared, venimus ad eum.
   - `VulgConte (2009)`: Surgentes ergo ut transiremus Torrentem Zared, venimus ad eum.
   - `VulgSistina (1590)`: Surgentes ergo ut transiremus Torrentem Zared, venimus ad eum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: surgentes ergo ut transiremus torrentem Zared venimus ad eum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tempus autem, quo ambulavimus de Cadesbarne usque ad transitum torrentis Zared, triginta et octo annorum fuit: donec consumeretur omnis generatio hominum bellatorum de castris, sicut juraverat Dominus:
@@ -210,7 +283,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tempus autem, quo ambulavimus de Cadesbarne usque ad transitum torrentis Zared, triginta et octo annorum fuit: donec consumeretur omnis generatio hominum bellatorum de castris, sicut iuraverat Dominus:
   - `VulgConte (2009)`: Tempus autem, quo ambulavimus de Cadesbarne usque ad transitum torrentis Zared, triginta et octo annorum fuit: donec consumeretur omnis generatio hominum bellatorum de castris, sicut iuraverat Dominus:
   - `VulgSistina (1590)`: Tempus autem, quo ambulavimus de Cadesbarne usque ad transitum torrentis Zared, triginta et octo annorum fuit: donec consumeretur omnis generatio hominum bellatorum de castris, sicut iuraverat Dominus:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tempus autem quo ambulavimus de Cadesbarne usque ad transitum torrentis Zared triginta octo annorum fuit donec consumeretur omnis generatio hominum bellatorum de castris sicut iuraverat Dominus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** cujus manus fuit adversum eos, ut interirent de castrorum medio.
@@ -219,7 +293,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: cuius manus fuit adversum eos, ut interirent de castrorum medio.
   - `VulgConte (2009)`: cuius manus fuit adversum eos, ut interirent de castrorum medio.
   - `VulgSistina (1590)`: cuius manus fuit adversum eos, ut interirent de castrorum medio.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cuius manus fuit adversum eos ut interirent de castrorum medio
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Postquam autem universi ceciderunt pugnatores,
@@ -228,7 +303,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Postquam autem universi ceciderunt pugnatores,
   - `VulgConte (2009)`: Postquam autem universi ceciderunt pugnatores,
   - `VulgSistina (1590)`: Postquam autem universi ceciderunt pugnatores,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: postquam autem universi ceciderunt pugnatores
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** locutus est Dominus ad me, dicens:
@@ -237,7 +313,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: locutus est Dominus ad me, dicens:
   - `VulgConte (2009)`: locutus est Dominus ad me, dicens:
   - `VulgSistina (1590)`: locutus est Dominus ad me, dicens:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: locutus est Dominus ad me dicens
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tu transibis hodie terminos Moab, urbem nomine Ar:
@@ -246,7 +323,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tu transibis hodie terminos Moab, urbem nomine Ar:
   - `VulgConte (2009)`: Tu transibis hodie terminos Moab, urbem nomine Ar:
   - `VulgSistina (1590)`: Tu transibis hodie terminos Moab, urbem nomine Ar:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tu transibis hodie terminos Moab urbem nomine Ar
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et accedens in vicina filiorum Ammon, cave ne pugnes contra eos, nec movearis ad prælium: non enim dabo tibi de terra filiorum Ammon, quia filiis Loth dedi eam in possessionem.
@@ -255,7 +333,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et accedens in vicina filiorum Ammon, cave ne pugnes contra eos, nec movearis ad prælium: non enim dabo tibi de terra filiorum Ammon, quia filiis Loth dedi eam in possessionem.
   - `VulgConte (2009)`: et accedens in vicina filiorum Ammon, cave ne pugnes contra eos, nec movearis ad prælium: non enim dabo tibi de terra filiorum Ammon, quia filiis Loth dedi eam in possessionem.
   - `VulgSistina (1590)`: et accedens in vicina filiorum Ammon, cave ne pugnes contra eos, nec movearis ad praelium: non enim dabo tibi de terra filiorum Ammon, quia filiis Loth dedi eam in possessionem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et accedens in vicina filiorum Ammon cave ne pugnes contra eos nec movearis ad proelium non enim dabo tibi de terra filiorum Ammon quia filiis Loth dedi eam in possessionem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Terra gigantum reputata est: et in ipsa olim habitaverunt gigantes, quos Ammonitæ vocant Zomzommim,
@@ -264,7 +343,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Terra gigantum reputata est: et in ipsa olim habitaverunt gigantes, quos Ammonitæ vocant Zomzommim,
   - `VulgConte (2009)`: Terra gigantum reputata est: et in ipsa olim habitaverunt gigantes, quos Ammonitæ vocant Zomzommim,
   - `VulgSistina (1590)`: Terra gigantum reputata est: et in ipsa olim habitaverunt gigantes, quos Ammonitae vocant Zomzommim,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: terra gigantum reputata est et in ipsa olim habitaverunt gigantes quos Ammanitae vocant Zomzommim
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** populus magnus, et multus, et proceræ longitudinis, sicut Enacim, quos delevit Dominus a facie eorum: et fecit illos habitare pro eis,
@@ -273,7 +353,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: populus magnus, et multus, et proceræ longitudinis, sicut Enacim, quos delevit Dominus a facie eorum: et fecit illos habitare pro eis,
   - `VulgConte (2009)`: populus magnus, et multus, et proceræ longitudinis, sicut Enacim, quos delevit Dominus a facie eorum: et fecit illos habitare pro eis,
   - `VulgSistina (1590)`: populus magnus, et procerae longitudinis, sicut Enacim, quos delevit Dominus a facie eorum: et fecit illos habitare pro eis,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: populus magnus et multus et procerae longitudinis sicut Enacim quos delevit Dominus a facie eorum et fecit illos habitare pro eis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** sicut fecerat filiis Esau, qui habitant in Seir, delens Horrhæos, et terram eorum illis tradens, quam possident usque in præsens.
@@ -282,7 +363,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: sicut fecerat filiis Esau, qui habitant in Seir, delens Horrhæos, et terram eorum illis tradens, quam possident usque in præsens.
   - `VulgConte (2009)`: sicut fecerat filiis Esau, qui habitant in Seir, delens Horrhæos, et terram eorum illis tradens, quam possident usque in præsens.
   - `VulgSistina (1590)`: sicut fecerat filiis Esau, qui habitant in Seir, delens Horrhaeos, et terram eorum illis tradens, quam possident usque in praesens.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: sicut fecerat filiis Esau qui habitant in Seir delens Horreos et terram eorum illis tradens quam possident usque in praesens
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Hevæos quoque, qui habitabant in Haserim usque Gazan, Cappadoces expulerunt: qui egressi de Cappadocia deleverunt eos, et habitaverunt pro illis.
@@ -291,7 +373,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Hevæos quoque, qui habitabant in Haserim usque Gazan, Cappadoces expulerunt: qui egressi de Cappadocia deleverunt eos, et habitaverunt pro illis.
   - `VulgConte (2009)`: Hevæos quoque, qui habitabant in Haserim usque Gazan, Cappadoces expulerunt: qui egressi de Cappadocia deleverunt eos, et habitaverunt pro illis.
   - `VulgSistina (1590)`: Hevaeos quoque, qui habitabant in Haserim usque Gazan, Cappadoces expulerunt: qui egressi de Cappadocia deleverunt eos, et habitaverunt pro illis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Eveos quoque qui habitabant in Aserim usque Gazam Cappadoces expulerunt qui egressi de Cappadocia deleverunt eos et habitaverunt pro illis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 24 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Surgite, et transite torrentem Arnon: ecce tradidi in manu tua Sehon regem Hesebon Amorrhæum, et terram ejus incipe possidere, et committe adversus eum prælium.
@@ -300,7 +383,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Surgite, et transite torrentem Arnon: ecce tradidi in manu tua Sehon regem Hesebon Amorrhæum, et terram eius incipe possidere, et committe adversus eum prælium.
   - `VulgConte (2009)`: Surgite, et transite torrentem Arnon: ecce tradidi in manu tua Sehon regem Hesebon Amorrhæum, et terram eius incipe possidere, et committe adversus eum prælium.
   - `VulgSistina (1590)`: Surgite, et transite torrentem Arnon: ecce tradidi in manu tua Sehon regem Hesebon Amorrhaeum, et terram eius incipe possidere, et committe adversus eum praelium.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: surgite et transite torrentem Arnon ecce tradidi in manu tua Seon regem Esebon Amorreum et terram eius incipe possidere et committe adversum eum proelium
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 25 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Hodie incipiam mittere terrorem atque formidinem tuam in populos, qui habitant sub omni cælo: ut audito nomine tuo paveant, et in morem parturientium contremiscant, et dolore teneantur.
@@ -309,7 +393,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Hodie incipiam mittere terrorem atque formidinem tuam in populos, qui habitant sub omni cælo: ut audito nomine tuo paveant, et in morem parturientium contremiscant, et dolore teneantur.
   - `VulgConte (2009)`: Hodie incipiam mittere terrorem atque formidinem tuam in populos, qui habitant sub omni cælo: ut audito nomine tuo paveant, et in morem parturientium contremiscant, et dolore teneantur.
   - `VulgSistina (1590)`: Hodie incipiam mittere terrorem atque formidinem tuam in populos, qui habitant sub omni caelo: ut audito nomine tuo paveant, et in morem parturientium contremiscant, et dolore teneantur.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: hodie incipiam mittere terrorem atque formidinem tuam in populos qui habitant sub omni caelo ut audito nomine tuo paveant et in morem parturientium contremescant et dolore teneantur
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 26 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Misi ergo nuntios de solitudine Cademoth ad Sehon regem Hesebon verbis pacificis, dicens:
@@ -318,7 +403,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Misi ergo nuncios de solitudine Cademoth ad Sehon regem Hesebon verbis pacificis, dicens:
   - `VulgConte (2009)`: Misi ergo nuncios de solitudine Cademoth ad Sehon regem Hesebon verbis pacificis, dicens:
   - `VulgSistina (1590)`: Misi ergo nuncios de solitudine Cademoth ad Sehon regem Hesebon verbis pacificis, dicens:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: misi ergo nuntios de solitudine Cademoth ad Seon regem Esebon verbis pacificis dicens
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 27 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Transibimus per terram tuam: publica gradiemur via; non declinabimus neque ad dexteram, neque ad sinistram.
@@ -327,7 +413,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Transibimus per terram tuam, publica gradiemur via: non declinabimus neque ad dexteram, neque ad sinistram.
   - `VulgConte (2009)`: Transibimus per terram tuam, publica gradiemur via: non declinabimus neque ad dexteram, neque ad sinistram.
   - `VulgSistina (1590)`: Transibimus per terram tuam, publica gradiemur via: non declinabimus neque ad dexteram, neque ad sinistram.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: transibimus per terram tuam publica gradiemur via non declinabimus neque ad dextram neque ad sinistram
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 28 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Alimenta pretio vende nobis, ut vescamur: aquam pecunia tribue, et sic bibemus. Tantum est ut nobis concedas transitum,
@@ -336,7 +423,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Alimenta pretio vende nobis, ut vescamur: aquam pecunia tribue, et sic bibemus. Tantum est ut nobis concedas transitum,
   - `VulgConte (2009)`: Alimenta pretio vende nobis, ut vescamur: aquam pecunia tribue, et sic bibemus. Tantum est ut nobis concedas transitum,
   - `VulgSistina (1590)`: Alimenta pretio vende nobis, ut vescamur: aquam pecunia tribue, et sic bibemus. Tantum est ut nobis concedas transitum,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: alimenta pretio vende nobis ut vescamur aquam pecunia tribue et sic bibemus tantum est ut nobis concedas transitum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 29 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** sicut fecerunt filii Esau, qui habitant in Seir, et Moabitæ, qui morantur in Ar: donec veniamus ad Jordanem, et transeamus ad terram, quam Dominus Deus noster daturus est nobis.
@@ -345,7 +433,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: sicut fecerunt filii Esau, qui habitant in Seir, et Moabitæ, qui morantur in Ar: donec veniamus ad Iordanem, et transeamus ad Terram, quam Dominus Deus noster daturus est nobis.
   - `VulgConte (2009)`: sicut fecerunt filii Esau, qui habitant in Seir, et Moabitæ, qui morantur in Ar: donec veniamus ad Iordanem, et transeamus ad Terram, quam Dominus Deus noster daturus est nobis.
   - `VulgSistina (1590)`: sicut fecerunt filii Esau, qui habitant in Seir, et Moabitae, qui morantur in Ar: donec veniamus ad Iordanem, et transeamus ad Terram, quam Dominus Deus noster daturus est nobis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: sicut fecerunt filii Esau qui habitant in Seir et Moabitae qui morantur in Ar donec veniamus ad Iordanem et transeamus in terram quam Dominus Deus noster daturus est nobis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 30 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Noluitque Sehon rex Hesebon dare nobis transitum: quia induraverat Dominus Deus tuus spiritum ejus, et obfirmaverat cor illius, ut traderetur in manus tuas, sicut nunc vides.
@@ -354,7 +443,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Noluitque Sehon rex Hesebon dare nobis transitum: quia induraverat Dominus Deus tuus spiritum eius, et obfirmaverat cor illius, ut traderetur in manus tuas, sicut nunc vides.
   - `VulgConte (2009)`: Noluitque Sehon rex Hesebon dare nobis transitum: quia induraverat Dominus Deus tuus spiritum eius, et obfirmaverat cor illius, ut traderetur in manus tuas, sicut nunc vides.
   - `VulgSistina (1590)`: Noluitque Sehon rex Hesebon dare nobis transitum: quia induraverat Dominus Deus tuus spiritum eius, et obfirmaverat cor illius, ut traderetur in manus tuas, sicut nunc vides.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: noluitque Seon rex Esebon dare nobis transitum quia induraverat Dominus Deus tuus spiritum eius et obfirmaverat cor illius ut traderetur in manus tuas sicut nunc vides
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 31 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dixitque Dominus ad me: Ecce cœpi tibi tradere Sehon, et terram ejus: incipe possidere eam.
@@ -363,7 +453,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dixitque Dominus ad me: Ecce cœpi tibi tradere Sehon, et terram eius, incipe possidere eam.
   - `VulgConte (2009)`: Dixitque Dominus ad me: Ecce cœpi tibi tradere Sehon, et terram eius, incipe possidere eam.
   - `VulgSistina (1590)`: Dixitque Dominus ad me: Ecce coepi tibi tradere Sehon, et terram eius, incipe possidere eam.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dixitque Dominus ad me ecce coepi tradere tibi Seon et terram eius incipe possidere eam
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 32 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Egressusque est Sehon obviam nobis cum omni populo suo ad prælium in Jasa.
@@ -372,7 +463,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Egressusque est Sehon obviam nobis cum omni populo suo ad prælium in Iasa.
   - `VulgConte (2009)`: Egressusque est Sehon obviam nobis cum omni populo suo ad prælium in Iasa.
   - `VulgSistina (1590)`: Egressusque est Sehon obviam nobis cum omni populo suo ad praelium in Iasa.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: egressusque est Seon obviam nobis cum omni populo suo ad proelium in Iesa
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 33 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et tradidit eum Dominus Deus noster nobis: percussimusque eum cum filiis suis et omni populo suo.
@@ -381,7 +473,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et tradidit eum Dominus Deus noster nobis: percussimusque eum cum filiis suis et omni populo suo.
   - `VulgConte (2009)`: Et tradidit eum Dominus Deus noster nobis: percussimusque eum cum filiis suis et omni populo suo.
   - `VulgSistina (1590)`: Et tradidit eum Dominus Deus noster nobis: percussimusque eum cum filiis suis et omni populo suo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et tradidit eum Dominus Deus noster nobis percussimusque eum cum filiis et omni populo suo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 34 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cunctasque urbes in tempore illo cepimus, interfectis habitatoribus earum, viris ac mulieribus et parvulis: non reliquimus in eis quidquam,
@@ -390,7 +483,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cunctasque urbes in tempore illo cepimus, interfectis habitatoribus earum, viris ac mulieribus et parvulis. non reliquimus in eis quidquam.
   - `VulgConte (2009)`: Cunctasque urbes in tempore illo cepimus, interfectis habitatoribus earum, viris ac mulieribus et parvulis. Non reliquimus in eis quidquam.
   - `VulgSistina (1590)`: Cunctasque urbes in tempore illo cepimus, interfectis habitatoribus earum, viris ac mulieribus et parvulis. non reliquimus in eis quidquam.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cunctasque urbes in tempore illo cepimus interfectis habitatoribus earum viris ac mulieribus et parvulis non reliquimus in eis quicquam
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 35 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** absque jumentis, quæ in partem venere prædantium: et spoliis urbium, quas cepimus
@@ -399,7 +493,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Absque iumentis, quæ in partem venere prædantium: et spoliis urbium, quas cepimus
   - `VulgConte (2009)`: Absque iumentis, quæ in partem venere prædantium: et spoliis urbium, quas cepimus
   - `VulgSistina (1590)`: Absque iumentis, quae in partem venere praedantium: et spoliis urbium, quas cepimus
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: absque iumentis quae in partem venere praedantium et spoliis urbium quas cepimus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 36 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** ab Aroër, quæ est super ripam torrentis Arnon, oppido quod in valle situm est, usque Galaad. Non fuit vicus et civitas, quæ nostras effugeret manus: omnes tradidit Dominus Deus noster nobis,
@@ -408,7 +503,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: ab Aroer, quæ est super ripam torrentis Arnon, oppido quod in valle situm est, usque Galaad. Non fuit vicus et civitas, quæ nostras effugeret manus: omnes tradidit Dominus Deus noster nobis.
   - `VulgConte (2009)`: ab Aroer, quæ est super ripam torrentis Arnon, oppido quod in valle situm est, usque Galaad. Non fuit vicus et civitas, quæ nostras effugeret manus: omnes tradidit Dominus Deus noster nobis.
   - `VulgSistina (1590)`: ab Aroer, quae est super ripam torrentis Arnon, oppido quod in valle situm est, usque Galaad. Non fuit vicus et civitas, quae nostras effugeret manus: omnes tradidit Dominus Deus noster nobis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ab Aroer quae est super ripam torrentis Arnon oppido quod in valle situm est usque Galaad non fuit vicus et civitas quae nostras effugeret manus omnes tradidit Dominus Deus noster nobis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 37 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** absque terra filiorum Ammon, ad quam non accessimus: et cunctis quæ adjacent torrenti Jeboc, et urbibus montanis, universisque locis, a quibus nos prohibuit Dominus Deus noster.
@@ -417,4 +513,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Absque terra filiorum Ammon, ad quam non accessimus: et cunctis quæ adiacent torrenti Ieboc, et urbibus montanis, universisque locis, a quibus nos prohibuit Dominus Deus noster.
   - `VulgConte (2009)`: Absque terra filiorum Ammon, ad quam non accessimus: et cunctis quæ adiacent torrenti Ieboc, et urbibus montanis, universisque locis, a quibus nos prohibuit Dominus Deus noster.
   - `VulgSistina (1590)`: Absque terra filiorum Ammon, ad quam non accessimus: et cunctis quae adiacent torrenti Ieboc, et urbibus montanis, universisque locis, a quibus nos prohibuit Dominus Deus noster.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: absque terra filiorum Ammon ad quam non accessimus et cunctis quae adiacent torrenti Ieboc et urbibus montanis universisque locis a quibus nos prohibuit Dominus Deus noster
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

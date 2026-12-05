@@ -7,9 +7,9 @@
   "usfm_code": "AMO",
   "chapter": 1,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-18T03:18:16Z",
-  "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
-  "versification_anchor": "Clem-Saints",
+  "updated_at": "2026-11-24T23:26:32Z",
+  "versification": "Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py.",
+  "versification_anchor": "Clem1598-USFX",
   "orthographic_base": "Clem1598-USFX",
   "versification_notes": [],
   "admitted_witnesses": [
@@ -19,16 +19,16 @@
       "tier": 1,
       "weight": 0.88,
       "license": "Public Domain"
-    },
+    }
+  ],
+  "apparatus_witnesses": [
     {
       "siglum": "Clem-Saints",
       "title": "Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering)",
       "tier": 1,
-      "weight": 0.86,
-      "license": "Public Domain"
-    }
-  ],
-  "apparatus_witnesses": [
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
     {
       "siglum": "VulgHetzenauer (1906)",
       "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
@@ -49,6 +49,13 @@
       "tier": 3,
       "license": "Public Domain",
       "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "Stuttgart-BSV",
+      "title": "Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized)",
+      "tier": 5,
+      "license": "Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness)",
+      "role": "apparatus only (recorded, not voting)"
     }
   ],
   "verses": [
@@ -63,11 +70,14 @@
         "Clem-Saints": "Verba Amos, qui fuit in pastoribus de Thecue, quæ vidit super Israël in diebus Oziæ, regis Juda, et in diebus Jeroboam, filii Joas, regis Israël, ante duos annos terræmotus.",
         "VulgHetzenauer (1906)": "Verba Amos, qui fuit in pastoribus de Thecue: quæ vidit super Israel in diebus Oziæ regis Iuda, et in diebus Ieroboam filii Ioas regis Israel, ante duos annos terræmotus.",
         "VulgConte (2009)": "Verba Amos, qui fuit in pastoribus de Thecue: quæ vidit super Israel in diebus Oziæ regis Iuda, et in diebus Ieroboam filii Ioas regis Israel, ante duos annos terræmotus.",
-        "VulgSistina (1590)": "Verba Amos, qui fuit in pastoralibus Thecue: quae vidit super Israel in diebus Oziae regis Iuda, et in diebus Ieroboam filii Ioas regis Israel, ante duos annos terraemotus."
+        "VulgSistina (1590)": "Verba Amos, qui fuit in pastoralibus Thecue: quae vidit super Israel in diebus Oziae regis Iuda, et in diebus Ieroboam filii Ioas regis Israel, ante duos annos terraemotus.",
+        "Stuttgart-BSV": "verba Amos qui fuit in pastoralibus de Thecuae quae vidit super Israhel in diebus Oziae regis Iuda et in diebus Hieroboam filii Ioas regis Israhel ante duos annos terraemotus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -75,10 +85,39 @@
       "apparatus": [
         {
           "slot_index": -1,
+          "lemma": "pastoribus",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)"
+          ],
+          "variants": [
+            {
+              "reading": "pastoralibus",
+              "witnesses": [
+                "Stuttgart-BSV",
+                "VulgSistina (1590)"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 5,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "pastoribus",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
           "lemma": "pastoribus de",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)"
           ],
@@ -89,9 +128,16 @@
                 "VulgSistina (1590)"
               ],
               "weight_sum": 0.0
+            },
+            {
+              "reading": "pastoralibus de",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 5,
           "word_count": 2,
           "kind": "word",
@@ -102,8 +148,23 @@
           "credited_witnesses": []
         }
       ],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Thecue, / Thecuae",
+            "Israël / Israhel",
+            "Jeroboam, / Hieroboam",
+            "Israël, / Israhel"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -119,11 +180,14 @@
         "Clem-Saints": "Et dixit: Dominus de Sion rugiet, et de Jerusalem dabit vocem suam; et luxerunt speciosa pastorum, et exsiccatus est vertex Carmeli.",
         "VulgHetzenauer (1906)": "Et dixit: Dominus de Sion rugiet, et de Ierusalem dabit vocem suam: et luxerunt speciosa pastorum, et exiccatus est vertex Carmeli.",
         "VulgConte (2009)": "Et dixit: Dominus de Sion rugiet, et de Ierusalem dabit vocem suam: et luxerunt speciosa pastorum, et exiccatus est vertex Carmeli.",
-        "VulgSistina (1590)": "Et dixit: Dominus de Sion rugiet, et de Ierusalem dabit vocem suam: et luxerunt speciosa pastorum, et exiccatus est vertex Carmeli."
+        "VulgSistina (1590)": "Et dixit: Dominus de Sion rugiet, et de Ierusalem dabit vocem suam: et luxerunt speciosa pastorum, et exiccatus est vertex Carmeli.",
+        "Stuttgart-BSV": "et dixit Dominus de Sion rugiet et de Hierusalem dabit vocem suam et luxerunt speciosa pastorum et exsiccatus est vertex Carmeli"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -134,11 +198,13 @@
           "slot_index": -1,
           "kept_form": "(adopted text)",
           "disregarded_forms": [
+            "Jerusalem / Hierusalem",
             "exsiccatus / exiccatus",
             "exsiccatus / exiccatus",
             "exsiccatus / exiccatus"
           ],
           "witnesses": [
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)",
             "VulgSistina (1590)"
@@ -146,7 +212,7 @@
           "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -162,11 +228,14 @@
         "Clem-Saints": "Hæc dicit Dominus: Super tribus sceleribus Damasci, et super quatuor non convertam eum, eo quod trituraverint in plaustris ferreis Galaad.",
         "VulgHetzenauer (1906)": "Hæc dicit Dominus: Super tribus sceleribus Damasci, et super quattuor non convertam eum: eo quod trituraverint in plaustris ferreis Galaad.",
         "VulgConte (2009)": "Hæc dicit Dominus: Super tribus sceleribus Damasci, et super quattuor non convertam eum: eo quod trituraverint in plaustris ferreis Galaad.",
-        "VulgSistina (1590)": "Haec dicit Dominus: Super tribus sceleribus Damasci, et super quattuor non convertam eum: eo quod trituraverint in plaustris ferreis Galaad."
+        "VulgSistina (1590)": "Haec dicit Dominus: Super tribus sceleribus Damasci, et super quattuor non convertam eum: eo quod trituraverint in plaustris ferreis Galaad.",
+        "Stuttgart-BSV": "haec dicit Dominus super tribus sceleribus Damasci et super quattuor non convertam eum eo quod trituraverint in plaustris ferreis Galaad"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -179,9 +248,11 @@
           "disregarded_forms": [
             "quatuor / quattuor",
             "quatuor / quattuor",
+            "quatuor / quattuor",
             "quatuor / quattuor"
           ],
           "witnesses": [
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)",
             "VulgSistina (1590)"
@@ -189,7 +260,7 @@
           "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -205,18 +276,33 @@
         "Clem-Saints": "Et mittam ignem in domum Azaël, et devorabit domos Benadad.",
         "VulgHetzenauer (1906)": "Et mittam ignem in domum Azael, et devorabit domos Benadad.",
         "VulgConte (2009)": "Et mittam ignem in domum Azael, et devorabit domos Benadad.",
-        "VulgSistina (1590)": "Et mittam ignem in domum Azael, et devorabit domos Benadad."
+        "VulgSistina (1590)": "Et mittam ignem in domum Azael, et devorabit domos Benadad.",
+        "Stuttgart-BSV": "et mittam ignem in domum Azahel et devorabit domos Benadad"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Azaël, / Azahel"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -232,18 +318,21 @@
         "Clem-Saints": "Et conteram vectem Damasci: et disperdam habitatorem de campo idoli, et tenentem sceptrum de domo voluptatis: et transferetur populus Syriæ Cyrenen, dicit Dominus.",
         "VulgHetzenauer (1906)": "Et conteram vectem Damasci: et disperdam habitatorem de campo idoli, et tenentem sceptrum de domo voluptatis: et transferetur populus Syriæ Cyrenen, dicit Dominus.",
         "VulgConte (2009)": "Et conteram vectem Damasci: et disperdam habitatorem de campo idoli, et tenentem sceptrum de domo voluptatis: et transferetur populus Syriæ Cyrenen, dicit Dominus.",
-        "VulgSistina (1590)": "Et conteram vectem Damasci: et disperdam habitatorem de campo idoli, et tenentem sceptrum de domo voluptatis: et transferetur populus Syriae Cyrenen, dicit Dominus."
+        "VulgSistina (1590)": "Et conteram vectem Damasci: et disperdam habitatorem de campo idoli, et tenentem sceptrum de domo voluptatis: et transferetur populus Syriae Cyrenen, dicit Dominus.",
+        "Stuttgart-BSV": "et conteram vectem Damasci et disperdam habitatorem de campo Idoli et tenentem sceptrum de domo Voluptatis et transferetur populus Syriae Cyrenen dicit Dominus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -259,26 +348,91 @@
         "Clem-Saints": "Hæc dicit Dominus: Super tribus sceleribus Gazæ, et super quatuor non convertam eum, eo quod transtulerint captivitatem perfectam, ut concluderent eam in Idumæa.",
         "VulgHetzenauer (1906)": "Hæc dicit Dominus: Super tribus sceleribus Gazæ, et super quattuor non convertam eum: eo quod transtulerint captivitatem perfectam, ut concluderent eam in Idumæa.",
         "VulgConte (2009)": "Hæc dicit Dominus: Super tribus sceleribus Gazæ, et super quattuor non convertam eum: eo quod transtulerint captivitatem perfectam, ut concluderent eam in Idumæa.",
-        "VulgSistina (1590)": "Haec dicit Dominus: Super tribus sceleribus Gazae, et super quattuor non convertam eum: eo quod transtulerint captivitatem perfectam, ut concluderent eam in Idumaea."
+        "VulgSistina (1590)": "Haec dicit Dominus: Super tribus sceleribus Gazae, et super quattuor non convertam eum: eo quod transtulerint captivitatem perfectam, ut concluderent eam in Idumaea.",
+        "Stuttgart-BSV": "haec dicit Dominus super tribus sceleribus Gazae et super quattuor non convertam eum eo quod transtulerit captivitatem perfectam ut concluderet eam in Idumea"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "transtulerint",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "transtulerit",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 15,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "transtulerint",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "concluderent",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "concluderet",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 19,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "concluderent",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": -1,
           "kept_form": "(adopted text)",
           "disregarded_forms": [
             "quatuor / quattuor",
+            "Idumæa. / Idumea",
+            "quatuor / quattuor",
             "quatuor / quattuor",
             "quatuor / quattuor"
           ],
           "witnesses": [
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)",
             "VulgSistina (1590)"
@@ -286,7 +440,7 @@
           "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -302,18 +456,21 @@
         "Clem-Saints": "Et mittam ignem in murum Gazæ, et devorabit ædes ejus.",
         "VulgHetzenauer (1906)": "Et mittam ignem in murum Gazæ, et devorabit ædes eius.",
         "VulgConte (2009)": "Et mittam ignem in murum Gazæ, et devorabit ædes eius.",
-        "VulgSistina (1590)": "Et mittam ignem in murum Gazae, et devorabit aedes eius."
+        "VulgSistina (1590)": "Et mittam ignem in murum Gazae, et devorabit aedes eius.",
+        "Stuttgart-BSV": "et mittam ignem in murum Gazae et devorabit aedes eius"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -329,18 +486,21 @@
         "Clem-Saints": "Et disperdam habitatorem de Azoto, et tenentem sceptrum de Ascalone: et convertam manum meam super Accaron, et peribunt reliqui Philisthinorum, dicit Dominus Deus.",
         "VulgHetzenauer (1906)": "Et disperdam habitatorem de Azoto, et tenentem sceptrum de Ascalone: et convertam manum meam super Accaron, et peribunt reliqui Philisthinorum, dicit Dominus Deus.",
         "VulgConte (2009)": "Et disperdam habitatorem de Azoto, et tenentem sceptrum de Ascalone: et convertam manum meam super Accaron, et peribunt reliqui Philisthinorum, dicit Dominus Deus.",
-        "VulgSistina (1590)": "Et disperdam habitatorem de Azoto, et tenentem sceptrum de Ascalone: et convertam manum meam super Accaron, et peribunt reliqui Philisthinorum, dicit Dominus Deus."
+        "VulgSistina (1590)": "Et disperdam habitatorem de Azoto, et tenentem sceptrum de Ascalone: et convertam manum meam super Accaron, et peribunt reliqui Philisthinorum, dicit Dominus Deus.",
+        "Stuttgart-BSV": "et disperdam habitatorem de Azoto et tenentem sceptrum de Ascalone et convertam manum meam super Accaron et peribunt reliqui Philisthinorum dicit Dominus Deus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -356,11 +516,14 @@
         "Clem-Saints": "Hæc dicit Dominus: Super tribus sceleribus Tyri, et super quatuor non convertam eum, eo quod concluserint captivitatem perfectam in Idumæa, et non sint recordati fœderis fratrum.",
         "VulgHetzenauer (1906)": "Hæc dicit Dominus: Super tribus sceleribus Tyri, et super quattuor non convertam eum: eo quod concluserint captivitatem perfectam in Idumæa, et non sint recordati fœderis fratrum.",
         "VulgConte (2009)": "Hæc dicit Dominus: Super tribus sceleribus Tyri, et super quattuor non convertam eum: eo quod concluserint captivitatem perfectam in Idumæa, et non sint recordati fœderis fratrum.",
-        "VulgSistina (1590)": "Haec dicit Dominus: Super tribus sceleribus Tyri, et super quattuor non convertam eum: eo quod concluserint captivitatem perfectam in Idumaea, et non sint recordati foederis fratrum."
+        "VulgSistina (1590)": "Haec dicit Dominus: Super tribus sceleribus Tyri, et super quattuor non convertam eum: eo quod concluserint captivitatem perfectam in Idumaea, et non sint recordati foederis fratrum.",
+        "Stuttgart-BSV": "haec dicit Dominus super tribus sceleribus Tyri et super quattuor non convertam eum eo quod concluserint captivitatem perfectam in Idumea et non sint recordati foederis fratrum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -372,10 +535,13 @@
           "kept_form": "(adopted text)",
           "disregarded_forms": [
             "quatuor / quattuor",
+            "Idumæa, / Idumea",
+            "quatuor / quattuor",
             "quatuor / quattuor",
             "quatuor / quattuor"
           ],
           "witnesses": [
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)",
             "VulgSistina (1590)"
@@ -383,7 +549,7 @@
           "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -399,18 +565,51 @@
         "Clem-Saints": "Et mittam ignem in murum Tyri, et devorabit ædes ejus.",
         "VulgHetzenauer (1906)": "Et mittam ignem in murum Tyri, et devorabit ædes eius.",
         "VulgConte (2009)": "Et mittam ignem in murum Tyri, et devorabit ædes eius.",
-        "VulgSistina (1590)": "Et mittam ignem in murum Tyri, et devorabit aedes eius."
+        "VulgSistina (1590)": "Et mittam ignem in murum Tyri, et devorabit aedes eius.",
+        "Stuttgart-BSV": "et emittam ignem in murum Tyri et devorabit aedes eius"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "mittam",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "emittam",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 1,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "mittam",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -426,11 +625,14 @@
         "Clem-Saints": "Hæc dicit Dominus: Super tribus sceleribus Edom, et super quatuor non convertam eum, eo quod persecutus sit in gladio fratrem suum, et violaverit misericordiam ejus, et tenuerit ultra furorem suum, et indignationem suam servaverit usque in finem.",
         "VulgHetzenauer (1906)": "Hæc dicit Dominus: Super tribus sceleribus Edom, et super quattuor non convertam eum: eo quod persecutus sit in gladio fratrem suum, et violaverit misericordiam eius, et tenuerit ultra furorem suum, et indignationem suam servaverit usque in finem.",
         "VulgConte (2009)": "Hæc dicit Dominus: Super tribus sceleribus Edom, et super quattuor non convertam eum: eo quod persecutus sit in gladio fratrem suum, et violaverit misericordiam eius, et tenuerit ultra furorem suum, et indignationem suam servaverit usque in finem.",
-        "VulgSistina (1590)": "Haec dicit Dominus: Super tribus sceleribus Edom, et super quattuor non convertam eum: eo quod persecutus sit in gladio fratrem suum, et violaverit misericordiam eius, et tenuerit ultra furorem suum, et indignationem suam servaverit usque in finem."
+        "VulgSistina (1590)": "Haec dicit Dominus: Super tribus sceleribus Edom, et super quattuor non convertam eum: eo quod persecutus sit in gladio fratrem suum, et violaverit misericordiam eius, et tenuerit ultra furorem suum, et indignationem suam servaverit usque in finem.",
+        "Stuttgart-BSV": "haec dicit Dominus super tribus sceleribus Edom et super quattuor non convertam eum eo quod persecutus sit in gladio fratrem suum et violaverit misericordiam eius et tenuerit ultra furorem suum et indignationem suam servaverit usque in finem"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -443,9 +645,11 @@
           "disregarded_forms": [
             "quatuor / quattuor",
             "quatuor / quattuor",
+            "quatuor / quattuor",
             "quatuor / quattuor"
           ],
           "witnesses": [
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)",
             "VulgSistina (1590)"
@@ -453,7 +657,7 @@
           "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -469,18 +673,21 @@
         "Clem-Saints": "Mittam ignem in Theman, et devorabit ædes Bosræ.",
         "VulgHetzenauer (1906)": "Mittam ignem in Theman: et devorabit ædes Bosræ.",
         "VulgConte (2009)": "Mittam ignem in Theman: et devorabit ædes Bosræ.",
-        "VulgSistina (1590)": "Mittam ignem in Theman: et devorabit aedes Bosrae."
+        "VulgSistina (1590)": "Mittam ignem in Theman: et devorabit aedes Bosrae.",
+        "Stuttgart-BSV": "mittam ignem in Theman et devorabit aedes Bosrae"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -496,11 +703,14 @@
         "Clem-Saints": "Hæc dicit Dominus: Super tribus sceleribus filiorum Ammon, et super quatuor non convertam eum, eo quod dissecuerit prægnantes Galaad ad dilatandum terminum suum.",
         "VulgHetzenauer (1906)": "Hæc dicit Dominus: Super tribus sceleribus filiorum Ammon, et super quattuor non convertam eum: eo quod dissecuerit prægnantes Galaad ad dilatandum terminum suum.",
         "VulgConte (2009)": "Hæc dicit Dominus: Super tribus sceleribus filiorum Ammon, et super quattuor non convertam eum: eo quod dissecuerit prægnantes Galaad ad dilatandum terminum suum.",
-        "VulgSistina (1590)": "Haec dicit Dominus: Super tribus sceleribus filiorum Ammon, et super quattuor non convertam eum: eo quod dissecuerit praegnantes Galaad ad dilatandum terminum suum."
+        "VulgSistina (1590)": "Haec dicit Dominus: Super tribus sceleribus filiorum Ammon, et super quattuor non convertam eum: eo quod dissecuerit praegnantes Galaad ad dilatandum terminum suum.",
+        "Stuttgart-BSV": "haec dicit Dominus super tribus sceleribus filiorum Ammon et super quattuor non convertam eum eo quod dissecuerit praegnantes Galaad ad dilatandum terminum suum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -513,9 +723,11 @@
           "disregarded_forms": [
             "quatuor / quattuor",
             "quatuor / quattuor",
+            "quatuor / quattuor",
             "quatuor / quattuor"
           ],
           "witnesses": [
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)",
             "VulgSistina (1590)"
@@ -523,7 +735,7 @@
           "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -539,11 +751,14 @@
         "Clem-Saints": "Et succendam ignem in muro Rabba, et devorabit ædes ejus in ululatu in die belli, et in turbine in die commotionis.",
         "VulgHetzenauer (1906)": "Et succendam ignem in muro Rabba: et devorabit ædes eius in ululatu in die belli, et in turbine in die commotionis.",
         "VulgConte (2009)": "Et succendam ignem in muro Rabba: et devorabit ædes eius in ululatu in die belli, et in turbine in die commotionis.",
-        "VulgSistina (1590)": "Et succendam ignem in muro Rabbath: et devorabit aedes eius in ululatu in die belli, et in turbine in die commotionis."
+        "VulgSistina (1590)": "Et succendam ignem in muro Rabbath: et devorabit aedes eius in ululatu in die belli, et in turbine in die commotionis.",
+        "Stuttgart-BSV": "et succendam ignem in muro Rabbae et devorabit aedes eius in ululatu in die belli et in turbine in die commotionis"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -553,12 +768,19 @@
           "slot_index": -1,
           "lemma": "Rabba,",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)"
           ],
           "variants": [
+            {
+              "reading": "Rabbae",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            },
             {
               "reading": "Rabbath:",
               "witnesses": [
@@ -567,7 +789,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 5,
           "word_count": 1,
           "kind": "word",
@@ -579,7 +801,7 @@
         }
       ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -595,18 +817,21 @@
         "Clem-Saints": "Et ibit Melchom in captivitatem, ipse et principes ejus simul, dicit Dominus.",
         "VulgHetzenauer (1906)": "Et ibit Melchom in captivitatem, ipse, et principes eius simul, dicit Dominus.",
         "VulgConte (2009)": "Et ibit Melchom in captivitatem, ipse, et principes eius simul, dicit Dominus.",
-        "VulgSistina (1590)": "Et ibit Melchom in captivitatem, ipse, et principes eius simul, dicit Dominus."
+        "VulgSistina (1590)": "Et ibit Melchom in captivitatem, ipse, et principes eius simul, dicit Dominus.",
+        "Stuttgart-BSV": "et ibit Melchom in captivitatem ipse et principes eius simul dicit Dominus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false

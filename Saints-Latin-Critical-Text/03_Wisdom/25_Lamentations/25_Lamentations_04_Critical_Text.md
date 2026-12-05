@@ -1,8 +1,8 @@
 # Lamentations 04 — Saints Latin Critical Text
 
-**Division:** `03_Wisdom` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:17:32Z`
+**Division:** `03_Wisdom` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:25:31Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -62,71 +58,87 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
 ### Lamentations 4:1
-- *Disregarded Surface Variant:* kept `Aleph` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Aleph` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
 
 ### Lamentations 4:2
-- *Disregarded Surface Variant:* kept `Beth` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Beth` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
+- *Disregarded Surface Variant:* kept `(adopted text)` over `inclyti, / incliti` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Lamentations 4:3
-- *Disregarded Surface Variant:* kept `Ghimel` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Ghimel` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Ghimel / Gimel`, `struthio / strutio` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Lamentations 4:4
-- *Disregarded Surface Variant:* kept `Daleth` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Daleth` Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints ; **DELETH** Stuttgart-BSV
+- **Apparatus:** `Daleth Adhæsit` Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **DELETH adhesit** Stuttgart-BSV ; **Adhæsit** Clem-Saints
+- **Apparatus:** `lactentis` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **lactantis** Stuttgart-BSV
 
 ### Lamentations 4:5
-- *Disregarded Surface Variant:* kept `He` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `He` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
 
 ### Lamentations 4:6
-- *Disregarded Surface Variant:* kept `Vau` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Vau` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
 
 ### Lamentations 4:7
-- *Disregarded Surface Variant:* kept `Zain` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Zain` Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints ; **ZAI** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Nazaræi / nazarei`, `sapphiro / sapphyro` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Lamentations 4:8
-- *Disregarded Surface Variant:* kept `Heth` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Heth` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
+- *Disregarded Surface Variant:* kept `(adopted text)` over `adhæsit / adhesit` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Lamentations 4:9
-- *Disregarded Surface Variant:* kept `Teth` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Teth` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
+- **Apparatus:** `a` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **ab** Stuttgart-BSV
 
 ### Lamentations 4:10
-- *Disregarded Surface Variant:* kept `Jod` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Jod` Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints ; **IOTH** Stuttgart-BSV
 
 ### Lamentations 4:11
-- *Disregarded Surface Variant:* kept `Caph` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Caph` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Complevit / conplevit` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Lamentations 4:12
-- *Disregarded Surface Variant:* kept `Lamed` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Lamed` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jerusalem. / Hierusalem` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Lamentations 4:13
-- *Disregarded Surface Variant:* kept `Mem` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Mem` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
 
 ### Lamentations 4:14
-- **Apparatus:** `om.` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **intrare,** VulgSistina (1590)
-- *Disregarded Surface Variant:* kept `Nun` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Nun` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
+- **Apparatus:** `in` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) **]** **intrare,** VulgSistina (1590)
 
 ### Lamentations 4:15
-- *Disregarded Surface Variant:* kept `Samech` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Samech` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
 
 ### Lamentations 4:16
-- *Disregarded Surface Variant:* kept `Phe` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Phe` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Phe / FE` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Lamentations 4:17
-- *Disregarded Surface Variant:* kept `Ain` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Ain` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
+- *Disregarded Surface Variant:* kept `(adopted text)` over `attenti / adtenti` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Lamentations 4:18
-- *Disregarded Surface Variant:* kept `Sade` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Sade` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
+- *Disregarded Surface Variant:* kept `(adopted text)` over `appropinquavit / adpropinquavit`, `completi / conpleti` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Lamentations 4:19
-- *Disregarded Surface Variant:* kept `Coph` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Coph` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
 
 ### Lamentations 4:20
-- *Disregarded Surface Variant:* kept `Res` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Res` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
 
 ### Lamentations 4:21
-- *Disregarded Surface Variant:* kept `Sin` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Sin` Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints ; **Sen** Stuttgart-BSV
 
 ### Lamentations 4:22
-- *Disregarded Surface Variant:* kept `Thau` over `om.` (Clem-Saints) — *Encoding difference between digital copies of the same printed edition (not a textual variant)*
+- **Apparatus:** `Thau` Clem1598-USFX Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Clem-Saints
+- **Apparatus:** `discooperuit` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **discoperuit** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Completa / conpleta` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -139,7 +151,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Aleph Quomodo obscuratum est aurum, mutatus est color optimus, dispersi sunt lapides sanctuarii in capite omnium platearum?
   - `VulgConte (2009)`: Aleph Quomodo obscuratum est aurum, mutatus est color optimus, dispersi sunt lapides sanctuarii in capite omnium platearum.
   - `VulgSistina (1590)`: Aleph Quomodo obscuratum est aurum, mutatus est color optimus, dispersi sunt lapides sanctuarii in capite omnium platearum?
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Aleph quomodo obscuratum est aurum mutatus est color optimus dispersi sunt lapides sanctuarii in capite omnium platearum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Beth Filii Sion inclyti, et amicti auro primo: quomodo reputati sunt in vasa testea, opus manuum figuli!
@@ -148,7 +161,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Beth Filii Sion inclyti, et amicti auro primo: quomodo reputati sunt in vasa testea, opus manuum figuli?
   - `VulgConte (2009)`: Beth Filii Sion inclyti, et amicti auro primo: quomodo reputati sunt in vasa testea, opus manuum figuli?
   - `VulgSistina (1590)`: Beth Filii Sion inclyti, et amicti auro primo: quomodo reputati sunt in vasa testea, opus manuum figuli?
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Beth filii Sion incliti et amicti auro primo quomodo reputati sunt in vasa testea opus manuum figuli
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ghimel Sed et lamiæ nudaverunt mammam, lactaverunt catulos suos: filia populi mei crudelis quasi struthio in deserto.
@@ -157,7 +171,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ghimel Sed et lamiæ nudaverunt mammam, lactaverunt catulos suos: filia populi mei crudelis, quasi struthio in deserto.
   - `VulgConte (2009)`: Ghimel Sed et lamiæ nudaverunt mammam, lactaverunt catulos suos: filia populi mei crudelis, quasi struthio in deserto.
   - `VulgSistina (1590)`: Ghimel Sed et lamiae nudaverunt mammam, lactaverunt catulos suos: filia populi mei crudelis, quasi struthio in deserto.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Gimel sed et lamiae nudaverunt mammam lactaverunt catulos suos filia populi mei crudelis quasi strutio in deserto
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Daleth Adhæsit lingua lactentis ad palatum ejus in siti; parvuli petierunt panem, et non erat qui frangeret eis.
@@ -166,7 +181,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Daleth Adhæsit lingua lactentis ad palatum eius in siti: parvuli petierunt panem, et non erat qui frangeret eis.
   - `VulgConte (2009)`: Daleth Adhæsit lingua lactentis ad palatum eius in siti: parvuli petierunt panem, et non erat qui frangeret eis.
   - `VulgSistina (1590)`: Daleth Adhaesit lingua lactentis ad palatum eius in siti: parvuli petierunt panem, et non erat qui frangeret eis.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: DELETH adhesit lingua lactantis ad palatum eius in siti parvuli petierunt panem et non erat qui frangeret eis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** He Qui vescebantur voluptuose, interierunt in viis; qui nutriebantur in croceis, amplexati sunt stercora.
@@ -175,7 +191,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: He Qui vescebantur voluptuose, interierunt in viis: qui nutriebantur in croceis, amplexati sunt stercora.
   - `VulgConte (2009)`: He Qui vescebantur voluptuose, interierunt in viis: qui nutriebantur in croceis, amplexati sunt stercora.
   - `VulgSistina (1590)`: He Qui vescebantur voluptuose, interierunt in viis: qui nutriebantur in croceis, amplexati sunt stercora.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: He qui vescebantur voluptuose interierunt in viis qui nutriebantur in croceis amplexati sunt stercora
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Vau Et major effecta est iniquitas filiæ populi mei peccato Sodomorum, quæ subversa est in momento, et non ceperunt in ea manus.
@@ -184,7 +201,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Vau Et maior effecta est iniquitas filiæ populi mei peccato Sodomorum, quæ subversa est in momento, et non ceperunt in ea manus.
   - `VulgConte (2009)`: Vau Et maior effecta est iniquitas filiæ populi mei peccato Sodomorum, quæ subversa est in momento, et non ceperunt in ea manus.
   - `VulgSistina (1590)`: Vau Et maior effecta est iniquitas filiae populi mei peccato Sodomorum, quae subversa est in momento, et non ceperunt in ea manus.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: VAV et maior effecta est iniquitas filiae populi mei peccato Sodomorum quae subversa est in momento et non ceperunt in ea manus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Zain Candidiores Nazaræi ejus nive, nitidiores lacte, rubicundiores ebore antiquo, sapphiro pulchriores.
@@ -193,7 +211,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Zain Candidiores Nazaræi eius nive, nitidiores lacte, rubicundiores ebore antiquo, sapphiro pulchriores.
   - `VulgConte (2009)`: Zain Candidiores Nazaræi eius nive, nitidiores lacte, rubicundiores ebore antiquo, sapphiro pulchriores.
   - `VulgSistina (1590)`: Zain Candidiores Nazaraei eius nive, nitidiores lacte, rubicundiores ebore antiquo, sapphiro pulchriores.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: ZAI candidiores nazarei eius nive nitidiores lacte rubicundiores ebore antiquo sapphyro pulchriores
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Heth Denigrata est super carbones facies eorum et non sunt cogniti in plateis; adhæsit cutis eorum ossibus: aruit, et facta est quasi lignum.
@@ -202,7 +221,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Heth Denigrata est super carbones facies eorum, et non sunt cogniti in plateis: adhæsit cutis eorum ossibus: aruit, et facta est quasi lignum.
   - `VulgConte (2009)`: Heth Denigrata est super carbones facies eorum, et non sunt cogniti in plateis: adhæsit cutis eorum ossibus: aruit, et facta est quasi lignum.
   - `VulgSistina (1590)`: Heth Denigrata est super carbones facies eorum, et non sunt cogniti in plateis: adhaesit cutis eorum ossibus: aruit, et facta est quasi lignum.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Heth denigrata est super carbones facies eorum et non sunt cogniti in plateis adhesit cutis eorum ossibus aruit et facta est quasi lignum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Teth Melius fuit occisis gladio quam interfectis fame, quoniam isti extabuerunt consumpti a sterilitate terræ.
@@ -211,7 +231,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Teth Melius fuit occisis gladio, quam interfectis fame: quoniam isti extabuerunt consumpti a sterilitate terræ.
   - `VulgConte (2009)`: Teth Melius fuit occisis gladio, quam interfectis fame: quoniam isti extabuerunt consumpti a sterilitate terræ.
   - `VulgSistina (1590)`: Teth Melius fuit occisis gladio, quam interfectis fame: quoniam isti extabuerunt consumpti a sterilitate terrae.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Teth melius fuit occisis gladio quam interfectis fame quoniam isti extabuerunt consumpti ab sterilitate terrae
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Jod Manus mulierum misericordium coxerunt filios suos; facti sunt cibus earum in contritione filiæ populi mei.
@@ -220,7 +241,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Iod Manus mulierum misericordium coxerunt filios suos: facti sunt cibus earum in contritione filiæ populi mei.
   - `VulgConte (2009)`: Iod Manus mulierum misericordium coxerunt filios suos: facti sunt cibus earum in contritione filiæ populi mei.
   - `VulgSistina (1590)`: Iod Manus mulierum misericordium coxerunt filios suos: facti sunt cibus earum in contritione filiae populi mei.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: IOTH manus mulierum misericordium coxerunt filios suos facti sunt cibus earum in contritione filiae populi mei
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Caph Complevit Dominus furorem suum, effudit iram indignationis suæ: et succendit ignem in Sion, et devoravit fundamenta ejus.
@@ -229,7 +251,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Caph Complevit Dominus furorem suum, effudit iram indignationis suæ: et succendit ignem in Sion, et devoravit fundamenta eius.
   - `VulgConte (2009)`: Caph Complevit Dominus furorem suum, effudit iram indignationis suæ: et succendit ignem in Sion, et devoravit fundamenta eius.
   - `VulgSistina (1590)`: Caph Complevit Dominus furorem suum, effudit iram indignationis suae: et succendit ignem in Sion, et devoravit fundamenta eius.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Caph conplevit Dominus furorem suum effudit iram indignationis suae et succendit ignem in Sion et devoravit fundamenta eius
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Lamed Non crediderunt reges terræ, et universi habitatores orbis, quoniam ingrederetur hostis et inimicus per portas Jerusalem.
@@ -238,7 +261,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Lamed Non crediderunt reges terræ, et universi habitatores orbis, quoniam ingrederetur hostis et inimicus per portas Ierusalem:
   - `VulgConte (2009)`: Lamed Non crediderunt reges terræ, et universi habitatores orbis, quoniam ingrederetur hostis et inimicus per portas Ierusalem:
   - `VulgSistina (1590)`: Lamed Non crediderunt reges terrae, et universi habitatores orbis, quoniam ingrederetur hostis et inimicus per portas Ierusalem:
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Lamed non crediderunt reges terrae et universi habitatores orbis quoniam ingrederetur hostis et inimicus per portas Hierusalem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Mem Propter peccata prophetarum ejus, et iniquitates sacerdotum ejus, qui effuderunt in medio ejus sanguinem justorum.
@@ -247,7 +271,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Mem Propter peccata prophetarum eius, et iniquitates sacerdotum eius, qui effuderunt in medio eius sanguinem iustorum.
   - `VulgConte (2009)`: Mem Propter peccata prophetarum eius, et iniquitates sacerdotum eius, qui effuderunt in medio eius sanguinem iustorum.
   - `VulgSistina (1590)`: Mem Propter peccata prophetarum eius, et iniquitates sacerdotum eius, qui effuderunt in medio eius sanguinem iustorum.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Mem propter peccata prophetarum eius iniquitates sacerdotum eius qui effuderunt in medio eius sanguinem iustorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Nun Erraverunt cæci in plateis, polluti sunt in sanguine; cumque non possent, tenuerunt lacinias suas.
@@ -256,7 +281,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Nun Erraverunt cæci in plateis, polluti sunt in sanguine: cumque non possent, tenuerunt lacinias suas.
   - `VulgConte (2009)`: Nun Erraverunt cæci in plateis, polluti sunt in sanguine: cumque non possent, tenuerunt lacinias suas.
   - `VulgSistina (1590)`: Nun Erraverunt caeci in plateis, polluti sunt in sanguine: cumque non possent intrare, tenuerunt lacinias suas.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Nun erraverunt caeci in plateis polluti sunt sanguine cumque non possent tenuerunt lacinias suas
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Samech Recedite polluti, clamaverunt eis; recedite, abite, nolite tangere: jurgati quippe sunt, et commoti dixerunt inter gentes: Non addet ultra ut habitet in eis.
@@ -265,7 +291,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Samech Recedite polluti, clamaverunt eis: recedite, abite, nolite tangere: iurgati quippe sunt, et commoti dixerunt inter Gentes: Non addet ultra ut habitet in eis.
   - `VulgConte (2009)`: Samech Recedite polluti, clamaverunt eis: recedite, abite, nolite tangere: iurgati quippe sunt, et commoti dixerunt inter Gentes: Non addet ultra ut habitet in eis.
   - `VulgSistina (1590)`: Samech Recedite polluti, clamaverunt eis: recedite, abite, nolite tangere: iurgati quippe sunt, et commoti dixerunt inter Gentes: Non addet ultra ut habitet in eis.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Samech recedite polluti clamaverunt eis recedite abite nolite tangere iurgati quippe sunt et commoti dixerunt inter gentes non addet ultra ut habitet in eis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Phe Facies Domini divisit eos, non addet ut respiciat eos; facies sacerdotum non erubuerunt, neque senum miserti sunt.
@@ -274,7 +301,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Phe Facies Domini divisit eos, non addet ut respiciat eos: facies sacerdotum non erubuerunt, neque senum miserti sunt.
   - `VulgConte (2009)`: Phe Facies Domini divisit eos, non addet ut respiciat eos: facies sacerdotum non erubuerunt, neque senum miserti sunt.
   - `VulgSistina (1590)`: Phe Facies Domini divisit eos, non addet ut respiciat eos: facies sacerdotum non erubuerunt, neque senum miserti sunt.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: FE facies Domini divisit eos non addet ut respiciat eos facies sacerdotum non erubuerunt neque senum miserti sunt
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ain Cum adhuc subsisteremus, defecerunt oculi nostri ad auxilium nostrum vanum; cum respiceremus attenti ad gentem quæ salvare non poterat.
@@ -283,7 +311,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ain Cum adhuc subsisteremus, defecerunt oculi nostri ad auxilium nostrum vanum, cum respiceremus attenti ad gentem, quæ salvare non poterat.
   - `VulgConte (2009)`: Ain Cum adhuc subsisteremus, defecerunt oculi nostri ad auxilium nostrum vanum, cum respiceremus attenti ad gentem, quæ salvare non poterat.
   - `VulgSistina (1590)`: Ain Cum adhuc subsisteremus, defecerunt oculi nostri ad auxilium nostrum vanum, cum respiceremus attenti ad gentem, quae salvare non poterat.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Ain cum adhuc subsisteremus defecerunt oculi nostri ad auxilium nostrum vanum cum respiceremus adtenti ad gentem quae salvare non poterat
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Sade Lubricaverunt vestigia nostra in itinere platearum nostrarum; appropinquavit finis noster, completi sunt dies nostri, quia venit finis noster.
@@ -292,7 +321,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Sade Lubricaverunt vestigia nostra in itinere platearum nostrarum, appropinquavit finis noster: completi sunt dies nostri, quia venit finis noster.
   - `VulgConte (2009)`: Sade Lubricaverunt vestigia nostra in itinere platearum nostrarum, appropinquavit finis noster: completi sunt dies nostri, quia venit finis noster.
   - `VulgSistina (1590)`: Sade Lubricaverunt vestigia nostra in itinere platearum nostrarum, appropinquavit finis noster: completi sunt dies nostri, quia venit finis noster.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Sade lubricaverunt vestigia nostra in itinere platearum nostrarum adpropinquavit finis noster conpleti sunt dies nostri quia venit finis noster
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Coph Velociores fuerunt persecutores nostri aquilis cæli; super montes persecuti sunt nos, in deserto insidiati sunt nobis.
@@ -301,7 +331,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Coph Velociores fuerunt persecutores nostri aquilis cæli: super montes persecuti sunt nos, in deserto insidiati sunt nobis.
   - `VulgConte (2009)`: Coph Velociores fuerunt persecutores nostri aquilis cæli: super montes persecuti sunt nos, in deserto insidiati sunt nobis.
   - `VulgSistina (1590)`: Coph Velociores fuerunt persecutores nostri aquilis caeli: super montes persecuti sunt nos, in deserto insidiati sunt nobis.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Coph velociores fuerunt persecutores nostri aquilis caeli super montes persecuti sunt nos in deserto insidiati sunt nobis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Res Spiritus oris nostri, christus Dominus, captus est in peccatis nostris, cui diximus: In umbra tua vivemus in gentibus.
@@ -310,7 +341,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Res Spiritus oris nostri Christus Dominus captus est in peccatis nostris: cui diximus: In umbra tua vivemus in Gentibus.
   - `VulgConte (2009)`: Res Spiritus oris nostri Christus Dominus captus est in peccatis nostris: cui diximus: In umbra tua vivemus in Gentibus.
   - `VulgSistina (1590)`: Res Spiritus oris nostri Christus Dominus captus est in peccatis nostris: cui diximus: In umbra tua vivemus in Gentibus.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Res spiritus oris nostri christus dominus captus est in peccatis nostris cui diximus in umbra tua vivemus in gentibus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Sin Gaude et lætare, filia Edom, quæ habitas in terra Hus! ad te quoque perveniet calix: inebriaberis, atque nudaberis.
@@ -319,7 +351,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Sin Gaude, et lætare filia Edom, quæ habitas in Terra Hus: ad te quoque perveniet calix, inebriaberis, atque nudaberis.
   - `VulgConte (2009)`: Sin Gaude, et lætare filia Edom, quæ habitas in Terra Hus: ad te quoque perveniet calix, inebriaberis, atque nudaberis.
   - `VulgSistina (1590)`: Sin Gaude, et laetare filia Edom, quae habitas in Terra Hus: ad te quoque perveniet calix, inebriaberis, atque nudaberis.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Sen gaude et laetare filia Edom quae habitas in terra Hus ad te quoque perveniet calix inebriaberis atque nudaberis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Thau Completa est iniquitas tua, filia Sion: non addet ultra ut transmigret te. Visitavit iniquitatem tuam, filia Edom; discooperuit peccata tua.
@@ -328,4 +361,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Thau Completa est iniquitas tua filia Sion, non addet ultra ut transmigret te: visitavit iniquitatem tuam filia Edom, discooperuit peccata tua.
   - `VulgConte (2009)`: Thau Completa est iniquitas tua filia Sion, non addet ultra ut transmigret te: visitavit iniquitatem tuam filia Edom, discooperuit peccata tua.
   - `VulgSistina (1590)`: Thau Completa est iniquitas tua filia Sion, non addet ultra ut transmigret te: visitavit iniquitatem tuam filia Edom, discooperuit peccata tua.
-- **Philological Rationale:** Substantively unanimous across Clem1598-USFX, Clem-Saints. Normalised 1 surface variation(s) (Encoding difference between digital copies of the same printed edition (not a textual variant)).
+  - `Stuttgart-BSV`: Thau conpleta est iniquitas tua filia Sion non addet ultra ut transmigret te visitavit iniquitatem tuam filia Edom discoperuit peccata tua
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

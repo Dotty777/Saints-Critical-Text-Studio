@@ -26,7 +26,7 @@ from .catalog import DATA_DIR, EDITION_FAMILIES, get_books_for_language
 from .collator import canonical_compare_key, is_letter_numeral, is_nomen_sacrum, strip_punct, tokenize_for_alignment
 from .parsers import load_book_from_witness, resolve_corpus_path
 
-LEXICON_FORMAT = 4
+LEXICON_FORMAT = 5  # 5: Greek Daniel 13-14 (Susanna, Bel) counted (4 Dec 2026)
 _LOCK = threading.Lock()
 _MEMORY: Dict[str, "Lexicon"] = {}
 

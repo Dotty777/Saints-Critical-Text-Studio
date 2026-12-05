@@ -20,6 +20,7 @@ The schema of ``studio/concordance.py`` is kept; three additive columns record t
 
 from __future__ import annotations
 
+import hashlib
 import json
 import re
 import sqlite3
@@ -211,6 +212,21 @@ def _versification():
 # Schema additions (additive, idempotent)
 # ---------------------------------------------------------------------------
 
+def _lex_concept_slug(lemma_key: str) -> str:
+    """Unique concept_slug for a single gold lemma (never collapses non-ASCII Greek keys or
+    case-distinct Latin proper names like 'lat:Paulus' vs 'lat:paulus')."""
+    if re.fullmatch(r"[HG]\d+[A-Za-z]*", lemma_key):
+        return f"LEX_{lemma_key.upper()}"
+    base = re.sub(r"[^A-Za-z0-9]+", "_", lemma_key).strip("_").upper()
+    if lemma_key.startswith("lat:") and re.fullmatch(r"lat:[a-z0-9_#]+", lemma_key):
+        return f"LEX_{base}"
+    digest = hashlib.sha1(lemma_key.encode("utf-8")).hexdigest()[:8].upper()
+    if lemma_key.startswith("grc:"):
+        raw_lemma = re.sub(r"\s+", "_", lemma_key[4:].strip())[:32]
+        return f"LEX_GRC_{raw_lemma}_{digest}" if raw_lemma else f"LEX_GRC_{digest}"
+    return f"LEX_{base}_{digest}" if base else f"LEX_{digest}"
+
+
 def ensure_gold_schema(conn: sqlite3.Connection) -> None:
     def cols(table: str) -> set:
         return {str(r[1]) for r in conn.execute(f"PRAGMA table_info({table})").fetchall()}
@@ -224,8 +240,18 @@ def ensure_gold_schema(conn: sqlite3.Connection) -> None:
         conn.execute("ALTER TABLE lexical_stems ADD COLUMN lemma_key TEXT")
     if "lemma_source" not in stem_cols:
         conn.execute("ALTER TABLE lexical_stems ADD COLUMN lemma_source TEXT")
+    if "is_content" not in stem_cols:
+        conn.execute("ALTER TABLE lexical_stems ADD COLUMN is_content INTEGER NOT NULL DEFAULT 1")
+    if "translit" not in stem_cols:
+        conn.execute("ALTER TABLE lexical_stems ADD COLUMN translit TEXT")
+    tok_cols = cols("stream_tokens")
+    if "is_content" not in tok_cols:
+        conn.execute("ALTER TABLE stream_tokens ADD COLUMN is_content INTEGER NOT NULL DEFAULT 1")
     conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_roots_source_key ON core_roots(lang, source_key) WHERE source_key IS NOT NULL")
     conn.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_stems_lemma_key ON lexical_stems(lemma_key) WHERE lemma_key IS NOT NULL")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_stream_tokens_content ON stream_tokens(is_content, stem_id)")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_stems_translit ON lexical_stems(translit) WHERE translit IS NOT NULL")
+    conn.execute("CREATE INDEX IF NOT EXISTS idx_roots_translit ON core_roots(translit) WHERE translit IS NOT NULL")
     conn.execute(
         """
         CREATE TABLE IF NOT EXISTS concordance_build_log (
@@ -237,6 +263,52 @@ def ensure_gold_schema(conn: sqlite3.Connection) -> None:
         )
         """
     )
+
+
+def _repair_collided_lex_concepts(conn: sqlite3.Connection) -> Dict[str, int]:
+    """Unlink stems attached to a collided machine LEX_ concept (e.g. 4,270 Greek 'grc:*' lemmas
+    collapsed onto 'LEX_GRC', or capitalised Latin proper names collapsed with lowercase nouns),
+    and remove the abandoned LEX_ concepts and senses when nothing references them."""
+    stale_links = []
+    stale_concepts = set()
+    for r in conn.execute(
+        """
+        SELECT ls.stem_id, ls.lemma_key, scl.concept_id, scl.default_sense_id, tc.concept_slug
+        FROM lexical_stems ls
+        JOIN stem_concept_links scl ON scl.stem_id = ls.stem_id
+        JOIN trilingual_concepts tc ON tc.concept_id = scl.concept_id
+        WHERE ls.lemma_key IS NOT NULL
+          AND tc.theme_colour IS NULL
+          AND tc.concept_slug LIKE 'LEX\\_%' ESCAPE '\\'
+        """
+    ).fetchall():
+        sid, lkey, cid, sense_id, cslug = int(r[0]), str(r[1]), int(r[2]), int(r[3]), str(r[4])
+        if cslug != _lex_concept_slug(lkey):
+            stale_links.append((sid, cid, sense_id))
+            stale_concepts.add(cid)
+    unlinked = 0
+    for sid, cid, sense_id in stale_links:
+        if conn.execute(
+            "SELECT 1 FROM stream_tokens WHERE stem_id = ? AND sense_id = ? LIMIT 1", (sid, sense_id)
+        ).fetchone():
+            continue
+        unlinked += conn.execute(
+            "DELETE FROM stem_concept_links WHERE stem_id = ? AND concept_id = ?", (sid, cid)
+        ).rowcount
+    n_s = n_c = 0
+    for cid in stale_concepts:
+        if conn.execute("SELECT 1 FROM stem_concept_links WHERE concept_id = ? LIMIT 1", (cid,)).fetchone():
+            continue
+        if conn.execute(
+            """SELECT 1 FROM saints_senses ss WHERE ss.concept_id = ?
+               AND (ss.sense_id IN (SELECT sense_id FROM stream_tokens)
+                 OR ss.sense_id IN (SELECT sense_id FROM trilingual_alignments)) LIMIT 1""",
+            (cid,),
+        ).fetchone():
+            continue
+        n_s += conn.execute("DELETE FROM saints_senses WHERE concept_id = ?", (cid,)).rowcount
+        n_c += conn.execute("DELETE FROM trilingual_concepts WHERE concept_id = ?", (cid,)).rowcount
+    return {"unlinked": unlinked, "senses_removed": n_s, "concepts_removed": n_c}
 
 
 # ---------------------------------------------------------------------------
@@ -385,6 +457,42 @@ def reset_machine_rows(conn: sqlite3.Connection, book_orders: Optional[Sequence[
 # Lexicon rows for gold lemmas (created lazily for lemmas that occur)
 # ---------------------------------------------------------------------------
 
+def _entry_translit(lang: str, text: str) -> Optional[str]:
+    """English-friendly Latinized transliteration for Greek/Hebrew/Aramaic entries; None for Latin."""
+    if lang not in ("heb", "arc", "grc") or not text:
+        return None
+    from .translit import transliterate
+
+    tr = transliterate(text, lang).strip()
+    return tr[:240] if tr else None
+
+
+def backfill_transliterations(conn: sqlite3.Connection, force: bool = False) -> Dict[str, int]:
+    """Populate ``core_roots.translit`` and ``lexical_stems.translit`` for all Greek/Hebrew/Aramaic rows."""
+    ensure_gold_schema(conn)
+    cond = "" if force else " AND (translit IS NULL OR TRIM(translit) = '')"
+    root_updates = []
+    for rid, lang, rkey in conn.execute(
+        f"SELECT root_id, lang, root_key FROM core_roots WHERE lang IN ('heb', 'arc', 'grc'){cond}"
+    ).fetchall():
+        tr = _entry_translit(str(lang), str(rkey or ""))
+        if tr:
+            root_updates.append((tr, int(rid)))
+    if root_updates:
+        conn.executemany("UPDATE core_roots SET translit = ? WHERE root_id = ?", root_updates)
+
+    stem_updates = []
+    for sid, lang, stem in conn.execute(
+        f"SELECT stem_id, lang, canonical_stem FROM lexical_stems WHERE lang IN ('heb', 'arc', 'grc'){cond}"
+    ).fetchall():
+        tr = _entry_translit(str(lang), str(stem or ""))
+        if tr:
+            stem_updates.append((tr, int(sid)))
+    if stem_updates:
+        conn.executemany("UPDATE lexical_stems SET translit = ? WHERE stem_id = ?", stem_updates)
+    return {"roots_updated": len(root_updates), "stems_updated": len(stem_updates)}
+
+
 class _LexiconWriter:
     def __init__(self, conn: sqlite3.Connection, lexicons: Dict[str, Dict[str, Any]]):
         self.conn = conn
@@ -396,14 +504,16 @@ class _LexiconWriter:
         self.stem_ids: Dict[str, Tuple[int, int, int]] = {}
         for r in conn.execute(
             """
-            SELECT ls.lemma_key, ls.stem_id, scl.concept_id, scl.default_sense_id
+            SELECT ls.lemma_key, ls.stem_id, scl.concept_id, scl.default_sense_id, tc.concept_slug
             FROM lexical_stems ls
             JOIN stem_concept_links scl ON scl.stem_id = ls.stem_id
             JOIN trilingual_concepts tc ON tc.concept_id = scl.concept_id
             WHERE ls.lemma_key IS NOT NULL AND tc.concept_slug LIKE 'LEX\\_%' ESCAPE '\\'
             """
         ):
-            self.stem_ids[str(r[0])] = (int(r[1]), int(r[2]), int(r[3]))
+            lkey = str(r[0])
+            if str(r[4]) == _lex_concept_slug(lkey):
+                self.stem_ids[lkey] = (int(r[1]), int(r[2]), int(r[3]))
         self.used_root_labels: Dict[Tuple[str, str], int] = {}
         for r in conn.execute("SELECT lang, root_key, MAX(homograph_no) FROM core_roots GROUP BY lang, root_key"):
             self.used_root_labels[(str(r[0]), str(r[1]))] = int(r[2])
@@ -415,12 +525,13 @@ class _LexiconWriter:
     def _refresh_root(self, rid: int, lang: str, e: Any) -> None:
         label = (e.root_label or e.root_key).strip() or e.root_key
         idea = (e.root_gloss or e.gloss or label)[:240]
+        tr = _entry_translit(lang, label)
         row = self.conn.execute("SELECT root_key FROM core_roots WHERE root_id = ?", (rid,)).fetchone()
         if row and str(row[0]) != label:
             hom = self.used_root_labels.get((lang, label), 0) + 1
             self.used_root_labels[(lang, label)] = hom
             self.conn.execute("UPDATE core_roots SET root_key = ?, homograph_no = ? WHERE root_id = ?", (label, hom, rid))
-        self.conn.execute("UPDATE core_roots SET core_idea = ?, root_source = ? WHERE root_id = ?", (idea, e.root_source, rid))
+        self.conn.execute("UPDATE core_roots SET translit = ?, core_idea = ?, root_source = ? WHERE root_id = ?", (tr, idea, e.root_source, rid))
 
     def _root_id(self, e: Any) -> int:
         lang = "arc" if e.lang == "arc" else e.lang
@@ -435,25 +546,35 @@ class _LexiconWriter:
         label = (e.root_label or e.root_key).strip() or e.root_key
         hom = self.used_root_labels.get((lang, label), 0) + 1
         self.used_root_labels[(lang, label)] = hom
+        tr = _entry_translit(lang, label)
         cur = self.conn.execute(
             "INSERT INTO core_roots (lang, root_key, homograph_no, translit, core_idea, source_key, root_source) VALUES (?, ?, ?, ?, ?, ?, ?)",
-            (lang, label, hom, None, (e.root_gloss or e.gloss or label)[:240], e.root_key, e.root_source),
+            (lang, label, hom, tr, (e.root_gloss or e.gloss or label)[:240], e.root_key, e.root_source),
         )
         rid = int(cur.lastrowid)
         self.root_ids[key] = rid
         return rid
 
-    def _refresh_stem(self, hit: Tuple[int, int, int], e: Any) -> None:
+    def _refresh_stem(self, hit: Tuple[int, int, int], e: Any, is_content: Optional[bool] = None) -> None:
         sid, cid, sense = hit
         rid = self._root_id(e)
         pos = POS_MAP.get(e.pos, e.pos)
         if pos not in ("N", "V", "ADJ", "ADV", "PRON", "PREP", "CONJ", "PART", "NUM", "INTERJ", "PROPN"):
             pos = "PART"
-        self.conn.execute(
-            """UPDATE lexical_stems SET root_id = ?, canonical_stem = ?, pos_tag = ?, structural_formula = ?,
-               base_gloss = ?, lemma_source = ? WHERE stem_id = ?""",
-            (rid, e.lemma, pos, e.formula or None, (e.gloss or e.lemma)[:240], e.source, sid),
-        )
+        tr = _entry_translit(e.lang, e.lemma)
+        if is_content is None:
+            self.conn.execute(
+                """UPDATE lexical_stems SET root_id = ?, canonical_stem = ?, pos_tag = ?, structural_formula = ?,
+                   base_gloss = ?, lemma_source = ?, translit = ? WHERE stem_id = ?""",
+                (rid, e.lemma, pos, e.formula or None, (e.gloss or e.lemma)[:240], e.source, tr, sid),
+            )
+        else:
+            self.conn.execute(
+                """UPDATE lexical_stems SET root_id = ?, canonical_stem = ?, pos_tag = ?, structural_formula = ?,
+                   base_gloss = ?, lemma_source = ?, is_content = ?, translit = ? WHERE stem_id = ?""",
+                (rid, e.lemma, pos, e.formula or None, (e.gloss or e.lemma)[:240], e.source,
+                 1 if is_content else 0, tr, sid),
+            )
         note = f"{e.lemma} ({e.strongs or e.lemma_key}) — family {e.root_label or e.root_key}"
         if e.root_gloss:
             note += f": {e.root_gloss}"
@@ -468,7 +589,7 @@ class _LexiconWriter:
             ((e.gloss or e.lemma)[:120], f"Lexical gloss of {e.lemma} ({e.source})", sense, cid),
         )
 
-    def stem_for(self, lemma_key: str, lang_name: str) -> Optional[Tuple[int, int, int]]:
+    def stem_for(self, lemma_key: str, lang_name: str, is_content: Optional[bool] = None) -> Optional[Tuple[int, int, int]]:
         """(stem_id, concept_id, default_sense_id) for a gold lemma, created on first use."""
         hit = self.stem_ids.get(lemma_key)
         if hit and lemma_key in self.fresh_stems:
@@ -477,7 +598,7 @@ class _LexiconWriter:
         if e is None:
             return hit
         if hit:
-            self._refresh_stem(hit, e)
+            self._refresh_stem(hit, e, is_content=is_content)
             self.fresh_stems.add(lemma_key)
             return hit
         self.fresh_stems.add(lemma_key)
@@ -485,6 +606,8 @@ class _LexiconWriter:
         pos = POS_MAP.get(e.pos, e.pos)
         if pos not in ("N", "V", "ADJ", "ADV", "PRON", "PREP", "CONJ", "PART", "NUM", "INTERJ", "PROPN"):
             pos = "PART"
+        ic_val = 1 if (is_content is None or is_content) else 0
+        tr = _entry_translit(e.lang, e.lemma)
         row = self.conn.execute("SELECT stem_id FROM lexical_stems WHERE lemma_key = ?", (lemma_key,)).fetchone()
         if not row:
             # A row left by an older build with the same identity: adopt it rather than collide.
@@ -497,23 +620,28 @@ class _LexiconWriter:
                 self.conn.execute(
                     """UPDATE lexical_stems SET root_id = ?, secondary_root_id = NULL, affix_bundle_id = NULL,
                        stem_pattern_morph_id = NULL, deriv_suffix_morph_id = NULL, structural_formula = ?,
-                       base_gloss = ?, lemma_key = ?, lemma_source = ? WHERE stem_id = ?""",
-                    (rid, e.formula or None, (e.gloss or e.lemma)[:240], lemma_key, e.source, int(row[0])),
+                       base_gloss = ?, lemma_key = ?, lemma_source = ?, is_content = ?, translit = ? WHERE stem_id = ?""",
+                    (rid, e.formula or None, (e.gloss or e.lemma)[:240], lemma_key, e.source, ic_val, tr, int(row[0])),
                 )
         if row:
             sid = int(row[0])
+            self.conn.execute(
+                """UPDATE lexical_stems SET root_id = ?, canonical_stem = ?, pos_tag = ?, structural_formula = ?,
+                   base_gloss = ?, lemma_source = ?, is_content = ?, translit = ? WHERE stem_id = ?""",
+                (rid, e.lemma, pos, e.formula or None, (e.gloss or e.lemma)[:240], e.source, ic_val, tr, sid),
+            )
         else:
             cur = self.conn.execute(
                 """
                 INSERT INTO lexical_stems (lang, root_id, canonical_stem, pos_tag, ext_strongs,
-                                           structural_formula, base_gloss, lemma_key, lemma_source)
-                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+                                           structural_formula, base_gloss, lemma_key, lemma_source, is_content, translit)
+                VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
                 """,
                 (e.lang, rid, e.lemma, pos, lemma_key, e.formula or None,
-                 (e.gloss or e.lemma)[:240], lemma_key, e.source),
+                 (e.gloss or e.lemma)[:240], lemma_key, e.source, ic_val, tr),
             )
             sid = int(cur.lastrowid)
-        slug = "LEX_" + re.sub(r"[^A-Za-z0-9]+", "_", lemma_key).strip("_").upper()
+        slug = _lex_concept_slug(lemma_key)
         crow = self.conn.execute("SELECT concept_id FROM trilingual_concepts WHERE concept_slug = ?", (slug,)).fetchone()
         if crow:
             cid = int(crow[0])
@@ -631,11 +759,16 @@ def build_gold_concordance(
     vs = _versification()
 
     say("Loading lexicons")
-    lexicons = {name: mods[name].load_lexicon() for name in languages}
+    # Shallow-copy Latin only so dynamic verse-attested parallel PROPNs never mutate cached latin._LEXICON,
+    # while keeping Greek's live dict reference so glaux.fill_untagged_lemmas() additions stay visible.
+    lexicons = {
+        name: (dict(mods[name].load_lexicon()) if name == "latin" else mods[name].load_lexicon())
+        for name in languages
+    }
     # Hub linking needs every language's lexicon even on a one-language run.
     for name in ("hebrew", "greek", "latin"):
         if name not in lexicons:
-            lexicons[name] = mods[name].load_lexicon()
+            lexicons[name] = dict(mods[name].load_lexicon()) if name == "latin" else mods[name].load_lexicon()
 
     books = [BOOKS_BY_SLUG[book_slug]] if book_slug else list(BOOKS)
     book_orders = [b.order for b in books] if book_slug else None
@@ -644,6 +777,7 @@ def build_gold_concordance(
     heuristic_left = int(conn.execute("SELECT COUNT(*) FROM lexical_stems WHERE lemma_key IS NULL").fetchone()[0])
     say("Removing machine-made rows")
     removed = reset_machine_rows(conn, None if heuristic_left else book_orders)
+    repaired_lex = _repair_collided_lex_concepts(conn)
 
     hub_colours_changed = apply_hub_key_colours(conn)
     hub_texts = refresh_curated_hubs(conn)
@@ -654,6 +788,52 @@ def build_gold_concordance(
     word_morph = {"heb": _morph_id(conn, "heb", "H:WORD"), "arc": _morph_id(conn, "arc", "A:WORD"),
                   "grc": _morph_id(conn, "grc", "G:WORD"), "lat": _morph_id(conn, "lat", "L:WORD")}
     eng_sg = _morph_id(conn, "eng", "ENG:SG")
+    morph_cache: Dict[Tuple[str, str], int] = {
+        (str(r[0]), str(r[1])): int(r[2])
+        for r in conn.execute("SELECT lang, morph_code, morph_id FROM morpheme_catalog")
+    }
+    try:
+        from .lexica import glaux as _glaux_mod
+        glaux_mod = _glaux_mod if _glaux_mod.corpus_available() else None
+    except Exception:
+        glaux_mod = None
+    lat_morph_legend: Optional[Dict[str, str]] = None
+
+    def _describe_morph(code: str, morph_code: str) -> str:
+        nonlocal lat_morph_legend
+        if morph_code.startswith("O:"):
+            return mods["hebrew"].morph_description(morph_code) or morph_code
+        if morph_code.startswith("R:"):
+            return mods["greek"].morph_legend([morph_code]).get(morph_code) or morph_code
+        if morph_code.startswith("A:") and glaux_mod is not None:
+            return glaux_mod.describe_postag(morph_code) or morph_code
+        if morph_code.startswith("L:"):
+            if lat_morph_legend is None:
+                lat_morph_legend = mods["latin"].morph_legend()
+            if morph_code in lat_morph_legend:
+                return lat_morph_legend[morph_code]
+            if "," in morph_code:
+                parts = [p if p.startswith("L:") else "L:" + p for p in morph_code.split(",")]
+                texts = [lat_morph_legend.get(p, "") for p in parts]
+                if any(texts):
+                    return " | ".join(t or p for t, p in zip(texts, parts))
+        return morph_code
+
+    def morph_id_for(code: str, morph_code: Optional[str]) -> int:
+        if not morph_code:
+            return word_morph.get(code, word_morph["heb"])
+        k = (code, morph_code)
+        mid = morph_cache.get(k)
+        if mid is None:
+            desc = _describe_morph(code, morph_code)[:320]
+            cur = conn.execute(
+                "INSERT INTO morpheme_catalog (lang, morph_slot, morph_code, affix_form, grammatical_fn) VALUES (?, 'inflection', ?, NULL, ?)",
+                (code, morph_code, desc),
+            )
+            mid = int(cur.lastrowid)
+            morph_cache[k] = mid
+        return mid
+
     bundle_cache: Dict[Tuple[str, Tuple[str, ...]], int] = {}
     form_cache: Dict[Tuple[str, str], int] = {
         (str(r[0]), str(r[1])): int(r[2]) for r in conn.execute("SELECT lang, surface_text, form_id FROM surface_forms")
@@ -694,7 +874,8 @@ def build_gold_concordance(
     occupied = {(int(r[0]), str(r[1]), int(r[2])) for r in conn.execute(
         "SELECT anchor_verse_id, lang_stream, slot_seq FROM word_anchors")}
 
-    stats: Dict[str, Any] = {"removed": removed, "hub_links_missing": hubs["missing"],
+    stats: Dict[str, Any] = {"removed": removed, "repaired_lex_concepts": repaired_lex,
+                             "hub_links_missing": hubs["missing"],
                              "hub_colours_changed": hub_colours_changed, "hub_texts": hub_texts, "languages": {}}
     next_slot = int(conn.execute("SELECT COALESCE(MAX(slot_id), 0) FROM word_anchors").fetchone()[0]) + 1
     # verse -> per stream -> list of (slot_id, stem_id)
@@ -715,74 +896,143 @@ def build_gold_concordance(
             chapters = chapters[:max_chapters]
         say(f"Tagging {lang_name}: {len(chapters)} chapters")
         wa_rows: List[Tuple[int, int, str, int]] = []
-        st_rows: List[Tuple[int, int, int, int, int, int, int]] = []
+        st_rows: List[Tuple[int, int, int, int, int, int, int, int]] = []
+
+        # Group chapters by book so Greek OT books can be aligned to GLAUx once per book.
+        chapters_by_book: Dict[str, List[Tuple[int, int]]] = defaultdict(list)
+        book_order_seen: List[str] = []
         for ch_row in chapters:
             slug = str(ch_row[1])
             if slug not in BOOKS_BY_SLUG:
                 continue
-            book = BOOKS_BY_SLUG[slug]
-            ch = int(ch_row[2])
-            verses = {int(v[0]): str(v[1] or "") for v in conn.execute(
-                "SELECT verse, critical_text FROM verses WHERE chapter_id = ? ORDER BY verse", (int(ch_row[0]),))}
-            verses = {v: t for v, t in verses.items() if t.strip()}
-            if not verses:
-                continue
-            tagged = mod.tag_chapter(slug, ch, verses)
-            for vnum, tags in tagged.items():
-                targets = [(book.order, c, v) for (c, v) in (vs.to_saints(lang_name, slug, ch, vnum) or [])]
-                lstat["tokens"] += len(tags)
-                if not targets:
-                    lstat["tokens_in_unmapped_verses"] += len(tags)
-                    lstat["unmapped_verses"] += 1
-                    if len(unmapped_examples) < 40:
-                        unmapped_examples.append(f"{slug} {ch}:{vnum}")
+            if slug not in chapters_by_book:
+                book_order_seen.append(slug)
+            chapters_by_book[slug].append((int(ch_row[0]), int(ch_row[2])))
+
+        def _emit_verse_tokens(book: BookSpec, avid: int, tags: Sequence[Any]) -> None:
+            nonlocal next_slot
+            for t in tags:
+                if t.lemma_key is None:
+                    lstat["untagged"] += 1
                     continue
-                lstat["verses"] += 1
-                # A source verse mapped to several Saints verses is filed under the first (its words are
-                # not split); the others are recorded in the anchor's ref columns.
-                bo, sc, sv = targets[0]
-                try:
-                    avid = make_anchor_verse_id(bo, sc, sv, 0)
-                except ValueError:
-                    lstat["tokens_out_of_range"] += len(tags)
+                is_cont = bool(t.is_content)
+                e = lexicons[lang_name].get(t.lemma_key)
+                if e is None:
+                    lstat["lemma_missing_from_lexicon"] += 1
                     continue
-                src_ref = f"{book.usfm_code.title()}.{ch}.{vnum}"
-                ar = anchor_rows.setdefault(avid, {"book": book, "ch": sc, "v": sv, "heb": [], "grc": [], "lat": []})
-                ar[LANG_NAME_TO_CODE[lang_name]].append(src_ref)
-                for t in tags:
-                    if t.lemma_key is None:
-                        lstat["untagged"] += 1
-                        continue
-                    if not t.is_content:
-                        lstat["function_words"] += 1
-                        continue
-                    e = lexicons[lang_name].get(t.lemma_key)
-                    if e is None:
-                        lstat["lemma_missing_from_lexicon"] += 1
-                        continue
-                    hit = writer.stem_for(t.lemma_key, lang_name)
-                    if hit is None:
-                        lstat["lemma_missing_from_lexicon"] += 1
-                        continue
-                    stem_id, _cid, sense_id = hit
-                    code = e.lang
-                    stream = _stream_for("grc" if code == "grc" else code, book)
-                    if (avid, stream, stem_id) in kept_words:
-                        kept_words.discard((avid, stream, stem_id))
-                        lstat["kept_human_edited"] += 1
-                        continue
-                    seq = t.index * 10
-                    while (avid, stream, seq) in occupied:
-                        seq += 1  # two source verses filed under one Saints verse
-                    occupied.add((avid, stream, seq))
-                    slot = next_slot
-                    next_slot += 1
-                    wa_rows.append((slot, avid, stream, seq))
-                    st_rows.append((slot, form_id(code, t.surface), bundle(code, tuple(t.prefixes)), stem_id,
-                                    word_morph.get(code, word_morph["heb"]), sense_id, eng_sg))
+                hit = writer.stem_for(t.lemma_key, lang_name, is_content=is_cont)
+                if hit is None:
+                    lstat["lemma_missing_from_lexicon"] += 1
+                    continue
+                stem_id, _cid, sense_id = hit
+                code = e.lang
+                stream = _stream_for("grc" if code == "grc" else code, book)
+                if (avid, stream, stem_id) in kept_words:
+                    kept_words.discard((avid, stream, stem_id))
+                    lstat["kept_human_edited"] += 1
+                    continue
+                seq = t.index * 10
+                while (avid, stream, seq) in occupied:
+                    seq += 1  # two source verses filed under one Saints verse
+                occupied.add((avid, stream, seq))
+                slot = next_slot
+                next_slot += 1
+                tmorph = getattr(t, "morph", None)
+                wa_rows.append((slot, avid, stream, seq))
+                st_rows.append((slot, form_id(code, t.surface), bundle(code, tuple(t.prefixes)), stem_id,
+                                morph_id_for(code, tmorph), sense_id, eng_sg, 1 if is_cont else 0))
+                if is_cont:
                     verse_hits[avid][stream].append((slot, stem_id))
-                    lstat["indexed"] += 1
-                    lstat[f"method:{t.method}"] += 1
+                    lstat["content_words"] += 1
+                else:
+                    lstat["function_words"] += 1
+                if tmorph:
+                    lstat["with_morph"] += 1
+                lstat["indexed"] += 1
+                lstat[f"method:{t.method}"] += 1
+
+        pending_lat_verses: List[Tuple[BookSpec, int, str, List[Any]]] = []
+
+        for slug in book_order_seen:
+            book = BOOKS_BY_SLUG[slug]
+            book_texts: Dict[int, Dict[int, str]] = {}
+            for ch_id, ch in chapters_by_book[slug]:
+                verses = {int(v[0]): str(v[1] or "") for v in conn.execute(
+                    "SELECT verse, critical_text FROM verses WHERE chapter_id = ? ORDER BY verse", (ch_id,))}
+                verses = {v: t for v, t in verses.items() if t.strip()}
+                if verses:
+                    book_texts[ch] = verses
+            use_glaux = (
+                glaux_mod is not None
+                and lang_name == "greek"
+                and book.testament != "NT"
+                and slug in glaux_mod.BOOK_FILES
+                and bool(book_texts)
+            )
+            for ch in sorted(book_texts):
+                verses = book_texts[ch]
+                tagged = mod.tag_chapter(slug, ch, verses)
+                if use_glaux:
+                    glaux_mod.fill_untagged_lemmas(slug, ch, tagged, book_texts)
+                    glaux_mod.fill_chapter(slug, ch, tagged, book_texts)
+                for vnum, tags in tagged.items():
+                    targets = [(book.order, c, v) for (c, v) in (vs.to_saints(lang_name, slug, ch, vnum) or [])]
+                    lstat["tokens"] += len(tags)
+                    if targets:
+                        # A source verse mapped to several Saints verses is filed under the first (its words are
+                        # not split); the others are recorded in the anchor's ref columns.
+                        bo, sc, sv = targets[0]
+                        sub = 0
+                    else:
+                        extra = vs.to_extra_site_anchor(lang_name, slug, ch, vnum)
+                        if extra is None:
+                            if vs.is_duplicate_or_placeholder(lang_name, slug, ch, vnum):
+                                lstat["skipped_duplicate_verses"] += 1
+                                lstat["tokens_in_duplicate_verses"] += len(tags)
+                            else:
+                                lstat["tokens_in_unmapped_verses"] += len(tags)
+                                lstat["unmapped_verses"] += 1
+                                if len(unmapped_examples) < 40:
+                                    unmapped_examples.append(f"{slug} {ch}:{vnum}")
+                            continue
+                        bo, sc, sv = book.order, extra[0], extra[1]
+                        sub = vs.EXTRA_SITE_SUBVERSE
+                        lstat["extra_site_verses"] += 1
+                    lstat["verses"] += 1
+                    try:
+                        avid = make_anchor_verse_id(bo, sc, sv, sub)
+                    except ValueError:
+                        lstat["tokens_out_of_range"] += len(tags)
+                        continue
+                    src_ref = f"{book.usfm_code.title()}.{ch}.{vnum}"
+                    ar = anchor_rows.setdefault(
+                        avid, {"book": book, "ch": sc, "v": sv, "sub": sub, "heb": [], "grc": [], "lat": []}
+                    )
+                    ar[LANG_NAME_TO_CODE[lang_name]].append(src_ref)
+                    if lang_name == "latin":
+                        pending_lat_verses.append((book, avid, verses.get(vnum, ""), tags))
+                    else:
+                        _emit_verse_tokens(book, avid, tags)
+
+        if lang_name == "latin" and pending_lat_verses:
+            from .lexica import latin_parallel as _lp
+            par_grc, par_heb = _lp.load_parallel_verses(conn)
+            if par_grc or par_heb:
+                say("Disambiguating untagged Latin against parallel Greek/Hebrew verses")
+                tagged_by_avid: Dict[int, List[Tuple[str, List[Any]]]] = defaultdict(list)
+                for _book, avid, vtext, tags in pending_lat_verses:
+                    tagged_by_avid[avid].append((vtext, tags))
+                existing_lat = _lp.load_existing_latin_lemmas(conn) if (book_slug or max_chapters > 0) else None
+                dis = _lp.ParallelDisambiguator(par_grc, par_heb, lexicons["latin"])
+                dis.fit_from_verses(tagged_by_avid, existing_lat)
+                par_resolved = 0
+                for _book, avid, vtext, tags in pending_lat_verses:
+                    par_resolved += dis.disambiguate_verse(avid, tags, vtext)
+                lstat["parallel_resolved"] = par_resolved
+                for k, cnt in dis.stats.items():
+                    lstat[f"parallel:{k}"] = int(cnt)
+            for book, avid, _vtext, tags in pending_lat_verses:
+                _emit_verse_tokens(book, avid, tags)
         # anchors first (FK)
         new_anchor_rows = []
         for avid, ar in anchor_rows.items():
@@ -790,8 +1040,10 @@ def build_gold_concordance(
                 continue
             existing_anchors.add(avid)
             b = ar["book"]
+            sub = int(ar.get("sub", 0))
+            sref = format_saints_ref(b, ar["ch"], ar["v"], 0) + ("*" if sub == vs.EXTRA_SITE_SUBVERSE else "")
             new_anchor_rows.append((
-                avid, b.order, ar["ch"], ar["v"], 0, format_saints_ref(b, ar["ch"], ar["v"], 0),
+                avid, b.order, ar["ch"], ar["v"], sub, sref,
                 ",".join(ar["heb"]) or None, ",".join(ar["grc"]) or None, ",".join(ar["lat"]) or None,
             ))
         conn.executemany(
@@ -803,13 +1055,16 @@ def build_gold_concordance(
         conn.executemany("INSERT INTO word_anchors (slot_id, anchor_verse_id, lang_stream, slot_seq) VALUES (?, ?, ?, ?)", wa_rows)
         conn.executemany(
             """INSERT INTO stream_tokens (slot_id, form_id, affix_bundle_id, stem_id, infl_morph_id,
-                                          sense_id, eng_infl_morph_id, review_status, human_locked)
-               VALUES (?, ?, ?, ?, ?, ?, ?, 'auto', 0)""",
+                                          sense_id, eng_infl_morph_id, is_content, review_status, human_locked)
+               VALUES (?, ?, ?, ?, ?, ?, ?, ?, 'auto', 0)""",
             st_rows,
         )
         lstat_d = dict(lstat)
         tok = max(lstat.get("tokens", 0), 1)
+        idx_tok = max(lstat.get("indexed", 0), 1)
         lstat_d["indexed_share_of_tokens"] = round(lstat.get("indexed", 0) / tok, 4)
+        lstat_d["content_share_of_tokens"] = round(lstat.get("content_words", 0) / tok, 4)
+        lstat_d["morph_share_of_indexed"] = round(lstat.get("with_morph", 0) / idx_tok, 4)
         lstat_d["untagged_share_of_tokens"] = round(lstat.get("untagged", 0) / tok, 4)
         lstat_d["unmapped_examples"] = unmapped_examples
         stats["languages"][lang_name] = lstat_d
@@ -828,6 +1083,7 @@ def build_gold_concordance(
     say("Rebuilding postings")
     stats["postings"] = rebuild_concordance_postings(conn)
     stats["usage"] = _usage_aggregates(conn)
+    stats["corpus_coverage"] = _corpus_coverage(conn)
     stats["seconds"] = round(time.time() - t0, 1)
     conn.execute(
         "INSERT INTO concordance_build_log (scope, started_at, seconds, stats_json) VALUES (?, strftime('%Y-%m-%dT%H:%M:%SZ','now'), ?, ?)",
@@ -849,10 +1105,12 @@ def build_gold_concordance(
 # ---------------------------------------------------------------------------
 
 def _usage_aggregates(conn: sqlite3.Connection) -> Dict[str, Any]:
-    """Whole-table aggregates (a few seconds on ~950,000 tokens): computed once per build and stored in
+    """Whole-table aggregates (a few seconds on ~1.5M tokens): computed once per build and stored in
     the build log, so Tab 5 does not recount them on every refresh."""
     by_stream = {str(r[0]): int(r[1]) for r in conn.execute(
         "SELECT wa.lang_stream, COUNT(*) FROM stream_tokens st JOIN word_anchors wa ON wa.slot_id = st.slot_id GROUP BY wa.lang_stream")}
+    by_content = {int(r[0]): int(r[1]) for r in conn.execute(
+        "SELECT is_content, COUNT(*) FROM stream_tokens GROUP BY is_content")}
     lemmas_used = {str(r[0]): int(r[1]) for r in conn.execute(
         "SELECT ls.lang, COUNT(DISTINCT ls.stem_id) FROM stream_tokens st JOIN lexical_stems ls ON ls.stem_id = st.stem_id GROUP BY ls.lang")}
     roots_used = {str(r[0]): int(r[1]) for r in conn.execute(
@@ -860,13 +1118,159 @@ def _usage_aggregates(conn: sqlite3.Connection) -> Dict[str, Any]:
            JOIN lexical_stems ls ON ls.stem_id = st.stem_id JOIN core_roots cr ON cr.root_id = ls.root_id GROUP BY cr.lang""")}
     forms_used = {str(r[0]): int(r[1]) for r in conn.execute(
         "SELECT sf.lang, COUNT(DISTINCT sf.form_id) FROM stream_tokens st JOIN surface_forms sf ON sf.form_id = st.form_id GROUP BY sf.lang")}
-    return {"tokens_by_stream": by_stream, "tokens_total": sum(by_stream.values()), "lemmas_used_by_lang": lemmas_used,
-            "roots_used_by_lang": roots_used, "surface_forms_used_by_lang": forms_used}
+    return {
+        "tokens_by_stream": by_stream,
+        "tokens_total": sum(by_stream.values()),
+        "content_tokens_total": by_content.get(1, 0),
+        "function_tokens_total": by_content.get(0, 0),
+        "lemmas_used_by_lang": lemmas_used,
+        "roots_used_by_lang": roots_used,
+        "surface_forms_used_by_lang": forms_used,
+    }
+
+
+def _corpus_coverage(conn: sqlite3.Connection) -> Dict[str, Dict[str, Any]]:
+    """Measure full-corpus coverage across all saved critical texts and indexed ``stream_tokens``
+    directly from live database tables (never from a single-book build-log entry)."""
+    from .concordance import make_anchor_verse_id
+    from .lexica import tokenize_verse
+
+    vs = _versification()
+
+    # 1. Live indexed-token totals grouped by language from stream_tokens + word_anchors
+    indexed_by_lang: Dict[str, Dict[str, int]] = {}
+    for r in conn.execute(
+        """
+        SELECT
+            CASE wa.lang_stream
+                WHEN 'heb_ot' THEN 'hebrew'
+                WHEN 'grc_ot' THEN 'greek'
+                WHEN 'grc_nt' THEN 'greek'
+                WHEN 'lat_bible' THEN 'latin'
+                ELSE wa.lang_stream
+            END AS lang_grp,
+            COUNT(*) AS indexed,
+            SUM(CASE WHEN st.is_content = 1 THEN 1 ELSE 0 END) AS content_words,
+            SUM(CASE WHEN st.is_content = 0 THEN 1 ELSE 0 END) AS function_words,
+            SUM(CASE WHEN mc.morph_code IS NOT NULL
+                      AND mc.morph_code NOT IN ('H:WORD', 'A:WORD', 'G:WORD', 'L:WORD')
+                     THEN 1 ELSE 0 END) AS with_morph
+        FROM stream_tokens st
+        JOIN word_anchors wa ON wa.slot_id = st.slot_id
+        LEFT JOIN morpheme_catalog mc ON mc.morph_id = st.infl_morph_id
+        GROUP BY lang_grp
+        """
+    ):
+        indexed_by_lang[str(r[0])] = {
+            "indexed": int(r[1] or 0),
+            "content_words": int(r[2] or 0),
+            "function_words": int(r[3] or 0),
+            "with_morph": int(r[4] or 0),
+        }
+
+    # 2. Live critical-text token & verse counts across the full saved corpus
+    text_by_lang: Dict[str, Dict[str, int]] = {}
+    for lang_name in ("hebrew", "greek", "latin"):
+        tokens = verses_n = extra_v = dup_v = dup_tok = unmapped_v = unmapped_tok = oor_tok = 0
+        for slug, ch, vnum, txt in conn.execute(
+            """
+            SELECT c.book_slug, c.chapter, v.verse, v.critical_text
+            FROM verses v
+            JOIN chapters c ON c.id = v.chapter_id
+            WHERE c.language = ?
+            """,
+            (lang_name,),
+        ):
+            slug_s = str(slug)
+            if slug_s not in BOOKS_BY_SLUG:
+                continue
+            text = str(txt or "")
+            if not text.strip():
+                continue
+            nt = len(tokenize_verse(text, lang_name))
+            tokens += nt
+            ch_i, v_i = int(ch), int(vnum)
+            book = BOOKS_BY_SLUG[slug_s]
+            targets = vs.to_saints(lang_name, slug_s, ch_i, v_i)
+            if targets:
+                sc, sv = targets[0]
+                sub = 0
+            else:
+                extra = vs.to_extra_site_anchor(lang_name, slug_s, ch_i, v_i)
+                if extra is None:
+                    if vs.is_duplicate_or_placeholder(lang_name, slug_s, ch_i, v_i):
+                        dup_v += 1
+                        dup_tok += nt
+                    else:
+                        unmapped_v += 1
+                        unmapped_tok += nt
+                    continue
+                sc, sv = extra
+                sub = vs.EXTRA_SITE_SUBVERSE
+                extra_v += 1
+            verses_n += 1
+            try:
+                make_anchor_verse_id(book.order, sc, sv, sub)
+            except ValueError:
+                oor_tok += nt
+        if tokens or lang_name in indexed_by_lang:
+            text_by_lang[lang_name] = {
+                "tokens": tokens,
+                "verses": verses_n,
+                "extra_site_verses": extra_v,
+                "skipped_duplicate_verses": dup_v,
+                "tokens_in_duplicate_verses": dup_tok,
+                "unmapped_verses": unmapped_v,
+                "tokens_in_unmapped_verses": unmapped_tok,
+                "tokens_out_of_range": oor_tok,
+            }
+
+    coverage: Dict[str, Dict[str, Any]] = {}
+    for lang_name in ("hebrew", "greek", "latin"):
+        if lang_name not in text_by_lang and lang_name not in indexed_by_lang:
+            continue
+        tinfo = text_by_lang.get(lang_name, {})
+        iinfo = indexed_by_lang.get(lang_name, {})
+        indexed = int(iinfo.get("indexed", 0))
+        content = int(iinfo.get("content_words", 0))
+        func = int(iinfo.get("function_words", 0))
+        with_morph = int(iinfo.get("with_morph", 0))
+        dup_tok = int(tinfo.get("tokens_in_duplicate_verses", 0))
+        unmapped_tok = int(tinfo.get("tokens_in_unmapped_verses", 0))
+        oor_tok = int(tinfo.get("tokens_out_of_range", 0))
+        tokens = int(tinfo.get("tokens", 0))
+        if tokens == 0 and indexed > 0:
+            tokens = indexed
+        untagged = max(0, tokens - indexed - dup_tok - unmapped_tok - oor_tok)
+        tok_den = max(tokens, 1)
+        idx_den = max(indexed, 1)
+        entry: Dict[str, Any] = {
+            "tokens": tokens,
+            "verses": int(tinfo.get("verses", 0)),
+            "indexed": indexed,
+            "content_words": content,
+            "function_words": func,
+            "with_morph": with_morph,
+            "untagged": untagged,
+            "extra_site_verses": int(tinfo.get("extra_site_verses", 0)),
+            "skipped_duplicate_verses": int(tinfo.get("skipped_duplicate_verses", 0)),
+            "tokens_in_duplicate_verses": dup_tok,
+            "unmapped_verses": int(tinfo.get("unmapped_verses", 0)),
+            "tokens_in_unmapped_verses": unmapped_tok,
+            "indexed_share_of_tokens": round(indexed / tok_den, 4),
+            "content_share_of_tokens": round(content / tok_den, 4),
+            "morph_share_of_indexed": round(with_morph / idx_den, 4),
+            "untagged_share_of_tokens": round(untagged / tok_den, 4),
+        }
+        if oor_tok:
+            entry["tokens_out_of_range"] = oor_tok
+        coverage[lang_name] = entry
+    return coverage
 
 
 def gold_stats(conn: sqlite3.Connection) -> Dict[str, Any]:
-    """Counts from the tables plus the last build's coverage figures (aggregates cached by the build
-    and recomputed only when the token count no longer matches)."""
+    """Counts from the tables plus full-corpus coverage figures (aggregates cached by the build
+    and recomputed whenever the token count no longer matches or full-corpus coverage is absent)."""
     ensure_gold_schema(conn)
     q = lambda sql, *a: conn.execute(sql, a).fetchone()[0]  # noqa: E731
     last = conn.execute("SELECT stats_json, seconds, started_at, scope FROM concordance_build_log ORDER BY build_id DESC LIMIT 1").fetchone()
@@ -875,11 +1279,19 @@ def gold_stats(conn: sqlite3.Connection) -> Dict[str, Any]:
     usage = (last_stats or {}).get("usage")
     if not usage or int(usage.get("tokens_total", -1)) != tokens_now:
         usage = _usage_aggregates(conn)
+    coverage = (last_stats or {}).get("corpus_coverage")
+    if (
+        not isinstance(coverage, dict)
+        or not coverage
+        or sum(int(c.get("indexed", 0)) for c in coverage.values()) != tokens_now
+    ):
+        coverage = _corpus_coverage(conn)
     return {
         **usage,
         "tokens_total": tokens_now,
         "alignments": int(q("SELECT COUNT(*) FROM trilingual_alignments")),
         "human_locked_tokens": int(q("SELECT COUNT(*) FROM stream_tokens WHERE human_locked = 1")),
+        "coverage": coverage,
         "last_build": last_stats,
         "last_build_seconds": float(last[1]) if last else None,
         "last_build_at": str(last[2]) if last else None,
@@ -973,11 +1385,36 @@ ATTRIBUTION = [
      "licence": "CC BY-SA 3.0", "link": "https://github.com/morphgnt/morphological-lexicon"},
     {"data": "Greek lemma keys and word families (src field)", "source": "Open Scriptures Greek Word List (GreekResources)",
      "licence": "CC BY 4.0", "link": "https://github.com/openscriptures/GreekResources"},
+    {"data": "Septuagint parsing (word layer)", "source": "GLAUx corpus, A. Keersmaekers (Keersmaekers 2021, LChange); "
+             "LXX source texts from el.wikisource; aligned word by word to the Saints Critical Greek Text",
+     "licence": "CC BY-SA 4.0 (source texts CC BY-SA 3.0)", "link": "https://github.com/alekkeersmaekers/glaux"},
+    {"data": "Parsing of Hebrew and Greek NT words (word layer)", "source": "OSHB morphology; STEPBible TAGNT, TEHMC, TEGMC",
+     "licence": "CC BY 4.0", "link": "https://STEPBible.github.io/STEPBible-Data"},
     {"data": "Latin and Hebrew proper names", "source": "STEPBible TIPNR, Tyndale House Cambridge", "licence": "CC BY 4.0",
      "link": "https://STEPBible.github.io/STEPBible-Data"},
     {"data": "Verse-number correspondences", "source": "OSHB VerseMap.xml, STEPBible TVTMS and the Saints.Bible verse map",
      "licence": "CC BY 4.0", "link": "https://STEPBible.github.io/STEPBible-Data"},
 ]
+
+def _alignment_attribution() -> List[Dict[str, str]]:
+    """English-word links (word layer): the dictionaries the aligner used, from concordance_align.SOURCES."""
+    try:
+        from .concordance_align import SOURCES
+    except Exception:
+        return []
+    links = {"TAGNT": "https://STEPBible.github.io/STEPBible-Data", "TAHOT": "https://STEPBible.github.io/STEPBible-Data",
+             "MACULA-G": "https://github.com/Clear-Bible/macula-greek",
+             "MACULA-H": "https://github.com/Clear-Bible/macula-hebrew"}
+    out = []
+    for key, text in SOURCES.items():
+        if key == "Studio":
+            continue
+        source, _, rest = text.partition(" (")
+        licence = "CC BY 4.0" if "CC BY 4.0" in text else ""
+        out.append({"data": "English-word links (alignment dictionary)", "source": source + (" (" + rest if rest else ""),
+                    "licence": licence, "link": links.get(key, "")})
+    return out
+
 
 # Licence of each pack file: the Greek pack contains MorphGNT-derived families (CC BY-SA 3.0, compatible with
 # 4.0) and the Latin pack Lewis & Short-derived lemmas, glosses and families (CC BY-SA 4.0), so both are
@@ -985,6 +1422,7 @@ ATTRIBUTION = [
 PACK_LICENCES = {
     "heb": "CC BY 4.0", "grc": "CC BY-SA 4.0", "lat": "CC BY-SA 4.0", "hubs": "CC BY 4.0",
     "decoder": "MIT (Saints.Bible code)",
+    "heb-lex": "CC BY 4.0", "grc-lex": "CC BY-SA 4.0", "lat-lex": "CC BY-SA 4.0",
 }
 
 CHANGES_NOTE = (
@@ -1049,10 +1487,11 @@ DECODER_JS_V3 = r"""/**
     if (!pack || pack.schema !== SCHEMA) throw new Error('Saints Concordance: unsupported pack ' + (pack && pack.schema));
     (pack.books || []).forEach(function (b) { self.books[b[0]] = { order: b[0], slug: b[1], usfm: b[2], title: b[3] }; });
     (pack.roots || []).forEach(function (r) {
-      self.roots[r[0]] = { id: r[0], lang: r[1], label: r[2], homograph: r[3], gloss: r[4], source: r[5] };
+      self.roots[r[0]] = { id: r[0], lang: r[1], label: r[2], homograph: r[3], gloss: r[4], source: r[5], translit: r[6] || '' };
     });
     (pack.lemmas || []).forEach(function (l) {
-      var o = { id: l[0], lang: l[1], lemma: l[2], key: l[3], rootId: l[4], pos: l[5], gloss: l[6], formula: l[7] };
+      var o = { id: l[0], lang: l[1], lemma: l[2], key: l[3], rootId: l[4], pos: l[5], gloss: l[6], formula: l[7],
+                content: l[8] !== 0, verseCount: l[9] || 0, translit: l[10] || '' };
       self.lemmas[o.id] = o;
       if (o.key) self.byKey[o.key] = o;
       (self.rootMembers[o.rootId] = self.rootMembers[o.rootId] || []).push(o.id);
@@ -1099,7 +1538,8 @@ DECODER_JS_V3 = r"""/**
     for (id in this.lemmas) {
       if (!this.lemmas.hasOwnProperty(id)) continue;
       l = this.lemmas[id];
-      if (bare(l.lemma).indexOf(q) === 0 || String(l.key).toLowerCase() === q || bare(l.gloss).indexOf(q) !== -1) out.push(l);
+      if (bare(l.lemma).indexOf(q) === 0 || (l.translit && bare(l.translit).indexOf(q) === 0) ||
+          String(l.key).toLowerCase() === q || bare(l.gloss).indexOf(q) !== -1) out.push(l);
       if (out.length >= (limit || 50)) break;
     }
     return out;
@@ -1130,7 +1570,8 @@ def _b64(blob: bytes) -> str:
     return base64.b64encode(blob).decode("ascii")
 
 
-def export_gold_pack(conn: sqlite3.Connection, out_dir: Optional[Any] = None) -> Dict[str, Any]:
+def export_gold_pack(conn: sqlite3.Connection, out_dir: Optional[Any] = None,
+                     extra_stem_ids: Optional[Sequence[int]] = None) -> Dict[str, Any]:
     """Write the website pack: per-language lemma/root tables with delta-varint verse postings, the curated
     colour hubs with their sense postings, the JS decoder, a Word Studies CSV for the curated hubs, and a
     report whose every number is measured from the files just written."""
@@ -1145,6 +1586,7 @@ def export_gold_pack(conn: sqlite3.Connection, out_dir: Optional[Any] = None) ->
     )
 
     ensure_gold_schema(conn)
+    backfill_transliterations(conn)
     rebuild_concordance_postings(conn)
     target = Path(out_dir) if out_dir else (OUTPUT_ROOT / CONCORDANCE_PACK_DIR_NAME)
     target.mkdir(parents=True, exist_ok=True)
@@ -1156,15 +1598,17 @@ def export_gold_pack(conn: sqlite3.Connection, out_dir: Optional[Any] = None) ->
 
     for pack_lang, langs in lang_groups.items():
         qmarks = ",".join("?" * len(langs))
-        # verse postings per lemma, straight from the tokens
+        # Verse postings per lemma for content words only (function words stay indexed in studio.db,
+        # but omitting their postings keeps the downloadable website packs compact and focused).
         post: Dict[int, set] = defaultdict(set)
         form_post: Dict[int, set] = defaultdict(set)
         occ = 0
         for r in conn.execute(
             f"""SELECT st.stem_id, wa.anchor_verse_id, st.form_id FROM stream_tokens st
                 JOIN word_anchors wa ON wa.slot_id = st.slot_id
+                JOIN versification_anchors va ON va.anchor_verse_id = wa.anchor_verse_id
                 JOIN lexical_stems ls ON ls.stem_id = st.stem_id
-                WHERE ls.lang IN ({qmarks})""", langs):
+                WHERE ls.lang IN ({qmarks}) AND st.is_content = 1 AND va.subverse = 0""", langs):
             post[int(r[0])].add(int(r[1]))
             form_post[int(r[2])].add(int(r[1]))
             occ += 1
@@ -1172,17 +1616,21 @@ def export_gold_pack(conn: sqlite3.Connection, out_dir: Optional[Any] = None) ->
             continue
         stem_rows = conn.execute(
             f"""SELECT ls.stem_id, ls.lang, ls.canonical_stem, ls.lemma_key, ls.root_id, ls.pos_tag,
-                       ls.base_gloss, COALESCE(ls.structural_formula, '')
+                       ls.base_gloss, COALESCE(ls.structural_formula, ''), COALESCE(ls.translit, '')
                 FROM lexical_stems ls WHERE ls.lang IN ({qmarks}) ORDER BY ls.stem_id""", langs).fetchall()
-        lemmas = [[int(r[0]), str(r[1]), str(r[2]), str(r[3] or ""), int(r[4]), str(r[5]), str(r[6]), str(r[7])]
-                  for r in stem_rows if int(r[0]) in post]
+        # 9th field (idx 8): 1 = content word with verse postings, 0 = function word listed only so the per-book
+        # word layer's lemma ids resolve; idx 9 = verse count; idx 10 = English-friendly Latinized transliteration
+        extra = set(extra_stem_ids or ())
+        lemmas = [[int(r[0]), str(r[1]), str(r[2]), str(r[3] or ""), int(r[4]), str(r[5]), str(r[6]), str(r[7]),
+                   1 if int(r[0]) in post else 0, len(post.get(int(r[0]), ())), str(r[8] or "")]
+                  for r in stem_rows if int(r[0]) in post or int(r[0]) in extra]
         root_ids = sorted({row[4] for row in lemmas})
         roots = []
         for rid in root_ids:
             rr = conn.execute(
-                "SELECT root_id, lang, root_key, homograph_no, core_idea, COALESCE(root_source, '') FROM core_roots WHERE root_id = ?",
+                "SELECT root_id, lang, root_key, homograph_no, core_idea, COALESCE(root_source, ''), COALESCE(translit, '') FROM core_roots WHERE root_id = ?",
                 (rid,)).fetchone()
-            roots.append([int(rr[0]), str(rr[1]), str(rr[2]), int(rr[3]), str(rr[4]), str(rr[5])])
+            roots.append([int(rr[0]), str(rr[1]), str(rr[2]), int(rr[3]), str(rr[4]), str(rr[5]), str(rr[6])])
         lemma_postings = {str(k): _b64(encode_delta_varints(sorted(v))) for k, v in sorted(post.items())}
         payload = {
             "schema": PACK_SCHEMA,
@@ -1200,6 +1648,15 @@ def export_gold_pack(conn: sqlite3.Connection, out_dir: Optional[Any] = None) ->
         gz_path = target / f"saints-concordance-{pack_lang}.json.gz"
         with gzip.open(gz_path, "wb", compresslevel=9) as fh:
             fh.write(raw)
+        # Lemma-only index for search boxes and word cards (no postings; idx 9 = verse count, idx 10 = translit)
+        lex_payload = dict(payload)
+        lex_payload.pop("lemma_postings")
+        lex_payload["schema"] = PACK_SCHEMA + ".lex"
+        lex_payload["lemmas"] = lemmas
+        lex_path = target / f"saints-concordance-{pack_lang}-lex.json.gz"
+        with gzip.open(lex_path, "wb", compresslevel=9) as fh:
+            fh.write(json.dumps(lex_payload, ensure_ascii=False, separators=(",", ":")).encode("utf-8"))
+        written[f"{pack_lang}-lex"] = str(lex_path)
         # Honest baseline: the same postings keyed by surface form instead of lemma, same encoding
         surface_postings = {str(k): _b64(encode_delta_varints(sorted(v))) for k, v in form_post.items()}
         base_raw = json.dumps({"forms": len(form_post), "form_postings": surface_postings},
@@ -1221,7 +1678,11 @@ def export_gold_pack(conn: sqlite3.Connection, out_dir: Optional[Any] = None) ->
     # Curated colour hubs
     hubs = []
     hub_sense_post: Dict[int, set] = defaultdict(set)
-    for r in conn.execute("SELECT sense_id, anchor_verse_id FROM trilingual_alignments"):
+    for r in conn.execute(
+        """SELECT ta.sense_id, ta.anchor_verse_id FROM trilingual_alignments ta
+           JOIN versification_anchors va ON va.anchor_verse_id = ta.anchor_verse_id
+           WHERE va.subverse = 0"""
+    ):
         hub_sense_post[int(r[0])].add(int(r[1]))
     for c in conn.execute(
         "SELECT concept_id, concept_slug, eng_base_word, theme_colour, summary_note FROM trilingual_concepts WHERE theme_colour IS NOT NULL ORDER BY concept_id"):
@@ -1267,13 +1728,17 @@ def export_gold_pack(conn: sqlite3.Connection, out_dir: Optional[Any] = None) ->
             removed_old.append(old)
 
     stats = gold_stats(conn)
+    # Always recompute full-corpus coverage live from DB tables during pack export so a single-book
+    # incremental build in concordance_build_log can never overwrite full-corpus pack statistics.
+    live_coverage = _corpus_coverage(conn)
+    stats["coverage"] = live_coverage
     manifest = {
         "schema": PACK_SCHEMA,
         "files": {k: Path(v).name for k, v in written.items()},
         "licences": {Path(written[k]).name: PACK_LICENCES[k] for k in written if k in PACK_LICENCES},
         "measured": measured,
-        "coverage": (stats.get("last_build") or {}).get("languages"),
-        "attribution": ATTRIBUTION,
+        "coverage": live_coverage,
+        "attribution": ATTRIBUTION + _alignment_attribution(),
         "changes": CHANGES_NOTE,
     }
     (target / "manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=1), encoding="utf-8")
@@ -1305,7 +1770,7 @@ def _write_hub_csv(conn: sqlite3.Connection, csv_path: Any) -> int:
         JOIN saints_senses ss ON ss.sense_id = ta.sense_id
         JOIN trilingual_concepts tc ON tc.concept_id = ss.concept_id
         LEFT JOIN morpheme_catalog em ON em.morph_id = ta.eng_infl_morph_id
-        WHERE tc.theme_colour IS NOT NULL
+        WHERE tc.theme_colour IS NOT NULL AND va.subverse = 0
         ORDER BY ta.anchor_verse_id, ta.unit_seq
         """
     ).fetchall()
@@ -1335,16 +1800,29 @@ def _write_hub_csv(conn: sqlite3.Connection, csv_path: Any) -> int:
 def _report_markdown(measured: Dict[str, Any], stats: Dict[str, Any]) -> str:
     lines = ["# Saints Concordance — build report", "",
              "Every number below is measured from the database and the files just written.", ""]
-    cov = (stats.get("last_build") or {}).get("languages") or {}
+    cov = stats.get("coverage") or (stats.get("last_build") or {}).get("languages") or {}
     if cov:
         lines += ["## Coverage of the critical texts", "",
-                  "| Language | Tokens | Indexed (content words) | Function words | Untagged | In verses without a Saints counterpart |",
-                  "|---|---:|---:|---:|---:|---:|"]
+                  "| Language | Tokens | Indexed (all tagged) | Content words | Function words | Parsed (morph) | Untagged | Extra-site verses (studio.db) | Skipped dup/placeholder tokens |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
         for lang, c in cov.items():
-            lines.append(f"| {lang} | {c.get('tokens', 0):,} | {c.get('indexed', 0):,} | {c.get('function_words', 0):,} | "
-                         f"{c.get('untagged', 0):,} | {c.get('tokens_in_unmapped_verses', 0):,} |")
-        lines.append("")
-    lines += ["## Pack files", "",
+            tok = int(c.get("tokens", 0))
+            idx = int(c.get("indexed", 0))
+            pct = (100.0 * idx / tok) if tok else 0.0
+            cont = int(c.get("content_words", idx))
+            func = int(c.get("function_words", 0))
+            morph = int(c.get("with_morph", 0))
+            lines.append(
+                f"| {lang} | {tok:,} | {idx:,} ({pct:.1f}%) | {cont:,} | {func:,} | {morph:,} | "
+                f"{c.get('untagged', 0):,} | {c.get('extra_site_verses', 0):,} | {c.get('tokens_in_duplicate_verses', 0):,} |"
+            )
+        lines += ["",
+                  "All tagged tokens (content and function words) across every non-duplicate verse are indexed in `studio.db` "
+                  "with their morphological parses; non-duplicate MT / TR / Theodotion / Vulgate verses absent from Saints.Bible "
+                  "are stored under dedicated extra-site anchors (`subverse = 9`, marked `*`), while confirmed duplicate and "
+                  "placeholder rows are skipped so no word is counted twice. The downloadable website packs below carry live "
+                  "Saints.Bible (`subverse = 0`) content-word postings only so every published link resolves on the site.", ""]
+    lines += ["## Pack files (content-word postings)", "",
               "| File | Lemmas | Roots | Surface forms | Lemma-verse pairs | Raw JSON | Gzip | Same postings keyed by surface form (gzip) |",
               "|---|---:|---:|---:|---:|---:|---:|---:|"]
     for lang in ("heb", "grc", "lat"):

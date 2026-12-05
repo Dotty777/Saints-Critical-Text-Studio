@@ -1,8 +1,8 @@
 # Esther 04 — Saints Latin Critical Text
 
-**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:17:04Z`
+**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:24:48Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,16 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ### Versification & Alignment Notes
 - VulgConte (2009): 4:1 not collated (wording does not match the reference verse)
@@ -36,6 +31,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - VulgConte (2009): 4:3 not collated (wording does not match the reference verse)
 - VulgConte (2009): 4:4 not collated (wording does not match the reference verse)
 - VulgConte (2009): 4:5 not collated (wording does not match the reference verse)
+- VulgConte (2009): 4:6 not collated (wording does not match the reference verse)
 - VulgConte (2009): 4:7 not collated (wording does not match the reference verse)
 - VulgConte (2009): 4:8 not collated (wording does not match the reference verse)
 - VulgConte (2009): 4:9 not collated (wording does not match the reference verse)
@@ -74,21 +70,62 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
+### Esther 4:1
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Mardochæus, / Mardocheus` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Esther 4:2
+- *Disregarded Surface Variant:* kept `(adopted text)` over `ejulatu / heiulatu` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### Esther 4:4
-- **Apparatus:** `induerent eum:` Clem-Saints Clem1598-USFX VulgHetzenauer (1906) **]** **indueret eam:** VulgSistina (1590)
-- *Disregarded Surface Variant:* kept `(adopted text)` over `nuntiaveruntque / nunciaveruntque` (VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgHetzenauer (1906) VulgSistina (1590) **]** **sunt** Stuttgart-BSV
+- **Apparatus:** `sunt` Clem1598-USFX Clem-Saints VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgHetzenauer (1906) VulgSistina (1590) **]** **misit** Stuttgart-BSV
+- **Apparatus:** `misit,` Clem1598-USFX Clem-Saints VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `induerent eum:` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgHetzenauer (1906) **]** **indueret eam:** VulgSistina (1590)
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Esther / Hester`, `nuntiaveruntque / nunciaveruntque` (Stuttgart-BSV, VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Esther 4:5
+- **Apparatus:** `ei` Clem1598-USFX Clem-Saints VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Athach / Athac`, `Mardochæum, / Mardocheum` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Esther 4:6
-- **Apparatus:** `Egressusque Athach, ivit ad Mardochæum stantem in platea civitatis, ante ostium palatii:` Clem1598-USFX VulgHetzenauer (1906) VulgSistina (1590) **]** **qui translatus fuerat de Ierusalem eo tempore, quo Iechoniam regem Iuda Nabuchodonosor rex Babylonis transtulerat,** VulgConte (2009)
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Athach, / Athac`, `Mardochæum / Mardocheum` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Esther 4:7
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quomodo / quo modo`, `quomodo / quo modo` (VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
+### Esther 4:8
+- **Apparatus:** `Exemplar quoque` Clem1598-USFX Clem-Saints VulgHetzenauer (1906) VulgSistina (1590) **]** **exemplarque** Stuttgart-BSV
+- **Apparatus:** `Susan,` Clem1598-USFX Clem-Saints VulgHetzenauer (1906) VulgSistina (1590) **]** **Susis** Stuttgart-BSV
+
 ### Esther 4:9
-- *Disregarded Surface Variant:* kept `(adopted text)` over `nuntiavit / nunciavit` (VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Athach, / Athac`, `Esther / Hester`, `Mardochæus / Mardocheus`, `nuntiavit / nunciavit` (Stuttgart-BSV, VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Esther 4:10
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Mardochæo: / Mardocheo` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Esther 4:11
+- **Apparatus:** `non vocatus,` Clem1598-USFX Clem-Saints VulgHetzenauer (1906) VulgSistina (1590) **]** **invocatus** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `ditione / dicione` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quomodo / quo modo`, `quomodo / quo modo` (VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
+
+### Esther 4:12
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Mardochæus, / Mardocheus` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Esther 4:13
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Esther, / Hester` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Esther 4:15
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Esther / Hester`, `Mardochæo / Mardocheo` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Esther 4:16
+- **Apparatus:** `Susan repereris,` Clem1598-USFX Clem-Saints VulgHetzenauer (1906) VulgSistina (1590) **]** **Susis reppereris** Stuttgart-BSV
+- **Apparatus:** `et tribus` Clem1598-USFX Clem-Saints VulgHetzenauer (1906) VulgSistina (1590) **]** **ac** Stuttgart-BSV
+- **Apparatus:** `ancillis` Clem1598-USFX Clem-Saints VulgHetzenauer (1906) VulgSistina (1590) **]** **ancillulis** Stuttgart-BSV
+- **Apparatus:** `non vocata,` Clem1598-USFX Clem-Saints VulgHetzenauer (1906) VulgSistina (1590) **]** **invocata** Stuttgart-BSV
+
+### Esther 4:17
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Mardochæus, / Mardocheus`, `Esther / Hester` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -100,7 +137,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: Quæ cum audisset Mardochæus, scidit vestimenta sua, et indutus est sacco, spargens cinerem capiti: et in platea mediæ civitatis voce magna clamabat, ostendens amaritudinem animi sui,
   - `VulgHetzenauer (1906)`: Quæ cum audisset Mardochæus, scidit vestimenta sua, et indutus est sacco, spargens cinerem capiti: et in platea mediæ civitatis voce magna clamabat, ostendens amaritudinem animi sui,
   - `VulgSistina (1590)`: Quae cum audisset Mardochaeus, scidit vestimenta sua, et indutus est sacco, spargens cinerem capiti: et in platea mediae civitatis voce magna clamabat, ostendens amaritudinem animi sui,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quae cum audisset Mardocheus scidit vestimenta sua et indutus est sacco spargens cinerem capiti et in platea mediae civitatis voce magna clamabat ostendens amaritudinem animi sui
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et hoc ejulatu usque ad fores palatii gradiens. Non enim erat licitum indutum sacco aulam regis intrare.
@@ -108,7 +146,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: et hoc ejulatu usque ad fores palatii gradiens. Non enim erat licitum indutum sacco aulam regis intrare.
   - `VulgHetzenauer (1906)`: et hoc eiulatu usque ad fores palatii gradiens. Non enim erat licitum indutum sacco aulam regis intrare.
   - `VulgSistina (1590)`: et hoc eiulatu usque ad fores palatii gradiens. Non enim erat licitum indutum sacco aulam regis intrare.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et hoc heiulatu usque ad fores palatii gradiens non enim erat licitum indutum sacco aulam regis intrare
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** In omnibus quoque provinciis, oppidis, ac locis, ad quæ crudele regis dogma pervenerat, planctus ingens erat apud Judæos, jejunium, ululatus, et fletus, sacco et cinere multis pro strato utentibus.
@@ -116,7 +155,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: In omnibus quoque provinciis, oppidis, ac locis, ad quæ crudele regis dogma pervenerat, planctus ingens erat apud Judæos, jejunium, ululatus, et fletus, sacco et cinere multis pro strato utentibus.
   - `VulgHetzenauer (1906)`: In omnibus quoque provinciis, oppidis, ac locis, ad quæ crudele regis dogma pervenerat, planctus ingens erat apud Iudæos, ieiunium, ululatus, et fletus, sacco et cinere multis pro strato utentibus.
   - `VulgSistina (1590)`: In omnibus quoque provinciis, oppidis, ac locis, ad quae crudele regis dogma pervenerat, planctus ingens erat apud Iudaeos, ieiunium, ululatus, et fletus, sacco et cinere multis pro strato utentibus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: in omnibus quoque provinciis oppidis ac locis ad quae crudele regis dogma pervenerat planctus ingens erat apud Iudaeos ieiunium ululatus et fletus sacco et cinere multis pro strato utentibus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ingressæ autem sunt puellæ Esther et eunuchi, nuntiaveruntque ei. Quod audiens consternata est, et vestem misit, ut ablato sacco induerent eum: quam accipere noluit.
@@ -124,7 +164,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: Ingressæ autem sunt puellæ Esther et eunuchi, nuntiaveruntque ei. Quod audiens consternata est, et vestem misit, ut ablato sacco induerent eum: quam accipere noluit.
   - `VulgHetzenauer (1906)`: Ingressæ autem sunt puellæ Esther et eunuchi, nuntiaveruntque ei. Quod audiens consternata est: et vestem misit, ut ablato sacco induerent eum: quam accipere noluit.
   - `VulgSistina (1590)`: Ingressae autem sunt puellae Esther et eunuchi, nunciaveruntque ei. Quod audiens consternata est: et vestem misit, ut ablato sacco indueret eam: quam accipere noluit.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ingressae sunt autem puellae Hester et eunuchi nuntiaveruntque ei quod audiens consternata est et misit vestem ut ablato sacco induerent eum quam accipere noluit
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Accitoque Athach eunucho, quem rex ministrum ei dederat, præcepit ei ut iret ad Mardochæum, et disceret ab eo cur hoc faceret.
@@ -132,14 +173,15 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: Accitoque Athach eunucho, quem rex ministrum ei dederat, præcepit ei ut iret ad Mardochæum, et disceret ab eo cur hoc faceret.
   - `VulgHetzenauer (1906)`: Accitoque Athach eunucho, quem rex ministrum ei dederat, præcepit ei ut iret ad Mardochæum, et disceret ab eo cur hoc faceret.
   - `VulgSistina (1590)`: Accitoque Athach eunucho, quem rex ministrum ei dederat, praecepit ei ut iret ad Mardochaeum, et disceret ab eo cur hoc faceret.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: accitoque Athac eunucho quem rex ministrum ei dederat praecepit ut iret ad Mardocheum et disceret ab eo cur hoc faceret
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Egressusque Athach, ivit ad Mardochæum stantem in platea civitatis, ante ostium palatii:
   - `Clem1598-USFX`: Egressusque Athach, ivit ad Mardochæum stantem in platea civitatis, ante ostium palatii:
   - `VulgHetzenauer (1906)`: Egressusque Athach, ivit ad Mardochæum stantem in platea civitatis, ante ostium palatii:
-  - `VulgConte (2009)`: qui translatus fuerat de Ierusalem eo tempore, quo Iechoniam regem Iuda Nabuchodonosor rex Babylonis transtulerat,
   - `VulgSistina (1590)`: Egressusque Athach, ivit ad Mardochaeum stantem in platea civitatis, ante ostium palatii:
+  - `Stuttgart-BSV`: egressusque Athac ivit ad Mardocheum stantem in platea civitatis ante ostium palatii
 - **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -148,7 +190,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: qui indicavit ei omnia quæ acciderant: quomodo Aman promisisset ut in thesauros regis pro Judæorum nece inferret argentum.
   - `VulgHetzenauer (1906)`: qui indicavit ei omnia, quæ acciderant, quo modo Aman promisisset, ut in thesauros regis pro Iudæorum nece inferret argentum.
   - `VulgSistina (1590)`: qui indicavit ei omnia, quae acciderant, quo modo Aman promisisset, ut in thesauros regis pro Iudaeorum nece inferret argentum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: qui indicavit ei omnia quae acciderant quomodo Aman promisisset ut in thesauros regis pro Iudaeorum nece inferret argentum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Exemplar quoque edicti, quod pendebat in Susan, dedit ei, ut reginæ ostenderet, et moneret eam ut intraret ad regem et deprecaretur eum pro populo suo.
@@ -156,7 +199,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: Exemplar quoque edicti, quod pendebat in Susan, dedit ei, ut reginæ ostenderet, et moneret eam ut intraret ad regem et deprecaretur eum pro populo suo.
   - `VulgHetzenauer (1906)`: exemplar quoque edicti, quod pendebat in Susan, dedit ei, ut reginæ ostenderet, et moneret eam, ut intraret ad regem, et deprecaretur eum pro populo suo.
   - `VulgSistina (1590)`: exemplar quoque edicti, quod pendebat in Susan, dedit ei, ut reginae ostenderet, et moneret eam, ut intraret ad regem, et deprecaretur eum pro populo suo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: exemplarque edicti quod pendebat in Susis dedit ei ut reginae ostenderet et moneret eam ut intraret ad regem et deprecaretur eum pro populo suo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Regressus Athach, nuntiavit Esther omnia quæ Mardochæus dixerat.
@@ -164,7 +208,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: Regressus Athach, nuntiavit Esther omnia quæ Mardochæus dixerat.
   - `VulgHetzenauer (1906)`: Regressus Athach, nuntiavit Esther omnia, quæ Mardochæus dixerat.
   - `VulgSistina (1590)`: Regressus Athach, nunciavit Esther omnia, quae Mardochaeus dixerat.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: regressus Athac nuntiavit Hester omnia quae Mardocheus dixerat
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quæ respondit ei, et jussit ut diceret Mardochæo:
@@ -172,7 +217,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: Quæ respondit ei, et jussit ut diceret Mardochæo:
   - `VulgHetzenauer (1906)`: Quæ respondit ei, et iussit ut diceret Mardochæo:
   - `VulgSistina (1590)`: Quae respondit ei, et iussit ut diceret Mardochaeo:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quae respondit ei et iussit ut diceret Mardocheo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Omnes servi regis, et cunctæ, quæ sub ditione ejus sunt, norunt provinciæ, quod sive vir, sive mulier non vocatus, interius atrium regis intraverit, absque ulla cunctatione statim interficiatur: nisi forte rex auream virgam ad eum tetenderit pro signo clementiæ, atque ita possit vivere. Ego igitur quomodo ad regem intrare potero, quæ triginta jam diebus non sum vocata ad eum?
@@ -180,7 +226,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: Omnes servi regis, et cunctæ, quæ sub ditione ejus sunt, norunt provinciæ, quod sive vir, sive mulier non vocatus, interius atrium regis intraverit, absque ulla cunctatione statim interficiatur: nisi forte rex auream virgam ad eum tetenderit pro signo clementiæ, atque ita possit vivere. Ego igitur quomodo ad regem intrare potero, quæ triginta jam diebus non sum vocata ad eum?
   - `VulgHetzenauer (1906)`: Omnes servi regis, et cunctæ, quæ sub ditione eius sunt, norunt provinciæ, quod sive vir, sive mulier non vocatus, interius atrium regis intraverit, absque ulla cunctatione statim interficiatur: nisi forte rex auream virgam ad eum tetenderit pro signo clementiæ, atque ita possit vivere. Ego igitur quo modo ad regem intrare potero, quæ triginta iam diebus non sum vocata ad eum?
   - `VulgSistina (1590)`: Omnes servi regis, et cunctae, quae sub ditione eius sunt, norunt provinciae, quod sive vir, sive mulier non vocatus, interius atrium regis intraverit, absque ulla cunctatione statim interficiatur: nisi forte rex auream virgam ad eum tetenderit pro signo clementiae, atque ita possit vivere. Ego igitur quo modo ad regem intrare potero, quae triginta iam diebus non sum vocata ad eum?
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: omnes servi regis et cunctae quae sub dicione eius sunt norunt provinciae quod sive vir sive mulier invocatus interius atrium regis intraverit absque ulla cunctatione statim interficiatur nisi forte rex auream virgam ad eum tetenderit pro signo clementiae atque ita possit vivere ego igitur quomodo ad regem intrare potero quae triginta iam diebus non sum vocata ad eum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quod cum audisset Mardochæus,
@@ -188,7 +235,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: Quod cum audisset Mardochæus,
   - `VulgHetzenauer (1906)`: Quod cum audisset Mardochæus,
   - `VulgSistina (1590)`: Quod cum audisset Mardochaeus,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quod cum audisset Mardocheus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** rursum mandavit Esther, dicens: Ne putes quod animam tuam tantum liberes, quia in domo regis es præ cunctis Judæis:
@@ -196,7 +244,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: rursum mandavit Esther, dicens: Ne putes quod animam tuam tantum liberes, quia in domo regis es præ cunctis Judæis:
   - `VulgHetzenauer (1906)`: rursum mandavit Esther, dicens: Ne putes quod animam tuam tantum liberes, quia in domo regis es præ cunctis Iudæis:
   - `VulgSistina (1590)`: rursum mandavit Esther, dicens: Ne putes quod animam tuam tantum liberes, quia in domo regis es prae cunctis Iudaeis:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: rursum mandavit Hester dicens ne putes quod animam tuam tantum liberes quia in domo regis es prae cunctis Iudaeis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** si enim nunc silueris, per aliam occasionem liberabuntur Judæi: et tu, et domus patris tui, peribitis. Et quis novit utrum idcirco ad regnum veneris, ut in tali tempore parareris?
@@ -204,7 +253,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: si enim nunc silueris, per aliam occasionem liberabuntur Judæi: et tu, et domus patris tui, peribitis. Et quis novit utrum idcirco ad regnum veneris, ut in tali tempore parareris?
   - `VulgHetzenauer (1906)`: si enim nunc silueris, per aliam occasionem liberabuntur Iudæi: et tu, et domus patris tui peribitis. Et quis novit utrum idcirco ad regnum veneris, ut in tali tempore parareris?
   - `VulgSistina (1590)`: si enim nunc silueris, per aliam occasionem liberabuntur Iudaei: et tu, et domus patris tui peribitis. Et quis novit utrum idcirco ad regnum veneris, ut in tali tempore parareris?
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: si enim nunc silueris per aliam occasionem liberabuntur Iudaei et tu et domus patris tui peribitis et quis novit utrum idcirco ad regnum veneris ut in tali tempore parareris
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Rursumque Esther hæc Mardochæo verba mandavit:
@@ -212,7 +262,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: Rursumque Esther hæc Mardochæo verba mandavit:
   - `VulgHetzenauer (1906)`: Rursumque Esther hæc Mardochæo verba mandavit:
   - `VulgSistina (1590)`: Rursumque Esther haec Mardochaeo verba mandavit:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: rursumque Hester haec Mardocheo verba mandavit
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Vade, et congrega omnes Judæos quos in Susan repereris, et orate pro me. Non comedatis et non bibatis tribus diebus et tribus noctibus: et ego cum ancillis meis similiter jejunabo, et tunc ingrediar ad regem contra legem faciens, non vocata, tradensque me morti et periculo.
@@ -220,7 +271,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: Vade, et congrega omnes Judæos quos in Susan repereris, et orate pro me. Non comedatis et non bibatis tribus diebus et tribus noctibus: et ego cum ancillis meis similiter jejunabo, et tunc ingrediar ad regem contra legem faciens, non vocata, tradensque me morti et periculo.
   - `VulgHetzenauer (1906)`: Vade et congrega omnes Iudæos, quos in Susan repereris, et orate pro me. Non comedatis, et non bibatis tribus diebus, et tribus noctibus: et ego cum ancillis meis similiter ieiunabo, et tunc ingrediar ad regem contra legem faciens, non vocata, tradensque me morti et periculo.
   - `VulgSistina (1590)`: Vade et congrega omnes Iudaeos, quos in Susan repereris, et orate pro me. Non comedatis, et non bibatis tribus diebus, et tribus noctibus: et ego cum ancillis meis similiter ieiunabo, et tunc ingrediar ad regem contra legem faciens, non vocata, tradensque me morti et periculo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: vade et congrega omnes Iudaeos quos in Susis reppereris et orate pro me non comedatis et non bibatis tribus diebus ac noctibus et ego cum ancillulis meis similiter ieiunabo et tunc ingrediar ad regem contra legem faciens invocata tradensque me morti et periculo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ivit itaque Mardochæus, et fecit omnia quæ ei Esther præceperat.
@@ -228,4 +280,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Clem-Saints`: Ivit itaque Mardochæus, et fecit omnia quæ ei Esther præceperat.
   - `VulgHetzenauer (1906)`: Ivit itaque Mardochæus, et fecit omnia, quæ ei Esther præceperat.
   - `VulgSistina (1590)`: Ivit itaque Mardochaeus, et fecit omnia, quae ei Esther praeceperat.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ivit itaque Mardocheus et fecit omnia quae ei Hester praeceperat
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

@@ -7,9 +7,9 @@
   "usfm_code": "NUM",
   "chapter": 22,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-18T03:16:23Z",
-  "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
-  "versification_anchor": "Clem-Saints",
+  "updated_at": "2026-11-24T23:23:53Z",
+  "versification": "Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py.",
+  "versification_anchor": "Clem1598-USFX",
   "orthographic_base": "Clem1598-USFX",
   "versification_notes": [],
   "admitted_witnesses": [
@@ -19,16 +19,16 @@
       "tier": 1,
       "weight": 0.88,
       "license": "Public Domain"
-    },
+    }
+  ],
+  "apparatus_witnesses": [
     {
       "siglum": "Clem-Saints",
       "title": "Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering)",
       "tier": 1,
-      "weight": 0.86,
-      "license": "Public Domain"
-    }
-  ],
-  "apparatus_witnesses": [
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
     {
       "siglum": "VulgHetzenauer (1906)",
       "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
@@ -49,6 +49,13 @@
       "tier": 3,
       "license": "Public Domain",
       "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "Stuttgart-BSV",
+      "title": "Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized)",
+      "tier": 5,
+      "license": "Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness)",
+      "role": "apparatus only (recorded, not voting)"
     }
   ],
   "verses": [
@@ -63,18 +70,51 @@
         "Clem-Saints": "Profectique castrametati sunt in campestribus Moab, ubi trans Jordanem Jericho sita est.",
         "VulgHetzenauer (1906)": "Profectique castrametati sunt in campestribus Moab, ubi trans Iordanem Iericho sita est.",
         "VulgConte (2009)": "Profectique castrametati sunt in campestribus Moab, ubi trans Iordanem Iericho sita est.",
-        "VulgSistina (1590)": "Profectique castrametati sunt in campestribus Moab, ubi trans Iordanem Iericho sita est."
+        "VulgSistina (1590)": "Profectique castrametati sunt in campestribus Moab, ubi trans Iordanem Iericho sita est.",
+        "Stuttgart-BSV": "profectique castrametati sunt in campestribus Moab ubi trans Iordanem Hierichus sita est"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Jericho",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Hierichus",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 9,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "iericho",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -90,18 +130,63 @@
         "Clem-Saints": "Videns autem Balac filius Sephor omnia quæ fecerat Israël Amorrhæo,",
         "VulgHetzenauer (1906)": "Videns autem Balac filius Sephor omnia quæ fecerat Israel Amorrhæo,",
         "VulgConte (2009)": "Videns autem Balac filius Sephor omnia quæ fecerat Israel Amorrhæo,",
-        "VulgSistina (1590)": "Videns autem Balac filius Sephor omnia quae fecerat Israel Amorrhaeo,"
+        "VulgSistina (1590)": "Videns autem Balac filius Sephor omnia quae fecerat Israel Amorrhaeo,",
+        "Stuttgart-BSV": "videns autem Balac filius Sepphor omnia quae fecerat Israhel Amorreo"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Sephor",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Sepphor",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 4,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "sephor",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Israël Amorrhæo, / Israhel Amorreo"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -117,18 +202,21 @@
         "Clem-Saints": "et quod pertimuissent eum Moabitæ, et impetum ejus ferre non possent,",
         "VulgHetzenauer (1906)": "et quod pertimuissent eum Moabitæ, et impetum eius ferre non possent,",
         "VulgConte (2009)": "et quod pertimuissent eum Moabitæ, et impetum eius ferre non possent,",
-        "VulgSistina (1590)": "et quod pertimuissent eum Moabitae, et impetum eius ferre non possent,"
+        "VulgSistina (1590)": "et quod pertimuissent eum Moabitae, et impetum eius ferre non possent,",
+        "Stuttgart-BSV": "et quod pertimuissent eum Moabitae et impetum eius ferre non possent"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -144,11 +232,14 @@
         "Clem-Saints": "dixit ad majores natu Madian: Ita delebit hic populus omnes, qui in nostris finibus commorantur, quomodo solet bos herbas usque ad radices carpere. Ipse erat eo tempore rex in Moab.",
         "VulgHetzenauer (1906)": "dixit ad maiores natu Madian: Ita delebit hic populus omnes, qui in nostris finibus commorantur, quo modo solet bos herbas usque ad radices carpere. Ipse erat eo tempore rex in Moab.",
         "VulgConte (2009)": "dixit ad maiores natu Madian: Ita delebit hic populus omnes, qui in nostris finibus commorantur, quo modo solet bos herbas usque ad radices carpere. Ipse erat eo tempore rex in Moab.",
-        "VulgSistina (1590)": "dixit ad maiores natu Madian: Ita delebit hic populus omnes, qui in nostris finibus commorantur, quo modo solet bos herbas usque ad radices carpere. Ipse autem erat eo tempore rex in Moab."
+        "VulgSistina (1590)": "dixit ad maiores natu Madian: Ita delebit hic populus omnes, qui in nostris finibus commorantur, quo modo solet bos herbas usque ad radices carpere. Ipse autem erat eo tempore rex in Moab.",
+        "Stuttgart-BSV": "dixit ad maiores natu Madian ita delebit hic populus omnes qui in nostris finibus commorantur quomodo solet bos herbas usque ad radices carpere ipse erat eo tempore rex in Moab"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -158,8 +249,9 @@
           "slot_index": -1,
           "lemma": "om.",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)"
           ],
@@ -172,7 +264,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 24,
           "word_count": 0,
           "kind": "word",
@@ -200,7 +292,7 @@
           "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -216,11 +308,14 @@
         "Clem-Saints": "Misit ergo nuntios ad Balaam filium Beor ariolum, qui habitabat super flumen terræ filiorum Ammon, ut vocarent eum, et dicerent: Ecce egressus est populus ex Ægypto, qui operuit superficiem terræ, sedens contra me.",
         "VulgHetzenauer (1906)": "Misit ergo nuncios ad Balaam filium Beor ariolum, qui habitabat super flumen terræ filiorum Ammon, ut vocarent eum, et dicerent: Ecce egressus est populus ex Ægypto, qui operuit superficiem terræ, sedens contra me.",
         "VulgConte (2009)": "Misit ergo nuncios ad Balaam filium Beor ariolum, qui habitabat super flumen terræ filiorum Ammon, ut vocarent eum, et dicerent: Ecce egressus est populus ex Ægypto, qui operuit superficiem terræ, sedens contra me.",
-        "VulgSistina (1590)": "Misit ergo nuncios ad Balaam filium Beor ariolum, qui habitabat super flumen terrae filiorum Ammon, ut vocarent eum, et dicerent: Ecce egressus est populus ex Aegypto, qui operuit superficiem terrae, sedens contra me."
+        "VulgSistina (1590)": "Misit ergo nuncios ad Balaam filium Beor ariolum, qui habitabat super flumen terrae filiorum Ammon, ut vocarent eum, et dicerent: Ecce egressus est populus ex Aegypto, qui operuit superficiem terrae, sedens contra me.",
+        "Stuttgart-BSV": "misit ergo nuntios ad Balaam filium Beor ariolum qui habitabat super flumen terrae filiorum Ammon ut vocarent eum et dicerent ecce egressus est populus ex Aegypto qui operuit superficiem terrae sedens contra me"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -243,7 +338,7 @@
           "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -259,11 +354,14 @@
         "Clem-Saints": "Veni igitur, et maledic populo huic, quia fortior me est: si quomodo possim percutere et ejicere eum de terra mea. Novi enim quod benedictus sit cui benedixeris, et maledictus in quem maledicta congesseris.",
         "VulgHetzenauer (1906)": "Veni igitur, et maledic populo huic, quia fortior me est: siquo modo possim percutere et eiicere eum de terra mea. novi enim quod benedictus sit cui benedixeris, et maledictus in quem maledicta congesseris.",
         "VulgConte (2009)": "Veni igitur, et maledic populo huic, quia fortior me est: Si quo modo possim percutere et eiicere eum de terra mea. Novi enim quod benedictus sit cui benedixeris, et maledictus in quem maledicta congesseris.",
-        "VulgSistina (1590)": "Veni igitur, et maledic populo huic, quia fortior me est: siquo modo possim percutere et eiicere eum de terra mea. novi enim quod benedictus sit cui benedixeris, et maledictus in quem maledicta congesseris."
+        "VulgSistina (1590)": "Veni igitur, et maledic populo huic, quia fortior me est: siquo modo possim percutere et eiicere eum de terra mea. novi enim quod benedictus sit cui benedixeris, et maledictus in quem maledicta congesseris.",
+        "Stuttgart-BSV": "veni igitur et maledic populo huic quia fortior me est si quo modo possim percutere et eicere eum de terra mea novi enim quod benedictus sit cui benedixeris et maledictus in quem maledicta congesseris"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -275,18 +373,31 @@
           "kept_form": "(adopted text)",
           "disregarded_forms": [
             "quomodo / quo modo",
+            "quomodo / quo modo",
             "si quomodo / siquo modo",
             "si quomodo / siquo modo"
           ],
           "witnesses": [
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)",
             "VulgSistina (1590)"
           ],
           "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
+        },
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "ejicere / eicere"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -302,18 +413,51 @@
         "Clem-Saints": "Perrexeruntque seniores Moab, et majores natu Madian, habentes divinationis pretium in manibus. Cumque venissent ad Balaam, et narrassent ei omnia verba Balac,",
         "VulgHetzenauer (1906)": "Perrexeruntque seniores Moab, et maiores natu Madian, habentes divinationis pretium in manibus. Cumque venissent ad Balaam, et narrassent ei omnia verba Balac:",
         "VulgConte (2009)": "Perrexeruntque seniores Moab, et maiores natu Madian, habentes divinationis pretium in manibus. Cumque venissent ad Balaam, et narrassent ei omnia verba Balac:",
-        "VulgSistina (1590)": "Perrexeruntque seniores Moab, et maiores natu Madian, habentes divinationis pretium in manibus. Cumque venissent ad Balaam, et narrassent ei omnia verba Balac:"
+        "VulgSistina (1590)": "Perrexeruntque seniores Moab, et maiores natu Madian, habentes divinationis pretium in manibus. Cumque venissent ad Balaam, et narrassent ei omnia verba Balac:",
+        "Stuttgart-BSV": "perrexerunt seniores Moab et maiores natu Madian habentes divinationis pretium in manibus cumque venissent ad Balaam et narrassent ei omnia verba Balac"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Perrexeruntque",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "perrexerunt",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 0,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "perrexeruntque",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -329,11 +473,14 @@
         "Clem-Saints": "ille respondit: Manete hic nocte, et respondebo quidquid mihi dixerit Dominus. Manentibus illis apud Balaam, venit Deus, et ait ad eum:",
         "VulgHetzenauer (1906)": "ille respondit: Manete hic nocte, et respondebo quidquid mihi dixerit Dominus. Manentibus illis apud Balaam, venit Deus, et ait ad eum:",
         "VulgConte (2009)": "ille respondit: Manete hic nocte, et respondebo quidquid mihi dixerit Dominus. Manentibus illis apud Balaam, venit Deus, et ait ad eum:",
-        "VulgSistina (1590)": "ille respondit: Manete hic nocte, et respondebo quidquid mihi dixerit Dominus. Manentibus autem illis apud Balaam, venit Deus, et ait ad eum:"
+        "VulgSistina (1590)": "ille respondit: Manete hic nocte, et respondebo quidquid mihi dixerit Dominus. Manentibus autem illis apud Balaam, venit Deus, et ait ad eum:",
+        "Stuttgart-BSV": "ille respondit manete hic nocte et respondebo quicquid mihi dixerit Dominus manentibus illis apud Balaam venit Deus et ait ad eum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -343,8 +490,9 @@
           "slot_index": -1,
           "lemma": "om.",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)"
           ],
@@ -357,7 +505,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 12,
           "word_count": 0,
           "kind": "word",
@@ -368,8 +516,20 @@
           "credited_witnesses": []
         }
       ],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "quidquid / quicquid"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -385,18 +545,21 @@
         "Clem-Saints": "Quid sibi volunt homines isti apud te?",
         "VulgHetzenauer (1906)": "Quid sibi volunt homines isti apud te?",
         "VulgConte (2009)": "Quid sibi volunt homines isti apud te?",
-        "VulgSistina (1590)": "Quid sibi volunt homines isti apud te?"
+        "VulgSistina (1590)": "Quid sibi volunt homines isti apud te?",
+        "Stuttgart-BSV": "quid sibi volunt homines isti apud te"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -412,18 +575,51 @@
         "Clem-Saints": "Respondit: Balac filius Sephor rex Moabitarum misit ad me,",
         "VulgHetzenauer (1906)": "Respondit: Balac filius Sephor rex Moabitarum misit ad me,",
         "VulgConte (2009)": "Respondit: Balac filius Sephor rex Moabitarum misit ad me,",
-        "VulgSistina (1590)": "Respondit: Balac filius Sephor rex Moabitarum misit ad me,"
+        "VulgSistina (1590)": "Respondit: Balac filius Sephor rex Moabitarum misit ad me,",
+        "Stuttgart-BSV": "respondit Balac filius Sepphor rex Moabitarum misit ad me"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Sephor",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Sepphor",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 3,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "sephor",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -439,26 +635,61 @@
         "Clem-Saints": "dicens: Ecce populus qui egressus est de Ægypto, operuit superficiem terræ: veni, et maledic ei, si quomodo possim pugnans abigere eum.",
         "VulgHetzenauer (1906)": "dicens: Ecce populus qui egressus est de Ægypto, operuit superficiem terræ: veni, et maledic ei, siquo modo possim pugnans abigere eum.",
         "VulgConte (2009)": "dicens: Ecce populus qui egressus est de Ægypto, operuit superficiem terræ: veni, et maledic ei, si quo modo possim pugnans abigere eum.",
-        "VulgSistina (1590)": "dicens: Ecce populus qui egressus est de Aegypto, operuit superficiem terrae: veni, et maledic ei, siquo modo possim pugnans abigere eum."
+        "VulgSistina (1590)": "dicens: Ecce populus qui egressus est de Aegypto, operuit superficiem terrae: veni, et maledic ei, siquo modo possim pugnans abigere eum.",
+        "Stuttgart-BSV": "dicens ecce populus qui egressus est de Aegypto operuit superficiem terrae veni et maledic ei si quo modo possim pugnans abicere eum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "abigere",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "abicere",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 19,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "abigere",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [
         {
           "slot_index": -1,
           "kept_form": "(adopted text)",
           "disregarded_forms": [
             "quomodo / quo modo",
+            "quomodo / quo modo",
             "si quomodo / siquo modo",
             "si quomodo / siquo modo"
           ],
           "witnesses": [
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)",
             "VulgSistina (1590)"
@@ -466,7 +697,7 @@
           "reason": "Apparatus witness, not a variant: Word division differs (same letters written as one word or two)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -482,18 +713,21 @@
         "Clem-Saints": "Dixitque Deus ad Balaam: Noli ire cum eis, neque maledicas populo: quia benedictus est.",
         "VulgHetzenauer (1906)": "Dixitque Deus ad Balaam: Noli ire cum eis, neque maledicas populo: quia benedictus est.",
         "VulgConte (2009)": "Dixitque Deus ad Balaam: Noli ire cum eis, neque maledicas populo: quia benedictus est.",
-        "VulgSistina (1590)": "Dixitque Deus ad Balaam: Noli ire cum eis, neque maledicas populo: quia benedictus est."
+        "VulgSistina (1590)": "Dixitque Deus ad Balaam: Noli ire cum eis, neque maledicas populo: quia benedictus est.",
+        "Stuttgart-BSV": "dixitque Deus ad Balaam noli ire cum eis neque maledicas populo quia benedictus est"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -509,18 +743,51 @@
         "Clem-Saints": "Qui mane consurgens dixit ad principes: Ite in terram vestram, quia prohibuit me Dominus venire vobiscum.",
         "VulgHetzenauer (1906)": "Qui mane consurgens dixit ad principes: Ite in terram vestram, quia prohibuit me Dominus venire vobiscum.",
         "VulgConte (2009)": "Qui mane consurgens dixit ad principes: Ite in terram vestram, quia prohibuit me Dominus venire vobiscum.",
-        "VulgSistina (1590)": "Qui mane consurgens dixit ad principes: Ite in terram vestram, quia prohibuit me Dominus venire vobiscum."
+        "VulgSistina (1590)": "Qui mane consurgens dixit ad principes: Ite in terram vestram, quia prohibuit me Dominus venire vobiscum.",
+        "Stuttgart-BSV": "qui mane consurgens dixit ad principes ite in terram vestram quia prohibuit me Deus venire vobiscum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Dominus",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Deus",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 13,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "dominus",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -536,18 +803,21 @@
         "Clem-Saints": "Reversi principes dixerunt ad Balac: Noluit Balaam venire nobiscum.",
         "VulgHetzenauer (1906)": "Reversi principes dixerunt ad Balac: Noluit Balaam venire nobiscum.",
         "VulgConte (2009)": "Reversi principes dixerunt ad Balac: Noluit Balaam venire nobiscum.",
-        "VulgSistina (1590)": "Reversi principes dixerunt ad Balac: Noluit Balaam venire nobiscum."
+        "VulgSistina (1590)": "Reversi principes dixerunt ad Balac: Noluit Balaam venire nobiscum.",
+        "Stuttgart-BSV": "reversi principes dixerunt ad Balac noluit Balaam venire nobiscum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -563,18 +833,21 @@
         "Clem-Saints": "Rursum ille multo plures et nobiliores quam ante miserat, misit.",
         "VulgHetzenauer (1906)": "Rursum ille multo plures et nobiliores quam ante miserat, misit.",
         "VulgConte (2009)": "Rursum ille multo plures et nobiliores quam ante miserat, misit.",
-        "VulgSistina (1590)": "Rursum ille multo plures et nobiliores quam ante miserat, misit."
+        "VulgSistina (1590)": "Rursum ille multo plures et nobiliores quam ante miserat, misit.",
+        "Stuttgart-BSV": "rursum ille multo plures et nobiliores quam ante miserat misit"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -590,18 +863,51 @@
         "Clem-Saints": "Qui cum venissent ad Balaam, dixerunt: Sic dicit Balac filius Sephor: Ne cuncteris venire ad me:",
         "VulgHetzenauer (1906)": "Qui cum venissent ad Balaam, dixerunt: Sic dicit Balac filius Sephor: Ne cuncteris venire ad me:",
         "VulgConte (2009)": "Qui cum venissent ad Balaam, dixerunt: Sic dicit Balac filius Sephor: Ne cuncteris venire ad me:",
-        "VulgSistina (1590)": "Qui cum venissent ad Balaam, dixerunt: Sic dicit Balac filius Sephor: Ne cuncteris venire ad me:"
+        "VulgSistina (1590)": "Qui cum venissent ad Balaam, dixerunt: Sic dicit Balac filius Sephor: Ne cuncteris venire ad me:",
+        "Stuttgart-BSV": "qui cum venissent ad Balaam dixerunt sic dicit Balac filius Sepphor ne cuncteris venire ad me"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "Sephor:",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "Sepphor",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 10,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "sephor",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -617,18 +923,92 @@
         "Clem-Saints": "paratus sum honorare te, et quidquid volueris, dabo tibi: veni, et maledic populo isti.",
         "VulgHetzenauer (1906)": "paratus sum honorare te, et quidquid volueris dabo tibi: veni, et maledic populo isti.",
         "VulgConte (2009)": "paratus sum honorare te, et quidquid volueris dabo tibi: veni, et maledic populo isti.",
-        "VulgSistina (1590)": "paratus sum honorare te, et quidquid volueris dabo tibi: veni, et maledic populo isti."
+        "VulgSistina (1590)": "paratus sum honorare te, et quidquid volueris dabo tibi: veni, et maledic populo isti.",
+        "Stuttgart-BSV": "paratum honorare te et quicquid volueris dare veni et maledic populo isti"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "paratus sum",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "paratum",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 0,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "paratus sum",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "dabo tibi:",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "dare",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 7,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "dabo tibi",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "quidquid / quicquid"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -644,11 +1024,14 @@
         "Clem-Saints": "Respondit Balaam: Si dederit mihi Balac plenam domum suam argenti et auri, non potero immutare verbum Domini Dei mei, ut vel plus, vel minus loquar.",
         "VulgHetzenauer (1906)": "Respondit Balaam: Si dederit mihi Balac plenam domum suam argenti et auri, non potero immutare verbum Domini Dei mei, ut vel plus, vel minus loquar.",
         "VulgConte (2009)": "Respondit Balaam: Si dederit mihi Balac plenam domum suam argenti et auri, non potero immutare verbum Domini Dei mei, ut vel plus, vel minus loquar.",
-        "VulgSistina (1590)": "Respondit Balaam: Si dederit mihi Balac plenam domum argenti et auri, non potero immutare verbum Domini Dei mei, ut vel plus, vel minus loquar."
+        "VulgSistina (1590)": "Respondit Balaam: Si dederit mihi Balac plenam domum argenti et auri, non potero immutare verbum Domini Dei mei, ut vel plus, vel minus loquar.",
+        "Stuttgart-BSV": "respondit Balaam si dederit mihi Balac plenam domum suam argenti et auri non potero inmutare verbum Domini Dei mei ut vel plus vel minus loquar"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -658,8 +1041,9 @@
           "slot_index": -1,
           "lemma": "suam",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)"
           ],
@@ -672,7 +1056,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 8,
           "word_count": 1,
           "kind": "word",
@@ -683,8 +1067,20 @@
           "credited_witnesses": []
         }
       ],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "immutare / inmutare"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -700,18 +1096,21 @@
         "Clem-Saints": "Obsecro ut hic maneatis etiam hac nocte, et scire queam quid mihi rursum respondeat Dominus.",
         "VulgHetzenauer (1906)": "Obsecro ut hic maneatis etiam hac nocte, et scire queam quid mihi rursum respondeat Dominus.",
         "VulgConte (2009)": "Obsecro ut hic maneatis etiam hac nocte, et scire queam quid mihi rursum respondeat Dominus.",
-        "VulgSistina (1590)": "Obsecro ut hic maneatis etiam hac nocte, et scire queam quid mihi rursum respondeat Dominus."
+        "VulgSistina (1590)": "Obsecro ut hic maneatis etiam hac nocte, et scire queam quid mihi rursum respondeat Dominus.",
+        "Stuttgart-BSV": "obsecro ut hic maneatis etiam hac nocte et scire queam quid mihi rursum respondeat Dominus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -727,11 +1126,14 @@
         "Clem-Saints": "Venit ergo Deus ad Balaam nocte, et ait ei: Si vocare te venerunt homines isti, surge, et vade cum eis: ita dumtaxat, ut quod tibi præcepero, facias.",
         "VulgHetzenauer (1906)": "Venit ergo Deus ad Balaam nocte, et ait ei: Si vocare te venerunt homines isti, surge, et vade cum eis: ita dumtaxat, ut quod tibi præcepero, facias.",
         "VulgConte (2009)": "Venit ergo Deus ad Balaam nocte, et ait ei: Si vocare te venerunt homines isti, surge, et vade cum eis: ita dumtaxat, ut quod tibi præcepero, facias.",
-        "VulgSistina (1590)": "Venit ergo Deus ad Balaam nocte, et ait ei: Si vocare te venerint homines isti, surge, et vade cum eis: ita dumtaxat, ut quod tibi praecepero, facias."
+        "VulgSistina (1590)": "Venit ergo Deus ad Balaam nocte, et ait ei: Si vocare te venerint homines isti, surge, et vade cum eis: ita dumtaxat, ut quod tibi praecepero, facias.",
+        "Stuttgart-BSV": "venit ergo Deus ad Balaam nocte et ait ei si vocare te venerunt homines isti surge et vade cum eis ita dumtaxat ut quod tibi praecepero facias"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -741,8 +1143,9 @@
           "slot_index": -1,
           "lemma": "venerunt",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
+            "Stuttgart-BSV",
             "VulgConte (2009)",
             "VulgHetzenauer (1906)"
           ],
@@ -755,7 +1158,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 12,
           "word_count": 1,
           "kind": "word",
@@ -767,7 +1170,7 @@
         }
       ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -783,18 +1186,51 @@
         "Clem-Saints": "Surrexit Balaam mane, et strata asina sua profectus est cum eis.",
         "VulgHetzenauer (1906)": "Surrexit Balaam mane, et strata asina sua profectus est cum eis.",
         "VulgConte (2009)": "Surrexit Balaam mane, et strata asina sua profectus est cum eis.",
-        "VulgSistina (1590)": "Surrexit Balaam mane, et strata asina sua profectus est cum eis."
+        "VulgSistina (1590)": "Surrexit Balaam mane, et strata asina sua profectus est cum eis.",
+        "Stuttgart-BSV": "surrexit Balaam mane et strata asina profectus est cum eis"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "sua",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 6,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "sua",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -810,18 +1246,51 @@
         "Clem-Saints": "Et iratus est Deus. Stetitque angelus Domini in via contra Balaam, qui insidebat asinæ, et duos pueros habebat secum.",
         "VulgHetzenauer (1906)": "Et iratus est Deus. Stetitque angelus Domini in via contra Balaam, qui insidebat asinæ, et duos pueros habebat secum.",
         "VulgConte (2009)": "Et iratus est Deus. Stetitque Angelus Domini in via contra Balaam, qui insidebat asinæ, et duos pueros habebat secum.",
-        "VulgSistina (1590)": "Et iratus est Deus. Stetitque angelus Domini in via contra Balaam, qui insidebat asinae, et duos pueros habebat secum."
+        "VulgSistina (1590)": "Et iratus est Deus. Stetitque angelus Domini in via contra Balaam, qui insidebat asinae, et duos pueros habebat secum.",
+        "Stuttgart-BSV": "et iratus est Deus stetitque angelus Domini in via contra Balaam qui sedebat asinae et duos pueros habebat secum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "insidebat",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "sedebat",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 12,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "insidebat",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -837,18 +1306,21 @@
         "Clem-Saints": "Cernens asina angelum stantem in via, evaginato gladio, avertit se de itinere, et ibat per agrum. Quam cum verberaret Balaam, et vellet ad semitam reducere,",
         "VulgHetzenauer (1906)": "Cernens asina angelum stantem in via, evaginato gladio, avertit se de itinere, et ibat per agrum. Quam cum verberaret Balaam, et vellet ad semitam reducere,",
         "VulgConte (2009)": "Cernens asina Angelum stantem in via, evaginato gladio, avertit se de itinere, et ibat per agrum. Quam cum verberaret Balaam, et vellet ad semitam reducere,",
-        "VulgSistina (1590)": "Cernens asina angelum stantem in via, evaginato gladio, avertit se de itinere, et ibat per agrum. Quam cum verberaret Balaam, et vellet ad semitam reducere,"
+        "VulgSistina (1590)": "Cernens asina angelum stantem in via, evaginato gladio, avertit se de itinere, et ibat per agrum. Quam cum verberaret Balaam, et vellet ad semitam reducere,",
+        "Stuttgart-BSV": "cernens asina angelum stantem in via evaginato gladio avertit se de itinere et ibat per agrum quam cum verberaret Balaam et vellet ad semitam reducere"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -864,18 +1336,21 @@
         "Clem-Saints": "stetit angelus in angustiis duarum maceriarum, quibus vineæ cingebantur.",
         "VulgHetzenauer (1906)": "stetit angelus in angustiis duarum maceriarum, quibus vineæ cingebantur.",
         "VulgConte (2009)": "stetit Angelus in angustiis duarum maceriarum, quibus vineæ cingebantur.",
-        "VulgSistina (1590)": "stetit angelus in angustiis duarum maceriarum, quibus vineae cingebantur."
+        "VulgSistina (1590)": "stetit angelus in angustiis duarum maceriarum, quibus vineae cingebantur.",
+        "Stuttgart-BSV": "stetit angelus in angustiis duarum maceriarum quibus vineae cingebantur"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -891,18 +1366,63 @@
         "Clem-Saints": "Quem videns asina, junxit se parieti, et attrivit sedentis pedem. At ille iterum verberabat eam:",
         "VulgHetzenauer (1906)": "Quem videns asina, iunxit se parieti, et attrivit sedentis pedem. At ille iterum verberabat eam:",
         "VulgConte (2009)": "Quem videns asina, iunxit se parieti, et attrivit sedentis pedem. At ille iterum verberabat eam:",
-        "VulgSistina (1590)": "Quem videns asina, iunxit se parieti, et attrivit sedentis pedem. At ille iterum verberabat eam:"
+        "VulgSistina (1590)": "Quem videns asina, iunxit se parieti, et attrivit sedentis pedem. At ille iterum verberabat eam:",
+        "Stuttgart-BSV": "quem videns asina iunxit se parieti et adtrivit sedentis pedem at ille iterum verberabat"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "eam:",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 14,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "eam",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "attrivit / adtrivit"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -918,18 +1438,80 @@
         "Clem-Saints": "et nihilominus angelus ad locum angustum transiens, ubi nec ad dexteram, nec ad sinistram poterat deviare, obvius stetit.",
         "VulgHetzenauer (1906)": "et nihilominus angelus ad locum angustum transiens, ubi nec ad dexteram, nec ad sinistram poterat deviare, obvius stetit.",
         "VulgConte (2009)": "et nihilominus Angelus ad locum angustum transiens, ubi nec ad dexteram, nec ad sinistram poterat deviare, obvius stetit.",
-        "VulgSistina (1590)": "et nihilominus angelus ad locum angustum transiens, ubi nec ad dexteram, nec ad sinistram poterat deviare, obvius stetit."
+        "VulgSistina (1590)": "et nihilominus angelus ad locum angustum transiens, ubi nec ad dexteram, nec ad sinistram poterat deviare, obvius stetit.",
+        "Stuttgart-BSV": "et nihilominus angelus ad locum angustum transiens ubi nec ad dextram nec ad sinistram poterat deviari obvius stetit"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "dexteram,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "dextram",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 10,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "dexteram",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "deviare,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "deviari",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 15,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "deuiare",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -945,18 +1527,51 @@
         "Clem-Saints": "Cumque vidisset asina stantem angelum, concidit sub pedibus sedentis: qui iratus, vehementius cædebat fuste latera ejus.",
         "VulgHetzenauer (1906)": "Cumque vidisset asina stantem angelum, concidit sub pedibus sedentis. qui iratus, vehementius cædebat fuste latera eius.",
         "VulgConte (2009)": "Cumque vidisset asina stantem Angelum, concidit sub pedibus sedentis: qui iratus, vehementius cædebat fuste latera eius.",
-        "VulgSistina (1590)": "Cumque vidisset asina stantem angelum, concidit sub pedibus sedentis. qui iratus, vehementius caedebat fuste latera eius."
+        "VulgSistina (1590)": "Cumque vidisset asina stantem angelum, concidit sub pedibus sedentis. qui iratus, vehementius caedebat fuste latera eius.",
+        "Stuttgart-BSV": "cumque vidisset asina stantem angelum concidit sub pedibus sedentis qui iratus vehementius caedebat fuste latera"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "ejus.",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 15,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "eius",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -972,18 +1587,21 @@
         "Clem-Saints": "Aperuitque Dominus os asinæ, et locuta est: Quid feci tibi? cur percutis me ecce jam tertio?",
         "VulgHetzenauer (1906)": "Aperuitque Dominus os asinæ, et locuta est: Quid feci tibi? cur percutis me? ecce iam tertio?",
         "VulgConte (2009)": "Aperuitque Dominus os asinæ, et locuta est: Quid feci tibi? cur percutis me, ecce iam tertio?",
-        "VulgSistina (1590)": "Aperuitque Dominus os asinae, et locuta est: Quid feci tibi? cur percutis me? ecce iam tertio?"
+        "VulgSistina (1590)": "Aperuitque Dominus os asinae, et locuta est: Quid feci tibi? cur percutis me? ecce iam tertio?",
+        "Stuttgart-BSV": "aperuitque Dominus os asinae et locuta est quid feci tibi cur percutis me ecce iam tertio"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -999,18 +1617,33 @@
         "Clem-Saints": "Respondit Balaam: Quia commeruisti, et illusisti mihi: utinam haberem gladium, ut te percuterem!",
         "VulgHetzenauer (1906)": "Respondit Balaam: Quia commeruisti, et illusisti mihi: utinam haberem gladium, ut te percuterem.",
         "VulgConte (2009)": "Respondit Balaam: Quia commeruisti, et illusisti mihi: utinam haberem gladium, ut te percuterem.",
-        "VulgSistina (1590)": "Respondit Balaam: Quia commeruisti, et illusisti mihi: utinam haberem gladium, ut te percuterem."
+        "VulgSistina (1590)": "Respondit Balaam: Quia commeruisti, et illusisti mihi: utinam haberem gladium, ut te percuterem.",
+        "Stuttgart-BSV": "respondit Balaam quia commeruisti et inlusisti mihi utinam haberem gladium ut te percuterem"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "illusisti / inlusisti"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -1026,18 +1659,51 @@
         "Clem-Saints": "Dixit asina: Nonne animal tuum sum, cui semper sedere consuevisti usque in præsentem diem? dic quid simile umquam fecerim tibi. At ille ait: Numquam.",
         "VulgHetzenauer (1906)": "Dixit asina: Nonne animal tuum sum, cui semper sedere consuevisti usque in præsentem diem? dic quid simile umquam fecerim tibi. At ille ait: Numquam.",
         "VulgConte (2009)": "Dixit asina: Nonne animal tuum sum, cui semper sedere consuevisti usque in præsentem diem? dic quid simile umquam fecerim tibi. At ille ait: Numquam.",
-        "VulgSistina (1590)": "Dixit asina: Nonne animal tuum sum, cui semper sedere consuevisti usque in praesentem diem? dic quid simile umquam fecerim tibi. At ille ait: Numquam."
+        "VulgSistina (1590)": "Dixit asina: Nonne animal tuum sum, cui semper sedere consuevisti usque in praesentem diem? dic quid simile umquam fecerim tibi. At ille ait: Numquam.",
+        "Stuttgart-BSV": "dixit asina nonne animal tuum sum cui semper sedere consuesti usque in praesentem diem dic quid simile umquam fecerim tibi at ille ait numquam"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "consuevisti",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "consuesti",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 9,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "consueuisti",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -1053,18 +1719,21 @@
         "Clem-Saints": "Protinus aperuit Dominus oculos Balaam, et vidit angelum stantem in via, evaginato gladio, adoravitque eum pronus in terram.",
         "VulgHetzenauer (1906)": "Protinus aperuit Dominus oculos Balaam, et vidit angelum stantem in via evaginato gladio, adoravitque eum pronus in terram.",
         "VulgConte (2009)": "Protinus aperuit Dominus oculos Balaam, et vidit Angelum stantem in via evaginato gladio, adoravitque eum pronus in terram.",
-        "VulgSistina (1590)": "Protinus aperuit Dominus oculos Balaam, et vidit angelum stantem in via evaginato gladio, adoravitque eum pronus in terram."
+        "VulgSistina (1590)": "Protinus aperuit Dominus oculos Balaam, et vidit angelum stantem in via evaginato gladio, adoravitque eum pronus in terram.",
+        "Stuttgart-BSV": "protinus aperuit Dominus oculos Balaam et vidit angelum stantem in via evaginato gladio adoravitque eum pronus in terram"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -1080,18 +1749,21 @@
         "Clem-Saints": "Cui angelus: Cur, inquit, tertio verberas asinam tuam? ego veni ut adversarer tibi, quia perversa est via tua, mihique contraria:",
         "VulgHetzenauer (1906)": "Cui angelus: Cur, inquit, tertio verberas asinam tuam? Ego veni ut adversarer tibi, quia perversa est via tua, mihique contraria:",
         "VulgConte (2009)": "Cui Angelus: Cur, inquit, tertio verberas asinam tuam? Ego veni ut adversarer tibi, quia perversa est via tua, mihique contraria:",
-        "VulgSistina (1590)": "Cui angelus: Cur, inquit, tertio verberas asinam tuam? Ego veni ut adversarer tibi, quia perversa est via tua, mihique contraria:"
+        "VulgSistina (1590)": "Cui angelus: Cur, inquit, tertio verberas asinam tuam? Ego veni ut adversarer tibi, quia perversa est via tua, mihique contraria:",
+        "Stuttgart-BSV": "cui angelus cur inquit tertio verberas asinam tuam ego veni ut adversarer tibi quia perversa est via tua mihique contraria"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -1107,18 +1779,21 @@
         "Clem-Saints": "et nisi asina declinasset de via, dans locum resistenti, te occidissem, et illa viveret.",
         "VulgHetzenauer (1906)": "et nisi asina declinasset de via, dans locum resistenti, te occidissem, et illa viveret.",
         "VulgConte (2009)": "et nisi asina declinasset de via, dans locum resistenti, te occidissem, et illa viveret.",
-        "VulgSistina (1590)": "et nisi asina declinasset de via, dans locum resistenti, te occidissem, et illa viveret."
+        "VulgSistina (1590)": "et nisi asina declinasset de via, dans locum resistenti, te occidissem, et illa viveret.",
+        "Stuttgart-BSV": "et nisi asina declinasset de via dans locum resistenti te occidissem et illa viveret"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -1134,18 +1809,21 @@
         "Clem-Saints": "Dixit Balaam: Peccavi, nesciens quod tu stares contra me: et nunc si displicet tibi ut vadam, revertar.",
         "VulgHetzenauer (1906)": "Dixit Balaam: Peccavi, nesciens quod tu stares contra me: et nunc si displicet tibi ut vadam, revertar.",
         "VulgConte (2009)": "Dixit Balaam: Peccavi, nesciens quod tu stares contra me: et nunc si displicet tibi ut vadam, revertar.",
-        "VulgSistina (1590)": "Dixit Balaam: Peccavi, nesciens quod tu stares contra me: et nunc si displicet tibi ut vadam, revertar."
+        "VulgSistina (1590)": "Dixit Balaam: Peccavi, nesciens quod tu stares contra me: et nunc si displicet tibi ut vadam, revertar.",
+        "Stuttgart-BSV": "dixit Balaam peccavi nesciens quod tu stares contra me et nunc si displicet tibi ut vadam revertar"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -1161,18 +1839,21 @@
         "Clem-Saints": "Ait angelus: Vade cum istis, et cave ne aliud quam præcepero tibi loquaris. Ivit igitur cum principibus.",
         "VulgHetzenauer (1906)": "Ait angelus: Vade cum istis, et cave ne aliud quam præcepero tibi loquaris. Ivit igitur cum principibus.",
         "VulgConte (2009)": "Ait Angelus: Vade cum istis, et cave ne aliud quam præcepero tibi loquaris. Ivit igitur cum principibus.",
-        "VulgSistina (1590)": "Ait angelus: Vade cum istis, et cave ne aliud quam praecepero tibi loquaris. Ivit igitur cum principibus."
+        "VulgSistina (1590)": "Ait angelus: Vade cum istis, et cave ne aliud quam praecepero tibi loquaris. Ivit igitur cum principibus.",
+        "Stuttgart-BSV": "ait angelus vade cum istis et cave ne aliud quam praecepero tibi loquaris ivit igitur cum principibus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -1188,18 +1869,21 @@
         "Clem-Saints": "Quod cum audisset Balac, egressus est in occursum ejus in oppido Moabitarum, quod situm est in extremis finibus Arnon.",
         "VulgHetzenauer (1906)": "Quod cum audisset Balac, egressus est in occursum eius in oppido Moabitarum, quod situm est in extremis finibus Arnon.",
         "VulgConte (2009)": "Quod cum audisset Balac, egressus est in occursum eius in oppido Moabitarum, quod situm est in extremis finibus Arnon.",
-        "VulgSistina (1590)": "Quod cum audisset Balac, egressus est in occursum eius in oppido Moabitarum, quod situm est in extremis finibus Arnon."
+        "VulgSistina (1590)": "Quod cum audisset Balac, egressus est in occursum eius in oppido Moabitarum, quod situm est in extremis finibus Arnon.",
+        "Stuttgart-BSV": "quod cum audisset Balac egressus est in occursum eius in oppido Moabitarum quod situm est in extremis finibus Arnon"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -1215,11 +1899,14 @@
         "Clem-Saints": "Dixitque ad Balaam: Misi nuntios ut vocarent te: cur non statim venisti ad me? an quia mercedem adventui tuo reddere nequeo?",
         "VulgHetzenauer (1906)": "Dixitque ad Balaam: Misi nuncios ut vocarent te, cur non statim venisti ad me? an quia mercedem adventui tuo reddere nequeo?",
         "VulgConte (2009)": "Dixitque ad Balaam: Misi nuncios ut vocarent te, cur non statim venisti ad me? an quia mercedem adventui tuo reddere nequeo?",
-        "VulgSistina (1590)": "Dixitque ad Balaam: Misi nuncios ut vocarent te, cur non statim venisti ad me? an quia mercedem adventui tuo reddere nequeo?"
+        "VulgSistina (1590)": "Dixitque ad Balaam: Misi nuncios ut vocarent te, cur non statim venisti ad me? an quia mercedem adventui tuo reddere nequeo?",
+        "Stuttgart-BSV": "dixitque ad Balaam misi nuntios ut vocarent te cur non statim venisti ad me an quia mercedem adventui tuo reddere nequeo"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -1242,7 +1929,7 @@
           "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -1258,18 +1945,21 @@
         "Clem-Saints": "Cui ille respondit: Ecce adsum: numquid loqui potero aliud, nisi quod Deus posuerit in ore meo?",
         "VulgHetzenauer (1906)": "Cui ille respondit: Ecce adsum: numquid loqui potero aliud, nisi quod Deus posuerit in ore meo?",
         "VulgConte (2009)": "Cui ille respondit: Ecce adsum: numquid loqui potero aliud, nisi quod Deus posuerit in ore meo?",
-        "VulgSistina (1590)": "Cui ille respondit: Ecce adsum: numquid loqui potero aliud, nisi quod Deus posuerit in ore meo?"
+        "VulgSistina (1590)": "Cui ille respondit: Ecce adsum: numquid loqui potero aliud, nisi quod Deus posuerit in ore meo?",
+        "Stuttgart-BSV": "cui ille respondit ecce adsum numquid loqui potero aliud nisi quod Deus posuerit in ore meo"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -1285,18 +1975,21 @@
         "Clem-Saints": "Perrexerunt ergo simul, et venerunt in urbem, quæ in extremis regni ejus finibus erat.",
         "VulgHetzenauer (1906)": "Perrexerunt ergo simul, et venerunt in urbem, quæ in extremis regni eius finibus erat.",
         "VulgConte (2009)": "Perrexerunt ergo simul, et venerunt in urbem, quæ in extremis regni eius finibus erat.",
-        "VulgSistina (1590)": "Perrexerunt ergo simul, et venerunt in urbem, quae in extremis regni eius finibus erat."
+        "VulgSistina (1590)": "Perrexerunt ergo simul, et venerunt in urbem, quae in extremis regni eius finibus erat.",
+        "Stuttgart-BSV": "perrexerunt ergo simul et venerunt in urbem quae in extremis regni eius finibus erat"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -1312,18 +2005,21 @@
         "Clem-Saints": "Cumque occidisset Balac boves et oves, misit ad Balaam, et principes qui cum eo erant, munera.",
         "VulgHetzenauer (1906)": "Cumque occidisset Balac boves et oves, misit ad Balaam, et principes qui cum eo erant, munera.",
         "VulgConte (2009)": "Cumque occidisset Balac boves et oves, misit ad Balaam, et principes qui cum eo erant, munera.",
-        "VulgSistina (1590)": "Cumque occidisset Balac boves et oves, misit ad Balaam, et principes qui cum eo erant, munera."
+        "VulgSistina (1590)": "Cumque occidisset Balac boves et oves, misit ad Balaam, et principes qui cum eo erant, munera.",
+        "Stuttgart-BSV": "cumque occidisset Balac boves et oves misit ad Balaam et principes qui cum eo erant munera"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -1339,18 +2035,21 @@
         "Clem-Saints": "Mane autem facto, duxit eum ad excelsa Baal, et intuitus est extremam partem populi.",
         "VulgHetzenauer (1906)": "Mane autem facto duxit eum ad excelsa Baal, et intuitus est extremam partem populi.",
         "VulgConte (2009)": "Mane autem facto duxit eum ad excelsa Baal, et intuitus est extremam partem populi.",
-        "VulgSistina (1590)": "Mane autem facto duxit eum ad excelsa Baal, et intuitus est extremam partem populi."
+        "VulgSistina (1590)": "Mane autem facto duxit eum ad excelsa Baal, et intuitus est extremam partem populi.",
+        "Stuttgart-BSV": "mane autem facto duxit eum ad excelsa Baal et intuitus est extremam partem populi"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false

@@ -7,9 +7,9 @@
   "usfm_code": "1KI",
   "chapter": 10,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-18T03:16:46Z",
-  "versification": "Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content.",
-  "versification_anchor": "Clem-Saints",
+  "updated_at": "2026-11-24T23:24:24Z",
+  "versification": "Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py.",
+  "versification_anchor": "Clem1598-USFX",
   "orthographic_base": "Clem1598-USFX",
   "versification_notes": [],
   "admitted_witnesses": [
@@ -19,16 +19,16 @@
       "tier": 1,
       "weight": 0.88,
       "license": "Public Domain"
-    },
+    }
+  ],
+  "apparatus_witnesses": [
     {
       "siglum": "Clem-Saints",
       "title": "Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering)",
       "tier": 1,
-      "weight": 0.86,
-      "license": "Public Domain"
-    }
-  ],
-  "apparatus_witnesses": [
+      "license": "Public Domain",
+      "role": "apparatus only (recorded, not voting)"
+    },
     {
       "siglum": "VulgHetzenauer (1906)",
       "title": "Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906)",
@@ -49,6 +49,13 @@
       "tier": 3,
       "license": "Public Domain",
       "role": "apparatus only (recorded, not voting)"
+    },
+    {
+      "siglum": "Stuttgart-BSV",
+      "title": "Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized)",
+      "tier": 5,
+      "license": "Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness)",
+      "role": "apparatus only (recorded, not voting)"
     }
   ],
   "verses": [
@@ -63,18 +70,34 @@
         "Clem-Saints": "Sed et regina Saba, audita fama Salomonis in nomine Domini, venit tentare eum in ænigmatibus.",
         "VulgHetzenauer (1906)": "Sed et Regina Saba, audita fama Salomonis in nomine Domini, venit tentare eum in ænigmatibus.",
         "VulgConte (2009)": "Sed et Regina Saba, audita fama Salomonis in nomine Domini, venit tentare eum in ænigmatibus.",
-        "VulgSistina (1590)": "Sed et Regina Saba, audita fama Salomonis in nomine Domini, venit tentare eum in aenigmatibus."
+        "VulgSistina (1590)": "Sed et Regina Saba, audita fama Salomonis in nomine Domini, venit tentare eum in aenigmatibus.",
+        "Stuttgart-BSV": "sed et regina Saba audita fama Salomonis in nomine Domini venit temptare eum in enigmatibus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "tentare / temptare",
+            "ænigmatibus. / enigmatibus"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -90,18 +113,92 @@
         "Clem-Saints": "Et ingressa Jerusalem multo cum comitatu et divitiis, camelis portantibus aromata, et aurum infinitum nimis, et gemmas pretiosas, venit ad regem Salomonem, et locuta est ei universa quæ habebat in corde suo.",
         "VulgHetzenauer (1906)": "Et ingressa Ierusalem multo cum comitatu, et divitiis, camelis portantibus aromata, et aurum infinitum nimis, et gemmas pretiosas, venit ad regem Salomonem, et locuta est ei universa quæ habebat in corde suo.",
         "VulgConte (2009)": "Et ingressa Ierusalem multo cum comitatu, et divitiis, camelis portantibus aromata, et aurum infinitum nimis, et gemmas pretiosas, venit ad regem Salomonem, et locuta est ei universa quæ habebat in corde suo.",
-        "VulgSistina (1590)": "Et ingressa Ierusalem multo cum comitatu, et divitiis, camelis portantibus aromata, et aurum infinitum nimis, et gemmas pretiosas, venit ad regem Salomonem, et locuta est ei universa quae habebat in corde suo."
+        "VulgSistina (1590)": "Et ingressa Ierusalem multo cum comitatu, et divitiis, camelis portantibus aromata, et aurum infinitum nimis, et gemmas pretiosas, venit ad regem Salomonem, et locuta est ei universa quae habebat in corde suo.",
+        "Stuttgart-BSV": "et ingressa Hierusalem multo comitatu et divitiis camelis portantibus aromata et aurum infinitum nimis et gemmas pretiosas venit ad Salomonem et locuta est ei universa quae habebat in corde suo"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "cum",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 4,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "cum",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "regem",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 20,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "regem",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Jerusalem / Hierusalem"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -117,18 +214,21 @@
         "Clem-Saints": "Et docuit eam Salomon omnia verba quæ proposuerat: non fuit sermo qui regem posset latere, et non responderet ei.",
         "VulgHetzenauer (1906)": "Et docuit eam Salomon omnia verba, quæ proposuerat: non fuit sermo, qui regem posset latere, et non responderet ei.",
         "VulgConte (2009)": "Et docuit eam Salomon omnia verba, quæ proposuerat: non fuit sermo, qui regem posset latere, et non responderet ei.",
-        "VulgSistina (1590)": "Et docuit eam Salomon omnia verba, quae proposuerat: non fuit sermo, qui regem posset latere, et non responderet ei."
+        "VulgSistina (1590)": "Et docuit eam Salomon omnia verba, quae proposuerat: non fuit sermo, qui regem posset latere, et non responderet ei.",
+        "Stuttgart-BSV": "et docuit eam Salomon omnia verba quae proposuerat non fuit sermo qui regem posset latere et non responderet ei"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -144,18 +244,21 @@
         "Clem-Saints": "Videns autem regina Saba omnem sapientiam Salomonis, et domum quam ædificaverat,",
         "VulgHetzenauer (1906)": "Videns autem regina Saba omnem sapientiam Salomonis, et domum, quam ædificaverat,",
         "VulgConte (2009)": "Videns autem regina Saba omnem sapientiam Salomonis, et domum, quam ædificaverat,",
-        "VulgSistina (1590)": "Videns autem regina Saba omnem sapientiam Salomonis, et domum, quam aedificaverat,"
+        "VulgSistina (1590)": "Videns autem regina Saba omnem sapientiam Salomonis, et domum, quam aedificaverat,",
+        "Stuttgart-BSV": "videns autem regina Saba omnem sapientiam Salomonis et domum quam aedificaverat"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -171,18 +274,51 @@
         "Clem-Saints": "et cibos mensæ ejus, et habitacula servorum, et ordines ministrantium, vestesque eorum, et pincernas, et holocausta quæ offerebat in domo Domini: non habebat ultra spiritum.",
         "VulgHetzenauer (1906)": "et cibos mensæ eius, et habitacula servorum, et ordines ministrantium, vestesque eorum, et pincernas, et holocausta, quæ offerebat in domo Domini: non habebat ultra spiritum.",
         "VulgConte (2009)": "et cibos mensæ eius, et habitacula servorum, et ordines ministrantium, vestesque eorum, et pincernas, et holocausta, quæ offerebat in domo Domini: non habebat ultra spiritum.",
-        "VulgSistina (1590)": "et cibos mensae eius, et habitacula servorum, et ordines ministrantium, vestesque eorum, et pincernas, et holocausta, quae offerebat in domo Domini: non habebat ultra spiritum."
+        "VulgSistina (1590)": "et cibos mensae eius, et habitacula servorum, et ordines ministrantium, vestesque eorum, et pincernas, et holocausta, quae offerebat in domo Domini: non habebat ultra spiritum.",
+        "Stuttgart-BSV": "et cibos mensae eius et habitacula servorum et ordinem ministrantium vestesque eorum et pincernas et holocausta quae offerebat in domo Domini non habebat ultra spiritum"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "ordines",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "ordinem",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 8,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "ordines",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -198,18 +334,21 @@
         "Clem-Saints": "Dixitque ad regem: Verus est sermo quem audivi in terra mea",
         "VulgHetzenauer (1906)": "dixitque ad regem: Verus est sermo, quem audivi in terra mea",
         "VulgConte (2009)": "Dixitque ad regem: Verus est sermo, quem audivi in terra mea",
-        "VulgSistina (1590)": "dixitque ad regem: Verus est sermo, quem audivi in terra mea"
+        "VulgSistina (1590)": "dixitque ad regem: Verus est sermo, quem audivi in terra mea",
+        "Stuttgart-BSV": "dixitque ad regem verus est sermo quem audivi in terra mea"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -225,11 +364,14 @@
         "Clem-Saints": "super sermonibus tuis, et super sapientia tua: et non credebam narrantibus mihi, donec ipsa veni, et vidi oculis meis, et probavi quod media pars mihi nuntiata non fuerit: major est sapientia et opera tua, quam rumor quem audivi.",
         "VulgHetzenauer (1906)": "super sermonibus tuis, et super sapientia tua: et non credebam narrantibus mihi, donec ipsa veni, et vidi oculis meis, et probavi quod media pars mihi nunciata non fuerit: maior est sapientia et opera tua, quam rumor, quem audivi.",
         "VulgConte (2009)": "super sermonibus tuis, et super sapientia tua: et non credebam narrantibus mihi, donec ipsa veni, et vidi oculis meis, et probavi quod media pars mihi nunciata non fuerit: maior est sapientia et opera tua, quam rumor, quem audivi.",
-        "VulgSistina (1590)": "super sermonibus tuis, et super sapientia tua: et non credebam narrantibus mihi, donec ipsa veni, et vidi oculis meis, et probavi quod media pars mihi nunciata non fuerit: maior est sapientia et opera tua, quam rumor, quem audivi."
+        "VulgSistina (1590)": "super sermonibus tuis, et super sapientia tua: et non credebam narrantibus mihi, donec ipsa veni, et vidi oculis meis, et probavi quod media pars mihi nunciata non fuerit: maior est sapientia et opera tua, quam rumor, quem audivi.",
+        "Stuttgart-BSV": "super sermonibus tuis et super sapientia tua et non credebam narrantibus mihi donec ipsa veni et vidi oculis meis et probavi quod media pars mihi nuntiata non fuerit maior est sapientia et opera tua quam rumor quem audivi"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -252,7 +394,7 @@
           "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
         }
       ],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -268,18 +410,51 @@
         "Clem-Saints": "Beati viri tui, et beati servi tui, qui stant coram te semper, et audiunt sapientiam tuam.",
         "VulgHetzenauer (1906)": "Beati viri tui, et beati servi tui, qui stant coram te semper, et audiunt sapientiam tuam.",
         "VulgConte (2009)": "Beati viri tui, et beati servi tui, qui stant coram te semper, et audiunt sapientiam tuam.",
-        "VulgSistina (1590)": "Beati viri tui, et beati servi tui, qui stant coram te semper, et audiunt sapientiam tuam."
+        "VulgSistina (1590)": "Beati viri tui, et beati servi tui, qui stant coram te semper, et audiunt sapientiam tuam.",
+        "Stuttgart-BSV": "beati viri tui et beati servi tui hii qui stant coram te semper et audiunt sapientiam tuam"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "hii",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 7,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -295,18 +470,64 @@
         "Clem-Saints": "Sit Dominus Deus tuus benedictus, cui complacuisti, et posuit te super thronum Israël, eo quod dilexerit Dominus Israël in sempiternum, et constituit te regem ut faceres judicium et justitiam.",
         "VulgHetzenauer (1906)": "Sit Dominus Deus tuus benedictus, cui complacuisti, et posuit te super thronum Israel, eo quod dilexerit Dominus Israel in sempiternum, et constituit te regem, ut faceres iudicium et iustitiam.",
         "VulgConte (2009)": "Sit Dominus Deus tuus benedictus, cui complacuisti, et posuit te super thronum Israel, eo quod dilexerit Dominus Israel in sempiternum, et constituit te regem, ut faceres iudicium et iustitiam.",
-        "VulgSistina (1590)": "Sit Dominus Deus tuus benedictus, cui complacuisti, et posuit te super thronum Israel, eo quod dilexerit Dominus Israel in sempiternum, et constituit te regem, ut faceres iudicium et iustitiam."
+        "VulgSistina (1590)": "Sit Dominus Deus tuus benedictus, cui complacuisti, et posuit te super thronum Israel, eo quod dilexerit Dominus Israel in sempiternum, et constituit te regem, ut faceres iudicium et iustitiam.",
+        "Stuttgart-BSV": "sit Dominus Deus tuus benedictus cui placuisti et posuit te super thronum Israhel eo quod dilexerit Dominus Israhel in sempiternum et constituit te regem ut faceres iudicium et iustitiam"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "complacuisti,",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "placuisti",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 6,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "complacuisti",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Israël, / Israhel",
+            "Israël / Israhel"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -322,18 +543,33 @@
         "Clem-Saints": "Dedit ergo regi centum viginti talenta auri, et aromata multa nimis, et gemmas pretiosas: non sunt allata ultra aromata tam multa, quam ea quæ dedit regina Saba regi Salomoni.",
         "VulgHetzenauer (1906)": "Dedit ergo regi centum viginti talenta auri, et aromata multa nimis, et gemmas pretiosas: non sunt allata ultra aromata tam multa, quam ea quæ dedit regina Saba regi Salomoni.",
         "VulgConte (2009)": "Dedit ergo regi centum viginti talenta auri, et aromata multa nimis, et gemmas pretiosas: non sunt allata ultra aromata tam multa, quam ea quæ dedit regina Saba regi Salomoni.",
-        "VulgSistina (1590)": "Dedit ergo regi centum viginti talenta auri, et aromata multa nimis, et gemmas pretiosas: non sunt allata ultra aromata tam multa, quam ea quae dedit regina Saba regi Salomoni."
+        "VulgSistina (1590)": "Dedit ergo regi centum viginti talenta auri, et aromata multa nimis, et gemmas pretiosas: non sunt allata ultra aromata tam multa, quam ea quae dedit regina Saba regi Salomoni.",
+        "Stuttgart-BSV": "dedit ergo regi centum viginti talenta auri et aromata multa nimis et gemmas pretiosas non sunt adlata ultra aromata tam multa quam ea quae dedit regina Saba regi Salomoni"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "allata / adlata"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -349,18 +585,33 @@
         "Clem-Saints": "(Sed et classis Hiram, quæ portabat aurum de Ophir, attulit ex Ophir ligna thyina multa nimis, et gemmas pretiosas.",
         "VulgHetzenauer (1906)": "(Sed et classis Hiram, quæ portabat aurum de Ophir, attulit ex Ophir ligna thyina multa nimis, et gemmas pretiosas.",
         "VulgConte (2009)": "(Sed et classis Hiram, quæ portabat aurum de Ophir, attulit ex Ophir ligna thyina multa nimis, et gemmas pretiosas.",
-        "VulgSistina (1590)": "(Sed et classis Hiram, quae portabat aurum de Ophir, attulit ex Ophir ligna thyina multa nimis, et gemmas pretiosas."
+        "VulgSistina (1590)": "(Sed et classis Hiram, quae portabat aurum de Ophir, attulit ex Ophir ligna thyina multa nimis, et gemmas pretiosas.",
+        "Stuttgart-BSV": "sed et classis Hiram quae portabat aurum de Ophir adtulit ex Ophir ligna thyina multa nimis et gemmas pretiosas"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "attulit / adtulit"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -376,18 +627,34 @@
         "Clem-Saints": "Fecitque rex de lignis thyinis fulcra domus Domini et domus regiæ, et citharas lyrasque cantoribus: non sunt allata hujuscemodi ligna thyina, neque visa usque in præsentem diem.)",
         "VulgHetzenauer (1906)": "Fecitque rex de lignis thyinis fulcra domus Domini, et domus regiæ, et citharas lyrasque cantoribus: non sunt allata huiuscemodi ligna thyina, neque visa usque in præsentem diem.)",
         "VulgConte (2009)": "Fecitque rex de lignis thyinis fulcra domus Domini, et domus regiæ, et citharas lyrasque cantoribus: non sunt allata huiuscemodi ligna thyina, neque visa usque in præsentem diem.)",
-        "VulgSistina (1590)": "Fecitque rex de lignis thyinis fulcra domus Domini, et domus regiae, et citharas lyrasque cantoribus: non sunt allata huiuscemodi ligna thyina, neque visa usque in praesentem diem.)"
+        "VulgSistina (1590)": "Fecitque rex de lignis thyinis fulcra domus Domini, et domus regiae, et citharas lyrasque cantoribus: non sunt allata huiuscemodi ligna thyina, neque visa usque in praesentem diem.)",
+        "Stuttgart-BSV": "fecitque rex de lignis thyinis fulchra domus Domini et domus regiae et citharas lyrasque cantoribus non sunt adlata huiuscemodi ligna thyina neque visa usque in praesentem diem"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "fulcra / fulchra",
+            "allata / adlata"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -403,18 +670,21 @@
         "Clem-Saints": "Rex autem Salomon dedit reginæ Saba omnia quæ voluit et petivit ab eo, exceptis his quæ ultro obtulerat ei munere regio. Quæ reversa est, et abiit in terram suam cum servis suis.",
         "VulgHetzenauer (1906)": "Rex autem Salomon dedit reginæ Saba omnia quæ voluit, et petivit ab eo: exceptis his, quæ ultro obtulerat ei munere regio. Quæ reversa est, et abiit in terram suam cum servis suis.",
         "VulgConte (2009)": "Rex autem Salomon dedit reginæ Saba omnia quæ voluit, et petivit ab eo: exceptis his, quæ ultro obtulerat ei munere regio. Quæ reversa est, et abiit in terram suam cum servis suis.",
-        "VulgSistina (1590)": "Rex autem Salomon dedit reginae Saba omnia quae voluit, et petivit ab eo: exceptis his, quae ultro obtulerat ei munere regio. Quae reversa est, et abiit in terram suam cum servis suis."
+        "VulgSistina (1590)": "Rex autem Salomon dedit reginae Saba omnia quae voluit, et petivit ab eo: exceptis his, quae ultro obtulerat ei munere regio. Quae reversa est, et abiit in terram suam cum servis suis.",
+        "Stuttgart-BSV": "rex autem Salomon dedit reginae Saba omnia quae voluit et petivit ab eo exceptis his quae ultro obtulerat ei munere regio quae reversa est et abiit in terram suam cum servis suis"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -430,18 +700,34 @@
         "Clem-Saints": "Erat autem pondus auri quod afferebatur Salomoni per annos singulos, sexcentorum sexaginta sex talentorum auri,",
         "VulgHetzenauer (1906)": "Erat autem pondus auri, quod afferebatur Salomoni per annos singulos, sexcentorum sexaginta sex talentorum auri:",
         "VulgConte (2009)": "Erat autem pondus auri, quod afferebatur Salomoni per annos singulos, sexcentorum sexaginta sex talentorum auri:",
-        "VulgSistina (1590)": "Erat autem pondus auri, quod afferebatur Salomoni per annos singulos, sexcentorum sexaginta sex talentorum auri:"
+        "VulgSistina (1590)": "Erat autem pondus auri, quod afferebatur Salomoni per annos singulos, sexcentorum sexaginta sex talentorum auri:",
+        "Stuttgart-BSV": "erat autem pondus auri quod adferebatur Salomoni per annos singulos sescentorum sexaginta sex talentorum auri"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "afferebatur / adferebatur",
+            "sexcentorum / sescentorum"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -457,18 +743,51 @@
         "Clem-Saints": "excepto eo quod afferebant viri qui super vectigalia erant, et negotiatores, universique scruta vendentes, et omnes reges Arabiæ, ducesque terræ.",
         "VulgHetzenauer (1906)": "excepto eo, quod afferebant viri, qui super vectigalia erant, et negotiatores, universique scruta vendentes, et omnes reges Arabiæ, ducesque terræ.",
         "VulgConte (2009)": "excepto eo, quod afferebant viri, qui super vectigalia erant, et negotiatores, universique scruta vendentes, et omnes reges Arabiæ, ducesque terræ.",
-        "VulgSistina (1590)": "excepto eo, quod afferebant viri, qui super vectigalia erant, et negotiatores, universique scruta vendentes, et omnes reges Arabiae, ducesque terrae."
+        "VulgSistina (1590)": "excepto eo, quod afferebant viri, qui super vectigalia erant, et negotiatores, universique scruta vendentes, et omnes reges Arabiae, ducesque terrae.",
+        "Stuttgart-BSV": "excepto eo quod offerebant viri qui super vectigalia erant et negotiatores universique scruta vendentes et omnes reges Arabiae ducesque terrae"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "afferebant",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "offerebant",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 3,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "afferebant",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -484,18 +803,63 @@
         "Clem-Saints": "Fecit quoque rex Salomon ducenta scuta de auro purissimo: sexcentos auri siclos dedit in laminas scuti unius.",
         "VulgHetzenauer (1906)": "Fecit quoque rex Salomon ducenta scuta de auro purissimo, sexcentos auri siclos dedit in laminas scuti unius.",
         "VulgConte (2009)": "Fecit quoque rex Salomon ducenta scuta de auro purissimo, sexcentos auri siclos dedit in laminas scuti unius.",
-        "VulgSistina (1590)": "Fecit quoque rex Salomon ducenta scuta de auro purissimo, sexcentos auri siclos dedit in laminas scuti unius."
+        "VulgSistina (1590)": "Fecit quoque rex Salomon ducenta scuta de auro purissimo, sexcentos auri siclos dedit in laminas scuti unius.",
+        "Stuttgart-BSV": "fecit quoque rex Salomon ducenta scuta de auro puro sescentos auri siclos dedit in lamminas scuti unius"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "purissimo: sexcentos",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "puro sescentos",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 8,
+          "word_count": 2,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "purissimo sexcentos",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "laminas / lamminas"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -511,18 +875,80 @@
         "Clem-Saints": "Et trecentas peltas ex auro probato: trecentæ minæ auri unam peltam vestiebant: posuitque eas rex in domo saltus Libani.",
         "VulgHetzenauer (1906)": "Et trecentas peltas ex auro probato: trecentæ minæ auri unam peltam vestiebant: posuitque eas rex in domo saltus Libani.",
         "VulgConte (2009)": "Et trecentas peltas ex auro probato: trecentæ minæ auri unam peltam vestiebant: posuitque eas rex in domo saltus Libani.",
-        "VulgSistina (1590)": "Et trecentas peltas ex auro probato: trecentae minae auri unam peltam vestiebant: posuitque eas rex in domo saltus Libani."
+        "VulgSistina (1590)": "Et trecentas peltas ex auro probato: trecentae minae auri unam peltam vestiebant: posuitque eas rex in domo saltus Libani.",
+        "Stuttgart-BSV": "et trecentas peltas ex auro probato trecentae minae auri unam peltam vestiebant posuitque ea rex in domo silvae Libani"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "eas",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "ea",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 13,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "eas",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        },
+        {
+          "slot_index": -1,
+          "lemma": "saltus",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "silvae",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 17,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "saltus",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -538,18 +964,21 @@
         "Clem-Saints": "Fecit etiam rex Salomon thronum de ebore grandem: et vestivit eum auro fulvo nimis,",
         "VulgHetzenauer (1906)": "Fecit etiam rex Salomon thronum de ebore grandem: et vestivit eum auro fulvo nimis,",
         "VulgConte (2009)": "Fecit etiam rex Salomon thronum de ebore grandem: et vestivit eum auro fulvo nimis,",
-        "VulgSistina (1590)": "Fecit etiam rex Salomon thronum de ebore grandem: et vestivit eum auro fulvo nimis,"
+        "VulgSistina (1590)": "Fecit etiam rex Salomon thronum de ebore grandem: et vestivit eum auro fulvo nimis,",
+        "Stuttgart-BSV": "fecit etiam rex Salomon thronum de ebore grandem et vestivit eum auro fulvo nimis"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -565,18 +994,21 @@
         "Clem-Saints": "qui habebat sex gradus: et summitas throni rotunda erat in parte posteriori: et duæ manus hinc atque inde tenentes sedile: et duo leones stabant juxta manus singulas.",
         "VulgHetzenauer (1906)": "qui habebat sex gradus: et summitas throni rotunda erat in parte posteriori: et duæ manus hinc atque inde tenentes sedile: et duo leones stabant iuxta manus singulas.",
         "VulgConte (2009)": "qui habebat sex gradus: et summitas throni rotunda erat in parte posteriori: et duæ manus hinc atque inde tenentes sedile: et duo leones stabant iuxta manus singulas.",
-        "VulgSistina (1590)": "qui habebat sex gradus: et summitas throni rotunda erat in parte posteriori: et duae manus hinc atque inde tenentes sedile: et duo leones stabant iuxta manus singulas."
+        "VulgSistina (1590)": "qui habebat sex gradus: et summitas throni rotunda erat in parte posteriori: et duae manus hinc atque inde tenentes sedile: et duo leones stabant iuxta manus singulas.",
+        "Stuttgart-BSV": "qui habebat sex gradus et summitas throni rotunda erat in parte posteriori et duae manus hinc atque inde tenentes sedile et duo leones stabant iuxta manus singulas"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -592,18 +1024,21 @@
         "Clem-Saints": "Et duodecim leunculi stantes super sex gradus hinc atque inde: non est factum tale opus in universis regnis.",
         "VulgHetzenauer (1906)": "Et duodecim leunculi stantes super sex gradus hinc atque inde: non est factum tale opus in universis regnis.",
         "VulgConte (2009)": "Et duodecim leunculi stantes super sex gradus hinc atque inde: non est factum tale opus in universis regnis.",
-        "VulgSistina (1590)": "Et duodecim leunculi stantes super sex gradus hinc atque inde: non est factum tale opus in universis regnis."
+        "VulgSistina (1590)": "Et duodecim leunculi stantes super sex gradus hinc atque inde: non est factum tale opus in universis regnis.",
+        "Stuttgart-BSV": "et duodecim leunculi stantes super sex gradus hinc atque inde non est factum tale opus in universis regnis"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -619,18 +1054,51 @@
         "Clem-Saints": "Sed et omnia vasa quibus potabat rex Salomon, erant aurea: et universa supellex domus saltus Libani de auro purissimo: non erat argentum, nec alicujus pretii putabatur in diebus Salomonis,",
         "VulgHetzenauer (1906)": "Sed et omnia vasa, quibus potabat rex Salomon, erant aurea: et universa supellex domus saltus Libani de auro purissimo: non erat argentum, nec alicuius pretii putabatur in diebus Salomonis,",
         "VulgConte (2009)": "Sed et omnia vasa, quibus potabat rex Salomon, erant aurea: et universa supellex domus saltus Libani de auro purissimo: non erat argentum, nec alicuius pretii putabatur in diebus Salomonis,",
-        "VulgSistina (1590)": "Sed et omnia vasa, quibus potabat rex Salomon, erant aurea: et universa supellex domus saltus Libani de auro purissimo: non erat argentum, nec alicuius pretii putabatur in diebus Salomonis,"
+        "VulgSistina (1590)": "Sed et omnia vasa, quibus potabat rex Salomon, erant aurea: et universa supellex domus saltus Libani de auro purissimo: non erat argentum, nec alicuius pretii putabatur in diebus Salomonis,",
+        "Stuttgart-BSV": "sed et omnia vasa de quibus potabat rex Salomon erant aurea et universa supellex domus saltus Libani de auro purissimo non erat argentum nec alicuius pretii putabatur in diebus Salomonis"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "om.",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "de",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 4,
+          "word_count": 0,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "om.",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -646,18 +1114,63 @@
         "Clem-Saints": "quia classis regis per mare cum classe Hiram semel per tres annos ibat in Tharsis, deferens inde aurum, et argentum, et dentes elephantorum, et simias, et pavos.",
         "VulgHetzenauer (1906)": "quia classis regis per mare cum classe Hiram semel per tres annos ibat in Tharsis, deferens inde aurum, et argentum, et dentes elephantorum, et simias, et pavos.",
         "VulgConte (2009)": "quia classis regis per mare cum classe Hiram semel per tres annos ibat in Tharsis, deferens inde aurum, et argentum, et dentes elephantorum, et simias, et pavos.",
-        "VulgSistina (1590)": "quia classis regis per mare cum classe Hiram semel per tres annos ibat in Tharsis, deferens inde aurum, et argentum, et dentes elephantorum, et simias, et pavos."
+        "VulgSistina (1590)": "quia classis regis per mare cum classe Hiram semel per tres annos ibat in Tharsis, deferens inde aurum, et argentum, et dentes elephantorum, et simias, et pavos.",
+        "Stuttgart-BSV": "quia classis regis per mare cum classe Hiram semel per tres annos ibat in Tharsis deferens inde aurum et argentum dentes elefantorum et simias et pavos"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "et",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 20,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "et",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "elephantorum, / elefantorum"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -673,18 +1186,21 @@
         "Clem-Saints": "Magnificatus est ergo rex Salomon super omnes reges terræ divitiis et sapientia.",
         "VulgHetzenauer (1906)": "Magnificatus est ergo rex Salomon super omnes reges terræ divitiis, et sapientia.",
         "VulgConte (2009)": "Magnificatus est ergo rex Salomon super omnes reges terræ divitiis, et sapientia.",
-        "VulgSistina (1590)": "Magnificatus est ergo rex Salomon super omnes reges terrae divitiis, et sapientia."
+        "VulgSistina (1590)": "Magnificatus est ergo rex Salomon super omnes reges terrae divitiis, et sapientia.",
+        "Stuttgart-BSV": "magnificatus est ergo rex Salomon super omnes reges terrae divitiis et sapientia"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -700,18 +1216,21 @@
         "Clem-Saints": "Et universa terra desiderabat vultum Salomonis, ut audiret sapientiam ejus, quam dederat Deus in corde ejus.",
         "VulgHetzenauer (1906)": "Et universa terra desiderabat vultum Salomonis, ut audiret sapientiam eius, quam dederat Deus in corde eius.",
         "VulgConte (2009)": "Et universa terra desiderabat vultum Salomonis, ut audiret sapientiam eius, quam dederat Deus in corde eius.",
-        "VulgSistina (1590)": "Et universa terra desiderabat vultum Salomonis, ut audiret sapientiam eius, quam dederat Deus in corde eius."
+        "VulgSistina (1590)": "Et universa terra desiderabat vultum Salomonis, ut audiret sapientiam eius, quam dederat Deus in corde eius.",
+        "Stuttgart-BSV": "et universa terra desiderabat vultum Salomonis ut audiret sapientiam eius quam dederat Deus in corde eius"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -727,18 +1246,21 @@
         "Clem-Saints": "Et singuli deferebant ei munera, vasa argentea et aurea, vestes et arma bellica, aromata quoque, et equos et mulos per annos singulos.",
         "VulgHetzenauer (1906)": "Et singuli deferebant ei munera, vasa argentea et aurea, vestes et arma bellica, aromata quoque, et equos et mulos per annos singulos.",
         "VulgConte (2009)": "Et singuli deferebant ei munera, vasa argentea et aurea, vestes et arma bellica, aromata quoque, et equos et mulos per annos singulos.",
-        "VulgSistina (1590)": "Et singuli deferebant ei munera, vasa argentea et aurea, vestes et arma bellica, aromata quoque, et equos et mulos per annos singulos."
+        "VulgSistina (1590)": "Et singuli deferebant ei munera, vasa argentea et aurea, vestes et arma bellica, aromata quoque, et equos et mulos per annos singulos.",
+        "Stuttgart-BSV": "et singuli deferebant ei munera vasa argentea et aurea vestes et arma bellica aromata quoque et equos et mulos per annos singulos"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -754,11 +1276,14 @@
         "Clem-Saints": "Congregavitque Salomon currus et equites, et facti sunt ei mille quadringenti currus, et duodecim millia equitum: et disposuit eos per civitates munitas, et cum rege in Jerusalem.",
         "VulgHetzenauer (1906)": "Congregavitque Salomon currus et equites, et facti sunt ei milla quadringenti currus, et duodecim millia equitum: et disposuit eos per civitates munitas, et cum rege in Ierusalem.",
         "VulgConte (2009)": "Congregavitque Salomon currus et equites, et facti sunt ei milla quadringenti currus, et duodecim millia equitum: et disposuit eos per civitates munitas, et cum rege in Ierusalem.",
-        "VulgSistina (1590)": "Congregavitque Salomon currus et equites, et facti sunt ei mille quadringenti currus, et duodecim millia equitum: et disposuit eos per civitates munitas, et cum rege in Ierusalem."
+        "VulgSistina (1590)": "Congregavitque Salomon currus et equites, et facti sunt ei mille quadringenti currus, et duodecim millia equitum: et disposuit eos per civitates munitas, et cum rege in Ierusalem.",
+        "Stuttgart-BSV": "congregavitque Salomon currus et equites et facti sunt ei mille quadringenti currus et duodecim milia equitum et disposuit eos per civitates munitas et cum rege in Hierusalem"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
@@ -768,8 +1293,9 @@
           "slot_index": -1,
           "lemma": "mille",
           "lemma_witnesses": [
-            "Clem-Saints",
             "Clem1598-USFX",
+            "Clem-Saints",
+            "Stuttgart-BSV",
             "VulgSistina (1590)"
           ],
           "variants": [
@@ -782,7 +1308,7 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "Reading of an apparatus witness (a Majority or ecclesiastical edition): recorded here, it does not vote on the text.",
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
           "word_index": 9,
           "word_count": 1,
           "kind": "word",
@@ -793,8 +1319,21 @@
           "credited_witnesses": []
         }
       ],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "millia / milia",
+            "Jerusalem. / Hierusalem"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -810,18 +1349,63 @@
         "Clem-Saints": "Fecitque ut tanta esset abundantia argenti in Jerusalem, quanta et lapidum: et cedrorum præbuit multitudinem quasi sycomoros quæ nascuntur in campestribus.",
         "VulgHetzenauer (1906)": "Fecitque ut tanta esset abundantia argenti in Ierusalem, quanta et lapidum: et cedrorum præbuit multitudinem quasi sycomoros, quæ nascuntur in campestribus.",
         "VulgConte (2009)": "Fecitque ut tanta esset abundantia argenti in Ierusalem, quanta et lapidum: et cedrorum præbuit multitudinem quasi sycomoros, quæ nascuntur in campestribus.",
-        "VulgSistina (1590)": "Fecitque ut tanta esset abundantia argenti in Ierusalem, quanta et lapidum: et cedrorum praebuit multitudinem quasi sycomoros, quae nascuntur in campestribus."
+        "VulgSistina (1590)": "Fecitque ut tanta esset abundantia argenti in Ierusalem, quanta et lapidum: et cedrorum praebuit multitudinem quasi sycomoros, quae nascuntur in campestribus.",
+        "Stuttgart-BSV": "fecitque ut tanta esset abundantia argenti in Hierusalem quanta lapidum et cedrorum praebuit multitudinem quasi sycomoros quae nascuntur in campestribus"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
-      "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "apparatus": [
+        {
+          "slot_index": -1,
+          "lemma": "et",
+          "lemma_witnesses": [
+            "Clem1598-USFX",
+            "Clem-Saints",
+            "VulgConte (2009)",
+            "VulgHetzenauer (1906)",
+            "VulgSistina (1590)"
+          ],
+          "variants": [
+            {
+              "reading": "om.",
+              "witnesses": [
+                "Stuttgart-BSV"
+              ],
+              "weight_sum": 0.0
+            }
+          ],
+          "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
+          "word_index": 9,
+          "word_count": 1,
+          "kind": "word",
+          "variant_type": "",
+          "analysis": [],
+          "lemma_key": "et",
+          "confidence": 0.99,
+          "credited_witnesses": []
+        }
+      ],
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "Jerusalem, / Hierusalem"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -837,18 +1421,21 @@
         "Clem-Saints": "Et educebantur equi Salomoni de Ægypto, et de Coa. Negotiatores enim regis emebant de Coa, et statuto pretio perducebant.",
         "VulgHetzenauer (1906)": "Et educebantur equi Salomoni de Ægypto, et de Coa. Negotiatores enim regis emebant de Coa, et statuto pretio perducebant.",
         "VulgConte (2009)": "Et educebantur equi Salomoni de Ægypto, et de Coa. Negotiatores enim regis emebant de Coa, et statuto pretio perducebant.",
-        "VulgSistina (1590)": "Et educebantur equi Salomoni de Aegypto, et de Coa. Negotiatores enim regis emebant de Coa, et statuto pretio perducebant."
+        "VulgSistina (1590)": "Et educebantur equi Salomoni de Aegypto, et de Coa. Negotiatores enim regis emebant de Coa, et statuto pretio perducebant.",
+        "Stuttgart-BSV": "et educebantur equi Salomoni de Aegypto et de Coa negotiatores enim regis emebant de Coa et statuto pretio perducebant"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
       "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false
@@ -864,18 +1451,34 @@
         "Clem-Saints": "Egrediebatur autem quadriga ex Ægypto sexcentis siclis argenti, et equus centum quinquaginta. Atque in hunc modum cuncti reges Hethæorum et Syriæ equos venundabant.",
         "VulgHetzenauer (1906)": "Egrediebatur autem quadriga ex Ægypto sexcentis siclis argenti, et equus centum quinquaginta. Atque in hunc modum cuncti reges Hethæorum et Syriæ equos venundabant.",
         "VulgConte (2009)": "Egrediebatur autem quadriga ex Ægypto sexcentis siclis argenti, et equus centum quinquaginta. Atque in hunc modum cuncti reges Hethæorum et Syriæ equos venundabant.",
-        "VulgSistina (1590)": "Egrediebatur autem quadriga ex Aegypto sexcentis siclis argenti, et equus centum quinquaginta. Atque in hunc modum cuncti reges Hethaeorum et Syriae equos venundabant."
+        "VulgSistina (1590)": "Egrediebatur autem quadriga ex Aegypto sexcentis siclis argenti, et equus centum quinquaginta. Atque in hunc modum cuncti reges Hethaeorum et Syriae equos venundabant.",
+        "Stuttgart-BSV": "egrediebatur autem quadriga ex Aegypto sescentis siclis argenti et equus centum quinquaginta atque in hunc modum cuncti reges Hettheorum et Syriae equos venundabant"
       },
       "absent_witnesses": [],
       "witness_refs": {},
       "apparatus_witnesses": [
+        "Clem-Saints",
+        "Stuttgart-BSV",
         "VulgConte (2009)",
         "VulgHetzenauer (1906)",
         "VulgSistina (1590)"
       ],
       "apparatus": [],
-      "disregarded": [],
-      "rationale": "Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).",
+      "disregarded": [
+        {
+          "slot_index": -1,
+          "kept_form": "(adopted text)",
+          "disregarded_forms": [
+            "sexcentis / sescentis",
+            "Hethæorum / Hettheorum"
+          ],
+          "witnesses": [
+            "Stuttgart-BSV"
+          ],
+          "reason": "Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)"
+        }
+      ],
+      "rationale": "Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).",
       "human_locked": false,
       "analysis": [],
       "needs_review": false

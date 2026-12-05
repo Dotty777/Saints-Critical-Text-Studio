@@ -1,8 +1,8 @@
 # 2 Samuel (2 Kingdoms) 10 — Saints Latin Critical Text
 
-**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:16:42Z`
+**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:24:18Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -58,17 +54,64 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
+### 2 Samuel (2 Kingdoms) 10:1
+- **Apparatus:** `regnavit Hanon` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **regnaret Anon** Stuttgart-BSV
+
+### 2 Samuel (2 Kingdoms) 10:2
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hanon / Anon` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Samuel (2 Kingdoms) 10:3
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **David** Stuttgart-BSV
+- **Apparatus:** `David` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hanon / Anon` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Samuel (2 Kingdoms) 10:4
+- **Apparatus:** `præscidit` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **praecidit** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hanon / Anon` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### 2 Samuel (2 Kingdoms) 10:5
+- **Apparatus:** `in Jericho` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Hiericho** Stuttgart-BSV
 - *Disregarded Surface Variant:* kept `(adopted text)` over `nuntiatum / nunciatum`, `nuntiatum / nunciatum`, `nuntiatum / nunciatum` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Samuel (2 Kingdoms) 10:6
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Rohob, / Roob`, `millia / milia`, `Istob / Histob`, `millia / milia` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Samuel (2 Kingdoms) 10:8
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Rohob, / Roob`, `Istob, / Histob` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Samuel (2 Kingdoms) 10:9
+- *Disregarded Surface Variant:* kept `(adopted text)` over `prælium / proelium`, `Israël, / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Samuel (2 Kingdoms) 10:10
+- **Apparatus:** `adversus` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **adversum** Stuttgart-BSV
+
+### 2 Samuel (2 Kingdoms) 10:14
+- **Apparatus:** `quia` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **quod** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jerusalem. / Hierusalem` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### 2 Samuel (2 Kingdoms) 10:15
-- **Apparatus:** `Syri` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **filii Ammon, quoniam Syrus expavit, et** VulgSistina (1590)
+- **Apparatus:** `Syri` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) **]** **filii Ammon, quoniam Syrus expavit, et** VulgSistina (1590)
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël, / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Samuel (2 Kingdoms) 10:16
+- **Apparatus:** `Adarezer,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Adadezer** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **exercitum** Stuttgart-BSV
+- **Apparatus:** `exercitum:` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `Adarezer,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Adadezer** Stuttgart-BSV
 
 ### 2 Samuel (2 Kingdoms) 10:17
-- *Disregarded Surface Variant:* kept `(adopted text)` over `nuntiatum / nunciatum`, `nuntiatum / nunciatum`, `nuntiatum / nunciatum` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- **Apparatus:** `Helam:` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Helema** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israëlem, / Israhelem`, `nuntiatum / nunciatum`, `nuntiatum / nunciatum`, `nuntiatum / nunciatum` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 2 Samuel (2 Kingdoms) 10:18
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël, / Israhel`, `millia / milia` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### 2 Samuel (2 Kingdoms) 10:19
-- **Apparatus:** `ultra` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **om.** VulgSistina (1590)
+- **Apparatus:** `Adarezer,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Adadezer victos** Stuttgart-BSV
+- **Apparatus:** `victos esse` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `Israël, expaverunt, et fugerunt quinquaginta et octo millia coram Israël. Et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Israhel** Stuttgart-BSV
+- **Apparatus:** `ultra` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **om.** Stuttgart-BSV VulgSistina (1590)
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël, / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -81,7 +124,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Factum est autem post hæc, ut moreretur rex filiorum Ammon, et regnavit Hanon filius eius pro eo.
   - `VulgConte (2009)`: Factum est autem post hæc, ut moreretur rex filiorum Ammon, et regnavit Hanon filius eius pro eo.
   - `VulgSistina (1590)`: Factum est autem post haec, ut moreretur rex filiorum Ammon, et regnavit Hanon filius eius pro eo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: factum est autem post haec ut moreretur rex filiorum Ammon et regnaret Anon filius eius pro eo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dixitque David: Faciam misericordiam cum Hanon filio Naas, sicut fecit pater ejus mecum misericordiam. Misit ergo David, consolans eum per servos suos super patris interitu. Cum autem venissent servi David in terram filiorum Ammon,
@@ -90,7 +134,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dixitque David: Faciam misericordiam cum Hanon filio Naas, sicut fecit pater eius mecum misericordiam. Misit ergo David, consolans eum per servos suos super patris interitu. Cum autem venissent servi David in terram filiorum Ammon,
   - `VulgConte (2009)`: Dixitque David: Faciam misericordiam cum Hanon filio Naas, sicut fecit pater eius mecum misericordiam. Misit ergo David, consolans eum per servos suos super patris interitu. Cum autem venissent servi David in terram filiorum Ammon,
   - `VulgSistina (1590)`: Dixitque David: Faciam misericordiam cum Hanon filio Naas, sicut fecit pater eius mecum misericordiam. Misit ergo David, consolans eum per servos suos super patris interitu. Cum autem venissent servi David in terram filiorum Ammon,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dixitque David faciam misericordiam cum Anon filio Naas sicut fecit pater eius mecum misericordiam misit ergo David consolans eum per servos suos super patris interitu cum autem venissent servi David in terram filiorum Ammon
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** dixerunt principes filiorum Ammon ad Hanon dominum suum: Putas quod propter honorem patris tui miserit David ad te consolatores, et non ideo ut investigaret, et exploraret civitatem, et everteret eam, misit David servos suos ad te?
@@ -99,7 +144,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: dixerunt principes filiorum Ammon ad Hanon dominum suum: Putas quod propter honorem patris tui miserit David ad te consolatores, et non ideo ut investigaret, et exploraret civitatem, et everteret eam, misit David servos suos ad te?
   - `VulgConte (2009)`: dixerunt principes filiorum Ammon ad Hanon dominum suum: Putas quod propter honorem patris tui miserit David ad te consolatores, et non ideo ut investigaret, et exploraret civitatem, et everteret eam, misit David servos suos ad te?
   - `VulgSistina (1590)`: dixerunt principes filiorum Ammon ad Hanon dominum suum: Putas quod propter honorem patris tui miserit David ad te consolatores, et non ideo ut investigaret, et exploraret civitatem, et everteret eam, misit David servos suos ad te?
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dixerunt principes filiorum Ammon ad Anon dominum suum putas quod propter honorem patris tui David miserit ad te consolatores et non ideo ut investigaret et exploraret civitatem et everteret eam misit David servos suos ad te
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tulit itaque Hanon servos David, rasitque dimidiam partem barbæ eorum et præscidit vestes eorum medias usque ad nates, et dimisit eos.
@@ -108,7 +154,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tulit itaque Hanon servos David, rasitque dimidiam partem barbæ eorum, et præscidit vestes eorum medias usque ad nates, et dimisit eos.
   - `VulgConte (2009)`: Tulit itaque Hanon servos David, rasitque dimidiam partem barbæ eorum, et præscidit vestes eorum medias usque ad nates, et dimisit eos.
   - `VulgSistina (1590)`: Tulit itaque Hanon servos David, rasitque dimidiam partem barbae eorum, et praescidit vestes eorum medias usque ad nates, et dimisit eos.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tulit itaque Anon servos David rasitque dimidiam partem barbae eorum et praecidit vestes eorum medias usque ad nates et dimisit eos
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quod cum nuntiatum esset David, misit in occursum eorum: erant enim viri confusi turpiter valde, et mandavit eis David: Manete in Jericho donec crescat barba vestra, et tunc revertimini.
@@ -117,7 +164,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quod cum nunciatum esset David, misit in occursum eorum: erant enim viri confusi turpiter valde, et mandavit eis David: Manete in Iericho, donec crescat barba vestra, et tunc revertimini.
   - `VulgConte (2009)`: Quod cum nunciatum esset David, misit in occursum eorum: erant enim viri confusi turpiter valde, et mandavit eis David: Manete in Iericho, donec crescat barba vestra, et tunc revertimini.
   - `VulgSistina (1590)`: Quod cum nunciatum esset David, misit in occursum eorum: erant enim viri confusi turpiter valde, et mandavit eis David: Manete in Iericho, donec crescat barba vestra, et tunc revertimini.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quod cum nuntiatum esset David misit in occursum eorum erant enim viri confusi turpiter valde et mandavit eis David manete Hiericho donec crescat barba vestra et tunc revertimini
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Videntes autem filii Ammon quod injuriam fecissent David, miserunt, et conduxerunt mercede Syrum Rohob, et Syrum Soba, viginti millia peditum, et a rege Maacha mille viros, et ab Istob duodecim millia virorum.
@@ -126,7 +174,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Videntes autem filii Ammon quod iniuriam fecissent David, miserunt, et conduxerunt mercede Syrum Rohob, et Syrum Soba, viginti millia peditum, et a rege Maacha mille viros, et ab Istob duodecim millia virorum.
   - `VulgConte (2009)`: Videntes autem filii Ammon quod iniuriam fecissent David, miserunt, et conduxerunt mercede Syrum Rohob, et Syrum Soba, viginti millia peditum, et a rege Maacha mille viros, et ab Istob duodecim millia virorum.
   - `VulgSistina (1590)`: Videntes autem filii Ammon quod iniuriam fecissent David, miserunt, et conduxerunt mercede Syrum Rohob, et Syrum Soba, viginti millia peditum, et a rege Maacha mille viros, et ab Istob duodecim millia virorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: videntes autem filii Ammon quod iniuriam fecissent David miserunt et conduxerunt mercede Syrum Roob et Syrum Soba viginti milia peditum et a rege Maacha mille viros et ab Histob duodecim milia virorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quod cum audisset David, misit Joab et omnem exercitum bellatorum.
@@ -135,7 +184,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quod cum audisset David, misit Ioab et omnem exercitum bellatorum.
   - `VulgConte (2009)`: Quod cum audisset David, misit Ioab et omnem exercitum bellatorum.
   - `VulgSistina (1590)`: Quod cum audisset David, misit Ioab et omnem exercitum bellatorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quod cum audisset David misit Ioab et omnem exercitum bellatorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Egressi sunt ergo filii Ammon, et direxerunt aciem ante ipsum introitum portæ: Syrus autem Soba, et Rohob, et Istob, et Maacha, seorsum erant in campo.
@@ -144,7 +194,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Egressi sunt ergo filii Ammon, et direxerunt aciem ante ipsum introitum portæ: Syrus autem Soba, et Rohob, et Istob, et Maacha seorsum erant in campo.
   - `VulgConte (2009)`: Egressi sunt ergo filii Ammon, et direxerunt aciem ante ipsum introitum portæ: Syrus autem Soba, et Rohob, et Istob, et Maacha seorsum erant in campo.
   - `VulgSistina (1590)`: Egressi sunt ergo filii Ammon, et direxerunt aciem ante ipsum introitum portae: Syrus autem Soba, et Rohob, et Istob, et Maacha seorsum erant in campo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: egressi sunt ergo filii Ammon et direxerunt aciem ante ipsum introitum portae Syrus autem Soba et Roob et Histob et Maacha seorsum erant in campo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Videns igitur Joab quod præparatum esset adversum se prælium et ex adverso et post tergum, elegit ex omnibus electis Israël, et instruxit aciem contra Syrum:
@@ -153,7 +204,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Videns igitur Ioab quod præparatum esset adversum se prælium, et ex adverso et post tergum, elegit ex omnibus electis Israel, et instruxit aciem contra Syrum:
   - `VulgConte (2009)`: Videns igitur Ioab quod præparatum esset adversum se prælium, et ex adverso et post tergum, elegit ex omnibus electis Israel, et instruxit aciem contra Syrum:
   - `VulgSistina (1590)`: Videns igitur Ioab quod praeparatum esset adversum se praelium, et ex adverso et post tergum, elegit ex omnibus electis Israel, et instruxit aciem contra Syrum:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: videns igitur Ioab quod praeparatum esset adversum se proelium et ex adverso et post tergum elegit ex omnibus electis Israhel et instruxit aciem contra Syrum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** reliquam autem partem populi tradidit Abisai fratri suo, qui direxit aciem adversus filios Ammon.
@@ -162,7 +214,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: reliquam autem partem populi tradidit Abisai fratri suo, qui direxit aciem adversus filios Ammon.
   - `VulgConte (2009)`: reliquam autem partem populi tradidit Abisai fratri suo, qui direxit aciem adversus filios Ammon.
   - `VulgSistina (1590)`: reliquam autem partem populi tradidit Abisai fratri suo, qui direxit aciem adversus filios Ammon.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: reliquam autem partem populi tradidit Abisai fratri suo qui direxit aciem adversum filios Ammon
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et ait Joab: Si prævaluerint adversum me Syri, eris mihi in adjutorium: si autem filii Ammon prævaluerint adversum te, auxiliabor tibi.
@@ -171,7 +224,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et ait Ioab: Si prævaluerint adversum me Syri, eris mihi in adiutorium: si autem filii Ammon prævaluerint adversum te, auxiliabor tibi.
   - `VulgConte (2009)`: Et ait Ioab: Si prævaluerint adversum me Syri, eris mihi in adiutorium: si autem filii Ammon prævaluerint adversum te, auxiliabor tibi.
   - `VulgSistina (1590)`: Et ait Ioab: Si praevaluerint adversum me Syri, eris mihi in adiutorium: si autem filii Ammon praevaluerint adversum te, auxiliabor tibi.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et ait Ioab si praevaluerint adversum me Syri eris mihi in adiutorium si autem filii Ammon praevaluerint adversum te auxiliabor tibi
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Esto vir fortis, et pugnemus pro populo nostro et civitate Dei nostri: Dominus autem faciet quod bonum est in conspectu suo.
@@ -180,7 +234,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Esto vir fortis, et pugnemus pro populo nostro, et civitate Dei nostri: Dominus autem faciet quod bonum est in conspectu suo.
   - `VulgConte (2009)`: Esto vir fortis, et pugnemus pro populo nostro, et civitate Dei nostri: Dominus autem faciet quod bonum est in conspectu suo.
   - `VulgSistina (1590)`: Esto vir fortis, et pugnemus pro populo nostro, et civitate Dei nostri: Dominus autem faciet quod bonum est in conspectu suo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: esto vir fortis et pugnemus pro populo nostro et civitate Dei nostri Dominus autem faciet quod bonum est in conspectu suo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Iniit itaque Joab, et populus qui erat cum eo, certamen contra Syros: qui statim fugerunt a facie ejus.
@@ -189,7 +244,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Iniit itaque Ioab et populus qui erat cum eo, certamen contra Syros: qui statim fugerunt a facie eius.
   - `VulgConte (2009)`: Iniit itaque Ioab et populus qui erat cum eo, certamen contra Syros: qui statim fugerunt a facie eius.
   - `VulgSistina (1590)`: Iniit itaque Ioab et populus qui erat cum eo, certamen contra Syros: qui statim fugerunt a facie eius.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: iniit itaque Ioab et populus qui erat cum eo certamen contra Syros qui statim fugerunt a facie eius
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Filii autem Ammon videntes quia fugissent Syri, fugerunt et ipsi a facie Abisai, et ingressi sunt civitatem: reversusque est Joab a filiis Ammon, et venit Jerusalem.
@@ -198,7 +254,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii autem Ammon videntes quia fugissent Syri, fugerunt et ipsi a facie Abisai, et ingressi sunt civitatem: reversusque est Ioab a filiis Ammon, et venit Ierusalem.
   - `VulgConte (2009)`: Filii autem Ammon videntes quia fugissent Syri, fugerunt et ipsi a facie Abisai, et ingressi sunt civitatem: reversusque est Ioab a filiis Ammon, et venit Ierusalem.
   - `VulgSistina (1590)`: Filii autem Ammon videntes quia fugissent Syri, fugerunt et ipsi a facie Abisai, et ingressi sunt civitatem: reversusque est Ioab a filiis Ammon, et venit Ierusalem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii autem Ammon videntes quod fugissent Syri fugerunt et ipsi a facie Abisai et ingressi sunt civitatem reversusque est Ioab a filiis Ammon et venit Hierusalem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Videntes igitur Syri quoniam corruissent coram Israël, congregati sunt pariter.
@@ -207,7 +264,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Videntes igitur Syri quoniam corruissent coram Israel, congregati sunt pariter.
   - `VulgConte (2009)`: Videntes igitur Syri quoniam corruissent coram Israel, congregati sunt pariter.
   - `VulgSistina (1590)`: Videntes igitur filii Ammon, quoniam Syrus expavit, et quoniam corruissent coram Israel, congregati sunt pariter.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: videntes igitur Syri quoniam corruissent coram Israhel congregati sunt pariter
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Misitque Adarezer, et eduxit Syros qui erant trans fluvium, et adduxit eorum exercitum: Sobach autem, magister militiæ Adarezer, erat princeps eorum.
@@ -216,7 +274,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Misitque Adarezer, et eduxit Syros, qui erant trans fluvium, et adduxit eorum exercitum: Sobach autem, magister militiæ Adarezer, erat princeps eorum.
   - `VulgConte (2009)`: Misitque Adarezer, et eduxit Syros, qui erant trans fluvium, et adduxit eorum exercitum: Sobach autem, magister militiæ Adarezer, erat princeps eorum.
   - `VulgSistina (1590)`: Misitque Adarezer, et eduxit Syros, qui erant trans fluvium, et adduxit eorum exercitum: Sobach autem, magister militiae Adarezer, erat princeps eorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: misitque Adadezer et eduxit Syros qui erant trans Fluvium et adduxit exercitum eorum Sobach autem magister militiae Adadezer erat princeps eorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quod cum nuntiatum esset David, contraxit omnem Israëlem, et transivit Jordanem, venitque in Helam: et direxerunt aciem Syri ex adverso David, et pugnaverunt contra eum.
@@ -225,7 +284,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quod cum nunciatum esset David, contraxit omnem Israelem, et transivit Iordanem, venitque in Helam: et direxerunt aciem Syri ex adverso David, et pugnaverunt contra eum.
   - `VulgConte (2009)`: Quod cum nunciatum esset David, contraxit omnem Israelem, et transivit Iordanem, venitque in Helam: et direxerunt aciem Syri ex adverso David, et pugnaverunt contra eum.
   - `VulgSistina (1590)`: Quod cum nunciatum esset David, contraxit omnem Israelem, et transivit Iordanem, venitque in Helam: et direxerunt aciem Syri ex adverso David, et pugnaverunt contra eum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quod cum nuntiatum esset David contraxit omnem Israhelem et transivit Iordanem venitque in Helema et direxerunt aciem Syri ex adverso David et pugnaverunt contra eum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Fugeruntque Syri a facie Israël, et occidit David de Syris septingentos currus, et quadraginta millia equitum: et Sobach principem militiæ percussit, qui statim mortuus est.
@@ -234,7 +294,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Fugeruntque Syri a facie Israel, et occidit David de Syris septingentos currus, et quadraginta millia equitum: et Sobach principem militiæ percussit: qui statim mortuus est.
   - `VulgConte (2009)`: Fugeruntque Syri a facie Israel, et occidit David de Syris septingentos currus, et quadraginta millia equitum: et Sobach principem militiæ percussit: qui statim mortuus est.
   - `VulgSistina (1590)`: Fugeruntque Syri a facie Israel, et occidit David de Syris septingentos currus, et quadraginta millia equitum: et Sobach principem militiae percussit: qui statim mortuus est.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: fugeruntque Syri a facie Israhel et occidit David de Syris septingentos currus et quadraginta milia equitum et Sobach principem militiae percussit qui statim mortuus est
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Videntes autem universi reges qui erant in præsidio Adarezer, se victos esse ab Israël, expaverunt, et fugerunt quinquaginta et octo millia coram Israël. Et fecerunt pacem cum Israël, et servierunt eis: timueruntque Syri auxilium præbere ultra filiis Ammon.
@@ -243,4 +304,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Videntes autem universi reges, qui erant in præsidio Adarezer, se victos esse ab Israel, expaverunt et fugerunt quinquaginta et octo millia coram Israel. Et fecerunt pacem cum Israel: et servierunt eis, timueruntque Syri auxilium præbere ultra filiis Ammon.
   - `VulgConte (2009)`: Videntes autem universi reges, qui erant in præsidio Adarezer, se victos esse ab Israel, expaverunt et fugerunt quinquaginta et octo millia coram Israel. Et fecerunt pacem cum Israel: et servierunt eis, timueruntque Syri auxilium præbere ultra filiis Ammon.
   - `VulgSistina (1590)`: Videntes autem universi reges, qui erant in praesidio Adarezer, se victos esse ab Israel, expaverunt et fugerunt quinquaginta et octo millia coram Israel. Et fecerunt pacem cum Israel: et servierunt eis, timueruntque Syri auxilium praebere filiis Ammon.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: videntes autem universi reges qui erant in praesidio Adadezer victos se ab Israhel fecerunt pacem cum Israhel et servierunt eis timueruntque Syri auxilium praebere filiis Ammon
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

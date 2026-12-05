@@ -1,8 +1,8 @@
 # Ruth 04 — Saints Latin Critical Text
 
-**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:16:36Z`
+**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:24:10Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -61,19 +57,81 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
+### Ruth 4:1
+- *Disregarded Surface Variant:* kept `(adopted text)` over `divertit, / devertit` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Ruth 4:3
+- **Apparatus:** `sedentibus,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **residentibus** Stuttgart-BSV
+- **Apparatus:** `Elimelech vendet` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Helimelech vendit** Stuttgart-BSV
+
+### Ruth 4:4
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **tibi** Stuttgart-BSV
+- **Apparatus:** `tibi,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **est** Stuttgart-BSV
+- **Apparatus:** `est` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
 ### Ruth 4:5
-- *Disregarded Surface Variant:* kept `(adopted text)` over `hæreditate / hereditate`, `hæreditate / hereditate`, `hæreditate / hereditate` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `hæreditate / hereditate`, `hæreditate / hereditate`, `hæreditate / hereditate`, `hæreditate / hereditate` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Ruth 4:6
+- **Apparatus:** `juri` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **iure** Stuttgart-BSV
 
 ### Ruth 4:7
-- **Apparatus:** `testimonium` Clem-Saints Clem1598-USFX VulgSistina (1590) **]** **testmonium** VulgConte (2009) VulgHetzenauer (1906)
+- **Apparatus:** `ut siquando` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **et si quando** Stuttgart-BSV
+- **Apparatus:** `juri` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **iure** Stuttgart-BSV
+- **Apparatus:** `calceamentum` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **calciamentum** Stuttgart-BSV
+- **Apparatus:** `testimonium` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgSistina (1590) **]** **testmonium** VulgConte (2009) VulgHetzenauer (1906)
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël / Israhel`, `Israël. / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `siquando / si quando`, `siquando / si quando`, `siquando / si quando` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
+### Ruth 4:8
+- **Apparatus:** `propinquo suo` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **propinquus** Stuttgart-BSV
+- **Apparatus:** `calceamentum tuum.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **calciamentum** Stuttgart-BSV
+
+### Ruth 4:9
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **inquit** Stuttgart-BSV
+- **Apparatus:** `inquit,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `omnis` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **omnia** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Elimelech, / Helimelech`, `Chelion, / Chellion`, `Mahalon, / Maalon` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### Ruth 4:10
-- *Disregarded Surface Variant:* kept `(adopted text)` over `hæreditate / hereditate`, `hæreditate / hereditate`, `hæreditate / hereditate` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Mahalon, / Maalon`, `hæreditate / hereditate`, `hæreditate / hereditate`, `hæreditate / hereditate`, `hæreditate / hereditate` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Ruth 4:11
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël: / Israhel`, `Ephratha, / Ephrata`, `Bethlehem: / Bethleem` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Ruth 4:12
+- **Apparatus:** `tibi` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **tibi** Stuttgart-BSV
+
+### Ruth 4:14
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël: / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Ruth 4:15
-- **Apparatus:** `quæ` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **qui** VulgSistina (1590)
-- **Apparatus:** `diligit,` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **diliget:** VulgSistina (1590)
+- **Apparatus:** `quæ` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) **]** **qui** VulgSistina (1590)
+- **Apparatus:** `diligit,` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) **]** **diliget:** VulgSistina (1590)
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **est** Stuttgart-BSV
+- **Apparatus:** `est,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Ruth 4:16
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **officio** Stuttgart-BSV
+- **Apparatus:** `officio.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Ruth 4:17
+- **Apparatus:** `mulieris` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **mulieres** Stuttgart-BSV
+
+### Ruth 4:18
+- **Apparatus:** `Esron,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Esrom** Stuttgart-BSV
+
+### Ruth 4:19
+- **Apparatus:** `Esron` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Esrom** Stuttgart-BSV
+
+### Ruth 4:20
+- **Apparatus:** `Salmon,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Salma** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Nahasson, Nahasson / Naasson Naasson` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Ruth 4:21
+- **Apparatus:** `Salmon` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Salma** Stuttgart-BSV
 
 ---
 
@@ -86,7 +144,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ascendit ergo Booz ad portam, et sedit ibi. Cumque vidisset propinquum præterire, de quo prius sermo habitus est, dixit ad eum: Declina paulisper, et sede hic: vocans eum nomine suo. Qui divertit, et sedit.
   - `VulgConte (2009)`: Ascendit ergo Booz ad portam, et sedit ibi. Cumque vidisset propinquum præterire, de quo prius sermo habitus est, dixit ad eum: Declina paulisper, et sede hic: vocans eum nomine suo. Qui divertit, et sedit.
   - `VulgSistina (1590)`: Ascendit ergo Booz ad portam, et sedit ibi. Cumque vidisset propinquum praeterire, de quo prius sermo habitus est, dixit ad eum: Declina paulisper, et sede hic: vocans eum nomine suo. Qui divertit, et sedit.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ascendit ergo Booz ad portam et sedit ibi cumque vidisset propinquum praeterire de quo prius sermo habitus est dixit ad eum declina paulisper et sede hic vocans eum nomine suo qui devertit et sedit
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tollens autem Booz decem viros de senioribus civitatis, dixit ad eos: Sedete hic.
@@ -95,7 +154,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tollens autem Booz decem viros de senioribus civitatis, dixit ad eos: Sedete hic.
   - `VulgConte (2009)`: Tollens autem Booz decem viros de senioribus civitatis, dixit ad eos: Sedete hic.
   - `VulgSistina (1590)`: Tollens autem Booz decem viros de senioribus civitatis, dixit ad eos: Sedete hic.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tollens autem Booz decem viros de senioribus civitatis dixit ad eos sedete hic
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quibus sedentibus, locutus est ad propinquum: Partem agri fratris nostri Elimelech vendet Noëmi, quæ reversa est de regione Moabitide:
@@ -104,7 +164,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quibus sedentibus, locutus est ad propinquum: Partem agri fratris nostri Elimelech vendet Noemi, quæ reversa est de regione Moabitide:
   - `VulgConte (2009)`: Quibus sedentibus, locutus est ad propinquum: Partem agri fratris nostri Elimelech vendet Noemi, quæ reversa est de regione Moabitide:
   - `VulgSistina (1590)`: Quibus sedentibus, locutus est ad propinquum: Partem agri fratris nostri Elimelech vendet Noemi, quae reversa est de regione Moabitide:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quibus residentibus locutus est ad propinquum partem agri fratris nostri Helimelech vendit Noemi quae reversa est de regione moabitide
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** quod audire te volui, et tibi dicere coram cunctis sedentibus, et majoribus natu de populo meo. Si vis possidere jure propinquitatis, eme, et posside: sin autem displicet tibi, hoc ipsum indica mihi, ut sciam quid facere debeam: nullus enim est propinquus, excepto te, qui prior es, et me, qui secundus sum. At ille respondit: Ego agrum emam.
@@ -113,7 +174,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: quod audire te volui, et tibi dicere coram cunctis sedentibus, et maioribus natu de populo meo. Si vis possidere iure propinquitatis: eme, et posside. Sin autem displicet tibi, hoc ipsum indica mihi, ut sciam quid facere debeam. nullus enim est propinquus, excepto te, qui prior es: et me, qui secundus sum. At ille respondit: Ego agrum emam.
   - `VulgConte (2009)`: quod audire te volui, et tibi dicere coram cunctis sedentibus, et maioribus natu de populo meo. Si vis possidere iure propinquitatis: eme, et posside. Sin autem displicet tibi, hoc ipsum indica mihi, ut sciam quid facere debeam. Nullus enim est propinquus, excepto te, qui prior es: et me, qui secundus sum. At ille respondit: Ego agrum emam.
   - `VulgSistina (1590)`: quod audire te volui, et tibi dicere coram cunctis sedentibus, et maioribus natu de populo meo. Si vis possidere iure propinquitatis: eme, et posside. Sin autem displicet tibi, hoc ipsum indica mihi, ut sciam quid facere debeam. nullus enim est propinquus, excepto te, qui prior es: et me, qui secundus sum. At ille respondit: Ego agrum emam.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quod audire te volui et tibi dicere coram cunctis sedentibus et maioribus natu de populo meo si vis possidere iure propinquitatis eme et posside sin autem tibi displicet hoc ipsum indica mihi ut sciam quid facere debeam nullus est enim propinquus excepto te qui prior es et me qui secundus sum at ille respondit ego agrum emam
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cui dixit Booz: Quando emeris agrum de manu mulieris, Ruth quoque Moabitidem, quæ uxor defuncti fuit, debes accipere: ut suscites nomen propinqui tui in hæreditate sua.
@@ -122,7 +184,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cui dixit Booz: Quando emeris agrum de manu mulieris, Ruth quoque Moabitidem, quæ uxor defuncti fuit, debes accipere: ut suscites nomen propinqui tui in hereditate sua.
   - `VulgConte (2009)`: Cui dixit Booz: Quando emeris agrum de manu mulieris, Ruth quoque Moabitidem, quæ uxor defuncti fuit, debes accipere: ut suscites nomen propinqui tui in hereditate sua.
   - `VulgSistina (1590)`: Cui dixit Booz: Quando emeris agrum de manu mulieris, Ruth quoque Moabitidem, quae uxor defuncti fuit, debes accipere: ut suscites nomen propinqui tui in hereditate sua.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cui dixit Booz quando emeris agrum de manu mulieris Ruth quoque Moabitidem quae uxor defuncti fuit debes accipere ut suscites nomen propinqui tui in hereditate sua
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Qui respondit: Cedo juri propinquitatis: neque enim posteritatem familiæ meæ delere debeo: tu meo utere privilegio, quo me libenter carere profiteor.
@@ -131,7 +194,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Qui respondit: Cedo iuri propinquitatis: neque enim posteritatem familiæ meæ delere debeo. tu meo utere privilegio, quo me libenter carere profiteor.
   - `VulgConte (2009)`: Qui respondit: Cedo iuri propinquitatis: neque enim posteritatem familiæ meæ delere debeo. Tu meo utere privilegio, quo me libenter carere profiteor.
   - `VulgSistina (1590)`: Qui respondit: Cedo iuri propinquitatis: neque enim posteritatem familiae meae delere debeo. tu meo utere privilegio, quo me libenter carere profiteor.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: qui respondit cedo iure propinquitatis neque enim posteritatem familiae meae delere debeo tu meo utere privilegio quo me libenter carere profiteor
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Hic autem erat mos antiquitus in Israël inter propinquos, ut siquando alter alteri suo juri cedebat, ut esset firma concessio, solvebat homo calceamentum suum, et dabat proximo suo: hoc erat testimonium cessionis in Israël.
@@ -140,7 +204,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Hic autem erat mos antiquitus in Israel inter propinquos, ut si quando alter alteri suo iuri cedebat: ut esset firma concessio, solvebat homo calceamentum suum, et dabat proximo suo. hoc erat testmonium cessionis in Israel.
   - `VulgConte (2009)`: Hic autem erat mos antiquitus in Israel inter propinquos, ut si quando alter alteri suo iuri cedebat: ut esset firma concessio, solvebat homo calceamentum suum, et dabat proximo suo. Hoc erat testmonium cessionis in Israel.
   - `VulgSistina (1590)`: Hic autem erat mos antiquitus in Israel inter propinquos, ut si quando alter alteri suo iuri cedebat: ut esset firma concessio, solvebat homo calceamentum suum, et dabat proximo suo. hoc erat testimonium cessionis in Israel.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: hic autem erat mos antiquitus in Israhel inter propinquos et si quando alter alteri suo iure cedebat ut esset firma concessio solvebat homo calciamentum suum et dabat proximo suo hoc erat testimonium cessionis in Israhel
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dixit ergo propinquo suo Booz: Tolle calceamentum tuum. Quod statim solvit de pede suo.
@@ -149,7 +214,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dixit ergo propinquo suo Booz: Tolle calceamentum tuum. Quod statim solvit de pede suo.
   - `VulgConte (2009)`: Dixit ergo propinquo suo Booz: Tolle calceamentum tuum. Quod statim solvit de pede suo.
   - `VulgSistina (1590)`: Dixit ergo propinquo suo Booz: Tolle calceamentum tuum. Quod statim solvit de pede suo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dixit ergo propinquus Booz tolle calciamentum quod statim solvit de pede suo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** At ille majoribus natu, et universo populo: Testes vos, inquit, estis hodie, quod possederim omnis quæ fuerunt Elimelech, et Chelion, et Mahalon, tradente Noëmi;
@@ -158,7 +224,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: At ille maioribus natu, et universo populo, Testes vos, inquit, estis hodie, quod possederim omnis quæ fuerunt Elimelech; et Chelion, et Mahalon, tradente Noemi:
   - `VulgConte (2009)`: At ille maioribus natu, et universo populo, Testes vos, inquit, estis hodie, quod possederim omnis quæ fuerunt Elimelech; et Chelion, et Mahalon, tradente Noemi:
   - `VulgSistina (1590)`: At ille maioribus natu, et universo populo, Testes vos, inquit, estis hodie, quod possederim omnis quae fuerunt Elimelech; et Chelion, et Mahalon, tradente Noemi:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: at ille maioribus natu et universo populo testes inquit vos estis hodie quod possederim omnia quae fuerunt Helimelech et Chellion et Maalon tradente Noemi
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et Ruth Moabitidem, uxorem Mahalon, in conjugium sumpserim, ut suscitem nomen defuncti in hæreditate sua, ne vocabulum ejus de familia sua ac fratribus et populo deleatur. Vos, inquam, hujus rei testes estis.
@@ -167,7 +234,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et Ruth Moabitidem, uxorem Mahalon, in coniugium sumpserim, ut suscitem nomen defuncti in hereditate sua, ne vocabulum eius de familia sua ac fratribus et populo deleatur. Vos, inquam, huius rei testes estis.
   - `VulgConte (2009)`: et Ruth Moabitidem, uxorem Mahalon, in coniugium sumpserim, ut suscitem nomen defuncti in hereditate sua, ne vocabulum eius de familia sua ac fratribus et populo deleatur. Vos, inquam, huius rei testes estis.
   - `VulgSistina (1590)`: et Ruth Moabitidem, uxorem Mahalon, in coniugium sumpserim, ut suscitem nomen defuncti in hereditate sua, ne vocabulum eius de familia sua ac fratribus et populo deleatur. Vos, inquam, huius rei testes estis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et Ruth Moabitidem uxorem Maalon in coniugium sumpserim ut suscitem nomen defuncti in hereditate sua ne vocabulum eius de familia sua ac fratribus et populo deleatur vos inquam huius rei testes estis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Respondit omnis populus, qui erat in porta, et majores natu: Nos testes sumus: faciat Dominus hanc mulierem, quæ ingreditur domum tuam, sicut Rachel et Liam, quæ ædificaverunt domum Israël: ut sit exemplum virtutis in Ephratha, et habeat celebre nomen in Bethlehem:
@@ -176,7 +244,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Respondit omnis populus, qui erat in porta, et maiores natu: Nos testes sumus: faciat Dominus hanc mulierem, quæ ingreditur domum tuam, sicut Rachel, et Liam, quæ ædificaverunt domum Israel: ut sit exemplum virtutis in Ephratha, et habeat celebre nomen in Bethlehem:
   - `VulgConte (2009)`: Respondit omnis populus, qui erat in porta, et maiores natu: Nos testes sumus: faciat Dominus hanc mulierem, quæ ingreditur domum tuam, sicut Rachel, et Liam, quæ ædificaverunt domum Israel: ut sit exemplum virtutis in Ephratha, et habeat celebre nomen in Bethlehem:
   - `VulgSistina (1590)`: Respondit omnis populus, qui erat in porta, et maiores natu: Nos testes sumus: faciat Dominus hanc mulierem, quae ingreditur domum tuam, sicut Rachel, et Liam, quae aedificaverunt domum Israel: ut sit exemplum virtutis in Ephratha, et habeat celebre nomen in Bethlehem:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: respondit omnis populus qui erat in porta et maiores natu nos testes sumus faciat Dominus hanc mulierem quae ingreditur domum tuam sicut Rachel et Liam quae aedificaverunt domum Israhel ut sit exemplum virtutis in Ephrata et habeat celebre nomen in Bethleem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** fiatque domus tua sicut domus Phares, quem Thamar peperit Judæ, de semine quod tibi dederit Dominus ex hac puella.
@@ -185,7 +254,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: fiatque domus tua, sicut domus Phares, quem Thamar peperit Iudæ, de semine quod tibi dederit Dominus ex hac puella.
   - `VulgConte (2009)`: fiatque domus tua, sicut domus Phares, quem Thamar peperit Iudæ, de semine quod tibi dederit Dominus ex hac puella.
   - `VulgSistina (1590)`: fiatque domus tua, sicut domus Phares, quem Thamar peperit Iudae, de semine quod tibi dederit Dominus ex hac puella.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: fiatque domus tua sicut domus Phares quem Thamar peperit Iudae de semine quod dederit Dominus tibi ex hac puella
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tulit itaque Booz Ruth, et accepit uxorem: ingressusque est ad eam, et dedit illi Dominus ut conciperet, et pareret filium.
@@ -194,7 +264,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tulit itaque Booz Ruth, et accepit uxorem: ingressusque est ad eam, et dedit illi Dominus ut conciperet, et pareret filium.
   - `VulgConte (2009)`: Tulit itaque Booz Ruth, et accepit uxorem: ingressusque est ad eam, et dedit illi Dominus ut conciperet, et pareret filium.
   - `VulgSistina (1590)`: Tulit itaque Booz Ruth, et accepit uxorem: ingressusque est ad eam, et dedit illi Dominus ut conciperet, et pareret filium.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tulit itaque Booz Ruth et accepit uxorem ingressusque est ad eam et dedit illi Dominus ut conciperet et pareret filium
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dixeruntque mulieres ad Noëmi: Benedictus Dominus, qui non est passus ut deficeret successor familiæ tuæ, et vocaretur nomen ejus in Israël:
@@ -203,7 +274,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dixeruntque mulieres ad Noemi: Benedictus Dominus, qui non est passus ut deficeret successor familiæ tuæ, et vocaretur nomen eius in Israel.
   - `VulgConte (2009)`: Dixeruntque mulieres ad Noemi: Benedictus Dominus, qui non est passus ut deficeret successor familiæ tuæ, et vocaretur nomen eius in Israel.
   - `VulgSistina (1590)`: Dixeruntque mulieres ad Noemi: Benedictus Dominus, qui non est passus ut deficeret successor familiae tuae, et vocaretur nomen eius in Israel.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dixeruntque mulieres ad Noemi benedictus Dominus qui non est passus ut deficeret successor familiae tuae et vocaretur nomen eius in Israhel
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et habeas qui consoletur animam tuam, et enutriat senectutem: de nuru enim tua natus est, quæ te diligit, et multo tibi melior est, quam si septem haberes filios.
@@ -212,7 +284,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et habeas qui consoletur animam tuam, et enutriat senectutem. de nuru enim tua natus est, quæ te diligit: et multo tibi melior est, quam si septem haberes filios.
   - `VulgConte (2009)`: Et habeas qui consoletur animam tuam, et enutriat senectutem. De nuru enim tua natus est, quæ te diligit: et multo tibi melior est, quam si septem haberes filios.
   - `VulgSistina (1590)`: Et habeas qui consoletur animam tuam, et enutriat senectutem. de nuru enim tua natus est, qui te diliget: et multo tibi melior est, quam si septem haberes filios.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et habeas qui consoletur animam tuam et enutriat senectutem de nuru enim tua natus est quae te diligit et multo tibi est melior quam si septem haberes filios
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Susceptumque Noëmi puerum posuit in sinu suo, et nutricis ac gerulæ fungebatur officio.
@@ -221,7 +294,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Susceptumque Noemi puerum posuit in sinu suo, et nutricis ac gerulæ fungebatur officio.
   - `VulgConte (2009)`: Susceptumque Noemi puerum posuit in sinu suo, et nutricis ac gerulæ fungebatur officio.
   - `VulgSistina (1590)`: Susceptumque Noemi puerum posuit in sinu suo, et nutricis ac gerulae fungebatur officio.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: susceptumque Noemi puerum posuit in sinu suo et nutricis ac gerulae officio fungebatur
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Vicinæ autem mulieris congratulantes ei, et dicentes: Natus est filius Noëmi: vocaverunt nomen ejus Obed: hic est pater Isai, patris David.
@@ -230,7 +304,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Vicinæ autem mulieris congratulantes ei, et dicentes: Natus est filius Noemi: vocaverunt nomen eius Obed: hic est pater Isai, patris David.
   - `VulgConte (2009)`: Vicinæ autem mulieris congratulantes ei, et dicentes: Natus est filius Noemi: vocaverunt nomen eius Obed: hic est pater Isai, patris David.
   - `VulgSistina (1590)`: Vicinae autem mulieris congratulantes ei, et dicentes: Natus est filius Noemi: vocaverunt nomen eius Obed: hic est pater Isai, patris David.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: vicinae autem mulieres congratulantes ei et dicentes natus est filius Noemi vocaverunt nomen eius Obed hic est pater Isai patris David
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Hæ sunt generationes Phares: Phares genuit Esron,
@@ -239,7 +314,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Hæ sunt generationes Phares: Phares genuit Esron,
   - `VulgConte (2009)`: Hæ sunt generationes Phares: Phares genuit Esron,
   - `VulgSistina (1590)`: Hae sunt generationes Phares: Phares genuit Esron,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: hae sunt generationes Phares Phares genuit Esrom
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Esron genuit Aram, Aram genuit Aminadab,
@@ -248,7 +324,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Esron genuit Aram, Aram genuit Aminadab,
   - `VulgConte (2009)`: Esron genuit Aram, Aram genuit Aminadab,
   - `VulgSistina (1590)`: Esron genuit Aram, Aram genuit Aminadab,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Esrom genuit Aram Aram genuit Aminadab
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Aminadab genuit Nahasson, Nahasson genuit Salmon,
@@ -257,7 +334,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Aminadab genuit Nahasson, Nahasson genuit Salmon,
   - `VulgConte (2009)`: Aminadab genuit Nahasson, Nahasson genuit Salmon,
   - `VulgSistina (1590)`: Aminadab genuit Nahasson, Nahasson genuit Salmon,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Aminadab genuit Naasson Naasson genuit Salma
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Salmon genuit Booz, Booz genuit Obed,
@@ -266,7 +344,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Salmon genuit Booz, Booz genuit Obed,
   - `VulgConte (2009)`: Salmon genuit Booz, Booz genuit Obed,
   - `VulgSistina (1590)`: Salmon genuit Booz, Booz genuit Obed,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Salma genuit Booz Booz genuit Obed
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Obed genuit Isai, Isai genuit David.
@@ -275,4 +354,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Obed genuit Isai, Isai genuit David.
   - `VulgConte (2009)`: Obed genuit Isai, Isai genuit David.
   - `VulgSistina (1590)`: Obed genuit Isai, Isai genuit David.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Obed genuit Isai Isai genuit David
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

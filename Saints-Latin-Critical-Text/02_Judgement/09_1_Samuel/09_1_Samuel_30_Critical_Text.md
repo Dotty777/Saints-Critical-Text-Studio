@@ -1,8 +1,8 @@
 # 1 Samuel (1 Kingdoms) 30 — Saints Latin Critical Text
 
-**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:16:41Z`
+**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:24:16Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -70,20 +66,101 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
+### 1 Samuel (1 Kingdoms) 30:1
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Amalecitæ / Amalechitae` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 1 Samuel (1 Kingdoms) 30:2
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **et** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **in** Stuttgart-BSV
+
+### 1 Samuel (1 Kingdoms) 30:3
+- **Apparatus:** `venissent` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **venisset** Stuttgart-BSV
+
 ### 1 Samuel (1 Kingdoms) 30:4
 - *Disregarded Surface Variant:* kept `(adopted text)` over `lacrimæ. / lacrymæ.`, `lacrimæ. / lacrymæ.`, `lacrimæ. / lacrymae.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
+### 1 Samuel (1 Kingdoms) 30:5
+- **Apparatus:** `Achinoam` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Ahinoem** Stuttgart-BSV
+
+### 1 Samuel (1 Kingdoms) 30:7
+- **Apparatus:** `Achimelech: Applica` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Ahimelech adplica** Stuttgart-BSV
+- **Apparatus:** `applicavit` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **adplicuit** Stuttgart-BSV
+
+### 1 Samuel (1 Kingdoms) 30:8
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **an non** Stuttgart-BSV
+- **Apparatus:** `an non?` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `Dominus:` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `comprehendam / conprehendam`, `comprehendes / conprehendes` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 1 Samuel (1 Kingdoms) 30:9
+- *Disregarded Surface Variant:* kept `(adopted text)` over `sexcenti / sescenti` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 1 Samuel (1 Kingdoms) 30:11
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **ut** Stuttgart-BSV
+
+### 1 Samuel (1 Kingdoms) 30:12
+- *Disregarded Surface Variant:* kept `(adopted text)` over `refocillatus / refocilatus` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 1 Samuel (1 Kingdoms) 30:13
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **ei** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Amalecitæ: / amalechitae` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `nudiustertius. / nudius tertius` (Stuttgart-BSV) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
+
+### 1 Samuel (1 Kingdoms) 30:14
+- **Apparatus:** `plagam` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **partem** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Caleb, / Chaleb` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 1 Samuel (1 Kingdoms) 30:15
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **istum** Stuttgart-BSV
+- **Apparatus:** `istum?` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `manus` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **manu** Stuttgart-BSV
+- **Apparatus:** `ego` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `Et juravit ei David.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### 1 Samuel (1 Kingdoms) 30:16
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Philisthiim / Philisthim` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 1 Samuel (1 Kingdoms) 30:17
+- *Disregarded Surface Variant:* kept `(adopted text)` over `adolescentes, / adulescentes` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 1 Samuel (1 Kingdoms) 30:18
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Amalecitæ, / Amalechitae` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### 1 Samuel (1 Kingdoms) 30:19
-- **Apparatus:** `quidquam` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **quisquam** VulgSistina (1590)
+- **Apparatus:** `quidquam` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) **]** **quisquam** VulgSistina (1590)
+- *Disregarded Surface Variant:* kept `(adopted text)` over `quidquam / quicquam` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### 1 Samuel (1 Kingdoms) 30:21
-- **Apparatus:** `substiterant,` Clem-Saints Clem1598-USFX VulgSistina (1590) **]** **subsisterant,** VulgConte (2009) VulgHetzenauer (1906)
+- **Apparatus:** `substiterant,` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgSistina (1590) **]** **subsisterant,** VulgConte (2009) VulgHetzenauer (1906)
+
+### 1 Samuel (1 Kingdoms) 30:22
+- *Disregarded Surface Variant:* kept `(adopted text)` over `quidquam / quicquam` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 1 Samuel (1 Kingdoms) 30:23
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Dominus** Stuttgart-BSV
+- **Apparatus:** `Dominus,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `manus nostras:` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **manu nostra** Stuttgart-BSV
+
+### 1 Samuel (1 Kingdoms) 30:24
+- *Disregarded Surface Variant:* kept `(adopted text)` over `prælium, / proelium` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 1 Samuel (1 Kingdoms) 30:25
+- **Apparatus:** `in` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **ad** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### 1 Samuel (1 Kingdoms) 30:27
-- **Apparatus:** `Jether,` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **Geter,** VulgSistina (1590)
+- **Apparatus:** `Jether,` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) **]** **Geter,** VulgSistina (1590)
+
+### 1 Samuel (1 Kingdoms) 30:28
+- **Apparatus:** `Esthamo,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Esthama** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Sephamoth, / Sefamoth` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### 1 Samuel (1 Kingdoms) 30:29
+- **Apparatus:** `Jerameel,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Ierameli** Stuttgart-BSV
 
 ### 1 Samuel (1 Kingdoms) 30:30
-- *Disregarded Surface Variant:* kept `(adopted text)` over `Arama, / Harama,` (VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Athach, / Athac`, `Arama, / Harama,` (Stuttgart-BSV, VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -96,7 +173,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cumque venissent David et viri eius in Siceleg die tertia, Amalecitæ impetum fecerant ex parte australi in Siceleg, et percusserant Siceleg, et succenderant eam igni.
   - `VulgConte (2009)`: Cumque venissent David et viri eius in Siceleg die tertia, Amalecitæ impetum fecerant ex parte australi in Siceleg, et percusserant Siceleg, et succenderant eam igni.
   - `VulgSistina (1590)`: Cumque venissent David et viri eius in Siceleg die tertia, Amalecitae impetum fecerant ex parte australi in Siceleg, et percusserant Siceleg, et succenderant eam igni.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cumque venissent David et viri eius in Siceleg die tertia Amalechitae impetum fecerant ex parte australi in Siceleg et percusserant Siceleg et succenderant eam igni
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et captivas duxerant mulieres ex ea, a minimo usque ad magnum: et non interfecerant quemquam, sed secum duxerant, et pergebant itinere suo.
@@ -105,7 +183,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et captivas duxerant mulieres ex ea, a minimo usque ad magnum: et non interfecerant quemquam, sed secum duxerant, et pergebant itinere suo.
   - `VulgConte (2009)`: Et captivas duxerant mulieres ex ea, a minimo usque ad magnum: et non interfecerant quemquam, sed secum duxerant, et pergebant itinere suo.
   - `VulgSistina (1590)`: Et captivas duxerant mulieres ex ea, a minimo usque ad magnum: et non interfecerant quemquam, sed secum duxerant, et pergebant itinere suo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et captivas duxerant mulieres ex ea et a minimo usque ad magnum et non interfecerant quemquam sed secum duxerant et pergebant in itinere suo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Cum ergo venissent David et viri ejus ad civitatem, et invenissent eam succensam igni, et uxores suas, et filios suos et filias, ductas esse captivas,
@@ -114,7 +193,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Cum ergo venissent David et viri eius ad civitatem, et invenissent eam succensam igni, et uxores suas, et filios suos, et filias ductas esse captivas,
   - `VulgConte (2009)`: Cum ergo venissent David et viri eius ad civitatem, et invenissent eam succensam igni, et uxores suas, et filios suos, et filias ductas esse captivas,
   - `VulgSistina (1590)`: Cum ergo venissent David et viri eius ad civitatem, et invenissent eam succensam igni, et uxores suas, et filios suos, et filias ductas esse captivas,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cum ergo venisset David et viri eius ad civitatem et invenissent eam succensam igni et uxores suas et filios suos et filias ductas esse captivas
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** levaverunt David et populus qui erat cum eo voces suas, et planxerunt donec deficerent in eis lacrimæ.
@@ -123,7 +203,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: levaverunt David et populus qui erat cum eo voces suas, et planxerunt donec deficerent in eis lacrymæ.
   - `VulgConte (2009)`: levaverunt David et populus qui erat cum eo voces suas, et planxerunt donec deficerent in eis lacrymæ.
   - `VulgSistina (1590)`: levaverunt David et populus qui erat cum eo voces suas, et planxerunt donec deficerent in eis lacrymae.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: levaverunt David et populus qui erat cum eo voces suas et planxerunt donec deficerent in eis lacrimae
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Siquidem et duæ uxores David captivæ ductæ fuerant, Achinoam Jezrahelites, et Abigail uxor Nabal Carmeli.
@@ -132,7 +213,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Siquidem et duæ uxores David captivæ ductæ fuerant, Achinoam Iezrahelites, et Abigail uxor Nabal Carmeli.
   - `VulgConte (2009)`: Siquidem et duæ uxores David captivæ ductæ fuerant, Achinoam Iezrahelites, et Abigail uxor Nabal Carmeli.
   - `VulgSistina (1590)`: Siquidem et duae uxores David captivae ductae fuerant, Achinoam Iezrahelites, et Abigail uxor Nabal Carmeli.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: siquidem et duae uxores David captivae ductae fuerant Ahinoem Iezrahelites et Abigail uxor Nabal Carmeli
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et contristatus est David valde: volebat enim eum populus lapidare, quia amara erat anima uniuscujusque viri super filiis suis et filiabus: confortatus est autem David in Domino Deo suo.
@@ -141,7 +223,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et contristatus est David valde: volebat enim eum populus lapidare, quia amara erat anima uniuscuiusque viri super filiis suis et filiabus: confortatus est autem David in Domino Deo suo.
   - `VulgConte (2009)`: Et contristatus est David valde: volebat enim eum populus lapidare, quia amara erat anima uniuscuiusque viri super filiis suis et filiabus: confortatus est autem David in Domino Deo suo.
   - `VulgSistina (1590)`: Et contristatus est David valde: volebat enim eum populus lapidare, quia amara erat anima uniuscuiusque viri super filiis suis et filiabus: confortatus est autem David in Domino Deo suo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et contristatus est David valde volebat enim eum populus lapidare quia amara erat anima uniuscuiusque viri super filiis suis et filiabus confortatus est autem David in Domino Deo suo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et ait ad Abiathar sacerdotem filium Achimelech: Applica ad me ephod. Et applicavit Abiathar ephod ad David.
@@ -150,7 +233,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et ait ad Abiathar sacerdotem filium Achimelech: Applica ad me ephod. Et applicavit Abiathar ephod ad David,
   - `VulgConte (2009)`: Et ait ad Abiathar sacerdotem filium Achimelech: Applica ad me ephod. Et applicavit Abiathar ephod ad David,
   - `VulgSistina (1590)`: Et ait ad Abiathar sacerdotem filium Achimelech: Applica ad me ephod. Et applicavit Abiathar ephod ad David,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et ait ad Abiathar sacerdotem filium Ahimelech adplica ad me ephod et adplicuit Abiathar ephod ad David
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et consuluit David Dominum, dicens: Persequar latrunculos hos, et comprehendam eos, an non? Dixitque ei Dominus: Persequere: absque dubio enim comprehendes eos, et excuties prædam.
@@ -159,7 +243,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et consuluit David Dominum, dicens: Persequar latrunculos hos, et comprehendam eos, an non? Dixitque ei Dominus: Persequere: absque dubio enim comprehendes eos, et excuties prædam.
   - `VulgConte (2009)`: et consuluit David Dominum, dicens: Persequar latrunculos hos, et comprehendam eos, an non? Dixitque ei Dominus: Persequere: absque dubio enim comprehendes eos, et excuties prædam.
   - `VulgSistina (1590)`: et consuluit David Dominum, dicens: Persequar latrunculos hos, et comprehendam eos, an non? Dixitque ei Dominus: Persequere: absque dubio enim comprehendes eos, et excuties praedam.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et consuluit David Dominum dicens persequar an non latrunculos hos et conprehendam eos dixitque ei persequere absque dubio enim conprehendes eos et excuties praedam
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Abiit ergo David, ipse et sexcenti viri qui erant cum eo, et venerunt usque ad torrentem Besor: et lassi quidam substiterunt.
@@ -168,7 +253,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Abiit ergo David ipse, et sexcenti viri qui erant cum eo, et venerunt usque ad Torrentem Besor: et lassi quidam substiterunt.
   - `VulgConte (2009)`: Abiit ergo David ipse, et sexcenti viri qui erant cum eo, et venerunt usque ad Torrentem Besor: et lassi quidam substiterunt.
   - `VulgSistina (1590)`: Abiit ergo David ipse, et sexcenti viri qui erant cum eo, et venerunt usque ad Torrentem Besor: et lassi quidam substiterunt.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: abiit ergo David ipse et sescenti viri qui erant cum eo et venerunt usque ad torrentem Besor et lassi quidam substiterunt
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Persecutus est autem David ipse, et quadringenti viri: substiterant enim ducenti, qui lassi transire non poterant torrentem Besor.
@@ -177,7 +263,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Persecutus est autem David ipse, et quadringenti viri: substiterant enim ducenti, qui lassi transire non poterant Torrentem Besor.
   - `VulgConte (2009)`: Persecutus est autem David ipse, et quadringenti viri: substiterant enim ducenti, qui lassi transire non poterant Torrentem Besor.
   - `VulgSistina (1590)`: Persecutus est autem David ipse, et quadringenti viri: substiterant enim ducenti, qui lassi transire non poterant Torrentem Besor.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: persecutus est autem David ipse et quadringenti viri substiterant enim ducenti qui lassi transire non poterant torrentem Besor
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et invenerunt virum ægyptium in agro, et adduxerunt eum ad David: dederuntque ei panem ut comederet, et biberet aquam,
@@ -186,7 +273,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et invenerunt virum Ægyptium in agro, et adduxerunt eum ad David: dederuntque ei panem ut comederet, et biberet aquam,
   - `VulgConte (2009)`: Et invenerunt virum Ægyptium in agro, et adduxerunt eum ad David: dederuntque ei panem ut comederet, et biberet aquam,
   - `VulgSistina (1590)`: Et invenerunt virum Aegyptium in agro, et adduxerunt eum ad David: dederuntque ei panem ut comederet, et biberet aquam,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et invenerunt virum aegyptium in agro et adduxerunt eum ad David dederuntque ei panem ut comederet et ut biberet aquam
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** sed et fragmen massæ caricarum, et duas ligaturas uvæ passæ. Quæ cum comedisset, reversus est spiritus ejus, et refocillatus est: non enim comederat panem, neque biberat aquam, tribus diebus et tribus noctibus.
@@ -195,7 +283,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: sed et fragmen massæ caricarum, et duas ligaturas uvæ passæ. Quæ cum comedisset, reversus est spiritus eius, et refocillatus est: non enim comederat panem, neque biberat aquam, tribus diebus et tribus noctibus.
   - `VulgConte (2009)`: sed et fragmen massæ caricarum, et duas ligaturas uvæ passæ. Quæ cum comedisset, reversus est spiritus eius, et refocillatus est: non enim comederat panem, neque biberat aquam, tribus diebus et tribus noctibus.
   - `VulgSistina (1590)`: sed et fragmen massae caricarum, et duas ligaturas uvae passae. Quae cum comedisset, reversus est spiritus eius, et refocillatus est: non enim comederat panem, neque biberat aquam, tribus diebus et tribus noctibus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: sed et fragmen massae caricarum et duas ligaturas uvae passae quae cum comedisset reversus est spiritus eius et refocilatus est non enim comederat panem neque biberat aquam tribus diebus et tribus noctibus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dixit itaque ei David: Cujus es tu? vel unde? et quo pergis? Qui ait: Puer ægyptius ego sum, servus viri Amalecitæ: dereliquit autem me dominus meus, quia ægrotare cœpi nudiustertius.
@@ -204,7 +293,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dixit itaque ei David: Cuius es tu? vel unde? et quo pergis? Qui ait: Puer Ægyptius ego sum, servus viri Amalecitæ: dereliquit autem me dominus meus, quia ægrotare cœpi nudiustertius.
   - `VulgConte (2009)`: Dixit itaque ei David: Cuius es tu? Vel unde? Et quo pergis? Qui ait: Puer Ægyptius ego sum, servus viri Amalecitæ: dereliquit autem me dominus meus, quia ægrotare cœpi nudiustertius.
   - `VulgSistina (1590)`: Dixit itaque ei David: Cuius es tu? vel unde? et quo pergis? Qui ait: Puer Aegyptius ego sum, servus viri Amalecitae: dereliquit autem me dominus meus, quia aegrotare coepi nudiustertius.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dixit itaque ei David cuius es tu vel unde quo pergis qui ait ei puer aegyptius ego sum servus viri amalechitae dereliquit autem me dominus meus quia aegrotare coepi nudius tertius
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Siquidem nos erupimus ad australem plagam Cerethi, et contra Judam, et ad meridiem Caleb, et Siceleg succendimus igni.
@@ -213,7 +303,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Siquidem nos erupimus ad australem plagam Cerethi, et contra Iudam, et ad meridiem Caleb, et Siceleg succendimus igni.
   - `VulgConte (2009)`: Siquidem nos erupimus ad australem plagam Cerethi, et contra Iudam, et ad meridiem Caleb, et Siceleg succendimus igni.
   - `VulgSistina (1590)`: Siquidem nos erupimus ad australem plagam Cerethi, et contra Iudam, et ad meridiem Caleb, et Siceleg succendimus igni.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: siquidem nos erupimus ad australem partem Cerethi et contra Iudam et ad meridiem Chaleb et Siceleg succendimus igni
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dixitque ei David: Potes me ducere ad cuneum istum? Qui ait: Jura mihi per Deum quod non occidas me, et non tradas me in manus domini mei, et ego ducam te ad cuneum istum. Et juravit ei David.
@@ -222,7 +313,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dixitque ei David: Potes me ducere ad cuneum istum? Qui ait: Iura mihi per Deum, quod non occidas me, et non tradas me in manus domini mei, et ego ducam te ad cuneum istum. Et iuravit ei David.
   - `VulgConte (2009)`: Dixitque ei David: Potes me ducere ad cuneum istum? Qui ait: Iura mihi per Deum, quod non occidas me, et non tradas me in manus domini mei, et ego ducam te ad cuneum istum. Et iuravit ei David.
   - `VulgSistina (1590)`: Dixitque ei David: Potes me ducere ad cuneum istum? Qui ait: Iura mihi per Deum, quod non occidas me, et non tradas me in manus domini mei, et ego ducam te ad cuneum istum. Et iuravit ei David.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dixitque ei David potes me ducere ad istum cuneum qui ait iura mihi per Deum quod non occidas me et non tradas me in manu domini mei et ducam te ad cuneum istum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Qui cum duxisset eum, ecce illi discumbebant super faciem universæ terræ comedentes et bibentes, et quasi festum celebrantes diem, pro cuncta præda et spoliis quæ ceperant de terra Philisthiim et de terra Juda.
@@ -231,7 +323,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Qui cum duxisset eum, ecce illi discumbebant super faciem universæ terræ comedentes et bibentes, et quasi festum celebrantes diem, pro cuncta præda, et spoliis quæ ceperant de Terra Philisthiim, et de Terra Iuda.
   - `VulgConte (2009)`: Qui cum duxisset eum, ecce illi discumbebant super faciem universæ terræ comedentes et bibentes, et quasi festum celebrantes diem, pro cuncta præda, et spoliis quæ ceperant de Terra Philisthiim, et de Terra Iuda.
   - `VulgSistina (1590)`: Qui cum duxisset eum, ecce illi discumbebant super faciem universae terrae comedentes et bibentes, et quasi festum celebrantes diem, pro cuncta praeda, et spoliis quae ceperant de Terra Philisthiim, et de Terra Iuda.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: qui cum duxisset eum ecce illi discumbebant super faciem universae terrae comedentes et bibentes et quasi festum celebrantes diem pro cuncta praeda et spoliis quae ceperant de terra Philisthim et de terra Iuda
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et percussit eos David a vespere usque ad vesperam alterius diei, et non evasit ex eis quisquam, nisi quadringenti viri adolescentes, qui ascenderant camelos et fugerant.
@@ -240,7 +333,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et percussit eos David a vespere usque ad vesperam alterius diei, et non evasit ex eis quisquam, nisi quadringenti viri adolescentes, qui ascenderant camelos, et fugerant.
   - `VulgConte (2009)`: Et percussit eos David a vespere usque ad vesperam alterius diei, et non evasit ex eis quisquam, nisi quadringenti viri adolescentes, qui ascenderant camelos, et fugerant.
   - `VulgSistina (1590)`: Et percussit eos David a vespere usque ad vesperam alterius diei, et non evasit ex eis quisquam, nisi quadringenti viri adolescentes, qui ascenderant camelos, et fugerant.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et percussit eos David a vespere usque ad vesperam alterius diei et non evasit ex eis quisquam nisi quadringenti viri adulescentes qui ascenderant camelos et fugerant
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Eruit ergo David omnia quæ tulerant Amalecitæ, et duas uxores suas eruit.
@@ -249,7 +343,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Eruit ergo David omnia, quæ tulerant Amalecitæ, et duas uxores suas eruit.
   - `VulgConte (2009)`: Eruit ergo David omnia, quæ tulerant Amalecitæ, et duas uxores suas eruit.
   - `VulgSistina (1590)`: Eruit ergo David omnia, quae tulerant Amalecitae, et duas uxores suas eruit.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: eruit ergo David omnia quae tulerant Amalechitae et duas uxores suas eruit
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Nec defuit quidquam a parvo usque ad magnum, tam de filiis quam de filiabus, et de spoliis, et quæcumque rapuerant: omnia reduxit David.
@@ -258,7 +353,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Nec defuit quidquam a parvo usque ad magnum, tam de filiis quam de filiabus, et de spoliis, et quæcumque rapuerant, omnia reduxit David.
   - `VulgConte (2009)`: Nec defuit quidquam a parvo usque ad magnum, tam de filiis quam de filiabus, et de spoliis, et quæcumque rapuerant, omnia reduxit David.
   - `VulgSistina (1590)`: Nec defuit quisquam a parvo usque ad magnum, tam de filiis quam de filiabus, et de spoliis, et quaecumque rapuerant, omnia reduxit David.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: nec defuit quicquam a parvo usque ad magnum tam de filiis quam de filiabus et de spoliis et quaecumque rapuerant omnia reduxit David
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et tulit universos greges et armenta, et minavit ante faciem suam: dixeruntque: Hæc est præda David.
@@ -267,7 +363,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et tulit universos greges et armenta, et minavit ante faciem suam: dixeruntque: Hæc est præda David.
   - `VulgConte (2009)`: Et tulit universos greges et armenta, et minavit ante faciem suam: dixeruntque: Hæc est præda David.
   - `VulgSistina (1590)`: Et tulit universos greges et armenta, et minavit ante faciem suam: dixeruntque: Haec est praeda David.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et tulit universos greges et armenta et minavit ante faciem suam dixeruntque haec est praeda David
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Venit autem David ad ducentos viros qui lassi substiterant, nec sequi potuerant David, et residere eos jusserat in torrente Besor: qui egressi sunt obviam David et populo qui erat cum eo. Accedens autem David ad populum, salutavit eos pacifice.
@@ -276,7 +373,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Venit autem David ad ducentos viros, qui lassi subsisterant, nec sequi potuerant David, et residere eos iusserat in Torrente Besor: qui egressi sunt obviam David, et populo qui erat cum eo. Accedens autem David ad populum, salutavit eos pacifice.
   - `VulgConte (2009)`: Venit autem David ad ducentos viros, qui lassi subsisterant, nec sequi potuerant David, et residere eos iusserat in Torrente Besor: qui egressi sunt obviam David, et populo qui erat cum eo. Accedens autem David ad populum, salutavit eos pacifice.
   - `VulgSistina (1590)`: Venit autem David ad ducentos viros, qui lassi substiterant, nec sequi potuerant David, et residere eos iusserat in Torrente Besor: qui egressi sunt obviam David, et populo qui erat cum eo. Accedens autem David ad populum, salutavit eos pacifice.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: venit autem David ad ducentos viros qui lassi substiterant nec sequi potuerant David et residere eos iusserat in torrente Besor qui egressi sunt obviam David et populo qui erat cum eo accedens autem David ad populum salutavit eos pacifice
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Respondensque omnis vir pessimus et iniquus de viris qui ierant cum David, dixit: Quia non venerunt nobiscum, non dabimus eis quidquam de præda quam eruimus: sed sufficiat unicuique uxor sua et filii: quos cum acceperint, recedant.
@@ -285,7 +383,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Respondensque omnis vir pessimus, et iniquus de viris, qui ierant cum David, dixit: Quia non venerunt nobiscum, non dabimus eis quidquam de præda, quam eruimus: sed sufficiat unicuique uxor sua et filii: quos cum acceperint, recedant.
   - `VulgConte (2009)`: Respondensque omnis vir pessimus, et iniquus de viris, qui ierant cum David, dixit: Quia non venerunt nobiscum, non dabimus eis quidquam de præda, quam eruimus: sed sufficiat unicuique uxor sua et filii: quos cum acceperint, recedant.
   - `VulgSistina (1590)`: Respondensque omnis vir pessimus, et iniquus de viris, qui ierant cum David, dixit: Quia non venerunt nobiscum, non dabimus eis quidquam de praeda, quam eruimus: sed sufficiat unicuique uxor sua et filii: quos cum acceperint, recedant.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: respondensque omnis vir pessimus et iniquus de viris qui ierant cum David dixit quia non venerunt nobiscum non dabimus eis quicquam de praeda quam eruimus sed sufficiat unicuique uxor sua et filii quos cum acceperint recedant
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dixit autem David: Non sic facietis, fratres mei, de his quæ tradidit nobis Dominus, et custodivit nos, et dedit latrunculos qui eruperant adversum nos, in manus nostras:
@@ -294,7 +393,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dixit autem David: Non sic facietis fratres mei de his, quæ tradidit nobis Dominus, et custodivit nos, et dedit latrunculos, qui eruperant adversum nos, in manus nostras:
   - `VulgConte (2009)`: Dixit autem David: Non sic facietis fratres mei de his, quæ tradidit nobis Dominus, et custodivit nos, et dedit latrunculos, qui eruperant adversum nos, in manus nostras:
   - `VulgSistina (1590)`: Dixit autem David: Non sic facietis fratres mei de his, quae tradidit nobis Dominus, et custodivit nos, et dedit latrunculos, qui eruperant adversum nos, in manus nostras:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dixit autem David non sic facietis fratres mei de his quae tradidit Dominus nobis et custodivit nos et dedit latrunculos qui eruperant adversum nos in manu nostra
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 24 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** nec audiet vos quisquam super sermone hoc: æqua enim pars erit descendentis ad prælium, et remanentis ad sarcinas, et similiter divident.
@@ -303,7 +403,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: nec audiet vos quisquam super sermone hoc. æqua enim pars erit descendentis ad prælium, et remanentis ad sarcinas, et similiter divident.
   - `VulgConte (2009)`: nec audiet vos quisquam super sermone hoc. Æqua enim pars erit descendentis ad prælium, et remanentis ad sarcinas, et similiter divident.
   - `VulgSistina (1590)`: nec audiet vos quisquam super sermone hoc. aequa enim pars erit descendentis ad praelium, et remanentis ad sarcinas, et similiter divident.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: nec audiet vos quisquam super sermone hoc aequa enim pars erit descendentis ad proelium et remanentis ad sarcinas et similiter divident
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 25 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et factum est hoc ex die illa et deinceps, constitutum et præfinitum, et quasi lex in Israël usque in diem hanc.
@@ -312,7 +413,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et factum est hoc ex die illa, et deinceps constitutum et præfinitum, et quasi lex in Israel usque in diem hanc.
   - `VulgConte (2009)`: Et factum est hoc ex die illa, et deinceps constitutum et præfinitum, et quasi lex in Israel usque in diem hanc.
   - `VulgSistina (1590)`: Et factum est hoc ex die illa, et deinceps constitutum et praefinitum, et quasi lex in Israel usque in diem hanc.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et factum est hoc ex die illa et deinceps constitutum et praefinitum et quasi lex in Israhel usque ad diem hanc
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 26 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Venit ergo David in Siceleg, et misit dona de præda senioribus Juda proximis suis, dicens: Accipite benedictionem de præda hostium Domini:
@@ -321,7 +423,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Venit ergo David in Siceleg, et misit dona de præda senioribus Iuda proximis suis, dicens: Accipite benedictionem de præda hostium Domini:
   - `VulgConte (2009)`: Venit ergo David in Siceleg, et misit dona de præda senioribus Iuda proximis suis, dicens: Accipite benedictionem de præda hostium Domini:
   - `VulgSistina (1590)`: Venit ergo David in Siceleg, et misit dona de praeda senioribus Iuda proximis suis, dicens: Accipite benedictionem de praeda hostium Domini:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: venit ergo David in Siceleg et misit dona de praeda senioribus Iuda proximis suis dicens accipite benedictionem de praeda hostium Domini
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 27 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** his qui erant in Bethel, et qui in Ramoth ad meridiem, et qui in Jether,
@@ -330,7 +433,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: His, qui erant in Bethel, et qui in Ramoth ad Meridiem, et qui in Iether,
   - `VulgConte (2009)`: His, qui erant in Bethel, et qui in Ramoth ad Meridiem, et qui in Iether,
   - `VulgSistina (1590)`: His, qui erant in Bethel, et qui in Ramoth ad Meridiem, et qui in Geter,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: his qui erant in Bethel et qui in Ramoth ad meridiem et qui in Iether
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 28 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et qui in Aroër, et qui in Sephamoth, et qui in Esthamo,
@@ -339,7 +443,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et qui in Aroer, et qui in Sephamoth, et qui in Esthamo,
   - `VulgConte (2009)`: et qui in Aroer, et qui in Sephamoth, et qui in Esthamo,
   - `VulgSistina (1590)`: et qui in Aroer, et qui in Sephamoth, et qui in Esthamo,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et qui in Aroer et qui in Sefamoth et qui in Esthama
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 29 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et qui in Rachal, et qui in urbibus Jerameel, et qui in urbibus Ceni,
@@ -348,7 +453,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et qui in Rachal, et qui in urbibus Ierameel, et qui in urbibus Ceni,
   - `VulgConte (2009)`: et qui in Rachal, et qui in urbibus Ierameel, et qui in urbibus Ceni,
   - `VulgSistina (1590)`: et qui in Rachal, et qui in urbibus Ierameel, et qui in urbibus Ceni,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et qui in Rachal et qui in urbibus Ierameli et qui in urbibus Ceni
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 30 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et qui in Arama, et qui in lacu Asan, et qui in Athach,
@@ -357,7 +463,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et qui in Arama, et qui in lacu Asan, et qui in Athach,
   - `VulgConte (2009)`: et qui in Arama, et qui in lacu Asan, et qui in Athach,
   - `VulgSistina (1590)`: et qui in Harama, et qui in lacu Asan, et qui in Athach,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et qui in Arama et qui in lacu Asan et qui in Athac
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 31 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et qui in Hebron, et reliquis qui erant in his locis in quibus commoratus fuerat David, ipse et viri ejus.
@@ -366,4 +473,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et qui in Hebron, et reliquis qui erant in his locis, in quibus commoratus fuerat David ipse, et viri eius.
   - `VulgConte (2009)`: et qui in Hebron, et reliquis qui erant in his locis, in quibus commoratus fuerat David ipse, et viri eius.
   - `VulgSistina (1590)`: et qui in Hebron, et reliquis qui erant in his locis, in quibus commoratus fuerat David ipse, et viri eius.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et qui in Hebron et reliquis qui erant in his locis in quibus commoratus fuerat David ipse et viri eius
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

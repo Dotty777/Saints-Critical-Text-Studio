@@ -1,6 +1,6 @@
 # 1 Kings (3 Kingdoms) 04 — Saints Greek Critical Text
 
-**Division:** `02_Judgement` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:09:52Z`
+**Division:** `02_Judgement` · **Language:** `Greek` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:11:37Z`
 
 **Versification:** Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62. Numbering anchor for this chapter: `Sixtine/Brenton`. Spelling and punctuation follow `Swete-Amicarelli` where it attests the adopted reading.
 
@@ -18,22 +18,18 @@
 | **Swete (B/A/א)** | Swete Septuagint Diplomatic Uncial Text (Cambridge 1909–1930) | Tier 1 | `0.90` | Public Domain / CC BY-SA 4.0 | Diplomatic Uncial (Codex Vaticanus B; Alexandrinus A in Gen 1:1–46:28a) |
 | **Sixtine/Brenton** | Sixtine-Vaticanus Septuagint (1587 / Brenton 1851 USFM) | Tier 2 | `0.84` | Public Domain | Sixtine Ecclesiastical & Vaticanus Printed Tradition |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
 | **LXX-Orthodox (Οʹ)** | Orthodox Ecclesiastical Septuagint (Η Παλαιά Διαθήκη κατά τους Εβδομήκοντα) | Tier 3 | Public Domain | Greek Orthodox Ecclesiastical / Majority Septuagint |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Rahlfs1935 [QUARANTINED] | `QUARANTINED_NC` | DISREGARDED FROM OPEN CRITICAL TEXT (Tier 5 Quarantine): Protected editorial edition (Deutsche Bibelgesellschaft). Blocked from direct ingestion to guarantee 100% clean open-source copyright status for the Saints Critical Text. |
-| CSP-XML [NC-NOTICE] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although placed in Tier 4, XML header <availability> declares CC BY-NC-SA (NonCommercial). CNTR CC BY-SA 01.txt is used instead for clean open-license NT Sinaiticus collation; enable only if ShareAlike/NC is acceptable. |
+| **Rahlfs (1935)** | Rahlfs Septuaginta 1935 Critical Edition (Owner-Authorized Study Apparatus) | Tier 5 | Copyrighted / Study-Only (Tier 5 — Owner-Authorized Apparatus) | Eclectic Critical Septuagint (B / א / A) |
 
 ### Versification & Alignment Notes
-- Swete-Amicarelli: Source import repair, 4:20: 'βσαιλεῖ' → '[…]' (Swete prints βασιλεῖ (a typo the Brenton e-text shares)). '[…]' casts no vote, so the other copies of Swete decide; no word was supplied. Original file unchanged.
+- Swete-Amicarelli: Source import repair, 4:20: 'βσαιλεῖ' → '[…]' (Swete prints βασιλεῖ (a typo the Brenton e-text shares)). '[…]' casts no vote, so the other copies of Swete decide. Original file unchanged.
 - Swete-Amicarelli: 3:2 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 3:3 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 3:4 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 3:5 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 3:6 kept in its own chapter (stronger match to its own reference verse)
@@ -59,7 +55,33 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete-Amicarelli: 3:26 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 3:27 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli: 3:28 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:1 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:2 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:3 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:4 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:5 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:6 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:7 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:8 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:9 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:10 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:11 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:12 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:13 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:14 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:15 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:16 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 5:17 kept in its own chapter (stronger match to its own reference verse)
+- Swete-Amicarelli: 4:22 kept for its neighbouring chapter (matches anchor verse there)
+- Swete-Amicarelli: 4:23 kept for its neighbouring chapter (matches anchor verse there)
+- Swete-Amicarelli: 4:24 kept for its neighbouring chapter (matches anchor verse there)
+- Swete-Amicarelli: 4:25 kept for its neighbouring chapter (matches anchor verse there)
+- Swete-Amicarelli: 4:26 kept for its neighbouring chapter (matches anchor verse there)
+- Swete-Amicarelli: 4:27 kept for its neighbouring chapter (matches anchor verse there)
+- Swete-Amicarelli: 4:28 kept for its neighbouring chapter (matches anchor verse there)
+- Swete-Amicarelli: 4:29 kept for its neighbouring chapter (matches anchor verse there)
 - 1st1K-LXX: 3:2 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 3:3 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 3:4 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 3:5 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 3:6 kept in its own chapter (stronger match to its own reference verse)
@@ -85,7 +107,33 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - 1st1K-LXX: 3:26 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 3:27 kept in its own chapter (stronger match to its own reference verse)
 - 1st1K-LXX: 3:28 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:1 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:2 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:3 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:4 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:5 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:6 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:7 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:8 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:9 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:10 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:11 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:12 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:13 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:14 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:15 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:16 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 5:17 kept in its own chapter (stronger match to its own reference verse)
+- 1st1K-LXX: 4:22 kept for its neighbouring chapter (matches anchor verse there)
+- 1st1K-LXX: 4:23 kept for its neighbouring chapter (matches anchor verse there)
+- 1st1K-LXX: 4:24 kept for its neighbouring chapter (matches anchor verse there)
+- 1st1K-LXX: 4:25 kept for its neighbouring chapter (matches anchor verse there)
+- 1st1K-LXX: 4:26 kept for its neighbouring chapter (matches anchor verse there)
+- 1st1K-LXX: 4:27 kept for its neighbouring chapter (matches anchor verse there)
+- 1st1K-LXX: 4:28 kept for its neighbouring chapter (matches anchor verse there)
+- 1st1K-LXX: 4:29 kept for its neighbouring chapter (matches anchor verse there)
 - Swete (B/A/א): 3:2 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 3:3 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 3:4 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 3:5 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 3:6 kept in its own chapter (stronger match to its own reference verse)
@@ -111,6 +159,31 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - Swete (B/A/א): 3:26 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 3:27 kept in its own chapter (stronger match to its own reference verse)
 - Swete (B/A/א): 3:28 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:1 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:2 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:3 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:4 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:5 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:6 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:7 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:8 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:9 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:10 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:11 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:12 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:13 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:14 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:15 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:16 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 5:17 kept in its own chapter (stronger match to its own reference verse)
+- Swete (B/A/א): 4:22 kept for its neighbouring chapter (matches anchor verse there)
+- Swete (B/A/א): 4:23 kept for its neighbouring chapter (matches anchor verse there)
+- Swete (B/A/א): 4:24 kept for its neighbouring chapter (matches anchor verse there)
+- Swete (B/A/א): 4:25 kept for its neighbouring chapter (matches anchor verse there)
+- Swete (B/A/א): 4:26 kept for its neighbouring chapter (matches anchor verse there)
+- Swete (B/A/א): 4:27 kept for its neighbouring chapter (matches anchor verse there)
+- Swete (B/A/א): 4:28 kept for its neighbouring chapter (matches anchor verse there)
+- Swete (B/A/א): 4:29 kept for its neighbouring chapter (matches anchor verse there)
 - LXX-Orthodox (Οʹ): verse 5:2 runs into its neighbour across the anchor's division between 5:1 and 5:2; re-divided there
 - LXX-Orthodox (Οʹ): 3:2 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 3:3 kept in its own chapter (stronger match to its own reference verse)
@@ -139,10 +212,13 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - LXX-Orthodox (Οʹ): 3:26 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 3:27 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 3:28 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 5:1 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 5:2 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 5:3 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 5:4 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 5:5 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 5:10 kept in its own chapter (stronger match to its own reference verse)
+- LXX-Orthodox (Οʹ): 5:11 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 5:12 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 5:13 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 5:14 kept in its own chapter (stronger match to its own reference verse)
@@ -163,16 +239,62 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - LXX-Orthodox (Οʹ): 5:29 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 5:30 kept in its own chapter (stronger match to its own reference verse)
 - LXX-Orthodox (Οʹ): 5:32 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:2 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:3 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:4 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:5 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:6 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:7 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:8 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:9 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:10 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:11 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:12 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:13 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:14 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:15 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:16 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:17 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:18 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:19 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:20 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:21 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:22 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:23 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:24 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:25 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:26 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:27 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 3:28 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:1 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:2 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:3 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:4 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:9 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:10 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:11 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:12 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:13 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:14 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:15 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:16 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:17 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:18 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:19 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:20 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:21 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:22 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:23 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:24 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:25 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:26 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:27 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:28 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:29 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:30 kept in its own chapter (stronger match to its own reference verse)
+- Rahlfs (1935): 5:32 kept in its own chapter (stronger match to its own reference verse)
 - Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 20 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 5:1)
 - Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 21 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 5:1)
-- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 22 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 5:2)
-- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 23 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 5:3)
-- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 24 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 5:4)
-- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 25 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 5:9)
-- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 26 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 5:10)
-- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 27 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 5:11)
-- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 28 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 5:12)
-- Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 29 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 5:13)
 - Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 30 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 5:14)
 - Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 31 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 5:14)
 - Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א): verse 32 left out as a versification/conversion duplicate (Sixtine/Brenton prints these words at 5:14)
@@ -210,7 +332,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `Σαλωμὼν` over `Σαλωμῶν` (1st1K-LXX, Swete (B/A/א)) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### 1 Kings (3 Kingdoms) 4:2
-- **Apparatus:** `αὐτοῦ Ἀζαρεὶ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **αὐτῷ Ἀζαρίας** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+- **Apparatus:** `om.` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli LXX-Orthodox (Οʹ) **]** **οἱ** Rahlfs (1935)
+- **Apparatus:** `αὐτοῦ Ἀζαρεὶ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **αὐτῷ Ἀζαρίας** Sixtine/Brenton LXX-Orthodox (Οʹ) ; **αὐτοῦ Αζαριου** Rahlfs (1935) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
@@ -219,22 +342,21 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `Σαδώκ,` over `Σαδώκ·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### 1 Kings (3 Kingdoms) 4:3
-- **Apparatus:** `καὶ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) **]** **om.** Sixtine/Brenton *(omission / addition)*
+- **Apparatus:** `καὶ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) Rahlfs (1935) **]** **om.** Sixtine/Brenton *(omission / addition)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Ἐλιὰφ` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **Ἐλιαρὲφ** LXX-Orthodox (Οʹ)
-- **Apparatus:** `Σαβὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) **]** **Σηβὰ** Sixtine/Brenton *(proper-name spelling)*
+- **Apparatus:** `Ἐλιὰφ` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **Ἐλιαρὲφ** LXX-Orthodox (Οʹ) Rahlfs (1935)
+- **Apparatus:** `Σαβὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) Rahlfs (1935) **]** **Σηβὰ** Sixtine/Brenton *(proper-name spelling)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Ἰωσαφὰθ υἱὸς Ἀχειλιὰδ ὑπομιμνήσκων` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἰωσαφὰτ υἱὸς Ἀχιλοὺδ ἀναμιμνήσκων** Sixtine/Brenton ; **Ἰωσαφὰτ υἱὸς Ἀχιλὶδ ἀναμιμνήσκων** LXX-Orthodox (Οʹ) *(partial substitution)*
+- **Apparatus:** `Ἰωσαφὰθ υἱὸς Ἀχειλιὰδ ὑπομιμνήσκων` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἰωσαφὰτ υἱὸς Ἀχιλοὺδ ἀναμιμνήσκων** Sixtine/Brenton ; **Ἰωσαφὰτ υἱὸς Ἀχιλὶδ ἀναμιμνήσκων** LXX-Orthodox (Οʹ) ; **Ιωσαφατ υἱὸς Αχιλιδ ὑπομιμνῄσκων** Rahlfs (1935) *(partial substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Ἀχειὰ` over `Ἀχιὰ` (Sixtine/Brenton) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
 - *Disregarded Surface Variant:* kept `γραμματεῖς,` over `γραμματεῖς·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `Ἀχειὰ / Ἀχιὰ` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### 1 Kings (3 Kingdoms) 4:4
-- **Apparatus:** `Σαδοὺχ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βαναίας υἱὸν Ἰωδαὲ ἐπὶ τῆς δυνάμεως καὶ Σαδὼκ** Sixtine/Brenton ; **Βαναίας υἱὸς Ἰωδαὲ ἐπὶ τῆς δυνάμεως καὶ Σαδὼκ** LXX-Orthodox (Οʹ) *(lexical substitution)*
+- **Apparatus:** `Σαδοὺχ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) Rahlfs (1935) **]** **Βαναίας υἱὸν Ἰωδαὲ ἐπὶ τῆς δυνάμεως καὶ Σαδὼκ** Sixtine/Brenton ; **Βαναίας υἱὸς Ἰωδαὲ ἐπὶ τῆς δυνάμεως καὶ Σαδὼκ** LXX-Orthodox (Οʹ) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
@@ -248,14 +370,13 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `καθεσταμένων,` over `καθεσταμένων·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `Ναθὰν` over `ναθὰν`, `Νάθαν` (1st1K-LXX, Sixtine/Brenton, Swete (B/A/א)) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `βασιλέως,` over `βασιλέως·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `Ὀρνειὰ / Ὀρνία` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### 1 Kings (3 Kingdoms) 4:6
-- **Apparatus:** `Ἀχεὶ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀχισὰρ** Sixtine/Brenton ; **Ἀχιὴλ** LXX-Orthodox (Οʹ) *(lexical substitution)*
+- **Apparatus:** `Ἀχεὶ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀχισὰρ** Sixtine/Brenton ; **Ἀχιὴλ** LXX-Orthodox (Οʹ) Rahlfs (1935) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `οἰκονόμος, καὶ Ἐλιὰκ ὁ` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **om.** LXX-Orthodox (Οʹ)
-- **Apparatus:** `Ἐφρὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) **]** **Αὐδῶν** Sixtine/Brenton *(lexical substitution)*
+- **Apparatus:** `οἰκονόμος, καὶ Ἐλιὰκ ὁ` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **om.** LXX-Orthodox (Οʹ) Rahlfs (1935)
+- **Apparatus:** `Ἐφρὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) LXX-Orthodox (Οʹ) Rahlfs (1935) **]** **Αὐδῶν** Sixtine/Brenton *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
@@ -265,7 +386,6 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `Ἐλιάβ` over `Ἐλιὰβ` (1st1K-LXX, Sixtine/Brenton, Swete (B/A/א)) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `πατριᾶς,` over `πατριᾶς·` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 - *Disregarded Surface Variant:* kept `Ἀδωνειρὰμ` over `Ἀδωνιρὰμ` (Sixtine/Brenton) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `Ἀδωνειρὰμ / Ἀδωνιρὰμ` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### 1 Kings (3 Kingdoms) 4:7
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
@@ -274,7 +394,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `τῷ` over `τᾦ` (1st1K-LXX, Swete (B/A/א)) — *Accent or breathing differs between accented editions (editorial interpretation)*
 
 ### 1 Kings (3 Kingdoms) 4:8
-- **Apparatus:** `Βαιὼρ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βεὲν υἱὸς Ὢρ** Sixtine/Brenton ; **Βενὼρ** LXX-Orthodox (Οʹ) *(lexical substitution)*
+- **Apparatus:** `Βαιὼρ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βεὲν υἱὸς Ὢρ** Sixtine/Brenton ; **Βενὼρ** LXX-Orthodox (Οʹ) Rahlfs (1935) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `καὶ` over `Καὶ` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
@@ -283,13 +403,13 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `εἷς·` over `εἷς.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### 1 Kings (3 Kingdoms) 4:9
-- **Apparatus:** `Ῥῆχας ἐν Μαχεμὰς καὶ Βηθαλαμεὶ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Δακὰρ ἐν Μακὲς καὶ ἐν Σαλαβὶν** Sixtine/Brenton ; **Δακὰρ ἐν Μαχεμὰς καὶ ἐν Σαλαβὶν** LXX-Orthodox (Οʹ) *(partial substitution)*
+- **Apparatus:** `Ῥῆχας ἐν Μαχεμὰς καὶ Βηθαλαμεὶ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Δακὰρ ἐν Μακὲς καὶ ἐν Σαλαβὶν** Sixtine/Brenton ; **Δακὰρ ἐν Μαχεμὰς καὶ ἐν Σαλαβὶν** LXX-Orthodox (Οʹ) ; **Ρηχαβ ἐν Μαχεμας καὶ Βηθαλαμιν** Rahlfs (1935) *(partial substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Ἐλὼμ` Swete-Amicarelli **]** **Ἐλὼν** Sixtine/Brenton ; **Αἰλὼν** LXX-Orthodox (Οʹ) *(proper-name spelling)*
+- **Apparatus:** `Ἐλὼμ` Swete-Amicarelli **]** **Ἐλὼν** Sixtine/Brenton ; **Αἰλὼν** LXX-Orthodox (Οʹ) Rahlfs (1935) *(proper-name spelling)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Βαιθλαμάν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βηθανὰν** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+- **Apparatus:** `Βαιθλαμάν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βηθανὰν** Sixtine/Brenton LXX-Orthodox (Οʹ) ; **Βαιθαναν** Rahlfs (1935) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱὸς` over `Υἱὸς` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
@@ -298,28 +418,28 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `εἷς·` over `εἷς.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### 1 Kings (3 Kingdoms) 4:10
-- **Apparatus:** `Ἕσωθ Βηρνεμαλουσαμηνχὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἐσδὶ ἐν Ἀραβὼθ αὐτοῦ Σωχὼ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+- **Apparatus:** `Ἕσωθ Βηρνεμαλουσαμηνχὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἐσδὶ ἐν Ἀραβὼθ αὐτοῦ Σωχὼ** Sixtine/Brenton LXX-Orthodox (Οʹ) ; **Εσωθ Βηρβηθνεμα Λουσαμηνχα** Rahlfs (1935) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Ῥησφαραχεὶν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **πᾶσα ἡ γῆ Ὀφέρ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+- **Apparatus:** `Ῥησφαραχεὶν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **πᾶσα ἡ γῆ Ὀφέρ** Sixtine/Brenton LXX-Orthodox (Οʹ) ; **Ρησφαρα** Rahlfs (1935) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱὸς` over `Υἱὸς` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 
 ### 1 Kings (3 Kingdoms) 4:11
-- **Apparatus:** `ἀνὰ Δὰν καὶ ἀνὰ Φαθεί ἀνὴρ Ταβληθεί` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Υἱοῦ Ἀμιναδὰβ πᾶσα Νεφθαδὼρ Τεφὰθ** Sixtine/Brenton ; **Χαναδὰβ καὶ Ἀναφαθέ, ἀνὴρ Ταβλήθ,** LXX-Orthodox (Οʹ) *(lexical substitution)*
+- **Apparatus:** `ἀνὰ Δὰν καὶ ἀνὰ Φαθεί ἀνὴρ Ταβληθεί` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Υἱοῦ Ἀμιναδὰβ πᾶσα Νεφθαδὼρ Τεφὰθ** Sixtine/Brenton ; **Χαναδὰβ καὶ Ἀναφαθέ, ἀνὴρ Ταβλήθ,** LXX-Orthodox (Οʹ) ; **Χιναναδαβ καὶ Αναφαθι ἀνὴρ Ταβληθ** Rahlfs (1935) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `εἷς·` over `εἷς.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### 1 Kings (3 Kingdoms) 4:12
-- **Apparatus:** `Βακχὰ υἱὸς Ἀχειμάχ Πολαμὰχ καὶ Μεκεδώ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βανὰ υἱὸς Ἀχιλοὺθ τὴν Ἰθαανὰχ καὶ Μαγεδδὼ** Sixtine/Brenton ; **Βαανὰ υἱὸς Ἀχιλὶδ Θαανὰχ καὶ Μαγεδδὼ** LXX-Orthodox (Οʹ) *(partial substitution)*
+- **Apparatus:** `Βακχὰ υἱὸς Ἀχειμάχ Πολαμὰχ καὶ Μεκεδώ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βανὰ υἱὸς Ἀχιλοὺθ τὴν Ἰθαανὰχ καὶ Μαγεδδὼ** Sixtine/Brenton ; **Βαανὰ υἱὸς Ἀχιλὶδ Θαανὰχ καὶ Μαγεδδὼ** LXX-Orthodox (Οʹ) ; **Βακχα υἱὸς Αχιλιδ Θααναχ καὶ Μεκεδω** Rahlfs (1935) *(partial substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Δὰν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Σὰν** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+- **Apparatus:** `Δὰν` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Σὰν** Sixtine/Brenton LXX-Orthodox (Οʹ) Rahlfs (1935) *(proper-name spelling)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Βαισαφοὺτ Ἐβελμαωλὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βηθσὰν ἕως Σαβελμαουλᾶ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+- **Apparatus:** `Βαισαφοὺτ Ἐβελμαωλὰ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Βηθσὰν ἕως Σαβελμαουλᾶ** Sixtine/Brenton LXX-Orthodox (Οʹ) ; **Βαισαφουδ Εβελμαωλα** Rahlfs (1935) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Ἐσρᾶε,` over `Ἐσραὲ,` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
@@ -327,10 +447,10 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `εἷς·` over `εἷς.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### 1 Kings (3 Kingdoms) 4:13
-- **Apparatus:** `Γάβερ Ἐρεμὰθ Γαλαάθ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ναβὲρ ἐν Ῥαβὼθ Γαλαὰδ** Sixtine/Brenton ; **Γαβὲρ ἐν Ρεμὰθ Γαλαάδ,** LXX-Orthodox (Οʹ) *(lexical substitution)*
+- **Apparatus:** `Γάβερ Ἐρεμὰθ Γαλαάθ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ναβὲρ ἐν Ῥαβὼθ Γαλαὰδ** Sixtine/Brenton ; **Γαβὲρ ἐν Ρεμὰθ Γαλαάδ,** LXX-Orthodox (Οʹ) Rahlfs (1935) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `Ἐρεταβὰμ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἐργὰβ** Sixtine/Brenton ; **Ἐρεγαβά, ἣ** LXX-Orthodox (Οʹ) *(lexical substitution)*
+- **Apparatus:** `Ἐρεταβὰμ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἐργὰβ** Sixtine/Brenton ; **Ἐρεγαβά, ἣ** LXX-Orthodox (Οʹ) Rahlfs (1935) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱὸς` over `Υἱὸς` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
@@ -338,48 +458,44 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `εἷς·` over `εἷς.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
 
 ### 1 Kings (3 Kingdoms) 4:14
-- **Apparatus:** `Ἀχειναὰβ υἱὸς Ἀχέλ Μααναιεῖον` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀχιναδὰβ υἱὸς Σαδδὼ Μααναΐμ** Sixtine/Brenton ; **Ἀχιναδὰβ υἱὸς Σαδδὼ Μααναΐμ, εἷς·** LXX-Orthodox (Οʹ) *(partial substitution)*
+- **Apparatus:** `Ἀχειναὰβ υἱὸς Ἀχέλ Μααναιεῖον` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀχιναδὰβ υἱὸς Σαδδὼ Μααναΐμ** Sixtine/Brenton ; **Ἀχιναδὰβ υἱὸς Σαδδὼ Μααναΐμ, εἷς·** LXX-Orthodox (Οʹ) ; **Αχιναδαβ υἱὸς Αχελ Μααναιν εἷς** Rahlfs (1935) *(partial substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 
 ### 1 Kings (3 Kingdoms) 4:15
-- **Apparatus:** `Νεφθαλεί` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Νεφθαλίμ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
+- **Apparatus:** `Νεφθαλεί` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) Rahlfs (1935) **]** **Νεφθαλίμ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(proper-name spelling)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **γυναῖκα εἷς** Sixtine/Brenton LXX-Orthodox (Οʹ) *(omission / addition)*
+- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **γυναῖκα εἷς** Sixtine/Brenton LXX-Orthodox (Οʹ) Rahlfs (1935) *(omission / addition)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Ἀχειμάας` over `Ἀχιμαὰς` (Sixtine/Brenton) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
 - *Disregarded Surface Variant:* kept `ἔλαβεν` over `ἔλαβε` (Sixtine/Brenton) — *Euphonic movable-nu (-ν) variation*
 - *Disregarded Surface Variant:* kept `Σαλωμών,` over `Σαλωμὼν` (Sixtine/Brenton) — *Accentuation / capitalisation / breathing convention*
 - *Disregarded Surface Variant:* kept `εἷς·` over `εἰς` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `Ἀχειμάας / Ἀχιμαὰς` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `ἔλαβεν / ἔλαβε` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Euphonic movable-nu (-ν) variation*
 
 ### 1 Kings (3 Kingdoms) 4:16
-- **Apparatus:** `τῇ Μααλά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀσὴρ καὶ ἐν Βααλὼθ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(lexical substitution)*
+- **Apparatus:** `τῇ Μααλά` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Ἀσὴρ καὶ ἐν Βααλὼθ** Sixtine/Brenton LXX-Orthodox (Οʹ) ; **τῇ Μααλαθ** Rahlfs (1935) *(lexical substitution)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `υἱὸς` over `νἱὸς` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
 - *Disregarded Surface Variant:* kept `Χουσεὶ` over `Χουσὶ` (Sixtine/Brenton) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
 - *Disregarded Surface Variant:* kept `εἷς·` over `εἷς.` (Sixtine/Brenton) — *Punctuation / spacing difference only*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `Χουσεὶ / Χουσὶ` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### 1 Kings (3 Kingdoms) 4:17
-- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Σεμεῒ** Sixtine/Brenton ; **Σαμαὰ** LXX-Orthodox (Οʹ) *(omission / addition)*
+- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Σεμεῒ** Sixtine/Brenton ; **Σαμαὰ** LXX-Orthodox (Οʹ) Rahlfs (1935) *(omission / addition)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
 - *Disregarded Surface Variant:* kept `Βενιαμείν·` over `Βενιαμίν.` (Sixtine/Brenton) — *Koine/Uncial itacistic spelling (ει / ι equivalence)*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `Βενιαμείν· / Βενιαμίν·` (LXX-Orthodox (Οʹ)) — *Apparatus witness, not a variant: Koine/Uncial itacistic spelling (ει / ι equivalence)*
 
 ### 1 Kings (3 Kingdoms) 4:18
-- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Γαβὲρ** Sixtine/Brenton LXX-Orthodox (Οʹ) *(omission / addition)*
+- **Apparatus:** `om.` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **Γαβὲρ** Sixtine/Brenton LXX-Orthodox (Οʹ) Rahlfs (1935) *(omission / addition)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `τῇ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **om.** Sixtine/Brenton ; **καὶ** LXX-Orthodox (Οʹ) *(omission / addition)*
+- **Apparatus:** `τῇ` Swete-Amicarelli 1st1K-LXX Swete (B/A/א) **]** **om.** Sixtine/Brenton ; **καὶ** LXX-Orthodox (Οʹ) ; **γῇ** Rahlfs (1935) *(omission / addition)*
   - *external: independent streams:* Adopted reading: Vaticanus-based LXX (Swete); other reading(s): Sixtine / Ecclesiastical LXX.
   - *external: two-stream policy:* Policy decision, not independent evidence: Swete (a diplomatic print of Codex Vaticanus) against the Sixtine/Brenton text, itself printed from Vaticanus. Close to a coin flip; the heavier edition is followed.
-- **Apparatus:** `νασὲφ` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **νασὶφ** LXX-Orthodox (Οʹ)
+- **Apparatus:** `νασὲφ` 1st1K-LXX Sixtine/Brenton Swete (B/A/א) Swete-Amicarelli **]** **νασὶφ** LXX-Orthodox (Οʹ) Rahlfs (1935)
 - *Disregarded Surface Variant:* kept `Ἀδαὶ` over `Ἀδαῒ` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `Ἑσεβὼν` over `Ἐσεβὼν` (Sixtine/Brenton) — *Accent or breathing differs between accented editions (editorial interpretation)*
 - *Disregarded Surface Variant:* kept `Βασάν` over `Βασάμν` (1st1K-LXX, Swete (B/A/א)) — *Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant*
@@ -400,6 +516,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: Καὶ ἦν ὁ βασιλεὺς Σαλωμῶν βασιλεύων ἐπὶ Ἰσραήλ.
   - `Sixtine/Brenton`: Καὶ ἦν ὁ βασιλεὺς Σαλωμὼν βασιλεύων ἐπὶ Ἰσραήλ.
   - `LXX-Orthodox (Οʹ)`: ΚΑΙ ἦν ὁ βασιλεὺς Σαλωμὼν βασιλεύων ἐπὶ Ἰσραήλ.
+  - `Rahlfs (1935)`: καὶ ἦν ὁ βασιλεὺς Σαλωμων βασιλεύων ἐπὶ Ισραηλ
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 1 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation)).
 
 ### Verse 2 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -409,6 +526,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: καὶ οὖτοι ἄρχοντες οἵ ἦσαν αὐτοῦ· Ἀζαρεὶ υἱὸς Σαδώκ,
   - `Sixtine/Brenton`: Καὶ οὗτοι ἄρχοντες οἳ ἦσαν αὐτῷ· Ἀζαρίας υἱὸς Σαδώκ·
   - `LXX-Orthodox (Οʹ)`: καὶ οὗτοι ἄρχοντες οἳ ἦσαν αὐτῷ. Ἀζαρίας υἱὸς Σαδὼκ
+  - `Rahlfs (1935)`: καὶ οὗτοι οἱ ἄρχοντες οἳ ἦσαν αὐτοῦ Αζαριου υἱὸς Σαδωκ
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'αὐτοῦ Ἀζαρεὶ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over αὐτῷ Ἀζαρίας (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -419,6 +537,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: καὶ Ἐλιὰφ καὶ Ἀχειὰ υἱὸς Σαβὰ γραμματεῖς, καὶ Ἰωσαφὰθ υἱὸς Ἀχειλιαδ ὑπομιμνήσκων,
   - `Sixtine/Brenton`: Ἐλιὰφ καὶ Ἀχιὰ υἱὸς Σηβὰ γραμματεῖς· καὶ Ἰωσαφὰτ υἱὸς Ἀχιλοὺδ ἀναμιμνήσκων·
   - `LXX-Orthodox (Οʹ)`: καὶ Ἐλιαρὲφ καὶ Ἀχιὰ υἱὸς Σαβὰ γραμματεῖς. καὶ Ἰωσαφὰτ υἱὸς Ἀχιλὶδ ἀναμιμνήσκων
+  - `Rahlfs (1935)`: καὶ Ελιαρεφ καὶ Αχια υἱὸς Σαβα γραμματεῖς καὶ Ιωσαφατ υἱὸς Αχιλιδ ὑπομιμνῄσκων
 - **Philological Rationale:** [Omission in some witnesses] Adopted 'καὶ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Σαβὰ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Σηβὰ (Sixtine/Brenton). [Variation unit spanning several words] Adopted 'Ἰωσαφὰθ υἱὸς Ἀχειλιὰδ ὑπομιμνήσκων' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἰωσαφὰτ υἱὸς Ἀχιλοὺδ ἀναμιμνήσκων (Sixtine/Brenton). Also normalised 2 orthographic/surface variation(s).
 - *confidence:* Verse confidence 15% = product of 3 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -429,6 +548,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: καὶ Σαδοὺχ καὶ Ἀβιαθὰρ ἱερεῖς,
   - `Sixtine/Brenton`: Καὶ Βαναίας υἱὸν Ἰωδαὲ ἐπὶ τῆς δυνάμεως· καὶ Σαδὼκ καὶ Ἀβιάθαρ ἱερεῖς·
   - `LXX-Orthodox (Οʹ)`: καὶ Βαναίας υἱὸς Ἰωδαὲ ἐπὶ τῆς δυνάμεως καὶ Σαδὼκ καὶ Ἀβιάθαρ ἱερεῖς
+  - `Rahlfs (1935)`: καὶ Σαδουχ καὶ Αβιαθαρ ἱερεῖς
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Σαδοὺχ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βαναίας υἱὸν Ἰωδαὲ ἐπὶ τῆς δυνάμεως καὶ Σαδὼκ (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -439,6 +559,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: καὶ Ὀρνειὰ υἱὸς Ναθὰν ἐπὶ τῶν καθεσταμένων, καὶ Ζαβοὺθ υἱὸς ναθὰν ἑταῖρος τοῦ βασιλέως,
   - `Sixtine/Brenton`: Καὶ Ὀρνία υἱὸς Νάθαν ἐπὶ τῶν καθεσταμένων· καὶ Ζαβοὺθ υἱὸς Νάθαν ἑταῖρος τοῦ βασιλέως·
   - `LXX-Orthodox (Οʹ)`: καὶ Ὀρνία υἱὸς Νάθαν ἐπὶ τῶν καθεσταμένων καὶ Ζαβούθ υἱὸς Νάθαν ἑταῖρος τοῦ βασιλέως
+  - `Rahlfs (1935)`: καὶ Ορνια υἱὸς Ναθαν ἐπὶ τῶν καθεσταμένων καὶ Ζαβουθ υἱὸς Ναθαν ἑταῖρος τοῦ βασιλέως
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 6 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Koine/Uncial itacistic spelling (ει / ι equivalence); Punctuation / spacing difference only).
 
 ### Verse 6 (Confidence: `28.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -448,6 +569,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: καὶ Ἀχεὶ ἦν οἰκονόμος, καὶ ἐλιὰκ ὁ οἰκονόμος, καὶ Ἐλιὰβ υἱὸς Σὰφ ἐπὶ τῆς πατριᾶς, καὶ Ἀδωνειρὰμ υἱὸς Ἐφρὰ ἐπὶ τῶν φόρων.
   - `Sixtine/Brenton`: Καὶ Ἀχισὰρ ἦν οἰκονόμος· καὶ Ἐλιὰκ ὁ οἰκονόμος· καὶ Ἐλιὰβ υἱὸς Σὰφ ἐπὶ τῆς πατριᾶς· καὶ Ἀδωνιρὰμ υἱὸς Αὐδῶν ἐπὶ τῶν φόρων.
   - `LXX-Orthodox (Οʹ)`: καὶ Ἀχιὴλ ἦν οἰκονόμος καὶ Ἐλιὰβ υἱὸς Σὰφ ἐπὶ τῆς πατριᾶς καὶ Ἀδωνιρὰμ υἱὸς Ἐφρὰ ἐπὶ τῶν φόρων.
+  - `Rahlfs (1935)`: καὶ Αχιηλ οἰκονόμος καὶ Ελιαβ υἱὸς Σαφ ἐπὶ τῆς πατριᾶς καὶ Αδωνιραμ υἱὸς Εφρα ἐπὶ τῶν φόρων
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Ἀχεὶ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἀχισὰρ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Ἐφρὰ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Αὐδῶν (Sixtine/Brenton). Also normalised 7 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -458,6 +580,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: καὶ τῷ Σαλωμὲν δώδεκα καθεσταμένοι ἐπὶ πάντα Ἰσραήλ, χορηγεῖν τῷ βασιλεῖ καὶ τᾦ οἴκῳ αὐτοῦ· μῆνα ἐν τῷ ἐνιαυτῷ ἐγίνετο ἐπὶ τὸν ἕνα χορηγεῖν.
   - `Sixtine/Brenton`: Καὶ τῷ Σαλωμὼν δώδεκα καθεστάμενοι ἐπὶ πάντα Ἰσραήλ, χορηγεῖν τῷ βασιλεῖ καὶ τῷ οἴκῳ αὐτοῦ· μῆνα ἐν τῷ ἐνιαυτῷ ἐγίνετο ἐπὶ τὸν ἕνα χορηγεῖν.
   - `LXX-Orthodox (Οʹ)`: καὶ τῷ Σαλωμὼν δώδεκα καθεσταμένοι ἐπὶ πάντα Ἰσραὴλ χορηγεῖν τῷ βασιλεῖ καὶ τῷ οἴκῳ αὐτοῦ· μῆνα ἐν τῷ ἐνιαυτῷ ἐγίνετο ἐπὶ τὸν ἕνα χορηγεῖν.
+  - `Rahlfs (1935)`: καὶ τῷ Σαλωμων δώδεκα καθεσταμένοι ἐπὶ πάντα Ισραηλ χορηγεῖν τῷ βασιλεῖ καὶ τῷ οἴκῳ αὐτοῦ μῆνα ἐν τῷ ἐνιαυτῷ ἐγίνετο ἐπὶ τὸν ἕνα χορηγεῖν
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 4 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention; Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant).
 
 ### Verse 8 (Confidence: `52.9%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
@@ -467,6 +590,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: καὶ ταῦτα τὰ ὀνόματα αὐτῶν· Βαιὼρ ἐν ὄρει Ἐφράιμ, εἷς·
   - `Sixtine/Brenton`: Καὶ ταῦτα τὰ ὀνόματα αὐτῶν. Βεὲν υἱὸς Ὢρ ἐν ὄρει Ἐφραὶμ εἷς.
   - `LXX-Orthodox (Οʹ)`: καὶ ταῦτα τὰ ὀνόματα αὐτῶν· Βενὼρ ἐν ὄρει Ἐφραίμ, εἷς·
+  - `Rahlfs (1935)`: καὶ ταῦτα τὰ ὀνόματα αὐτῶν Βενωρ ἐν ὄρει Εφραιμ εἷς
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Βαιὼρ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βεὲν υἱὸς Ὢρ (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -477,6 +601,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: υἱὸς Ῥῆχας ἐν Μαχεμὰς καὶ Βηθαλαμεὶ καὶ βαιθςάμυς καὶ Ἐλμ ἕως Βαιθλαμάν, εἷς·
   - `Sixtine/Brenton`: Υἱὸς Δακὰρ ἐν Μακὲς, καὶ ἐν Σαλαβὶν, καὶ Βαιθσαμὺς, καὶ Ἐλὼν ἕως Βηθανὰν εἷς.
   - `LXX-Orthodox (Οʹ)`: υἱὸς Δακὰρ ἐν Μαχεμὰς καὶ ἐν Σαλαβὶν καὶ Βαιθσαμὺς καὶ Αἰλὼν ἕως Βηθανάν, εἷς·
+  - `Rahlfs (1935)`: υἱὸς Ρηχαβ ἐν Μαχεμας καὶ Βηθαλαμιν καὶ Βαιθσαμυς καὶ Αιλων ἕως Βαιθαναν εἷς
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Ῥῆχας ἐν Μαχεμὰς καὶ Βηθαλαμεὶ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Δακὰρ ἐν Μακὲς καὶ ἐν Σαλαβὶν (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Ἐλὼμ' [Swete-Amicarelli] (weight 0.93, confidence 53%) over Ἐλὼν (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Βαιθλαμάν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βηθανὰν (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 15% = product of 3 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure). 1 unit(s) are one witness against one, where any choice is weakly supported.
 
@@ -487,6 +612,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: υἱὸς Ἕσωθ, Βηρνεμαλουσαμηνχὰ καὶ ‘Ρησφαραχεὶν
   - `Sixtine/Brenton`: Υἱὸς Ἐσδὶ, ἐν Ἀραβὼθ, αὐτοῦ Σωχὼ καὶ πᾶσα ἡ γῆ Ὀφέρ.
   - `LXX-Orthodox (Οʹ)`: υἱὸς Ἐσδὶ ἐν Ἀραβώθ, αὐτοῦ Σωχὼ καὶ πᾶσα ἡ γῆ Ὀφέρ·
+  - `Rahlfs (1935)`: υἱὸς Εσωθ Βηρβηθνεμα Λουσαμηνχα καὶ Ρησφαρα
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Ἕσωθ Βηρνεμαλουσαμηνχὰ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἐσδὶ ἐν Ἀραβὼθ αὐτοῦ Σωχὼ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Ῥησφαραχεὶν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over πᾶσα ἡ γῆ Ὀφέρ (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -497,6 +623,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: ἀνὰ Δὰν καὶ ἀνὰ Φαθεί, ἀνὴρ Ταβληθεί, θυγάτηρ Σαλωμὼν ἦν αὐτῷ εἰς γυναῖκα, εἷς·
   - `Sixtine/Brenton`: Υἱοῦ Ἀμιναδὰβ πᾶσα Νεφθαδὼρ, Τεφὰθ θυγάτηρ Σαλωμὼν ἦν αὐτῷ εἰς γυναῖκα, εἷς.
   - `LXX-Orthodox (Οʹ)`: Χαναδὰβ καὶ Ἀναφαθέ, ἀνὴρ Ταβλήθ, θυγάτηρ Σαλωμὼν ἦν αὐτῷ εἰς γυναῖκα, εἷς·
+  - `Rahlfs (1935)`: Χιναναδαβ καὶ Αναφαθι ἀνὴρ Ταβληθ θυγάτηρ Σαλωμων ἦν αὐτῷ εἰς γυναῖκα εἷς
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'ἀνὰ Δὰν καὶ ἀνὰ Φαθεί ἀνὴρ Ταβληθεί' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Υἱοῦ Ἀμιναδὰβ πᾶσα Νεφθαδὼρ Τεφὰθ (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -507,6 +634,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: Βακχὰ υἱὸς Ἀχειμάχ, πολαμὰχ καὶ Μεκεδώ, καὶ πᾶς ὁ οἶκος Δὰν ὁ παρὰ Σεσαθὰν ὑποκάτω τοῦ Ἐσρᾶε, καὶ ἐκ Βαισαφοὺτ Ἐβελμαωλὰ ἕως Μαέβερ Λουκάμ, εἷς·
   - `Sixtine/Brenton`: Βανὰ υἱὸς Ἀχιλοὺθ τὴν Ἰθαανὰχ, καὶ Μαγεδδὼ, καὶ πᾶς ὁ οἶκος Σὰν ὁ παρὰ Σεσαθὰν ὑποκάτω τοῦ Ἐσραὲ, καὶ ἐκ Βηθσὰν ἕως Σαβελμαουλᾶ, ἕως Μαεβὲρ Λουκάμ, εἷς.
   - `LXX-Orthodox (Οʹ)`: Βαανὰ υἱὸς Ἀχιλὶδ Θαανὰχ καὶ Μαγεδδὼ καὶ πᾶς ὁ οἶκος Σὰν ὁ παρὰ Σεσαθὰν ὑποκάτω τοῦ Ἐσραὲ καὶ ἐκ Βηθσὰν ἕως Σαβελμαουλᾶ, ἕως Μαεβὲρ Λουκάμ, εἷς·
+  - `Rahlfs (1935)`: Βακχα υἱὸς Αχιλιδ Θααναχ καὶ Μεκεδω καὶ πᾶς ὁ οἶκος Σαν ὁ παρὰ Σεσαθαν ὑποκάτω τοῦ Εσραε καὶ ἐκ Βαισαφουδ Εβελμαωλα ἕως Μαεβερ Λουκαμ εἷς
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Βακχὰ υἱὸς Ἀχειμάχ Πολαμὰχ καὶ Μεκεδώ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βανὰ υἱὸς Ἀχιλοὺθ τὴν Ἰθαανὰχ καὶ Μαγεδδὼ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Δὰν' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Σὰν (Sixtine/Brenton). [Variation unit spanning several words] Adopted 'Βαισαφοὺτ Ἐβελμαωλὰ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Βηθσὰν ἕως Σαβελμαουλᾶ (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 15% = product of 3 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -517,6 +645,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: υἱὸς Γάβερ Ἐρεμὰθ Γαλαάθ, τούτῳ σχοίνισμα Ἐρεταβὰμ ἐν τῇ Βασάν, ἑξήκοντα πόλεις μεγάλαι τειχήρεις καὶ μοχλοὶ χαλκοῖ, εἷς·
   - `Sixtine/Brenton`: Υἱὸς Ναβὲρ ἐν Ῥαβὼθ Γαλαὰδ, τούτῳ σχοίνισμα Ἐργὰβ ἐν τῇ Βασὰν, ἑξήκοντα πόλεις μεγάλαι τειχήρεις καὶ μοχλοὶ χαλκοῖ, εἷς.
   - `LXX-Orthodox (Οʹ)`: υἱὸς Γαβὲρ ἐν Ρεμὰθ Γαλαάδ, τούτῳ σχοίνισμα Ἐρεγαβά, ἣ ἐν τῇ Βασάν, ἑξήκοντα πόλεις μεγάλαι τειχήρεις καὶ μοχλοὶ χαλκοῖ, εἷς·
+  - `Rahlfs (1935)`: υἱὸς Γαβερ ἐν Ρεμαθ Γαλααδ τούτῳ σχοίνισμα Ερεγαβα ἣ ἐν τῇ Βασαν ἑξήκοντα πόλεις μεγάλαι τειχήρεις καὶ μοχλοὶ χαλκοῖ εἷς
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Γάβερ Ἐρεμὰθ Γαλαάθ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ναβὲρ ἐν Ῥαβὼθ Γαλαὰδ (Sixtine/Brenton). [Lexical, morphological, or word-order variant] Adopted 'Ἐρεταβὰμ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἐργὰβ (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -527,6 +656,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: Ἀχειναὰβ υἱὸς Ἀχέλ, Μααναιεῖον·
   - `Sixtine/Brenton`: Ἀχιναδὰβ υἱὸς Σαδδὼ Μααναΐμ.
   - `LXX-Orthodox (Οʹ)`: Ἀχιναδὰβ υἱὸς Σαδδὼ Μααναΐμ, εἷς·
+  - `Rahlfs (1935)`: Αχιναδαβ υἱὸς Αχελ Μααναιν εἷς
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'Ἀχειναὰβ υἱὸς Ἀχέλ Μααναιεῖον' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἀχιναδὰβ υἱὸς Σαδδὼ Μααναΐμ (Sixtine/Brenton).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -537,6 +667,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: Ἀχειμάας ἐν Νεφθαλεί, καὶ οὗτος ἔλαβεν τὴν Βασεμμὰθ θυγατέρα Σαλωμών, εἷς·
   - `Sixtine/Brenton`: Ἀχιμαὰς ἐν Νεφθαλίμ, καὶ οὗτος ἔλαβε τὴν Βασεμμὰθ θυγατέρα Σαλωμὼν εἰς γυναῖκα, εἷς.
   - `LXX-Orthodox (Οʹ)`: Ἀχιμαὰς ἐν Νεφθαλίμ, καὶ οὗτος ἔλαβε τὴν Βασεμμὰθ θυγατέρα Σαλωμὼν εἰς γυναῖκα, εἷς·
+  - `Rahlfs (1935)`: Αχιμαας ἐν Νεφθαλι καὶ οὗτος ἔλαβεν τὴν Βασεμμαθ θυγατέρα Σαλωμων εἰς γυναῖκα εἷς
 - **Philological Rationale:** [Lexical, morphological, or word-order variant] Adopted 'Νεφθαλεί' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Νεφθαλίμ (Sixtine/Brenton). [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over γυναῖκα εἷς (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -547,6 +678,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: Βαανὰ νἱὸς Χουσεὶ ἐν τῇ Μααλά, εἷς·
   - `Sixtine/Brenton`: Βαανὰ υἱὸς Χουσὶ ἐν Ἀσὴρ καὶ ἐν Βααλὼθ, εἷς.
   - `LXX-Orthodox (Οʹ)`: Βαανᾶ υἱὸς Χουσὶ ἐν Ἀσὴρ καὶ ἐν Βααλώθ, εἷς·
+  - `Rahlfs (1935)`: Βαανα υἱὸς Χουσι ἐν τῇ Μααλαθ εἷς
 - **Philological Rationale:** [Variation unit spanning several words] Adopted 'τῇ Μααλά' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Ἀσὴρ καὶ ἐν Βααλὼθ (Sixtine/Brenton). Also normalised 3 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -557,6 +689,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: υἱὸς Ἠλὰ ἐν τῷ Βενιαμείν·
   - `Sixtine/Brenton`: Σεμεῒ υἱὸς Ἠλὰ ἐν τῷ Βενιαμίν.
   - `LXX-Orthodox (Οʹ)`: Σαμαὰ υἱὸς Ἠλὰ ἐν τῷ Βενιαμίν·
+  - `Rahlfs (1935)`: Σαμαα υἱὸς Ηλα ἐν τῷ Βενιαμιν
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Σεμεῒ (Sixtine/Brenton). Also normalised 1 orthographic/surface variation(s).
 - *confidence:* Verse confidence 53% = product of 1 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -567,6 +700,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: υἱὸς Ἀδαὶ ἐν τῇ γῇ Γὰδ τῇ Σηὼν βασιλέως τοῦ Ἑσεβὼν καὶ Ὢγ βασιλέως τοῦ Βασάμν· καὶ νασὲφ εἷς ἐν γῇ Ἰούδα·
   - `Sixtine/Brenton`: Γαβὲρ υἱὸς Ἀδαῒ ἐν τῇ γῇ Γὰδ Σηὼν βασιλέως τοῦ Ἐσεβὼν καὶ Ὢγ βασιλέως τοῦ Βασὰν, καὶ νασὲφ εἷς ἐν γῇ Ἰούδα.
   - `LXX-Orthodox (Οʹ)`: Γαβὲρ υἱὸς Ἀδαΐ ἐν τῇ γῇ Γάδ, καὶ Σηὼν βασιλέως τοῦ Ἐσεβὼν καὶ Ὢγ βασιλέως τοῦ Βασάν· καὶ νασὶφ εἷς ἐν γῇ Ἰούδα·
+  - `Rahlfs (1935)`: Γαβερ υἱὸς Αδαι ἐν τῇ γῇ Γαδ γῇ Σηων βασιλέως τοῦ Εσεβων καὶ Ωγ βασιλέως τοῦ Βασαν καὶ νασιφ εἷς ἐν γῇ Ιουδα
 - **Philological Rationale:** [Addition / omission between witnesses] Adopted 'om.' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over Γαβὲρ (Sixtine/Brenton). [Omission in some witnesses] Adopted 'τῇ' [Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א)] (weight 0.93, confidence 53%) over om. (Sixtine/Brenton). Also normalised 4 orthographic/surface variation(s).
 - *confidence:* Verse confidence 28% = product of 2 unit confidence(s); not calibrated for this corpus (same formula as the Greek NT; read it as a relative measure).
 
@@ -577,6 +711,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `Swete (B/A/א)`: Ἰωσαφὰτ υἱὸς φουασοὺδ ἐν Ἰσσαχάρ.
   - `Sixtine/Brenton`: Ἰωσαφὰτ υἱὸς Φουασοὺδ ἐν Ἱσσάχαρ.
   - `LXX-Orthodox (Οʹ)`: Ἰωσαφὰτ υἱὸς Φουασοὺδ ἐν Ἰσσάχαρ.
+  - `Rahlfs (1935)`: Ιωσαφατ υἱὸς Φουασουδ ἐν Ισσαχαρ
 - **Philological Rationale:** Substantively unanimous across Swete-Amicarelli, 1st1K-LXX, Swete (B/A/א), Sixtine/Brenton. Normalised 2 surface variation(s) (Accent or breathing differs between accented editions (editorial interpretation); Accentuation / capitalisation / breathing convention).
 
 ### Verse 33 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)

@@ -112,6 +112,22 @@ class TestConcordanceArchitectureInvariants(unittest.TestCase):
         self.assertNotIn("3_600_000", src)
         self.assertNotIn("projected_savings_pct", src)
 
+    def test_lex_concept_slug_never_collides(self) -> None:
+        from studio.concordance_gold import _lex_concept_slug
+
+        self.assertEqual(_lex_concept_slug("H7225"), "LEX_H7225")
+        self.assertEqual(_lex_concept_slug("G0746"), "LEX_G0746")
+        self.assertEqual(_lex_concept_slug("lat:dominus"), "LEX_LAT_DOMINUS")
+        self.assertEqual(_lex_concept_slug("lat:dico#2"), "LEX_LAT_DICO_2")
+        # Greek non-Strong's lemmas must not collapse onto 'LEX_GRC'
+        s_ham = _lex_concept_slug("grc:Χαμ")
+        s_japheth = _lex_concept_slug("grc:Ιαφεθ")
+        self.assertNotEqual(s_ham, "LEX_GRC")
+        self.assertNotEqual(s_ham, s_japheth)
+        # Capitalised Latin proper names must not collapse onto lowercase common nouns
+        self.assertNotEqual(_lex_concept_slug("lat:Paulus"), _lex_concept_slug("lat:paulus"))
+        self.assertNotEqual(_lex_concept_slug("lat:Aquila"), _lex_concept_slug("lat:aquila"))
+
 
 @unittest.skipUnless(CORPORA, "tagged corpora (OSHB, TAGNT/LXX lemmas, Lewis & Short) not available")
 class TestGoldConcordanceBuild(unittest.TestCase):
@@ -150,18 +166,54 @@ class TestGoldConcordanceBuild(unittest.TestCase):
         avid = make_anchor_verse_id(BOOKS_BY_SLUG[slug].order, ch, vs, 0)
         with get_conn() as conn:
             return [dict(r) for r in conn.execute(
-                """SELECT wa.lang_stream, sf.surface_text, ls.lemma_key, ls.canonical_stem, cr.root_key, cr.source_key
+                """SELECT wa.lang_stream, sf.surface_text, ls.lemma_key, ls.canonical_stem, cr.root_key, cr.source_key,
+                          st.is_content, im.morph_code AS infl_code, im.grammatical_fn AS infl_desc
                    FROM word_anchors wa JOIN stream_tokens st ON st.slot_id = wa.slot_id
                    JOIN surface_forms sf ON sf.form_id = st.form_id
                    JOIN lexical_stems ls ON ls.stem_id = st.stem_id
                    JOIN core_roots cr ON cr.root_id = ls.root_id
+                   LEFT JOIN morpheme_catalog im ON im.morph_id = st.infl_morph_id
                    WHERE wa.anchor_verse_id = ? ORDER BY wa.lang_stream, wa.slot_seq""", (avid,))]
 
     def test_build_tags_every_language(self) -> None:
         langs = self.build["languages"]
         for lang in ("hebrew", "greek", "latin"):
             self.assertGreater(langs[lang]["indexed"], 0, lang)
+            self.assertGreater(langs[lang]["content_words"], 0, lang)
+            self.assertGreater(langs[lang]["function_words"], 0, lang)
+            self.assertEqual(langs[lang]["indexed"], langs[lang]["content_words"] + langs[lang]["function_words"], lang)
+            self.assertGreaterEqual(langs[lang]["indexed_share_of_tokens"], 0.90, lang)
         self.assertEqual(self.build["hub_links_missing"], [])
+
+    def test_function_words_indexed_in_db_and_morph_parsed(self) -> None:
+        toks = self._tokens("genesis", 1, 1)
+        by_surface = {t["surface_text"]: t for t in toks}
+        # Function words are indexed in studio.db with is_content = 0
+        self.assertEqual(by_surface["καὶ"]["is_content"], 0)
+        self.assertEqual(by_surface["ὁ"]["is_content"], 0)
+        self.assertEqual(by_surface["et"]["is_content"], 0)
+        self.assertEqual(by_surface["אֵ֥ת"]["is_content"], 0)
+        # Real morph parses (not fallback H:WORD / L:WORD) are stored with descriptions
+        self.assertTrue(str(by_surface["בְּרֵאשִׁ֖ית"]["infl_code"]).startswith("O:"))
+        self.assertIn("Noun", str(by_surface["בְּרֵאשִׁ֖ית"]["infl_desc"]))
+        self.assertTrue(str(by_surface["principio"]["infl_code"]).startswith("L:"))
+        self.assertNotEqual(by_surface["principio"]["infl_code"], "L:WORD")
+        # Greek OT gets GLAUx parses when the corpus is available
+        from studio.lexica import glaux
+        if glaux.corpus_available():
+            self.assertTrue(str(by_surface["ἀρχῇ"]["infl_code"]).startswith("A:"))
+            self.assertIn("dative", str(by_surface["ἀρχῇ"]["infl_desc"]).lower())
+
+    def test_no_lex_concept_collisions_in_db(self) -> None:
+        with get_conn() as conn:
+            dups = conn.execute(
+                """SELECT tc.concept_slug, COUNT(scl.stem_id) AS n
+                   FROM trilingual_concepts tc
+                   JOIN stem_concept_links scl ON scl.concept_id = tc.concept_id
+                   WHERE tc.concept_slug LIKE 'LEX\\_%' ESCAPE '\\'
+                   GROUP BY tc.concept_id HAVING n > 1"""
+            ).fetchall()
+            self.assertEqual(dups, [])
 
     def test_genesis_1_1_lemmas_and_roots(self) -> None:
         toks = self._tokens("genesis", 1, 1)
@@ -233,6 +285,17 @@ class TestGoldConcordanceBuild(unittest.TestCase):
         # every exported lemma has postings; postings decode to Saints anchors
         for lemma in heb["lemmas"]:
             self.assertIn(str(lemma[0]), heb["lemma_postings"])
+            self.assertEqual(lemma[8], 1)
+        # function words are indexed in studio.db but stay out of website pack postings
+        with gzip.open(files["grc"], "rt", encoding="utf-8") as fh:
+            grc = json.load(fh)
+        grc_keys = {l[3] for l in grc["lemmas"]}
+        self.assertNotIn("G2532", grc_keys)  # καί
+        self.assertNotIn("G3588", grc_keys)  # ὁ
+        with gzip.open(files["lat"], "rt", encoding="utf-8") as fh:
+            lat = json.load(fh)
+        lat_keys = {l[3] for l in lat["lemmas"]}
+        self.assertNotIn("lat:et", lat_keys)
         # TBESH column 8 ('Meaning', Online Bible) must never reach the pack
         blob = "".join(gzip.open(files[k], "rt", encoding="utf-8").read() for k in ("heb", "grc", "lat", "hubs"))
         self.assertNotIn("light of heavenly luminaries", blob)
@@ -257,6 +320,80 @@ class TestGoldConcordanceBuild(unittest.TestCase):
             slot = conn.execute("SELECT slot_id FROM trilingual_alignment_slots WHERE align_id = ? LIMIT 1", (align_id,)).fetchone()
             with self.assertRaises(sqlite3.IntegrityError):
                 conn.execute("UPDATE stream_tokens SET review_status = 'ai_advisory' WHERE slot_id = ?", (int(slot[0]),))
+
+    def test_extra_site_verses_indexed_in_db_and_excluded_from_website_pack(self) -> None:
+        orig = studio_db.DB_PATH
+        studio_db.DB_PATH = _CONC_SUBDIR / "extra_site_studio.db"
+        try:
+            eng = CriticalTextEngine()
+            now = "2026-11-19T12:00:00Z"
+            extra_verses = [
+                # Live Saints.Bible verse so pack export has non-empty postings
+                ("hebrew", "genesis", 1, 1, VERSES[0][4]),
+                ("greek", "genesis", 1, 1, VERSES[1][4]),
+                ("latin", "genesis", 1, 1, VERSES[2][4]),
+                # Extra-site non-duplicate verses: NT TR Matt 17:21 (Greek) + MT/Vulgate Ps 116:14 / 115:5
+                ("greek", "matthew", 17, 21, "⟦Τοῦτο δὲ τὸ γένος οὐκ ἐκπορεύεται εἰ μὴ ἐν προσευχῇ καὶ νηστείᾳ.⟧"),
+                ("hebrew", "psalms", 116, 14, "נְ֭דָרַי לַיהֹוָ֣ה אֲשַׁלֵּ֑ם נֶגְדָה־נָּ֝֗א לְכׇל־עַמּֽוֹ׃"),
+                ("latin", "psalms", 115, 5, "Vota mea Domino reddam coram omni populo ejus."),
+                # Confirmed duplicate — must be skipped, never indexed
+                ("greek", "psalms", 25, 22, "Τοῦ Δαυίδ."),
+                ("latin", "sirach", 19, 6, "Qui odit loquacitatem, extinguit malitiam."),
+            ]
+            with get_conn() as conn:
+                for lang, slug, ch, v, text in extra_verses:
+                    row = conn.execute(
+                        "SELECT id FROM chapters WHERE language = ? AND book_slug = ? AND chapter = ?",
+                        (lang, slug, ch),
+                    ).fetchone()
+                    cid = int(row[0]) if row else int(conn.execute(
+                        """INSERT INTO chapters (language, division, book_slug, book_title, chapter, status, ai_mode,
+                               model_used, verse_count, variant_verse_count, updated_at)
+                           VALUES (?, ?, ?, ?, ?, 'ADJUDICATED', 'offline_philological', 'Offline', 1, 0, ?)""",
+                        (lang, BOOKS_BY_SLUG[slug].division, slug, BOOKS_BY_SLUG[slug].title, ch, now),
+                    ).lastrowid)
+                    conn.execute(
+                        """INSERT INTO verses (chapter_id, verse, critical_text, confidence, decision_source,
+                               witness_readings_json, apparatus_json, disregarded_json, rationale, human_locked, updated_at)
+                           VALUES (?, ?, ?, 0.99, 'Offline', '{}', '[]', '[]', 'ok', 0, ?)""",
+                        (cid, v, text, now),
+                    )
+            res = eng.seed_concordance_lexicons()
+            langs = res["languages"]
+            self.assertEqual(langs["hebrew"].get("unmapped_verses", 0), 0)
+            self.assertEqual(langs["greek"].get("unmapped_verses", 0), 0)
+            self.assertEqual(langs["latin"].get("unmapped_verses", 0), 0)
+            self.assertEqual(langs["hebrew"].get("extra_site_verses", 0), 1)
+            self.assertEqual(langs["greek"].get("extra_site_verses", 0), 1)
+            self.assertEqual(langs["latin"].get("extra_site_verses", 0), 1)
+            self.assertEqual(langs["greek"].get("skipped_duplicate_verses", 0), 1)
+            self.assertEqual(langs["latin"].get("skipped_duplicate_verses", 0), 1)
+
+            # Extra-site verses resolve through get_verse_concordance with subverse=9 and shared anchor
+            m17 = eng.get_verse_concordance("matthew", 17, 21, language="greek")
+            self.assertEqual(m17["anchor_verse_id"], make_anchor_verse_id(BOOKS_BY_SLUG["matthew"].order, 17, 21, 9))
+            self.assertTrue(any(t["surface_text"] == "νηστείᾳ" for t in m17["tokens"]))
+            ps_h = eng.get_verse_concordance("psalms", 116, 14, language="hebrew")
+            ps_l = eng.get_verse_concordance("psalms", 115, 5, language="latin")
+            self.assertEqual(ps_h["anchor_verse_id"], ps_l["anchor_verse_id"])
+            self.assertEqual({t["lang_stream"] for t in ps_h["tokens"]}, {"heb_ot", "lat_bible"})
+            # Reverse navigation works for extra-site anchors too
+            self.assertEqual(eng.concordance_verse_in_language("hebrew", "psalms", 115, 5, subverse=9), [(116, 14)])
+            # Duplicate verses are not indexed
+            self.assertIsNone(eng.get_verse_concordance("sirach", 19, 6, language="latin")["anchor_verse_id"])
+            self.assertIsNone(eng.get_verse_concordance("psalms", 25, 22, language="greek")["anchor_verse_id"])
+
+            # Website pack exports ONLY live Saints.Bible site verses (subverse == 0)
+            pack = eng.export_concordance_pack(out_dir=_CONC_SUBDIR / "pack_extra")
+            for key in ("heb", "grc", "lat"):
+                with gzip.open(pack["files"][key], "rt", encoding="utf-8") as fh:
+                    data = json.load(fh)
+                for b64_blob in data["lemma_postings"].values():
+                    import base64
+                    for avid in decode_delta_varints(base64.b64decode(b64_blob)):
+                        self.assertEqual(avid % 10, 0, (key, avid))
+        finally:
+            studio_db.DB_PATH = orig
 
 
 class TestEditionGatekeeper(unittest.TestCase):
@@ -329,6 +466,7 @@ class TestDesktopFifthTabGUI(unittest.TestCase):
             gui._draw_concordance_graph()
             self.assertGreater(len(gui.conc_canvas.find_all()), 0)
             self.assertNotIn("99.1", gui.conc_savings_badge_var.get())
+            self.assertTrue(hasattr(gui, "conc_banner_submetrics_var"))
         finally:
             root.destroy()
 

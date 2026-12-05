@@ -1,8 +1,8 @@
 # Daniel 12 — Saints Latin Critical Text
 
-**Division:** `04_Providence` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:18:14Z`
+**Division:** `04_Providence` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:26:30Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -53,11 +49,14 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
 ### Daniel 12:2
-- **Apparatus:** `videant` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **videantur** VulgSistina (1590)
+- **Apparatus:** `videant` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) **]** **videantur** VulgSistina (1590)
 
 ### Daniel 12:12
-- *Disregarded Surface Variant:* kept `(adopted text)` over `exspectat, / expectat,`, `exspectat, / expectat,`, `exspectat, / expectat,` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
-- *Disregarded Surface Variant:* kept `(adopted text)` over `triginta quinque. / trigintaquinque.`, `triginta quinque. / trigintaquinque.`, `triginta quinque. / trigintaquinque.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `exspectat, / expectat`, `exspectat, / expectat,`, `exspectat, / expectat,`, `exspectat, / expectat,` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `triginta quinque. / trigintaquinque`, `triginta quinque. / trigintaquinque.`, `triginta quinque. / trigintaquinque.`, `triginta quinque. / trigintaquinque.` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
+
+### Daniel 12:13
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Cap 13** Stuttgart-BSV
 
 ---
 
@@ -70,7 +69,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: In tempore autem illo consurget Michael princeps magnus, qui stat pro filiis populi tui: et veniet tempus quale non fuit ab eo ex quo gentes esse cœperunt usque ad tempus illud. Et in tempore illo salvabitur populus tuus, omnis qui inventus fuerit scriptus in libro.
   - `VulgConte (2009)`: In tempore autem illo consurget Michael princeps magnus, qui stat pro filiis populi tui: et veniet tempus quale non fuit ab eo ex quo gentes esse cœperunt usque ad tempus illud. Et in tempore illo salvabitur populus tuus, omnis qui inventus fuerit scriptus in libro.
   - `VulgSistina (1590)`: In tempore autem illo consurget Michael princeps magnus, qui stat pro filiis populi tui: et veniet tempus quale non fuit ab eo ex quo gentes esse coeperunt usque ad tempus illud. Et in tempore illo salvabitur populus tuus, omnis qui inventus fuerit scriptus in libro.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: In tempore autem illo consurget Michael princeps magnus qui stat pro filiis populi tui et veniet tempus quale non fuit ab eo ex quo gentes esse coeperunt usque ad tempus illud Et in tempore illo salvabitur populus tuus omnis qui inventus fuerit scriptus in libro
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et multi de his qui dormiunt in terræ pulvere evigilabunt, alii in vitam æternam, et alii in opprobrium ut videant semper.
@@ -79,7 +79,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et multi de his, qui dormiunt in terræ pulvere, evigilabunt: alii in vitam æternam, et alii in opprobrium ut videant semper.
   - `VulgConte (2009)`: Et multi de his, qui dormiunt in terræ pulvere, evigilabunt: alii in vitam æternam, et alii in opprobrium ut videant semper.
   - `VulgSistina (1590)`: Et multi de his, qui dormiunt in terrae pulvere, evigilabunt: alii in vitam aeternam, et alii in opprobrium ut videantur semper.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Et multi de his qui dormiunt in terrae pulvere evigilabunt alii in vitam aeternam et alii in opprobrium ut videant semper
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Qui autem docti fuerint, fulgebunt quasi splendor firmamenti: et qui ad justitiam erudiunt multos, quasi stellæ in perpetuas æternitates.
@@ -88,7 +89,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Qui autem docti fuerint, fulgebunt quasi splendor firmamenti: et qui ad iustitiam erudiunt multos, quasi stellæ in perpetuas æternitates.
   - `VulgConte (2009)`: Qui autem docti fuerint, fulgebunt quasi splendor firmamenti: et qui ad iustitiam erudiunt multos, quasi stellæ in perpetuas æternitates.
   - `VulgSistina (1590)`: Qui autem docti fuerint, fulgebunt quasi splendor firmamenti: et qui ad iustitiam erudiunt multos, quasi stellae in perpetuas aeternitates.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Qui autem docti fuerint fulgebunt quasi splendor firmamenti et qui ad iustitiam erudiunt multos quasi stellae in perpetuas aeternitates
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tu autem Daniel, claude sermones, et signa librum usque ad tempus statutum: plurimi pertransibunt, et multiplex erit scientia.
@@ -97,7 +99,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tu autem Daniel claude sermones, et signa librum usque ad tempus statutum: plurimi pertransibunt, et multiplex erit scientia.
   - `VulgConte (2009)`: Tu autem Daniel claude sermones, et signa librum usque ad tempus statutum: plurimi pertransibunt, et multiplex erit scientia.
   - `VulgSistina (1590)`: Tu autem Daniel claude sermones, et signa librum usque ad tempus statutum: plurimi pertransibunt, et multiplex erit scientia.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Tu autem Daniel claude sermones et signa librum usque ad tempus statutum plurimi pertransibunt et multiplex erit scientia
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et vidi ego Daniel, et ecce quasi duo alii stabant: unus hinc super ripam fluminis, et alius inde ex altera ripa fluminis.
@@ -106,7 +109,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et vidi ego Daniel, et ecce quasi duo alii stabant: unus hinc super ripam fluminis, et alius inde ex altera ripa fluminis.
   - `VulgConte (2009)`: Et vidi ego Daniel, et ecce quasi duo alii stabant: unus hinc super ripam fluminis, et alius inde ex altera ripa fluminis.
   - `VulgSistina (1590)`: Et vidi ego Daniel, et ecce quasi duo alii stabant: unus hinc super ripam fluminis, et alius inde ex altera ripa fluminis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Et vidi ego Daniel et ecce quasi duo alii stabant unus hinc super ripam fluminis et alius inde ex altera ripa fluminis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et dixi viro qui erat indutus lineis, qui stabat super aquas fluminis: Usquequo finis horum mirabilium?
@@ -115,7 +119,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et dixi viro, qui erat indutus lineis, qui stabat super aquas fluminis: Usquequo finis horum mirabilium?
   - `VulgConte (2009)`: Et dixi viro, qui erat indutus lineis, qui stabat super aquas fluminis: Usquequo finis horum mirabilium?
   - `VulgSistina (1590)`: Et dixi viro, qui erat indutus lineis, qui stabat super aquas fluminis: Usquequo finis horum mirabilium?
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Et dixi viro qui erat indutus lineis qui stabat super aquas fluminis Usquequo finis horum mirabilium
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et audivi virum qui indutus erat lineis, qui stabat super aquas fluminis, cum elevasset dexteram et sinistram suam in cælum, et jurasset per viventem in æternum, quia in tempus, et tempora, et dimidium temporis. Et cum completa fuerit dispersio manus populi sancti, complebuntur universa hæc.
@@ -124,7 +129,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et audivi virum, qui indutus erat lineis, qui stabat super aquas fluminis, cum elevasset dexteram et sinistram suam in cælum, et iurasset per viventem in æternum, quia in tempus, et tempora, et dimidium temporis. Et cum completa fuerit dispersio manus populi sancti, complebuntur universa hæc.
   - `VulgConte (2009)`: Et audivi virum, qui indutus erat lineis, qui stabat super aquas fluminis, cum elevasset dexteram et sinistram suam in cælum, et iurasset per Viventem in æternum, quia in tempus, et tempora, et dimidium temporis. Et cum completa fuerit dispersio manus populi sancti, complebuntur universa hæc.
   - `VulgSistina (1590)`: Et audivi virum, qui indutus erat lineis, qui stabat super aquas fluminis, cum elevasset dexteram et sinistram suam in caelum, et iurasset per viventem in aeternum, quia in tempus, et tempora, et dimidium temporis. Et cum completa fuerit dispersio manus populi sancti, complebuntur universa haec.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Et audivi virum qui indutus erat lineis qui stabat super aquas fluminis cum elevasset dexteram et sinistram suam in caelum et iurasset per viventem in aeternum quia in tempus et tempora et dimidium temporis Et cum completa fuerit dispersio manus populi sancti complebuntur universa haec
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et ego audivi, et non intellexi. Et dixi: Domine mi, quid erit post hæc?
@@ -133,7 +139,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et ego audivi, et non intellexi. Et dixi: Domine mi, quid erit post hæc?
   - `VulgConte (2009)`: Et ego audivi, et non intellexi. Et dixi: Domine mi, quid erit post hæc?
   - `VulgSistina (1590)`: Et ego audivi, et non intellexi. Et dixi: Domine mi, quid erit post haec?
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Et ego audivi et non intellexi Et dixi Domine mi quid erit post haec
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et ait: Vade, Daniel, quia clausi sunt signatique sermones usque ad præfinitum tempus.
@@ -142,7 +149,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et ait: Vade Daniel, quia clausi sunt, signatique sermones usque ad præfinitum tempus.
   - `VulgConte (2009)`: Et ait: Vade Daniel, quia clausi sunt, signatique sermones usque ad præfinitum tempus.
   - `VulgSistina (1590)`: Et ait: Vade Daniel, quia clausi sunt, signatique sermones usque ad praefinitum tempus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Et ait Vade Daniel quia clausi sunt signatique sermones usque ad praefinitum tempus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Eligentur, et dealbabuntur, et quasi ignis probabuntur multi: et impie agent impii, neque intelligent omnes impii: porro docti intelligent.
@@ -151,7 +159,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Eligentur, et dealbabuntur, et quasi ignis probabuntur multi: et impie agent impii, neque intelligent omnes impii, porro docti intelligent.
   - `VulgConte (2009)`: Eligentur, et dealbabuntur, et quasi ignis probabuntur multi: et impie agent impii, neque intelligent omnes impii, porro docti intelligent.
   - `VulgSistina (1590)`: Eligentur, et dealbabuntur, et quasi ignis probabuntur multi: et impie agent impii, neque intelligent omnes impii, porro docti intelligent.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Eligentur et dealbabuntur et quasi ignis probabuntur multi et impie agent impii neque intelligent omnes impii porro docti intelligent
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et a tempore cum ablatum fuerit juge sacrificium, et posita fuerit abominatio in desolationem, dies mille ducenti nonaginta.
@@ -160,7 +169,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et a tempore cum ablatum fuerit iuge sacrificium, et posita fuerit abominatio in desolationem, dies mille ducenti nonaginta.
   - `VulgConte (2009)`: Et a tempore cum ablatum fuerit iuge sacrificium, et posita fuerit abominatio in desolationem, dies mille ducenti nonaginta.
   - `VulgSistina (1590)`: Et a tempore cum ablatum fuerit iuge sacrificium, et posita fuerit abominatio in desolationem, dies mille ducenti nonaginta.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Et a tempore cum ablatum fuerit iuge sacrificium et posita fuerit abominatio in desolationem dies mille ducenti nonaginta
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Beatus qui exspectat, et pervenit usque ad dies mille trecentos triginta quinque.
@@ -169,7 +179,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Beatus, qui expectat, et pervenit usque ad dies mille trecentos trigintaquinque.
   - `VulgConte (2009)`: Beatus, qui expectat, et pervenit usque ad dies mille trecentos trigintaquinque.
   - `VulgSistina (1590)`: Beatus, qui expectat, et pervenit usque ad dies mille trecentos trigintaquinque.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Beatus qui expectat et pervenit usque ad dies mille trecentos trigintaquinque
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tu autem vade ad præfinitum: et requiesces, et stabis in sorte tua in finem dierum.
@@ -178,4 +189,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tu autem vade ad præfinitum: et requiesces, et stabis in sorte tua in finem dierum.
   - `VulgConte (2009)`: Tu autem vade ad præfinitum: et requiesces, et stabis in sorte tua in finem dierum.
   - `VulgSistina (1590)`: Tu autem vade ad praefinitum: et requiesces, et stabis in sorte tua in finem dierum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Tu autem vade ad praefinitum et requiesces et stabis in sorte tua in finem dierum Cap 13
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

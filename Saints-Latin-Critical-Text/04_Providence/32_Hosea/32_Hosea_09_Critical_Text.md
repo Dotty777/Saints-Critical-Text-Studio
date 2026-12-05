@@ -1,8 +1,8 @@
 # Hosea 09 — Saints Latin Critical Text
 
-**Division:** `04_Providence` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:18:15Z`
+**Division:** `04_Providence` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:26:31Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -57,20 +53,51 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
 ### Hosea 9:1
-- *Disregarded Surface Variant:* kept `(adopted text)` over `exsultare / exultare`, `exsultare / exultare`, `exsultare / exultare` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël; / Israhel`, `exsultare / exultare`, `exsultare / exultare`, `exsultare / exultare`, `exsultare / exultare` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Hosea 9:3
+- **Apparatus:** `in` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Hosea 9:4
+- **Apparatus:** `comedent` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **comedunt** Stuttgart-BSV
 
 ### Hosea 9:5
-- *Disregarded Surface Variant:* kept `(adopted text)` over `solemni, / sollemni,`, `solemni, / sollemni,`, `solemni, / sollemni,` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `solemni, / sollemni`, `solemni, / sollemni,`, `solemni, / sollemni,`, `solemni, / sollemni,` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Hosea 9:6
-- *Disregarded Surface Variant:* kept `(adopted text)` over `hæreditabit, / hereditabit,`, `hæreditabit, / hereditabit,`, `hæreditabit, / hereditabit,` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- **Apparatus:** `argentum` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **argenti** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `congregabit / congregavit` (Stuttgart-BSV) — *Apparatus witness, not a variant: b/u interchange (betacism); the Clementine spelling is printed — check the tense where it differs (delebit / delevit)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `hæreditabit, / hereditabit`, `hæreditabit, / hereditabit,`, `hæreditabit, / hereditabit,`, `hæreditabit, / hereditabit,` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Hosea 9:7
+- **Apparatus:** `spiritualem,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **spiritalem** Stuttgart-BSV
+- **Apparatus:** `multitudinem` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **multitudo** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël, / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Hosea 9:8
+- **Apparatus:** `factus est` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Hosea 9:10
+- **Apparatus:** `confusionem,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **confusione** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Israël, / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Hosea 9:12
+- **Apparatus:** `etsi` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **si et** Stuttgart-BSV
 - *Disregarded Surface Variant:* kept `(adopted text)` over `etsi / et si`, `etsi / et si`, `etsi / et si` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
+### Hosea 9:13
+- **Apparatus:** `educet` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **educit** Stuttgart-BSV
+
+### Hosea 9:15
+- *Disregarded Surface Variant:* kept `(adopted text)` over `ejiciam / eiciam` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### Hosea 9:16
+- **Apparatus:** `etsi` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **si et** Stuttgart-BSV
 - *Disregarded Surface Variant:* kept `(adopted text)` over `etsi / et si`, `etsi / et si`, `etsi / et si` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `exsiccata / exiccata` (VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Hosea 9:17
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Abjiciet / abiciet` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -83,7 +110,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Noli lætari Israel, noli exultare sicut populi: quia fornicatus es a Deo tuo, dilexisti mercedem super omnes areas tritici.
   - `VulgConte (2009)`: Noli lætari Israel, noli exultare sicut populi: quia fornicatus es a Deo tuo, dilexisti mercedem super omnes areas tritici.
   - `VulgSistina (1590)`: Noli laetari Israel, noli exultare sicut populi: quia fornicatus es a Deo tuo, dilexisti mercedem super omnes areas tritici.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: noli laetari Israhel noli exultare sicut populi quia fornicatus es a Deo tuo dilexisti mercedem super omnes areas tritici
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Area et torcular non pascet eos, et vinum mentietur eis:
@@ -92,7 +120,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Area et torcular non pascet eos, et vinum mentietur eis.
   - `VulgConte (2009)`: Area et torcular non pascet eos, et vinum mentietur eis.
   - `VulgSistina (1590)`: Area et torcular non pascet eos, et vinum mentietur eis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: area et torcular non pascet eos et vinum mentietur eis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** non habitabunt in terra Domini. Reversus est Ephraim in Ægyptum, et in Assyriis pollutum comedit.
@@ -101,7 +130,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Non habitabunt in terra Domini: reversus est Ephraim in Ægyptum, et in Assyriis pollutum comedit.
   - `VulgConte (2009)`: Non habitabunt in terra Domini: reversus est Ephraim in Ægyptum, et in Assyriis pollutum comedit.
   - `VulgSistina (1590)`: Non habitabunt in terra Domini: reversus est Ephraim in Aegyptum, et in Assyriis pollutum comedit.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: non habitabunt in terra Domini reversus est Ephraim Aegyptum et in Assyriis pollutum comedit
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Non libabunt Domino vinum, et non placebunt ei. Sacrificia eorum quasi panis lugentium; omnes qui comedent eum, contaminabuntur: quia panis eorum animæ ipsorum: non intrabit in domum Domini.
@@ -110,7 +140,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Non libabunt Domino vinum, et non placebunt ei: sacrificia eorum quasi panis lugentium. omnes, qui comedent eum, contaminabuntur: quia panis eorum animæ ipsorum, non intrabit in domum Domini.
   - `VulgConte (2009)`: Non libabunt Domino vinum, et non placebunt ei: sacrificia eorum quasi panis lugentium. Omnes, qui comedent eum, contaminabuntur: quia panis eorum animæ ipsorum, non intrabit in domum Domini.
   - `VulgSistina (1590)`: Non libabunt Domino vinum, et non placebunt ei: sacrificia eorum quasi panis lugentium. omnes, qui comedent eum, contaminabuntur: quia panis eorum animae ipsorum, non intrabit in domum Domini.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: non libabunt Domino vinum et non placebunt ei sacrificia eorum quasi panis lugentium omnes qui comedunt eum contaminabuntur quia panis eorum animae ipsorum non intrabit in domum Domini
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quid facietis in die solemni, in die festivitatis Domini?
@@ -119,7 +150,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quid facietis in die sollemni, in die festivitatis Domini?
   - `VulgConte (2009)`: Quid facietis in die sollemni, in die festivitatis Domini?
   - `VulgSistina (1590)`: Quid facietis in die sollemni, in die festivitatis Domini?
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quid facietis in die sollemni in die festivitatis Domini
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ecce enim profecti sunt a vastitate: Ægyptus congregabit eos; Memphis sepeliet eos: desiderabile argentum eorum urtica hæreditabit, lappa in tabernaculis eorum.
@@ -128,7 +160,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ecce enim profecti sunt a vastitate: Ægyptus congregabit eos, Memphis sepeliet eos: desiderabile argentum eorum urtica hereditabit, lappa in tabernaculis eorum.
   - `VulgConte (2009)`: Ecce enim profecti sunt a vastitate: Ægyptus congregabit eos, Memphis sepeliet eos: desiderabile argentum eorum urtica hereditabit, lappa in tabernaculis eorum.
   - `VulgSistina (1590)`: Ecce enim profecti sunt a vastitate: Aegyptus congregabit eos, Memphis sepeliet eos: desiderabile argentum eorum urtica hereditabit, lappa in tabernaculis eorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ecce enim profecti sunt a vastitate Aegyptus congregavit eos Memphis sepeliet eos desiderabile argenti eorum urtica hereditabit lappa in tabernaculis eorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Venerunt dies visitationis, venerunt dies retributionis. Scitote, Israël, stultum prophetam, insanum virum spiritualem, propter multitudinem iniquitatis tuæ, et multitudinem amentiæ.
@@ -137,7 +170,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Venerunt dies visitationis, venerunt dies retributionis: scitote Israel stultum prophetam, insanum virum spiritualem, propter multitudinem iniquitatis tuæ, et multitudinem amentiæ.
   - `VulgConte (2009)`: Venerunt dies visitationis, venerunt dies retributionis: scitote Israel stultum prophetam, insanum virum spiritualem, propter multitudinem iniquitatis tuæ, et multitudinem amentiæ.
   - `VulgSistina (1590)`: Venerunt dies visitationis, venerunt dies retributionis: scitote Israel stultum prophetam, insanum virum spiritualem, propter multitudinem iniquitatis tuae, et multitudinem amentiae.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: venerunt dies visitationis venerunt dies retributionis scitote Israhel stultum prophetam insanum virum spiritalem propter multitudinem iniquitatis tuae et multitudo amentiae
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Speculator Ephraim cum Deo meo, propheta laqueus ruinæ factus est super omnes vias ejus; insania in domo Dei ejus.
@@ -146,7 +180,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Speculator Ephraim cum Deo meo: propheta laqueus ruinæ factus est super omnes vias eius, insania in domo Dei eius.
   - `VulgConte (2009)`: Speculator Ephraim cum Deo meo: propheta laqueus ruinæ factus est super omnes vias eius, insania in domo Dei eius.
   - `VulgSistina (1590)`: Speculator Ephraim cum Deo meo: propheta laqueus ruinae factus est super omnes vias eius, insania in domo Dei eius.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: speculator Ephraim cum Deo meo propheta laqueus ruinae super omnes vias eius insania in domo Dei eius
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Profunde peccaverunt, sicut in diebus Gabaa. Recordabitur iniquitatis eorum, et visitabit peccata eorum.
@@ -155,7 +190,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Profunde peccaverunt, sicut in diebus Gabaa: recordabitur iniquitatis eorum, et visitabit peccata eorum.
   - `VulgConte (2009)`: Profunde peccaverunt, sicut in diebus Gabaa: recordabitur iniquitatis eorum, et visitabit peccata eorum.
   - `VulgSistina (1590)`: Profunde peccaverunt, sicut in diebus Gabaa: recordabitur iniquitatis eorum, et visitabit peccata eorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: profunde peccaverunt sicut in diebus Gabaa recordabitur iniquitatis eorum et visitabit peccata eorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quasi uvas in deserto inveni Israël, quasi prima poma ficulneæ in cacumine ejus vidi patres eorum: ipsi autem intraverunt ad Beelphegor, et abalienati sunt in confusionem, et facti sunt abominabiles sicut ea quæ dilexerunt.
@@ -164,7 +200,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quasi uvas in deserto inveni Israel: quasi prima poma ficulneæ in cacumine eius vidi patres eorum: ipsi autem intraverunt ad Beelphegor, et abalienati sunt in confusionem, et facti sunt abominabiles sicut ea, quæ dilexerunt.
   - `VulgConte (2009)`: Quasi uvas in deserto inveni Israel: quasi prima poma ficulneæ in cacumine eius vidi patres eorum: ipsi autem intraverunt ad Beelphegor, et abalienati sunt in confusionem, et facti sunt abominabiles sicut ea, quæ dilexerunt.
   - `VulgSistina (1590)`: Quasi uvas in deserto inveni Israel: quasi prima poma ficulneae in cacumine eius vidi patres eorum: ipsi autem intraverunt ad Beelphegor, et abalienati sunt in confusionem, et facti sunt abominabiles sicut ea, quae dilexerunt.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quasi uvas in deserto inveni Israhel quasi prima poma ficulneae in cacumine eius vidi patres eorum ipsi autem intraverunt ad Beelphegor et abalienati sunt in confusione et facti sunt abominabiles sicut ea quae dilexerunt
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ephraim quasi avis avolavit; gloria eorum a partu, et ab utero, et a conceptu.
@@ -173,7 +210,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ephraim quasi avis avolavit, gloria eorum a partu, et ab utero, et a conceptu.
   - `VulgConte (2009)`: Ephraim quasi avis avolavit, gloria eorum a partu, et ab utero, et a conceptu.
   - `VulgSistina (1590)`: Ephraim quasi avis avolavit, gloria eorum a partu, et ab utero, et a conceptu.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Ephraim quasi avis avolavit gloria eorum a partu et ab utero et a conceptu
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quod etsi enutrierint filios suos, absque liberis eos faciam in hominibus; sed et væ eis cum recessero ab eis!
@@ -182,7 +220,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quod et si enutrierint filios suos, absque liberis eos faciam in hominibus: sed et væ eis cum recessero ab eis.
   - `VulgConte (2009)`: Quod et si enutrierint filios suos, absque liberis eos faciam in hominibus: sed et væ eis cum recessero ab eis.
   - `VulgSistina (1590)`: Quod et si enutrierint filios suos, absque liberis eos faciam in hominibus: sed et vae eis cum recessero ab eis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quod si et enutrierint filios suos absque liberis eos faciam in hominibus sed et vae eis cum recessero ab eis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ephraim, ut vidi, Tyrus erat fundata in pulchritudine; et Ephraim educet ad interfectorem filios suos.
@@ -191,7 +230,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ephraim, ut vidi, Tyrus erat fundata in pulchritudine: et Ephraim educet ad interfectorem filios suos.
   - `VulgConte (2009)`: Ephraim, ut vidi, Tyrus erat fundata in pulchritudine: et Ephraim educet ad interfectorem filios suos.
   - `VulgSistina (1590)`: Ephraim, ut vidi, Tyrus erat fundata in pulchritudine: et Ephraim educet ad interfectorem filios suos.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Ephraim ut vidi Tyrus erat fundata in pulchritudine et Ephraim educit ad interfectorem filios suos
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Da eis, Domine. Quid dabis eis? da eis vulvam sine liberis, et ubera arentia.
@@ -200,7 +240,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Da eis Domine. Quid dabis eis? Da eis vulvam sine liberis, et ubera arentia.
   - `VulgConte (2009)`: Da eis Domine. Quid dabis eis? Da eis vulvam sine liberis, et ubera arentia.
   - `VulgSistina (1590)`: Da eis Domine. Quid dabis eis? Da eis vulvam sine liberis, et ubera arentia.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: da eis Domine quid dabis eis da eis vulvam sine liberis et ubera arentia
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Omnes nequitiæ eorum in Galgal, quia ibi exosos habui eos. Propter malitiam adinventionum eorum, de domo mea ejiciam eos; non addam ut diligam eos: omnes principes eorum recedentes.
@@ -209,7 +250,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Omnes nequitiæ eorum in Galgal, quia ibi exosos habui eos: propter malitiam adinventionum eorum de domo mea eiiciam eos: non addam ut diligam eos, omnes principes eorum recedentes.
   - `VulgConte (2009)`: Omnes nequitiæ eorum in Galgal, quia ibi exosos habui eos: propter malitiam adinventionum eorum de domo mea eiiciam eos: non addam ut diligam eos, omnes principes eorum recedentes.
   - `VulgSistina (1590)`: Omnes nequitiae eorum in Galgal, quia ibi exosos habui eos: propter malitiam adinventionum eorum de domo mea eiiciam eos: non addam ut diligam eos, omnes principes eorum recedentes.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: omnes nequitiae eorum in Galgal quia ibi exosos habui eos propter malitiam adinventionum eorum de domo mea eiciam eos non addam ut diligam eos omnes principes eorum recedentes
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Percussus est Ephraim; radix eorum exsiccata est: fructum nequaquam facient, quod etsi genuerint, interficiam amantissima uteri eorum.
@@ -218,7 +260,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Percussus est Ephraim, radix eorum exsiccata est: fructum nequaquam facient. Quod et si genuerint, interficiam amantissima uteri eorum.
   - `VulgConte (2009)`: Percussus est Ephraim, radix eorum exsiccata est: fructum nequaquam facient. Quod et si genuerint, interficiam amantissima uteri eorum.
   - `VulgSistina (1590)`: Percussus est Ephraim, radix eorum exiccata est: fructum nequaquam facient. Quod et si genuerint, interficiam amantissima uteri eorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: percussus est Ephraim radix eorum exsiccata est fructum nequaquam facient quod si et genuerint interficiam amantissima uteri eorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Abjiciet eos Deus meus, quia non audierunt eum, et erunt vagi in nationibus.
@@ -227,4 +270,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Abiiciet eos Deus meus, quia non audierunt eum: et erunt vagi in nationibus.
   - `VulgConte (2009)`: Abiiciet eos Deus meus, quia non audierunt eum: et erunt vagi in nationibus.
   - `VulgSistina (1590)`: Abiiciet eos Deus meus, quia non audierunt eum: et erunt vagi in nationibus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: abiciet eos Deus meus quia non audierunt eum et erunt vagi in nationibus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

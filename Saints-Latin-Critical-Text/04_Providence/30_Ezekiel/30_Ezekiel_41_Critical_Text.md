@@ -1,8 +1,8 @@
 # Ezekiel 41 — Saints Latin Critical Text
 
-**Division:** `04_Providence` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:18:11Z`
+**Division:** `04_Providence` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:26:25Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -65,12 +61,49 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
+### Ezekiel 41:4
+- **Apparatus:** `ejus` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
 ### Ezekiel 41:5
-- *Disregarded Surface Variant:* kept `(adopted text)` over `quatuor / quattuor`, `quatuor / quattuor`, `quatuor / quattuor` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- *Disregarded Surface Variant:* kept `(adopted text)` over `quatuor / quattuor`, `quatuor / quattuor`, `quatuor / quattuor`, `quatuor / quattuor` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Ezekiel 41:6
+- *Disregarded Surface Variant:* kept `(adopted text)` over `attingerent / adtingerent` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Ezekiel 41:7
+- *Disregarded Surface Variant:* kept `(adopted text)` over `cochleam, / cocleam`, `cœnaculum / cenaculum` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Ezekiel 41:9
+- **Apparatus:** `erat` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Ezekiel 41:10
+- *Disregarded Surface Variant:* kept `(adopted text)` over `gazophylacia / gazofilacia` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Ezekiel 41:15
+- **Apparatus:** `ethecas` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **ekthetas** Stuttgart-BSV
+
+### Ezekiel 41:16
+- **Apparatus:** `ethecas` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **ekthetas** Stuttgart-BSV
+
+### Ezekiel 41:18
+- *Disregarded Surface Variant:* kept `(adopted text)` over `cherubim / cherubin` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Ezekiel 41:20
+- *Disregarded Surface Variant:* kept `(adopted text)` over `cherubim / cherubin`, `cælatæ / celatae` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Ezekiel 41:22
+- **Apparatus:** `duorum` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **duo** Stuttgart-BSV
 
 ### Ezekiel 41:25
-- **Apparatus:** `sculpturæ` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **sculptura** VulgSistina (1590)
-- **Apparatus:** `expressæ` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **expressa** VulgSistina (1590)
+- **Apparatus:** `sculpturæ` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **scalptura** Stuttgart-BSV ; **sculptura** VulgSistina (1590)
+- **Apparatus:** `expressæ erant:` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **expressa erat** Stuttgart-BSV ; **expressa erant:** VulgSistina (1590)
+- **Apparatus:** `expressæ` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **expressa** VulgSistina (1590) Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **erant** Stuttgart-BSV
+- **Apparatus:** `erant` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `cælata / celata`, `cherubim, / cherubin` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Ezekiel 41:26
+- *Disregarded Surface Variant:* kept `(adopted text)` over `humerulis / umerulis` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -83,7 +116,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et introduxit me in templum, et mensus est frontes, sex cubitos latitudinis hinc, et sex cubitos latitudinis inde, latitudinem tabernaculi.
   - `VulgConte (2009)`: Et introduxit me in templum, et mensus est frontes, sex cubitos latitudinis hinc, et sex cubitos latitudinis inde, latitudinem tabernaculi.
   - `VulgSistina (1590)`: Et introduxit me in templum, et mensus est frontes, sex cubitos latitudinis hinc, et sex cubitos latitudinis inde, latitudinem tabernaculi.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et introduxit me in templum et mensus est frontes sex cubitos latitudinis hinc et sex cubitos latitudinis inde latitudinem tabernaculi
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et latitudo portæ decem cubitorum erat: et latera portæ, quinque cubitis hinc, et quinque cubitis inde: et mensus est longitudinem ejus quadraginta cubitorum, et latitudinem viginti cubitorum.
@@ -92,7 +126,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et latitudo portæ, decem cubitorum erat: et latera portæ, quinque cubitis hinc, et quinque cubitis inde: et mensus est longitudinem eius quadraginta cubitorum, et latitudinem viginti cubitorum.
   - `VulgConte (2009)`: Et latitudo portæ, decem cubitorum erat: et latera portæ, quinque cubitis hinc, et quinque cubitis inde: et mensus est longitudinem eius quadraginta cubitorum, et latitudinem viginti cubitorum.
   - `VulgSistina (1590)`: Et latitudo portae, decem cubitorum erat: et latera portae, quinque cubitis hinc, et quinque cubitis inde: et mensus est longitudinem eius quadraginta cubitorum, et latitudinem viginti cubitorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et latitudo portae decem cubitorum erat et latera portae quinque cubitis hinc et quinque cubitis inde et mensus est longitudinem eius quadraginta cubitorum et latitudinem viginti cubitorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et introgressus intrinsecus, mensus est in fronte portæ duos cubitos: et portam, sex cubitorum: et latitudinem portæ septem cubitorum.
@@ -101,7 +136,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et introgressus intrinsecus mensus est in fronte portæ duos cubitos: et portam, sex cubitorum: et latitudinem portæ, septem cubitorum.
   - `VulgConte (2009)`: Et introgressus intrinsecus mensus est in fronte portæ duos cubitos: et portam, sex cubitorum: et latitudinem portæ, septem cubitorum.
   - `VulgSistina (1590)`: Et introgressus intrinsecus mensus est in fronte portae duos cubitos: et portam, sex cubitorum: et latitudinem portae, septem cubitorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et introgressus intrinsecus mensus est in fronte portae duos cubitos et portam sex cubitorum et latitudinem portae septem cubitorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et mensus est longitudinem ejus viginti cubitorum, et latitudinem ejus viginti cubitorum, ante faciem templi. Et dixit ad me: Hoc est Sanctum sanctorum.
@@ -110,7 +146,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et mensus est longitudinem eius viginti cubitorum, et latitudinem eius viginti cubitorum, ante faciem templi: et dixit ad me: Hoc est sanctum sanctorum.
   - `VulgConte (2009)`: Et mensus est longitudinem eius viginti cubitorum, et latitudinem eius viginti cubitorum, ante faciem templi: et dixit ad me: Hoc est Sanctum Sanctorum.
   - `VulgSistina (1590)`: Et mensus est longitudinem eius viginti cubitorum, et latitudinem eius viginti cubitorum, ante faciem templi: et dixit ad me: Hoc est sanctum sanctorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et mensus est longitudinem eius viginti cubitorum et latitudinem viginti cubitorum ante faciem templi et dixit ad me hoc est sanctum sanctorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et mensus est parietem domus sex cubitorum: et latitudinem lateris quatuor cubitorum undique per circuitum domus.
@@ -119,7 +156,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et mensus est parietem domus sex cubitorum: et latitudinem lateris quattuor cubitorum undique per circuitum domus.
   - `VulgConte (2009)`: Et mensus est parietem domus sex cubitorum: et latitudinem lateris quattuor cubitorum undique per circuitum domus.
   - `VulgSistina (1590)`: Et mensus est parietem domus sex cubitorum: et latitudinem lateris quattuor cubitorum undique per circuitum domus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et mensus est parietem domus sex cubitorum et latitudinem lateris quattuor cubitorum undique per circuitum domus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Latera autem, latus ad latus, bis triginta tria: et erant eminentia, quæ ingrederentur per parietem domus, in lateribus per circuitum, ut continerent, et non attingerent parietem templi.
@@ -128,7 +166,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Latera autem, latus ad latus, bis triginta tria: et erant eminentia, quæ ingrederentur per parietem domus, in lateribus per circuitum, ut continerent, et non attingerent parietem templi.
   - `VulgConte (2009)`: Latera autem, latus ad latus, bis triginta tria: et erant eminentia, quæ ingrederentur per parietem domus, in lateribus per circuitum, ut continerent, et non attingerent parietem templi.
   - `VulgSistina (1590)`: Latera autem, latus ad latus, bis triginta tria: et erant eminentia, quae ingrederentur per parietem domus, in lateribus per circuitum, ut continerent, et non attingerent parietem templi.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: latera autem latus ad latus bis triginta tria et erant eminentia quae ingrederentur per parietem domus in lateribus per circuitum ut continerent et non adtingerent parietem templi
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et platea erat in rotundum, ascendens sursum per cochleam, et in cœnaculum templi deferebat per gyrum: idcirco latius erat templum in superioribus: et sic de inferioribus ascendebatur ad superiora in medium.
@@ -137,7 +176,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et platea erat in rotundum, ascendens sursum per cochleam, et in cœnaculum templi deferebat per gyrum: idcirco latius erat templum in superioribus: et sic de inferioribus ascendebatur ad superiora in medium.
   - `VulgConte (2009)`: Et platea erat in rotundum, ascendens sursum per cochleam, et in cœnaculum templi deferebat per gyrum: idcirco latius erat templum in superioribus: et sic de inferioribus ascendebatur ad superiora in medium.
   - `VulgSistina (1590)`: Et platea erat in rotundum, ascendens sursum per cochleam, et in coenaculum templi deferebat per gyrum: idcirco latius erat templum in superioribus: et sic de inferioribus ascendebatur ad superiora in medium.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et platea erat in rotundum ascendens sursum per cocleam et in cenaculum templi deferebat per gyrum idcirco latius erat templum in superioribus et sic de inferioribus ascendebatur ad superiora in medium
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et vidi in domo altitudinem per circuitum, fundata latera ad mensuram calami sex cubitorum spatio:
@@ -146,7 +186,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et vidi in domo altitudinem per circuitum, fundata latera ad mensuram calami sex cubitorum spatio:
   - `VulgConte (2009)`: Et vidi in domo altitudinem per circuitum, fundata latera ad mensuram calami sex cubitorum spatio:
   - `VulgSistina (1590)`: Et vidi in domo altitudinem per circuitum, fundata latera ad mensuram calami sex cubitorum spatio:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et vidi in domo altitudinem per circuitum fundata latera ad mensuram calami sex cubitorum spatio
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et latitudinem per parietem lateris forinsecus quinque cubitorum: et erat interior domus in lateribus domus.
@@ -155,7 +196,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et latitudinem per parietem lateris forinsecus quinque cubitorum: et erat interior domus in lateribus domus.
   - `VulgConte (2009)`: et latitudinem per parietem lateris forinsecus quinque cubitorum: et erat interior domus in lateribus domus.
   - `VulgSistina (1590)`: et latitudinem per parietem lateris forinsecus quinque cubitorum: et erat interior domus in lateribus domus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et latitudinem per parietem lateris forinsecus quinque cubitorum et interior domus in lateribus domus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et inter gazophylacia latitudinem viginti cubitorum in circuitu domus undique,
@@ -164,7 +206,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et inter gazophylacia latitudinem viginti cubitorum in circuitu domus undique,
   - `VulgConte (2009)`: Et inter gazophylacia latitudinem viginti cubitorum in circuitu domus undique,
   - `VulgSistina (1590)`: Et inter gazophylacia latitudinem viginti cubitorum in circuitu domus undique,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et inter gazofilacia latitudinem viginti cubitorum in circuitu domus undique
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et ostium lateris ad orationem: ostium unum ad viam aquilonis, et ostium unum ad viam australem: et latitudinem loci ad orationem, quinque cubitorum in circuitu.
@@ -173,7 +216,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et ostium lateris ad orationem: ostium unum ad viam Aquilonis, et ostium unum ad viam Australem: et latitudinem loci ad orationem, quinque cubitorum in circuitu.
   - `VulgConte (2009)`: et ostium lateris ad orationem: ostium unum ad viam Aquilonis, et ostium unum ad viam Australem: et latitudinem loci ad orationem, quinque cubitorum in circuitu.
   - `VulgSistina (1590)`: et ostium lateris ad orationem: ostium unum ad viam Aquilonis, et ostium unum ad viam Australem: et latitudinem loci ad orationem, quinque cubitorum in circuitu.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et ostium lateris ad orationem ostium unum ad viam aquilonis et ostium unum ad viam australem et latitudinem loci ad orationem quinque cubitorum in circuitu
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et ædificium, quod erat separatum, versumque ad viam respicientem ad mare, latitudinis septuaginta cubitorum: paries autem ædificii, quinque cubitorum latitudinis per circuitum: et longitudo ejus nonaginta cubitorum.
@@ -182,7 +226,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et ædificium, quod erat separatum, versumque ad viam respicientem ad mare, latitudinis septuaginta cubitorum. paries autem ædificii, quinque cubitorum latitudinis per circuitum: et longitudo eius nonaginta cubitorum.
   - `VulgConte (2009)`: Et ædificium, quod erat separatum, versumque ad viam respicientem ad mare, latitudinis septuaginta cubitorum. Paries autem ædificii, quinque cubitorum latitudinis per circuitum: et longitudo eius nonaginta cubitorum.
   - `VulgSistina (1590)`: Et aedificium, quod erat separatum, versumque ad viam respicientem ad mare, latitudinis septuaginta cubitorum. paries autem aedificii, quinque cubitorum latitudinis per circuitum: et longitudo eius nonaginta cubitorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et aedificium quod erat separatum versumque ad viam respicientem ad mare latitudinis septuaginta cubitorum paries autem aedificii quinque cubitorum latitudinis per circuitum et longitudo eius nonaginta cubitorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et mensus est domus longitudinem, centum cubitorum: et quod separatum erat ædificium, et parietes ejus, longitudinis centum cubitorum.
@@ -191,7 +236,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et mensus est domus longitudinem, centum cubitorum: et quod separatum erat ædificium, et parietes eius, longitudinis centum cubitorum.
   - `VulgConte (2009)`: Et mensus est domus longitudinem, centum cubitorum: et quod separatum erat ædificium, et parietes eius, longitudinis centum cubitorum.
   - `VulgSistina (1590)`: Et mensus est domus longitudinem, centum cubitorum: et quod separatum erat aedificium, et parietes eius, longitudinis centum cubitorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et mensus est domus longitudinem centum cubitorum et quod separatum erat aedificium et parietes eius longitudinis centum cubitorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Latitudo autem ante faciem domus, et ejus quod erat separatum contra orientem, centum cubitorum.
@@ -200,7 +246,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Latitudo autem ante faciem domus: et eius, quod erat separatum contra Orientem, centum cubitorum.
   - `VulgConte (2009)`: Latitudo autem ante faciem domus et eius, quod erat separatum contra Orientem, centum cubitorum.
   - `VulgSistina (1590)`: Latitudo autem ante faciem domus: et eius, quod erat separatum contra Orientem, centum cubitorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: latitudo autem ante faciem domus et eius quod erat separatum contra orientem centum cubitorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et mensus est longitudinem ædificii contra faciem ejus, quod erat separatum ad dorsum: ethecas ex utraque parte centum cubitorum: et templum interius, et vestibula atrii.
@@ -209,7 +256,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et mensus est longitudinem ædificii contra faciem eius, quod erat separatum ad dorsum: ethecas ex utraque parte centum cubitorum: et templum interius, et vestibula atrii.
   - `VulgConte (2009)`: Et mensus est longitudinem ædificii contra faciem eius, quod erat separatum ad dorsum: ethecas ex utraque parte centum cubitorum: et templum interius, et vestibula atrii.
   - `VulgSistina (1590)`: Et mensus est longitudinem aedificii contra faciem eius, quod erat separatum ad dorsum: ethecas ex utraque parte centum cubitorum: et templum interius, et vestibula atrii.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et mensus est longitudinem aedificii contra faciem eius quod erat separatum ad dorsum ekthetas ex utraque parte centum cubitorum et templum interius et vestibula atrii
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Limina, et fenestras obliquas, et ethecas in circuitu per tres partes, contra uniuscujusque limen, stratumque ligno per gyrum in circuitu: terra autem usque ad fenestras, et fenestræ clausæ super ostia.
@@ -218,7 +266,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Limina, et fenestras obliquas, et ethecas in circuitu per tres partes, contra uniuscuiusque limen, stratumque ligno per gyrum in circuitu: terra autem usque ad fenestras, et fenestræ clausæ super ostia.
   - `VulgConte (2009)`: Limina, et fenestras obliquas, et ethecas in circuitu per tres partes, contra uniuscuiusque limen, stratumque ligno per gyrum in circuitu: terra autem usque ad fenestras, et fenestræ clausæ super ostia,
   - `VulgSistina (1590)`: Limina, et fenestras obliquas, et ethecas in circuitu per tres partes, contra uniuscuiusque limen, stratumque ligno per gyrum in circuitu: terra autem usque ad fenestras, et fenestrae clausae super ostia.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: limina et fenestras obliquas et ekthetas in circuitu per tres partes contra uniuscuiusque limen stratumque ligno per gyrum in circuitu terra autem usque ad fenestras et fenestrae clausae super ostia
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et usque ad domum interiorem, et forinsecus per omnem parietem in circuitu, intrinsecus et forinsecus, ad mensuram.
@@ -227,7 +276,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et usque ad domum interiorem, et forinsecus per omnem parietem in circuitu intrinsecus, et forinsecus, ad mensuram.
   - `VulgConte (2009)`: et usque ad domum interiorem, et forinsecus per omnem parietem in circuitu intrinsecus, et forinsecus, ad mensuram.
   - `VulgSistina (1590)`: Et usque ad domum interiorem, et forinsecus per omnem parietem in circuitu intrinsecus, et forinsecus, ad mensuram.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et usque ad domum interiorem et forinsecus per omnem parietem in circuitu intrinsecus et forinsecus ad mensuram
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et fabrefacta cherubim et palmæ: et palma inter cherub et cherub, duasque facies habebat cherub.
@@ -236,7 +286,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et fabrefacta cherubim et palmæ: et palma inter cherub et cherub, duasque facies habebat cherub.
   - `VulgConte (2009)`: Et fabrefacta cherubim et palmæ: et palma inter cherub et cherub, duasque facies habebat cherub.
   - `VulgSistina (1590)`: Et fabrefacta cherubim et palmae: et palma inter cherub et cherub, duasque facies habebat cherub.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et fabrefacta cherubin et palmae et palma inter cherub et cherub duasque facies habebat cherub
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Faciem hominis juxta palmam ex hac parte, et faciem leonis juxta palmam ex alia parte: expressam per omnem domum in circuitu.
@@ -245,7 +296,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Faciem hominis iuxta palmam ex hac parte, et faciem leonis iuxta palmam ex alia parte: expressam per omnem domum in circuitu.
   - `VulgConte (2009)`: Faciem hominis iuxta palmam ex hac parte, et faciem leonis iuxta palmam ex alia parte: expressam per omnem domum in circuitu.
   - `VulgSistina (1590)`: Faciem hominis iuxta palmam ex hac parte, et faciem leonis iuxta palmam ex alia parte: expressam per omnem domum in circuitu.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: faciem hominis iuxta palmam ex hac parte et faciem leonis iuxta palmam ex alia parte expressam per omnem domum in circuitu
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** De terra usque ad superiora portæ, cherubim et palmæ cælatæ erant in pariete templi.
@@ -254,7 +306,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: De terra usque ad superiora portæ, cherubim, et palmæ cælatæ erant in pariete templi.
   - `VulgConte (2009)`: De terra usque ad superiora portæ, cherubim, et palmæ cælatæ erant in pariete templi.
   - `VulgSistina (1590)`: De terra usque ad superiora portae, cherubim, et palmae caelatae erant in pariete templi.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: de terra usque ad superiora portae cherubin et palmae celatae erant in pariete templi
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Limen quadrangulum, et facies sanctuarii, aspectus contra aspectum.
@@ -263,7 +316,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Limen quadrangulum, et facies sanctuarii, aspectus contra aspectum.
   - `VulgConte (2009)`: Limen quadrangulum, et facies sanctuarii, aspectus contra aspectum.
   - `VulgSistina (1590)`: Limen quadrangulum, et facies sanctuarii, aspectus contra aspectum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: limen quadrangulum et facies sanctuarii aspectus contra aspectum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Altaris lignei trium cubitorum altitudo, et longitudo ejus duorum cubitorum: et anguli ejus, et longitudo ejus, et parietes ejus lignei. Et locutus est ad me: Hæc est mensa coram Domino.
@@ -272,7 +326,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Altaris lignei trium cubitorum altitudo: et longitudo eius duorum cubitorum: et anguli eius, et longitudo eius, et parietes eius lignei. Et locutus est ad me: Hæc est mensa coram Domino.
   - `VulgConte (2009)`: Altaris lignei trium cubitorum altitudo: et longitudo eius duorum cubitorum: et anguli eius, et longitudo eius, et parietes eius lignei. Et locutus est ad me: Hæc est mensa coram Domino.
   - `VulgSistina (1590)`: Altaris lignei trium cubitorum altitudo: et longitudo eius duorum cubitorum: et anguli eius, et longitudo eius, et parietes eius lignei. Et locutus est ad me: Haec est mensa coram Domino.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: altaris lignei trium cubitorum altitudo et longitudo eius duo cubitorum et anguli eius et longitudo eius et parietes eius lignei et locutus est ad me haec est mensa coram Domino
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et duo ostia erant in templo et in sanctuario.
@@ -281,7 +336,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et duo ostia erant in templo, et in sanctuario.
   - `VulgConte (2009)`: Et duo ostia erant in templo, et in sanctuario.
   - `VulgSistina (1590)`: Et duo ostia erant in templo, et in sanctuario.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et duo ostia erant in templo et in sanctuario
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 24 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et in duobus ostiis ex utraque parte bina erant ostiola quæ in se invicem plicabantur: bina enim ostia erant ex utraque parte ostiorum.
@@ -290,7 +346,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et in duobus ostiis ex utraque parte bina erant ostiola, quæ in se invicem plicabantur: bina enim ostia erant ex utraque parte ostiorum.
   - `VulgConte (2009)`: Et in duobus ostiis ex utraque parte bina erant ostiola, quæ in se invicem plicabantur: bina enim ostia erant ex utraque parte ostiorum.
   - `VulgSistina (1590)`: Et in duobus ostiis ex utraque parte bina erant ostiola, quae in se invicem plicabantur: bina enim ostia erant ex utraque parte ostiorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et in duobus ostiis ex utraque parte bina erant ostiola quae in se invicem plicabantur bina enim ostia erant ex utraque parte ostiorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 25 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et cælata erant in ipsis ostiis templi cherubim, et sculpturæ palmarum, sicut in parietibus quoque expressæ erant: quam ob rem et grossiora erant ligna in vestibuli fronte forinsecus.
@@ -299,7 +356,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et cælata erant in ipsis ostiis templi cherubim, et sculpturæ palmarum, sicut in parietibus quoque expressæ erant: quam ob rem et grossiora erant ligna in vestibuli fronte forinsecus.
   - `VulgConte (2009)`: Et cælata erant in ipsis ostiis templi cherubim, et sculpturæ palmarum, sicut in parietibus quoque expressæ erant: quam ob rem et grossiora erant ligna in vestibuli fronte forinsecus.
   - `VulgSistina (1590)`: Et caelata erant in ipsis ostiis templi cherubim, et sculptura palmarum, sicut in parietibus quoque expressa erant: quam ob rem et grossiora erant ligna in vestibuli fronte forinsecus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et celata erant in ipsis ostiis templi cherubin et scalptura palmarum sicut in parietibus quoque expressa erat quam ob rem erant et grossiora ligna in vestibuli fronte forinsecus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 26 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Super quæ fenestræ obliquæ, et similitudo palmarum hinc atque inde in humerulis vestibuli, secundum latera domus, latitudinemque parietum.
@@ -308,4 +366,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Super quæ fenestræ obliquæ, et similitudo palmarum hinc atque inde in humerulis vestibuli: secundum latera domus, latitudinemque parietum.
   - `VulgConte (2009)`: Super quæ fenestræ obliquæ, et similitudo palmarum hinc atque inde in humerulis vestibuli: secundum latera domus, latitudinemque parietum.
   - `VulgSistina (1590)`: Super quae fenestrae obliquae, et similitudo palmarum hinc atque inde in humerulis vestibuli: secundum latera domus, latitudinemque parietum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: super quae fenestrae obliquae et similitudo palmarum hinc atque inde in umerulis vestibuli secundum latera domus latitudinemque parietum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

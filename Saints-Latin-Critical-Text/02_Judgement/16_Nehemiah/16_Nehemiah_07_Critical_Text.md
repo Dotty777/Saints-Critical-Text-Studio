@@ -1,8 +1,8 @@
 # Nehemiah 07 — Saints Latin Critical Text
 
-**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:17:03Z`
+**Division:** `02_Judgement` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:24:46Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,20 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+### Versification & Alignment Notes
+- Stuttgart-BSV: 7:68 not collated (wording does not match the reference verse)
 
 ---
 
@@ -112,56 +111,111 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
+### Nehemiah 7:2
+- **Apparatus:** `Hanani` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Aneni** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hananiæ / Ananiae`, `Jerusalem / Hierusalem` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:3
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jerusalem / Hierusalem`, `assisterent, / adsisterent`, `Jerusalem, / Hierusalem` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:5
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **dedit autem** Stuttgart-BSV
+- **Apparatus:** `autem dedit` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `vulgus,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **vulgum** Stuttgart-BSV
+
+### Nehemiah 7:6
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jerusalem / Hierusalem` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:7
+- **Apparatus:** `Josue, Nehemias,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Hiesuae Neemias** Stuttgart-BSV
+- **Apparatus:** `Nahamani, Mardochæus, Belsam,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Naamni Mardocheus Belsar** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Begoai, Nahum, / Beggoai Naum`, `Israël: / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:8
+- *Disregarded Surface Variant:* kept `(adopted text)` over `millia / milia` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:9
+- **Apparatus:** `Saphatia,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Saphatiae** Stuttgart-BSV
+
+### Nehemiah 7:10
+- *Disregarded Surface Variant:* kept `(adopted text)` over `sexcenti / sescenti` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:11
+- **Apparatus:** `Phahathmoab` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Phaethmoab** Stuttgart-BSV
+- **Apparatus:** `Josue` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Hiesuae** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `millia / milia` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### Nehemiah 7:12
-- **Apparatus:** `ducenti quinquaginta quatuor:` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **octigenti quinquagintaquattuor:** VulgSistina (1590)
+- **Apparatus:** `ducenti` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **octingenti** Stuttgart-BSV ; **octigenti** VulgSistina (1590)
+- **Apparatus:** `ducenti quinquaginta quatuor:` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **octigenti quinquagintaquattuor:** VulgSistina (1590) ; **octingenti quinquaginta quattuor** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Ælam, / Helam`, `quatuor: / quattuor` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quinquaginta quatuor: / quinquagintaquattuor:`, `quinquaginta quatuor: / quinquagintaquattuor:` (VulgConte (2009), VulgHetzenauer (1906)) — *Apparatus witness, not a variant: Word division differs, with a spelling difference*
 
 ### Nehemiah 7:13
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quadraginta quinque: / quadragintaquinque:`, `quadraginta quinque: / quadragintaquinque:`, `quadraginta quinque: / quadragintaquinque:` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
+### Nehemiah 7:14
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Zachai, / Zacchai` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### Nehemiah 7:15
+- **Apparatus:** `Bannui, sexcenti` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Bennui sescenti** Stuttgart-BSV
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quadraginta octo: / quadragintaocto:`, `quadraginta octo: / quadragintaocto:`, `quadraginta octo: / quadragintaocto:` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:16
+- *Disregarded Surface Variant:* kept `(adopted text)` over `sexcenti / sescenti` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `viginti octo: / vigintiocto:`, `viginti octo: / vigintiocto:`, `viginti octo: / vigintiocto:` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:17
+- *Disregarded Surface Variant:* kept `(adopted text)` over `millia / milia` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `viginti duo: / vigintiduo:`, `viginti duo: / vigintiduo:`, `viginti duo: / vigintiduo:` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:18
+- *Disregarded Surface Variant:* kept `(adopted text)` over `sexcenti / sescenti` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `sexaginta septem: / sexagintaseptem:`, `sexaginta septem: / sexagintaseptem:`, `sexaginta septem: / sexagintaseptem:` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:19
+- **Apparatus:** `Beguai,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Baggoaim** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `millia / milia` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `sexaginta septem: / sexagintaseptem:`, `sexaginta septem: / sexagintaseptem:`, `sexaginta septem: / sexagintaseptem:` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:20
+- *Disregarded Surface Variant:* kept `(adopted text)` over `sexcenti / sescenti` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quinquaginta quinque: / quinquagintaquinque:`, `quinquaginta quinque: / quinquagintaquinque:`, `quinquaginta quinque: / quinquagintaquinque:` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:21
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hezeciæ, / Ezechiae` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `nonaginta octo: / nonagintaocto:`, `nonaginta octo: / nonagintaocto:`, `nonaginta octo: / nonagintaocto:` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:22
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hasem, / Asem` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `viginti octo: / vigintiocto:`, `viginti octo: / vigintiocto:`, `viginti octo: / vigintiocto:` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:23
+- *Disregarded Surface Variant:* kept `(adopted text)` over `quatuor: / quattuor` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `viginti quatuor: / vigintiquattuor:`, `viginti quatuor: / vigintiquattuor:`, `viginti quatuor: / vigintiquattuor:` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs, with a spelling difference*
+
+### Nehemiah 7:24
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hareph, / Areph` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Nehemiah 7:25
 - *Disregarded Surface Variant:* kept `(adopted text)` over `nonaginta quinque: / nonagintaquinque:`, `nonaginta quinque: / nonagintaquinque:`, `nonaginta quinque: / nonagintaquinque:` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:26
+- **Apparatus:** `filii Bethlehem` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **viri Bethleem** Stuttgart-BSV
 - *Disregarded Surface Variant:* kept `(adopted text)` over `octoginta octo. / octogintaocto.`, `octoginta octo. / octogintaocto.`, `octoginta octo. / octogintaocto.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:27
 - *Disregarded Surface Variant:* kept `(adopted text)` over `viginti octo. / vigintiocto.`, `viginti octo. / vigintiocto.`, `viginti octo. / vigintiocto.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:28
+- **Apparatus:** `Bethazmoth,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Bethamoth** Stuttgart-BSV
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quadraginta duo. / quadragintaduo.`, `quadraginta duo. / quadragintaduo.`, `quadraginta duo. / quadragintaduo.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:29
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quadraginta tres. / quadragintatres.`, `quadraginta tres. / quadragintatres.`, `quadraginta tres. / quadragintatres.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:30
+- *Disregarded Surface Variant:* kept `(adopted text)` over `sexcenti / sescenti` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `viginti unus. / vigintiunus.`, `viginti unus. / vigintiunus.`, `viginti unus. / vigintiunus.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:31
@@ -174,53 +228,148 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quinquaginta duo. / quinquagintaduo.`, `quinquaginta duo. / quinquagintaduo.`, `quinquaginta duo. / quinquagintaduo.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:34
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Ælam / Helam`, `quatuor. / quattuor` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quinquaginta quatuor. / quinquagintaquattuor.`, `quinquaginta quatuor. / quinquagintaquattuor.`, `quinquaginta quatuor. / quinquagintaquattuor.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs, with a spelling difference*
 
+### Nehemiah 7:35
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Harem, / Arem` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### Nehemiah 7:36
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Jericho, / Hiericho` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quadraginta quinque. / quadragintaquinque.`, `quadraginta quinque. / quadragintaquinque.`, `quadraginta quinque. / quadragintaquinque.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:37
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hadid / Adid` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `viginti unus. / vigintiunus.`, `viginti unus. / vigintiunus.`, `viginti unus. / vigintiunus.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
+### Nehemiah 7:38
+- *Disregarded Surface Variant:* kept `(adopted text)` over `millia / milia` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### Nehemiah 7:39
+- **Apparatus:** `Josue,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Iosua** Stuttgart-BSV
 - *Disregarded Surface Variant:* kept `(adopted text)` over `septuaginta tres. / septuagintatres.`, `septuaginta tres. / septuagintatres.`, `septuaginta tres. / septuagintatres.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:40
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quinquaginta duo. / quinquagintaduo.`, `quinquaginta duo. / quinquagintaduo.`, `quinquaginta duo. / quinquagintaduo.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:41
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Phashur, / Phassur` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quadraginta septem. / quadragintaseptem.`, `quadraginta septem. / quadragintaseptem.`, `quadraginta septem. / quadragintaseptem.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
+### Nehemiah 7:43
+- **Apparatus:** `Cedmihel` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Cadmihel** Stuttgart-BSV
+
 ### Nehemiah 7:44
+- **Apparatus:** `Oduiæ,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Oduia** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `quatuor. / quattuor` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `septuaginta quatuor. / septuagintaquattuor.`, `septuaginta quatuor. / septuagintaquattuor.`, `septuaginta quatuor. / septuagintaquattuor.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs, with a spelling difference*
 
 ### Nehemiah 7:45
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quadraginta octo. / quadragintaocto.`, `quadraginta octo. / quadragintaocto.`, `quadraginta octo. / quadragintaocto.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:46
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hatita, / Atita` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `triginta octo. / trigintaocto.`, `triginta octo. / trigintaocto.`, `triginta octo. / trigintaocto.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
+### Nehemiah 7:47
+- **Apparatus:** `Hasupha,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Asfa** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Nathinæi: / Nathinnei`, `Soha, / Soa`, `Tebbaoth, / Tebaoth` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:48
+- **Apparatus:** `Phadon,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Fado** Stuttgart-BSV
+- **Apparatus:** `Selmai,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Selmon** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hagaba, / Agaba` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:49
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hanan, / Anan`, `Gaher, / Gaer` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:50
+- **Apparatus:** `Rasin,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Rasim** Stuttgart-BSV
+
+### Nehemiah 7:51
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Phasea, / Fasea` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:52
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Nephussim, / Nephusim` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:53
+- **Apparatus:** `Bacbuc,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Becbuc** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hacupha, / Acupha`, `Harhur, / Arur` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:54
+- **Apparatus:** `Mahida,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Meida** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Harsa, / Arsa` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:56
+- **Apparatus:** `Nasia,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Nesia** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hatipha, / Atipha` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:57
+- **Apparatus:** `Pharida,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Pherida** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Sothai, / Sotai` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:58
+- **Apparatus:** `Darcon,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Dercon** Stuttgart-BSV
+- **Apparatus:** `Jeddel,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Geddel** Stuttgart-BSV
+
+### Nehemiah 7:59
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hatil, / Athil`, `Phochereth, / Phocereth` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### Nehemiah 7:60
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Nathinæi, / Nathinnei` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `nonaginta duo. / nonagintaduo.`, `nonaginta duo. / nonagintaduo.`, `nonaginta duo. / nonagintaduo.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
+### Nehemiah 7:61
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hi / hii`, `Thelmela, Thelharsa, / Thelmella Thelarsa`, `Israël / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### Nehemiah 7:62
+- *Disregarded Surface Variant:* kept `(adopted text)` over `sexcenti / sescenti` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quadraginta duo. / quadragintaduo.`, `quadraginta duo. / quadragintaduo.`, `quadraginta duo. / quadragintaduo.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
+### Nehemiah 7:63
+- **Apparatus:** `Galaaditis` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Galaditis** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Habia, / Abia` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:64
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Hi / hii` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### Nehemiah 7:66
-- **Apparatus:** `trecenti` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **sexcenti** VulgSistina (1590)
+- **Apparatus:** `vir` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `millia trecenti` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **milia sescenti** Stuttgart-BSV VulgSistina (1590)
+- **Apparatus:** `trecenti` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **sexcenti** VulgSistina (1590) Stuttgart-BSV
 - *Disregarded Surface Variant:* kept `(adopted text)` over `quadraginta duo / quadragintaduo`, `quadraginta duo / quadragintaduo`, `quadraginta duo / quadragintaduo` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:67
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **et** Stuttgart-BSV
+- **Apparatus:** `cantatrices, ducenti` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **cantrices ducentae** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `millia / milia` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `triginta septem, / trigintaseptem,`, `quadraginta quinque. / quadragintaquinque.`, `triginta septem, / trigintaseptem,`, `quadraginta quinque. / quadragintaquinque.`, `triginta septem, / trigintaseptem,`, `quadraginta quinque. / quadragintaquinque.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:68
 - *Disregarded Surface Variant:* kept `(adopted text)` over `triginta sex: / trigintasex:`, `quadraginta quinque: / quadragintaquinque:`, `triginta sex: / trigintasex:`, `quadraginta quinque: / quadragintaquinque:`, `triginta sex: / trigintasex:`, `quadraginta quinque: / quadragintaquinque:` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
 ### Nehemiah 7:69
+- **Apparatus:** `eorum,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `millia / milia` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `triginta quinque: / trigintaquinque:`, `triginta quinque: / trigintaquinque:`, `triginta quinque: / trigintaquinque:` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
 
+### Nehemiah 7:70
+- **Apparatus:** `drachmas` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **dragmas** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `phialas / fialas` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Nehemiah 7:71
+- **Apparatus:** `drachmas` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **dragmas** Stuttgart-BSV
+- **Apparatus:** `mnas` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **minas** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `millia, / milia`, `millia / milia` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
 ### Nehemiah 7:72
+- **Apparatus:** `drachmas` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **dragmas** Stuttgart-BSV
+- **Apparatus:** `mnas` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **minas** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `millia, / milia`, `millia, / milia` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 - *Disregarded Surface Variant:* kept `(adopted text)` over `sexaginta septem. / sexagintaseptem.`, `sexaginta septem. / sexagintaseptem.`, `sexaginta septem. / sexagintaseptem.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Word division differs (same letters written as one word or two)*
+
+### Nehemiah 7:73
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Nathinæi, / Nathinnei`, `Israël, / Israhel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -233,7 +382,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Postquam autem ædificatus est murus, et posui valvas, et recensui ianitores, et cantores, et Levitas:
   - `VulgConte (2009)`: Postquam autem ædificatus est murus, et posui valvas, et recensui ianitores, et cantores, et Levitas:
   - `VulgSistina (1590)`: Postquam autem aedificatus est murus, et posui valvas, et recensui ianitores, et cantores, et Levitas:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: postquam autem aedificatus est murus et posui valvas et recensui ianitores et cantores et Levitas
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** præcepi Hanani fratri meo, et Hananiæ principi domus de Jerusalem (ipse enim quasi vir verax et timens Deum plus ceteris videbatur),
@@ -242,7 +392,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: præcepi Hanani fratri meo, et Hananiæ principi domus de Ierusalem (ipse enim quasi vir verax et timens Deum plus ceteris videbatur)
   - `VulgConte (2009)`: præcepi Hanani fratri meo, et Hananiæ principi domus de Ierusalem (ipse enim quasi vir verax et timens Deum plus ceteris videbatur)
   - `VulgSistina (1590)`: praecepi Hanani fratri meo, et Hananiae principi domus de Ierusalem (ipse enim quasi vir verax et timens Deum plus ceteris videbatur)
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: praecepi Aneni fratri meo et Ananiae principi domus de Hierusalem ipse enim quasi vir verax et timens Deum plus ceteris videbatur
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et dixi eis: Non aperiantur portæ Jerusalem usque ad calorem solis. Cumque adhuc assisterent, clausæ portæ sunt, et oppilatæ: et posui custodes de habitatoribus Jerusalem, singulos per vices suas, et unumquemque contra domum suam.
@@ -251,7 +402,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et dixi eis: Non aperiantur portæ Ierusalem usque ad calorem solis. Cumque adhuc assisterent, clausæ portæ sunt, et oppilatæ: et posui custodes de habitatoribus Ierusalem, singulos per vices suas, et unumquemque contra domum suam.
   - `VulgConte (2009)`: et dixi eis: Non aperiantur portæ Ierusalem usque ad calorem solis. Cumque adhuc assisterent, clausæ portæ sunt, et oppilatæ: et posui custodes de habitatoribus Ierusalem, singulos per vices suas, et unumquemque contra domum suam.
   - `VulgSistina (1590)`: et dixi eis: Non aperiantur portae Ierusalem usque ad calorem solis. Cumque adhuc assisterent, clausae portae sunt, et oppilatae: et posui custodes de habitatoribus Ierusalem, singulos per vices suas, et unumquemque contra domum suam.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et dixi eis non aperiantur portae Hierusalem usque ad calorem solis cumque adhuc adsisterent clausae portae sunt et oppilatae et posui custodes de habitatoribus Hierusalem singulos per vices suas et unumquemque contra domum suam
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Civitas autem erat lata nimis et grandis, et populus parvus in medio ejus, et non erant domus ædificatæ.
@@ -260,7 +412,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Civitas autem erat lata nimis et grandis, et populus parvus in medio eius, et non erant domus ædificatæ.
   - `VulgConte (2009)`: Civitas autem erat lata nimis et grandis, et populus parvus in medio eius, et non erant domus ædificatæ.
   - `VulgSistina (1590)`: Civitas autem erat lata nimis et grandis, et populus parvus in medio eius, et non erant domus aedificatae.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: civitas autem erat lata nimis et grandis et populus parvus in medio eius et non erant domus aedificatae
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Deus autem dedit in corde meo, et congregavi optimates, et magistratus, et vulgus, ut recenserem eos: et inveni librum census eorum qui ascenderant primum, et inventum est scriptum in eo.
@@ -269,7 +422,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Deus autem dedit in corde meo, et congregavi optimates, et magistratus, et vulgus, ut recenserem eos: et inveni librum census eorum, qui ascenderant primum, et inventum est scriptum in eo.
   - `VulgConte (2009)`: Deus autem dedit in corde meo, et congregavi optimates, et magistratus, et vulgus, ut recenserem eos: et inveni librum census eorum, qui ascenderant primum, et inventum est scriptum in eo.
   - `VulgSistina (1590)`: Deus autem dedit in corde meo, et congregavi optimates, et magistratus, et vulgus, ut recenserem eos: et inveni librum census eorum, qui ascenderant primum, et inventum est scriptum in eo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dedit autem Deus in corde meo et congregavi optimates et magistratus et vulgum ut recenserem eos et inveni librum census eorum qui ascenderant primum et inventum est scriptum in eo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Isti filii provinciæ, qui ascenderunt de captivitate migrantium, quos transtulerat Nabuchodonosor rex Babylonis, et reversi sunt in Jerusalem et in Judæam, unusquisque in civitatem suam.
@@ -278,7 +432,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Isti filii provinciæ, qui ascenderunt de captivitate migrantium, quos transtulerat Nabuchodonosor rex Babylonis, et reversi sunt in Ierusalem, et in Iudæam, unusquisque in civitatem suam.
   - `VulgConte (2009)`: Isti filii provinciæ, qui ascenderunt de captivitate migrantium, quos transtulerat Nabuchodonosor rex Babylonis, et reversi sunt in Ierusalem, et in Iudæam, unusquisque in civitatem suam.
   - `VulgSistina (1590)`: Isti filii provinciae, qui ascenderunt de captivitate migrantium, quos transtulerat Nabuchodonosor rex Babylonis, et reversi sunt in Ierusalem, et in Iudaeam, unusquisque in civitatem suam.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: isti filii provinciae qui ascenderunt de captivitate migrantium quos transtulerat Nabuchodonosor rex Babylonis et reversi sunt in Hierusalem et in Iudaeam unusquisque in civitatem suam
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Qui venerunt cum Zorobabel, Josue, Nehemias, Azarias, Raamias, Nahamani, Mardochæus, Belsam, Mespharath, Begoai, Nahum, Baana. Numerus virorum populi Israël:
@@ -287,7 +442,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Qui venerunt cum Zorobabel, Iosue, Nehemias, Azarias, Raamias, Nahamani, Mardochæus, Belsam, Mespharath, Begoai, Nahum, Baana. Numerus virorum populi Israel:
   - `VulgConte (2009)`: Qui venerunt cum Zorobabel, Iosue, Nehemias, Azarias, Raamias, Nahamani, Mardochæus, Belsam, Mespharath, Begoai, Nahum, Baana. Numerus virorum populi Israel:
   - `VulgSistina (1590)`: Qui venerunt cum Zorobabel, Iosue, Nehemias, Azarias, Raamias, Nahamani, Mardochaeus, Belsam, Mespharath, Begoai, Nahum, Baana. Numerus virorum populi Israel:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: qui venerunt cum Zorobabel Hiesuae Neemias Azarias Raamias Naamni Mardocheus Belsar Mespharath Beggoai Naum Baana numerus virorum populi Israhel
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Pharos, duo millia centum septuaginta duo:
@@ -296,7 +452,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Pharos, duo millia centum septuaginta duo:
   - `VulgConte (2009)`: Filii Pharos, duo millia centum septuaginta duo:
   - `VulgSistina (1590)`: Filii Pharos, duo millia centum septuaginta duo:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Pharos duo milia centum septuaginta duo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Saphatia, trecenti septuaginta duo:
@@ -305,7 +462,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Saphatia, trecenti septuaginta duo:
   - `VulgConte (2009)`: Filii Saphatia, trecenti septuaginta duo:
   - `VulgSistina (1590)`: Filii Saphatia, trecenti septuaginta duo:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Saphatiae trecenti septuaginta duo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Area, sexcenti quinquaginta duo:
@@ -314,7 +472,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Area, sexcenti quinquaginta duo:
   - `VulgConte (2009)`: Filii Area, sexcenti quinquaginta duo:
   - `VulgSistina (1590)`: Filii Area, sexcenti quinquaginta duo:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Area sescenti quinquaginta duo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Phahathmoab filiorum Josue et Joab, duo millia octingenti decem et octo:
@@ -323,7 +482,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Phahathmoab filiorum Iosue et Ioab, duo millia octingenti decem et octo:
   - `VulgConte (2009)`: Filii Phahathmoab filiorum Iosue et Ioab, duo millia octingenti decem et octo:
   - `VulgSistina (1590)`: Filii Phahathmoab filiorum Iosue et Ioab, duo millia octingenti decem et octo:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Phaethmoab filiorum Hiesuae et Ioab duo milia octingenti decem et octo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Ælam, mille ducenti quinquaginta quatuor:
@@ -332,7 +492,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Ælam, mille ducenti quinquagintaquattuor:
   - `VulgConte (2009)`: Filii Ælam, mille ducenti quinquagintaquattuor:
   - `VulgSistina (1590)`: Filii Aelam, mille octigenti quinquagintaquattuor:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Helam mille octingenti quinquaginta quattuor
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Zethua, octingenti quadraginta quinque:
@@ -341,7 +502,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Zethua, octingenti quadragintaquinque:
   - `VulgConte (2009)`: Filii Zethua, octingenti quadragintaquinque:
   - `VulgSistina (1590)`: Filii Zethua, octingenti quadragintaquinque:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Zethua octingenti quadraginta quinque
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Zachai, septingenti sexaginta:
@@ -350,7 +512,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Zachai, septingenti sexaginta:
   - `VulgConte (2009)`: Filii Zachai, septingenti sexaginta:
   - `VulgSistina (1590)`: Filii Zachai, septingenti sexaginta:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Zacchai septingenti sexaginta
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Bannui, sexcenti quadraginta octo:
@@ -359,7 +522,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Bannui, sexcenti quadragintaocto:
   - `VulgConte (2009)`: Filii Bannui, sexcenti quadragintaocto:
   - `VulgSistina (1590)`: Filii Bannui, sexcenti quadragintaocto:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Bennui sescenti quadraginta octo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Bebai, sexcenti viginti octo:
@@ -368,7 +532,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Bebai, sexcenti vigintiocto:
   - `VulgConte (2009)`: Filii Bebai, sexcenti vigintiocto:
   - `VulgSistina (1590)`: Filii Bebai, sexcenti vigintiocto:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Bebai sescenti viginti octo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Azgad, duo millia trecenti viginti duo:
@@ -377,7 +542,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Azgad, duo millia trecenti vigintiduo:
   - `VulgConte (2009)`: Filii Azgad, duo millia trecenti vigintiduo:
   - `VulgSistina (1590)`: Filii Azgad, duo millia trecenti vigintiduo:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Azgad duo milia trecenti viginti duo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Adonicam, sexcenti sexaginta septem:
@@ -386,7 +552,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Adonicam, sexcenti sexagintaseptem:
   - `VulgConte (2009)`: Filii Adonicam, sexcenti sexagintaseptem:
   - `VulgSistina (1590)`: Filii Adonicam, sexcenti sexagintaseptem:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Adonicam sescenti sexaginta septem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Beguai, duo millia sexaginta septem:
@@ -395,7 +562,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Beguai, duo millia sexagintaseptem:
   - `VulgConte (2009)`: Filii Beguai, duo millia sexagintaseptem:
   - `VulgSistina (1590)`: Filii Beguai, duo millia sexagintaseptem:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Baggoaim duo milia sexaginta septem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Adin, sexcenti quinquaginta quinque:
@@ -404,7 +572,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Adin, sexcenti quinquagintaquinque:
   - `VulgConte (2009)`: Filii Adin, sexcenti quinquagintaquinque:
   - `VulgSistina (1590)`: Filii Adin, sexcenti quinquagintaquinque:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Adin sescenti quinquaginta quinque
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Ater, filii Hezeciæ, nonaginta octo:
@@ -413,7 +582,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Ater, filii Hezeciæ, nonagintaocto:
   - `VulgConte (2009)`: Filii Ater, filii Hezeciæ, nonagintaocto:
   - `VulgSistina (1590)`: Filii Ater, filii Hezeciae, nonagintaocto:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Ater filii Ezechiae nonaginta octo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Hasem, trecenti viginti octo:
@@ -422,7 +592,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Hasem, trecenti vigintiocto:
   - `VulgConte (2009)`: Filii Hasem, trecenti vigintiocto:
   - `VulgSistina (1590)`: Filii Hasem, trecenti vigintiocto:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Asem trecenti viginti octo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Besai, trecenti viginti quatuor:
@@ -431,7 +602,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Besai, trecenti vigintiquattuor:
   - `VulgConte (2009)`: Filii Besai, trecenti vigintiquattuor:
   - `VulgSistina (1590)`: Filii Besai, trecenti vigintiquattuor:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Besai trecenti viginti quattuor
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 24 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Hareph, centum duodecim:
@@ -440,7 +612,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Hareph, centum duodecim:
   - `VulgConte (2009)`: Filii Hareph, centum duodecim:
   - `VulgSistina (1590)`: Filii Hareph, centum duodecim:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Areph centum duodecim
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 25 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Gabaon, nonaginta quinque:
@@ -449,7 +622,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Gabaon, nonagintaquinque:
   - `VulgConte (2009)`: Filii Gabaon, nonagintaquinque:
   - `VulgSistina (1590)`: Filii Gabaon, nonagintaquinque:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Gabaon nonaginta quinque
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 26 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Bethlehem et Netupha, centum octoginta octo.
@@ -458,7 +632,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Bethlehem, et Netupha, centum octogintaocto.
   - `VulgConte (2009)`: Filii Bethlehem, et Netupha, centum octogintaocto.
   - `VulgSistina (1590)`: Filii Bethlehem, et Netupha, centum octogintaocto.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: viri Bethleem et Netupha centum octoginta octo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 27 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Viri Anathoth, centum viginti octo.
@@ -467,7 +642,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Viri Anathoth, centum vigintiocto.
   - `VulgConte (2009)`: Viri Anathoth, centum vigintiocto.
   - `VulgSistina (1590)`: Viri Anathoth, centum vigintiocto.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: viri Anathoth centum viginti octo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 28 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Viri Bethazmoth, quadraginta duo.
@@ -476,7 +652,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Viri Bethazmoth, quadragintaduo.
   - `VulgConte (2009)`: Viri Bethazmoth, quadragintaduo.
   - `VulgSistina (1590)`: Viri Bethazmoth, quadragintaduo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: viri Bethamoth quadraginta duo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 29 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Viri Cariathiarim, Cephira, et Beroth, septingenti quadraginta tres.
@@ -485,7 +662,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Viri Cariathiarim, Cephira, et Beroth, septingenti quadragintatres.
   - `VulgConte (2009)`: Viri Cariathiarim, Cephira, et Beroth, septingenti quadragintatres.
   - `VulgSistina (1590)`: Viri Cariathiarim, Cephira, et Beroth, septingenti quadragintatres.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: viri Cariathiarim Cephira et Beroth septingenti quadraginta tres
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 30 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Viri Rama et Geba, sexcenti viginti unus.
@@ -494,7 +672,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Viri Rama et Geba, sexcenti vigintiunus.
   - `VulgConte (2009)`: Viri Rama et Geba, sexcenti vigintiunus.
   - `VulgSistina (1590)`: Viri Rama et Geba, sexcenti vigintiunus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: viri Rama et Geba sescenti viginti unus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 31 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Viri Machmas, centum viginti duo.
@@ -503,7 +682,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Viri Machmas, centum vigintiduo.
   - `VulgConte (2009)`: Viri Machmas, centum vigintiduo.
   - `VulgSistina (1590)`: Viri Machmas, centum vigintiduo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: viri Machmas centum viginti duo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 32 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Viri Bethel et Hai, centum viginti tres.
@@ -512,7 +692,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Viri Bethel et Hai, centum vigintitres.
   - `VulgConte (2009)`: Viri Bethel et Hai, centum vigintitres.
   - `VulgSistina (1590)`: Viri Bethel et Hai, centum vigintitres.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: viri Bethel et Hai centum viginti tres
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 33 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Viri Nebo alterius, quinquaginta duo.
@@ -521,7 +702,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Viri Nebo alterius, quinquagintaduo.
   - `VulgConte (2009)`: Viri Nebo alterius, quinquagintaduo.
   - `VulgSistina (1590)`: Viri Nebo alterius, quinquagintaduo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: viri Nebo alterius quinquaginta duo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 34 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Viri Ælam alterius, mille ducenti quinquaginta quatuor.
@@ -530,7 +712,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Viri Ælam alterius, mille ducenti quinquagintaquattuor.
   - `VulgConte (2009)`: Viri Ælam alterius, mille ducenti quinquagintaquattuor.
   - `VulgSistina (1590)`: Viri Aelam alterius, mille ducenti quinquagintaquattuor.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: viri Helam alterius mille ducenti quinquaginta quattuor
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 35 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Filii Harem, trecenti viginti.
@@ -539,7 +722,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Harem, trecenti viginti.
   - `VulgConte (2009)`: Filii Harem, trecenti viginti.
   - `VulgSistina (1590)`: Filii Harem, trecenti viginti.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Arem trecenti viginti
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 36 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Filii Jericho, trecenti quadraginta quinque.
@@ -548,7 +732,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Iericho, trecenti quadragintaquinque.
   - `VulgConte (2009)`: Filii Iericho, trecenti quadragintaquinque.
   - `VulgSistina (1590)`: Filii Iericho, trecenti quadragintaquinque.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Hiericho trecenti quadraginta quinque
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 37 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Filii Lod Hadid et Ono, septingenti viginti unus.
@@ -557,7 +742,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Lod Hadid et Ono, septingenti vigintiunus.
   - `VulgConte (2009)`: Filii Lod, Hadid et Ono, septingenti vigintiunus.
   - `VulgSistina (1590)`: Filii Lod Hadid et Ono, septingenti vigintiunus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Lod Adid et Ono septingenti viginti unus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 38 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Filii Senaa, tria millia nongenti triginta.
@@ -566,7 +752,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Senaa, tria millia nongenti triginta.
   - `VulgConte (2009)`: Filii Senaa, tria millia nongenti triginta.
   - `VulgSistina (1590)`: Filii Senaa, tria millia nongenti triginta.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Senaa tria milia nongenti triginta
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 39 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Sacerdotes: filii Idaia in domo Josue, nongenti septuaginta tres.
@@ -575,7 +762,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Sacerdotes: Filii Idaia in domo Iosue, nongenti septuagintatres.
   - `VulgConte (2009)`: Sacerdotes: Filii Idaia in domo Iosue, nongenti septuagintatres.
   - `VulgSistina (1590)`: Sacerdotes: Filii Idaia in domo Iosue, nongenti septuagintatres.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: sacerdotes filii Idaia in domo Iosua nongenti septuaginta tres
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 40 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Filii Emmer, mille quinquaginta duo.
@@ -584,7 +772,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Emmer, mille quinquagintaduo.
   - `VulgConte (2009)`: Filii Emmer, mille quinquagintaduo.
   - `VulgSistina (1590)`: Filii Emmer, mille quinquagintaduo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Emmer mille quinquaginta duo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 41 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Filii Phashur, mille ducenti quadraginta septem.
@@ -593,7 +782,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Phashur, mille ducenti quadragintaseptem.
   - `VulgConte (2009)`: Filii Phashur, mille ducenti quadragintaseptem.
   - `VulgSistina (1590)`: Filii Phashur, mille ducenti quadragintaseptem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Phassur mille ducenti quadraginta septem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 42 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Filii Arem, mille decem et septem. Levitæ:
@@ -602,7 +792,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Arem, mille decem et septem. Levitæ:
   - `VulgConte (2009)`: Filii Arem, mille decem et septem. Levitæ:
   - `VulgSistina (1590)`: Filii Arem, mille decem et septem. Levitae:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Arem mille decem et septem Levitae
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 43 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Josue et Cedmihel filiorum
@@ -611,7 +802,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Iosue et Cedmihel filiorum
   - `VulgConte (2009)`: Filii Iosue et Cedmihel filiorum
   - `VulgSistina (1590)`: Filii Iosue et Cedmihel filiorum
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Iosue et Cadmihel filiorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 44 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Oduiæ, septuaginta quatuor. Cantores:
@@ -620,7 +812,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Oduiæ, septuagintaquattuor. Cantores:
   - `VulgConte (2009)`: Oduiæ, septuagintaquattuor. Cantores:
   - `VulgSistina (1590)`: Oduiae, septuagintaquattuor. Cantores:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Oduia septuaginta quattuor cantores
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 45 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Asaph, centum quadraginta octo.
@@ -629,7 +822,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Asaph, centum quadragintaocto.
   - `VulgConte (2009)`: Filii Asaph, centum quadragintaocto.
   - `VulgSistina (1590)`: Filii Asaph, centum quadragintaocto.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Asaph centum quadraginta octo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 46 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Janitores: filii Sellum, filii Ater, filii Telmon, filii Accub, filii Hatita, filii Sobai: centum triginta octo.
@@ -638,7 +832,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ianitores: filii Sellum, filii Ater, filii Telmon, filii Accub, filii Hatita, filii Sobai: centum trigintaocto.
   - `VulgConte (2009)`: Ianitores: filii Sellum, filii Ater, filii Telmon, filii Accub, filii Hatita, filii Sobai: centum trigintaocto.
   - `VulgSistina (1590)`: Ianitores: filii Sellum, filii Ater, filii Telmon, filii Accub, filii Hatita, filii Sobai: centum trigintaocto.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ianitores filii Sellum filii Ater filii Telmon filii Accub filii Atita filii Sobai centum triginta octo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 47 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Nathinæi: filii Soha, filii Hasupha, filii Tebbaoth,
@@ -647,7 +842,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Nathinæi: filii Soha, filii Hasupha, filii Tebbaoth,
   - `VulgConte (2009)`: Nathinæi: filii Soha, filii Hasupha, filii Tebbaoth,
   - `VulgSistina (1590)`: Nathinaei: filii Soha, filii Hasupha, filii Tebbaoth,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Nathinnei filii Soa filii Asfa filii Tebaoth
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 48 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Ceros, filii Siaa, filii Phadon, filii Lebana, filii Hagaba, filii Selmai,
@@ -656,7 +852,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: filii Ceros, filii Siaa, filii Phadon, filii Lebana, filii Hagaba, filii Selmai,
   - `VulgConte (2009)`: filii Ceros, filii Siaa, filii Phadon, filii Lebana, filii Hagaba, filii Selmai,
   - `VulgSistina (1590)`: filii Ceros, filii Siaa, filii Phadon, filii Lebana, filii Hagaba, filii Selmai,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Ceros filii Siaa filii Fado filii Lebana filii Agaba filii Selmon
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 49 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Hanan, filii Geddel, filii Gaher,
@@ -665,7 +862,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: filii Hanan, filii Geddel, filii Gaher,
   - `VulgConte (2009)`: filii Hanan, filii Geddel, filii Gaher,
   - `VulgSistina (1590)`: filii Hanan, filii Geddel, filii Gaher,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Anan filii Geddel filii Gaer
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 50 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Raaia, filii Rasin, filii Necoda,
@@ -674,7 +872,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: filii Raaia, filii Rasin, filii Necoda,
   - `VulgConte (2009)`: filii Raaia, filii Rasin, filii Necoda,
   - `VulgSistina (1590)`: filii Raaia, filii Rasin, filii Necoda,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Raaia filii Rasim filii Necoda
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 51 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Gezem, filii Aza, filii Phasea,
@@ -683,7 +882,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: filii Gezem, filii Aza, filii Phasea,
   - `VulgConte (2009)`: filii Gezem, filii Aza, filii Phasea,
   - `VulgSistina (1590)`: filii Gezem, filii Aza, filii Phasea,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Gezem filii Aza filii Fasea
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 52 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Besai, filii Munim, filii Nephussim,
@@ -692,7 +892,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: filii Besai, filii Munim, filii Nephussim,
   - `VulgConte (2009)`: filii Besai, filii Munim, filii Nephussim,
   - `VulgSistina (1590)`: filii Besai, filii Munim, filii Nephussim,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Besai filii Munim filii Nephusim
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 53 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Bacbuc, filii Hacupha, filii Harhur,
@@ -701,7 +902,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: filii Bacbuc, filii Hacupha, filii Harhur,
   - `VulgConte (2009)`: filii Bacbuc, filii Hacupha, filii Harhur,
   - `VulgSistina (1590)`: filii Bacbuc, filii Hacupha, filii Harhur,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Becbuc filii Acupha filii Arur
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 54 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Besloth, filii Mahida, filii Harsa,
@@ -710,7 +912,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: filii Besloth, filii Mahida, filii Harsa,
   - `VulgConte (2009)`: filii Besloth, filii Mahida, filii Harsa,
   - `VulgSistina (1590)`: filii Besloth, filii Mahida, filii Harsa,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Besloth filii Meida filii Arsa
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 55 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Bercos, filii Sisara, filii Thema,
@@ -719,7 +922,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: filii Bercos, filii Sisara, filii Thema,
   - `VulgConte (2009)`: filii Bercos, filii Sisara, filii Thema,
   - `VulgSistina (1590)`: filii Bercos, filii Sisara, filii Thema,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Bercos filii Sisara filii Thema
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 56 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Nasia, filii Hatipha,
@@ -728,7 +932,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: filii Nasia, filii Hatipha,
   - `VulgConte (2009)`: filii Nasia, filii Hatipha,
   - `VulgSistina (1590)`: filii Nasia, filii Hatipha,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Nesia filii Atipha
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 57 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii servorum Salomonis, filii Sothai, filii Sophereth, filii Pharida,
@@ -737,7 +942,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: filii servorum Salomonis, filii Sothai, filii Sophereth, filii Pharida,
   - `VulgConte (2009)`: filii servorum Salomonis, filii Sothai, filii Sophereth, filii Pharida,
   - `VulgSistina (1590)`: filii servorum Salomonis, filii Sothai, filii Sophereth, filii Pharida,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii servorum Salomonis filii Sotai filii Sophereth filii Pherida
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 58 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Jahala, filii Darcon, filii Jeddel,
@@ -746,7 +952,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: filii Iahala, filii Darcon, filii Ieddel,
   - `VulgConte (2009)`: filii Iahala, filii Darcon, filii Ieddel,
   - `VulgSistina (1590)`: filii Iahala, filii Darcon, filii Ieddel,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Iahala filii Dercon filii Geddel
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 59 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Saphatia, filii Hatil, filii Phochereth, qui erat ortus ex Sabaim filio Amon.
@@ -755,7 +962,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: filii Saphatia, filii Hatil, filii Phochereth, qui erat ortus ex Sabaim, filio Amon.
   - `VulgConte (2009)`: filii Saphatia, filii Hatil, filii Phochereth, qui erat ortus ex Sabaim, filio Amon.
   - `VulgSistina (1590)`: filii Saphatia, filii Hatil, filii Phochereth, qui erat ortus ex Sabaim, filio Amon.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Saphatia filii Athil filii Phocereth qui erat ortus ex Sabaim filio Amon
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 60 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Omnes Nathinæi, et filii servorum Salomonis, trecenti nonaginta duo.
@@ -764,7 +972,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Omnes Nathinæi, et filii servorum Salomonis, trecenti nonagintaduo.
   - `VulgConte (2009)`: Omnes Nathinæi, et filii servorum Salomonis, trecenti nonagintaduo.
   - `VulgSistina (1590)`: Omnes Nathinaei, et filii servorum Salomonis, trecenti nonagintaduo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: omnes Nathinnei et filii servorum Salomonis trecenti nonaginta duo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 61 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Hi sunt autem qui ascenderunt de Thelmela, Thelharsa, Cherub, Addon, et Emmer: et non potuerunt indicare domum patrum suorum, et semen suum, utrum ex Israël essent,
@@ -773,7 +982,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Hi sunt autem, qui ascenderunt de Thelmela, Thelharsa, Cherub, Addon, et Emmer: et non potuerunt indicare domum patrum suorum, et semen suum, utrum ex Israel essent.
   - `VulgConte (2009)`: Hi sunt autem, qui ascenderunt de Thelmela, Thelharsa, Cherub, Addon, et Emmer: et non potuerunt indicare domum patrum suorum, et semen suum, utrum ex Israel essent.
   - `VulgSistina (1590)`: Hi sunt autem, qui ascenderunt de Thelmela, Thelharsa, Cherub, Addon, et Emmer: et non potuerunt indicare domum patrum suorum, et semen suum, utrum ex Israel essent.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: hii sunt autem qui ascenderunt de Thelmella Thelarsa Cherub Addon et Emmer et non potuerunt indicare domum patrum suorum et semen suum utrum ex Israhel essent
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 62 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** filii Dalaia, filii Tobia, filii Necoda, sexcenti quadraginta duo.
@@ -782,7 +992,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Filii Dalaia, filii Tobia, filii Necoda, sexcenti quadragintaduo.
   - `VulgConte (2009)`: Filii Dalaia, filii Tobia, filii Necoda, sexcenti quadragintaduo.
   - `VulgSistina (1590)`: Filii Dalaia, filii Tobia, filii Necoda, sexcenti quadragintaduo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: filii Dalaia filii Tobia filii Necoda sescenti quadraginta duo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 63 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et de sacerdotibus, filii Habia, filii Accos, filii Berzellai, qui accepit de filiabus Berzellai Galaaditis uxorem, et vocatus est nomine eorum.
@@ -791,7 +1002,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et de Sacerdotibus, filii Habia, filii Accos, filii Berzellai, qui accepit de filiabus Berzellai Galaaditis uxorem: et vocatus est nomine eorum.
   - `VulgConte (2009)`: Et de Sacerdotibus, filii Habia, filii Accos, filii Berzellai, qui accepit de filiabus Berzellai Galaaditis uxorem: et vocatus est nomine eorum.
   - `VulgSistina (1590)`: Et de Sacerdotibus, filii Habia, filii Accos, filii Berzellai, qui accepit de filiabus Berzellai Galaaditis uxorem: et vocatus est nomine eorum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et de sacerdotibus filii Abia filii Accos filii Berzellai qui accepit de filiabus Berzellai Galaditis uxorem et vocatus est nomine eorum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 64 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Hi quæsierunt scripturam suam in censu, et non invenerunt: et ejecti sunt de sacerdotio.
@@ -800,7 +1012,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Hi quæsierunt scripturam suam in censu, et non invenerunt: et eiecti sunt de sacerdotio.
   - `VulgConte (2009)`: Hi quæsierunt scripturam suam in censu, et non invenerunt: et eiecti sunt de sacerdotio.
   - `VulgSistina (1590)`: Hi quaesierunt scripturam suam in censu, et non invenerunt: et eiecti sunt de sacerdotio.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: hii quaesierunt scripturam suam in censu et non invenerunt et eiecti sunt de sacerdotio
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 65 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Dixitque Athersatha eis ut non manducarent de Sanctis sanctorum, donec staret sacerdos doctus et eruditus.
@@ -809,7 +1022,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Dixitque Athersatha eis ut non manducarent de Sanctis sanctorum, donec staret Sacerdos doctus et eruditus.
   - `VulgConte (2009)`: Dixitque Athersatha eis ut non manducarent de Sanctis sanctorum, donec staret Sacerdos doctus et eruditus.
   - `VulgSistina (1590)`: Dixitque Athersatha eis ut non manducarent de Sanctis sanctorum, donec staret Sacerdos doctus et eruditus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: dixitque Athersatha eis ut non manducarent de sanctis sanctorum donec staret sacerdos doctus et eruditus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 66 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Omnis multitudo quasi vir unus quadraginta duo millia trecenti sexaginta,
@@ -818,7 +1032,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Omnis multitudo quasi vir unus quadragintaduo millia trecenti sexaginta,
   - `VulgConte (2009)`: Omnis multitudo quasi vir unus quadragintaduo millia trecenti sexaginta,
   - `VulgSistina (1590)`: Omnis multitudo quasi vir unus quadragintaduo millia sexcenti sexaginta,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: omnis multitudo quasi unus quadraginta duo milia sescenti sexaginta
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 67 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** absque servis et ancillis eorum, qui erant septem millia trecenti triginta septem, et inter eos cantores et cantatrices, ducenti quadraginta quinque.
@@ -827,7 +1042,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: absque servis et ancillis eorum, qui erant septem millia trecenti trigintaseptem, et inter eos cantores, et cantatrices, ducenti quadragintaquinque.
   - `VulgConte (2009)`: absque servis et ancillis eorum, qui erant septem millia trecenti trigintaseptem, et inter eos cantores, et cantatrices, ducenti quadragintaquinque.
   - `VulgSistina (1590)`: absque servis et ancillis eorum, qui erant septem millia trecenti trigintaseptem, et inter eos cantores, et cantatrices, ducenti quadragintaquinque.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: absque servis et ancillis eorum qui erant septem milia trecenti triginta et septem et inter eos cantores et cantrices ducentae quadraginta quinque
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 68 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Equi eorum, septingenti triginta sex: muli eorum, ducenti quadraginta quinque:
@@ -836,7 +1052,7 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Equi eorum, septingenti trigintasex: muli eorum, ducenti quadragintaquinque:
   - `VulgConte (2009)`: Equi eorum, septingenti trigintasex: muli eorum, ducenti quadragintaquinque:
   - `VulgSistina (1590)`: Equi eorum, septingenti trigintasex: muli eorum, ducenti quadragintaquinque:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 69 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** cameli eorum, quadringenti triginta quinque: asini, sex millia septingenti viginti.
@@ -845,7 +1061,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: cameli eorum, quadringenti trigintaquinque: asini, sex millia septingenti viginti.
   - `VulgConte (2009)`: cameli eorum, quadringenti trigintaquinque: asini, sex millia septingenti viginti.
   - `VulgSistina (1590)`: cameli eorum, quadringenti trigintaquinque: asini, sex millia septingenti viginti.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: cameli quadringenti triginta quinque asini sex milia septingenti viginti
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 70 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Nonnulli autem de principibus familiarum dederunt in opus. Athersatha dedit in thesaurum auri drachmas mille, phialas quinquaginta, tunicas sacerdotales quingentas triginta.
@@ -854,7 +1071,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Nonnulli autem de principibus familiarum dederunt in opus. Athersatha dedit in thesaurum auri drachmas mille, phialas quinquaginta, tunicas sacerdotales quingentas triginta.
   - `VulgConte (2009)`: Nonnulli autem de principibus familiarum dederunt in opus. Athersatha dedit in thesaurum auri drachmas mille, phialas quinquaginta, tunicas sacerdotales quingentas triginta.
   - `VulgSistina (1590)`: Nonnulli autem de principibus familiarum dederunt in opus. Athersatha dedit in thesaurum auri drachmas mille, phialas quinquaginta, tunicas sacerdotales quingentas triginta.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: nonnulli autem de principibus familiarum dederunt in opus Athersatha dedit in thesaurum auri dragmas mille fialas quinquaginta tunicas sacerdotales quingentas triginta
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 71 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et de principibus familiarum dederunt in thesaurum operis, auri drachmas viginti millia, et argenti mnas duo millia ducentas.
@@ -863,7 +1081,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et de principibus familiarum dederunt in thesaurum operis auri drachmas viginti millia, et argenti mnas duo millia ducentas.
   - `VulgConte (2009)`: Et de principibus familiarum dederunt in thesaurum operis auri drachmas viginti millia, et argenti mnas duo millia ducentas.
   - `VulgSistina (1590)`: Et de principibus familiarum dederunt in thesaurum operis auri drachmas viginti millia, et argenti mnas duo millia ducentas.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et de principibus familiarum dederunt in thesaurum operis auri dragmas viginti milia et argenti minas duo milia ducentas
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 72 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et quod dedit reliquus populus, auri drachmas viginti millia, et argenti mnas duo millia, et tunicas sacerdotales sexaginta septem.
@@ -872,7 +1091,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et quod dedit reliquus populus, auri drachmas viginti millia, et argenti mnas duo millia, et tunicas sacerdotales sexagintaseptem.
   - `VulgConte (2009)`: Et quod dedit reliquus populus, auri drachmas viginti millia, et argenti mnas duo millia, et tunicas sacerdotales sexagintaseptem.
   - `VulgSistina (1590)`: Et quod dedit reliquus populus, auri drachmas viginti millia, et argenti mnas duo millia, et tunicas sacerdotales sexagintaseptem.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et quod dedit reliquus populus auri dragmas viginti milia et argenti minas duo milia et tunicas sacerdotales sexaginta septem
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 73 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Habitaverunt autem sacerdotes, et Levitæ, et janitores, et cantores, et reliquum vulgus, et Nathinæi, et omnis Israël, in civitatibus suis.
@@ -881,4 +1101,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Habitaverunt autem Sacerdotes, et Levitæ, et ianitores, et cantores, et reliquum vulgus, et Nathinæi, et omnis Israel in civitatibus suis.
   - `VulgConte (2009)`: Habitaverunt autem Sacerdotes, et Levitæ, et ianitores, et cantores, et reliquum vulgus, et Nathinæi, et omnis Israel in civitatibus suis.
   - `VulgSistina (1590)`: Habitaverunt autem Sacerdotes, et Levitae, et ianitores, et cantores, et reliquum vulgus, et Nathinaei, et omnis Israel in civitatibus suis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: habitaverunt autem sacerdotes et Levitae et ianitores et cantores et reliquum vulgus et Nathinnei et omnis Israhel in civitatibus suis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).

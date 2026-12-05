@@ -1,8 +1,8 @@
 # Daniel 02 — Saints Latin Critical Text
 
-**Division:** `04_Providence` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-18T03:18:12Z`
+**Division:** `04_Providence` · **Language:** `Latin` · **Engine:** `Textual Analysis Brain (Claude-designed · internal evidence · offline)` · **Updated:** `2026-11-24T23:26:27Z`
 
-**Versification:** Saints.Bible numbering (the Latin column's Greek/Hebrew numbering). Where the Clementine Vulgate numbers a verse differently it is re-aligned by content. Numbering anchor for this chapter: `Clem-Saints`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
+**Versification:** Native Sixto-Clementine Vulgate numbering (Esther 1–16, Daniel 1–14, Joel 1–3, Malachi 1–4, Psalms 1–150). Parallel alignment to Saints.Bible numbering is handled in studio/lexica/versification.py. Numbering anchor for this chapter: `Clem1598-USFX`. Spelling and punctuation follow `Clem1598-USFX` where it attests the adopted reading.
 
 **Sigla in the text:** `⟦ ⟧` = verse absent from (or bracketed by) witnesses that outweigh those containing it — printed for reference, probably not original. `(…)` before a Hebrew word = ketiv, followed by the qere.
 
@@ -14,21 +14,17 @@
 | Siglum | Witness Title | Tier | Weight | License | Text-Type |
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Clem1598-USFX** | Sixto-Clementine Vulgate (1598 Official Edition, USFX) | Tier 1 | `0.88` | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
-| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | `0.86` | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 
-### Apparatus Witnesses (Majority / Ecclesiastical Editions — recorded, not voting)
+### Apparatus Witnesses (Additional Editions & Direct Manuscripts — recorded, not voting)
 Collated against the adopted text and listed in the apparatus wherever they differ in substance; they do not vote on the text.
 
 | Siglum | Witness Title | Tier | License | Text-Type |
 | :--- | :--- | :---: | :--- | :--- |
+| **Clem-Saints** | Saints.Bible Latin column (Clementine Vulgate, Saints.Bible numbering) | Tier 1 | Public Domain | Sixto-Clementine (VulSearch Normalized) |
 | **VulgHetzenauer (1906)** | Vulgata Clementina — Michael Hetzenauer Critical Edition (Innsbruck 1906) | Tier 1 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgConte (2009)** | Vulgata Clementina — Conte SacredBible Edition (2009) | Tier 3 | Public Domain | Sixto-Clementine Ecclesiastical Majority Vulgate |
 | **VulgSistina (1590)** | Vulgata Sistina (Pope Sixtus V Official Edition, Rome 1590) | Tier 3 | Public Domain | Sixtine / Louvain-Tridentine Latin Vulgate Tradition |
-
-### Disregarded / Quarantined Sources (Excluded by AI Gatekeeper)
-| Source | Status | Reason Excluded from Open Critical Text |
-| :--- | :---: | :--- |
-| Stuttgart-BSV [QUARANTINED] | `QUARANTINED_NC` | AI GATEKEEPER CATCH — QUARANTINED BY DEFAULT: Although upstream database metadata labelled Vulgate.csv Public Domain, test loci (Gen 1:2, Gen 3:15, Matt 6:13, 1 John 5:7–8) match the copyrighted Deutsche Bibelgesellschaft Stuttgart Vulgate. Blocked from open collation. |
+| **Stuttgart-BSV** | Biblia Sacra Vulgata — Weber–Gryson Stuttgart Critical Edition (Owner-Authorized) | Tier 5 | Copyrighted Edition (Tier 5 — Owner-Authorized Apparatus Witness) | Weber–Gryson Stuttgart Critical Vulgate (All 70 Books, Apparatus Witness) |
 
 ---
 
@@ -89,19 +85,146 @@ Collated against the adopted text and listed in the apparatus wherever they diff
 ## Section III — Critical Apparatus & Disregarded Surface Noise
 
 ### Daniel 2:2
-- **Apparatus:** `autem` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **ergo** VulgSistina (1590)
+- **Apparatus:** `autem` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **ergo** Stuttgart-BSV VulgSistina (1590)
+- **Apparatus:** `Chaldæi, ut` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Chaldei et** Stuttgart-BSV
+
+### Daniel 2:4
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Chaldæi / Chaldei` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:5
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Chaldæis: / Chaldeis` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:8
+- **Apparatus:** `Certe` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **certo** Stuttgart-BSV
+- **Apparatus:** `quod` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **quia** Stuttgart-BSV
+
+### Daniel 2:9
+- *Disregarded Surface Variant:* kept `(adopted text)` over `composueritis, / conposueritis` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:10
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Chaldæi / Chaldei`, `Chaldæo. / Chaldeo` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:11
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **rex** Stuttgart-BSV
+- **Apparatus:** `rex,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `reperietur / repperietur` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:13
+- **Apparatus:** `quærebanturque Daniel` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **quaerebaturque Danihel** Stuttgart-BSV
+
+### Daniel 2:14
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Daniel / Danihel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:15
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **acceperat** Stuttgart-BSV
+- **Apparatus:** `acceperat,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **esset** Stuttgart-BSV
+- **Apparatus:** `esset` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Danieli, / Daniheli` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:16
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Daniel / Danihel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:17
+- **Apparatus:** `et Misaëli` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Misaheli** Stuttgart-BSV
+
+### Daniel 2:18
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Daniel / Danihel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:19
+- **Apparatus:** `Danieli mysterium` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Daniheli** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **mysterium** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Danihel** Stuttgart-BSV
+- **Apparatus:** `Daniel Deum` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Deo** Stuttgart-BSV
+
+### Daniel 2:21
+- *Disregarded Surface Variant:* kept `(adopted text)` over `intelligentibus / intellegentibus` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Daniel 2:23
-- **Apparatus:** `nostrorum,` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **meorum** VulgSistina (1590)
+- **Apparatus:** `nostrorum,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **meorum** Stuttgart-BSV VulgSistina (1590)
+
+### Daniel 2:24
+- **Apparatus:** `narrabo.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **enarrabo** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Daniel / Danihel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ### Daniel 2:25
-- *Disregarded Surface Variant:* kept `(adopted text)` over `annuntiet. / annunciet.`, `annuntiet. / annunciet.`, `annuntiet. / annunciet.` (VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+- **Apparatus:** `Juda,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Iudae** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Danielem / Danihelem`, `annuntiet. / adnuntiet`, `annuntiet. / annunciet.`, `annuntiet. / annunciet.`, `annuntiet. / annunciet.` (Stuttgart-BSV, VulgConte (2009), VulgHetzenauer (1906), VulgSistina (1590)) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:26
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **indicare** Stuttgart-BSV
+- **Apparatus:** `indicare` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Danieli, / Daniheli`, `Baltassar: / Balthasar` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:27
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **et** Stuttgart-BSV
+- **Apparatus:** `nequeunt` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **non queunt** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Daniel / Danihel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:28
+- **Apparatus:** `in` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
 
 ### Daniel 2:29
-- **Apparatus:** `strato` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **stratu** VulgSistina (1590)
+- **Apparatus:** `strato` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) **]** **stratu** Stuttgart-BSV VulgSistina (1590)
+
+### Daniel 2:33
+- **Apparatus:** `autem` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Daniel 2:34
+- **Apparatus:** `de monte` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `abscissus / abscisus` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:35
+- **Apparatus:** `quæ` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Daniel 2:37
+- **Apparatus:** `et` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Daniel 2:38
+- **Apparatus:** `volucres quoque` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **volucresque** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `ditione / dicione` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:39
+- **Apparatus:** `argenteum:` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Daniel 2:40
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **omnia haec** Stuttgart-BSV
+- **Apparatus:** `omnia hæc.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
 
 ### Daniel 2:41
-- **Apparatus:** `testæ` Clem-Saints Clem1598-USFX VulgConte (2009) VulgHetzenauer (1906) **]** **testeam** VulgSistina (1590)
+- **Apparatus:** `testæ` Clem1598-USFX Clem-Saints Stuttgart-BSV VulgConte (2009) VulgHetzenauer (1906) **]** **testeam** VulgSistina (1590)
+- **Apparatus:** `mistum` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **mixtum** Stuttgart-BSV
+
+### Daniel 2:43
+- **Apparatus:** `Quod` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **quia** Stuttgart-BSV
+- **Apparatus:** `mistum` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **mixtum** Stuttgart-BSV
+- **Apparatus:** `sicut` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **sicuti** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `adhærebunt / adherebunt` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:44
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **populo** Stuttgart-BSV
+- **Apparatus:** `populo` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `autem,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+
+### Daniel 2:45
+- **Apparatus:** `ventura` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **futura** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `abscissus / abscisus` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:46
+- **Apparatus:** `Danielem` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Danihelum** Stuttgart-BSV
+
+### Daniel 2:47
+- **Apparatus:** `tu` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- **Apparatus:** `om.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **sacramentum** Stuttgart-BSV
+- **Apparatus:** `sacramentum.` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **om.** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Danieli: / Daniheli` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
+
+### Daniel 2:48
+- **Apparatus:** `Danielem` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Danihelum** Stuttgart-BSV
+
+### Daniel 2:49
+- **Apparatus:** `Sidrach, Misach,` Clem1598-USFX Clem-Saints VulgConte (2009) VulgHetzenauer (1906) VulgSistina (1590) **]** **Sedrac Misac** Stuttgart-BSV
+- *Disregarded Surface Variant:* kept `(adopted text)` over `Daniel / Danihel`, `Daniel / Danihel` (Stuttgart-BSV) — *Apparatus witness, not a variant: Latin spelling variation (assimilation, aspiration, ae/e, -ci-/-ti- type)*
 
 ---
 
@@ -114,7 +237,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: In anno secundo regni Nabuchodonosor vidit Nabuchodonosor somnium, et conterritus est spiritus eius, et somnium eius fugit ab eo.
   - `VulgConte (2009)`: In anno secundo regni Nabuchodonosor vidit Nabuchodonosor somnium, et conterritus est spiritus eius, et somnium eius fugit ab eo.
   - `VulgSistina (1590)`: In anno secundo regni Nabuchodonosor vidit Nabuchodonosor somnium, et conterritus est spiritus eius, et somnium eius fugit ab eo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: in anno secundo regni Nabuchodonosor vidit Nabuchodonosor somnium et conterritus est spiritus eius et somnium eius fugit ab eo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 2 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Præcepit autem rex ut convocarentur arioli, et magi, et malefici, et Chaldæi, ut indicarent regi somnia sua. Qui cum venissent, steterunt coram rege.
@@ -123,7 +247,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Præcepit autem rex, ut convocarentur arioli, et magi, et malefici, et Chaldæi: ut indicarent regi somnia sua: qui cum venissent, steterunt coram rege.
   - `VulgConte (2009)`: Præcepit autem rex, ut convocarentur arioli, et magi, et malefici, et Chaldæi: ut indicarent regi somnia sua: qui cum venissent, steterunt coram rege.
   - `VulgSistina (1590)`: Praecepit ergo rex, ut convocarentur arioli, et magi, et malefici, et Chaldaei: ut indicarent regi somnia sua: qui cum venissent, steterunt coram rege.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: praecepit ergo rex ut convocarentur arioli et magi et malefici et Chaldei et indicarent regi somnia sua qui cum venissent steterunt coram rege
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 3 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et dixit ad eos rex: Vidi somnium, et mente confusus ignoro quid viderim.
@@ -132,7 +257,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et dixit ad eos rex: Vidi somnium: et mente confusus ignoro quid viderim.
   - `VulgConte (2009)`: Et dixit ad eos rex: Vidi somnium: et mente confusus ignoro quid viderim.
   - `VulgSistina (1590)`: Et dixit ad eos rex: Vidi somnium: et mente confusus ignoro quid viderim.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et dixit ad eos rex vidi somnium et mente confusus ignoro quid viderim
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 4 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Responderuntque Chaldæi regi syriace: Rex, in sempiternum vive! dic somnium servis tuis, et interpretationem ejus indicabimus.
@@ -141,7 +267,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Responderuntque Chaldæi regi Syriace: Rex in sempiternum vive: dic somnium servis tuis, et interpretationem eius indicabimus.
   - `VulgConte (2009)`: Responderuntque Chaldæi regi Syriace: Rex in sempiternum vive: dic somnium servis tuis, et interpretationem eius indicabimus.
   - `VulgSistina (1590)`: Responderuntque Chaldaei regi Syriace: Rex in sempiternum vive: dic somnium servis tuis, et interpretationem eius indicabimus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: responderuntque Chaldei regi syriace rex in sempiternum vive dic somnium servis tuis et interpretationem eius indicabimus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 5 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et respondens rex ait Chaldæis: Sermo recessit a me: nisi indicaveritis mihi somnium, et conjecturam ejus, peribitis vos, et domus vestræ publicabuntur.
@@ -150,7 +277,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et respondens rex ait Chaldæis: Sermo recessit a me: nisi indicaveritis mihi somnium, et coniecturam eius, peribitis vos, et domus vestræ publicabuntur.
   - `VulgConte (2009)`: Et respondens rex ait Chaldæis: Sermo recessit a me: nisi indicaveritis mihi somnium, et coniecturam eius, peribitis vos, et domus vestræ publicabuntur.
   - `VulgSistina (1590)`: Et respondens rex ait Chaldaeis: Sermo recessit a me: nisi indicaveritis mihi somnium, et coniecturam eius, peribitis vos, et domus vestrae publicabuntur.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et respondens rex ait Chaldeis sermo recessit a me nisi indicaveritis mihi somnium et coniecturam eius peribitis vos et domus vestrae publicabuntur
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 6 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Si autem somnium, et conjecturam ejus narraveritis, præmia, et dona, et honorem multum accipietis a me. Somnium igitur, et interpretationem ejus indicate mihi.
@@ -159,7 +287,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Si autem somnium, et coniecturam eius narraveritis, præmia, et dona, et honorem multum accipietis a me: somnium igitur, et interpretationem eius indicate mihi.
   - `VulgConte (2009)`: Si autem somnium, et coniecturam eius narraveritis, præmia, et dona, et honorem multum accipietis a me: somnium igitur, et interpretationem eius indicate mihi.
   - `VulgSistina (1590)`: Si autem somnium, et coniecturam eius narraveritis, praemia, et dona, et honorem multum accipietis a me: somnium igitur, et interpretationem eius indicate mihi.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: si autem somnium et coniecturam eius narraveritis praemia et dona et honorem multum accipietis a me somnium igitur et interpretationem eius indicate mihi
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 7 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Responderunt secundo, atque dixerunt: Rex somnium dicat servis suis, et interpretationem illius indicabimus.
@@ -168,7 +297,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Responderunt secundo, atque dixerunt: Rex somnium dicat servis suis, et interpretationem illius indicabimus.
   - `VulgConte (2009)`: Responderunt secundo, atque dixerunt: Rex somnium dicat servis suis, et interpretationem illius indicabimus.
   - `VulgSistina (1590)`: Responderunt secundo, atque dixerunt: Rex somnium dicat servis suis, et interpretationem illius indicabimus.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: responderunt secundo atque dixerunt rex somnium dicat servis suis et interpretationem illius indicabimus
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 8 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Respondit rex, et ait: Certe novi quod tempus redimitis, scientes quod recesserit a me sermo.
@@ -177,7 +307,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Respondit rex, et ait: Certe novi quod tempus redimitis, scientes quod recesserit a me sermo.
   - `VulgConte (2009)`: Respondit rex, et ait: Certe novi quod tempus redimitis, scientes quod recesserit a me sermo.
   - `VulgSistina (1590)`: Respondit rex, et ait: Certe novi quod tempus redimitis, scientes quod recesserit a me sermo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: respondit rex et ait certo novi quia tempus redimitis scientes quod recesserit a me sermo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 9 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Si ergo somnium non indicaveritis mihi, una est de vobis sententia, quod interpretationem quoque fallacem, et deceptione plenam composueritis, ut loquamini mihi donec tempus pertranseat. Somnium itaque dicite mihi, ut sciam quod interpretationem quoque ejus veram loquamini.
@@ -186,7 +317,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Si ergo somnium non indicaveritis mihi, una est de vobis sententia, quod interpretationem quoque fallacem, et deceptione plenam composueritis, ut loquamini mihi donec tempus pertranseat. Somnium itaque dicite mihi, ut sciam quod interpretationem quoque eius veram loquamini.
   - `VulgConte (2009)`: Si ergo somnium non indicaveritis mihi, una est de vobis sententia, quod interpretationem quoque fallacem, et deceptione plenam composueritis, ut loquamini mihi donec tempus pertranseat. Somnium itaque dicite mihi, ut sciam quod interpretationem quoque eius veram loquamini.
   - `VulgSistina (1590)`: Si ergo somnium non indicaveritis mihi, una est de vobis sententia, quod interpretationem quoque fallacem, et deceptione plenam composueritis, ut loquamini mihi donec tempus pertranseat. Somnium itaque dicite mihi, ut sciam quod interpretationem quoque eius veram loquamini.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: si ergo somnium non indicaveritis mihi una est de vobis sententia quod interpretationem quoque fallacem et deceptione plenam conposueritis ut loquamini mihi donec tempus pertranseat somnium itaque dicite mihi ut sciam quod interpretationem quoque eius veram loquamini
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 10 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Respondentes ergo Chaldæi coram rege, dixerunt: Non est homo super terram, qui sermonem tuum, rex, possit implere: sed neque regum quisquam magnus et potens verbum hujuscemodi sciscitatur ab omni ariolo, et mago, et Chaldæo.
@@ -195,7 +327,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Respondentes ergo Chaldæi coram rege, dixerunt: Non est homo super terram, qui sermonem tuum, rex, possit implere: sed neque regum quisquam magnus et potens verbum huiuscemodi sciscitatur ab omni ariolo, et mago, et Chaldæo.
   - `VulgConte (2009)`: Respondentes ergo Chaldæi coram rege, dixerunt: Non est homo super terram, qui sermonem tuum, rex, possit implere: sed neque regum quisquam magnus et potens verbum huiuscemodi sciscitatur ab omni ariolo, et mago, et Chaldæo.
   - `VulgSistina (1590)`: Respondentes ergo Chaldaei coram rege, dixerunt: Non est homo super terram, qui sermonem tuum, rex, possit implere: sed neque regum quisquam magnus et potens verbum huiuscemodi sciscitatur ab omni ariolo, et mago, et Chaldaeo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: respondentes ergo Chaldei coram rege dixerunt non est homo super terram qui sermonem tuum rex possit implere sed neque regum quisquam magnus et potens verbum huiuscemodi sciscitatur ab omni ariolo et mago et Chaldeo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 11 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Sermo enim, quem tu quæris, rex, gravis est: nec reperietur quisquam qui indicet illum in conspectu regis, exceptis diis, quorum non est cum hominibus conversatio.
@@ -204,7 +337,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Sermo enim, quem tu quæris, rex, gravis est: nec reperietur quisquam, qui indicet illum in conspectu regis: exceptis diis, quorum non est cum hominibus conversatio.
   - `VulgConte (2009)`: Sermo enim, quem tu quæris, rex, gravis est: nec reperietur quisquam, qui indicet illum in conspectu regis: exceptis diis, quorum non est cum hominibus conversatio.
   - `VulgSistina (1590)`: Sermo enim, quem tu quaeris, rex, gravis est: nec reperietur quisquam, qui indicet illum in conspectu regis: exceptis diis, quorum non est cum hominibus conversatio.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: sermo enim quem tu rex quaeris gravis est nec repperietur quisquam qui indicet illum in conspectu regis exceptis diis quorum non est cum hominibus conversatio
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 12 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quo audito, rex, in furore et in ira magna, præcepit ut perirent omnes sapientes Babylonis.
@@ -213,7 +347,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quo audito, rex in furore, et in ira magna præcepit ut perirent omnes sapientes Babylonis.
   - `VulgConte (2009)`: Quo audito, rex in furore, et in ira magna præcepit ut perirent omnes sapientes Babylonis.
   - `VulgSistina (1590)`: Quo audito, rex in furore, et in ira magna praecepit ut perirent omnes sapientes Babylonis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quo audito rex in furore et in ira magna praecepit ut perirent omnes sapientes Babylonis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 13 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et egressa sententia, sapientes interficiebantur: quærebanturque Daniel et socii ejus, ut perirent.
@@ -222,7 +357,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et egressa sententia, sapientes interficiebantur: quærebanturque Daniel, et socii eius, ut perirent.
   - `VulgConte (2009)`: Et egressa sententia, sapientes interficiebantur: quærebanturque Daniel, et socii eius, ut perirent.
   - `VulgSistina (1590)`: Et egressa sententia, sapientes interficiebantur: quaerebanturque Daniel, et socii eius, ut perirent.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et egressa sententia sapientes interficiebantur quaerebaturque Danihel et socii eius ut perirent
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 14 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tunc Daniel requisivit de lege atque sententia ab Arioch principe militiæ regis, qui egressus fuerat ad interficiendos sapientes Babylonis.
@@ -231,7 +367,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tunc Daniel requisivit de lege, atque sententia ab Arioch principe militiæ regis, qui egressus fuerat ad interficiendos sapientes Babylonis.
   - `VulgConte (2009)`: Tunc Daniel requisivit de lege, atque sententia ab Arioch principe militiæ regis, qui egressus fuerat ad interficiendos sapientes Babylonis.
   - `VulgSistina (1590)`: Tunc Daniel requisivit de lege, atque sententia ab Arioch principe militiae regis, qui egressus fuerat ad interficiendos sapientes Babylonis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tunc Danihel requisivit de lege atque sententia ab Arioch principe militiae regis qui egressus fuerat ad interficiendos sapientes Babylonis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 15 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et interrogavit eum, qui a rege potestatem acceperat, quam ob causam tam crudelis sententia a facie regis esset egressa. Cum ergo rem indicasset Arioch Danieli,
@@ -240,7 +377,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et interrogavit eum, qui a rege potestatem acceperat, quam ob causam tam crudelis sententia a facie regis esset egressa. Cum ergo rem indicasset Arioch Danieli,
   - `VulgConte (2009)`: Et interrogavit eum, qui a rege potestatem acceperat, quam ob causam tam crudelis sententia a facie regis esset egressa. Cum ergo rem indicasset Arioch Danieli,
   - `VulgSistina (1590)`: Et interrogavit eum, qui a rege potestatem acceperat, quam ob causam tam crudelis sententia a facie regis esset egressa. Cum ergo rem indicasset Arioch Danieli,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et interrogavit eum qui a rege acceperat potestatem quam ob causam tam crudelis sententia a facie esset regis egressa cum ergo rem indicasset Arioch Daniheli
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 16 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Daniel ingressus rogavit regem ut tempus daret sibi ad solutionem indicandam regi.
@@ -249,7 +387,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Daniel ingressus rogavit regem ut tempus daret sibi ad solutionem indicandam regi.
   - `VulgConte (2009)`: Daniel ingressus rogavit regem ut tempus daret sibi ad solutionem indicandam regi.
   - `VulgSistina (1590)`: Daniel ingressus rogavit regem ut tempus daret sibi ad solutionem indicandam regi.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Danihel ingressus rogavit regem ut tempus daret sibi ad solutionem indicandam regi
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 17 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et ingressus est domum suam, Ananiæque et Misaëli et Azariæ, sociis suis, indicavit negotium,
@@ -258,7 +397,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et ingressus est domum suam, Ananiæque et Misaeli, et Azariæ sociis suis indicavit negotium:
   - `VulgConte (2009)`: Et ingressus est domum suam, Ananiæque et Misaeli, et Azariæ sociis suis indicavit negotium:
   - `VulgSistina (1590)`: Et ingressus est domum suam, Ananiaeque et Misaeli, et Azariae sociis suis indicavit negotium:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et ingressus est domum suam Ananiaeque Misaheli et Azariae sociis suis indicavit negotium
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 18 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** ut quærerent misericordiam a facie Dei cæli super sacramento isto, et non perirent Daniel et socii ejus cum ceteris sapientibus Babylonis.
@@ -267,7 +407,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: ut quærerent misericordiam a facie Dei cæli super sacramento isto, et non perirent Daniel, et socii eius cum ceteris sapientibus Babylonis.
   - `VulgConte (2009)`: ut quærerent misericordiam a facie Dei cæli super sacramento isto, et non perirent Daniel, et socii eius cum ceteris sapientibus Babylonis.
   - `VulgSistina (1590)`: ut quaererent misericordiam a facie Dei caeli super sacramento isto, et non perirent Daniel, et socii eius cum ceteris sapientibus Babylonis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ut quaererent misericordiam a facie Dei caeli super sacramento isto et non perirent Danihel et socii eius cum ceteris sapientibus Babylonis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 19 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tunc Danieli mysterium per visionem nocte revelatum est: et benedixit Daniel Deum cæli,
@@ -276,7 +417,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tunc Danieli mysterium per visionem nocte revelatum est: et benedixit Daniel Deum cæli,
   - `VulgConte (2009)`: Tunc Danieli mysterium per visionem nocte revelatum est: et benedixit Daniel Deum cæli,
   - `VulgSistina (1590)`: Tunc Danieli mysterium per visionem nocte revelatum est: et benedixit Daniel Deum caeli,
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tunc Daniheli per visionem nocte mysterium revelatum est et Danihel benedixit Deo caeli
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 20 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et locutus ait: Sit nomen Domini benedictum a sæculo et usque in sæculum: quia sapientia et fortitudo ejus sunt.
@@ -285,7 +427,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et locutus ait: Sit nomen Domini benedictum a sæculo et usque in sæculum: quia sapientia et fortitudo eius sunt.
   - `VulgConte (2009)`: et locutus ait: Sit nomen Domini benedictum a sæculo et usque in sæculum: quia sapientia et fortitudo eius sunt.
   - `VulgSistina (1590)`: et locutus ait: Sit nomen Domini benedictum a saeculo et usque in saeculum: quia sapientia et fortitudo eius sunt.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et locutus ait sit nomen Domini benedictum a saeculo et usque in saeculum quia sapientia et fortitudo eius sunt
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 21 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et ipse mutat tempora, et ætates: transfert regna, atque constituit: dat sapientiam sapientibus, et scientiam intelligentibus disciplinam.
@@ -294,7 +437,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et ipse mutat tempora, et ætates: transfert regna, atque constituit: dat sapientiam sapientibus, et scientiam intelligentibus disciplinam:
   - `VulgConte (2009)`: Et ipse mutat tempora, et ætates: transfert regna, atque constituit: dat sapientiam sapientibus, et scientiam intelligentibus disciplinam:
   - `VulgSistina (1590)`: Et ipse mutat tempora, et aetates: transfert regna, atque constituit: dat sapientiam sapientibus, et scientiam intelligentibus disciplinam:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et ipse mutat tempora et aetates transfert regna atque constituit dat sapientiam sapientibus et scientiam intellegentibus disciplinam
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 22 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Ipse revelat profunda et abscondita, et novit in tenebris constituta: et lux cum eo est.
@@ -303,7 +447,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Ipse revelat profunda, et abscondita, et novit in tenebris constituta: et lux cum eo est.
   - `VulgConte (2009)`: Ipse revelat profunda, et abscondita, et novit in tenebris constituta: et lux cum eo est.
   - `VulgSistina (1590)`: Ipse revelat profunda, et abscondita, et novit in tenebris constituta: et lux cum eo est.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: ipse revelat profunda et abscondita et novit in tenebris constituta et lux cum eo est
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 23 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tibi, Deus patrum nostrorum, confiteor, teque laudo, quia sapientiam et fortitudinem dedisti mihi, et nunc ostendisti mihi quæ rogavimus te, quia sermonem regis aperuisti nobis.
@@ -312,7 +457,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tibi Deus patrum nostrorum confiteor, teque laudo: quia sapientiam, et fortitudinem dedisti mihi: et nunc ostendisti mihi quæ rogavimus te, quia sermonem regis aperuisti nobis.
   - `VulgConte (2009)`: Tibi Deus patrum nostrorum confiteor, teque laudo: quia sapientiam, et fortitudinem dedisti mihi: et nunc ostendisti mihi quæ rogavimus te, quia sermonem regis aperuisti nobis.
   - `VulgSistina (1590)`: Tibi Deus patrum meorum confiteor, teque laudo: quia sapientiam, et fortitudinem dedisti mihi: et nunc ostendisti mihi quae rogavimus te, quia sermonem regis aperuisti nobis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tibi Deus patrum meorum confiteor teque laudo quia sapientiam et fortitudinem dedisti mihi et nunc ostendisti mihi quae rogavimus te quia sermonem regis aperuisti nobis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 24 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Post hæc Daniel ingressus ad Arioch, quem constituerat rex ut perderet sapientes Babylonis, sic ei locutus est: Sapientes Babylonis ne perdas: introduc me in conspectu regis, et solutionem regi narrabo.
@@ -321,7 +467,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Post hæc Daniel ingressus ad Arioch, quem constituerat rex ut perderet sapientes Babylonis, sic ei locutus est: Sapientes Babylonis ne perdas: introduc me in conspectu regis, et solutionem regi narrabo.
   - `VulgConte (2009)`: Post hæc Daniel ingressus ad Arioch, quem constituerat rex ut perderet sapientes Babylonis, sic ei locutus est: Sapientes Babylonis ne perdas: introduc me in conspectu regis, et solutionem regi narrabo.
   - `VulgSistina (1590)`: Post haec Daniel ingressus ad Arioch, quem constituerat rex ut perderet sapientes Babylonis, sic ei locutus est: Sapientes Babylonis ne perdas: introduc me in conspectu regis, et solutionem regi narrabo.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: post haec Danihel ingressus ad Arioch quem constituerat rex ut perderet sapientes Babylonis sic ei locutus est sapientes Babylonis ne perdas introduc me in conspectu regis et solutionem regi enarrabo
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 25 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tunc Arioch festinus introduxit Danielem ad regem, et dixit ei: Inveni hominem de filiis transmigrationis Juda, qui solutionem regi annuntiet.
@@ -330,7 +477,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tunc Arioch festinus introduxit Danielem ad regem, et dixit ei: Inveni hominem de filiis transmigrationis Iuda, qui solutionem regi annunciet.
   - `VulgConte (2009)`: Tunc Arioch festinus introduxit Danielem ad regem, et dixit ei: Inveni hominem de filiis transmigrationis Iuda, qui solutionem regi annunciet.
   - `VulgSistina (1590)`: Tunc Arioch festinus introduxit Danielem ad regem, et dixit ei: Inveni hominem de filiis transmigrationis Iuda, qui solutionem regi annunciet.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tunc Arioch festinus introduxit Danihelem ad regem et dixit ei inveni hominem de filiis transmigrationis Iudae qui solutionem regi adnuntiet
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 26 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Respondit rex, et dixit Danieli, cujus nomen erat Baltassar: Putasne vere potes mihi indicare somnium, quod vidi, et interpretationem ejus?
@@ -339,7 +487,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Respondit rex, et dixit Danieli, cuius nomen erat Baltassar: Putasne vere potes mihi indicare somnium, quod vidi, et interpretationem eius?
   - `VulgConte (2009)`: Respondit rex, et dixit Danieli, cuius nomen erat Baltassar: Putasne vere potes mihi indicare somnium, quod vidi, et interpretationem eius?
   - `VulgSistina (1590)`: Respondit rex, et dixit Danieli, cuius nomen erat Baltassar: Putasne vere potes mihi indicare somnium, quod vidi, et interpretationem eius?
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: respondit rex et dixit Daniheli cuius nomen erat Balthasar putasne vere potes indicare mihi somnium quod vidi et interpretationem eius
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 27 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et respondens Daniel coram rege, ait: Mysterium, quod rex interrogat, sapientes, magi, arioli, et aruspices nequeunt indicare regi:
@@ -348,7 +497,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et respondens Daniel coram rege, ait: Mysterium, quod rex interrogat, sapientes, magi, arioli, et aruspices nequeunt indicare regi:
   - `VulgConte (2009)`: Et respondens Daniel coram rege, ait: Mysterium, quod rex interrogat, sapientes, magi, arioli, et aruspices nequeunt indicare regi:
   - `VulgSistina (1590)`: Et respondens Daniel coram rege, ait: Mysterium, quod rex interrogat, sapientes, magi, arioli, et aruspices nequeunt indicare regi:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et respondens Danihel coram rege ait mysterium quod rex interrogat sapientes magi et arioli et aruspices non queunt indicare regi
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 28 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** sed est Deus in cælo revelans mysteria, qui indicavit tibi, rex Nabuchodonosor, quæ ventura sunt in novissimis temporibus. Somnium tuum, et visiones capitis tui in cubili tuo hujuscemodi sunt.
@@ -357,7 +507,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Sed est Deus in cælo revelans mysteria, qui indicavit tibi rex Nabuchodonosor, quæ ventura sunt in novissimis temporibus. Somnium tuum, et visiones capitis tui in cubili tuo huiuscemodi sunt:
   - `VulgConte (2009)`: Sed est Deus in cælo revelans mysteria, qui indicavit tibi rex Nabuchodonosor, quæ ventura sunt in novissimis temporibus. Somnium tuum, et visiones capitis tui in cubili tuo huiuscemodi sunt:
   - `VulgSistina (1590)`: Sed est Deus in caelo revelans mysteria, qui indicavit tibi rex Nabuchodonosor, quae ventura sunt in novissimis temporibus. Somnium tuum, et visiones capitis tui in cubili tuo huiuscemodi sunt:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: sed est Deus in caelo revelans mysteria qui indicavit tibi rex Nabuchodonosor quae ventura sunt novissimis temporibus somnium tuum et visiones capitis tui in cubili tuo huiuscemodi sunt
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 29 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tu, rex, cogitare cœpisti in strato tuo, quid esset futurum post hæc: et qui revelat mysteria, ostendit tibi quæ ventura sunt.
@@ -366,7 +517,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tu rex cogitare cœpisti in strato tuo, quid esset futurum post hæc: et qui revelat mysteria, ostendit tibi quæ ventura sunt.
   - `VulgConte (2009)`: Tu rex cogitare cœpisti in strato tuo, quid esset futurum post hæc: et qui revelat mysteria, ostendit tibi quæ ventura sunt.
   - `VulgSistina (1590)`: Tu rex cogitare coepisti in stratu tuo, quid esset futurum post haec: et qui revelat mysteria, ostendit tibi quae ventura sunt.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tu rex cogitare coepisti in stratu tuo quid esset futurum post haec et qui revelat mysteria ostendit tibi quae ventura sunt
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 30 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Mihi quoque non in sapientia, quæ est in me plus quam in cunctis viventibus, sacramentum hoc revelatum est: sed ut interpretatio regi manifesta fieret, et cogitationes mentis tuæ scires.
@@ -375,7 +527,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Mihi quoque non in sapientia, quæ est in me plus quam in cunctis viventibus, sacramentum hoc revelatum est: sed ut interpretatio regi manifesta fieret, et cogitationes mentis tuæ scires.
   - `VulgConte (2009)`: Mihi quoque non in sapientia, quæ est in me plus quam in cunctis viventibus, sacramentum hoc revelatum est: sed ut interpretatio regi manifesta fieret, et cogitationes mentis tuæ scires.
   - `VulgSistina (1590)`: Mihi quoque non in sapientia, quae est in me plus quam in cunctis viventibus, sacramentum hoc revelatum est: sed ut interpretatio regi manifesta fieret, et cogitationes mentis tuae scires.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: mihi quoque non in sapientia quae est in me plus quam in cunctis viventibus sacramentum hoc revelatum est sed ut interpretatio regi manifesta fieret et cogitationes mentis tuae scires
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 31 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tu, rex, videbas, et ecce quasi statua una grandis: statua illa magna, et statura sublimis stabat contra te, et intuitus ejus erat terribilis.
@@ -384,7 +537,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tu rex videbas, et ecce quasi statua una grandis: statua illa magna, et statura sublimis stabat contra te, et intuitus eius erat terribilis.
   - `VulgConte (2009)`: Tu rex videbas, et ecce quasi statua una grandis: statua illa magna, et statura sublimis stabat contra te, et intuitus eius erat terribilis.
   - `VulgSistina (1590)`: Tu rex videbas, et ecce quasi statua una grandis: statua illa magna, et statura sublimis stabat contra te, et intuitus eius erat terribilis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tu rex videbas et ecce quasi statua una grandis statua illa magna et statura sublimis stabat contra te et intuitus eius erat terribilis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 32 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Hujus statuæ caput ex auro optimo erat, pectus autem et brachia de argento, porro venter et femora ex ære,
@@ -393,7 +547,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Huius statuæ caput ex auro optimo erat, pectus autem et brachia de argento, porro venter, et femora ex ære.
   - `VulgConte (2009)`: Huius statuæ caput ex auro optimo erat, pectus autem et brachia de argento, porro venter, et femora ex ære:
   - `VulgSistina (1590)`: Huius statuae caput ex auro optimo erat, pectus autem et brachia de argento, porro venter, et femora ex aere.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: huius statuae caput ex auro optimo erat pectus autem et brachia de argento porro venter et femora ex aere
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 33 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** tibiæ autem ferreæ: pedum quædam pars erat ferrea, quædam autem fictilis.
@@ -402,7 +557,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: tibiæ autem ferreæ, pedum quædam pars erat ferrea, quædam autem fictilis.
   - `VulgConte (2009)`: tibiæ autem ferreæ, pedum quædam pars erat ferrea, quædam autem fictilis.
   - `VulgSistina (1590)`: tibiae autem ferreae, pedum quaedam pars erat ferrea, quaedam autem fictilis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tibiae autem ferreae pedum quaedam pars erat ferrea quaedam fictilis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 34 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Videbas ita, donec abscissus est lapis de monte sine manibus: et percussit statuam in pedibus ejus ferreis et fictilibus, et comminuit eos.
@@ -411,7 +567,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Videbas ita, donec abscissus est lapis de monte sine manibus: et percussit statuam in pedibus eius ferreis, et fictilibus, et comminuit eos.
   - `VulgConte (2009)`: Videbas ita, donec abscissus est lapis de monte sine manibus: et percussit statuam in pedibus eius ferreis, et fictilibus, et comminuit eos.
   - `VulgSistina (1590)`: Videbas ita, donec abscissus est lapis de monte sine manibus: et percussit statuam in pedibus eius ferreis, et fictilibus, et comminuit eos.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: videbas ita donec abscisus est lapis sine manibus et percussit statuam in pedibus eius ferreis et fictilibus et comminuit eos
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 35 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tunc contrita sunt pariter ferrum, testa, æs, argentum, et aurum, et redacta quasi in favillam æstivæ areæ, quæ rapta sunt vento, nullusque locus inventus est eis: lapis autem, qui percusserat statuam, factus est mons magnus, et implevit universam terram.
@@ -420,7 +577,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tunc contrita sunt pariter ferrum, testa, æs, argentum, et aurum, et redacta quasi in favillam æstivæ areæ, quæ rapta sunt vento: nullusque locus inventus est eis: lapis autem, qui percusserat statuam, factus est mons magnus, et implevit universam terram.
   - `VulgConte (2009)`: Tunc contrita sunt pariter ferrum, testa, æs, argentum, et aurum, et redacta quasi in favillam æstivæ areæ, quæ rapta sunt vento: nullusque locus inventus est eis: lapis autem, qui percusserat statuam, factus est mons magnus, et implevit universam terram.
   - `VulgSistina (1590)`: Tunc contrita sunt pariter ferrum, testa, aes, argentum, et aurum, et redacta quasi in favillam aestivae areae, quae rapta sunt vento: nullusque locus inventus est eis: lapis autem, qui percusserat statuam, factus est mons magnus, et implevit universam terram.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tunc contrita sunt pariter ferrum testa aes argentum et aurum et redacta quasi in favillam aestivae areae rapta sunt vento nullusque locus inventus est eis lapis autem qui percusserat statuam factus est mons magnus et implevit universam terram
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 36 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Hoc est somnium: interpretationem quoque ejus dicemus coram te, rex.
@@ -429,7 +587,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: hoc est somnium. Interpretationem quoque eius dicemus coram te, rex.
   - `VulgConte (2009)`: Hoc est somnium. Interpretationem quoque eius dicemus coram te, rex.
   - `VulgSistina (1590)`: hoc est somnium. Interpretationem quoque eius dicemus coram te, rex.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: hoc est somnium interpretationem quoque eius dicemus coram te rex
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 37 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tu rex regum es: et Deus cæli regnum, et fortitudinem, et imperium, et gloriam dedit tibi:
@@ -438,7 +597,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tu rex regum es: et Deus cæli, regnum, et fortitudinem, et imperium, et gloriam dedit tibi:
   - `VulgConte (2009)`: Tu rex regum es: et Deus cæli, regnum, et fortitudinem, et imperium, et gloriam dedit tibi:
   - `VulgSistina (1590)`: Tu rex regum es: et Deus caeli, regnum, et fortitudinem, et imperium, et gloriam dedit tibi:
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tu rex regum es et Deus caeli regnum fortitudinem et imperium et gloriam dedit tibi
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 38 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** et omnia, in quibus habitant filii hominum, et bestiæ agri: volucres quoque cæli dedit in manu tua, et sub ditione tua universa constituit: tu es ergo caput aureum.
@@ -447,7 +607,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: et omnia, in quibus habitant filii hominum, et bestiæ agri: volucres quoque cæli dedit in manu tua, et sub ditione tua universa constituit: tu es ergo caput aureum.
   - `VulgConte (2009)`: et omnia, in quibus habitant filii hominum, et bestiæ agri: volucres quoque cæli dedit in manu tua, et sub ditione tua universa constituit: tu es ergo caput aureum.
   - `VulgSistina (1590)`: et omnia, in quibus habitant filii hominum, et bestiae agri: volucres quoque caeli dedit in manu tua, et sub ditione tua universa constituit: tu es ergo caput aureum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et omnia in quibus habitant filii hominum et bestiae agri volucresque caeli dedit in manu tua et sub dicione tua universa constituit tu es ergo caput aureum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 39 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et post te consurget regnum aliud minus te argenteum: et regnum tertium aliud æreum, quod imperabit universæ terræ.
@@ -456,7 +617,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et post te consurget regnum aliud minus te argenteum: et regnum tertium aliud æreum, quod imperabit universæ terræ.
   - `VulgConte (2009)`: Et post te consurget regnum aliud minus te argenteum: et regnum tertium aliud æreum, quod imperabit universæ terræ.
   - `VulgSistina (1590)`: Et post te consurget regnum aliud minus te argenteum: et regnum tertium aliud aereum, quod imperabit universae terrae.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et post te consurget regnum aliud minus te et regnum tertium aliud aereum quod imperabit universae terrae
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 40 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et regnum quartum erit velut ferrum: quomodo ferrum comminuit, et domat omnia, sic comminuet, et conteret omnia hæc.
@@ -465,7 +627,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et regnum quartum erit velut ferrum: quomodo ferrum comminuit, et domat omnia, sic comminuet, et conteret omnia hæc.--
   - `VulgConte (2009)`: Et regnum quartum erit velut ferrum: quomodo ferrum comminuit, et domat omnia, sic comminuet, et conteret omnia hæc.
   - `VulgSistina (1590)`: Et regnum quartum erit velut ferrum: quomodo ferrum comminuit, et domat omnia, sic comminuet, et conteret omnia haec.--
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et regnum quartum erit velut ferrum quomodo ferrum comminuit et domat omnia sic comminuet omnia haec et conteret
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 41 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Porro quia vidisti pedum, et digitorum partem testæ figuli, et partem ferream, regnum divisum erit: quod tamen de plantario ferri orietur, secundum quod vidisti ferrum mistum testæ ex luto.
@@ -474,7 +637,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Porro quia vidisti pedum, et digitorum partem testæ figuli, et partem ferream: regnum divisum erit, quod tamen de plantario ferri orietur, secundum quod vidisti ferrum mistum testæ ex luto.
   - `VulgConte (2009)`: Porro quia vidisti pedum, et digitorum partem testæ figuli, et partem ferream: regnum divisum erit, quod tamen de plantario ferri orietur, secundum quod vidisti ferrum mistum testæ ex luto.
   - `VulgSistina (1590)`: Porro quia vidisti pedum, et digitorum partem testeam figuli, et partem ferream: regnum divisum erit, quod tamen de plantario ferri orietur, secundum quod vidisti ferrum mistum testae ex luto.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: porro quia vidisti pedum et digitorum partem testae figuli et partem ferream regnum divisum erit quod tamen de plantario ferri orietur secundum quod vidisti ferrum mixtum testae ex luto
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 42 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Et digitos pedum ex parte ferreos, et ex parte fictiles: ex parte regnum erit solidum, et ex parte contritum.
@@ -483,7 +647,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Et digitos pedum ex parte ferreos, et ex parte fictiles: ex parte regnum erit solidum, et ex parte contritum.
   - `VulgConte (2009)`: Et digitos pedum ex parte ferreos, et ex parte fictiles: ex parte regnum erit solidum, et ex parte contritum.
   - `VulgSistina (1590)`: Et digitos pedum ex parte ferreos, et ex parte fictiles: ex parte regnum erit solidum, et ex parte contritum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: et digitos pedum ex parte ferreos et ex parte fictiles ex parte regnum erit solidum et ex parte contritum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 43 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Quod autem vidisti ferrum mistum testæ ex luto, commiscebuntur quidem humano semine, sed non adhærebunt sibi, sicut ferrum misceri non potest testæ.
@@ -492,7 +657,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Quod autem vidisti ferrum mistum testæ ex luto, commiscebuntur quidem humano semine, sed non adhærebunt sibi, sicut ferrum misceri non potest testæ.
   - `VulgConte (2009)`: Quod autem vidisti ferrum mistum testæ ex luto, commiscebuntur quidem humano semine, sed non adhærebunt sibi, sicut ferrum misceri non potest testæ.
   - `VulgSistina (1590)`: Quod autem vidisti ferrum mistum testae ex luto, commiscebuntur quidem humano semine, sed non adhaerebunt sibi, sicut ferrum misceri non potest testae.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: quia autem vidisti ferrum mixtum testae ex luto commiscebuntur quidem humano semine sed non adherebunt sibi sicuti ferrum misceri non potest testae
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 44 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** In diebus autem regnorum illorum suscitabit Deus cæli regnum, quod in æternum non dissipabitur, et regnum ejus alteri populo non tradetur: comminuet autem, et consumet universa regna hæc, et ipsum stabit in æternum.
@@ -501,7 +667,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: In diebus autem regnorum illorum suscitabit Deus cæli regnum, quod in æternum non dissipabitur, et regnum eius alteri populo non tradetur: comminuet autem, et consumet universa regna hæc: et ipsum stabit in æternum.
   - `VulgConte (2009)`: In diebus autem regnorum illorum suscitabit Deus cæli regnum, quod in æternum non dissipabitur, et regnum eius alteri populo non tradetur: comminuet autem, et consumet universa regna hæc: et ipsum stabit in æternum.
   - `VulgSistina (1590)`: In diebus autem regnorum illorum suscitabit Deus caeli regnum, quod in aeternum non dissipabitur, et regnum eius alteri populo non tradetur: comminuet autem, et consumet universa regna haec: et ipsum stabit in aeternum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: in diebus autem regnorum illorum suscitabit Deus caeli regnum quod in aeternum non dissipabitur et regnum eius populo alteri non tradetur comminuet et consumet universa regna haec et ipsum stabit in aeternum
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 45 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Secundum quod vidisti, quod de monte abscissus est lapis sine manibus, et comminuit testam, et ferrum, et æs, et argentum, et aurum, Deus magnus ostendit regi quæ ventura sunt postea: et verum est somnium, et fidelis interpretatio ejus.
@@ -510,7 +677,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Secundum quod vidisti, quod de monte abscissus est lapis sine manibus, et comminuit testam, et ferrum, et æs, et argentum, et aurum, Deus magnus ostendit regi quæ ventura sunt postea. et verum est somnium, et fidelis interpretatio eius.
   - `VulgConte (2009)`: Secundum quod vidisti, quod de monte abscissus est lapis sine manibus, et comminuit testam, et ferrum, et æs, et argentum, et aurum, Deus magnus ostendit regi quæ ventura sunt postea: et verum est somnium, et fidelis interpretatio eius.
   - `VulgSistina (1590)`: Secundum quod vidisti, quod de monte abscissus est lapis sine manibus, et comminuit testam, et ferrum, et aes, et argentum, et aurum, Deus magnus ostendit regi quae ventura sunt postea. et verum est somnium, et fidelis interpretatio eius.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: secundum quod vidisti quod de monte abscisus est lapis sine manibus et comminuit testam et ferrum et aes et argentum et aurum Deus magnus ostendit regi quae futura sunt postea et verum est somnium et fidelis interpretatio eius
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 46 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tunc rex Nabuchodonosor cecidit in faciem suam, et Danielem adoravit, et hostias, et incensum præcepit ut sacrificarent ei.
@@ -519,7 +687,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tunc rex Nabuchodonosor cecidit in faciem suam, et Danielem adoravit, et hostias, et incensum præcepit ut sacrificarent ei.
   - `VulgConte (2009)`: Tunc rex Nabuchodonosor cecidit in faciem suam, et Danielem adoravit, et hostias, et incensum præcepit ut sacrificarent ei.
   - `VulgSistina (1590)`: Tunc rex Nabuchodonosor cecidit in faciem suam, et Danielem adoravit, et hostias, et incensum praecepit ut sacrificarent ei.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tunc rex Nabuchodonosor cecidit in faciem suam et Danihelum adoravit et hostias et incensum praecepit ut sacrificarent ei
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 47 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Loquens ergo rex, ait Danieli: Vere Deus vester Deus deorum est, et Dominus regum, et revelans mysteria: quoniam tu potuisti aperire hoc sacramentum.
@@ -528,7 +697,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Loquens ergo rex, ait Danieli: Vere Deus vester Deus deorum est, et Dominus regum, et revelans mysteria: quoniam tu potuisti aperire hoc sacramentum.
   - `VulgConte (2009)`: Loquens ergo rex, ait Danieli: Vere Deus vester Deus deorum est, et Dominus regum, et revelans mysteria: quoniam tu potuisti aperire hoc sacramentum.
   - `VulgSistina (1590)`: Loquens ergo rex, ait Danieli: Vere Deus vester Deus deorum est, et Dominus regum, et revelans mysteria: quoniam tu potuisti aperire hoc sacramentum.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: loquens ergo rex ait Daniheli vere Deus vester Deus deorum est et Dominus regum et revelans mysteria quoniam potuisti aperire sacramentum hoc
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 48 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Tunc rex Danielem in sublime extulit, et munera multa et magna dedit ei: et constituit eum principem super omnes provincias Babylonis, et præfectum magistratuum super cunctos sapientes Babylonis.
@@ -537,7 +707,8 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Tunc rex Danielem in sublime extulit, et munera multa, et magna dedit ei: et constituit eum principem super omnes provincias Babylonis: et præfectum magistratuum super cunctos sapientes Babylonis.
   - `VulgConte (2009)`: Tunc rex Danielem in sublime extulit, et munera multa, et magna dedit ei: et constituit eum principem super omnes provincias Babylonis: et præfectum magistratuum super cunctos sapientes Babylonis.
   - `VulgSistina (1590)`: Tunc rex Danielem in sublime extulit, et munera multa, et magna dedit ei: et constituit eum principem super omnes provincias Babylonis: et praefectum magistratuum super cunctos sapientes Babylonis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: tunc rex Danihelum in sublime extulit et munera multa et magna dedit ei et constituit eum principem super omnes provincias Babylonis et praefectum magistratuum super cunctos sapientes Babylonis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
 
 ### Verse 49 (Confidence: `99.0%` · Source: `Textual Analysis Brain (Claude-designed · internal evidence · offline)`)
 - **Critical Text:** Daniel autem postulavit a rege, et constituit super opera provinciæ Babylonis Sidrach, Misach, et Abdenago: ipse autem Daniel erat in foribus regis.
@@ -546,4 +717,5 @@ Collated against the adopted text and listed in the apparatus wherever they diff
   - `VulgHetzenauer (1906)`: Daniel autem postulavit a rege: et constituit super opera provinciæ Babylonis, Sidrach, Misach, et Abdenago: Ipse autem Daniel erat in foribus regis.
   - `VulgConte (2009)`: Daniel autem postulavit a rege: et constituit super opera provinciæ Babylonis, Sidrach, Misach, et Abdenago: Ipse autem Daniel erat in foribus regis.
   - `VulgSistina (1590)`: Daniel autem postulavit a rege: et constituit super opera provinciae Babylonis, Sidrach, Misach, et Abdenago: Ipse autem Daniel erat in foribus regis.
-- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX, Clem-Saints (2 admitted witnesses; zero substantive divergence).
+  - `Stuttgart-BSV`: Danihel autem postulavit a rege et constituit super opera provinciae Babylonis Sedrac Misac et Abdenago ipse autem Danihel erat in foribus regis
+- **Philological Rationale:** Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).
