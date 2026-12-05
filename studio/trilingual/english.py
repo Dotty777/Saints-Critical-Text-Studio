@@ -27,7 +27,10 @@ Parsers (``parse_txt`` / ``parse_verses_json``)
       ``25:14;25:20``: the site's combined anchors count for their first verse, as the versification
       docstring records);
     * ``preface`` (Dan 5), the Sirach Prologue and the Susanna / Bel sections have no Saints.Bible verse
-      number in ``studio.lexica.versification`` (0 anchors, with the reason).
+      number in ``studio.lexica.versification`` (0 anchors, with the reason).  The Studio Greek Sir 1:1 holds
+      the Prologue followed by 1:1: Saints 1:1 gets only the part after the Prologue (``mapping.PARTIAL_SOURCES``;
+      ``mapping.row_texts`` splits the export text), and the Prologue part is the Greek source-only row of kind
+      ``prologue`` (``studio_greek_source_verse_without_saints_anchor``, reason ``unnumbered_prologue``).
 
     The stated English base is read from the header (``.txt``) or ``source_status`` (``verses.json``):
     Rahlfs–Hanhart 2006 (OT), Old Greek Daniel in Rahlfs–Hanhart 2006, NA28 (NT).
@@ -63,6 +66,14 @@ default) and the Concordance pack (``pack.ConcordancePack``):
   apparatus, or of a Hebrew lemma's bridge partner absent from the Greek, does (Ps 39:7: English 'ears' =
   Rahlfs ὠτία / MT אֹזֶן, Studio Greek σῶμα);
 * Psalms ``Diapsalma`` on one side only (``diapsalma_mismatch``).
+
+A group whose Greek is a partial source verse that did not split exactly (``mapping.PARTIAL_SOURCES``: Sir 1:1
+holds the Prologue followed by 1:1; ``LangTexts.parts`` ``split`` not ``exact``) gets none of the content checks
+above: one ``content_checks_undetermined`` finding (``uncertain_alignment`` / ``partial_source_split_not_exact``)
+says so, counted in ``summary['groups_content_undetermined']``, not in ``groups_compared`` (``compare.py`` likewise
+leaves numbers, length and lexical findings undetermined for such a ``shared_span`` text).  The Prologue's
+``studio_greek_source_verse_without_saints_anchor`` finding takes its status / reason from
+``mapping.source_only_text`` (``uncertain_alignment`` / ``source_verse_holds_prologue`` then, as compare.py's row).
 
 Greek word -> pack lemma (``EnglishCheckContext.resolve``): an explicit ``lemma_resolver`` if given, else the
 statistical lemmatizer (``lemmatize.Lemmatizer``, built or loaded from a caller-given cache path, Greek
@@ -127,6 +138,7 @@ sigla come only through the open gate of ``ExportsReader``.  The English stays `
 
 from __future__ import annotations
 
+import dataclasses
 import difflib
 import hashlib
 import json
@@ -142,7 +154,7 @@ from types import MappingProxyType
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple, Union
 
 from . import mapping
-from .exports import ExportsReader, thaw
+from .exports import ExportsReader, distribution_for_path, gate_paths, label_is_local_only, thaw
 from .pack import ConcordancePack
 from .refs import (
     PRESENT,
@@ -452,8 +464,10 @@ def map_label(book: str, label: str, section: str = "") -> LabelMapping:
     if sec == SECTION_PROLOGUE:
         return LabelMapping(raw, sec, (), "0", "unanchored", "unnumbered_prologue",
                             notes=("Saints.Bible prints the Prologue without verse numbers; the Studio Greek's "
-                                   "Sir 1:1 holds the Prologue followed by 1:1 and maps to no Saints verse "
-                                   "(studio.lexica.versification docstring)",))
+                                   "Sir 1:1 holds the Prologue followed by 1:1: the part from 'Πᾶσα σοφία παρὰ "
+                                   "Κυρίου' on is Saints 1:1 (mapping.PARTIAL_SOURCES, split by "
+                                   "studio.concordance_site.split_sirach_prologue), the Prologue part has no "
+                                   "Saints verse (the source-only row greek 1:1, kind 'prologue')",))
     if sec in (SECTION_SUSANNA, SECTION_BEL):
         name = "Susanna" if sec == SECTION_SUSANNA else "Bel and the Dragon"
         return LabelMapping(raw, sec, (), "0", "unanchored", "outside_saints_numbering",
@@ -658,10 +672,28 @@ def _redact_fragments(text: str) -> str:
     return _FRAGMENT_RE.sub("«withheld»", str(text))
 
 
-def _distribution(owner_declares_open: Optional[bool]) -> str:
+def _distribution(owner_declares_open: Optional[bool], sources: Any = None) -> str:
+    """``open`` only when the owner declares the English open (the argument, else ``$CTS_TRILINGUAL_ENGLISH_OPEN``)
+    AND the opt-in may apply: no source path (``sources``: one or several; each as supplied and resolved, a
+    symlink or Windows junction included) lies under a quarantine folder and the stated licence is not
+    restrictive (``exports.distribution_for_path``: the opt-in only replaces a missing licence, never quarantine,
+    tier or a restriction)."""
     if owner_declares_open is None:
         owner_declares_open = os.environ.get(ENV_ENGLISH_OPEN, "").strip().lower() in ("1", "true", "yes")
-    return DISTRIBUTION_OPEN if owner_declares_open else DISTRIBUTION_LOCAL
+    if not owner_declares_open:
+        return DISTRIBUTION_LOCAL
+    items = [sources] if isinstance(sources, (str, bytes, os.PathLike)) else list(sources or ())
+    paths: List[str] = []
+    for s in items:
+        if s is None or not str(s):
+            continue
+        text = os.fspath(s) if isinstance(s, os.PathLike) else str(s)
+        if os.path.isabs(text) or os.path.lexists(text):
+            paths.extend(gate_paths(s))          # a path that is opened: as supplied and resolved
+        elif label_is_local_only(text):          # a display label: judged on its own text, never on the cwd
+            return DISTRIBUTION_LOCAL
+    dec = distribution_for_path(paths, _licence_text(), owner_opt_in=True)
+    return DISTRIBUTION_OPEN if dec["distribution"] == DISTRIBUTION_OPEN else DISTRIBUTION_LOCAL
 
 
 def _licence_text() -> str:
@@ -834,7 +866,7 @@ def parse_txt(text: str, book: str, *, source: str = "", owner_declares_open: Op
         stated_base=MappingProxyType(dict(detect_stated_base([title] + header) or {})) or None,
         date=date_m.group(1) if date_m else "", headings=tuple(headings), verses=_finish_units(slug, units),
         editorial_notes=tuple(notes), problems=tuple(problems), licence=_licence_text(),
-        distribution=_distribution(owner_declares_open))
+        distribution=_distribution(owner_declares_open, source))
 
 
 _ID_RE = re.compile(r"^v(?P<c>[^-]+)-(?P<a>[0-9a-z]+)(?:-(?P<b>[0-9a-z]+))?(?:-(?P<c3>\d+)-(?P<v3>[0-9a-z]+))?$")
@@ -933,7 +965,7 @@ def parse_verses_json(obj: Any, book: str, *, source: str = "", data: Optional[b
         title_line=title, header_lines=tuple(header),
         stated_base=MappingProxyType(dict(detect_stated_base(header) or {})) or None, date=date,
         headings=tuple(headings), verses=_finish_units(slug, units), problems=tuple(problems),
-        licence=_licence_text(), distribution=_distribution(owner_declares_open))
+        licence=_licence_text(), distribution=_distribution(owner_declares_open, source))
 
 
 def default_english_dir() -> Optional[Path]:
@@ -1010,7 +1042,8 @@ def load_english(source: Optional[Union[str, Path]], book: str, *, prefer: str =
     else:
         eb = parse_txt(data.decode("utf-8"), slug, source=str(path), data=data,
                        owner_declares_open=owner_declares_open)
-    return eb
+    # the folder given decides too (a symlink or junction into quarantine): never open what it closes
+    return dataclasses.replace(eb, distribution=_distribution(owner_declares_open, [src, path]))
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -1710,14 +1743,30 @@ class EnglishCheckContext:
 
     def __init__(self, reader: Optional[ExportsReader] = None, pack: Optional[ConcordancePack] = None, *,
                  exports_root: Optional[Union[str, Path]] = None, pack_dir: Optional[Union[str, Path]] = None,
-                 open_only: bool = True, lemma_resolver: Optional[Callable[[str], Optional[int]]] = None,
+                 open_only: Optional[bool] = None, lemma_resolver: Optional[Callable[[str], Optional[int]]] = None,
                  lemmatizer: Any = None, lemmatizer_cache: Optional[Union[str, Path]] = None,
                  use_lemmatizer: bool = True, number_source: Optional[str] = None, compare_context: Any = None,
                  bridge: Any = None, bridge_cache: Optional[Union[str, Path]] = None,
                  lexical_check: Optional[bool] = None, prefix_fallback: str = "unseen") -> None:
-        self.reader = reader if reader is not None else ExportsReader(exports_root, open_only=open_only)
-        self.pack = pack if pack is not None else ConcordancePack(pack_dir, langs=("greek",))
-        self.open_only = bool(getattr(self.reader, "open_only", open_only))
+        # open_only: None = the reader's mode (open when no reader is given); True with a local reader reads
+        # through the open gate (as compare.CompareContext: the gate is never weaker than the context)
+        if reader is None:
+            reader = ExportsReader(exports_root, open_only=True if open_only is None else bool(open_only))
+        elif open_only and getattr(reader, "open_only", True) is False:
+            reader = ExportsReader(reader.root, open_only=True)
+        self.reader = reader
+        self.open_only = bool(getattr(self.reader, "open_only", True if open_only is None else open_only))
+        if pack is None:
+            pack = ConcordancePack(pack_dir, langs=("greek",), open_only=self.open_only)
+        elif self.open_only:
+            # local-only pack streams are left out, and a bridge / lemmatizer given must not carry one
+            from .compare import open_mode_pack
+            pack = open_mode_pack(pack, (("bridge", bridge, "source"), ("lemmatizer", lemmatizer, "fingerprint")))
+        self.pack = pack
+        if self.open_only and compare_context is not None and getattr(compare_context, "open_only", None) is not True:
+            raise ValueError("open-licence context: the compare_context given is not an open-licence context "
+                             "(open_only=%r); its pack / lemmatizer may hold local-only streams"
+                             % (getattr(compare_context, "open_only", None),))
         self.lemma_resolver = lemma_resolver
         self.lemmatizer_cache = Path(lemmatizer_cache) if lemmatizer_cache is not None else None
         self.use_lemmatizer = bool(use_lemmatizer)
@@ -2726,7 +2775,8 @@ def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook
             if chap_filter is not None and u.heading_chapter is not None and u.heading_chapter not in chap_filter:
                 continue
             status = STATUS_MISSING_DATA if mp.reason == "outside_saints_numbering" else STATUS_MISSING_MATERIAL
-            hint = {"unnumbered_prologue": "Studio Greek Sir 1:1 holds the Prologue and maps to no Saints verse",
+            hint = {"unnumbered_prologue": "Studio Greek Sir 1:1 holds the Prologue followed by Saints 1:1; the "
+                                           "Prologue part has no Saints verse",
                     "outside_saints_numbering": "the Studio Greek has no Susanna / Bel and the Dragon",
                     "unnumbered_preface": "no Theodotion counterpart (the Old Greek's preface to Daniel 5)"}.get(mp.reason, "")
             add("english_unit_without_saints_anchor", (), [u.label], (), status, mp.reason,
@@ -2751,9 +2801,16 @@ def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook
     for uv in mapping.unmapped_source_verses("greek", slug, reader=ctx.reader):
         if chap_filter is not None and uv.ref[0] not in chap_filter:
             continue
+        ustatus, ureason, unotes = uv.status, uv.reason, tuple(uv.notes)
+        if uv.kind == mapping.KIND_PROLOGUE:
+            # the Prologue part of Sir 1:1: as compare.py's source-only row (mapping.source_only_text), i.e.
+            # uncertain_alignment / source_verse_holds_prologue when the export text does not split exactly
+            _t, ustatus, ureason, unotes = mapping.source_only_text(uv, ctx.reader.verse("greek", slug, uv.ref[0],
+                                                                                         uv.ref[1]))
         add("studio_greek_source_verse_without_saints_anchor", [uv.after_saints] if uv.after_saints != (0, 0) else (),
-            (), [uv.ref], uv.status, uv.reason, source_kind=uv.kind, after_saints=list(uv.after_saints),
-            extra_site_anchor=list(uv.extra_site_anchor) if uv.extra_site_anchor else None)
+            (), [uv.ref], ustatus, ureason, source_kind=uv.kind, after_saints=list(uv.after_saints),
+            extra_site_anchor=list(uv.extra_site_anchor) if uv.extra_site_anchor else None,
+            **({"notes": list(unotes)} if uv.kind == mapping.KIND_PROLOGUE else {}))
 
     # --- content checks per group ---------------------------------------------------------------------
     stats = Counter()
@@ -2776,9 +2833,26 @@ def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook
                     lookups.append(lk)
         if not eus or not lookups:
             continue
-        stats["groups_compared"] += 1
         labels = [u.label for u in eus]
         grefs = [(lk.chapter, lk.verse) for lk in lookups]
+        # a partial source verse (mapping.PARTIAL_SOURCES: Sir 1:1 = Prologue + 1:1) whose export text did not split
+        # exactly: the Greek is the whole source verse, longer than the group, so no content check is computed (as
+        # compare.py leaves numbers, length and lexical findings undetermined for a 'shared_span' text)
+        unsplit = [(ref, p) for r in members for ref, p in (getattr(greek[r], "parts", None) or {}).items()
+                   if p.get("split") != "exact"]
+        if unsplit:
+            stats["groups_content_undetermined"] += 1
+            add("content_checks_undetermined", members, labels, grefs, STATUS_UNCERTAIN,
+                "partial_source_split_not_exact", RULE,
+                partial_refs=[list(ref) for ref, _p in unsplit],
+                note="Greek %s holds the %s followed by Saints %s, and the split marker %r was not found exactly "
+                     "once after some %s text (mapping.row_texts): the Greek text is the whole source verse, so "
+                     "the bracket, Diapsalma, number, name, lexical and apparatus checks are not computed for this "
+                     "group" % (", ".join(cv(ref) for ref, _p in unsplit), unsplit[0][1].get("left_out"),
+                                ", ".join(cv(r) for r in members), unsplit[0][1].get("marker"),
+                                unsplit[0][1].get("left_out")))
+            continue
+        stats["groups_compared"] += 1
         uncertain = (any(greek[r].status == STATUS_UNCERTAIN for r in members) or len(members) > 1
                      or any(len(u.anchors) > 1 for u in eus))
         gstatus = STATUS_UNCERTAIN if uncertain else STATUS_ALIGNED
@@ -3041,6 +3115,8 @@ def _summary(slug: str, eb: Optional[EnglishBook], verses: Sequence[Ref], rows: 
         "saints_verses_with_studio_greek": sum(1 for r in rows if r.greek_status not in
                                                (STATUS_MISSING_DATA, STATUS_MISSING_MATERIAL)),
         "groups_compared": stats.get("groups_compared", 0),
+        # groups left out of the content checks: a partial source verse whose export text did not split exactly
+        "groups_content_undetermined": stats.get("groups_content_undetermined", 0),
         "findings_by_kind": dict(sorted(by_kind.items())),
         "findings_by_kind_and_status": {k: dict(sorted(v.items())) for k, v in sorted(by_status.items())},
         "apparatus": {k[len("apparatus_"):]: v for k, v in sorted(stats.items()) if k.startswith("apparatus_")},

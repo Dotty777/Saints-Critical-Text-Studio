@@ -83,7 +83,11 @@ from ..exports import (
     DISTRIBUTION_OPEN,
     LOCAL_ONLY_PATH_MARKERS,
     classify_distribution,
+    gate_paths,
+    label_is_local_only,
+    licence_match_text,
     path_is_local_only,
+    path_local_only_reason,
 )
 from ..refs import (
     STATUS_ALIGNED,
@@ -211,28 +215,35 @@ RIGHTS_NOT_KEPT = "not_on_kept_list"              # a manifest with a kept list 
 RIGHTS_RESTRICTED_TEXT = "restricted_text"        # a known module whose text the project treats as restricted
 RIGHTS_ALWAYS_LOCAL = "local_only_source_kind"    # a source kind that is never published (Text-Fabric)
 RIGHTS_LICENCE = "licence_label"                  # the winning label is NC / ND / unknown / closed
-RIGHTS_PATH = "path_or_tier"                      # a quarantine path marker or tier >= 5
+RIGHTS_PATH = "path_or_tier"                      # a quarantine path marker (supplied or resolved) or tier >= 5
 RIGHTS_CALLER = "caller_requested_local_only"     # a caller asked for local_only
+#: A licence manifest at or above the file is present but cannot be read / parsed or has an invalid shape:
+#: every record it could govern is local-only (``sefaria.read_manifest_rows`` -> ``Manifest.invalid``).
+RIGHTS_MANIFEST_INVALID = "manifest_unreadable_or_invalid"
 RIGHTS_REASONS = (RIGHTS_UNVERIFIED, RIGHTS_MERGED, RIGHTS_DIGEST_MISMATCH, RIGHTS_LEFT_OUT, RIGHTS_NOT_KEPT,
-                  RIGHTS_RESTRICTED_TEXT, RIGHTS_ALWAYS_LOCAL, RIGHTS_LICENCE, RIGHTS_PATH, RIGHTS_CALLER)
+                  RIGHTS_RESTRICTED_TEXT, RIGHTS_ALWAYS_LOCAL, RIGHTS_LICENCE, RIGHTS_PATH, RIGHTS_CALLER,
+                  RIGHTS_MANIFEST_INVALID)
 
-_NC_ND_RE = re.compile(r"(\bnc\b|non-?commercial|\bnd\b|no-?deriv)", re.I)
-_CLOSED_RE = re.compile(r"(all rights reserved|proprietary|\bcopyrighted\b)", re.I)
-_SA_RE = re.compile(r"(\bsa\b|share-?alike|\bgfdl\b)", re.I)
-_PD_RE = re.compile(r"(public domain|\bpd\b|\bcc0\b|cc-?zero)", re.I)
+# Matched on ``exports.licence_match_text`` text (dash / underscore / spacing / case variants are one label).
+_NC_ND_RE = re.compile(r"\b(?:nc|nd|non ?commercial\w*|noncomm\w*|no ?deriv\w*|noderiv\w*)\b")
+_CLOSED_RE = re.compile(r"\b(?:all rights reserved|rights reserved|proprietary|copyright\w*|confidential)\b")
+_SA_RE = re.compile(r"\b(?:sa|share ?alike|gfdl)\b")
+_PD_RE = re.compile(r"\b(?:public domain|pd|cc0|cc ?zero)\b")
 
 
 def licence_rank(licence: Optional[str]) -> int:
     """How restrictive a label is: 5 closed / copyrighted, 4 NonCommercial or NoDerivatives, 3 unknown or
-    not recognisably open, 2 ShareAlike, 1 other open (Attribution), 0 Public Domain / CC0."""
-    s = (licence or "").strip()
-    if not s or s.lower() == "unknown":
+    not recognisably open (any other restriction or a negated open label included), 2 ShareAlike, 1 other
+    open (Attribution), 0 Public Domain / CC0.  Compared in ``exports.licence_match_text`` form (normalised,
+    without the Creative Commons 'no / some rights reserved' taglines)."""
+    s = licence_match_text(licence)
+    if not s or s == "unknown":
         return 3
     if _CLOSED_RE.search(s):
         return 5
     if _NC_ND_RE.search(s):
         return 4
-    if classify_licence(s) == DISTRIBUTION_LOCAL:
+    if classify_licence(licence) == DISTRIBUTION_LOCAL:
         return 3
     if _SA_RE.search(s):
         return 2
@@ -274,7 +285,9 @@ def decide_rights(labels: Sequence[Dict[str, Any]], *, tier: Any = None, path: A
     pattern, project policy).  The winner is the most restrictive label seen; with no evidence label at
     all the licence is ``unknown`` (reason ``unverified_edition``).  ``force_local``: ``(reason code,
     detail)`` pairs that make the record local-only whatever the labels say.  ``tier`` / ``path`` go
-    through the gate as usual (``classify_licence``).
+    through the gate as usual (``classify_licence``); ``path`` may be one path or a list of spellings of it
+    (``exports.gate_paths``: as found, absolute with '..' kept, lexical abspath), each checked as supplied
+    and resolved.
 
     Returns ``{"rule", "labels_seen", "winner", "licence", "evidence_labels", "distribution"}`` and, for a
     local-only decision only, ``"local_only_reasons"`` (codes, in order) and ``"local_only_details"``
@@ -308,7 +321,9 @@ def decide_rights(labels: Sequence[Dict[str, Any]], *, tier: Any = None, path: A
     if not win.get("sentinel") and classify_licence(lic) == DISTRIBUTION_LOCAL:
         add(RIGHTS_LICENCE, "the most restrictive label, %r from %s, is not open" % (lic, win["source"]))
     if classify_licence("Public Domain", tier=tier, path=path) == DISTRIBUTION_LOCAL:
-        add(RIGHTS_PATH, "quarantine path marker or tier %s" % (tier,))
+        where = path_local_only_reason(path) if path is not None else None
+        add(RIGHTS_PATH, ("quarantine path marker on the %s" % where) if where else
+            "quarantine path marker or tier %s" % (tier,))
     for code, detail in force_local:
         add(str(code), str(detail))
     dist = DISTRIBUTION_LOCAL if details else DISTRIBUTION_OPEN
@@ -621,7 +636,9 @@ def make_record(*, id: str, title: str, language: str, script: str, numbering: s
     t = tier if tier is not None else tier_from_path(local)
     if t is None:
         t = DEFAULT_VERSION_TIER
-    gate = classify_licence(lic, tier=t, path=local)
+    # the gate sees the path as given and its absolute form with '..' kept (``gate_paths``), not only the
+    # lexical abspath: '<link>/../x' opens the link target's sibling, which only the unnormalised form resolves to
+    gate = classify_licence(lic, tier=t, path=gate_paths(source_path) if local else None)
     dist = DISTRIBUTION_LOCAL if (gate == DISTRIBUTION_LOCAL or distribution == DISTRIBUTION_LOCAL) else DISTRIBUTION_OPEN
     rec = VersionRecord(id=id, title=title, language=language, script=script, numbering=norm_numbering(numbering),
                         licence=lic, tier=t, distribution=dist, kind=kind,
@@ -640,8 +657,12 @@ def filter_open(records: Iterable[VersionRecord]) -> List[VersionRecord]:
     for r in records:
         if r.distribution != DISTRIBUTION_OPEN:
             continue
-        paths = [p for p in (getattr(r, "local_path", None), getattr(r, "source_label", ""), r.source_path) if p]
-        if any(classify_licence(r.licence, tier=r.tier, path=p) != DISTRIBUTION_OPEN for p in paths or [None]):
+        # the runtime local path is a real path (checked as supplied and resolved); the label and the portable
+        # source path are relative strings, judged on their own text (never against the working directory)
+        local = getattr(r, "local_path", None)
+        if classify_licence(r.licence, tier=r.tier, path=gate_paths(local) if local else None) != DISTRIBUTION_OPEN:
+            continue
+        if any(label_is_local_only(p) for p in (getattr(r, "source_label", ""), r.source_path) if p):
             continue
         out.append(r)
     return out
@@ -1308,6 +1329,9 @@ class VersionRegistry:
             # The full report (names local-only files too: for local display, never for open output as is).
             reg.inputs["targum_dir"]["load_report"] = targum_report[0]
             reg.inputs["targum_dir"]["coverage_complete"] = targum_report[0].complete
+            if targum_report[0].invalid_manifests:
+                # diagnostic: a present licence manifest could not be read / trusted; its records are local_only
+                reg.inputs["targum_dir"]["licence_manifest_invalid"] = True
         for i, x in enumerate(extra or ()):
             attempt("extra[%d]" % i, x, lambda x=x: load_versions(x))
         return reg
@@ -1329,6 +1353,8 @@ class VersionRegistry:
                 d["records"] = [rid for rid in info["records"] if rid in shown]
             if "coverage_complete" in info:
                 d["coverage_complete"] = bool(info["coverage_complete"])
+            if info.get("licence_manifest_invalid"):
+                d["licence_manifest_invalid"] = True
             out[name] = d
         return out
 

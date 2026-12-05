@@ -76,6 +76,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple, Union
 
+from .pack import cache_rights, same_cache_source
 from .refs import LANGS, PRESENT, STATUS_ALIGNED, books as all_books, norm_lang
 
 SCHEMA = "saints-trilingual-lemmatizer/v1"
@@ -481,7 +482,8 @@ class Lemmatizer:
                 cached = cls.load(cache_path)
             except (OSError, EOFError, ValueError, KeyError):    # unreadable / truncated cache: retrain
                 cached = None
-            if cached is not None and cached.params == prm and cached.fingerprint == fingerprint(reader, pack, want_langs):
+            if cached is not None and cached.params == prm and same_cache_source(cached.fingerprint,
+                                                                                 fingerprint(reader, pack, want_langs)):
                 return cached
         model = cls.train(reader, pack, want_langs, params=prm)
         if cache_path is not None:
@@ -656,22 +658,37 @@ def fingerprint(reader: Any, pack: Any, langs: Sequence[str] = LANGS) -> Dict[st
     sha256 (``snapshot.text_digest_bytes``: CR LF -> LF); per language the number of export chapter files
     (``<division>/<book>/*_Critical_Text.json``, the files the reader reads) and ``digest``, the sha256 of the
     lines ``<path relative to the language folder> TAB <text digest> LF`` sorted by that path (NFC, ``/``;
-    ``snapshot.file_text_digest``, cached per process); and the reader's open_only flag."""
+    ``snapshot.file_text_digest``, cached per process); the reader's open_only flag; and ``pack_rights``
+    (``pack.cache_rights`` over ``langs``: per stream its distribution and whether its content was used), so a
+    model trained on a local-only pack stream is never reused by an open run (``pack.same_cache_source``).
+
+    For an open reader (``open_only``, the default) the export files the reader treats as local-only are left
+    out of the count and digest -- every file when the exports root is local-only, else every file whose path
+    as found or as resolved lies under a quarantine folder (``exports.path_is_local_only``: a book folder that is
+    a symlink / Windows junction into ``05_Tier5_*``), judged afresh on each call -- so an open fingerprint never
+    counts or digests local-only material, and a file that becomes local-only changes the fingerprint (an open
+    cache trained on it is rebuilt without it)."""
+    from .exports import label_is_local_only, path_is_local_only
     from .snapshot import file_text_digest, text_digest_bytes
     try:
         manifest = text_digest_bytes((Path(pack.pack_dir) / "manifest.json").read_bytes())
     except OSError:
         manifest = None
     out: Dict[str, Any] = {"algorithm_version": VERSION, "pack_manifest_sha256": manifest,
-                           "open_only": bool(getattr(reader, "open_only", True)), "exports": {}}
+                           "open_only": bool(getattr(reader, "open_only", True)), "exports": {},
+                           "pack_rights": cache_rights(pack, [norm_lang(l) for l in langs])}
+    open_only = bool(getattr(reader, "open_only", True))
+    root_local = open_only and bool(getattr(reader, "root_local_only", False))
     for lang in langs:
         files = 0
         h = hashlib.sha256()
         base = reader.language_dir(lang)
-        if base.is_dir():
+        if not root_local and base.is_dir() and not (open_only and path_is_local_only(base)):
             entries = sorted((unicodedata.normalize("NFC", p.relative_to(base).as_posix()), p)
                              for p in base.glob("*/*/*_Critical_Text.json"))
             for rel, p in entries:
+                if open_only and (path_is_local_only(p) or label_is_local_only(rel)):
+                    continue
                 try:
                     digest = file_text_digest(p)
                 except OSError:

@@ -103,6 +103,7 @@ Examples (`mapping.saints_row(..., opinions={})`, re-run on 5 Dec 2026 at `cb663
 | Dan 4:33 | 4:33 (one whole Theodotion verse) | 4:30 | 4:30 |
 | Dan 4:37 | 4:1–3 + 4:37 | 3:31–33 + 4:34 | 3:98–100 + 4:34 |
 | Num 27:3 / 27:4 | 27:3 shared by both (`uncertain_alignment` / `shared_source_verse`) | 27:3 / 27:4 | 27:3 shared by both (primary target 27:3) |
+| Sir 1:1 | 1:1 = the translator's Prologue followed by 1:1 (`uncertain_alignment` / `source_verse_holds_prologue`; with the export text split exactly: the 1:1 part only, `aligned` / `prologue_split_exact`) | — (`missing_data`: no Hebrew Sirach) | 1:1, the same (native Clementine Prologue + 1:1) |
 | Heb 10:5 | 10:5 | — (`missing_data` / `language_lacks_book`: no Hebrew NT) | 10:5 |
 | Jer 40:13 | 40:13 | 33:13, then MT 33:14–26 as source-only rows | 33:13, then Latin 33:14–26 as source-only rows |
 
@@ -110,6 +111,22 @@ MT Jer 33:14 has `to_saints == []` but `to_extra_site_anchor == (33, 14)`: it is
 (`kind: 'source_only'`, `missing_material` / `no_saints_counterpart`) placed after the Saints verse of the nearest
 preceding mapped source verse. Saints Dan 6:16 has no counterpart in any of the three streams (by design of the
 versification module).
+
+**Sirach 1:1 (`mapping.PARTIAL_SOURCES`, the one reviewed addition to the versification).** Studio Greek and native
+Clementine Sir 1:1 hold the translator's Prologue followed by Saints 1:1; the versification gives that source verse no
+Saints verse (`from_saints` Saints 1:1 = `[]`, `to_saints` source 1:1 = `[]`). The layer reuses the verified split of
+`studio/concordance_site.py` (`split_sirach_prologue`, markers `Πᾶσα σοφία παρὰ Κυρίου` / `Omnis sapientia a Domino Deo
+est`; the Concordance site places the Prologue unnumbered and the rest at 1:1): at mapping level Saints 1:1 has the ref
+1:1 with `partial` and is `uncertain_alignment` / `source_verse_holds_prologue` (never `missing_material`); `row_texts`
+splits the export text and, only when the marker is found exactly once after some Prologue text, shows the 1:1 part
+(`aligned` / `prologue_split_exact`, apparatus units of the Prologue left out); otherwise the whole verse stays
+`uncertain_alignment` with a note. The Prologue part stays a source-only row (`kind: 'prologue'`, `missing_material` /
+`unnumbered_prologue`, placed before Saints 1:1). A test checks that the versification still leaves the source verse
+unmapped; if it comes to map it to Saints 1:1 alone, the entry still applies and the Prologue row stays listed (as
+`concordance_site.critical_text_rows` keeps its unplaced Prologue row); any other mapping leaves the entry unapplied,
+with a note. With an exact split, a kept apparatus unit's `word_index` is re-indexed into the 1:1 part; its
+`slot_index` (a collation slot of the whole source verse, not a word offset) becomes -1, and the originals are kept as
+`source_word_index` / `source_slot_index`.
 
 ### Second mapping opinion (TVTMS) — on by default
 
@@ -122,6 +139,45 @@ no-op alias kept for old scripts (giving both flags is a usage error, exit 2); `
 `.txt` instead of the vendored tables. The run records `parameters.mapping_opinions` = `{names, source, tables,
 unavailable}`. When the TVTMS tables cannot be read the opinion is left out and a `mapping_opinion_unavailable`
 warning says why (never a silent fallback).
+
+**Scope gate (span level).** TVTMS converts each Studio Greek verse **whole** (`tvtms.mapping_opinion`; the callable
+declares `opinion_scope = 'whole_studio_greek_source_verses'`). Where a Studio Greek verse is shared by several Saints
+verses (Swete's Lev 8:18 = Saints 8:18–19, Num 27:3 = Saints 27:3–4), its answer for one of them is a statement about
+the whole span, not about that verse, so it is compared at **span level** (`mapping.span_opinion`): the span is the
+closure of Saints verses linked through shared Studio Greek verses; the opinion's refs over the span are compared with
+the Studio's refs over the span. `agree` (equal) and `covers_part` (every opinion ref is the Studio's for the span, and
+every Studio ref it leaves out is named by the opinion at a Saints verse outside the span that the Studio does not give
+that ref, so the placement is compared, and flagged, there; a landing verse that is itself part of a span is judged
+against the Studio's refs over that span, unless that span's own verse-level checks below flag the ref at it) are no
+disagreement; `disagree` makes every verse of the
+span `uncertain_alignment` / `mapping_sources_disagree`, the span named in the note: a ref the Studio maps outside the
+span; a left-out Studio ref the opinion names only at Saints verses the Studio also gives it (`elsewhere_held`: no
+comparison anywhere would show the difference: Latin Sir 51:15 is Saints 51:10 and 51:11 in the Studio, TVTMS's Greek
+51:11 = Latin 51:15 is Saints 51:10 only, so Saints 51:11–12 via Greek 51:12 are flagged); a left-out Studio ref the
+opinion names at no Saints verse and converts back (`fn.source_greek_refs`, unfiltered) to no Greek ref or to one the
+Studio Greek has (`unplaced`; none in the real data); no counterpart on one side (Latin Sir 33:32–33 via Greek 30:40,
+for which TVTMS gives no Latin). The provenance is kept apart from the verse-level opinions: `opinions['tvtms']` is
+`None` on such a verse and `span_opinions['tvtms']` records the span, the Greek verses linking it, both ref sets, the
+verdict and what is placed where. Saints Lev 8:19 and Num 27:4 are therefore no longer contested for MT / Latin 8:19
+and MT 27:4; Lev 8:20–21 (via Greek 8:19, for which TVTMS names MT / Latin 8:19) stays flagged. Each span verse also gets
+a note naming where the opinion places its own refs instead (`tvtms names this verse's hebrew 27:4 at Saints 27:5 only,
+outside the span (compared there)`). Three refinements keep the span union from hiding a disagreement, the first two
+through `fn.by_greek_ref` (the conversion of one whole Greek verse): each **shared** Greek verse of the span is also
+checked on its own, against the Studio's refs of its own Saints targets, and a ref outside them makes the span
+`disagree` (`SpanOpinion.via_conflicts`; this matters only for a span chained by several shared Greek verses: Saints Jer
+10:4, 10:5, 10:9 via Greek 10:5 and 10:9 match as a union, but TVTMS converts Greek 10:5 to MT / Latin 10:5, which the
+Studio gives only Saints 10:5, a verse Greek 10:5 does not reach, so all three stay flagged); the span's **unshared**
+Greek verses (each wholly one Saints verse) are compared at verse level: refs outside that Saints verse's Studio refs
+make that verse `mapping_sources_disagree` (`SpanOpinion.unshared`; in the real data Exod 39:15, 39:16, 39:19, Lev 8:21
+and Latin Sir 36:10, all in spans that disagree anyway); and a span that cannot be compared completely is `incomplete`
+(recorded with a note, no flag) unless something above makes it `disagree`: the opinion has no answer for **some**
+verse of the span (none in the real data), or a left-out Studio ref of the span is one TVTMS converts to Greek refs
+the Studio Greek stream does not have (`not_in_studio_stream`). TVTMS's conversion of the Studio Greek drops such
+Greek refs (the Studio inventory filter of `Tvtms.studio_refs`), so it names that Studio ref at no Saints verse for want
+of a Greek ref to convert, not because it places the text nowhere: MT / Latin Jer 23:7–8 are TVTMS Greek 23:7–8, whose
+text Swete prints inside his 23:40 (span Saints 23:7, 23:8, 23:40 via Greek 23:40); Latin Sir 6:1 is TVTMS Greek 6:1,
+whose text is inside Swete's 6:2 (span Saints 5:15, 6:2 via Greek 6:2; the Studio Greek's chapter 6 starts at 6:2).
+Opinions that declare no scope (tables, other callables) are compared per verse as before.
 
 TVTMS streams: `Studio-Greek` (TVTMS 'Greek' column; Malachi in the corrected 'Greek2' column with three chapters;
 Theodotion Daniel 4 numbered like the KJV), `Studio-Hebrew`, `Studio-Latin`. Elsewhere a column is chosen by running
@@ -152,18 +208,37 @@ level).
 ### Measured mapping-level status counts
 
 Over all 34,188 Saints verses; inputs `studio/lexica/versification.py` and the vendored TVTMS compact (with the
-errata applied); no exports or pack involved. First measured at `1be5242`; re-measured unchanged on 5 Dec 2026 on the
-code now committed as `cb66353` (`mapping.iter_rows`, 3.6 s):
+errata applied); no exports or pack involved. First measured at `1be5242`; re-measured on 5 Dec 2026 on `0ba6960` with
+the Sirach 1:1 partial source and the TVTMS scope gate (`mapping.iter_rows`):
 
 | Language | opinion | aligned | missing_material | missing_data | uncertain_alignment |
 | :--- | :--- | ---: | ---: | ---: | ---: |
-| Greek | none / TVTMS | 34,078 | 21 | 0 | 89 (all `shared_source_verse`) |
+| Greek | none / TVTMS | 34,078 | 20 | 0 | 90 (89 `shared_source_verse`, 1 `source_verse_holds_prologue`) |
 | Hebrew | none | 22,864 | 86 | 11,222 | 16 |
-| Hebrew | TVTMS | 22,701 | 76 | 11,222 | 189 (183 `mapping_sources_disagree`, 6 `shared_source_verse`) |
-| Latin | none | 33,961 | 32 | 0 | 195 |
-| Latin | TVTMS | 33,508 | 12 | 0 | 668 (554 `mapping_sources_disagree`, 114 `shared_source_verse`) |
+| Hebrew | TVTMS | 22,714 | 77 | 11,222 | 175 (168 `mapping_sources_disagree`, 7 `shared_source_verse`) |
+| Latin | none | 33,961 | 31 | 0 | 196 (195 `shared_source_verse`, 1 `source_verse_holds_prologue`) |
+| Latin | TVTMS | 33,527 | 12 | 0 | 649 (532 `mapping_sources_disagree`, 116 `shared_source_verse`, 1 `source_verse_holds_prologue`) |
 
-Source-only verses (`mapping.unmapped_source_verses`, same inputs, no export reader): Greek 34, Hebrew 261, Latin 434.
+Before (`0ba6960`): Greek 34,078 / 21 / 0 / 89; Hebrew TVTMS 22,701 / 76 / 11,222 / 189 (183 disagree); Latin none
+33,961 / 32 / 0 / 195; Latin TVTMS 33,508 / 12 / 0 / 668 (554 disagree). The difference is Sir 1:1 (Greek, Latin) and
+the span gate: 37 verse-level `mapping_sources_disagree` removed (Hebrew 15, Latin 22) and none added. 21 are spans
+where the span opinion equals the Studio's refs over the span (Gen 47:5, 1 Kgs 6:19, 22:4, 2 Kgs 25:10, 1 Chr 28:15,
+Amos 8:2 H / L; Prov 15:6 H; Wis 4:19, Sir 23:17, 39:16, 40:4, 41:24, 41:25, 43:18, 47:24 L); 11 are spans that TVTMS
+covers in part, naming the rest at a Saints verse outside the span that the Studio does not give it, where it stays
+flagged (Exod 39:13, Lev 8:19, Num 21:20, Prov 31:25 H / L; Num 27:4, Ps 12:2 H; Sir 41:19 L); 5 are `incomplete` spans
+whose left-out refs TVTMS converts to Greek refs the Studio Greek lacks (Jer 23:7, 23:8 H / L: MT / Latin 23:7–8 =
+TVTMS Greek 23:7–8, inside Swete's 23:40; Sir 5:15 L: Latin 6:1 = TVTMS Greek 6:1, inside Swete's 6:2); Jer 23:40 H / L
+and Sir 6:2 L, in the same spans, were not flagged at `0ba6960` and are not now. Still flagged, now at span level: Jer 10:4, 10:5, 10:9 H / L (shared
+Greek 10:5, above) and Sir 51:11–12 L (`elsewhere_held`, above).
+`tvtms.crosscheck_versification` (Saints level) gives the same: Hebrew 22,943 compared, 22,775 agree, 168 disagree, 23 no
+opinion (38 compared at span level, 12 `covers_part`, 3 `incomplete`); Latin 34,162 compared, 33,630 agree, 532
+disagree, 26 no opinion (84 at span level, 10 `covers_part`, 5 `incomplete`); vendored compact and original TVTMS.txt
+alike.
+With the committed exports Sir 1:1 Greek / Latin are `aligned` / `prologue_split_exact` (Greek 11 words of 246, Latin 15
+of 247; 4 Latin apparatus units, all in the Prologue, left out).
+
+Source-only verses (`mapping.unmapped_source_verses`, same inputs, no export reader): Greek 34 (1 of them the Sirach
+Prologue, kind `prologue`), Hebrew 261, Latin 434 (1 `prologue`).
 TVTMS gives no opinion for the Greek (the hub's own stream), so the Greek row is identical in both runs. Export-level
 statuses can differ from these (an absent export file is `missing_data`, an absent verse `missing_material`).
 
@@ -174,10 +249,10 @@ machine-readable `reason` (`refs.py`, `mapping.py`, `compare.py`, `versions/regi
 
 | Status | Meaning | Examples (`reason`) |
 | :--- | :--- | :--- |
-| `aligned` | a mapping exists and nothing below applies | Ps 9:22 Hebrew 10:1 (`one_to_one`); Ps 10:1 Latin 10:1+10:2 (`several_whole_source_verses`); `shared_source_verse_reviewed` (only Latin Sirach 42:1, whose division the versification docstring documents clause by clause) |
-| `missing_material` | the source covers the book/chapter but has no counterpart text here | MT for Dan 3:24–90 (`no_counterpart`); MT Jer 33:14–26 as source-only rows (`no_saints_counterpart`); a verse absent from a present export file (`verse_absent_in_export`); a versional module that covers the book but has an empty slot (`native_slot_empty`) |
+| `aligned` | a mapping exists and nothing below applies | Ps 9:22 Hebrew 10:1 (`one_to_one`); Ps 10:1 Latin 10:1+10:2 (`several_whole_source_verses`); `shared_source_verse_reviewed` (only Latin Sirach 42:1, whose division the versification docstring documents clause by clause); `prologue_split_exact` (export level: Greek / Latin Sir 1:1, the Prologue split off exactly, the text is the 1:1 part only) |
+| `missing_material` | the source covers the book/chapter but has no counterpart text here | MT for Dan 3:24–90 (`no_counterpart`); MT Jer 33:14–26 as source-only rows (`no_saints_counterpart`); the Sirach Prologue part of Greek / Latin 1:1 as a source-only row (`unnumbered_prologue`, kind `prologue`); a verse absent from a present export file (`verse_absent_in_export`); a versional module that covers the book but has an empty slot (`native_slot_empty`) |
 | `missing_data` | we hold no data for this language / witness here | Hebrew of Tobit, Wisdom, Sirach, 1–2 Maccabees and the NT (`language_lacks_book`); a book the export lacks that is outside the 70-book canon (`book_not_in_studio`); an absent export chapter file (`export_chapter_absent`); Peshitta OT (0-byte data files); a version not loaded (`version_not_loaded`), a loaded version that does not cover the book (`version_does_not_cover_book`), or a versional family whose only records are local-only, in open output (`excluded_from_open_output`) |
-| `uncertain_alignment` | a mapping exists but is doubtful | a source verse shared by several Saints verses (`shared_source_verse`, e.g. Latin Num 27:3 on Saints 27:3 and 27:4); two mapping sources disagree (`mapping_sources_disagree`); a verse or book the export holds but the pinned versification does not know (`not_in_pinned_versification`, [section 11](#11-snapshot-pinning-and-local-mode)); a pair signal `low_lexical_coverage`; a Swete reference the Studio Greek lacks (`printed_ref_not_in_studio_greek`) |
+| `uncertain_alignment` | a mapping exists but is doubtful | a source verse shared by several Saints verses (`shared_source_verse`, e.g. Latin Num 27:3 on Saints 27:3 and 27:4); two mapping sources disagree (`mapping_sources_disagree`; for TVTMS on a shared Studio Greek verse, at span level: section 2); a source verse that holds the Sirach Prologue followed by this verse (`source_verse_holds_prologue`: Greek / Latin Sir 1:1 at mapping level, and at export level when the split is not exact); a verse or book the export holds but the pinned versification does not know (`not_in_pinned_versification`, [section 11](#11-snapshot-pinning-and-local-mode)); a pair signal `low_lexical_coverage`; a Swete reference the Studio Greek lacks (`printed_ref_not_in_studio_greek`) |
 
 `excluded_from_open_output` reveals only that a local-only edition of that family was supplied for the book: no text,
 siglum, count or edition name ([section 16](#16-known-limits-and-owner-decisions), owner decision 7).
@@ -207,7 +282,19 @@ For each Saints verse and language, `mapping.SaintsRow` gives:
 - `shared`: for every ref that maps onto several Saints verses, its full target list and whether this verse is the
   `primary` (first) target. The first target holds most of the verse's text, but the split point is not known, so the
   row is `uncertain_alignment`;
-- `status` / `reason` ([section 3](#3-status-vocabulary-and-reason-codes)) and, with a second opinion, `opinions`.
+- `partial`: a reviewed partial source verse (`mapping.PARTIAL_SOURCES`: only Greek / Latin Sir 1:1, the Prologue
+  followed by 1:1) -> the entry; `row_texts` attaches only this verse's part when the split is exact (`LangTexts.parts`;
+  kept apparatus units re-indexed, `slot_index` -1, whole-verse positions in `source_word_index` / `source_slot_index`);
+- `status` / `reason` ([section 3](#3-status-vocabulary-and-reason-codes)) and, with a second opinion, `opinions`
+  (verse level) and `span_opinions` (an opinion about whole shared Studio Greek verses compared at span level, section
+  2; its `opinions` entry is then `None`; verdict `agree` / `covers_part` / `disagree` / `incomplete`, with `unshared`
+  for the verse-level conflicts on the span's unshared Greek verses, `via_conflicts` for its shared Greek verses
+  converted to refs none of their own Saints targets has, and, for the Studio refs of the span the opinion leaves out:
+  `elsewhere` (named at a Saints verse outside the span that the Studio does not give it: compared there),
+  `elsewhere_held` (named only at Saints verses the Studio also gives it: a disagreement; each entry's `how` says
+  whether the Studio gives the ref to that verse itself or only to the span it belongs to), `not_in_studio_stream`
+  (converted to Greek refs the Studio Greek lacks, listed: not compared, `incomplete`) and `unplaced` (named nowhere
+  and converted to no such Greek ref: a disagreement)).
 
 Consequences used downstream:
 
@@ -230,6 +317,19 @@ Per verse (`compare.compare_verse` → `VerseComparison`; `compare_chapter`, `co
 `keyed_apparatus_status`, `versions` (`version_columns`), `signals`, `warnings`, `mapping_opinions`. A keyed file that
 cannot be loaded is never skipped silently: the context and every verse carry `keyed_apparatus_unavailable` with the
 reason.
+
+Saints Sir 1:1 (Greek, Latin): the ref carries `partial` (`split` `exact` / `not_exact`); with an exact split `text` is
+the 1:1 part only (`text_scope: verse`), otherwise the whole source verse (`text_scope: shared_span`). The pack files no
+word of that source verse (the versification gives it no Saints verse), so `pack_filing` is `none` and `lemma_scope`
+`empty` with that reason: lexical findings are `undetermined`. The Prologue is the source-only row (kind `prologue`)
+before 1:1, with the Prologue text only when the split is exact (its `notes` say which). An apparatus unit kept from the
+split also carries `source_word_index` / `source_slot_index` (none today: the 4 Latin units are all in the Prologue).
+The English check (`english.check_book`) does the same: with an exact split the English 1:1 is compared with the 1:1
+part only; when the split is not exact (a newer local export) the group of Saints 1:1 gets none of the content checks
+(numbers, names, brackets, Diapsalma, lexical, apparatus) but one `content_checks_undetermined` finding
+(`uncertain_alignment` / `partial_source_split_not_exact`; `summary['groups_content_undetermined']`), and its
+Greek Prologue finding (`studio_greek_source_verse_without_saints_anchor`) takes its status / reason from
+`mapping.source_only_text`, as compare's row does (`uncertain_alignment` / `source_verse_holds_prologue` then).
 
 Versional families looked for (`compare.expected_families`): `targum` for Hebrew OT books, `vulgate_hebps` for Psalms,
 `peshitta` for NT books. Each record is one edition from one source (two Sefaria editions of Onkelos are two records),
@@ -359,7 +459,7 @@ Outputs carry `label: 'statistical'` (learned from co-occurrence over the commit
 | :--- | :--- | :--- | :--- |
 | Surface → lemma (`lemmatize.py`) | statistical | trained only on mapping rows with cardinality `'1'` and status `aligned`; `min_support 1`, `min_share 0.75`, prefix guard ≥ 3 chars; high-confidence set `hc_support 5`, `hc_share 0.9`, `hc_lift 2`, `hc_runner_up 0.6`; `ambiguity_margin 0.1`; fallback levels off (`use_fallback_levels 0`: they measured 0.63–0.70 Hebrew / 0.86–0.88 Greek precision). Unresolved stays unresolved | hold-out (Saints verse number % 10 == 0), committed exports + pack (manifest `0501fcf7…`), commit `fcf1044`, 5 Dec 2026 (lemmatizer build agent): resolution / precision proxy Greek 0.520 / 0.995 (54,795 tokens), Hebrew 0.627 / 0.987 (24,416), Latin 0.521 / 0.998 (47,754). The precision proxy counts a lemma as right if it is in the verse's pack set: an upper bound; no OSHB morphology in this checkout |
 | Lemma bridge (`bridge.py`) | statistical | units = Saints verses `aligned` in both languages with non-empty lemma sets; candidate if `cooc ≥ 3`, positive association, G² ≥ 10.83 (χ² 1 df, p < 0.001); top 5 per lemma both ways + 1:1 competitive linking; partners = kept links with Dice ≥ 0.5 × best Dice | committed pack `0501fcf7…`, commit `fcf1044`, 5 Dec 2026 (same agent): heb-grc 22,815 units → 20,966 kept links (2,890 linked 1:1); lat-grc 33,883 → 25,871 (3,774); lat-heb 22,779 → 21,113 (2,923). AUC separating true from shifted verse pairs 0.978 / 0.981 / 0.982 |
-| `low_lexical_coverage` signal | statistical | pair coverage (min of both directions) below the pair's 5th percentile: **heb-grc 0.3, lat-grc 0.2857, lat-heb 0.3333**, with ≥ 3 bridgeable lemmas on each side | `compare.measure_coverage_thresholds` over every Saints verse aligned in both languages, shared source verses excluded (n 22,383 / 33,253 / 22,381 with `opinions={}`; 22,244 / 32,847 / 22,202 with the TVTMS opinion; same percentiles), committed pack `0501fcf7…` and the bridge built from it, commit `fcf1044`; `DEFAULT_THRESHOLDS['low_lexical_coverage']['measured_on']` |
+| `low_lexical_coverage` signal | statistical | pair coverage (min of both directions) below the pair's 5th percentile: **heb-grc 0.3, lat-grc 0.2857, lat-heb 0.3333**, with ≥ 3 bridgeable lemmas on each side | `compare.measure_coverage_thresholds` over every Saints verse aligned in both languages, shared source verses excluded (n 22,383 / 33,253 / 22,381 with `opinions={}`; 22,244 / 32,847 / 22,202 with the TVTMS opinion, 22,244 / 32,847 / 22,212 with its span gate of 5 Dec 2026; same percentiles), committed pack `0501fcf7…` and the bridge built from it, commit `fcf1044`; `DEFAULT_THRESHOLDS['low_lexical_coverage']['measured_on']` |
 | `lexical_relation` of apparatus units | statistical (lemmatizer) | [section 5](#apparatus-units-the-lexical_relation-contract) | counts in section 5 |
 | Length ratio | heuristic | word tokens a / b against the book median; outlier below 0.6 × or above 1.67 × | fixed |
 | Proper names | heuristic | transliteration similarity ≥ 0.6 (`name_similarity`) | fixed |
@@ -433,6 +533,49 @@ until signed off; nothing is promoted, merged or published by this layer.
   `source_label` (`<root folder name>/<relative path>`); the absolute path is the runtime attribute `local_path`, never
   serialised.
 
+### Paths, licence text, the Concordance pack and manifests (repairs of 5 Dec 2026)
+
+Codex QA of `0ba6960` verified several ways into open output; the gate now closes them (synthetic markers only,
+`tests/test_trilingual_rights.py`).
+
+- **Paths as supplied and as resolved.** A quarantine marker (`05_Tier5`, `Quarantined`, `.local-nc-only`, matched
+  case-insensitively after NFKC) on the path as given **or** on its resolved form (`os.path.realpath`: a symlink, or a
+  Windows junction on Python 3.8+) makes the material `local_only`. `exports.gate_paths` also checks the absolute form
+  that keeps `..` (`<link>/..` is judged as the OS opens it, not as `os.path.abspath` collapses it). A string relative
+  to another base (a file's path inside the exports root, a record's portable `source_path` / `source_label`) is
+  judged on its own text only (`exports.label_is_local_only`), so the decision never depends on the working
+  directory. Hard links into quarantine cannot be seen from a path.
+- **Licence text** (`exports.licence_verdict`, `classify_distribution`). Labels are NFKC-normalised and every dash,
+  minus, underscore, dot, slash and space variant is folded. Explicit restrictions are checked first and win:
+  NonCommercial / NoDerivatives in any spelling (`CC BY-NC-SA`, `CC BY–NC`, `CC BY−ND`, glued `CCBYNC`,
+  `NonCommercial`), "non-commercial", "GPL (non-commercial only)", "Not Public Domain", ©, "all rights reserved".
+  A negation or condition next to an open token closes the label. Anything else must pass an exact open-licence
+  grammar; free text (notes, descriptions) is checked for explicit restrictions only. The new grammar is never more
+  open than the earlier gate (checked on two label corpora against `0ba6960`: nothing newly open).
+- **The Concordance pack** (`pack.ConcordancePack`). Licence labels are gathered from anywhere in a pack file's
+  metadata and in `manifest.json` (case variants of the name included), scoped to their file or language; the
+  strictest wins, and an unreadable or ill-shaped manifest makes every stream `local_only`. In open mode a
+  `local_only` stream is left out before anything is derived from it (`local_only_pack_excluded`); the CLI refuses an
+  open run with such a pack (exit 2) and `--include-local-only` loads and labels it. The bridge and lemmatizer caches
+  record the pack's rights (`pack_rights`) and are never reused by a run that holds a stream differently. Library
+  entry points do the same: an open `compare.CompareContext` or `english.EnglishCheckContext` handed a pack loaded in
+  local mode reads it through `pack.open_pack` and refuses a bridge or lemmatizer whose own `pack_rights` record a
+  local-only stream, whatever pack it is handed with (`compare.open_mode_pack`; one recording no `pack_rights` is
+  refused when the pack holds a local-only stream); an open English check also refuses a local `compare_context` and
+  reads a local reader through the open gate, and an open `report.ReportWriter` refuses to write a bridge summary
+  built from a local-only stream (`write_bridge`). The `default()` constructors build the pack in the context's own
+  mode. The English owner opt-in (`CTS_TRILINGUAL_ENGLISH_OPEN` / `owner_declares_open`) checks an absolute or
+  existing source path as supplied and resolved; any other source string is a display label, judged on its own text.
+- **Sefaria licence manifests.** A `LICENCE_MANIFEST.json` / `LICENSE_MANIFEST.json` that is present but malformed,
+  unreadable, too deeply nested or of an invalid shape makes every record below it `local_only`
+  (`manifest_unreadable_or_invalid`, listed in `LoadReport.invalid_manifests`), on the file and directory entry
+  points alike. The chain is read along the supplied **and** the resolved path. Several manifests in one folder all
+  apply and the most restrictive wins (`folders_with_several_manifests`, coverage `complete: false`). A row with a
+  multi-segment path matches only by exact path, a unique suffix or sha256; a bare-name row only by a unique file
+  name or title.
+- **The lemmatizer fingerprint** of an open run leaves out export files that are local-only by their path, so moving
+  a folder into quarantine invalidates the cache.
+
 ### Decisions
 
 **Vulgate_HebPs (CrossWire, Jerome's Psalter *iuxta Hebraeos*) — `local_only` (tier 5) by default.** CrossWire / CCEL
@@ -471,7 +614,10 @@ says Public Domain); Targum Sheni and Neofiti → `unknown` → `local_only`. Se
 
 The repository `Dotty777/Greek-Translation` states no licence (no LICENSE file at the pinned commit), so the English is
 `local_only` (`vendored/english_sources.json`: `distribution_default`) unless the owner declares it open
-(`CTS_TRILINGUAL_ENGLISH_OPEN=1` or `owner_declares_open=True`). Open CLI runs skip the English reports with a note naming
+(`CTS_TRILINGUAL_ENGLISH_OPEN=1` or `owner_declares_open=True`). The opt-in only replaces the missing licence: an
+English folder or file under a quarantine folder, as supplied or resolved, stays `local_only` whatever it says, in the
+CLI and in the library entry points (`english.load_english`, and `parse_txt` / `parse_verses_json` with a `source`
+path; `exports.distribution_for_path`). Open CLI runs skip the English reports with a note naming
 `--include-local-only` and the env opt-in; in open-only `to_dict()` output of a local-only English no English word of
 the source appears (`english_fragments: withheld`). Saints English is the only official English; the retired
 `Modern-English-*` folders are never read or fetched.
@@ -810,8 +956,42 @@ Every one of these keeps its conservative default (owner policy of 5 Dec 2026); 
 10. **Tobit in the CLI.** Source-only rendering of a non-canon book exists in the library only; whether `--book tobit`
     should reach it is open.
 11. **Brooke–McLean Gen 7:4** was visually verified by a Codex agent; no human sign-off.
+12. **Sirach 1:1 partial source and the TVTMS span rule** (numbering fix of 5 Dec 2026, build agent; confirmed cases
+    from a Codex QA of `0ba6960`; no human sign-off). `mapping.PARTIAL_SOURCES` reuses the Concordance site's verified
+    split; the span rule counts a TVTMS answer that covers part of a shared-Greek span as consistent only when every
+    Studio ref it leaves out is named at another Saints verse that the Studio does not give that ref (strict equality
+    would flag 11 language spans: Exod 39:13–14, Lev 8:18–19, Num 21:19–20, Prov 31:24–25 H / L, Num 27:3–4, Ps
+    12:1–2 H, Sir 41:18–19 L; Sir 51:11–12 L stays flagged because the Studio gives Saints 51:10, TVTMS's landing
+    verse, Latin 51:15 too), and it does not compare a span whose left-out Studio refs TVTMS converts to Greek refs the
+    Studio Greek lacks (`incomplete`, no flag: Jer 23:7–8, 23:40 H / L, Sir 5:15, 6:2 L). The `covers_part` rows no
+    longer flagged that nobody has reviewed yet: Exod 39:13 H / L (LXX Exod 36–39 order; TVTMS puts MT 39:33 / Latin
+    39:32 at Saints 39:12, which the Studio gives no MT), Num 21:20 H / L, Ps 12:2 H, Prov 31:25 H / L (now
+    `shared_source_verse`), Latin Sir 41:19; each carries a note naming where TVTMS places its ref, and that landing
+    verse is still flagged. The `incomplete` rows: whether Swete's Jer 23:40 and Sir 6:2 really hold the text TVTMS
+    numbers Greek 23:7–8 and 6:1 was read on the export text (Greek 23:40 = MT 23:40 followed by 23:7–8; Greek 6:2 =
+    Latin 6:1 followed by 6:2), not reviewed by a human; Jer 23:7–8 H / L and Sir 5:15 L were flagged at `0ba6960`.
+    Confirm all three.
+13. **Conservative licence-text closures** (rights repairs of 5 Dec 2026, build agent; fail closed, never more open
+    than before). Labels that now read `unknown` or restricted although they may be genuinely open: a lower-case
+    bracketed qualifier not on the attribution allowlist, a country name, an `r` / `tm` or trademark sign next to an
+    open token, and some attribution tails. No committed or real input label changes its decision; two vendored MIT
+    project-data description strings would read closed but are not classified at runtime. Confirm or relax.
 
 ### Known limits (each with its input)
+
+- **Rights items still open at the intermediate checkpoint** (adversarial verification of the rights repairs,
+  synthetic inputs; queued for the next repair round). A Concordance pack licence given only as a Creative Commons deed
+  URL (e.g. `.../licenses/by-nc/4.0/`) is not read, so a stream labelled that way is not left out of open output; a
+  Sefaria manifest row whose licence is a URL, and a Sefaria version file's `License` / `LICENSE` key (case
+  variants of `license`), are not read either; restrictions stated only as booleans (`"noncommercial": true`), as
+  mapping keys or in nested objects are not seen; a `--tvtms` file under a quarantine folder is used in open runs.
+- **Other items still open at the intermediate checkpoint** (queued for the next round): the output-safety repairs
+  (report / quotation writers, the `--out a/../b` spelling, an output folder inside another checkout or an
+  exports-root subfolder, `--out` equal to `--cache-dir` on a first run) are not in this checkpoint; the bridge
+  statistics differ between a cold and a warm cache; the CLI does not yet report an invalid Sefaria manifest in the
+  open versions import / summary, and says "no stated licence" where an English source is withheld for quarantine;
+  two Windows review items (cp1252 console encoding; CRLF line endings in records) are open; the TVTMS concatenation
+  and `before_saints` numbering items remain.
 
 - **Quotation recall about 0.55, in-sample.** 148 / 270 = 0.548 of Swete's `ot_order` primary pairs (0.582 with the
   numbering check; `nt_order` 144 / 256 = 0.5625), committed Greek exports, quotations build agent, 5 Dec 2026. The
@@ -835,6 +1015,22 @@ Every one of these keeps its conservative default (owner policy of 5 Dec 2026); 
 - **Swete's apparatus in First1KGreek** is future work (section 13).
 - The pack files a shared source verse's lemmas under its first Saints target only, so lexical findings on secondary
   targets are `undetermined`. The coverage thresholds are tied to pack `0501fcf7…` (section 7).
+- **Sirach 1:1** has no pack lemmas (the pack leaves the Prologue + 1:1 source verse out as an extra-site verse), so
+  its lexical findings are `undetermined`; the split record keeps the whole verse's witness readings, rationale and
+  confidence (only `critical_text` and the apparatus are cut); `quotations.map_ref('sirach', 1, 1)` still answers
+  `no_saints_counterpart` (no Sirach ref is in Swete's NT table).
+- **TVTMS span gate:** a span-level `disagree` flags every verse of the span, also a verse whose own ref is not in
+  question (Jer 10:4, 10:5, 10:9: the conflict is on the shared Greek 10:5, whose targets are Saints 10:9 and 10:4;
+  Sir 51:12 L: the left-out ref is Latin 51:15, a ref of Saints 51:11); the cause is in the span note. A `covers_part`
+  verse is not flagged although TVTMS places its ref elsewhere (only the landing verse is; the note says so), and a
+  verse whose ref TVTMS converts from another span verse's unshared Greek verse is likewise only noted. An
+  `incomplete` span is not compared at all: TVTMS's conversion of the Studio Greek drops Greek refs the Studio Greek
+  lacks (`Tvtms.studio_refs` inventory filter), and where the Studio Greek holds that text is not checked (Jer 23:7,
+  23:8, 23:40 H / L; Sir 5:15, 6:2 L; `tvtms.crosscheck_versification` counts them as `span_incomplete`, in
+  `no_opinion`). Latin Sir 33:32–33 (via Greek 30:40) stays flagged although its left-out refs are of the same kind
+  (TVTMS Greek 33:31–33): TVTMS gives the span no Latin at all (one side empty). An opinion that declares the span
+  scope without `by_greek_ref` is compared as a whole span only, and one without `source_greek_refs` reports every
+  left-out ref it names nowhere as `unplaced`.
 - The English check reports base differences, not errors: the English translates Rahlfs–Hanhart (OT), the Old Greek of
   Daniel and NA28 (NT), while the critical text is Swete-based with Theodotion Daniel. NT `apparatus_translation_impact`
   findings are numerous because the apparatus carries single-manuscript transcriptions (flagged

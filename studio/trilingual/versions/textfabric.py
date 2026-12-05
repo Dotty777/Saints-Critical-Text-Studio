@@ -261,7 +261,7 @@ def load_record(path: Union[str, Path], licence: Optional[str] = None, language:
     corpus = TfCorpus(path)
     p = Path(path)
     labels = [{"source": "caller (licence=; restriction only)", "licence": licence, "evidence": False}] if licence else []
-    decision = R.decide_rights(labels, tier=tier, path=str(p.absolute()),
+    decision = R.decide_rights(labels, tier=tier, path=R.gate_paths(p),
                                force_local=[(R.RIGHTS_ALWAYS_LOCAL, "Text-Fabric corpora are always local_only "
                                                                      "(build spec section 6)")])
     decision["profile_applied"] = bool(apply_profile)

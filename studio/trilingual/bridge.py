@@ -62,6 +62,7 @@ from pathlib import Path
 from typing import Any, Dict, FrozenSet, Iterable, List, Mapping, Optional, Sequence, Set, Tuple, Union
 
 from .lemmatize import write_cache_bytes
+from .pack import cache_rights, same_cache_source
 from .refs import PRESENT, STATUS_ALIGNED, books as all_books, norm_lang, pack_code
 
 SCHEMA = "saints-trilingual-bridge/v1"
@@ -308,7 +309,7 @@ class Bridge:
                 cached = cls.load(cache_path)
             except (OSError, EOFError, ValueError, KeyError):    # unreadable / truncated cache: rebuild
                 cached = None
-            if cached is not None and cached.params == prm and cached.source == source_info(pack):
+            if cached is not None and cached.params == prm and same_cache_source(cached.source, source_info(pack)):
                 return cached
         bridge = cls.build(pack, params=prm)
         if cache_path is not None:
@@ -323,11 +324,13 @@ def source_info(pack: Any) -> Dict[str, Any]:
     """What a cache was built from, independent of line endings and of gzip bytes (``snapshot.pack_fingerprint``:
     a Windows checkout with ``core.autocrlf`` or a re-compressed pack reuses the cache): the cache algorithm
     version (``VERSION``), the pack manifest's text sha256 (CR LF -> LF) and per pack file the text digest of its
-    DECOMPRESSED payload (``None`` when absent)."""
+    DECOMPRESSED payload (``None`` when absent); and ``pack_rights`` (``pack.cache_rights``: per stream its
+    distribution and whether its content was used), so a bridge learnt from a local-only stream is never reused by
+    an open run, which rebuilds it without the stream (``pack.same_cache_source``)."""
     from .snapshot import pack_fingerprint
     fp = pack_fingerprint(pack.pack_dir)
     return {"pack_manifest_sha256": fp["manifest_sha256"], "pack_files": dict(sorted(fp["files"].items())),
-            "algorithm_version": VERSION}
+            "algorithm_version": VERSION, "pack_rights": cache_rights(pack)}
 
 
 def _learn_pair(pack: Any, a: str, b: str, units: Sequence[Tuple[int, FrozenSet[int], FrozenSet[int]]],

@@ -49,7 +49,7 @@ if str(Path(__file__).resolve().parent) not in sys.path:
 
 import trilingual_fixtures as fx  # noqa: E402
 
-from studio import catalog  # noqa: E402
+from studio import catalog, concordance_site  # noqa: E402
 from studio.exporter import KNOWN_TIER5_SIGLA  # noqa: E402
 from studio.lexica import versification as vf  # noqa: E402
 from studio.trilingual import (  # noqa: E402
@@ -577,6 +577,11 @@ class MappingTests(_TempDirCase):
     def test_reviewed_shared_table(self):
         for (lang, book, c, v) in mapping.REVIEWED_SHARED:   # drift guard: every entry is still shared
             self.assertGreater(len(vf.to_saints(lang, book, c, v)), 1, (lang, book, c, v))
+        # the citation names the Saints verses the mapping gives (not the Studio Greek numbers 41:24/23)
+        note = mapping.REVIEWED_SHARED[("latin", "sirach", 42, 1)]
+        saints = sorted(vf.to_saints("latin", "sirach", 42, 1))
+        self.assertEqual(saints, [(41, 26), (41, 27), (42, 1)])
+        self.assertIn("Saints 41:27, 41:26, 42:1", note)
         for v in (26, 27):
             m = mapping.saints_row("sirach", 41, v)["latin"]
             self._assert(m, [(42, 1)], "1", STATUS_ALIGNED, mapping.REASON_SHARED_REVIEWED)
@@ -605,10 +610,527 @@ class MappingTests(_TempDirCase):
         with self.assertRaises(ValueError):
             mapping.saints_row("psalms", 9, 22, opinions={mapping.PRIMARY_OPINION: {}})
 
+    # --- Sirach 1:1: the Studio Greek / native Vulgate source verse holds the Prologue followed by 1:1 ------------
+
+    _SIR_MARKER = {"greek": concordance_site.SIRACH_SPLIT, "latin": concordance_site.SIRACH_SPLIT_LAT}
+
+    def test_sirach_1_1_is_a_reviewed_partial_source(self):
+        """Saints Sir 1:1 has its Greek and Latin in source 1:1 after the Prologue: mapping level uncertain (the
+        split is checked on the export text), never missing_material / no_counterpart -- without any opinion."""
+        for lang, code in (("greek", "grc"), ("latin", "lat")):
+            part = mapping.PARTIAL_SOURCES[(lang, "sirach", 1, 1)]
+            # drift guard: the pinned versification still gives source 1:1 no Saints verse
+            self.assertEqual(vf.from_saints(lang, "sirach", 1, 1), [], lang)
+            self.assertEqual(vf.to_saints(lang, "sirach", 1, 1), [], lang)
+            self.assertIn(1, vf.inventory(lang)["sirach"][1])
+            self.assertEqual((part.source, part.saints, part.code, part.marker),
+                             ((1, 1), (1, 1), code, concordance_site.SIRACH_SPLIT_BY_LANG[code]))
+            for opinions in (None, {}):
+                m = mapping.saints_row("sirach", 1, 1, opinions=opinions)[lang]
+                self._assert(m, [(1, 1)], "1", STATUS_UNCERTAIN, mapping.REASON_HOLDS_PROLOGUE)
+                self.assertEqual(dict(m.partial), {(1, 1): part})
+                self.assertEqual(m.opinions[mapping.PRIMARY_OPINION], ((1, 1),))
+                self.assertTrue(any("Prologue" in n and "split_sirach_prologue" in n for n in m.notes), m.notes)
+                d = m.to_dict()
+                self.assertEqual(d["partial"][0]["source"], [1, 1])
+                self.assertEqual(d["partial"][0]["split_by"], "studio.concordance_site.split_sirach_prologue")
+                json.dumps(d, ensure_ascii=False)
+            self.assertEqual(mapping.status_counts(["sirach"])[lang]["reason:" + mapping.REASON_HOLDS_PROLOGUE], 1)
+            # the next verse is untouched
+            nxt = mapping.saints_row("sirach", 1, 2)[lang]
+            self.assertEqual(dict(nxt.partial), {})
+            self.assertNotEqual(nxt.reason, mapping.REASON_HOLDS_PROLOGUE)
+            # the Prologue part stays a source-only row (kind 'prologue'), placed before Saints 1:1
+            u = next(u for u in mapping.unmapped_source_verses(lang, "sirach") if u.ref == (1, 1))
+            self.assertEqual((u.kind, u.status, u.reason, u.after_saints, u.after_source),
+                             (mapping.KIND_PROLOGUE, STATUS_MISSING_MATERIAL, mapping.REASON_UNNUMBERED_PROLOGUE,
+                              (0, 0), None))
+            self.assertIsNotNone(u.extra_site_anchor)            # an extra-site verse (the pack's coverage counts it)
+            self.assertIs(mapping.partial_source_of(lang, "sirach", (1, 1)), part)
+            self.assertIsNone(mapping.partial_source_of(lang, "sirach", (1, 2)))
+        self.assertEqual(mapping.saints_row("sirach", 1, 1)["hebrew"].status, STATUS_MISSING_DATA)
+        self.assertEqual(sorted(mapping.PARTIAL_SOURCES), [("greek", "sirach", 1, 1), ("latin", "sirach", 1, 1)])
+
+    def test_partial_source_not_applied_when_the_versification_moves(self):
+        """An entry the pinned versification has overtaken is not applied, and a note says so."""
+        real = vf.to_saints
+
+        def moved(lang, book, c, v):
+            if (lang, book, c, v) == ("latin", "sirach", 1, 1):
+                return [(1, 2)]
+            return real(lang, book, c, v)
+
+        with mock.patch.object(vf, "to_saints", side_effect=moved):
+            m = mapping.saints_row("sirach", 1, 1)["latin"]
+            self.assertEqual(dict(m.partial), {})
+            self._assert(m, [], "0", STATUS_MISSING_MATERIAL, mapping.REASON_NO_COUNTERPART)
+            self.assertTrue(any("PARTIAL_SOURCES entry" in n and "not applied" in n for n in m.notes), m.notes)
+            self.assertIsNone(mapping.partial_source_of("latin", "sirach", (1, 1)))
+        self.assertEqual(dict(mapping.saints_row("sirach", 1, 1)["latin"].partial),
+                         {(1, 1): mapping.PARTIAL_SOURCES[("latin", "sirach", 1, 1)]})
+
+    def test_partial_source_mapped_to_its_saints_verse_alone_keeps_the_prologue_row(self):
+        """If the versification comes to map source 1:1 to Saints 1:1 alone, the entry still applies (the split is
+        still needed) and the Prologue part stays listed -- as concordance_site.critical_text_rows keeps its
+        unplaced Prologue row in that case -- so no text is dropped silently."""
+        real_to, real_from = vf.to_saints, vf.from_saints
+        key = ("latin", "sirach", 1, 1)
+        part = mapping.PARTIAL_SOURCES[key]
+        prologue, rest = "Multorum nobis et magnorum", self._SIR_MARKER["latin"] + " et cum illo fuit"
+        rd = self._sirach_tree("mapped", {"latin": prologue + " " + rest})
+        with mock.patch.object(vf, "to_saints", side_effect=lambda *a, **k: [(1, 1)] if a == key else real_to(*a, **k)), \
+                mock.patch.object(vf, "from_saints",
+                                  side_effect=lambda *a, **k: [(1, 1)] if a == key else real_from(*a, **k)):
+            m = mapping.saints_row("sirach", 1, 1, opinions={})["latin"]
+            self._assert(m, [(1, 1)], "1", STATUS_UNCERTAIN, mapping.REASON_HOLDS_PROLOGUE)
+            self.assertEqual(dict(m.partial), {(1, 1): part})
+            self.assertIs(mapping.partial_source_of("latin", "sirach", (1, 1)), part)
+            rows = [u for u in mapping.unmapped_source_verses("latin", "sirach") if u.ref == (1, 1)]
+            self.assertEqual(len(rows), 1, rows)
+            u = rows[0]
+            self.assertEqual((u.kind, u.reason, u.after_saints, u.after_source, u.extra_site_anchor),
+                             (mapping.KIND_PROLOGUE, mapping.REASON_UNNUMBERED_PROLOGUE, (0, 0), None, None))
+            self.assertTrue(any("maps the whole source verse to Saints 1:1" in n for n in u.notes), u.notes)
+            x = mapping.row_texts(mapping.saints_row("sirach", 1, 1, opinions={}), rd)["latin"]
+            self.assertEqual((x.status, x.reason, x.texts), (STATUS_ALIGNED, mapping.REASON_PROLOGUE_SPLIT,
+                                                             [((1, 1), rest)]))
+            self.assertEqual(mapping.source_only_text(u, rd.verse("latin", "sirach", 1, 1))[0], prologue)
+            # the Prologue row comes first (before the first verse of the book), as before
+            self.assertEqual(mapping.unmapped_source_verses("latin", "sirach")[0].ref, (1, 1))
+        self.assertIsNotNone(next(u for u in mapping.unmapped_source_verses("latin", "sirach")
+                                  if u.ref == (1, 1)).extra_site_anchor)
+
+    def _sirach_tree(self, name, texts, apparatus=None):
+        """Synthetic Sirach 1 (verses 1-2) in Greek and Latin; ``texts[lang]`` is the text of source 1:1."""
+        root = self.tmp / name
+        for lang, text in texts.items():
+            v1 = fx.verse_row(1, text, {fx.OPEN_WITNESSES[lang][0]["siglum"]: text},
+                              apparatus=(apparatus or {}).get(lang, ()))
+            fx.write_chapter(root, fx.chapter_payload(lang, "sirach", 1, {1: v1, 2: "%s sirach 1:2" % lang}))
+        return exports.ExportsReader(root)
+
+    def _unit(self, lang, lemma, word_index, slot_index=None):
+        sig = [w["siglum"] for w in fx.OPEN_WITNESSES[lang]]
+        u = fx.apparatus_unit(lemma, sig[:1], [("x", sig[1:2])])
+        u["word_index"] = word_index
+        if slot_index is not None:
+            u["slot_index"] = slot_index
+        return u
+
+    def test_sirach_1_1_texts_exact_split(self):
+        prologue = {"greek": "Πολλῶν καὶ μεγάλων ἡμῖν διὰ τοῦ νόμου δεδομένων", "latin": "Multorum nobis et magnorum"}
+        rest = {lang: self._SIR_MARKER[lang] + (" καὶ μετ᾽ αὐτοῦ ἐστιν" if lang == "greek" else " et cum illo fuit")
+                for lang in prologue}
+        texts = {lang: prologue[lang] + " " + rest[lang] for lang in prologue}
+        k = {lang: len(prologue[lang].split()) for lang in prologue}
+        # the kept unit has a collation slot (of the whole source verse) that is not its word offset
+        app = {lang: [self._unit(lang, "p", 1, 1), self._unit(lang, "r", k[lang] + 1, k[lang] + 3)] for lang in prologue}
+        rd = self._sirach_tree("exact", texts, app)
+        row = mapping.saints_row("sirach", 1, 1)
+        t = mapping.row_texts(row, rd)
+        fx.check_texts(self, row, t)
+        for lang, code in (("greek", "grc"), ("latin", "lat")):
+            x = t[lang]
+            self.assertEqual((x.status, x.reason), (STATUS_ALIGNED, mapping.REASON_PROLOGUE_SPLIT), x.notes)
+            self.assertEqual(x.texts, [((1, 1), rest[lang])])
+            self.assertEqual(x.texts[0][1], concordance_site.split_sirach_prologue(texts[lang], code)[1])
+            self.assertEqual(rd.verse(lang, "sirach", 1, 1).text, texts[lang])      # the reader is untouched
+            info = dict(x.parts[(1, 1)])
+            self.assertEqual((info["split"], info["left_out_words"], info["part_words"], info["source_words"]),
+                             ("exact", k[lang], len(rest[lang].split()), len(texts[lang].split())))
+            self.assertEqual((info["apparatus_units_left_out"], info["apparatus_units_kept"]), (1, 1))
+            (unit,) = x.lookups[0].record.apparatus                  # the 1:1 unit, re-indexed into the part
+            self.assertEqual((unit["lemma"], unit["word_index"]), ("r", 1))
+            # the whole-verse collation slot has no exact counterpart in the part: -1, the originals kept
+            self.assertEqual((unit["slot_index"], unit["source_slot_index"], unit["source_word_index"]),
+                             (-1, k[lang] + 3, k[lang] + 1))
+            orig = [u for u in rd.verse(lang, "sirach", 1, 1).record.apparatus if u["lemma"] == "r"][0]
+            self.assertEqual((orig["slot_index"], orig["word_index"]), (k[lang] + 3, k[lang] + 1))  # reader untouched
+            self.assertTrue(any("split exact" in n for n in x.notes), x.notes)
+            json.dumps(x.to_dict(), ensure_ascii=False)
+            # the source-only row of the Prologue shows the Prologue only
+            u = next(u for u in mapping.unmapped_source_verses(lang, "sirach") if u.ref == (1, 1))
+            text, status, reason, notes = mapping.source_only_text(u, rd.verse(lang, "sirach", 1, 1))
+            self.assertEqual((text, status, reason), (prologue[lang], STATUS_MISSING_MATERIAL,
+                                                      mapping.REASON_UNNUMBERED_PROLOGUE))
+            self.assertTrue(any("split exact" in n for n in notes), notes)
+        self.assertEqual(t["latin"].texts[0][1], rest["latin"])
+
+    def test_sirach_1_1_texts_split_not_exact_stays_uncertain(self):
+        """The marker missing, doubled, or with no Prologue before it: the whole verse, uncertain, said so."""
+        for name, lang, text in (
+                ("missing", "greek", "Πολλῶν καὶ μεγάλων ἡμῖν πᾶσα σοφία"),
+                ("doubled", "greek", "Πολλῶν %s καὶ %s ἐστιν" % (self._SIR_MARKER["greek"], self._SIR_MARKER["greek"])),
+                ("no_prologue", "greek", self._SIR_MARKER["greek"] + " καὶ μετ᾽ αὐτοῦ"),
+                ("missing", "latin", "Multorum nobis et magnorum omnis sapientia"),
+                ("doubled", "latin", "Multorum %s et %s" % (self._SIR_MARKER["latin"], self._SIR_MARKER["latin"]))):
+            with self.subTest(name=name, lang=lang):
+                rd = self._sirach_tree("%s_%s" % (name, lang), {lang: text}, {lang: [self._unit(lang, "p", 0)]})
+                row = mapping.saints_row("sirach", 1, 1)
+                x = mapping.row_texts(row, rd)[lang]
+                self.assertEqual((x.status, x.reason), (STATUS_UNCERTAIN, mapping.REASON_HOLDS_PROLOGUE))
+                self.assertEqual(x.texts, [((1, 1), text)])
+                self.assertEqual(dict(x.parts[(1, 1)])["split"], "not_exact")
+                self.assertEqual(len(x.lookups[0].record.apparatus), 1)          # nothing dropped
+                self.assertTrue(any("not found exactly once" in n for n in x.notes), x.notes)
+                u = next(u for u in mapping.unmapped_source_verses(lang, "sirach") if u.ref == (1, 1))
+                got = mapping.source_only_text(u, rd.verse(lang, "sirach", 1, 1))
+                self.assertEqual(got[:3], (text, STATUS_UNCERTAIN, mapping.REASON_HOLDS_PROLOGUE))
+        # the verse absent from the export: missing_material as for any verse, no split attempted
+        fx.write_chapter(self.tmp / "absent", fx.chapter_payload("greek", "sirach", 1, {2: "grc sirach 1:2"}))
+        x = mapping.row_texts(mapping.saints_row("sirach", 1, 1), exports.ExportsReader(self.tmp / "absent"))["greek"]
+        self.assertEqual(x.status, STATUS_MISSING_MATERIAL)
+        self.assertEqual(dict(x.parts), {})
+
+    # --- second opinions about whole shared Studio Greek verses: compared at span level --------------------------
+
+    @staticmethod
+    def _scoped(table, scope=mapping.OPINION_SCOPE_GREEK_SOURCE):
+        """A callable opinion that answers like the Studio except in ``table`` ((lang, book, c, v) -> refs)."""
+        def fn(lang, book, c, v):
+            if lang not in ("hebrew", "latin"):
+                return None
+            key = (lang, book, c, v)
+            return table[key] if key in table else vf.from_saints(lang, book, c, v)
+        if scope is not None:
+            fn.opinion_scope = scope
+        return fn
+
+    def test_span_opinion_agrees_or_covers_part(self):
+        """Studio Greek Lev 8:18 is shared by Saints 8:18-19 (Hebrew 8:18 / 8:19): an opinion of whole-Greek-verse
+        scope that answers 'Hebrew 8:18' for both is a statement about the span; with Hebrew 8:19 placed at another
+        Saints verse it is consistent -- no verse-level disagreement, the span provenance recorded."""
+        self.assertEqual(mapping.greek_span("leviticus", 8, 19), (((8, 18), (8, 19)), ((8, 18),)))
+        self.assertEqual(mapping.greek_span("leviticus", 8, 17), (((8, 17),), ()))
+        table = {(l, "leviticus", 8, v): [(8, 18)] for l in ("hebrew", "latin") for v in (18, 19)}
+        table.update({(l, "leviticus", 8, 20): [(8, 19), (8, 20)] for l in ("hebrew", "latin")})
+        fn = self._scoped(table)
+        for v in (18, 19):
+            m = mapping.saints_row("leviticus", 8, v, opinions={"tvtms": fn})["hebrew"]
+            self._assert(m, [(8, v)], "1", STATUS_ALIGNED, mapping.REASON_ONE_TO_ONE)
+            self.assertIsNone(m.opinions["tvtms"])                    # no verse-level opinion
+            sp = m.span_opinions["tvtms"]
+            self.assertEqual((sp.saints, sp.via, sp.opinion, sp.studio, sp.verdict),
+                             (((8, 18), (8, 19)), ((8, 18),), ((8, 18),), ((8, 18), (8, 19)), mapping.SPAN_COVERS_PART))
+            self.assertEqual(dict(sp.elsewhere), {(8, 19): ((8, 20),)})
+            self.assertTrue(any("span Saints 8:18-19 via Greek 8:18" in n for n in m.notes), m.notes)
+            self.assertEqual(m.to_dict()["span_opinions"]["tvtms"]["verdict"], "covers_part")
+            # the verse whose own ref the opinion names outside the span says so (visible, not flagged)
+            moved = [n for n in m.notes if "names this verse's hebrew 8:19 at Saints 8:20 only" in n]
+            self.assertEqual(len(moved), 1 if v == 19 else 0, m.notes)
+        # the same answers from an opinion that does not declare the scope: compared per verse, as before
+        plain = self._scoped(table, scope=None)
+        m = mapping.saints_row("leviticus", 8, 19, opinions={"tvtms": plain})["hebrew"]
+        self.assertEqual((m.status, m.reason), (STATUS_UNCERTAIN, mapping.REASON_SOURCES_DISAGREE))
+        self.assertEqual(m.opinions["tvtms"], ((8, 18),))
+        self.assertEqual(dict(m.span_opinions), {})
+        # an unshared Greek verse is compared per verse even for a scoped opinion
+        m = mapping.saints_row("leviticus", 8, 17, opinions={"tvtms": self._scoped({("hebrew", "leviticus", 8, 17): [(8, 16)]})})["hebrew"]
+        self.assertEqual((m.status, m.opinions["tvtms"], dict(m.span_opinions)),
+                         (STATUS_UNCERTAIN, ((8, 16),), {}))
+        # equal over the span: agree
+        m = mapping.saints_row("leviticus", 8, 19, opinions={"tvtms": self._scoped({})})["latin"]
+        self.assertEqual((m.status, m.span_opinions["tvtms"].verdict), (STATUS_ALIGNED, mapping.SPAN_AGREE))
+
+    def test_span_opinion_genuine_disagreement_is_flagged(self):
+        """A scoped opinion that names a ref the Studio maps outside the span, or places a ref of the span
+        nowhere, disagrees at span level: every verse of the span is uncertain, the span named."""
+        cases = {
+            # Hebrew 8:19 named for the span but placed nowhere else in the book
+            "unplaced": {("hebrew", "leviticus", 8, 18): [(8, 18)], ("hebrew", "leviticus", 8, 19): [(8, 18)],
+                         ("hebrew", "leviticus", 8, 20): [(8, 21)], ("hebrew", "leviticus", 8, 21): [(8, 21)]},
+            # Hebrew 8:22 (Saints 8:22's) named for the span
+            "outside": {("hebrew", "leviticus", 8, 19): [(8, 19), (8, 22)]},
+            # no counterpart at all over the span
+            "empty": {("hebrew", "leviticus", 8, 18): [], ("hebrew", "leviticus", 8, 19): []},
+        }
+        for name, table in cases.items():
+            with self.subTest(name):
+                fn = self._scoped(table)
+                for v in (18, 19):
+                    m = mapping.saints_row("leviticus", 8, v, opinions={"tvtms": fn})["hebrew"]
+                    self.assertEqual((m.status, m.reason, m.refs), (STATUS_UNCERTAIN, mapping.REASON_SOURCES_DISAGREE,
+                                                                    ((8, v),)), m.notes)
+                    sp = m.span_opinions["tvtms"]
+                    self.assertEqual(sp.verdict, mapping.SPAN_DISAGREE)
+                    self.assertTrue(any("over the span Saints 8:18-19 via Greek 8:18" in n for n in m.notes), m.notes)
+                    if name == "unplaced":
+                        self.assertEqual(sp.unplaced, ((8, 19),))
+                    if name == "outside":
+                        self.assertEqual(sp.outside, ((8, 22),))
+                self.assertEqual(mapping.saints_row("leviticus", 8, 17, opinions={"tvtms": fn})["hebrew"].status,
+                                 STATUS_ALIGNED)
+
+    def test_span_opinion_with_no_answer_for_some_span_verse(self):
+        """No opinion for SOME verse of the span: the union is unknown, so the span is not compared ('incomplete',
+        recorded with a note, no flag) -- unless the answers given name a ref the Studio maps outside the span,
+        which is a disagreement whatever the missing answer.  No answer for ANY verse of the span is no opinion."""
+        fn = self._scoped({("hebrew", "leviticus", 8, 19): None})
+        for v in (18, 19):
+            m = mapping.saints_row("leviticus", 8, v, opinions={"tvtms": fn})["hebrew"]
+            self.assertEqual((m.status, m.reason, m.opinions["tvtms"]), (STATUS_ALIGNED, mapping.REASON_ONE_TO_ONE, None))
+            sp = m.span_opinions["tvtms"]
+            self.assertEqual((sp.verdict, sp.no_answer), (mapping.SPAN_INCOMPLETE, ((8, 19),)))
+            self.assertTrue(any("no span-level comparison" in n and "no opinion for Saints 8:19" in n
+                                for n in m.notes), m.notes)
+        fn = self._scoped({("hebrew", "leviticus", 8, 18): [(8, 17)], ("hebrew", "leviticus", 8, 19): None})
+        for v in (18, 19):
+            m = mapping.saints_row("leviticus", 8, v, opinions={"tvtms": fn})["hebrew"]
+            self.assertEqual((m.status, m.reason), (STATUS_UNCERTAIN, mapping.REASON_SOURCES_DISAGREE), m.notes)
+            sp = m.span_opinions["tvtms"]
+            self.assertEqual((sp.verdict, sp.outside, sp.no_answer), (mapping.SPAN_DISAGREE, ((8, 17),), ((8, 19),)))
+        fn = self._scoped({("hebrew", "leviticus", 8, v): None for v in (18, 19)})
+        m = mapping.saints_row("leviticus", 8, 18, opinions={"tvtms": fn})["hebrew"]
+        self.assertEqual((m.status, dict(m.span_opinions), m.opinions["tvtms"]), (STATUS_ALIGNED, {}, None))
+
+    def test_unshared_greek_verse_of_a_span_is_compared_per_verse(self):
+        """Gen 47:4-5: Studio Greek 47:4 is shared by Saints 47:5 / 47:4, Greek 47:5 is wholly Saints 47:5.  An
+        opinion that swaps the two (Greek 47:4 -> Hebrew 47:5, Greek 47:5 -> Hebrew 47:4) agrees with the Studio
+        over the span as a whole, but contradicts it on the unshared Greek 47:5: with ``by_greek_ref`` that verse
+        is flagged at verse level; the verse whose ref it takes gets a note."""
+        self.assertEqual(mapping.greek_span("genesis", 47, 5), (((47, 4), (47, 5)), ((47, 4),)))
+        self.assertEqual([vf.to_saints("greek", "genesis", 47, v) for v in (4, 5)], [[(47, 5), (47, 4)], [(47, 5)]])
+        conv = {(47, 4): [(47, 5)], (47, 5): [(47, 4)]}
+
+        def by_greek_ref(lang, book, c, v):
+            if lang not in ("hebrew", "latin") or book != "genesis":
+                return None
+            return conv.get((c, v), vf.from_saints(lang, book, c, v))
+
+        def fn(lang, book, c, v):
+            if lang not in ("hebrew", "latin"):
+                return None
+            if book == "genesis" and (c, v) in ((47, 4), (47, 5)):
+                return sorted({r for g in vf.from_saints("greek", book, c, v) for r in by_greek_ref(lang, book, *g)})
+            return vf.from_saints(lang, book, c, v)
+        fn.opinion_scope = mapping.OPINION_SCOPE_GREEK_SOURCE
+        fn.by_greek_ref = by_greek_ref
+        m4 = mapping.saints_row("genesis", 47, 4, opinions={"x": fn})["hebrew"]
+        m5 = mapping.saints_row("genesis", 47, 5, opinions={"x": fn})["hebrew"]
+        self.assertEqual((m5.status, m5.reason, m5.refs), (STATUS_UNCERTAIN, mapping.REASON_SOURCES_DISAGREE, ((47, 5),)))
+        sp = m5.span_opinions["x"]
+        self.assertEqual(sp.verdict, mapping.SPAN_AGREE)
+        self.assertEqual([u.to_dict() for u in sp.unshared],
+                         [{"saints": [47, 5], "greek": [47, 5], "opinion": [[47, 4]], "studio": [[47, 5]],
+                           "extra": [[47, 4]]}])
+        self.assertTrue(any("unshared Greek 47:5 (wholly Saints 47:5)" in n and "verse-level disagreement" in n
+                            for n in m5.notes), m5.notes)
+        self.assertTrue(any("on an unshared Greek verse of Saints 47:5" in n for n in m5.notes), m5.notes)
+        self.assertEqual((m4.status, m4.reason), (STATUS_ALIGNED, mapping.REASON_ONE_TO_ONE))
+        self.assertTrue(any("includes this verse's 47:4 (flagged at Saints 47:5)" in n for n in m4.notes), m4.notes)
+        self.assertEqual(m4.span_opinions["x"].to_dict()["unshared"][0]["greek"], [47, 5])
+        # without by_greek_ref the span can only be compared as a whole: agree, nothing flagged
+        del fn.by_greek_ref
+        for v in (4, 5):
+            m = mapping.saints_row("genesis", 47, v, opinions={"x": fn})["hebrew"]
+            self.assertEqual((m.status, m.span_opinions["x"].verdict, m.span_opinions["x"].unshared),
+                             (STATUS_ALIGNED, mapping.SPAN_AGREE, ()))
+
+    def test_shared_greek_verse_of_a_chained_span_is_checked_on_its_own(self):
+        """Jer 10:4, 10:5, 10:9: Studio Greek 10:5 is shared by Saints 10:9 / 10:4 and Greek 10:9 by Saints 10:9 /
+        10:5, so the span is chained by two shared Greek verses.  An opinion converting Greek 10:5 to Hebrew 10:5
+        (which the Studio gives only Saints 10:5, a verse Greek 10:5 does not reach) matches the Studio as a
+        union over the span; with ``by_greek_ref`` the shared Greek 10:5 is checked against its own Saints targets
+        and the span disagrees (verifier finding on the round-2 gate).  Conversions that stay within each Greek
+        verse's own targets still agree."""
+        self.assertEqual(mapping.greek_span("jeremiah", 10, 5), (((10, 4), (10, 5), (10, 9)), ((10, 5), (10, 9))))
+        self.assertEqual([vf.to_saints("greek", "jeremiah", 10, v) for v in (4, 5, 9)],
+                         [[(10, 4)], [(10, 9), (10, 4)], [(10, 9), (10, 5)]])
+
+        def scoped(conv, gaps=()):
+            def by_greek_ref(lang, book, c, v):
+                if lang not in ("hebrew", "latin"):
+                    return None
+                if book == "jeremiah" and (c, v) in conv:
+                    return conv[(c, v)]
+                return [r for t in vf.to_saints("greek", book, c, v) for r in vf.from_saints(lang, book, *t)]
+
+            def fn(lang, book, c, v):
+                if lang not in ("hebrew", "latin") or (book, c, v) in gaps:
+                    return None
+                if book == "jeremiah" and c == 10 and v in (4, 5, 9):
+                    greek = vf.from_saints("greek", book, c, v)
+                    return sorted({r for g in greek for r in by_greek_ref(lang, book, *g)})
+                return vf.from_saints(lang, book, c, v)
+            fn.opinion_scope = mapping.OPINION_SCOPE_GREEK_SOURCE
+            fn.by_greek_ref = by_greek_ref
+            return fn
+
+        crossed = scoped({(10, 4): [(10, 4)], (10, 5): [(10, 5)], (10, 9): [(10, 9)]})
+        for v in (4, 5, 9):
+            m = mapping.saints_row("jeremiah", 10, v, opinions={"x": crossed})["hebrew"]
+            self.assertEqual((m.status, m.reason, m.refs), (STATUS_UNCERTAIN, mapping.REASON_SOURCES_DISAGREE,
+                                                            ((10, v),)), m.notes)
+            sp = m.span_opinions["x"]
+            self.assertEqual((sp.opinion, sp.studio, sp.verdict),
+                             (((10, 4), (10, 5), (10, 9)), ((10, 4), (10, 5), (10, 9)), mapping.SPAN_DISAGREE))
+            self.assertEqual([c.to_dict() for c in sp.via_conflicts],
+                             [{"greek": [10, 5], "targets": [[10, 9], [10, 4]], "opinion": [[10, 5]],
+                               "studio": [[10, 4], [10, 9]], "extra": [[10, 5]],
+                               "extra_at": [{"ref": [10, 5], "saints": [[10, 5]]}]}])
+            self.assertTrue(any("converts the shared Greek 10:5 (Saints 10:9, 10:4) to hebrew 10:5" in n
+                                and "hebrew 10:5 is Saints 10:5" in n for n in m.notes), m.notes)
+            self.assertTrue(any("over the span Saints 10:4, 10:5, 10:9 via Greek 10:5, 10:9" in n for n in m.notes))
+        # the same answers without by_greek_ref: only the union can be compared, and it is equal
+        del crossed.by_greek_ref
+        sp = mapping.saints_row("jeremiah", 10, 9, opinions={"x": crossed})["hebrew"].span_opinions["x"]
+        self.assertEqual((sp.verdict, sp.via_conflicts), (mapping.SPAN_AGREE, ()))
+        # each shared Greek verse converted within its own targets: agree, nothing flagged
+        within = scoped({(10, 4): [(10, 4)], (10, 5): [(10, 9)], (10, 9): [(10, 5)]})
+        for v in (4, 5, 9):
+            m = mapping.saints_row("jeremiah", 10, v, opinions={"x": within})["latin"]
+            self.assertEqual((m.status, m.span_opinions["x"].verdict, m.span_opinions["x"].via_conflicts),
+                             (STATUS_ALIGNED, mapping.SPAN_AGREE, ()))
+        # no answer for one span verse (incomplete) does not hide the conflict of a shared Greek verse
+        gappy = scoped({(10, 5): [(10, 5)]}, gaps={("jeremiah", 10, 4)})
+        sp = mapping.saints_row("jeremiah", 10, 5, opinions={"x": gappy})["hebrew"].span_opinions["x"]
+        self.assertEqual((sp.verdict, sp.no_answer, [c.greek for c in sp.via_conflicts]),
+                         (mapping.SPAN_DISAGREE, ((10, 4),), [(10, 5)]))
+
+    def test_span_ref_whose_greek_counterpart_the_studio_lacks_is_not_compared(self):
+        """Jer 23:7, 23:8, 23:40: Studio Greek 23:40 (Swete) is shared by the three Saints verses, and the Studio
+        Greek has no 23:7-8.  An opinion converting the whole Greek 23:40 to Hebrew 23:40 names Hebrew 23:7-8 at no
+        Saints verse -- because its counterpart is Greek 23:7-8, a ref the Studio Greek lacks (``source_greek_refs``,
+        unfiltered), not because it places them nowhere: the span is ``incomplete`` (recorded, no flag), never
+        ``disagree`` on that ground (verifier finding on the round-3 gate).  A ref the opinion converts to nothing,
+        or to a Greek ref the Studio has, is still ``unplaced`` (disagree), and so is any ref of an opinion
+        without the helper; one side empty stays a disagreement."""
+        self.assertEqual(mapping.greek_span("jeremiah", 23, 40), (((23, 7), (23, 8), (23, 40)), ((23, 40),)))
+        inv = vf.inventory("greek")["jeremiah"][23]
+        self.assertTrue(7 not in inv and 8 not in inv and 40 in inv)
+        span = [(23, 7), (23, 8), (23, 40)]
+
+        def scoped(reverse, answer=((23, 40),)):
+            def fn(lang, book, c, v):
+                if lang not in ("hebrew", "latin"):
+                    return None
+                if book == "jeremiah" and (c, v) in span:
+                    return list(answer)
+                return vf.from_saints(lang, book, c, v)
+            fn.opinion_scope = mapping.OPINION_SCOPE_GREEK_SOURCE
+            if reverse is not None:
+                fn.source_greek_refs = lambda lang, book, c, v: reverse.get((c, v), [(c, v)])
+            return fn
+
+        dropped = scoped({(23, 7): [(23, 7)], (23, 8): [(23, 8)]})
+        for v in (7, 8, 40):
+            for lang in ("hebrew", "latin"):
+                m = mapping.saints_row("jeremiah", 23, v, opinions={"x": dropped})[lang]
+                self._assert(m, [(23, v)], "1", STATUS_ALIGNED, mapping.REASON_ONE_TO_ONE)
+                sp = m.span_opinions["x"]
+                self.assertEqual((sp.verdict, sp.unplaced, dict(sp.not_in_studio_stream), sp.no_answer),
+                                 (mapping.SPAN_INCOMPLETE, (), {(23, 7): ((23, 7),), (23, 8): ((23, 8),)}, ()))
+                self.assertFalse(sp.flags((23, v)))
+                self.assertTrue(any("no complete span-level comparison" in n and
+                                    "to Greek 23:7, 23:8, which the Studio Greek stream does not have" in n
+                                    for n in m.notes), m.notes)
+                self.assertFalse(any("at no Saints verse" in n for n in m.notes), m.notes)
+                own = [n for n in m.notes if "converts this verse's %s 23:%d to Greek 23:%d" % (lang, v, v) in n]
+                self.assertEqual(len(own), 0 if v == 40 else 1, m.notes)
+                self.assertEqual(m.to_dict()["span_opinions"]["x"]["not_in_studio_stream"],
+                                 [{"ref": [23, 7], "greek": [[23, 7]]}, {"ref": [23, 8], "greek": [[23, 8]]}])
+        cases = {
+            "no helper": (scoped(None), ((23, 7), (23, 8)), {}),
+            "converted to nothing": (scoped({(23, 7): [], (23, 8): [(23, 8)]}), ((23, 7),), {(23, 8): ((23, 8),)}),
+            "converted to a Greek ref the Studio has": (scoped({(23, 7): [(23, 7), (23, 40)], (23, 8): [(23, 8)]}),
+                                                        ((23, 7),), {(23, 8): ((23, 8),)}),
+        }
+        for name, (fn, unplaced, gone) in cases.items():
+            with self.subTest(name):
+                for v in (7, 40):
+                    m = mapping.saints_row("jeremiah", 23, v, opinions={"x": fn})["hebrew"]
+                    self.assertEqual((m.status, m.reason), (STATUS_UNCERTAIN, mapping.REASON_SOURCES_DISAGREE), m.notes)
+                    sp = m.span_opinions["x"]
+                    self.assertEqual((sp.verdict, sp.unplaced, dict(sp.not_in_studio_stream)),
+                                     (mapping.SPAN_DISAGREE, unplaced, gone))
+                    self.assertTrue(any("at no Saints verse of the book" in n for n in m.notes), m.notes)
+        # one side empty: a disagreement even when the left-out refs are all dropped Greek refs (Sir 33:32-33 L)
+        empty = scoped({(23, 7): [(23, 7)], (23, 8): [(23, 8)], (23, 40): [(23, 39)]}, answer=())
+        m = mapping.saints_row("jeremiah", 23, 40, opinions={"x": empty})["latin"]
+        sp = m.span_opinions["x"]
+        self.assertEqual((m.reason, sp.verdict, sp.unplaced), (mapping.REASON_SOURCES_DISAGREE, mapping.SPAN_DISAGREE,
+                                                               ((23, 40),)))
+        self.assertEqual(set(sp.not_in_studio_stream), {(23, 7), (23, 8)})
+        self.assertTrue(any("one side gives no counterpart" in n for n in m.notes), m.notes)
+
+    def test_covers_part_only_when_a_landing_verse_is_compared(self):
+        """Sir 51:10-12 (Latin): the Studio gives Latin 51:15 to Saints 51:10 (most) and 51:11; Saints 51:11-12 are
+        the span via the shared Greek 51:12.  An opinion that leaves Latin 51:15 out of the span and names it only at
+        Saints 51:10 -- which the Studio ALSO gives it -- would be 'covers_part' with the difference compared nowhere:
+        it is a disagreement of the span (``elsewhere_held``; verifier finding, option A).  Named also at a verse
+        the Studio does not give it (51:9), the placement is compared there: covers_part."""
+        self.assertEqual(mapping.greek_span("sirach", 51, 11), (((51, 11), (51, 12)), ((51, 12),)))
+        self.assertEqual([vf.from_saints("latin", "sirach", 51, v) for v in (9, 10, 11, 12)],
+                         [[(51, 13)], [(51, 14), (51, 15)], [(51, 15), (51, 16)], [(51, 17)]])
+        span = {(51, 11): [(51, 16), (51, 17)], (51, 12): [(51, 16), (51, 17)]}
+        held = self._scoped({("latin", "sirach", 51, v): refs for (_c, v), refs in span.items()})
+        for v in (11, 12):
+            m = mapping.saints_row("sirach", 51, v, opinions={"x": held})["latin"]
+            self.assertEqual((m.status, m.reason), (STATUS_UNCERTAIN, mapping.REASON_SOURCES_DISAGREE), m.notes)
+            sp = m.span_opinions["x"]
+            self.assertEqual((sp.verdict, dict(sp.elsewhere), dict(sp.elsewhere_held), sp.unplaced),
+                             (mapping.SPAN_DISAGREE, {}, {(51, 15): ((51, 10),)}, ()))
+            self.assertTrue(any("where the Studio's versification gives it too, so no comparison there shows the "
+                                "difference" in n for n in m.notes), m.notes)
+            self.assertEqual(m.to_dict()["span_opinions"]["x"]["elsewhere_held"],
+                             [{"ref": [51, 15], "saints": [[51, 10]], "how": ["to Saints 51:10"]}])
+            self.assertTrue(any("at Saints 51:10 (to Saints 51:10)" in n for n in m.notes), m.notes)
+        m10 = mapping.saints_row("sirach", 51, 10, opinions={"x": held})["latin"]
+        self.assertEqual((m10.reason, m10.opinions["x"]), (mapping.REASON_SHARED, ((51, 14), (51, 15))))
+        # the same, with Latin 51:15 also named at Saints 51:9 (whose Studio refs lack it): compared, and flagged, there
+        table = {("latin", "sirach", 51, v): refs for (_c, v), refs in span.items()}
+        table[("latin", "sirach", 51, 9)] = [(51, 13), (51, 15)]
+        moved = self._scoped(table)
+        for v in (11, 12):
+            sp = mapping.saints_row("sirach", 51, v, opinions={"x": moved})["latin"].span_opinions["x"]
+            self.assertEqual((sp.verdict, dict(sp.elsewhere), dict(sp.elsewhere_held)),
+                             (mapping.SPAN_COVERS_PART, {(51, 15): ((51, 9), (51, 10))}, {}))
+        self.assertEqual(mapping.saints_row("sirach", 51, 9, opinions={"x": moved})["latin"].reason,
+                         mapping.REASON_SOURCES_DISAGREE)
+
+    def test_landing_span_flagged_by_its_own_verse_level_check_is_compared_there(self):
+        """Latin Exod 39:39 is Saints 39:15 and 39:19 in the Studio.  An opinion (with ``by_greek_ref``) equal to the
+        Studio except that it moves Latin 39:39 out of span Saints 39:19-21 (via Greek 39:21) and out of 39:15, to
+        Saints 39:16 through its unshared Greek 39:17: Saints 39:16 is in span 39:15-16, whose union holds 39:39,
+        but that span's unshared-Greek check flags it at 39:16 -- so the placement IS compared there: the span
+        39:19-21 covers part, with '(compared there)', not ``elsewhere_held`` (review of the checkpoint)."""
+        R = (39, 39)
+
+        def fn(lang, book, c, v):
+            got = sorted({tuple(r) for r in vf.from_saints(lang, book, c, v)})
+            if (lang, book) == ("latin", "exodus"):
+                if (c, v) in ((39, 15), (39, 19), (39, 20), (39, 21)):
+                    got = [r for r in got if r != R]
+                elif (c, v) == (39, 16):
+                    got = sorted(set(got) | {R})
+            return got
+
+        def by_greek_ref(lang, book, c, v):
+            return sorted({r for t in vf.to_saints("greek", book, c, v) for r in fn(lang, book, *t)})
+
+        fn.opinion_scope = mapping.OPINION_SCOPE_GREEK_SOURCE
+        fn.by_greek_ref = by_greek_ref
+        self.assertEqual(vf.to_saints("latin", "exodus", 39, 39), [(39, 15), (39, 19)])
+        self.assertEqual(mapping.greek_span("exodus", 39, 16)[0], ((39, 15), (39, 16)))
+        sp = mapping.span_opinion("x", fn, "latin", "exodus", 39, 19)
+        self.assertEqual((sp.label, sp.verdict, dict(sp.elsewhere), dict(sp.elsewhere_held)),
+                         ("Saints 39:19-21 via Greek 39:21", mapping.SPAN_COVERS_PART, {R: ((39, 16),)}, {}))
+        land = mapping.span_opinion("x", fn, "latin", "exodus", 39, 16)
+        self.assertEqual([(u.saints, u.extra) for u in land.unshared], [((39, 16), (R,))])
+        m16 = mapping.saints_row("exodus", 39, 16, opinions={"x": fn})["latin"]
+        self.assertEqual(m16.reason, mapping.REASON_SOURCES_DISAGREE)
+        m19 = mapping.saints_row("exodus", 39, 19, opinions={"x": fn})["latin"]
+        self.assertTrue(any("latin 39:39 at Saints 39:16 only, outside the span (compared there)" in n
+                            for n in m19.notes), m19.notes)
+        self.assertFalse(any("gives it too" in n for n in m19.notes), m19.notes)
+
     def test_rows_are_consistent_and_partition_every_source_verse(self):
         """Over all 70 books: statuses and cardinalities follow the rules, and each source verse of each
-        language is either a ref of some Saints row or listed by unmapped_source_verses (never both)."""
+        language is either a ref of some Saints row or listed by unmapped_source_verses (never both) -- except
+        the reviewed partial source verses (mapping.PARTIAL_SOURCES), which are both: their part is the ref of
+        the Saints verse, their left-out part (the Sirach Prologue) is listed with kind 'prologue'."""
         seen = {lang: set() for lang in ("greek", "hebrew", "latin")}
+        partial = {(p.lang, p.book) + p.source for p in mapping.PARTIAL_SOURCES.values()}
         for row in mapping.iter_rows():
             for lang, m in row.langs.items():
                 self.assertIn(m.status, STATUSES)
@@ -621,14 +1143,20 @@ class MappingTests(_TempDirCase):
                     self.assertFalse(mapping.language_has_book(lang, row.book))
                 if not m.refs and mapping.language_has_book(lang, row.book):
                     self.assertEqual(m.status, STATUS_MISSING_MATERIAL)
+                self.assertTrue(set(m.partial) <= set(m.refs))
+                for r, part in m.partial.items():
+                    self.assertEqual((lang, row.book, row.ref, r), (part.lang, part.book, part.saints, part.source))
+                    self.assertEqual((m.status, m.reason), (STATUS_UNCERTAIN, mapping.REASON_HOLDS_PROLOGUE))
                 seen[lang].update((row.book,) + r for r in m.refs)
         for lang in seen:
             listed = set()
             for b in refs.books():
                 for u in mapping.unmapped_source_verses(lang, b.slug):
                     listed.add((b.slug,) + u.ref)
+                    self.assertEqual(u.kind == mapping.KIND_PROLOGUE, (lang, b.slug) + u.ref in partial, u)
             inv = {(b, c, v) for b, chs in vf.inventory(lang).items() for c, vs in chs.items() for v in vs}
-            self.assertEqual(seen[lang] & listed, set(), lang)
+            both = {(lang,) + x for x in seen[lang] & listed}
+            self.assertEqual(both, {x for x in partial if x[0] == lang}, lang)
             self.assertEqual(seen[lang] | listed, inv, lang)
 
 
@@ -1096,6 +1624,43 @@ class RealExportsTests(unittest.TestCase):
         self.assertTrue(x2.startswith("In Domino confido"))
         self.assertEqual(t["hebrew"].texts[0][0], (11, 1))
 
+    def test_sirach_1_1_real_texts(self):
+        """The committed Greek and Latin Sir 1:1 (Prologue + 1:1): Saints 1:1 shows only the 1:1 part when the
+        split of studio.concordance_site is exact (any exports); the Prologue is the source-only row."""
+        row = mapping.saints_row("sirach", 1, 1)
+        t = mapping.row_texts(row, self.rd)
+        fx.check_texts(self, row, t)
+        for lang, code in (("greek", "grc"), ("latin", "lat")):
+            raw = self._raw(lang, "sirach", 1, 1)
+            split = concordance_site.split_sirach_prologue(raw, code)
+            x = t[lang]
+            u = next(u for u in mapping.unmapped_source_verses(lang, "sirach") if u.ref == (1, 1))
+            text, status, reason, _notes = mapping.source_only_text(u, self.rd.verse(lang, "sirach", 1, 1))
+            if split is None:                         # a newer local export whose split is not exact
+                self.assertEqual((x.status, x.reason, x.texts), (STATUS_UNCERTAIN, mapping.REASON_HOLDS_PROLOGUE,
+                                                                 [((1, 1), raw)]))
+                self.assertEqual((text, status), (raw, STATUS_UNCERTAIN))
+                continue
+            self.assertEqual((x.status, x.reason), (STATUS_ALIGNED, mapping.REASON_PROLOGUE_SPLIT), x.notes)
+            self.assertEqual(x.texts, [((1, 1), split[1])])
+            self.assertTrue(split[1].startswith(concordance_site.SIRACH_SPLIT_BY_LANG[code]))
+            self.assertEqual((text, status, reason), (split[0], STATUS_MISSING_MATERIAL,
+                                                      mapping.REASON_UNNUMBERED_PROLOGUE))
+            info = x.parts[(1, 1)]
+            self.assertEqual(info["left_out_words"] + info["part_words"], info["source_words"])
+            n_units = len(self.rd.verse(lang, "sirach", 1, 1).record.apparatus)
+            self.assertEqual(info["apparatus_units_left_out"] + info["apparatus_units_kept"], n_units)
+            for unit in x.lookups[0].record.apparatus:   # kept units point into the 1:1 part
+                self.assertLess(unit["word_index"], info["part_words"])
+        fx.require_public_snapshot(self, exports_root=_REAL_EXPORTS,
+                                   what="Sir 1:1 split word counts (Greek 235 + 11, Latin 232 + 15; 4 Latin units)")
+        got = {lang: {k: t[lang].parts[(1, 1)][k] for k in ("left_out_words", "part_words", "apparatus_units_left_out",
+                                                            "apparatus_units_kept")} for lang in ("greek", "latin")}
+        self.assertEqual(got, {"greek": {"left_out_words": 235, "part_words": 11, "apparatus_units_left_out": 0,
+                                         "apparatus_units_kept": 0},
+                               "latin": {"left_out_words": 232, "part_words": 15, "apparatus_units_left_out": 4,
+                                         "apparatus_units_kept": 0}})
+
     def test_daniel_real(self):
         t = mapping.row_texts(mapping.saints_row("daniel", 3, 24), self.rd)
         self.assertEqual((t["hebrew"].status, t["hebrew"].reason), (STATUS_MISSING_MATERIAL, mapping.REASON_NO_COUNTERPART))
@@ -1294,11 +1859,14 @@ class RealPackTests(unittest.TestCase):
         if not cov:
             self.skipTest("manifest has no coverage block")
         for lang in ("greek", "hebrew", "latin"):
-            kinds = {"source_only": 0, "duplicate_or_placeholder": 0}
+            kinds = {"source_only": 0, "duplicate_or_placeholder": 0, "prologue": 0}
             for b in refs.books():
                 for u in mapping.unmapped_source_verses(lang, b.slug):
                     kinds[u.kind] += 1
-            self.assertEqual(kinds["source_only"], cov[lang]["extra_site_verses"], lang)
+            # the pack files a PARTIAL_SOURCES verse (Studio Greek / Latin Sir 1:1, kind 'prologue') as an
+            # extra-site verse, like any verse the pinned versification gives no Saints verse
+            self.assertEqual(kinds["source_only"] + kinds["prologue"], cov[lang]["extra_site_verses"], lang)
+            self.assertEqual(kinds["prologue"], sum(1 for p in mapping.PARTIAL_SOURCES.values() if p.lang == lang))
             self.assertEqual(kinds["duplicate_or_placeholder"], cov[lang]["skipped_duplicate_verses"], lang)
 
     @unittest.skipUnless(shutil.which("node"), "node not on PATH")

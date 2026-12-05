@@ -13,7 +13,11 @@ Per language (``langs``)
     says how far the lemma set stands for THIS verse (``verse``; ``superset`` = primary target of a shared
     source verse; ``partial`` = secondary target; ``empty`` = no lemma filed; ``unavailable`` = no text / no
     pack) and ``text_scope`` whether the text is this verse only (``verse``) or a shared source verse
-    (``shared_span``), each with a ``*_reason``.
+    (``shared_span``), each with a ``*_reason``.  Saints Sirach 1:1 (Greek, Latin: ``mapping.PARTIAL_SOURCES``,
+    the source verse holds the Prologue followed by 1:1): the ref carries ``partial``; with an exact split the
+    text is the 1:1 part only (``text_scope`` ``verse``), otherwise the whole verse (``shared_span``).  The pack
+    files no word of that source verse (no Saints verse in the versification), so ``lemma_scope`` is ``empty``
+    with that reason; the Prologue is the source-only row ``kind`` ``prologue`` before 1:1.
 
 Undetermined findings
     A finding is computed only from material that stands for the verse: every lexical finding (coverage,
@@ -94,7 +98,7 @@ from .bridge import PAIRS, Bridge, pair_name
 from .exports import DISTRIBUTION_LOCAL, DISTRIBUTION_OPEN, PSEUDO_SIGLA, ExportsReader, portable_location
 from .lemmatize import (Lemmatizer, greek_bare, hebrew_consonants, hebrew_pointed, is_greek_content_token,
                         latin_norm, tokenize)
-from .pack import ConcordancePack
+from .pack import ConcordancePack, cache_rights, open_pack
 from .refs import (
     LANGS,
     PRESENT,
@@ -135,7 +139,10 @@ DEFAULT_THRESHOLDS: Dict[str, Any] = {
     # 0.125/0.2857/0.375/0.5/0.6471 (n 33,254); lat-heb 0.1429/0.3333/0.4286/0.5714/0.7143 (n 22,381).
     # Re-measured 5 Dec 2026 after shared source verses were excluded from the population (same pack, bridge
     # cache built from it): opinions={} -> n 22,383 / 33,253 / 22,381; default TVTMS opinion -> n 22,244 /
-    # 32,847 / 22,202; the 1/5/10/25/50th percentiles of every pair are unchanged in both.
+    # 32,847 / 22,202; the 1/5/10/25/50th percentiles of every pair are unchanged in both.  Re-measured 5 Dec
+    # 2026 with the TVTMS span gate and the Sirach 1:1 partial source (0ba6960 + numbering fix): opinions={}
+    # unchanged; TVTMS -> n 22,244 / 32,847 / 22,212 (verses newly aligned at lat-heb only: the others have a
+    # shared Greek ref and stay out of the population); percentiles unchanged.
     "low_lexical_coverage": {
         "heb-grc": 0.3, "lat-grc": 0.2857, "lat-heb": 0.3333,
         "min_bridgeable": 3,
@@ -209,6 +216,41 @@ def _short_path(path: Any) -> str:
         return p.name
 
 
+def open_mode_pack(pack: Any, derived: Sequence[Tuple[str, Any, str]] = ()) -> Any:
+    """The pack an open-licence context reads: ``pack.open_pack(pack)`` (every local-only stream left out,
+    ``local_only_pack_excluded``).  ``derived``: ``(name, object, attribute)`` of a bridge / lemmatizer given with
+    the pack, whose ``attribute`` (``Bridge.source`` / ``Lemmatizer.fingerprint``) records ``pack_rights``.  When
+    the pack holds a local-only stream, such an object built from that stream's content -- or recording no
+    ``pack_rights`` at all, so it cannot be told -- is refused (``ValueError``): build it from the gated pack."""
+    gated = open_pack(pack)
+    try:
+        rights = cache_rights(pack) or {}
+    except Exception:                                    # noqa: BLE001 - a test double without rights
+        rights = {}
+    closed = sorted(l for l, v in rights.items() if isinstance(v, Mapping) and v.get("distribution") != DISTRIBUTION_OPEN)
+    for name, obj, attr in derived:
+        if obj is None:
+            continue
+        rec = getattr(obj, attr, None)
+        pr = rec.get("pack_rights") if isinstance(rec, Mapping) else None
+        used = None if not isinstance(pr, Mapping) else sorted(
+            l for l, v in pr.items()
+            if isinstance(v, Mapping) and v.get("distribution") != DISTRIBUTION_OPEN and v.get("used", True))
+        # the object's OWN record decides (it may come from another pack, or from streams not loaded here);
+        # an object that records nothing is refused only when this pack holds a local-only stream
+        if used:
+            raise ValueError(
+                "open-licence context: the %s given was built from local-only Concordance pack stream(s) %s; "
+                "build it from pack.open_pack(pack) (or use a local context, open_only=False)"
+                % (name, ", ".join(used)))
+        if used is None and closed:
+            raise ValueError(
+                "open-licence context: the Concordance pack's %s stream(s) are local-only, and the %s given records "
+                "no pack_rights; build it from pack.open_pack(pack) (or use a local context, open_only=False)"
+                % (", ".join(closed), name))
+    return gated
+
+
 class CompareContext:
     """Everything a comparison reads.  Build one with ``CompareContext.default()`` or pass the parts.
 
@@ -236,6 +278,9 @@ class CompareContext:
         if self.open_only and not getattr(reader, "open_only", True):
             reader = ExportsReader(reader.root, open_only=True)      # the gate is never weaker than the context
         self.reader = reader
+        if self.open_only:
+            # local-only pack streams are left out, and a bridge / lemmatizer given must not carry one
+            pack = open_mode_pack(pack, (("bridge", bridge, "source"), ("lemmatizer", lemmatizer, "fingerprint")))
         self.pack = pack
         self.bridge = bridge
         self.lemmatizer = lemmatizer
@@ -306,7 +351,7 @@ class CompareContext:
         paths), the vendored keyed apparatus (or ``keyed_path``; a broken file gives a warning, not an error)
         and the default TVTMS mapping opinion (``opinions={}`` to leave it out)."""
         reader = ExportsReader(exports_root, open_only=open_only)
-        pk = ConcordancePack(pack_dir)
+        pk = ConcordancePack(pack_dir, open_only=open_only)
         br = Bridge.build_or_load(pk, bridge_cache)
         lem = Lemmatizer.build_or_load(reader, pk, lemmatizer_cache)
         return cls(reader, pk, br, lem, registry=registry, keyed_path=keyed_path, open_only=open_only, **kw)
@@ -489,10 +534,12 @@ def _lang_view(ctx: CompareContext, slug: str, chapter: int, verse: int, lt: Any
                pack_reason: str) -> Dict[str, Any]:
     m = lt.mapping
     look = {(l.chapter, l.verse): l for l in lt.lookups}
+    parts = getattr(lt, "parts", None) or {}
     refs: List[Dict[str, Any]] = []
     for r in m.refs:
         l = look.get(r)
         targets = m.shared.get(r)
+        ps = m.partial.get(r) if getattr(m, "partial", None) else None
         refs.append({
             "ref": list(r), "label": format_source_ref(lt.lang, slug, r),
             "status": l.status if l is not None else m.status, "reason": l.reason if l is not None else m.reason,
@@ -502,10 +549,17 @@ def _lang_view(ctx: CompareContext, slug: str, chapter: int, verse: int, lt: Any
             "shared": targets is not None,
             "saints_targets": [list(t) for t in targets] if targets is not None else None,
             "primary": (targets[0] == (chapter, verse)) if targets is not None else True,
+            # a mapping.PARTIAL_SOURCES ref (Sirach 1:1 = Prologue + 1:1): which part, and whether the export
+            # text split exactly ('exact': ``text`` is this verse's part only; 'not_exact': the whole verse;
+            # None: not checked, no text)
+            "partial": None if ps is None else {"part": "after_" + ps.left_out.lower(), "left_out": ps.left_out,
+                                               "split": (parts.get(r) or {}).get("split")},
         })
     texts = [t for _r, t in lt.texts]
     non_primary = [x for x in refs if x["shared"] and not x["primary"]]
     primary_shared = [x for x in refs if x["shared"] and x["primary"]]
+    partial_refs = [x for x in refs if x["partial"] is not None]
+    unsplit = [x for x in partial_refs if x["partial"]["split"] != "exact"]
     # How the pack files this verse's lemmas: 'complete'; 'secondary_target' when a shared source verse is
     # filed under another Saints verse (its primary target), so this verse's set lacks (some of) its words;
     # 'none' (no lemma filed) or 'pack_<reason>' (no pack data for the language).
@@ -518,8 +572,24 @@ def _lang_view(ctx: CompareContext, slug: str, chapter: int, verse: int, lt: Any
     else:
         filing = "complete"
     scope, scope_reason = _lemma_scope(lt.lang, lt.status, lt.reason, bool(texts), pack_reason, non_primary,
-                                       primary_shared, bool(lemmas))
+                                       primary_shared, bool(lemmas), partial_refs)
     shared_labels = [x["label"] for x in refs if x["shared"]]
+    if texts and unsplit and not shared_labels:
+        text_scope, text_scope_reason = SCOPE_SHARED_SPAN, (
+            "%s holds the %s followed by this Saints verse and the split was not exact: the text is the whole "
+            "source verse, a span larger than this Saints verse" % (
+                ", ".join(x["label"] for x in unsplit), unsplit[0]["partial"]["left_out"]))
+    else:
+        text_scope = SCOPE_UNAVAILABLE if not texts else SCOPE_SHARED_SPAN if shared_labels else SCOPE_VERSE
+        text_scope_reason = ("ok" if texts and not shared_labels else
+                             "%s shared with other Saints verses: the text is the whole source verse, a span "
+                             "larger than this Saints verse whose split point is not recorded"
+                             % ", ".join(shared_labels) if texts else
+                             "no %s text (%s: %s)" % (lt.lang, lt.status, lt.reason))
+        if text_scope == SCOPE_VERSE and partial_refs:
+            text_scope_reason = ("%s: the %s is split off exactly (mapping.PARTIAL_SOURCES); the text is this "
+                                 "verse's part only" % (", ".join(x["label"] for x in partial_refs),
+                                                        partial_refs[0]["partial"]["left_out"]))
     licence = CRITICAL_TEXT_LICENCES.get((lt.lang, _testament(slug)), "")
     return {
         "lang": lt.lang,
@@ -528,7 +598,8 @@ def _lang_view(ctx: CompareContext, slug: str, chapter: int, verse: int, lt: Any
         "cardinality": m.cardinality,
         "refs": refs,
         "text": " ".join(texts),
-        "notes": list(m.notes),
+        # + the export-level notes of a partial source verse (how the Sirach 1:1 text was split)
+        "notes": list(m.notes) + (list(lt.notes) if parts else []),
         "licence": licence if texts else None,
         "distribution": DISTRIBUTION_OPEN if texts else None,
         "source": "committed chapter export (critical text)" if texts else None,
@@ -536,12 +607,7 @@ def _lang_view(ctx: CompareContext, slug: str, chapter: int, verse: int, lt: Any
         "pack_filing": filing,
         "pack_licence": ctx.pack.lang(lt.lang).licence or None,
         "lemma_scope": scope, "lemma_scope_reason": scope_reason,
-        "text_scope": (SCOPE_UNAVAILABLE if not texts else SCOPE_SHARED_SPAN if shared_labels else SCOPE_VERSE),
-        "text_scope_reason": ("ok" if texts and not shared_labels else
-                              "%s shared with other Saints verses: the text is the whole source verse, a span "
-                              "larger than this Saints verse whose split point is not recorded"
-                              % ", ".join(shared_labels) if texts else
-                              "no %s text (%s: %s)" % (lt.lang, lt.status, lt.reason)),
+        "text_scope": text_scope, "text_scope_reason": text_scope_reason,
     }
 
 
@@ -553,19 +619,31 @@ SCOPE_SUPERSET = "superset"           # primary target of a shared source verse:
 SCOPE_PARTIAL = "partial"             # secondary target: the shared verse's words are filed under another verse
 SCOPE_EMPTY = "empty"                 # text present but no lemma filed under this verse
 SCOPE_UNAVAILABLE = "unavailable"     # no text in the language here, or no pack data for the language
-#: ``langs[lang]['text_scope']``: ``verse``, ``shared_span`` (a shared source verse: the text is longer than
-#: this Saints verse; length ratio and numbers are not judged) or ``unavailable``.
+#: ``langs[lang]['text_scope']``: ``verse``, ``shared_span`` (a shared source verse, or a partial source verse
+#: whose split was not exact -- Sirach 1:1 with the Prologue: the text is longer than this Saints verse; length
+#: ratio and numbers are not judged) or ``unavailable``.
 SCOPE_SHARED_SPAN = "shared_span"
 
 
 def _lemma_scope(lang: str, status: str, reason: str, has_text: bool, pack_reason: str,
                  non_primary: Sequence[Mapping[str, Any]], primary_shared: Sequence[Mapping[str, Any]],
-                 has_lemmas: bool) -> Tuple[str, str]:
+                 has_lemmas: bool, partial: Sequence[Mapping[str, Any]] = ()) -> Tuple[str, str]:
     if not has_text:
         return SCOPE_UNAVAILABLE, "no %s text here (%s: %s), so no %s pack stream for this verse" % (
             lang, status, reason, lang)
     if pack_reason != "ok":
         return SCOPE_UNAVAILABLE, "no %s pack stream (%s)" % (lang, pack_reason)
+    if partial and not non_primary:
+        # mapping.PARTIAL_SOURCES (Sirach 1:1 = Prologue + 1:1): the pinned versification gives that source verse
+        # no Saints verse, so the pack (Saints anchors only, extra-site verses left out) files none of its words
+        labels = ", ".join(x["label"] for x in partial)
+        if not has_lemmas:
+            return SCOPE_EMPTY, ("the pack files no word of %s: the versification gives that source verse (the %s "
+                                 "followed by this verse) no Saints verse, and the pack leaves such verses out"
+                                 % (labels, partial[0]["partial"]["left_out"]))
+        return SCOPE_SUPERSET, ("%s holds the %s followed by this verse; the %s lemma set filed under this verse may "
+                                "also hold words of the %s (not checked)" % (labels, partial[0]["partial"]["left_out"],
+                                                                            lang, partial[0]["partial"]["left_out"]))
     if non_primary:
         return SCOPE_PARTIAL, "; ".join(
             "%s is shared by Saints %s and the pack files its words under Saints %s (its first target): "
@@ -1311,6 +1389,10 @@ def _apparatus(ctx: CompareContext, slug: str, views: Mapping[str, Dict[str, Any
             out["units"].append({
                 "source_ref": [look.chapter, look.verse],
                 "slot_index": unit.get("slot_index"), "word_index": unit.get("word_index"),
+                # a unit kept from a split partial source verse (Sirach 1:1 after the Prologue): its whole-verse
+                # positions (mapping.LangTexts.parts)
+                **({"source_word_index": unit.get("source_word_index"),
+                    "source_slot_index": unit.get("source_slot_index")} if "source_word_index" in unit else {}),
                 "kind": unit.get("kind"), "variant_type": unit.get("variant_type") or "",
                 "lexical_relation": rel["relation"], "lexical_relation_reason": rel["reason"],
                 "difference_confirmed": rel["difference_confirmed"],
@@ -1563,7 +1645,8 @@ def compare_verse(ctx: CompareContext, book: str, chapter: int, verse: int) -> V
 
 def _source_only_row(ctx: CompareContext, u: mapping.UnmappedSourceVerse) -> VerseComparison:
     look = ctx.reader.verse(u.lang, u.book, u.ref[0], u.ref[1])
-    text = look.text if look.status == PRESENT else ""
+    # the Prologue row of Sirach 1:1 (kind 'prologue') shows the Prologue only when the split is exact
+    text, status, reason, notes = mapping.source_only_text(u, look)
     canon = is_canon_book(u.book)
     try:
         label_ref = format_source_ref(u.lang, u.book, u.ref)
@@ -1575,7 +1658,7 @@ def _source_only_row(ctx: CompareContext, u: mapping.UnmappedSourceVerse) -> Ver
         "after_saints": list(u.after_saints), "after_source": list(u.after_source) if u.after_source else None,
         "before_saints": list(u.before_saints) if u.before_saints else None,
         "source_kind": u.kind, "extra_site_anchor": list(u.extra_site_anchor) if u.extra_site_anchor else None,
-        "status": u.status, "reason": u.reason, "notes": list(u.notes),
+        "status": status, "reason": reason, "notes": list(notes),
         "export_status": look.status, "export_reason": look.reason, "text": text,
         "licence": (CRITICAL_TEXT_LICENCES.get((u.lang, _testament(u.book))) if canon else None) if text else None,
         "distribution": DISTRIBUTION_OPEN if text else None, "label": LABEL,
@@ -1760,7 +1843,7 @@ __all__ = [
     "DEFAULT_OPINION", "MINOR_NUMBER_VALUES", "NUMBER_VERDICTS", "R_EXCLUDED_FROM_OPEN", "SCOPE_VERSE",
     "SCOPE_SUPERSET", "SCOPE_PARTIAL", "SCOPE_EMPTY", "SCOPE_UNAVAILABLE", "SCOPE_SHARED_SPAN",
     "W_KEYED_UNAVAILABLE", "W_KEYED_REJECTED", "W_KEYED_LOOKUP", "W_OPINION_UNAVAILABLE",
-    "CompareContext", "VerseComparison", "ChapterComparison", "BookComparison", "default_opinions",
+    "CompareContext", "open_mode_pack", "VerseComparison", "ChapterComparison", "BookComparison", "default_opinions",
     "extract_numbers", "name_key", "name_similarity", "book_median_ratio", "expected_families", "version_columns",
     "compare_verse", "compare_chapter", "compare_book", "iter_verse_comparisons", "measure_coverage_thresholds",
 ]

@@ -39,6 +39,26 @@ imported folder's scope) must match a loaded record and every record a kept row;
 file found must load.  A file a manifest lists as left out, or that is missing from a kept list, is
 ``local_only``.
 
+Manifests fail closed.  A PRESENT manifest that cannot be read or trusted (unreadable bytes, not JSON / UTF-8,
+a key given twice in one object, an invalid shape: ``Manifest.invalid``) makes every version file below its
+folder ``local_only`` (``registry.RIGHTS_MANIFEST_INVALID``), with the manifest's name, digest and the reasons
+in the record's provenance and ``LoadReport.invalid_manifests`` -- the same for the file and the folder entry
+points.  The chain is the union of the manifests above the file as supplied AND above its resolved location
+(a symlink or Windows junction; such entries say ``reached_through``), so a link into another tree cannot
+shed that tree's manifests, and both paths are checked for quarantine markers.  Every further row naming a
+file another row already matched (a second, restrictive or excluding row) and every manifest-level licence
+field (``{"licence": ..., "files": [...]}``, ``default_licence``, restrictive text in another rights field)
+only ever restricts; such rows are listed in ``LoadReport.contradicting_rows`` and make the coverage
+incomplete.  A further row names a file by its path, path tail or sha256 -- by a file name or title +
+versionTitle only when its own path is a bare file name (or absent) and exactly one file bears it -- so a row
+whose multi-segment path names another, absent file never closes a file sharing its name ('Mikraot
+Gedolot.json').  Several manifests in one folder (``LICENCE_MANIFEST.json`` beside ``LICENSE_MANIFEST.json``, or
+case variants such as ``licence_manifest.json``: ``find_manifests``) all apply -- an unreadable, empty or too
+deeply nested one is invalid -- and are listed in ``LoadReport.several_manifests`` (coverage incomplete).
+Other fields of a version file (``versionNotes`` ...) restrict the record when they state an explicit
+restriction (``exports.explicit_restriction``).  The quarantine markers are checked on the path as found and
+its absolute form with '..' kept (``exports.gate_paths``), each as supplied and resolved.
+
 Licence (``registry.decide_rights``): the *most restrictive* of the labels seen wins (``licence_rank``:
 NonCommercial / NoDerivatives > unknown > ShareAlike > Attribution > Public Domain / CC0), but only
 *evidence* can establish a licence: the file's own ``license``, the licence fields of an applying manifest
@@ -337,6 +357,65 @@ def _row_kept(row: Mapping[str, Any]) -> Optional[bool]:
     return None
 
 
+#: Row / manifest fields whose text can state a restriction besides the licence fields (judged restriction only:
+#: an explicit restriction, or an open licence with a negation / condition, closes; nothing here opens).
+_RIGHTS_FIELD_RE = re.compile(r"licen[cs]|rights|copyright|terms|usage|permission|restrict|condition|note|comment"
+                              r"|reason|remark", re.I)
+#: Manifest-level fields that state the licence of every file below the manifest (judged in full, restriction
+#: only: an unknown label closes too).
+_MANIFEST_LICENCE_KEYS = frozenset(LICENCE_KEYS) | {
+    "default_licence", "default_license", "licence_default", "license_default", "global_licence", "global_license",
+    "manifest_licence", "manifest_license", "all_licence", "all_license", "common_licence", "common_license"}
+
+
+def _strings_in(v: Any) -> List[str]:
+    """Every non-empty string in a JSON value (any depth), URLs excluded."""
+    out: List[str] = []
+    if isinstance(v, str):
+        t = v.strip()
+        if t and not t.lower().startswith(("http://", "https://")):
+            out.append(t)
+    elif isinstance(v, Mapping):
+        for x in v.values():
+            out.extend(_strings_in(x))
+    elif isinstance(v, (list, tuple)):
+        for x in v:
+            out.extend(_strings_in(x))
+    return out
+
+
+def _row_restrictions(row: Mapping[str, Any]) -> List[Tuple[str, str]]:
+    """``[(field, text)]``: restrictive text in a row's rights fields other than its licence labels (a
+    ``licence_notes`` list, a ``terms`` / ``note`` / ``copyright`` field, a non-label field of a licence object):
+    only text that ``exports.licence_verdict`` calls 'restricted'.  Judged restriction only."""
+    from ..exports import LICENCE_RESTRICTED, licence_verdict
+    labels = {lab for _, lab in _row_licences(row)}
+    out: List[Tuple[str, str]] = []
+    for k, v in row.items():
+        if not _RIGHTS_FIELD_RE.search(str(k)):
+            continue
+        for t in _strings_in(v):
+            if t not in labels and licence_verdict(t)[0] == LICENCE_RESTRICTED:
+                out.append((str(k), t))
+    return out
+
+
+def _json_dup_hook(duplicates: List[str]):
+    """``object_pairs_hook`` recording keys given twice in one object (compared case-insensitively): ``json`` keeps
+    only the last, so a restrictive licence or an exclusion could be silently overwritten."""
+    def hook(pairs: List[Tuple[Any, Any]]) -> Dict[Any, Any]:
+        out: Dict[Any, Any] = {}
+        seen: set = set()
+        for k, v in pairs:
+            f = unicodedata.normalize("NFC", k).casefold() if isinstance(k, str) else k
+            if f in seen:
+                duplicates.append(str(k))
+            seen.add(f)
+            out[k] = v
+        return out
+    return hook
+
+
 @dataclass
 class ManifestRow:
     """One row of the owner's licence manifest, as read (``raw`` is the row as stored)."""
@@ -350,6 +429,8 @@ class ManifestRow:
     sha256: Optional[str] = None
     title: Optional[str] = None
     version_title: Optional[str] = None
+    #: (field, text) of restrictive text in the row's other rights fields (``_row_restrictions``; restriction only)
+    restrictions: Tuple[Tuple[str, str], ...] = ()
 
     @property
     def path(self) -> Optional[str]:
@@ -383,7 +464,15 @@ class Manifest:
     """The owner's ``LICENCE_MANIFEST.json`` read tolerantly.  ``shape``: 'kept-list' (a list of kept rows,
     optionally with lists of rows left out), 'status-rows' (rows carrying a kept / excluded status),
     'files-list', 'files-dict', 'list', 'name-licence' (``{file: licence}``), 'none' (no manifest) or
-    'unreadable'."""
+    'unreadable'.
+
+    ``invalid`` lists why a PRESENT manifest cannot be trusted as licence evidence (unreadable bytes, not
+    JSON / UTF-8, a top level that is not an object or a list, a section that is not a list or an object, a
+    row that is neither an object nor a path, a row that names no file, a licence field that is not a label,
+    no row at all and no recognised section -- an explicitly empty ``kept`` / ``files`` section is a valid
+    statement).  Non-empty -> every record the manifest could govern (every version file below its
+    folder) is ``local_only`` (``registry.RIGHTS_MANIFEST_INVALID``); a manifest never opens anything by
+    failing to be read."""
 
     path: Optional[Path] = None
     rows: List[ManifestRow] = field(default_factory=list)
@@ -391,10 +480,19 @@ class Manifest:
     has_kept_list: bool = False
     problems: List[str] = field(default_factory=list)
     sha256: Optional[str] = None
+    invalid: List[str] = field(default_factory=list)
+    #: (field, label) of manifest-level licence statements (``{"licence": ..., "files": [...]}``, a
+    #: ``default_licence``, or restrictive text in another top-level rights field): applied to every version file
+    #: below the manifest's folder as restriction-only labels.
+    restrictions: List[Tuple[str, str]] = field(default_factory=list)
 
     @property
     def found(self) -> bool:
         return self.path is not None
+
+    @property
+    def is_invalid(self) -> bool:
+        return self.path is not None and bool(self.invalid)
 
     def kept_rows(self) -> List[ManifestRow]:
         return [r for r in self.rows if r.kept is True]
@@ -402,25 +500,85 @@ class Manifest:
     def to_dict(self) -> Dict[str, Any]:
         return {"file": self.path.name if self.path else None, "sha256": self.sha256, "shape": self.shape,
                 "has_kept_list": self.has_kept_list, "rows": len(self.rows), "kept_rows": len(self.kept_rows()),
-                "rows_left_out": sum(1 for r in self.rows if r.kept is False), "problems": list(self.problems)}
+                "rows_left_out": sum(1 for r in self.rows if r.kept is False), "problems": list(self.problems),
+                "invalid": list(self.invalid), "manifest_level_labels": [lab for _, lab in self.restrictions]}
 
 
-def find_manifest(directory: Union[str, Path]) -> Optional[Path]:
-    """``LICENCE_MANIFEST.json`` / ``LICENSE_MANIFEST.json`` directly in ``directory`` (name compared
-    case-insensitively), or None."""
+def find_manifests(directory: Union[str, Path]) -> List[Path]:
+    """EVERY licence manifest directly in ``directory``: each entry whose name is ``LICENCE_MANIFEST.json`` or
+    ``LICENSE_MANIFEST.json`` compared case-insensitively (``licence_manifest.json``, ``Licence_Manifest.json``
+    ... on a case-sensitive file system), preferred first (``MANIFEST_NAMES`` order, the exact spelling before
+    other cases, then by name).  Any entry of such a name counts as present -- also one that is not a regular
+    file (a folder, a dangling link, an empty file): reading it then fails and that manifest is invalid (fail
+    closed).  All of them apply (``manifest_chain``): a second manifest beside the first is never ignored."""
     d = Path(directory)
     if not d.is_dir():
-        return None
-    wanted = {n.lower() for n in MANIFEST_NAMES}
+        return []
     try:
         names = sorted(os.listdir(d))
     except OSError:
-        return None
+        return []
+    out: List[Path] = []
     for n in MANIFEST_NAMES:
-        for m in names:
-            if m.lower() == n.lower() and m.lower() in wanted and (d / m).is_file():
-                return d / m
-    return None
+        hits = [m for m in names if m.lower() == n.lower()]
+        hits.sort(key=lambda m: (m != n, m))
+        out.extend(d / m for m in hits)
+    return out
+
+
+def find_manifest(directory: Union[str, Path]) -> Optional[Path]:
+    """The preferred licence manifest directly in ``directory`` (``find_manifests``' first), or None.  Every
+    other manifest-named entry in the folder applies too (``manifest_chain`` reads them all)."""
+    found = find_manifests(directory)
+    return found[0] if found else None
+
+
+
+def _manifest_shape_problems(data: Any, rows: Sequence[ManifestRow], name: str) -> List[str]:
+    """Why a parsed manifest's shape cannot be trusted (``Manifest.invalid``): see ``Manifest``."""
+    out: List[str] = []
+    section_keys = set(KEPT_SECTIONS) | set(EXCLUDED_SECTIONS) | set(_CONTAINER_KEYS)
+
+    def check_sections(obj: Mapping[str, Any], where: str) -> None:
+        for k, v in obj.items():
+            if str(k).lower() in section_keys and not isinstance(v, (list, dict)):
+                out.append("%s%s: section %r holds a JSON %s, not a list or an object"
+                           % (name, where, str(k), type(v).__name__))
+            elif str(k).lower() in _CONTAINER_KEYS and isinstance(v, dict) and not where:
+                check_sections(v, ".%s" % k)
+
+    if isinstance(data, dict):
+        check_sections(data, "")
+    for r in rows:
+        if not isinstance(r.raw, (dict, str)):
+            out.append("%s %s is a JSON %s, not an object or a file path" % (name, r.describe(), type(r.raw).__name__))
+            continue
+        names_file = any(str(v).strip() for _, v in r.paths)
+        if isinstance(r.raw, str) and not names_file:
+            out.append("%s %s is an empty string" % (name, r.describe()))
+            continue
+        if not names_file and not r.sha256 and not (r.title and r.version_title):
+            out.append("%s %s names no file (no path, sha256 or title + versionTitle)" % (name, r.describe()))
+        if isinstance(r.raw, dict):
+            for k, v in r.raw.items():
+                # Only the licence fields proper must hold a label; another '*licen*' field (licence_checked: true,
+                # licence_notes: [...], license_details: {url}) is auxiliary: judged for restrictions only.
+                if str(k).lower() not in LICENCE_KEYS:
+                    continue
+                if v is None or (isinstance(v, str) and (not v.strip() or v.strip().lower().startswith(
+                        ("http://", "https://")))):
+                    continue                                  # not stated / a link: as before
+                if _licence_value(v) is None:
+                    out.append("%s %s: licence field %r holds a JSON %s that is not a licence label"
+                               % (name, r.describe(), str(k), type(v).__name__))
+    if not rows:
+        # An explicitly empty recognised section ({"kept": []}, {"files": []}) or an empty top-level list is a
+        # statement (nothing kept / nothing listed); anything else without a single row says nothing usable.
+        stated = isinstance(data, list) or (isinstance(data, dict) and any(
+            str(k).lower() in section_keys and isinstance(v, (list, dict)) for k, v in data.items()))
+        if not stated:
+            out.append("%s holds no row that could be read and no recognised section" % name)
+    return out
 
 
 def _make_row(index: int, section: str, kept: Optional[bool], raw: Any, name: Optional[str] = None) -> ManifestRow:
@@ -434,7 +592,7 @@ def _make_row(index: int, section: str, kept: Optional[bool], raw: Any, name: Op
         return ManifestRow(index=index, section=section, kept=kept if st is None else (st if kept is None else kept and st),
                            raw=raw, paths=tuple(paths), licences=tuple(licences),
                            sha256=sha.strip().lower() if sha else None, title=_first_str(raw, _TITLE_KEYS),
-                           version_title=_first_str(raw, _VTITLE_KEYS))
+                           version_title=_first_str(raw, _VTITLE_KEYS), restrictions=tuple(_row_restrictions(raw)))
     if isinstance(raw, str):
         if name:                                    # {file: licence}
             return ManifestRow(index=index, section=section, kept=kept, raw=raw, paths=(("(key)", name),),
@@ -459,12 +617,29 @@ def read_manifest_rows(directory: Union[str, Path], manifest_path: Optional[Unio
         return man
     man.path = p
     try:
+        return _read_manifest_rows(p, man)
+    except RecursionError:
+        # nesting too deep to parse or to walk: never a reason to ignore the manifest
+        man.shape = "unreadable"
+        man.rows, man.restrictions = [], []
+        man.problems.append("%s unreadable (nested too deeply to read): the files below its folder are local_only"
+                            % p.name)
+        man.invalid.append("%s cannot be read or parsed (RecursionError: nested too deeply)" % p.name)
+        return man
+
+
+def _read_manifest_rows(p: Path, man: Manifest) -> Manifest:
+    duplicates: List[str] = []
+    try:
         data_bytes = p.read_bytes()
         man.sha256 = hashlib.sha256(data_bytes).hexdigest()
-        data = json.loads(data_bytes.decode("utf-8-sig"))
+        data = json.loads(data_bytes.decode("utf-8-sig"), object_pairs_hook=_json_dup_hook(duplicates))
     except (OSError, ValueError) as exc:
         man.shape = "unreadable"
-        man.problems.append("%s unreadable (%s); per-file licences used" % (p.name, exc))
+        why = (type(exc).__name__ + (": " + exc.strerror if exc.strerror else "")) if isinstance(exc, OSError) \
+            else "%s: %s" % (type(exc).__name__, exc)
+        man.problems.append("%s unreadable (%s): the files below its folder are local_only" % (p.name, why))
+        man.invalid.append("%s cannot be read or parsed (%s)" % (p.name, why))
         return man
     rows: List[ManifestRow] = []
 
@@ -529,7 +704,10 @@ def read_manifest_rows(directory: Union[str, Path], manifest_path: Optional[Unio
                     add_dict(v, name, kept)
     else:
         man.shape = "unreadable"
-        man.problems.append("%s holds a JSON %s, not rows; per-file licences used" % (p.name, type(data).__name__))
+        man.problems.append("%s holds a JSON %s, not rows: the files below its folder are local_only"
+                            % (p.name, type(data).__name__))
+        man.invalid.append("%s holds a JSON %s, not an object or a list of rows" % (p.name, type(data).__name__))
+        return man
     if not man.has_kept_list and any(r.kept is True for r in rows):
         man.shape, man.has_kept_list = "status-rows", True
     for r in rows:
@@ -537,6 +715,26 @@ def read_manifest_rows(directory: Union[str, Path], manifest_path: Optional[Unio
             man.problems.append("manifest %s has no file path" % r.describe())
         elif not r.licences:
             man.problems.append("manifest %s has no licence" % r.describe())
+    man.invalid.extend(_manifest_shape_problems(data, rows, p.name))
+    if duplicates:
+        man.invalid.append("%s gives the key %r more than once in one object (only the last would count: a "
+                           "licence or an exclusion could be lost)" % (p.name, duplicates[0]))
+    if isinstance(data, dict):
+        from ..exports import LICENCE_RESTRICTED, licence_verdict
+        section_keys = set(KEPT_SECTIONS) | set(EXCLUDED_SECTIONS) | set(_CONTAINER_KEYS)
+        for k, v in data.items():
+            kl = str(k).lower()
+            if kl in section_keys or kl.endswith(".json"):
+                continue
+            if kl in _MANIFEST_LICENCE_KEYS:
+                texts = _strings_in(v)
+                if not texts and v is not None and not (isinstance(v, str) and not v.strip()):
+                    man.invalid.append("%s: manifest-level licence field %r holds a JSON %s that is not a licence "
+                                       "label" % (p.name, str(k), type(v).__name__))
+                man.restrictions.extend((str(k), t) for t in texts)
+            elif _RIGHTS_FIELD_RE.search(kl):
+                man.restrictions.extend((str(k), t) for t in _strings_in(v)
+                                        if licence_verdict(t)[0] == LICENCE_RESTRICTED)
     man.rows = rows
     return man
 
@@ -718,6 +916,31 @@ def _walk_dict(rec: R.VersionRecord, node: Dict[str, Any], file_book: Optional[s
         rec.sections[where] = strip_html(_flatten(val))
 
 
+#: Top-level fields of a version file that hold the text or its structure (never read as rights statements).
+_TEXT_FIELDS = frozenset({"text", "versions", "schema", "sectionnames"})
+
+
+def _file_restrictions(j: Mapping[str, Any]) -> List[Dict[str, Any]]:
+    """Restriction-only labels from the version file's other fields: every top-level string (or string in a
+    top-level list) other than ``license`` and the text / structure fields whose text states an explicit
+    restriction (``exports.explicit_restriction``: a ``versionNotes`` saying 'non-commercial use only' or
+    '© 2020 ...'; free text, so the negation / condition rules for licence labels do not apply).  They can only
+    close the record, never open it."""
+    from ..exports import explicit_restriction
+    out: List[Dict[str, Any]] = []
+    for k, v in j.items():
+        kl = str(k).casefold()
+        if kl in _TEXT_FIELDS or kl == "license":
+            continue
+        vals = [v] if isinstance(v, str) else [x for x in v if isinstance(x, str)] if isinstance(v, list) else []
+        for x in vals:
+            t = _TAG.sub(" ", x).strip()
+            if t and explicit_restriction(t):
+                out.append({"source": "file %r field (restriction only)" % str(k), "licence": t[:300],
+                            "evidence": False})
+    return out
+
+
 def _record_from_json(p: Path, data_bytes: bytes, j: Mapping[str, Any], *, manifest_licence: Optional[str],
                       licence: Optional[str], tier: Optional[int], record_id: Optional[str], numbering: str,
                       known: Optional[Sequence[Mapping[str, Any]]],
@@ -747,6 +970,7 @@ def _record_from_json(p: Path, data_bytes: bytes, j: Mapping[str, Any], *, manif
     labels: List[Dict[str, Any]] = []
     if file_lic:
         labels.append({"source": "file 'license' field", "licence": file_lic, "evidence": True})
+    labels.extend(_file_restrictions(j))
     labels.extend(dict(x) for x in manifest_labels)
     if entry is not None:
         labels.append({"source": "known edition identity (%s): %s" % (KNOWN_LICENCES_PATH.name, entry.get("id")),
@@ -768,7 +992,9 @@ def _record_from_json(p: Path, data_bytes: bytes, j: Mapping[str, Any], *, manif
         reasons.append((R.RIGHTS_MERGED, "a Sefaria 'merged' export (a composite of several versions), not one "
                                          "edition"))
     local = os.path.abspath(str(p))
-    decision = R.decide_rights(labels, tier=tier, path=local, force_local=reasons)
+    # the quarantine markers are checked on the path as found and its absolute form with '..' kept, each also
+    # resolved (``exports.gate_paths``): abspath alone removes '..' before a symlink is followed
+    decision = R.decide_rights(labels, tier=tier, path=R.gate_paths(p), force_local=reasons)
     flags: List[str] = []
     for e in ([entry] if entry else []) + restrictions:
         for fl in e.get("flags") or []:
@@ -807,7 +1033,7 @@ def _record_from_json(p: Path, data_bytes: bytes, j: Mapping[str, Any], *, manif
         id=record_id or "sefaria-%s--%s" % (_slugify(title), _slugify(vtitle)),
         title="%s (%s)" % (title, vtitle) if vtitle else title,
         language=declared, script=script, classification=classification, numbering=numbering,
-        licence=chosen, kind=R.KIND_SEFARIA, source_path=local, tier=tier, distribution=decision["distribution"],
+        licence=chosen, kind=R.KIND_SEFARIA, source_path=p, tier=tier, distribution=decision["distribution"],
         input_root=input_root if input_root is not None else p.parent,
         source_url=str(j.get("versionSource") or ""),
         sha256=hashlib.sha256(data_bytes).hexdigest(), notes=notes, licence_decision=decision,
@@ -918,8 +1144,9 @@ class _Reader:
                 sha = hashlib.sha256(b).hexdigest()
                 try:
                     data = json.loads(b.decode("utf-8-sig"))
-                except ValueError as exc:
-                    hit = (b, None, sha, "unreadable JSON (%s)" % R.scrub_paths(exc))
+                except (ValueError, RecursionError) as exc:
+                    hit = (b, None, sha, "unreadable JSON (%s)" % R.scrub_paths(
+                        exc if isinstance(exc, ValueError) else "RecursionError: nested too deeply"))
                 else:
                     hit = (b, data, sha, version_file_problem(data))
             self._cache[k] = hit
@@ -954,7 +1181,8 @@ def _strip_ci(s: Optional[str]) -> str:
 
 def match_manifest(files: Sequence[Tuple[str, str, Optional[str], Optional[str], Optional[str]]],
                    rows: Sequence[ManifestRow], *,
-                   conflicts: Optional[Dict[int, List[Dict[str, Any]]]] = None
+                   conflicts: Optional[Dict[int, List[Dict[str, Any]]]] = None,
+                   secondary: Optional[Dict[int, List[Tuple[int, str]]]] = None
                    ) -> Tuple[Dict[int, Tuple[int, str, str]], List[Dict[str, Any]]]:
     """Match manifest rows to files one-to-one.  ``files``: ``(key, rel, sha256, title, versionTitle)`` per
     file: give *every* version file below the manifest's folder, so that a match does not depend on
@@ -970,6 +1198,14 @@ def match_manifest(files: Sequence[Tuple[str, str, Optional[str], Optional[str],
     differs, the pair is recorded in ``conflicts`` (file index -> ``[{"row", "pass", "via"}]``) and the row
     is finished: it is matched to no file, in that pass or a later one.  A file name or identity shared by
     several files makes the row ambiguous (never a fallback match, and no digest conflict is claimed).
+    ``secondary`` (when given) receives, per file, ``[(row index, how)]`` of every row matched to NO file that
+    still names this file (a row pinning another sha256 excluded): by its relative path or path tail or sha256;
+    or -- only for a row whose path is a bare file name, or that has no path -- by a file name or a title +
+    versionTitle that exactly one of the files given bears (the primary passes' uniqueness rule; a path tail
+    too must name exactly one file).  Such a row
+    contradicts the row that matched (a second, restrictive or excluding row for the same file) and is applied
+    as restriction-only evidence.  A row whose multi-segment path names another (absent) file never names this
+    one by a shared file name or identity ('Mikraot Gedolot.json' is borne by many Sefaria editions).
     Returns ``({file index: (row index, how, manifest path value)}, ambiguities)``."""
     from collections import Counter
     matched: Dict[int, Tuple[int, str, str]] = {}
@@ -1068,7 +1304,34 @@ def match_manifest(files: Sequence[Tuple[str, str, Optional[str], Optional[str],
     for fi in list(conf):
         if fi in matched:
             conf[fi] = [c for c in conf[fi] if c["row"] != matched[fi][0]]
-    return matched, [a for ri, a in sorted(ambiguous.items()) if ri not in row_done]
+    amb_out = [a for ri, a in sorted(ambiguous.items()) if ri not in row_done]
+    if secondary is not None:
+        used = {ri for ri, _h, _v in matched.values()}
+        amb_files = {(a["row"], rel) for a in amb_out for rel in a["files"]}
+        conf_pairs = {(c["row"], fi) for fi, lst in conf.items() for c in lst}
+        for ri, row in enumerate(rows):
+            if ri in used:
+                continue
+            row_keys = [norm_relpath(v) for (_, v) in row.paths]
+            # a row with a multi-segment path names a file by that path (or its tail / a sha256) only
+            bare = not any("/" in k for k in row_keys if k)
+            n_tail = sum(1 for fj in range(len(files)) if suffix(row, fj) is not None)
+            passes: List[Tuple[str, Callable[[ManifestRow, int], Optional[str]], Optional[Callable[[int], bool]]]] = [
+                (_MATCH_EXACT, exact, None), (_MATCH_SUFFIX, suffix, lambda fi: n_tail == 1), (_MATCH_SHA, sha, None)]
+            if bare:
+                passes += [(_MATCH_BASENAME, basename, lambda fi: n_base[_basename_key(files[fi][0])] == 1),
+                           (_MATCH_TITLE, title,
+                            lambda fi: n_title[(_strip_ci(files[fi][3]), _strip_ci(files[fi][4]))] == 1)]
+            for fi in range(len(files)):
+                if (ri, files[fi][1]) in amb_files or (ri, fi) in conf_pairs:
+                    continue
+                if row.sha256 and row.sha256 != (files[fi][2] or ""):
+                    continue
+                for how, cand, unique in passes:
+                    if cand(row, fi) is not None and (unique is None or unique(fi)):
+                        secondary.setdefault(fi, []).append((ri, how))
+                        break
+    return matched, amb_out
 
 
 def _shown_path(value: Optional[str], rel: str) -> Optional[str]:
@@ -1112,21 +1375,23 @@ def evidence_stop(start: Union[str, Path]) -> Optional[Path]:
 
 
 def manifest_chain(start: Union[str, Path]) -> List[Path]:
-    """The licence manifests that apply to the files of folder ``start``: the one in ``start`` and in every
-    folder above it up to ``evidence_stop`` (inclusive), topmost first."""
+    """The licence manifests that apply to the files of folder ``start``: every one in ``start`` and in every
+    folder above it up to ``evidence_stop`` (inclusive), topmost folder first (within one folder, the
+    preferred name first: ``find_manifests``).  Several manifests in one folder all apply: the most
+    restrictive label wins and any invalid one makes the files below it local_only."""
     d = Path(os.path.abspath(str(start)))
     if not d.is_dir():
         d = d.parent
     stop = evidence_stop(d)
-    out: List[Path] = []
+    per_folder: List[List[Path]] = []
     while True:
-        m = find_manifest(d)
-        if m is not None:
-            out.append(m)
+        ms = find_manifests(d)
+        if ms:
+            per_folder.append(ms)
         if (stop is not None and _same_file(d, stop)) or d.parent == d:
             break
         d = d.parent
-    return list(reversed(out))
+    return [m for ms in reversed(per_folder) for m in ms]
 
 
 @dataclass
@@ -1141,6 +1406,8 @@ class _ManifestCtx:
     conflicts: Dict[int, List[Dict[str, Any]]]
     ambiguous: List[Dict[str, Any]]
     ambiguous_by_file: Dict[int, List[int]]
+    #: file index -> [(row index, how)] of rows matched to no file that still name it (``match_manifest``)
+    secondary_by_file: Dict[int, List[Tuple[int, str]]] = field(default_factory=dict)
 
     def applied_rows(self) -> Dict[int, int]:
         return {ri: fi for fi, (ri, _h, _v) in self.matched.items()}
@@ -1162,6 +1429,7 @@ class _Evidence:
         if ctx is None:
             man = read_manifest_rows(folder, mpath)
             man.problems = [R.scrub_paths(x) for x in man.problems]
+            man.invalid = [R.scrub_paths(x) for x in man.invalid]
             paths, _ = discover_json(folder, recursive=True)
             files: List[_Found] = []
             for q in paths:
@@ -1173,7 +1441,8 @@ class _Evidence:
             keyed = [(f.key, f.rel, f.sha256, str(f.data.get("title") or ""), str(f.data.get("versionTitle") or ""))
                      for f in files]
             conflicts: Dict[int, List[Dict[str, Any]]] = {}
-            matched, amb = match_manifest(keyed, man.rows, conflicts=conflicts)
+            secondary: Dict[int, List[Tuple[int, str]]] = {}
+            matched, amb = match_manifest(keyed, man.rows, conflicts=conflicts, secondary=secondary)
             rel_index = {f.rel: i for i, f in enumerate(files)}
             amb_by_file: Dict[int, List[int]] = {}
             for a in amb:
@@ -1184,42 +1453,105 @@ class _Evidence:
                 by_key.setdefault(f.key, i)
             ctx = _ManifestCtx(folder=Path(os.path.abspath(str(folder))), manifest=man, files=files, by_key=by_key,
                                matched=matched, conflicts={fi: c for fi, c in conflicts.items() if c},
-                               ambiguous=amb, ambiguous_by_file=amb_by_file)
+                               ambiguous=amb, ambiguous_by_file=amb_by_file, secondary_by_file=secondary)
             self._ctx[k] = ctx
         return ctx
 
-    def chain(self, folder: Path) -> List[_ManifestCtx]:
-        d = Path(os.path.abspath(str(folder)))
-        k = os.path.normcase(str(d))
+    def _apparent_chain(self, d: Path) -> List[_ManifestCtx]:
+        mpaths = manifest_chain(d)
+        if self.override is not None:
+            ofolder, opath = self.override
+            ofolder = Path(os.path.abspath(str(ofolder)))
+            if d == ofolder or ofolder in d.parents:
+                # ``manifest_path`` replaces the folder's preferred manifest only: any other manifest-named
+                # file in that folder still applies (never ignored)
+                replaced = find_manifest(ofolder)
+                mpaths = [m for m in mpaths if not _same_file(m, replaced) and not _same_file(m, opath)]
+                above = [m for m in mpaths if m.parent in ofolder.parents]
+                same = [m for m in mpaths if _same_file(m.parent, ofolder)]
+                below = [m for m in mpaths if m not in above and m not in same]
+                mpaths = above + [opath] + same + below
+                return [self.context(ofolder if _same_file(m, opath) else m.parent, m) for m in mpaths]
+        return [self.context(m.parent, m) for m in mpaths]
+
+    def _overridden(self) -> set:
+        """Real path of the manifest ``manifest_path`` replaces (never read back in through a resolved path)."""
+        if self.override is None:
+            return set()
+        m = find_manifest(self.override[0])
+        if m is None or _same_file(m, self.override[1]):
+            return set()
+        return {os.path.normcase(os.path.realpath(str(m)))}
+
+    def chain(self, *folders: Path) -> List[_ManifestCtx]:
+        """The manifests governing files of ``folders`` (a file's folder as supplied, and its resolved folder):
+        ``manifest_chain`` of each folder as supplied AND as resolved (``os.path.realpath``: a folder reached
+        through a symlink or Windows junction is governed by the manifests above its real location too), each
+        manifest once (by real path), apparent chain first."""
+        dirs = [Path(os.path.abspath(str(f))) for f in folders if f is not None]
+        k = "|".join(os.path.normcase(str(d)) for d in dirs)
         hit = self._chains.get(k)
         if hit is None:
-            mpaths = manifest_chain(d)
-            if self.override is not None:
-                ofolder, opath = self.override
-                ofolder = Path(os.path.abspath(str(ofolder)))
-                if d == ofolder or ofolder in d.parents:
-                    mpaths = [m for m in mpaths if not _same_file(m.parent, ofolder)]
-                    above = [m for m in mpaths if m.parent == ofolder or m.parent in ofolder.parents]
-                    below = [m for m in mpaths if m not in above]
-                    mpaths = above + [opath] + below
-                    hit = [self.context(ofolder if _same_file(m, opath) else m.parent, m) for m in mpaths]
-            if hit is None:
-                hit = [self.context(m.parent, m) for m in mpaths]
+            hit = []
+            seen = self._overridden()
+            starts: List[Path] = []
+            for d in dirs:
+                for x in (d, Path(os.path.realpath(str(d)))):
+                    if not any(os.path.normcase(str(x)) == os.path.normcase(str(y)) for y in starts):
+                        starts.append(x)
+            for i, d in enumerate(starts):
+                ctxs = self._apparent_chain(d) if i == 0 else [self.context(m.parent, m) for m in manifest_chain(d)]
+                for c in ctxs:
+                    rk = os.path.normcase(os.path.realpath(str(c.manifest.path))) if c.manifest.path is not None \
+                        else None
+                    is_override = self.override is not None and _same_file(c.manifest.path, self.override[1])
+                    if rk is not None and rk in seen and not (i == 0 and is_override):
+                        continue
+                    if rk is not None:
+                        seen.add(rk)
+                    hit.append(c)
             self._chains[k] = hit
         return hit
 
+    @staticmethod
+    def _under(p: Path, folder: Path) -> bool:
+        a = os.path.normcase(os.path.abspath(str(p)))
+        b = os.path.normcase(os.path.abspath(str(folder)))
+        return a.startswith(b.rstrip(os.sep) + os.sep)
+
+    def _file_in(self, ctx: _ManifestCtx, cands: Sequence[Path]) -> Tuple[Path, Optional[int]]:
+        """Which spelling of the file (as supplied / resolved) ``ctx`` describes, and its index there: the first
+        that a row of ``ctx`` matched, else the first below ``ctx.folder``."""
+        below = [c for c in cands if self._under(c, ctx.folder)]
+        for c in below:
+            fi = ctx.by_key.get(norm_relpath(_relative(c, ctx.folder)))
+            if fi is not None and fi in ctx.matched:
+                return c, fi
+        for c in below:
+            fi = ctx.by_key.get(norm_relpath(_relative(c, ctx.folder)))
+            if fi is not None:
+                return c, fi
+        return (below[0] if below else cands[0]), None
+
     def assess(self, p: Path, sha: str, entry_root: Path) -> Dict[str, Any]:
-        """Labels, local-only reasons, provenance and evidence root of one version file."""
-        chain = self.chain(p.parent)
+        """Labels, local-only reasons, provenance and evidence root of one version file.  The file is governed by
+        the manifests above it as supplied AND above its resolved location (a symlink / Windows junction to the
+        file or to any folder above it), each manifest once."""
+        ap = Path(os.path.abspath(str(p)))
+        rp = Path(os.path.realpath(str(p)))
+        cands = [ap] + ([rp] if os.path.normcase(str(rp)) != os.path.normcase(str(ap)) else [])
+        chain = self.chain(*[c.parent for c in cands])
         if chain:
             ev_root, how_root = chain[0].folder, "the topmost licence manifest's folder"
         else:
             marker = evidence_stop(p.parent)
+            if marker is None and len(cands) > 1:
+                marker = evidence_stop(rp.parent)
             if marker is not None and (marker / R.ROOT_MARKER).exists():
                 ev_root, how_root = marker, "the folder holding %s" % R.ROOT_MARKER
             else:
                 ev_root, how_root = Path(os.path.abspath(str(entry_root))), "the folder imported (no licence manifest)"
-        rel = _relative(p, ev_root)
+        rel = _relative(next((c for c in cands if self._under(c, ev_root)), p), ev_root)
         labels: List[Dict[str, Any]] = []
         reasons: List[Tuple[str, str]] = []
         entries: List[Dict[str, Any]] = []
@@ -1227,10 +1559,12 @@ class _Evidence:
         for ctx in chain:
             man = ctx.manifest
             mlabel = _relative(man.path, ev_root) if man.path is not None else None
-            frel = _relative(p, ctx.folder)
+            fp, fi = self._file_in(ctx, cands)
+            frel = _relative(fp, ctx.folder)
             entry: Dict[str, Any] = {"manifest": mlabel, "manifest_sha256": man.sha256, "manifest_shape": man.shape,
                                      "has_kept_list": man.has_kept_list, "relative_path": frel}
-            fi = ctx.by_key.get(norm_relpath(frel))
+            if fp is not cands[0]:
+                entry["reached_through"] = "the file's resolved location (symlink or junction)"
             m = ctx.matched.get(fi) if fi is not None else None
             if m is not None:
                 ri, how, via = m
@@ -1245,6 +1579,9 @@ class _Evidence:
                 for k, (fld, lab) in enumerate(row.licences):
                     labels.append({"source": mlabel if k == 0 else "%s (row %d, field %r)" % (mlabel, ri, fld),
                                    "licence": lab, "evidence": True, "manifest_row_licence": k == 0})
+                for fld, txt in row.restrictions:
+                    labels.append({"source": "%s (row %d, field %r; restriction only)" % (mlabel, ri, fld),
+                                   "licence": txt, "evidence": False})
                 if row.kept is False:
                     reasons.append((R.RIGHTS_LEFT_OUT, "the owner's licence manifest %s lists this file as left out "
                                                        "(%s)" % (mlabel, _describe(row))))
@@ -1281,6 +1618,31 @@ class _Evidence:
                     entry.setdefault("decision", "not on the kept list")
                 else:
                     entry.setdefault("decision", "not listed")
+            for ri, how in (ctx.secondary_by_file.get(fi) or []) if fi is not None else []:
+                # A row matched to no file that still names this one (a second row for the same file: restrictive,
+                # excluding, or naming it another way): its labels can only restrict, its exclusion applies.
+                row = man.rows[ri]
+                entry.setdefault("rows_also_naming_this_file", []).append({"row": ri, "named_by": how,
+                                                                          "kept": row.kept})
+                for fld, lab in list(row.licences) + list(row.restrictions):
+                    labels.append({"source": "%s (row %d, also names this file by %s; restriction only)"
+                                             % (mlabel, ri, how), "licence": lab, "evidence": False})
+                if row.kept is False:
+                    reasons.append((R.RIGHTS_LEFT_OUT, "%s row %d (%s) also names this file (by %s) and lists it "
+                                                       "as left out" % (mlabel, ri, row.section, how)))
+                    entry["decision"] = "left out (another row)"
+            for fld, lab in man.restrictions:
+                labels.append({"source": "%s (manifest-level field %r; restriction only)" % (mlabel, fld),
+                               "licence": lab, "evidence": False})
+            if man.is_invalid:
+                # A present manifest that cannot be read / trusted governs every version file below its folder:
+                # it never opens one by failing (owner manifest or an ancestor's, file or folder entry point).
+                entry["manifest_invalid"] = list(man.invalid)
+                entry["decision"] = "manifest unreadable or invalid"
+                reasons.append((R.RIGHTS_MANIFEST_INVALID,
+                                "the licence manifest %s is present but cannot be used as licence evidence (%s): "
+                                "every version file below its folder is local_only"
+                                % (mlabel, "; ".join(man.invalid))))
             entries.append(entry)
         prim = entries[0] if entries else None
         prov: Dict[str, Any] = {"directory": R.safe_name(ev_root.name), "relative_path": rel, "sha256": sha,
@@ -1353,6 +1715,17 @@ class LoadReport:
     ambiguous: List[Dict[str, Any]] = field(default_factory=list)
     sha256_mismatches: List[Dict[str, Any]] = field(default_factory=list)
     manifests: List[Dict[str, Any]] = field(default_factory=list)
+    #: Present licence manifests (at or above the folder) that cannot be read / trusted: ``{file, folder,
+    #: invalid}``; every record below such a manifest's folder is local_only (``manifest_unreadable_or_invalid``).
+    invalid_manifests: List[Dict[str, Any]] = field(default_factory=list)
+    #: Rows of the primary manifest matched to no file that still name a loaded file another row matched (a
+    #: second, restrictive or excluding row for the same file): applied to it as restriction-only evidence.
+    contradicting_rows: List[Dict[str, Any]] = field(default_factory=list)
+    #: Folders (at or above the folder imported, or below it) holding more than one licence manifest
+    #: (``LICENCE_MANIFEST.json`` beside ``LICENSE_MANIFEST.json``, or case variants): ``{folder, files}``.  All
+    #: of them apply (most restrictive wins; an invalid one makes the files below it local_only); the owner's
+    #: statement is ambiguous, so coverage is not complete.
+    several_manifests: List[Dict[str, Any]] = field(default_factory=list)
     row_scope: Optional[List[int]] = None
     evidence_root: str = ""
     local_directory: Optional[str] = field(default=None, repr=False, compare=False)
@@ -1372,6 +1745,12 @@ class LoadReport:
                "manifest": self.manifest.to_dict(), "json_files": len(self.json_files),
                "version_files": len(self.version_files), "records": len(self.records),
                "skipped": len(self.skipped), "load_errors": len(self.load_errors)}
+        if self.invalid_manifests:
+            out["manifests_invalid"] = [dict(m) for m in self.invalid_manifests]
+        if self.contradicting_rows:
+            out["rows_naming_files_matched_by_another_row"] = [dict(r) for r in self.contradicting_rows]
+        if self.several_manifests:
+            out["folders_with_several_manifests"] = [dict(m) for m in self.several_manifests]
         if self.row_scope is not None:
             out["row_scope"] = "rows naming files below the folder imported (%d of %d rows)" % (
                 len(self.row_scope), len(self.manifest.rows))
@@ -1384,7 +1763,8 @@ class LoadReport:
             ok = bool(self.records) and not missing_rows and not extra and not self.load_errors
         else:
             ok = bool(self.records) and len(self.records) == len(self.version_files) and not self.load_errors
-        out["complete"] = ok
+        out["complete"] = ok and not self.invalid_manifests and not self.contradicting_rows and \
+            not self.several_manifests
         return out
 
     @property
@@ -1400,6 +1780,18 @@ class LoadReport:
                        % (self.directory, len(self.json_files), len(self.version_files)))
         for e in self.load_errors:
             out.append("version file failed to load: %s (%s)" % (e["path"], e["reason"]))
+        for m in self.invalid_manifests:
+            out.append("licence manifest %s cannot be used (%s): the records below its folder are local_only"
+                       % (m.get("file"), "; ".join(m.get("invalid") or [])))
+        for m in self.several_manifests:
+            out.append("folder %s holds %d licence manifests (%s): all apply, the most restrictive wins"
+                       % (m.get("folder"), len(m.get("files") or []), ", ".join(m.get("files") or [])))
+        for r in self.contradicting_rows:
+            out.append("licence manifest row %s (%s) names %s, which row %s already matched: applied to it as "
+                       "restriction-only evidence%s" % (r.get("row"), r.get("section"), r.get("path"),
+                                                       r.get("matched_row"),
+                                                       " (it lists the file as left out)" if r.get("kept") is False
+                                                       else ""))
         if self.manifest.has_kept_list:
             for r in cov["kept_rows_unmatched"]:
                 out.append("kept manifest %s matched no loaded record" % r)
@@ -1426,6 +1818,9 @@ class LoadReport:
                 "matches": list(self.matches), "unmatched_manifest_rows": list(self.unmatched_rows),
                 "unmatched_version_files": list(self.unmatched_files), "not_kept_files": list(self.not_kept_files),
                 "ambiguous": list(self.ambiguous), "sha256_mismatches": list(self.sha256_mismatches),
+                "invalid_manifests": [dict(m) for m in self.invalid_manifests],
+                "contradicting_rows": [dict(r) for r in self.contradicting_rows],
+                "several_manifests": [dict(m) for m in self.several_manifests],
                 "records": [{"id": r.id, "relative_path": r.edition.get("relative_path"),
                              "distribution": r.distribution, "licence": r.licence,
                              "local_only_reasons": list(r.licence_decision.get("local_only_reasons") or [])}
@@ -1522,7 +1917,7 @@ def load_report(directory: Union[str, Path], licence: Optional[str] = None, tier
                                     licence=licence, tier=tier, record_id=None, numbering=R.NUMBERING_SEFARIA,
                                     known=known, manifest_labels=a["labels"], force_reasons=a["reasons"],
                                     provenance=a["prov"], input_root=a["ev_root"], apply_profile=apply_profile)
-        except (ValueError, OSError, TypeError) as exc:
+        except (ValueError, OSError, TypeError, RecursionError) as exc:
             if strict:
                 raise
             rep.load_errors.append({"path": f.rel, "reason": R.scrub_paths("%s: %s" % (type(exc).__name__, exc))})
@@ -1555,13 +1950,31 @@ def load_report(directory: Union[str, Path], licence: Optional[str] = None, tier
                                  if not man.has_kept_list else
                                  "not on the licence manifest's kept list: local_only")
         rep.records.append(rec)
+    for ctx in chain_d:                                  # manifests at / above the folder, even with no record
+        infos.setdefault(os.path.normcase(str(ctx.manifest.path)),
+                         _manifest_info(ctx, chain_d[0].folder if chain_d else d))
     rep.manifests = [infos[k] for k in sorted(infos, key=lambda k: (infos[k]["folder"].count("/"), infos[k]["folder"]))]
+    rep.invalid_manifests = [{"file": m.get("file"), "folder": m.get("folder"), "invalid": list(m.get("invalid") or [])}
+                             for m in rep.manifests if m.get("invalid")]
+    by_folder: Dict[str, List[str]] = {}
+    for m in rep.manifests:
+        by_folder.setdefault(str(m.get("folder")), []).append(str(m.get("file")))
+    rep.several_manifests = [{"folder": f, "files": sorted(fs)} for f, fs in by_folder.items() if len(fs) > 1]
     if primary is not None:
         rep.evidence_root = "the topmost licence manifest's folder (%s)" % R.safe_name(primary.folder.name)
-        prefix = norm_relpath(_relative(d, primary.folder)) if not _same_file(d, primary.folder) else ""
+        d_in = next((x for x in (Path(os.path.abspath(str(d))), Path(os.path.realpath(str(d))))
+                     if _same_file(x, primary.folder) or _Evidence._under(x, primary.folder)), d)
+        prefix = norm_relpath(_relative(d_in, primary.folder)) if not _same_file(d_in, primary.folder) else ""
         applied = primary.applied_rows()
         conflict_rows = {c["row"] for lst in primary.conflicts.values() for c in lst}
         amb_rows = {a["row"]: a for a in primary.ambiguous}
+        loaded_keys = {os.path.normcase(os.path.realpath(str(f.path))) for f in versions}
+        second: Dict[int, List[Tuple[int, str]]] = {}
+        for fi, lst in primary.secondary_by_file.items():
+            if os.path.normcase(os.path.realpath(str(primary.files[fi].path))) not in loaded_keys:
+                continue
+            for ri, how in lst:
+                second.setdefault(ri, []).append((fi, how))
         scope: List[int] = []
         for row in man.rows:
             fi = applied.get(row.index)
@@ -1582,6 +1995,17 @@ def load_report(directory: Union[str, Path], licence: Optional[str] = None, tier
                 reason = "sha256 differs from the file(s) it names (manifest_digest_mismatch)"
             elif ri in amb_rows:
                 reason = "ambiguous: %s" % (amb_rows[ri].get("reason") or "several files match (%s)" % amb_rows[ri]["pass"])
+            elif ri in second:
+                fi, how = second[ri][0]
+                other = next((r0 for f0, (r0, _h, _v) in primary.matched.items() if f0 == fi), None)
+                reason = ("names %s (by %s), which %s: applied to it as restriction-only evidence"
+                          % (primary.files[fi].rel, how, "row %d matched" % other if other is not None else
+                             "another row matched"))
+                for fi2, how2 in second[ri]:
+                    other2 = primary.matched.get(fi2, (None,))[0]
+                    rep.contradicting_rows.append({"row": ri, "section": row.section, "kept": row.kept,
+                                                   "path": primary.files[fi2].rel, "named_by": how2,
+                                                   "matched_row": other2})
             else:
                 reason = "no version file matched"
             rep.unmatched_rows.append(dict(_row_dict(row), reason=reason))
@@ -1596,6 +2020,12 @@ def load_report(directory: Union[str, Path], licence: Optional[str] = None, tier
         if man.problems:
             extra.append("licence manifest: %d problem(s) (sefaria.load_report(...).manifest.problems)"
                          % len(man.problems))
+        if rep.several_manifests:
+            extra.append("%d folder(s) hold more than one licence manifest: all apply, the most restrictive wins "
+                         "(sefaria.load_report(...).several_manifests)" % len(rep.several_manifests))
+        if rep.invalid_manifests:
+            extra.append("licence manifest(s) present but unreadable or invalid: %d (the records below their folders "
+                         "are local_only; sefaria.load_report(...).invalid_manifests)" % len(rep.invalid_manifests))
         if rep.load_errors:
             extra.append("%d version file(s) failed to load (sefaria.load_report(...).load_errors)"
                          % len(rep.load_errors))

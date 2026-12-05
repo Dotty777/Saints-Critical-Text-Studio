@@ -183,6 +183,56 @@ def parse_conf(text: str) -> SwordConf:
     )
 
 
+
+#: ``.conf`` keys whose text states the rights besides ``DistributionLicense``: a restriction closes the module,
+#: and so does a note stating the status as unknown / uncertain ('DistributionNotes=unknown').
+CONF_RIGHTS_NOTE_KEYS = ("DistributionNotes", "Copyright", "ShortCopyright", "CopyrightNotes",
+                         "CopyrightContactNotes", "DistributionLicenseNotes", "CopyrightHolder", "CopyrightDate",
+                         "CopyrightContactName", "CopyrightContactAddress", "CopyrightContactEmail")
+#: Technical ``.conf`` keys never read as rights text (a ``Lang=nd`` is Ndebele, not NoDerivatives).
+CONF_TECHNICAL_KEYS = ("ModDrv", "DataPath", "CompressType", "BlockType", "Encoding", "SourceType", "Lang",
+                       "Versification", "Direction", "Font", "InstallSize", "MinimumVersion", "SwordVersionDate",
+                       "Version", "GlobalOptionFilter", "Feature", "OSISVersion", "CaseSensitiveKeys",
+                       "KeyType", "DisplayLevel", "PreferredCSSXHTML", "LCSH", "Scope")
+
+
+def conf_rights_labels(conf: "SwordConf") -> List[Dict[str, object]]:
+    """Licence labels of a module's ``.conf`` beyond the first ``DistributionLicense``: every further
+    ``DistributionLicense`` value (a repeated key; evidence like the first), and each rights note
+    (``CONF_RIGHTS_NOTE_KEYS``) whose text carries an explicit restriction or an open licence with a negation or
+    condition (``exports.licence_verdict`` 'restricted': 'non-commercial use only', 'Copyright 2001 ...',
+    'Permission to distribute granted to ...') as a restriction-only label.  A note never opens a module, and a
+    note without a restriction (a Copyright line saying 'Public Domain', a plain history note) adds nothing.
+    Every other non-technical key (``About``, ``TextSource``, ``ShortPromo``, ``Description``, ``History_*``
+    ..., not ``CONF_TECHNICAL_KEYS``) is free text: it closes the module when it states an explicit restriction
+    (``exports.explicit_restriction``: 'About=Licensed CC BY-NC-SA 4.0', 'ShortPromo=Non-commercial use only').
+    A rights note (``CONF_RIGHTS_NOTE_KEYS``) that states the status as unknown or uncertain
+    ('DistributionNotes=unknown') closes it too."""
+    from ..exports import LICENCE_RESTRICTED, explicit_restriction, licence_uncertain, licence_verdict
+    out: List[Dict[str, object]] = []
+    first_used = False
+    note_keys = {k.lower() for k in CONF_RIGHTS_NOTE_KEYS}
+    technical = {k.lower() for k in CONF_TECHNICAL_KEYS}
+    for kk, vals in conf.raw.items():
+        low = kk.lower()
+        if low in technical:
+            continue
+        for v in vals:
+            v = (v or "").strip()
+            if not v:
+                continue
+            if low == "distributionlicense":
+                if not first_used and v == (conf.license or "").strip():
+                    first_used = True
+                    continue
+                out.append({"source": "module .conf %s (repeated key)" % kk, "licence": v, "evidence": True})
+            elif (licence_verdict(v)[0] == LICENCE_RESTRICTED) if low in note_keys else bool(explicit_restriction(v)):
+                out.append({"source": "module .conf %s (restriction only)" % kk, "licence": v, "evidence": False})
+            elif low in note_keys and licence_uncertain(v):
+                out.append({"source": "module .conf %s (status stated as uncertain; restriction only)" % kk,
+                            "licence": "unknown (%s)" % v[:200], "evidence": False})
+    return out
+
 # ---------------------------------------------------------------------------------------------------
 # Markup
 # ---------------------------------------------------------------------------------------------------
@@ -655,6 +705,7 @@ def load_record(path, module: Optional[str] = None, expected_sha256: Optional[st
             restricted = dict(profile["restricted_text"])          # a caller may add a restriction
         labels: List[Dict[str, object]] = [{"source": "module .conf DistributionLicense",
                                             "licence": conf.license or "", "evidence": True}]
+        labels.extend(conf_rights_labels(conf))
         if licence:
             labels.append({"source": "caller (licence=; restriction only)", "licence": licence, "evidence": False})
         force_reasons: List[Tuple[str, str]] = []
@@ -688,7 +739,7 @@ def load_record(path, module: Optional[str] = None, expected_sha256: Optional[st
                              % (restricted.get("reason", ""), decision["opt_in"]))
             decision["module_identity"] = identity
             decision["policy_label"] = policy
-        rights_decision = R.decide_rights(labels, tier=tier, path=os.path.abspath(str(path)),
+        rights_decision = R.decide_rights(labels, tier=tier, path=R.gate_paths(path),
                                           force_local=force_reasons)
         if restricted:
             rights_decision["labels_seen"] = list(rights_decision["labels_seen"]) + [dict(decision["policy_label"])]

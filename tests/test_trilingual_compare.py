@@ -1818,6 +1818,108 @@ class RealDataTests(unittest.TestCase):
             self.assertEqual((lf["status"], lf["summary"]["verdict"]), ("undetermined", "undetermined"), book)
             self.assertIn(("hebrew", "missing_text"), [(s["lang"], s["cause"]) for s in lf["streams"]], book)
 
+    def test_sirach_1_1_prologue_split_with_and_without_tvtms(self):
+        """Saints Sir 1:1: the Greek and Latin are present (the part after the Prologue), never missing; the
+        Prologue is the source-only row before 1:1.  Same with the default TVTMS opinion and without it."""
+        from studio import concordance_site
+        off = C.CompareContext(self.ctx.reader, self.ctx.pack, self.ctx.bridge, self.ctx.lemmatizer, opinions={})
+        for ctx in (self.ctx, off):
+            d = C.compare_verse(ctx, "sirach", 1, 1).to_dict()
+            for lang, code in (("greek", "grc"), ("latin", "lat")):
+                x = d["langs"][lang]
+                raw = self._raw(lang, "sirach", 1, 1)
+                split = concordance_site.split_sirach_prologue(raw, code)
+                self.assertNotIn(x["status"], (STATUS_MISSING_MATERIAL, STATUS_MISSING_DATA), lang)
+                self.assertEqual((x["mapping_status"], x["mapping_reason"]),
+                                 (STATUS_UNCERTAIN, mapping.REASON_HOLDS_PROLOGUE))
+                (ref,) = x["refs"]
+                self.assertEqual((ref["ref"], ref["partial"]["left_out"]), ([1, 1], "Prologue"))
+                if split is None:                     # a newer local export whose split is not exact
+                    self.assertEqual((x["status"], x["text"], x["text_scope"]), (STATUS_UNCERTAIN, raw, C.SCOPE_SHARED_SPAN))
+                    continue
+                self.assertEqual((x["status"], x["reason"]), (STATUS_ALIGNED, mapping.REASON_PROLOGUE_SPLIT))
+                self.assertEqual((x["text"], ref["partial"]["split"], x["text_scope"]), (split[1], "exact", C.SCOPE_VERSE))
+                self.assertEqual(x["lemma_scope"], C.SCOPE_EMPTY)            # the pack files no word of source 1:1
+                self.assertTrue(any("split exact" in n for n in x["notes"]), x["notes"])
+            pr = d["pairs"]["lat-grc"]                                       # nothing lexical judged on it
+            self.assertEqual((pr["coverage"]["status"], pr["numbers"]["verdict"]), ("undetermined", "undetermined"))
+            self.assertEqual(d["pairs"]["heb-grc"]["status"], STATUS_MISSING_DATA)   # no Hebrew Sirach
+        ch = C.compare_chapter(self.ctx, "sirach", 1).to_dict()
+        rows = [(r["kind"], r.get("verse"), r.get("lang"), r.get("source_ref")) for r in ch["rows"]]
+        first = rows.index(("saints_verse", 1, None, None))
+        pro = [r for r in ch["rows"][:first] if r["kind"] == "source_only"]
+        self.assertEqual(sorted((r["lang"], r["source_ref"], r["source_kind"]) for r in pro),
+                         [("greek", [1, 1], mapping.KIND_PROLOGUE), ("latin", [1, 1], mapping.KIND_PROLOGUE)])
+        for r in pro:
+            raw = self._raw(r["lang"], "sirach", 1, 1)
+            split = concordance_site.split_sirach_prologue(raw, {"greek": "grc", "latin": "lat"}[r["lang"]])
+            if split is not None:
+                self.assertEqual((r["text"], r["status"], r["reason"]),
+                                 (split[0], STATUS_MISSING_MATERIAL, mapping.REASON_UNNUMBERED_PROLOGUE))
+        # the Markdown says only the Prologue part is source-only, shows each row's notes and marks the partial ref
+        from studio.trilingual import report as R
+        md = R.chapter_markdown(ch)
+        for name in ("Greek", "Latin"):
+            self.assertIn("### Source-only verse: %s 1:1 (before the first verse of the book)" % name, md)
+        self.assertEqual(md.count("the Prologue part of this source verse has no Saints.Bible verse "
+                                  "(the rest is Saints 1:1)"), 2, md[:3000])
+        self.assertGreaterEqual(md.count("- **Notes**: "), 2)
+        exact = md.count("1:1 (part after the Prologue; split exact)")
+        whole = md.count("1:1 (holds the Prologue + this verse; split not exact: whole source verse shown)")
+        self.assertEqual(exact + whole, 2, md[:6000])
+
+    def test_partial_ref_and_not_in_pinned_wording(self):
+        """Report wording (review of the checkpoint): the ref cell calls the text 'the part after the Prologue'
+        only when the split is exact (then the part is shown); otherwise it says the whole source verse is shown /
+        the split was not checked.  A not_in_pinned_versification source-only row says the pinned versification
+        does not hold the verse, never that Saints.Bible has none."""
+        from studio.trilingual import report as R
+        def view(split):
+            pt = {"left_out": "Prologue"}
+            if split is not None:
+                pt["split"] = split
+            return {"lang": "greek", "status": STATUS_UNCERTAIN, "reason": mapping.REASON_HOLDS_PROLOGUE,
+                    "refs": [{"ref": [1, 1], "partial": pt}], "text": "t"}
+        cells = {k: R._lang_rows(view(k))[0][1] for k in ("exact", "not_exact", None)}
+        self.assertEqual(cells, {"exact": "1:1 (part after the Prologue; split exact)",
+                                 "not_exact": "1:1 (holds the Prologue + this verse; split not exact: whole source "
+                                              "verse shown)",
+                                 None: "1:1 (holds the Prologue + this verse; split not checked)"})
+        row = {"kind": "source_only", "lang": "greek", "book": "daniel", "source_ref": [3, 67],
+               "after_saints": [3, 66], "status": STATUS_UNCERTAIN, "reason": mapping.REASON_NOT_IN_PINNED,
+               "source_kind": mapping.KIND_NOT_IN_PINNED, "export_status": "present", "text": "t"}
+        md = "\n".join(R.source_only_markdown(row))
+        self.assertIn("the pinned versification does not hold this source verse: no Saints.Bible verse is assumed",
+                      md)
+        self.assertNotIn("this source verse has no Saints.Bible verse", md)
+
+    def test_tvtms_does_not_contest_shared_greek_spans(self):
+        """Default TVTMS opinion: Saints Lev 8:19 (Greek 8:18 shared by 8:18-19) and Num 27:4 (Greek 27:3 shared
+        by 27:3-4) are not mapping_sources_disagree; the span-level provenance is in the notes."""
+        for book, c, v, span in (("leviticus", 8, 19, "8:18-19"), ("numbers", 27, 4, "27:3-4")):
+            d = self.cv(book, c, v)
+            for lang in ("hebrew", "latin"):
+                x = d["langs"][lang]
+                self.assertNotEqual(x["mapping_reason"], mapping.REASON_SOURCES_DISAGREE, (book, lang, x["notes"]))
+                self.assertTrue(any("tvtms (span Saints %s" % span in n for n in x["notes"]), x["notes"])
+        h = self.cv("numbers", 27, 4)["langs"]["hebrew"]
+        self.assertEqual(([r["ref"] for r in h["refs"]], h["mapping_status"]), ([[27, 4]], STATUS_ALIGNED))
+        # a chained span whose shared Greek 10:5 TVTMS converts to a ref none of its own Saints verses has stays
+        # contested, at span level
+        for lang in ("hebrew", "latin"):
+            x = self.cv("jeremiah", 10, 9)["langs"][lang]
+            self.assertEqual(x["mapping_reason"], mapping.REASON_SOURCES_DISAGREE, x["notes"])
+            self.assertTrue(any("converts the shared Greek 10:5" in n for n in x["notes"]), x["notes"])
+            # MT / Latin Jer 23:7-8 are TVTMS Greek 23:7-8, which the Studio Greek lacks (inside Swete's 23:40): the
+            # span is not comparable there, not contested
+            x = self.cv("jeremiah", 23, 40)["langs"][lang]
+            self.assertEqual((x["mapping_status"], x["mapping_reason"]), (STATUS_ALIGNED, mapping.REASON_ONE_TO_ONE),
+                             x["notes"])
+            self.assertTrue(any("which the Studio Greek stream does not have" in n for n in x["notes"]), x["notes"])
+        # Latin 51:15, which TVTMS names only at Saints 51:10 where the Studio gives it too: the span 51:11-12 disagrees
+        x = self.cv("sirach", 51, 12)["langs"]["latin"]
+        self.assertEqual(x["mapping_reason"], mapping.REASON_SOURCES_DISAGREE, x["notes"])
+
     def test_tvtms_opinion_default_and_disabled(self):
         self.assertEqual(self.ctx.opinion_names, ["tvtms"])
         d = self.cv("genesis", 31, 48)          # Studio: MT 31:48 + 31:51; TVTMS: 31:48 only

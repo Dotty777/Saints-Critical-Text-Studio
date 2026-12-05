@@ -1304,6 +1304,11 @@ def _studio_inventory(lang: str) -> Dict[str, Dict[int, frozenset]]:
     return _versification().inventory(lang)
 
 
+#: What ``mapping_opinion``'s answers are about (``studio.trilingual.mapping.OPINION_SCOPE_GREEK_SOURCE``; a test
+#: checks the two strings are equal).
+OPINION_SCOPE = "whole_studio_greek_source_verses"
+
+
 def mapping_opinion(tv: Optional[Tvtms] = None) -> Callable[[str, str, int, int], Optional[List[Tuple[int, int]]]]:
     """A second mapping opinion for ``studio.trilingual.mapping`` (``opinions={'tvtms': mapping_opinion()}``;
     ``studio.trilingual.compare`` uses it by default).  Public API: keep the signature.
@@ -1320,7 +1325,20 @@ def mapping_opinion(tv: Optional[Tvtms] = None) -> Callable[[str, str, int, int]
 
     ``tv``: the TVTMS tables (default: the vendored compact file, ``default()``; pass ``load_tvtms(path)``
     for an original TVTMS file).  The streams are built on first use and cached on ``tv``.  It is an opinion about traditional numberings (STEPBible, CC BY 4.0), never a correction:
-    callers mark a disagreement with the Studio's mapping ``uncertain_alignment``."""
+    callers mark a disagreement with the Studio's mapping ``uncertain_alignment``.
+
+    Scope: each Studio Greek verse is converted WHOLE, so when it is shared by several Saints verses (Swete's
+    Lev 8:18 = Saints 8:18-19) the answer is a statement about that whole span, not about the one Saints verse.
+    ``fn.opinion_scope`` declares this (``'whole_studio_greek_source_verses'`` =
+    ``mapping.OPINION_SCOPE_GREEK_SOURCE``): ``studio.trilingual.mapping`` then compares it at span level
+    (module docstring of ``mapping``, rule 5) and keeps that provenance apart from the verse-level opinions.
+    ``fn.by_greek_ref(lang, book, ch, v)`` (``mapping.OPINION_BY_GREEK_ATTR``) gives the conversion of one whole
+    Studio Greek verse, so that each Greek verse of a span is also checked on its own (an unshared one at verse
+    level, a shared one against the Studio's refs of its own Saints targets: ``mapping`` rule 5).
+    ``fn.source_greek_refs(lang, book, ch, v)`` (``mapping.OPINION_SOURCE_GREEK_ATTR``) is the reverse, unfiltered:
+    a Studio ref of a span that ``fn`` names at no Saints verse because its TVTMS counterpart is a Greek ref the
+    Studio Greek lacks (MT Jer 23:7-8 = TVTMS Greek 23:7-8, inside Swete's 23:40) is then not comparable
+    (``incomplete``), not a disagreement."""
     t = tv if tv is not None else default()
     V = _versification()
 
@@ -1341,6 +1359,27 @@ def mapping_opinion(tv: Optional[Tvtms] = None) -> Callable[[str, str, int, int]
                 if r not in out:
                     out.append(r)
         return sorted(out)
+
+    def by_greek_ref(lang: str, book: str, chapter: int, verse: int) -> Optional[List[Tuple[int, int]]]:
+        """TVTMS's refs for ONE whole Studio Greek verse (``chapter``, ``verse``) in ``lang``'s Studio stream (the
+        conversion ``fn`` unites over a Saints verse's Greek verses); None: no opinion."""
+        if lang not in ("hebrew", "latin") or book not in _studio_inventory(lang):
+            return None
+        got = t.studio_refs("greek", lang, book, int(chapter), int(verse))
+        return None if got is None else sorted(set(got))
+
+    def source_greek_refs(lang: str, book: str, chapter: int, verse: int) -> Optional[List[Tuple[int, int]]]:
+        """The reverse: TVTMS's Studio-Greek refs for ONE verse (``chapter``, ``verse``) of ``lang``'s Studio stream,
+        UNfiltered -- Greek refs the Studio Greek inventory lacks are kept, because ``fn`` and ``by_greek_ref``
+        convert only the Greek refs the Studio has (``mapping.OPINION_SOURCE_GREEK_ATTR``); None: no opinion."""
+        if lang not in ("hebrew", "latin") or book not in _studio_inventory(lang):
+            return None
+        got = t.studio_refs(lang, "greek", book, int(chapter), int(verse), inventory_filter=False)
+        return None if got is None else sorted(set(got))
+
+    fn.opinion_scope = OPINION_SCOPE  # type: ignore[attr-defined]
+    fn.by_greek_ref = by_greek_ref  # type: ignore[attr-defined]
+    fn.source_greek_refs = source_greek_refs  # type: ignore[attr-defined]
     return fn
 
 
@@ -1353,8 +1392,15 @@ def crosscheck_versification(tv: Optional[Tvtms] = None, langs: Sequence[str] = 
       stream by ``to_studio_greek`` and by TVTMS (``convert(Studio-<lang>, Studio-Greek)``, refs the
       Studio Greek lacks dropped and counted as ``tvtms_ref_not_in_studio``): counts ``compared``,
       ``agree``, ``disagree`` (``both`` / ``studio_only`` / ``tvtms_only`` sub-counts) and examples;
-    * ``saints[lang][book]``: every Saints verse, ``from_saints(lang)`` against ``mapping_opinion``: the
-      disagreements ``studio.trilingual.mapping`` turns into ``uncertain_alignment``.
+    * ``saints[lang][book]``: every Saints verse, ``from_saints(lang)`` against ``mapping_opinion``, compared the
+      way ``studio.trilingual.mapping`` compares them (verse level; span level when a Studio Greek verse of the
+      Saints verse is shared: ``mapping.span_opinion``): the disagreements it turns into ``uncertain_alignment``.
+      ``span_level`` counts the verses compared at span level, ``span_covers_part`` those whose span opinion
+      covers part of the span and names the rest outside it (not a disagreement), ``span_unshared_conflict``
+      those flagged by the verse-level check of an unshared Greek verse of the span only, and
+      ``span_incomplete`` the span verses not compared because the span verdict is ``incomplete`` (TVTMS gives no
+      opinion for some verse of the span, or converts a Studio ref of the span to Greek refs the Studio Greek
+      lacks: ``SpanOpinion.not_in_studio_stream``; also counted in ``no_opinion``).
 
     Measured, not asserted: the numbers depend on the TVTMS file, the errata and the streams."""
     t = tv if tv is not None else default()
@@ -1408,6 +1454,7 @@ def crosscheck_versification(tv: Optional[Tvtms] = None, langs: Sequence[str] = 
                 tot[k] += st[k]
         report["totals"]["pairwise_" + lang] = dict(tot)
     if saints_level:
+        from .. import mapping as M
         fn = mapping_opinion(t)
         sinv = V.inventory("saints")
         for lang in langs:
@@ -1415,29 +1462,50 @@ def crosscheck_versification(tv: Optional[Tvtms] = None, langs: Sequence[str] = 
             for slug, chapters in sinv.items():
                 if wanted is not None and slug not in wanted:
                     continue
-                st = {"compared": 0, "agree": 0, "disagree": 0, "no_opinion": 0, "examples": []}
+                st = {"compared": 0, "agree": 0, "disagree": 0, "no_opinion": 0, "span_level": 0,
+                      "span_covers_part": 0, "span_incomplete": 0, "span_unshared_conflict": 0, "examples": []}
                 for c in sorted(chapters):
                     for v in sorted(chapters[c]):
                         op = fn(lang, slug, c, v)
-                        if op is None:
+                        sp = M.span_opinion("tvtms", fn, lang, slug, c, v) if M.greek_span(slug, c, v)[1] else None
+                        if sp is not None:
+                            flagged = sp.flags((c, v))
+                            if sp.verdict == M.SPAN_INCOMPLETE and not flagged:
+                                # no answer for some verse of the span: not compared (as mapping records it)
+                                st["no_opinion"] += 1
+                                st["span_incomplete"] += 1
+                                continue
+                        elif op is None:
                             st["no_opinion"] += 1
                             continue
                         studio = sorted(set(V.from_saints(lang, slug, c, v)))
                         st["compared"] += 1
-                        if sorted(set(op)) == studio:
+                        if sp is not None:
+                            st["span_level"] += 1
+                            if sp.verdict == M.SPAN_COVERS_PART:
+                                st["span_covers_part"] += 1
+                            if flagged and sp.verdict != M.SPAN_DISAGREE:
+                                st["span_unshared_conflict"] += 1
+                            ok = not flagged
+                        else:
+                            ok = sorted(set(op)) == studio
+                        if ok:
                             st["agree"] += 1
                         else:
                             st["disagree"] += 1
                             if len(st["examples"]) < examples:
-                                st["examples"].append({"saints": "%d:%d" % (c, v),
-                                                       "studio": ["%d:%d" % r for r in studio],
-                                                       "tvtms": ["%d:%d" % r for r in op]})
+                                ex = {"saints": "%d:%d" % (c, v), "studio": ["%d:%d" % r for r in studio],
+                                      "tvtms": ["%d:%d" % r for r in (op or [])]}
+                                if sp is not None:
+                                    ex["span"] = sp.label
+                                st["examples"].append(ex)
                 if st["compared"]:
                     per[slug] = st
             report["saints"][lang] = per
             tot = Counter()
             for st in per.values():
-                for k in ("compared", "agree", "disagree", "no_opinion"):
+                for k in ("compared", "agree", "disagree", "no_opinion", "span_level", "span_covers_part",
+                          "span_incomplete", "span_unshared_conflict"):
                     tot[k] += st[k]
             report["totals"]["saints_" + lang] = dict(tot)
     return report

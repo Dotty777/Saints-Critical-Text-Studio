@@ -1327,6 +1327,92 @@ class LocalExportTests(unittest.TestCase):
         self.assertGreater(summary["source_only"][self.mapping.KIND_NOT_IN_PINNED], 0)
 
 
+class SirachPrologueSplitTests(unittest.TestCase):
+    """Saints Sir 1:1 against a fabricated Greek export of source 1:1 (the Prologue followed by 1:1,
+    ``mapping.PARTIAL_SOURCES``).  With an exact split the group of Saints 1:1 is compared on the 1:1 part only;
+    when the split marker is not found exactly once the Greek is the whole source verse, so no content check is
+    computed for that group (no number found in the Prologue -- 'the 38th year' -- is reported against English
+    1:1), one ``content_checks_undetermined`` finding says so, and the Prologue finding takes its status / reason
+    from ``mapping.source_only_text`` (as compare.py's source-only row).  Verifier finding on the round-3 patch."""
+
+    PROLOGUE = ("Πολλῶν καὶ μεγάλων ἡμῖν διὰ τοῦ νόμου καὶ τῶν προφητῶν δεδομένων· ἐν γὰρ τῷ ὀγδόῳ καὶ τριακοστῷ "
+                "ἔτει ἐπὶ τοῦ Εὐεργέτου βασιλέως παραγενηθεὶς εἰς Αἴγυπτον.")
+    VERSE = "Πᾶσα σοφία παρὰ Κυρίου, καὶ μετ᾽ αὐτοῦ ἐστιν εἰς τὸν αἰῶνα."
+
+    @classmethod
+    def setUpClass(cls):
+        from studio import concordance_site
+        from studio.trilingual import mapping
+        cls.mapping = mapping
+        cls.root = Path(tempfile.mkdtemp(prefix="en_sir_", dir=_SANDBOX))
+        texts = {"exact": cls.PROLOGUE + " " + cls.VERSE,
+                 "not_exact": cls.PROLOGUE + " " + cls.VERSE.replace("Πᾶσα σοφία", "ΠΑΣΑ ΣΟΦΙΑ")}
+        assert concordance_site.split_sirach_prologue(texts["exact"], "grc") == (cls.PROLOGUE, cls.VERSE)
+        assert concordance_site.split_sirach_prologue(texts["not_exact"], "grc") is None
+        for name, text in texts.items():
+            rows = {1: fx.verse_row(1, text, {SWETE: text}),
+                    2: fx.verse_row(2, "ἄμμον θαλασσῶν τίς ἐξαριθμήσει;", {SWETE: "ἄμμον θαλασσῶν τίς ἐξαριθμήσει;"})}
+            fx.write_chapter(cls.root / name, fx.chapter_payload("greek", "sirach", 1, rows,
+                                                                 admitted=fx.OPEN_WITNESSES["greek"]))
+        lemmas = [[1, "grc", "σοφία", "G4678", 1, "N", "wisdom", "", 1, 1, "sophia"]]
+        fx.write_pack(cls.root / "pack", {"greek": (lemmas, {1: [refs.encode_anchor("sirach", 1, 1)]})},
+                      with_lex=False)
+        exports.clear_cache()
+        cls.english = E.parse_txt(
+            "SIRACH — BESPOKE SAINTS ENGLISH TRANSLATION\n15 October 2026\n"
+            "Rahlfs–Hanhart 2006 remains the user-authorized provisional base.\n\n"
+            "SIRACH — TRANSLATOR’S PROLOGUE\n\n"
+            "Prologue 1 Since many great things have been given to us; in the thirty-eighth year, under King "
+            "Euergetes, I arrived in Egypt.\n\n"
+            "SIRACH — CHAPTER 1\n\n"
+            "1:1 All wisdom is from the Lord and is with Him for ever.\n"
+            "1:2 Who can count the sand of the seas?\n", "sirach", source="synthetic")
+        cls.reps = {name: E.check_book(E.EnglishCheckContext(exports_root=cls.root / name, pack_dir=cls.root / "pack",
+                                                             use_lemmatizer=False),
+                                       "sirach", cls.english, chapters=[1])
+                    for name in texts}
+
+    def _at_1_1(self, rep, kind):
+        return [f for f in rep.findings_of(kind) if (1, 1) in f.saints]
+
+    def test_exact_split_compares_the_1_1_part_only(self):
+        M = self.mapping
+        rep = self.reps["exact"]
+        r = rep.row(1, 1)
+        self.assertEqual((r.greek_status, r.greek_reason), (refs.STATUS_ALIGNED, M.REASON_PROLOGUE_SPLIT))
+        self.assertEqual(rep.findings_of("content_checks_undetermined"), [])
+        self.assertEqual(self._at_1_1(rep, "number_mismatch"), [])
+        self.assertEqual(rep.summary["groups_content_undetermined"], 0)
+        self.assertEqual(rep.summary["groups_compared"], 2)
+        f, = rep.findings_of("studio_greek_source_verse_without_saints_anchor")
+        self.assertEqual((f.greek_refs, f.status, f.reason, f.detail["source_kind"]),
+                         (((1, 1),), refs.STATUS_MISSING_MATERIAL, M.REASON_UNNUMBERED_PROLOGUE, M.KIND_PROLOGUE))
+        self.assertTrue(any("split exact" in n for n in f.detail["notes"]), f.detail)
+
+    def test_split_not_exact_leaves_the_group_undetermined(self):
+        M = self.mapping
+        rep = self.reps["not_exact"]
+        r = rep.row(1, 1)
+        self.assertEqual((r.greek_status, r.greek_reason), (refs.STATUS_UNCERTAIN, M.REASON_HOLDS_PROLOGUE))
+        for kind in ("number_mismatch", "name_unmatched", "bracketed_text", "diapsalma_mismatch",
+                     "apparatus_translation_impact", "english_may_follow_rival_reading", "base_difference_lexical"):
+            self.assertEqual(self._at_1_1(rep, kind), [], kind)
+        u, = rep.findings_of("content_checks_undetermined")
+        self.assertEqual((u.saints, u.greek_refs, u.status, u.reason, u.english_labels),
+                         (((1, 1),), ((1, 1),), refs.STATUS_UNCERTAIN, "partial_source_split_not_exact", ("1:1",)))
+        self.assertIn("not found exactly once", u.detail["note"])
+        self.assertEqual(rep.summary["groups_content_undetermined"], 1)
+        self.assertEqual(rep.summary["groups_compared"], 1)                       # 1:2 only
+        f, = rep.findings_of("studio_greek_source_verse_without_saints_anchor")
+        self.assertEqual((f.greek_refs, f.status, f.reason, f.detail["source_kind"]),
+                         (((1, 1),), refs.STATUS_UNCERTAIN, M.REASON_HOLDS_PROLOGUE, M.KIND_PROLOGUE))
+        # the same status / reason as compare.py's source-only row (mapping.source_only_text)
+        uv, = [x for x in M.unmapped_source_verses("greek", "sirach") if x.kind == M.KIND_PROLOGUE]
+        look = exports.ExportsReader(self.root / "not_exact").verse("greek", "sirach", 1, 1)
+        self.assertEqual(M.source_only_text(uv, look)[1:3], (f.status, f.reason))
+        self.assertEqual(fx.absolute_path_hits(rep.to_dict(), folders=[self.root, _SANDBOX]), [])
+
+
 # ---------------------------------------------------------------------------------------------------
 # real data
 # ---------------------------------------------------------------------------------------------------
@@ -1397,6 +1483,23 @@ class RealDataTests(unittest.TestCase):
             for kind in ("english_without_studio_greek", "studio_greek_without_english"):
                 self.assertEqual(rep.findings_of(kind), [], kind)
             self.assertEqual(r.greek_status, "aligned")
+
+    def test_sirach_1_1_after_the_prologue(self):
+        """Saints Sir 1:1 has its Studio Greek (source 1:1 after the Prologue, mapping.PARTIAL_SOURCES): never
+        'english_without_studio_greek'; the Prologue part is the Greek source verse without a Saints anchor."""
+        si = self.load("sirach")
+        rep = E.check_book(self.ctx, "sirach", si, chapters=[1])
+        r = rep.row(1, 1)
+        self.assertEqual(r.greek_refs, ((1, 1),))
+        self.assertEqual((r.mapping_status, r.mapping_reason), (refs.STATUS_UNCERTAIN, "source_verse_holds_prologue"))
+        self.assertNotIn(((1, 1),), [f.saints for f in rep.findings_of("english_without_studio_greek")])
+        f, = rep.findings_of("studio_greek_source_verse_without_saints_anchor")
+        self.assertEqual((f.greek_refs, f.status, f.reason, f.detail["source_kind"]),
+                         (((1, 1),), refs.STATUS_MISSING_MATERIAL, "unnumbered_prologue", "prologue"))
+        self.assertTrue(rep.findings_of("english_unit_without_saints_anchor"))        # the English Prologue
+        with self.subTest("public snapshot"):
+            self.public_snapshot("the Studio Greek Sir 1:1 splits exactly at the 1:1 opening", pack_too=False)
+            self.assertEqual((r.greek_status, r.greek_reason), (refs.STATUS_ALIGNED, "prologue_split_exact"))
 
     def test_daniel(self):
         da = self.load("daniel")

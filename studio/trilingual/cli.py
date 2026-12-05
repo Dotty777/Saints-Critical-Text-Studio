@@ -51,7 +51,18 @@ JSON per record, with the registry's own isolation marker).  Outputs carry porta
 (``<label>/relative`` paths; no absolute path, drive letter or user name).
 
 The Saints English is ``local_only`` by default (no stated licence; owner decision): its reports are written
-only with --include-local-only, unless the owner declares it open (``CTS_TRILINGUAL_ENGLISH_OPEN=1``).
+only with --include-local-only, unless the owner declares it open (``CTS_TRILINGUAL_ENGLISH_OPEN=1``).  That
+opt-in never opens an English folder or file under a quarantine folder (``05_Tier5_*`` / ``Quarantined`` /
+``.local-nc-only``) as supplied or as resolved (symlink, Windows junction): ``exports.distribution_for_path``.
+
+Licence gate of the inputs (before anything is derived from them): an open run refuses (exit 2, nothing
+written) a Concordance pack with a local-only language stream (NC / ND / closed / unknown licence in the file,
+``manifest.json`` or an attribution entry; an unreadable or ill-shaped ``manifest.json``; a pack folder or file
+under a quarantine folder, supplied or resolved) and an exports root under a quarantine folder; with
+--include-local-only they are read, labelled ``local_only`` and noted in the run manifest.  Bridge / lemmatizer
+caches record the pack's per-stream rights, so a cache built from a local-only stream is never reused by an open
+run.  Version records follow ``versions.registry`` (path markers on supplied and resolved paths; a licence
+manifest that is present but unreadable or ill-shaped makes the records below it local_only).
 
 Rules (build spec): reads its inputs only; writes only under ``--out`` (never into ``data/``, a
 ``Saints-*-Critical-Text`` folder or the Concordance pack) and, for caches and fetches, ``--cache-dir``; needs
@@ -62,6 +73,7 @@ no database and never opens ``studio.db``; never imports the voting engine; touc
 from __future__ import annotations
 
 import argparse
+import dataclasses
 import os
 import sys
 import time
@@ -70,7 +82,7 @@ from typing import Any, Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 from . import manifest as M
 from . import report as RP
-from .exports import DISTRIBUTION_OPEN, ENV_EXPORTS_ROOT, ExportsReader
+from .exports import DISTRIBUTION_LOCAL, DISTRIBUTION_OPEN, ENV_EXPORTS_ROOT, ExportsReader, distribution_for_path
 from .pack import ENV_PACK_DIR, ConcordancePack
 from .refs import LANGS, book as book_info, books as all_books, saints_verses
 
@@ -192,6 +204,12 @@ def build_parser(prog: Optional[str] = None) -> argparse.ArgumentParser:
 # Resolved inputs
 # ---------------------------------------------------------------------------------------------------
 
+def _describe_local_stream(x: Mapping[str, Any]) -> str:
+    """One local-only pack stream for a message: language, file name, licence label and reason codes."""
+    return "%s (%s, licence %r, %s)" % (x.get("lang"), x.get("file"), x.get("licence"),
+                                        ", ".join(x.get("reasons") or ()) or "local_only")
+
+
 class Run:
     """Resolved options of one invocation plus what it loaded (lazily) and wrote."""
 
@@ -219,6 +237,8 @@ class Run:
         self.accept_pd: Optional[bool] = True if acc else None
         self.timings: Dict[str, float] = {}
         self.notes: List[str] = []
+        #: {book slug: why} of Saints English sources under a quarantine folder (supplied or resolved).
+        self.english_quarantined: Dict[str, str] = {}
         self._reader: Optional[ExportsReader] = None
         self._pack: Optional[ConcordancePack] = None
         self._bridge = None
@@ -278,12 +298,36 @@ class Run:
             if not any(r.language_dir(l).is_dir() for l in LANGS):
                 raise MissingInput("no Saints-*-Critical-Text folder under the exports root %s (--exports-root / %s)"
                                    % (r.root, ENV_EXPORTS_ROOT))
+            if getattr(r, "root_local_only", False):
+                if self.open_only:
+                    raise UsageError("the exports root %s lies under a quarantine folder (05_Tier5_* / Quarantined / "
+                                     ".local-nc-only), as supplied or resolved (symlink or junction): an open run "
+                                     "cannot read it.  Pass --include-local-only with --out outside the repository "
+                                     "for a local report." % M.display_path(r.root, "exports-root",
+                                                                            self.paths.get("exports_root")))
+                self.notes.append("local_only exports root: it lies under a quarantine folder (as supplied or "
+                                  "resolved); every chapter read from it is local_only")
             self._reader = r
         return self._reader
 
     def pack(self) -> ConcordancePack:
+        """The Concordance pack, licence-gated (``pack.ConcordancePack``).  An open run refuses (exit 2) a pack
+        with a local-only language stream -- NC / ND / closed / unknown licence (file, manifest or attribution),
+        an unreadable manifest.json, or a pack folder / file under a quarantine folder as supplied or resolved --
+        BEFORE the bridge, the lemmatizer, a cache or a report reads it.  ``--include-local-only`` loads it,
+        labelled ``local_only``, and notes each local-only stream in the run marker."""
         if self._pack is None:
-            pk = ConcordancePack(self.paths.get("pack_dir"))
+            pk = ConcordancePack(self.paths.get("pack_dir"), open_only=self.open_only)
+            local = pk.local_only_streams()
+            if local and self.open_only:
+                raise UsageError(
+                    "the Concordance pack (%s) has local-only language stream(s): %s.  An open run refuses it "
+                    "before anything is derived from it (bridge, lemmatizer, caches, reports).  Point --pack-dir at "
+                    "an open pack, or pass --include-local-only with --out outside the repository for a local "
+                    "report." % (M.display_path(pk.pack_dir, "pack-dir", self.paths.get("pack_dir")),
+                                 "; ".join(_describe_local_stream(x) for x in local)))
+            for x in local:
+                self.notes.append("local_only Concordance pack stream: %s" % _describe_local_stream(x))
             if not pk.present_languages:
                 raise MissingInput("no Concordance pack language file found in %s (--pack-dir / %s)"
                                    % (pk.pack_dir, ENV_PACK_DIR))
@@ -620,16 +664,31 @@ def load_english_books(run: Run, books: Optional[Sequence[str]]) -> Tuple[Dict[s
         if path is None:
             missing.append(slug)
             continue
-        found[slug] = E.load_english(path, slug)
+        eb = E.load_english(path, slug)
+        # The folder given and the file read decide too, as supplied and resolved (a symlink or Windows junction
+        # into 05_Tier5_* / Quarantined / .local-nc-only): such a source is local_only whatever the owner's
+        # opt-in says (exports.distribution_for_path; the opt-in only replaces a missing licence).
+        dec = distribution_for_path([d, path], None, owner_opt_in=True)
+        if dec["distribution"] != DISTRIBUTION_OPEN and getattr(eb, "distribution", None) == DISTRIBUTION_OPEN:
+            eb = dataclasses.replace(eb, distribution=DISTRIBUTION_LOCAL)
+        if dec["distribution"] != DISTRIBUTION_OPEN:
+            run.english_quarantined[slug] = "; ".join(x["detail"] for x in dec["details"])
+            run.notes.append("local_only Saints English (%s): %s" % (slug, run.english_quarantined[slug]))
+        found[slug] = eb
     return found, missing
 
 
-def english_refusal(found: Mapping[str, Any]) -> Optional[str]:
+def english_refusal(found: Mapping[str, Any], quarantined: Optional[Mapping[str, str]] = None) -> Optional[str]:
     """Why an open-licence run cannot write any English report (None when at least one source is open)."""
     if not found:
         return None
     if any(eb.distribution == DISTRIBUTION_OPEN for eb in found.values()):
         return None
+    if quarantined and all(slug in quarantined for slug in found):
+        return ("the Saints English source lies under a quarantine folder (%s), so it is local_only whatever "
+                "%s says and its fidelity reports are not written to open-licence output.  Pass "
+                "--include-local-only with an --out folder OUTSIDE the repository for a local report."
+                % (sorted(set(quarantined.values()))[0], "CTS_TRILINGUAL_ENGLISH_OPEN"))
     return ("the Saints English source carries no stated licence (distribution local_only), so its fidelity "
             "reports are not written to open-licence output.  Pass --include-local-only with an --out folder "
             "OUTSIDE the repository for a local report, or set CTS_TRILINGUAL_ENGLISH_OPEN=1 if the owner "
@@ -799,7 +858,7 @@ def cmd_english(run: Run) -> int:
         raise MissingInput("no Saints English file for %s under %s" % (
             "any book" if run.args.all else ", ".join(books), run.paths.get("english_dir")))
     if run.open_only:
-        why = english_refusal(found)
+        why = english_refusal(found, run.english_quarantined)
         if why:
             raise UsageError(why)
     started = M.utc_now()
@@ -929,7 +988,7 @@ def cmd_all(run: Run) -> int:
     eng_skip = None
     if run.paths.get("english_dir") is not None:
         found, missing = load_english_books(run, books)
-        eng_skip = english_refusal(found) if run.open_only else None
+        eng_skip = english_refusal(found, run.english_quarantined) if run.open_only else None
         if not found:
             eng_skip = "no Saints English file for the selected books under the English folder"
     else:

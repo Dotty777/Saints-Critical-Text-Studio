@@ -38,7 +38,39 @@ removes every local-only witness from the records before they leave this module:
 * free-text fields the exporter's verse scrub does not cover (``rationale``, apparatus unit ``note``,
   ``versification_notes``) are blanked / dropped when they name an excluded siglum;
 * a file under a path containing ``05_Tier5``, ``Quarantined`` or ``.local-nc-only`` is local-only as a
-  whole and is treated as absent (``missing_data``) in open mode.
+  whole and is treated as absent (``missing_data``) in open mode.  The markers are matched case-insensitively
+  on the path as supplied AND on its resolved form (``path_is_local_only``): an exports root, book folder or
+  file that is a symlink or Windows junction into a quarantine folder is local-only however open its own
+  name looks, and so is anything read through a root whose supplied path names a quarantine folder.
+
+Licence labels (``licence_verdict`` / ``classify_distribution``) are judged in ``normalise_licence`` form
+(NFKC; dash / minus / underscore / dot / slash / NBSP / zero-width / spacing / case variants are one label;
+copyright signs spelt out; single letters re-joined so 'N.C.' / 'N C' read as 'nc'), in this order, failing
+closed at each step:
+
+1. empty -> ``unknown``;
+2. an explicit restriction anywhere (NC / ND / NonCommercial / 'not public domain' / all rights reserved /
+   copyright / proprietary / used by permission / personal, scholarly, church, members-only use /
+   'no commercial ...' / 'redistribution prohibited' / 'not for sale' / Codex Sinaiticus Project ...), also glued
+   into one word or after a negation word in another language ('NoCommercial', 'CCBYNC', 'nonfree', 'NoMods',
+   'nicht kommerziell') -> ``restricted``;
+3. an open licence named together with a negation ('no', 'not', 'except', 'without' ...) or a condition word
+   ('commercial' in any spelling, 'requires', 'restricted', 'only', 'Tier', 'partly', 'revocable', a country,
+   'TM' ...) -> ``restricted`` (deliberately conservative: 'MIT (no warranty)' is restricted too);
+4. an uncertainty word ('unknown', 'unverified', 'pending', '?'), a non-ASCII letter or symbol, or a lower-case
+   word in brackets that is no attribution ('(verbatim copying)'; names, acronyms, numbers and a few source
+   words such as 'transcription' pass) -> ``unknown``;
+5. the text outside brackets must be exactly a list of open licence names (CC BY / BY-SA / CC0 / Public
+   Domain / GPL / LGPL / MIT / Apache / BSD / Unlicense / ODbL, optional version) -> else ``unknown``;
+6. and the raw label must also pass the exact-spelling test of 0ba6960 -> else ``unknown``.
+
+Free text that is no licence label (notes, descriptions, attribution prose) is judged by ``explicit_restriction``
+(step 2 only): it can close a source, never open it.
+
+So a label is never more open than the earlier gate called it (normalisation only ever finds restrictions);
+``unknown`` and ``restricted`` both mean local-only.  ``distribution_for_path`` is the decision for a source
+that has only an owner opt-in (the Saints English): quarantine path and tier first (supplied and resolved,
+re-resolved on every call), the opt-in never overrides them.
 
 With ``open_only=False`` everything is returned and every witness carries its ``distribution``
 (``open`` / ``local_only``) so a local report can label it.
@@ -97,7 +129,9 @@ EXPORT_DIRS: Dict[str, str] = {
     "latin": "Saints-Latin-Critical-Text",
 }
 
-#: Path fragments that make a file local-only regardless of what it says about itself.
+#: Path fragments that make a file local-only regardless of what it says about itself.  Matched case-
+#: insensitively (after NFKC) on the path as supplied AND on its resolved form (symlinks, Windows junctions):
+#: ``path_is_local_only``.
 LOCAL_ONLY_PATH_MARKERS: Tuple[str, ...] = ("05_Tier5", "Quarantined", ".local-nc-only")
 
 #: Labels that appear where sigla stand but name a group, not a witness (Romans 14:24-26 apparatus).
@@ -106,17 +140,125 @@ PSEUDO_SIGLA = frozenset({"all other witnesses"})
 DISTRIBUTION_OPEN = "open"
 DISTRIBUTION_LOCAL = "local_only"
 
+#: Verdicts of ``licence_verdict``.
+LICENCE_OPEN = "open"
+LICENCE_RESTRICTED = "restricted"      # an explicit restriction (NC / ND / closed / study-only ...) or a negated open label
+LICENCE_UNKNOWN = "unknown"            # empty, or no recognisably open licence named
+
 _FILE_RE = re.compile(r"^(?P<order>\d{2,3})_(?P<name>.+)_(?P<chapter>\d{1,3})_Critical_Text\.json$")
-_NON_OPEN_RE = re.compile(
+
+# Licence labels are judged on ``licence_match_text``: NFKC; '©' / '℗' / '(c)' / '(p)' (and circled C / P) ->
+# 'copyright'; invisible format characters removed; every character that is not a letter or digit (hyphens and
+# every Unicode dash / minus, underscores, dots, slashes, brackets, NBSP ...) a single space; case folded; the
+# Creative Commons taglines ('no / some rights reserved') removed; runs of single letters re-joined ('N.C.' ->
+# 'n c' -> 'nc').  'CC BY–NC', 'CC BY−ND', 'cc_by_nc', 'CC BY-N.C.' and 'CC BY-NC' are all 'cc by nc'.
+#: Explicit restrictions: any of these makes a label (or a rights note) restricted, whatever open licence it
+#: also names -- including a stand-alone prohibition on commerce, sale, sharing or (re)distribution ('no commercial
+#: use', 'Commercial use: no', 'redistribution is not allowed'), with or without an open licence named.
+_RESTRICTED_RE = re.compile(
+    r"\b(?:nc\w*|nd|nd\d\w*|by ?nc\w*|by ?nd\w*|nc ?sa|nc ?nd|non ?commercial\w*|noncom\w*|non ?com"
+    r"|no ?deriv\w*|noderiv\w*"
+    r"|all rights reserved|rights reserved|copyright\w*|copr|proprietary|confidential|restricted|restrictions?"
+    r"|prohibit\w*|forbid\w*|forbidden|disallow\w*|not (?:permitted|allowed)|permission\w*"
+    r"|non ?profit\w*|not for profit|embargo\w*|eula|licensed (?:to|by|for|from)|under licen[cs]e|licen[cs]e required"
+    r"|(?:c|cr|cpr|copr) \d{4}|cpr|csp|codex sinaiticus project"
+    r"|(?:study|personal|private|research|educational|education|academic|scholarly|internal|evaluation|teaching"
+    r"|classroom|church|liturgical|ministry)(?: use)?(?: purposes?)? only"
+    r"|(?:use|users?|purposes?|members?|subscribers?|customers?|licensees?|us|usa|uk|eu) only"
+    r"|only (?:for )?(?:study|personal|private|research|educational|academic|scholarly|internal|non ?commercial)\w*"
+    r"|only (?:for|by|to|within|in) (?:\w+ ){0,3}?(?:use|users?|purposes?|members?|subscribers?|customers?|licensees?)"
+    r"|for (?:study|personal|private|research|educational|academic|scholarly|internal) (?:use|purposes?)"
+    r"|not for (?:re ?)?(?:distribution|sale|resale)|no (?:re ?)?distribution|do not (?:re ?)?distribute"
+    r"|(?:no|not|never|without) (?:\w+ ){0,2}?(?:commercial\w*|commerce|sharing|resale|sale|(?:re ?)?distribut\w*)"
+    r"|(?:commercial\w*|commerce|sharing|resale|sale|(?:re ?)?distribut\w*) (?:\w+ ){0,3}?(?:not|never|no)"
+    r"|terms of use|fair use)\b")
+#: Negations: with an open licence named, any of these makes the label restricted ('Not Public Domain',
+#: 'non-GPL', 'CC BY except ...', 'without CC0', 'Public domain but ...').
+_NEGATION_RE = re.compile(r"\b(?:not|non|no|none|without|except\w*|exclud\w*|never|neither|nor|but|however|unless)\b")
+#: Usage conditions: with an open licence named, a label that also states a condition on use, users, sharing,
+#: commerce, place or permission is restricted ('CC BY 4.0 (church use)', 'CC0 (scholarly use)', 'CC BY, members
+#: only', 'Public Domain (US)').  Only consulted when an open licence is named, so a free-text note without one
+#: (a SWORD DistributionNotes line, an attribution sentence) is not closed by these words alone.
+_CONDITION_RE = re.compile(
+    r"\b(?:use|used|uses|usage|using|users?|(?<!\d )only|commercial\w*|commerce|comm|distribut\w*|redistribut\w*"
+    r"|sharing|resale|sale|sales|sell\w*|fees?|paid|payment|purchas\w*|members?|customers?|subscri\w*|licensees?"
+    r"|personal|private|academic|scholarly|research|study|educational|education|teaching|classroom|church"
+    r"|liturgical|devotional|ministry|worship|internal|evaluation|trial|derivatives?|derivs?|allow\w*|permit\w*"
+    r"|must|shall|cannot|requir\w*|conditions?|conditional\w*|terms|agreement|contract\w*|ask|contact|request\w*"
+    r"|approv\w*|consent|jurisdiction\w*|countr(?:y|ies)|us|usa|united states|uk|eu|europe\w*|outside|within|if"
+    # scope, status, term and place qualifiers ('CC BY 4.0 (Tier 5)', 'Public Domain (partly)', '(revocable)',
+    # '(Crown copyright)', '(Canada)', '(TM)'): with an open licence named, never open
+    r"|tier\w*|quarantin\w*|local\w*|offline|unpublished|closed|secret\w*|beta|alpha|preview|embargo\w*"
+    r"|partly|partial\w*|part|parts|portions?|mostly|mainly|largely|some|selected|excerpts?|until|limited|limit"
+    r"|expir\w*|revoc\w*|temporar\w*|time|gratis|royalt\w*|paywall\w*|subscription\w*|crown|patent\w*"
+    r"|trademark\w*|tm|r|registered|sinaiticus|canada|germany|france|australia|britain|england|scotland|wales"
+    r"|ireland|america|israel|india|japan|china|spain|italy|netherlands|mexico|brazil|switzerland|austria"
+    r"|belgium|sweden|norway|denmark|finland|poland|russia|korea|commonwealth)\b")
+#: The licence status is stated as unknown or uncertain: never open (verdict 'unknown').
+_UNCERTAIN_RE = re.compile(
+    r"\b(?:unknown|unclear|uncertain\w*|unverified|unconfirmed|undetermined|unspecified|unstated|undeclared"
+    r"|unlicensed|disputed|contested|pending|tbd|tba|tbc|todo|fixme|maybe|perhaps|probabl\w*|possibl\w*|presum\w*"
+    r"|assum\w*|believed|apparent\w*|likely|unsure|questionable|doubt\w*|check\w*|verif\w*|review\w*|draft"
+    r"|status|see)\b")
+#: Restrictions glued into one word or written without separators ('NoCommercial', 'nocommercial', 'NoComercial',
+#: 'Uncommercial', 'anticommercial', 'CCBYNC', 'ccbyncsa4', 'nonfree', 'unfree', 'nonsale', 'NoMods',
+#: 'NichtKommerziell', 'nicht kommerziell'): searched inside words, a negation word joined to the word after it
+#: (``_squashed``), so they fail closed like their spaced forms, bracketed text included.  Applied with or without
+#: an open licence named.
+_GLUED_RESTRICTED_RE = re.compile(
+    r"(?:no|non|not|un|anti|never|without|zero|nicht|kein|keine|ohne|sans|pas|sin|niet|geen|nao)"
+    r"(?:comm?er[cz]|kommerz|komerz|comerc|deriv|bearbeit|mods?\b|modif|free|(?:re)?sal[ei]|profit"
+    r"|(?:re)?distrib|shar(?:e|ing)|cop(?:y|ies))"
+    r"|ccbyn[cd]|byn[cd]|ccn[cd]|notfor(?:re)?sale|notforprofit")
+#: With an open licence named: commerce in any spelling or language ('NietCommercieel', 'sin fines comerciales',
+#: 'Pas d'Utilisation Commerciale') is a condition on use (with the space-free text, like ``_GLUED_RESTRICTED_RE``).
+_GLUED_CONDITION_RE = re.compile(r"comm?er[cz]|kommerz|komerz|comerc")
+#: Trademark / registration signs mapped to the word before NFKC (which would turn some into bare letters).
+_TRADEMARK_SIGNS_RE = re.compile("[\u2122\u00ae\u2120\U0001f16a\U0001f16b\U0001f16c]")
+#: Words allowed in lower case inside the brackets of an open label: attribution is names (capitalised words,
+#: acronyms, mixed case: 'STEPBible', 'eData', 'IGNTP'), numbers, these connector / source words and open
+#: licence names ('(source texts CC BY-SA 3.0)', '(Digital Latin Library transcription)', '(Saints.Bible
+#: code)').  Any other lower-case word in brackets ('(partly)', '(gratis)', '(revocable)', '(nicht kommerziell)')
+#: leaves the label 'unknown': a qualifier the gate cannot read is never taken as open.
+_BRACKET_NEUTRAL_WORDS = frozenset(
+    "and of the by from et und de la le du des van von der den di da del dei "
+    "org com net edu info io "
+    "source sources text texts transcription transcriptions transcribed edition editions edited code data dataset "
+    "database reference references pairs table tables file files module modules project "
+    "cc by sa cc0 zero gpl lgpl mit apache bsd mpl odbl unlicense public domain creative commons attribution "
+    "sharealike share alike licence license licensed v version international intl universal unported generic or "
+    "later plus mark dedication deed clause".split())
+#: Creative Commons taglines that restrict nothing by themselves ('CC0 1.0 Universal (No Rights Reserved)', 'CC BY
+#: 4.0 -- Some Rights Reserved'): removed before the tests above (``licence_match_text``), so the CC0 tagline's
+#: 'no' and 'rights reserved' do not close an open label.  'All rights reserved' still restricts.
+_CC_TAGLINE_RE = re.compile(r"\b(?:no|some) rights reserved\b")
+#: An open licence named somewhere in the label (used with the negation / condition rules; liberal on purpose).
+_OPEN_TOKEN_RE = re.compile(
+    r"\b(?:public domain|pd|cc0|cc ?zero|cc ?by\w*|creative commons|gpl\w*|lgpl\w*|mit|unlicense|apache|bsd|mpl"
+    r"|odbl|open government licen[cs]e)\b")
+#: What may stand outside brackets in an open label: one or more open licences ('Public Domain / GPL-3.0'),
+#: each with versions and neutral qualifiers ('4.0 International', '1.0 Universal', '-2.0-only', 'or later').
+#: Anything else outside brackets ('CC BY 4.0, commercial use banned', 'CC BY-NonCom 4.0', 'Licence: CC BY')
+#: leaves the label 'unknown'.  Bracketed text is attribution (the restriction, negation, condition and
+#: uncertainty rules above apply to it).
+_OPEN_NAME = (r"(?:(?:creative commons |gnu )?(?:public domain(?: mark| dedication)?|cc0|cc ?zero|cc ?by(?: sa)?"
+              r"|gpl\w*|lgpl\w*|mit|(?:the )?unlicense|apache|bsd|mpl|odbl|open government licen[cs]e))")
+_OPEN_QUAL = (r"(?:v ?\d+|\d+|version|international|intl|universal|unported|generic|only|or later|later|or newer"
+              r"|plus|licen[cs]e|clause|deed|new|simplified|revised|mark|dedication)")
+_OPEN_TERM = _OPEN_NAME + r"(?: " + _OPEN_QUAL + r")*"
+_OPEN_EXPR_RE = re.compile(r"%s(?: (?:(?:or|and) )?%s)*" % (_OPEN_TERM, _OPEN_TERM))
+#: The open-licence test of the earlier gate (0ba6960), on the label exactly as given: a label is open only if
+#: this ALSO calls it open, so normalisation never opens a label the earlier gate kept local ('Public-Domain',
+#: 'CC_BY_4.0' stay unknown); licence decisions only get stricter.
+_BASE_NON_OPEN_RE = re.compile(
     r"(?:\bby[- ]nc\b|\bnc[- ](?:sa|nd)\b|\bby[- ]nd\b|\bnon[- ]?commercial\b|\bnoderiv|\bstudy[- ]only\b"
-    r"|\bcopyrighted\b|\ball rights reserved\b|\bproprietary\b|\bunknown\b)",
-    re.IGNORECASE,
-)
-_OPEN_RE = re.compile(
+    r"|\bcopyrighted\b|\ball rights reserved\b|\bproprietary\b|\bunknown\b)", re.IGNORECASE)
+_BASE_OPEN_RE = re.compile(
     r"(?:public domain|\bcc0\b|\bcc[ -]?by(?:-sa)?\b|\bgpl|\blgpl|\bmit\b|\bunlicense\b|\bapache\b|\bbsd\b"
-    r"|\bmpl\b|\bodbl\b|\bopen government licen[cs]e\b)",
-    re.IGNORECASE,
-)
+    r"|\bmpl\b|\bodbl\b|\bopen government licen[cs]e\b)", re.IGNORECASE)
+#: Copyright signs mapped to the word before NFKC (which would turn the circled letters into a bare 'C' / 'P').
+_COPYRIGHT_SIGNS_RE = re.compile("[©℗ⒸⓒⓅⓟ\U0001f12b\U0001f12e]|\\(\\s*[cCpP]\\s*\\)")
+_BRACKETED_RE = re.compile(r"\([^()\[\]{}]*\)|\[[^()\[\]{}]*\]|\{[^()\[\]{}]*\}")
 
 
 #: Sigla / titles of witnesses derived from the Codex Sinaiticus Project (CC BY-NC-SA): local-only whatever
@@ -156,10 +298,330 @@ def portable_location(path: Any, base: Any = None) -> str:
     return "/".join(real[-len(parts):]) if len(real) >= len(parts) else rel
 
 
+_MARKERS_FOLDED: Tuple[str, ...] = tuple(m.casefold() for m in LOCAL_ONLY_PATH_MARKERS)
+
+
+def _path_text(path: Any) -> str:
+    return os.fspath(path) if isinstance(path, os.PathLike) else str(path)
+
+
+def _marker_in(text: str) -> bool:
+    folded = unicodedata.normalize("NFKC", text).replace("\\", "/").casefold()
+    return any(m in folded for m in _MARKERS_FOLDED)
+
+
+def _resolved_form(text: str) -> Optional[str]:
+    """``os.path.realpath`` of a path that is absolute or exists, else None.  Never cached: a symlink or junction
+    retargeted between two runs in one process is judged on its target at the time of the decision."""
+    try:
+        if os.path.isabs(text) or os.path.lexists(text):
+            return os.path.realpath(text)
+    except (OSError, ValueError):
+        return None
+    return None
+
+
+def resolved_path(path: Any) -> Optional[str]:
+    """The fully resolved form of ``path`` (every symlink and, on Windows with Python >= 3.8, every junction
+    followed: ``os.path.realpath``) for a path that is absolute or exists; None otherwise.  Resolved afresh on
+    every call (no cache).  Runtime only: never serialise it."""
+    text = _path_text(path)
+    if not text:
+        return None
+    return _resolved_form(text)
+
+
+def gate_paths(path: Any) -> List[str]:
+    """The spellings of one path a gate decision must see: the path as given and its absolute form that KEEPS
+    '..' components (``Path.absolute()``), never only ``os.path.abspath``, which removes '..' lexically before
+    any symlink is followed: for ``<link>/../x`` the OS opens ``<link target's parent>/x``, which
+    ``os.path.realpath`` of the unnormalised form finds and ``realpath(abspath(...))`` does not.  The lexical
+    ``abspath`` form is added too (checking more spellings can only make a decision stricter)."""
+    if path is None:
+        return []
+    text = _path_text(path)
+    if not text:
+        return []
+    out = [text]
+    for f in (lambda t: str(Path(t).absolute()), os.path.abspath):
+        try:
+            x = f(text)
+        except (OSError, ValueError):
+            continue
+        if x not in out:
+            out.append(x)
+    return out
+
+
+def path_local_only_reason(path: Any) -> Optional[str]:
+    """Why ``path`` is local-only by its location, or None: ``'supplied path'`` when the path as given names a
+    quarantine folder (``LOCAL_ONLY_PATH_MARKERS``, case-insensitive), ``'resolved path'`` when only its
+    resolved form does (a symlink or Windows junction into ``05_Tier5_*`` / ``Quarantined`` /
+    ``.local-nc-only``).  The resolved path itself is never returned (it is absolute).  ``path`` may also be a
+    list / tuple of paths (every one is checked, e.g. ``gate_paths(p)``); the first reason found is returned."""
+    if path is None:
+        return None
+    if isinstance(path, (list, tuple)):
+        for q in path:
+            why = path_local_only_reason(q)
+            if why is not None:
+                return why
+        return None
+    text = _path_text(path)
+    if not text:
+        return None
+    if _marker_in(text):
+        return "supplied path"
+    res = resolved_path(text)
+    if res is not None and _marker_in(res):
+        return "resolved path (symlink or junction target)"
+    if not os.path.isabs(text):
+        # a relative path is resolved against the working directory without removing '..' first
+        try:
+            res = os.path.realpath(str(Path(text).absolute()))
+        except (OSError, ValueError):
+            res = None
+        if res is not None and _marker_in(res):
+            return "resolved path (symlink or junction target)"
+    return None
+
+
+def label_is_local_only(label: Any) -> bool:
+    """The path gate for a label that is NOT a path the process opens as given: a string relative to some base
+    (a file's path inside the exports root, a portable ``source_path`` / ``source_label``).  A relative label is
+    judged on its own text only (a quarantine marker in it), never resolved against the working directory --
+    which would make the decision depend on where the command is run from.  An absolute label gets the full
+    gate (``path_is_local_only``).  Callers check the real path (as supplied and resolved) separately."""
+    text = _path_text(label)
+    if not text:
+        return False
+    if os.path.isabs(text):
+        return path_is_local_only(text)
+    return _marker_in(text)          # a relative label, or another OS's absolute spelling: its own text only
+
+
 def path_is_local_only(path: Any) -> bool:
-    """True when a path lies under a quarantined / Tier-5 / local-NC folder (build spec §6)."""
-    text = str(path).replace("\\", "/")
-    return any(marker in text for marker in LOCAL_ONLY_PATH_MARKERS)
+    """True when a path lies under a quarantined / Tier-5 / local-NC folder (build spec §6), judged on the path
+    as supplied AND on its resolved form (so a symlink or Windows junction that looks open but points into
+    ``05_Tier5_*`` is local-only, and so is a quarantine-named link to an open folder).  Pass the path as the
+    caller received it (or ``gate_paths(p)``), not ``os.path.abspath(p)``: abspath removes '..' lexically, and
+    ``<link>/..`` then no longer names the folder the OS opens."""
+    return path_local_only_reason(path) is not None
+
+
+def normalise_licence(licence: Any) -> str:
+    """The form licence labels are compared in: copyright signs ('©', '℗', '(c)', '(p)', circled C / P) ->
+    'copyright', NFKC, invisible format characters removed, every other character that is not a letter or digit
+    (hyphen, any Unicode dash or minus sign, underscore, dot, slash, bracket, NBSP ...) a space, runs of spaces
+    collapsed, case folded."""
+    s = _COPYRIGHT_SIGNS_RE.sub(" copyright ", str(licence or ""))
+    s = _TRADEMARK_SIGNS_RE.sub(" trademark ", s)
+    s = unicodedata.normalize("NFKC", s)
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Cf")
+    s = re.sub(r"[\W_]+", " ", s.casefold())
+    return re.sub(r"\s+", " ", s).strip()
+
+
+def _join_letters(text: str) -> str:
+    """Runs of single-letter words re-joined: 'cc by n c 4 0' -> 'cc by nc 4 0' (a label spelt 'N.C.', 'N C')."""
+    return re.sub(r"(?<!\S)[a-z](?: [a-z](?!\S))+", lambda m: m.group(0).replace(" ", ""), text)
+
+
+def licence_match_text(licence: Any) -> str:
+    """``normalise_licence`` text without the Creative Commons taglines ('no rights reserved' / 'some rights
+    reserved') and with runs of single letters re-joined ('n c' -> 'nc'): what ``licence_verdict`` and
+    ``versions.registry.licence_rank`` match."""
+    text = re.sub(r"\s+", " ", _CC_TAGLINE_RE.sub(" ", normalise_licence(licence))).strip()
+    return _join_letters(text)
+
+
+def _label_outside_brackets(raw: str) -> Optional[str]:
+    """``licence_match_text`` of the part of a label outside (balanced) brackets; None for unbalanced brackets."""
+    s = unicodedata.normalize("NFKC", _COPYRIGHT_SIGNS_RE.sub(" copyright ", raw))
+    prev = None
+    while prev != s:
+        prev, s = s, _BRACKETED_RE.sub(" ", s)
+    if re.search(r"[()\[\]{}]", s):
+        return None
+    return licence_match_text(s)
+
+
+_NEGATION_PREFIXES = r"no|non|not|un|anti|never|without|zero|nicht|kein|keine|ohne|sans|pas|sin|niet|geen|nao"
+_JOIN_NEGATION_RE = re.compile(r"\b(%s) (?=\w)" % _NEGATION_PREFIXES)
+
+
+def _squashed(text: str) -> str:
+    """``text`` (``licence_match_text`` form) with each negation word joined to the word after it ('nicht
+    kommerziell' -> 'nichtkommerziell', 'no mods' -> 'nomods'), so that ``_GLUED_RESTRICTED_RE`` sees spaced and
+    glued forms alike, within words only (two ordinary words are never run together: 'Juno Free Press' stays
+    three words)."""
+    return _JOIN_NEGATION_RE.sub(r"\1", text)
+
+
+def _unreadable_bracket_word(raw: str) -> Optional[str]:
+    """The first all-lower-case word inside brackets of ``raw`` that is not in ``_BRACKET_NEUTRAL_WORDS`` (its
+    letters only, digits removed: 'v3' -> 'v'), or None.  Capitalised, upper-case and mixed-case words (names,
+    acronyms) and numbers pass; the Creative Commons taglines are removed first."""
+    s = unicodedata.normalize("NFKC", _TRADEMARK_SIGNS_RE.sub(" trademark ", _COPYRIGHT_SIGNS_RE.sub(" copyright ", raw)))
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Cf")
+    for m in re.finditer(r"\(([^()]*)\)|\[([^\[\]]*)\]|\{([^{}]*)\}", s):
+        inner = next(g for g in m.groups() if g is not None)
+        inner = re.sub(r"(?i)\b(?:no|some)\W+rights\W+reserved\b", " ", inner)
+        for tok in re.findall(r"[^\W_]+", inner):
+            letters = "".join(ch for ch in tok if not ch.isdigit())
+            if not letters or any(ch.isupper() for ch in letters):
+                continue
+            if letters.casefold() not in _BRACKET_NEUTRAL_WORDS:
+                return tok
+    return None
+
+
+@lru_cache(maxsize=8192)
+def _licence_verdict(raw: str) -> Tuple[str, str]:
+    plain = re.sub(r"\s+", " ", _CC_TAGLINE_RE.sub(" ", normalise_licence(raw))).strip()
+    text = _join_letters(plain)
+    if not text:
+        return LICENCE_UNKNOWN, "no licence label"
+    for t in (plain, text):
+        m = _RESTRICTED_RE.search(t)
+        if m:
+            return LICENCE_RESTRICTED, "explicit restriction %r" % m.group(0)
+    for t in (plain, text):
+        g = _GLUED_RESTRICTED_RE.search(_squashed(t))
+        if g:
+            return LICENCE_RESTRICTED, "explicit restriction written without separators (%r)" % g.group(0)
+    if _OPEN_TOKEN_RE.search(plain) or _OPEN_TOKEN_RE.search(text):
+        for t in (plain, text):
+            n = _NEGATION_RE.search(t)
+            if n:
+                return LICENCE_RESTRICTED, "negated or excepted open licence (%r)" % n.group(0)
+            c = _CONDITION_RE.search(t)
+            if c:
+                return LICENCE_RESTRICTED, "open licence with a condition on use (%r)" % c.group(0)
+            g = _GLUED_CONDITION_RE.search(_squashed(t))
+            if g:
+                return LICENCE_RESTRICTED, "open licence with a condition on commercial use (%r)" % g.group(0)
+    u = _UNCERTAIN_RE.search(text)
+    if u or "?" in unicodedata.normalize("NFKC", raw):
+        return LICENCE_UNKNOWN, "licence status stated as unknown or uncertain (%r)" % (u.group(0) if u else "?")
+    if any(ch.isalpha() and ord(ch) > 127 for ch in text):
+        return LICENCE_UNKNOWN, "letters outside ASCII after normalisation (not a recognisable licence name)"
+    sym = next((ch for ch in unicodedata.normalize("NFKC", _COPYRIGHT_SIGNS_RE.sub(" ", raw))
+                if ord(ch) > 127 and unicodedata.category(ch).startswith("S")), None)
+    if sym is not None:
+        return LICENCE_UNKNOWN, "a symbol outside ASCII (%r, U+%04X) the gate cannot read" % (sym, ord(sym))
+    word = _unreadable_bracket_word(raw)
+    if word is not None:
+        return LICENCE_UNKNOWN, "a lower-case qualifier in brackets that is no attribution (%r)" % word
+    head = _label_outside_brackets(raw)
+    if head is None:
+        return LICENCE_UNKNOWN, "unbalanced brackets"
+    if not head or not _OPEN_EXPR_RE.fullmatch(head):
+        return LICENCE_UNKNOWN, "no recognised open licence outside brackets (%r)" % head
+    if _BASE_NON_OPEN_RE.search(raw) or not _BASE_OPEN_RE.search(raw):
+        return LICENCE_UNKNOWN, "not open under the exact-spelling test of the earlier gate (only stricter)"
+    return LICENCE_OPEN, "open licence named"
+
+
+def explicit_restriction(text: Any) -> Optional[str]:
+    """The explicit restriction ``text`` states (``_RESTRICTED_RE`` or a separator-less form,
+    ``_GLUED_RESTRICTED_RE``: 'non-commercial use only', 'CC BY-NC 4.0', 'NonCommercial', '© 2020', 'all rights
+    reserved' ...), or None.  For free text that is no licence label (notes, descriptions, attribution prose):
+    unlike ``licence_verdict`` it ignores the negation / condition rules, which would close prose such as
+    'CC BY 4.0: per-word English used as alignment dictionary'.  A hit always means ``licence_verdict``
+    'restricted' too."""
+    plain = re.sub(r"\s+", " ", _CC_TAGLINE_RE.sub(" ", normalise_licence(text))).strip()
+    joined = _join_letters(plain)
+    for t in (plain, joined):
+        m = _RESTRICTED_RE.search(t) or _GLUED_RESTRICTED_RE.search(_squashed(t))
+        if m:
+            return m.group(0)
+    return None
+
+
+def licence_uncertain(text: Any) -> bool:
+    """True when ``text`` states a licence status as unknown or uncertain ('unknown', 'unclear', 'pending',
+    'unverified', a '?' ...: the words ``licence_verdict`` turns into 'unknown')."""
+    raw = str(text or "")
+    return bool(_UNCERTAIN_RE.search(licence_match_text(raw))) or "?" in unicodedata.normalize("NFKC", raw)
+
+
+def licence_verdict(licence: Any) -> Tuple[str, str]:
+    """``(verdict, why)`` of a licence label, failing closed:
+
+    * ``'restricted'``: any explicit restriction (NonCommercial / NoDerivatives in any spelling -- 'NC', 'N.C.',
+      'NonCom' --, all rights reserved, copyright / (c) / ©, proprietary, prohibited / forbidden / permission,
+      non-profit, '... use only' ...); or an open licence named together with a negation (not / non / no /
+      without / except / but ...) or a condition on use (use, users, only, commercial, distribution, sale,
+      members, personal / academic / scholarly / church ..., a country, 'requires', 'if' ...);
+    * ``'unknown'``: empty; the status stated as unknown / unclear / pending ... or a '?'; letters outside ASCII
+      after NFKC (look-alike letters); text outside brackets that is not exactly one or more open licences with
+      versions and neutral qualifiers; or a label the earlier gate (exact spelling) did not call open;
+    * ``'open'``: otherwise (CC0, CC BY 4.0, CC BY-SA 3.0 / 4.0, Public Domain, GPL-3.0, MIT, ODbL ..., optionally
+      with bracketed attribution: 'CC BY 4.0 (STEPBible.org / Tyndale House Cambridge)').
+
+    Matched on ``licence_match_text``: dash / minus / underscore / dot / slash / NBSP / spacing / case variants
+    of a restriction cannot slip through, and normalisation never opens a label the earlier gate kept local."""
+    if licence is None:
+        return _licence_verdict("")
+    return _licence_verdict(str(licence))
+
+
+def distribution_for_path(path: Any, licence: Optional[str] = None, *, tier: Any = None,
+                          owner_opt_in: bool = False, opt_in: str = "owner opt-in") -> Dict[str, Any]:
+    """The rights decision for material read from ``path`` (one path or a sequence of paths, e.g. the folder
+    given and the file read: every one is checked as supplied and resolved), for callers whose source has no
+    own licence evidence but may carry an explicit owner opt-in (the Saints English: env
+    ``CTS_TRILINGUAL_ENGLISH_OPEN``).  The order is fixed and an opt-in never overrides 1-3:
+
+    1. a quarantine marker on any supplied or resolved path -> ``local_only`` (``path_quarantined``);
+    2. ``tier`` >= 5 -> ``local_only`` (``tier``);
+    3. an explicitly restrictive licence label (``licence_verdict`` 'restricted') -> ``local_only``
+       (``licence_restricted``);
+    4. an open licence label -> ``open``;
+    5. no / unknown licence -> ``open`` only with ``owner_opt_in`` (recorded: ``opt_in_applied`` and the
+       ``opt_in`` text), else ``local_only`` (``licence_unknown``).
+
+    Returns ``{"distribution", "reasons" (codes), "details" ([{code, detail}]), "licence", "licence_verdict",
+    "owner_opt_in", "opt_in_applied", "rule"}`` (no absolute path)."""
+    paths = [path] if (path is None or isinstance(path, (str, bytes, os.PathLike))) else list(path)
+    details: List[Dict[str, str]] = []
+    for p in paths:
+        if p is None or str(p) == "":
+            continue
+        why = path_local_only_reason(p)
+        if why is not None:
+            details.append({"code": "path_quarantined",
+                            "detail": "the %s lies under a quarantine folder (%s)" % (why, ", ".join(LOCAL_ONLY_PATH_MARKERS))})
+            break
+    try:
+        if tier is not None and int(tier) >= 5:
+            details.append({"code": "tier", "detail": "tier %s (>= 5)" % tier})
+    except (TypeError, ValueError):
+        pass
+    verdict, why = licence_verdict(licence)
+    if verdict == LICENCE_RESTRICTED:
+        details.append({"code": "licence_restricted", "detail": "licence label %r: %s" % (licence, why)})
+    applied = False
+    if not details:
+        if verdict == LICENCE_OPEN:
+            dist = DISTRIBUTION_OPEN
+        elif owner_opt_in:
+            dist, applied = DISTRIBUTION_OPEN, True
+        else:
+            details.append({"code": "licence_unknown", "detail": "no open licence stated (%s) and no owner opt-in" % why})
+            dist = DISTRIBUTION_LOCAL
+    else:
+        dist = DISTRIBUTION_LOCAL
+    out: Dict[str, Any] = {
+        "rule": "quarantine path (supplied or resolved) and tier >= 5 first, then an explicit licence restriction; "
+                "an owner opt-in only replaces a missing / unknown licence",
+        "distribution": dist, "reasons": [d["code"] for d in details], "details": details,
+        "licence": licence, "licence_verdict": verdict, "owner_opt_in": bool(owner_opt_in),
+        "opt_in_applied": applied}
+    if applied:
+        out["opt_in"] = opt_in
+    return out
 
 
 def normalise_siglum(siglum: Any) -> str:
@@ -187,10 +649,14 @@ def classify_distribution(licence: Optional[str], tier: Any = None, siglum: Opti
                           path: Any = None, *, title: Optional[str] = None) -> str:
     """``'open'`` or ``'local_only'`` for one witness / version record (build spec §6).
 
-    Local-only when any of: the path is under a quarantine marker; tier >= 5; the siglum is one of the
-    exporter's ``KNOWN_TIER5_SIGLA`` (after NFC / white-space normalisation) or names the Codex Sinaiticus
-    Project (``CSP``; also a ``title`` naming it); the licence is NonCommercial / NoDerivatives / copyrighted /
-    study-only; or the licence is empty or not recognisably an open licence (unknown counts as closed).
+    Local-only when any of: the path, as supplied or resolved (symlink / junction), is under a quarantine
+    marker; tier >= 5; the siglum is one of the exporter's ``KNOWN_TIER5_SIGLA`` (after NFC / white-space
+    normalisation) or names the Codex Sinaiticus Project (``CSP``; also a ``title`` naming it); the licence
+    carries any explicit restriction (NonCommercial / NoDerivatives / all rights reserved / copyright(ed) /
+    proprietary / study, personal, research or educational only ...) or negates the open licence it names
+    ('Not Public Domain'); or the licence is empty or not recognisably an open licence (unknown counts as
+    closed).  Licences are compared in ``normalise_licence`` form (``licence_verdict``): dash, minus, underscore,
+    dot, slash, NBSP, spacing and case variants of a label are the same label.
     """
     if path is not None and path_is_local_only(path):
         return DISTRIBUTION_LOCAL
@@ -201,8 +667,7 @@ def classify_distribution(licence: Optional[str], tier: Any = None, siglum: Opti
         pass
     if is_known_local_siglum(siglum, title):
         return DISTRIBUTION_LOCAL
-    lic = str(licence or "").strip()
-    if not lic or _NON_OPEN_RE.search(lic) or not _OPEN_RE.search(lic):
+    if licence_verdict(licence)[0] != LICENCE_OPEN:
         return DISTRIBUTION_LOCAL
     return DISTRIBUTION_OPEN
 
@@ -540,7 +1005,7 @@ def _referenced_sigla(verses: Sequence[Mapping[str, Any]]) -> Set[str]:
     return {str(s) for s in out if s}
 
 
-def _witness_infos(rows: Iterable[Mapping[str, Any]], role: str, path: str) -> List[WitnessInfo]:
+def _witness_infos(rows: Iterable[Mapping[str, Any]], role: str, path: Optional[str]) -> List[WitnessInfo]:
     out: List[WitnessInfo] = []
     for w in rows or []:
         sig = str(w.get("siglum") or "")
@@ -642,13 +1107,19 @@ def _relpath(path: str, root: str) -> str:
 
 @lru_cache(maxsize=512)
 def _build_chapter(path: str, mtime_ns: int, size: int, root: str, lang: str, book: str, chapter: int,
-                   open_only: bool, canon: bool = True) -> ChapterExport:
+                   open_only: bool, canon: bool = True, root_local: bool = False,
+                   resolved: Optional[str] = None) -> ChapterExport:
+    # ``resolved`` (the file's realpath at the time of the call) is part of the cache key only: a chapter built
+    # through a symlink / junction that has since been retargeted is never served from the cache.
     rel = _relpath(path, root)
     detail_ok = "" if canon else NON_CANON_DETAIL
-    local_path = path_is_local_only(rel) or path_is_local_only(path)
+    # the exports root as supplied (``root_local``), the file's path inside it and the file's resolved path
+    # (a symlinked / junctioned book folder or file) all count
+    local_path = root_local or label_is_local_only(rel) or path_is_local_only(path)
     if local_path and open_only:
         return ChapterExport(lang, book, chapter, STATUS_MISSING_DATA, "local_only_source_excluded", rel,
-                             "the file lies under a local-only (Tier 5 / quarantined) path", open_only, canon=canon)
+                             "the file lies under a local-only (Tier 5 / quarantined) path (as supplied or "
+                             "resolved)", open_only, canon=canon)
     try:
         payload = _read_payload(path)
     except (OSError, ValueError) as exc:
@@ -664,7 +1135,8 @@ def _build_chapter(path: str, mtime_ns: int, size: int, root: str, lang: str, bo
         return ChapterExport(lang, book, chapter, STATUS_MISSING_DATA, "export_file_mismatch", rel,
                              "file says %s %s %s" % (p_lang, p_book, p_chapter), open_only, canon=canon)
 
-    gate_path = path if local_path else rel
+    # the path was judged above: a local one makes every witness local, an open one adds nothing per witness
+    gate_path = path if local_path else None
     admitted = _witness_infos(payload.get("admitted_witnesses") or [], "admitted", gate_path)
     apparatus = _witness_infos(payload.get("apparatus_witnesses") or [], "apparatus", gate_path)
     described = {w.siglum for w in admitted + apparatus}
@@ -707,11 +1179,12 @@ def _build_chapter(path: str, mtime_ns: int, size: int, root: str, lang: str, bo
 
 
 @lru_cache(maxsize=256)
-def _verse_inventory(reader_key: Tuple[str, bool], lang: str, book: str,
+def _verse_inventory(reader_key: Tuple[str, bool, bool], lang: str, book: str,
                      signature: Tuple[Tuple[int, str, int, int], ...]) -> Mapping[int, FrozenSet[int]]:
     """Cached by the chapter files' (chapter, path, mtime_ns, size); computed by ``ExportsReader``."""
-    root, open_only = reader_key
+    root, open_only, root_local = reader_key
     rd = ExportsReader(root, open_only=open_only)
+    rd.root_local_only = rd.root_local_only or root_local
     out: Dict[int, FrozenSet[int]] = {}
     for chapter, _path, _m, _s in signature:
         ch = rd.chapter(lang, book, chapter)
@@ -735,6 +1208,9 @@ class ExportsReader:
     def __init__(self, root: Optional[Any] = None, open_only: bool = True) -> None:
         self.root = Path(root) if root is not None else default_exports_root()
         self.open_only = bool(open_only)
+        #: The root itself, as supplied or resolved (a symlink / junction), lies under a quarantine folder:
+        #: every file read through this reader is local-only (absent in open mode).
+        self.root_local_only = path_is_local_only(self.root)
 
     def __repr__(self) -> str:
         return "ExportsReader(root=%r, open_only=%r)" % (str(self.root), self.open_only)
@@ -828,7 +1304,8 @@ class ExportsReader:
         except OSError as exc:
             return ChapterExport(lang, slug, chapter, STATUS_MISSING_DATA, "export_unreadable", _relpath(path, root_key),
                                  _portable_error(exc, path, root_key), self.open_only, canon=canon)
-        ch = _build_chapter(path, st.st_mtime_ns, st.st_size, root_key, lang, slug, chapter, self.open_only, canon)
+        ch = _build_chapter(path, st.st_mtime_ns, st.st_size, root_key, lang, slug, chapter, self.open_only, canon,
+                            self.root_local_only, resolved_path(path))
         if len(paths) > 1:   # never silently: say which other files claimed the same chapter
             others = [_relpath(p, root_key) for p in paths if p != path]
             ch = replace(ch, problems=ch.problems + ("other files for this chapter ignored: %s" % ", ".join(others),))
@@ -855,7 +1332,7 @@ class ExportsReader:
             except OSError:
                 sig.append((c, str(p), -1, -1))
         _b, slug, _c = self._books(lang, book)
-        return _verse_inventory((self._root_key(), self.open_only), lang, slug, tuple(sig))
+        return _verse_inventory((self._root_key(), self.open_only, self.root_local_only), lang, slug, tuple(sig))
 
     def info(self) -> Dict[str, Any]:
         """Portable description of what this reader reads (no absolute path): the root as
@@ -868,7 +1345,10 @@ class ExportsReader:
             langs[lang] = {"dir": EXPORT_DIRS[lang], "present": present,
                            "canon_books": len(self.books_available(lang)) if present else 0,
                            "extra_books": self.extra_books(lang) if present else []}
-        return {"exports_root": portable_location(root), "open_only": self.open_only, "languages": langs}
+        out = {"exports_root": portable_location(root), "open_only": self.open_only, "languages": langs}
+        if self.root_local_only:
+            out["exports_root_local_only"] = True       # every chapter file under it is local-only
+        return out
 
 
 def chapter_licence_summary(ch: ChapterExport) -> Dict[str, Any]:
@@ -884,7 +1364,10 @@ def chapter_licence_summary(ch: ChapterExport) -> Dict[str, Any]:
 __all__ = [
     "ENV_EXPORTS_ROOT", "EXPORT_DIRS", "LOCAL_ONLY_PATH_MARKERS", "PSEUDO_SIGLA",
     "DISTRIBUTION_OPEN", "DISTRIBUTION_LOCAL", "LANGS", "EXTERNAL_LOCATION", "NON_CANON_DETAIL",
-    "default_exports_root", "portable_location", "path_is_local_only", "normalise_siglum",
+    "LICENCE_OPEN", "LICENCE_RESTRICTED", "LICENCE_UNKNOWN",
+    "default_exports_root", "portable_location", "path_is_local_only", "label_is_local_only", "path_local_only_reason", "resolved_path",
+    "gate_paths", "licence_uncertain", "explicit_restriction",
+    "normalise_licence", "licence_match_text", "licence_verdict", "distribution_for_path", "normalise_siglum",
     "is_known_local_siglum", "classify_distribution", "norm_book_key", "thaw", "clear_cache",
     "WitnessInfo", "VerseRecord", "ChapterExport", "VerseLookup", "ExportsReader", "chapter_licence_summary",
 ]

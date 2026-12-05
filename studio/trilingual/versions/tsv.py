@@ -87,7 +87,7 @@ def load_record(path: Union[str, Path], numbering: Optional[str] = None, licence
     nm = naming or header.get("naming") or "english"
     hdr_tier = header.get("tier")
     t = tier if tier is not None else (int(hdr_tier) if hdr_tier and hdr_tier.isdigit() else None)
-    decision = R.decide_rights(labels, tier=t, path=str(p.absolute()))
+    decision = R.decide_rights(labels, tier=t, path=R.gate_paths(p))
     decision["profile_applied"] = bool(apply_profile)
     rec = R.make_record(
         id=record_id or header.get("id") or "tsv-" + re.sub(r"[^a-z0-9]+", "-", p.stem.lower()).strip("-"),

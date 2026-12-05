@@ -265,8 +265,11 @@ def utc_now() -> str:
 def export_files(reader: Any, lang: str, books: Optional[Iterable[str]] = None) -> List[Path]:
     """Chapter export files of ``lang`` under the reader's root: of the given books (as the reader picks
     them) or every ``*_Critical_Text.json`` two folders below the language folder.  Files under a
-    local-only path are left out when the reader is in open mode (they are not read then)."""
+    local-only path (as supplied or resolved, the exports root included) are left out when the reader is in
+    open mode (they are not read then)."""
     lang = norm_lang(lang)
+    if getattr(reader, "open_only", True) and getattr(reader, "root_local_only", False):
+        return []
     if books is not None:
         files: List[Path] = []
         for b in books:
@@ -294,30 +297,50 @@ def exports_inputs(reader: Any, books: Optional[Iterable[str]] = None,
             "path": display_path(reader.language_dir(lang), "exports-root", root),
             "scope": "all chapter files under the root" if blist is None else "books: %s" % ", ".join(blist),
             "files": dig["files"], "bytes": dig["bytes"], "sha256": dig["sha256"],
-            "licence": EXPORT_LICENCES[norm_lang(lang)], "distribution": DISTRIBUTION_OPEN,
+            "licence": EXPORT_LICENCES[norm_lang(lang)],
+            "distribution": DISTRIBUTION_LOCAL if getattr(reader, "root_local_only", False) else DISTRIBUTION_OPEN,
             "open_gate": bool(getattr(reader, "open_only", True)),
         })
+        if getattr(reader, "root_local_only", False):
+            out[-1]["rights_reasons"] = ["exports_root_quarantined"]
     return out
 
 
 def pack_inputs(pack: Any) -> List[Dict[str, Any]]:
-    """The Concordance pack manifest and every language file the loader used."""
+    """The Concordance pack manifest and every language file the loader used, with the licence gate's
+    distribution (``pack.LanguagePack.rights``).  A stream left out of an open-mode pack
+    (``local_only_pack_excluded``) gets a status record only: no hash, no licence label, ``used`` False."""
     out = []
     base = Path(pack.pack_dir)
     man = base / "manifest.json"
+    problem = getattr(pack, "manifest_problem", None)
     if man.is_file():
-        out.append(file_record(man, name="pack/manifest", kind="concordance_pack", label="pack-dir", base=base,
-                               licence="see manifest attribution", distribution=DISTRIBUTION_OPEN))
+        rec = file_record(man, name="pack/manifest", kind="concordance_pack", label="pack-dir", base=base,
+                          licence="see manifest attribution",
+                          distribution=DISTRIBUTION_LOCAL if problem else DISTRIBUTION_OPEN)
+        if problem:
+            rec["rights_reasons"] = ["pack_manifest_unreadable"]
+        out.append(rec)
     for lang in LANGS:
         lp = pack.lang(lang)
-        if lp.path is None:
-            out.append({"name": "pack/%s" % lang, "kind": "concordance_pack", "path": None, "sha256": None,
-                        "status": lp.status, "reason": lp.reason, "licence": None, "distribution": None})
+        rights = getattr(lp, "rights", None) or {}
+        if lp.path is None or getattr(lp, "excluded", False):
+            rec = {"name": "pack/%s" % lang, "kind": "concordance_pack",
+                   "path": None if lp.path is None else display_path(lp.path, "pack-dir", base), "sha256": None,
+                   "status": lp.status, "reason": lp.reason, "licence": None,
+                   "distribution": rights.get("distribution") if lp.path is not None else None}
+            if lp.path is not None:
+                rec["used"] = False
+                rec["rights_reasons"] = list(rights.get("reasons") or ())
+            out.append(rec)
             continue
         lic = lp.licence or None
-        out.append(file_record(lp.path, name="pack/%s" % lang, kind="concordance_pack", label="pack-dir", base=base,
-                               licence=lic, distribution=classify_distribution(lic) if lic else None,
-                               postings=lp.postings_status))
+        dist = rights.get("distribution") or (classify_distribution(lic) if lic else None)
+        rec = file_record(lp.path, name="pack/%s" % lang, kind="concordance_pack", label="pack-dir", base=base,
+                          licence=lic, distribution=dist, postings=lp.postings_status)
+        if rights.get("reasons"):
+            rec["rights_reasons"] = list(rights["reasons"])
+        out.append(rec)
     return out
 
 

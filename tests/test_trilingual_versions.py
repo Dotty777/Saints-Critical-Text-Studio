@@ -1364,6 +1364,201 @@ class TvtmsRound2Tests(unittest.TestCase):
         self.assertIsNone(fn("greek", "malachi", 3, 22))
         self.assertEqual(fn("hebrew", "psalms", 9, 22), [(10, 1)])
 
+    def test_mapping_opinion_declares_whole_greek_verse_scope(self):
+        from studio.trilingual import mapping as M
+        fn = tvtms.mapping_opinion()
+        self.assertEqual(tvtms.OPINION_SCOPE, M.OPINION_SCOPE_GREEK_SOURCE)
+        self.assertEqual(getattr(fn, M.OPINION_SCOPE_ATTR), M.OPINION_SCOPE_GREEK_SOURCE)
+        self.assertEqual(M.opinion_scope(fn), M.OPINION_SCOPE_GREEK_SOURCE)
+        self.assertEqual(M.opinion_scope(lambda *a: None), M.OPINION_SCOPE_VERSE)
+        # by_greek_ref: the conversion of one whole Studio Greek verse; fn is its union over a Saints verse's
+        # Greek verses (Lev 8:18-21, Num 27:3-5, Gen 47:4-5: shared and unshared Greek verses)
+        by = getattr(fn, M.OPINION_BY_GREEK_ATTR)
+        self.assertIsNone(by("greek", "leviticus", 8, 18))
+        self.assertIsNone(by("hebrew", "sirach", 1, 2))                  # no Hebrew Sirach
+        for book, c, vs in (("leviticus", 8, range(17, 23)), ("numbers", 27, range(2, 7)), ("genesis", 47, range(3, 7))):
+            for v in vs:
+                for lang in ("hebrew", "latin"):
+                    parts = [by(lang, book, *g) for g in vf.from_saints("greek", book, c, v)]
+                    want = None if any(p is None for p in parts) else sorted({r for p in parts for r in p})
+                    self.assertEqual(fn(lang, book, c, v), want, (book, c, v, lang))
+
+    def test_shared_greek_verse_is_not_contested_per_verse(self):
+        """Swete's Lev 8:18 is shared by Saints 8:18-19, Num 27:3 by Saints 27:3-4: TVTMS converts the WHOLE Greek
+        verse, so its answer for Saints 8:19 / 27:4 is a statement about the span; compared at span level it
+        does not contest the unambiguous MT / Latin 8:19 and MT 27:4 (the span provenance is recorded).  Lev
+        8:20-21 (via Greek 8:19) stays flagged: TVTMS names MT / Latin 8:19, which the Studio maps to Saints
+        8:19, for that span."""
+        from studio.trilingual import mapping as M
+        fn = tvtms.mapping_opinion()
+        cases = {("leviticus", 8, 18): "8:18-19 via Greek 8:18", ("leviticus", 8, 19): "8:18-19 via Greek 8:18",
+                 ("numbers", 27, 3): "27:3-4 via Greek 27:3", ("numbers", 27, 4): "27:3-4 via Greek 27:3"}
+        verdicts = {}
+        for (book, c, v), span in cases.items():
+            row = M.saints_row(book, c, v, opinions={"tvtms": fn})
+            for lang in ("hebrew", "latin"):
+                m = row[lang]
+                self.assertNotEqual(m.reason, M.REASON_SOURCES_DISAGREE, (book, c, v, lang, m.notes))
+                self.assertEqual(m.refs, tuple(vf.from_saints(lang, book, c, v)))
+                self.assertIsNone(m.opinions["tvtms"])               # no verse-level opinion recorded
+                sp = m.span_opinions["tvtms"]
+                self.assertEqual(sp.label, "Saints " + span)
+                self.assertTrue(any("tvtms (span Saints %s)" % span in n for n in m.notes), m.notes)
+                verdicts[(book, c, v, lang)] = sp.verdict
+                self.assertEqual(m.to_dict()["span_opinions"]["tvtms"]["level"], "span")
+        self.assertEqual(verdicts[("leviticus", 8, 19, "hebrew")], M.SPAN_COVERS_PART)
+        self.assertEqual(verdicts[("leviticus", 8, 19, "latin")], M.SPAN_COVERS_PART)
+        self.assertEqual(verdicts[("numbers", 27, 4, "hebrew")], M.SPAN_COVERS_PART)
+        self.assertEqual(verdicts[("numbers", 27, 4, "latin")], M.SPAN_AGREE)     # Latin 27:3 is itself shared
+        m = M.saints_row("numbers", 27, 4, opinions={"tvtms": fn})["hebrew"]
+        self.assertEqual((m.status, m.reason, m.refs), (STATUS_ALIGNED, M.REASON_ONE_TO_ONE, ((27, 4),)))
+        self.assertEqual(dict(m.span_opinions["tvtms"].elsewhere), {(27, 4): ((27, 5),)})
+        # visible on the verse: TVTMS names its MT 27:4 only at Saints 27:5, where it is compared (and flagged)
+        self.assertIn("tvtms names this verse's hebrew 27:4 at Saints 27:5 only, outside the span (compared there)",
+                      m.notes)
+        self.assertEqual(M.saints_row("numbers", 27, 5, opinions={"tvtms": fn})["hebrew"].reason,
+                         M.REASON_SOURCES_DISAGREE)
+        for lang in ("hebrew", "latin"):
+            m = M.saints_row("leviticus", 8, 19, opinions={"tvtms": fn})[lang]
+            self.assertIn("tvtms names this verse's %s 8:19 at Saints 8:20, 8:21 only, outside the span (compared "
+                          "there)" % lang, m.notes)
+            # Lev 8:21: its unshared Greek 8:20 is converted to MT / Latin 8:20 (the Studio: 8:21): a verse-level
+            # conflict, recorded on the span (already flagged at span level)
+            m = M.saints_row("leviticus", 8, 21, opinions={"tvtms": fn})[lang]
+            self.assertEqual([u.to_dict() for u in m.span_opinions["tvtms"].unshared],
+                             [{"saints": [8, 21], "greek": [8, 20], "opinion": [[8, 20]], "studio": [[8, 21]],
+                               "extra": [[8, 20]]}])
+            self.assertTrue(any("unshared Greek 8:20 (wholly Saints 8:21)" in n for n in m.notes), m.notes)
+        for v in (20, 21):                                   # a genuine span-level disagreement stays flagged
+            for lang in ("hebrew", "latin"):
+                m = M.saints_row("leviticus", 8, v, opinions={"tvtms": fn})[lang]
+                self.assertEqual((m.status, m.reason), (STATUS_UNCERTAIN, M.REASON_SOURCES_DISAGREE))
+                sp = m.span_opinions["tvtms"]
+                self.assertEqual((sp.verdict, sp.outside), (M.SPAN_DISAGREE, ((8, 19),)))
+                self.assertTrue(any("over the span Saints 8:20-21 via Greek 8:19" in n for n in m.notes), m.notes)
+        # a chained span (Jer 10:4, 10:5, 10:9 via the shared Greek 10:5 AND 10:9) matches as a union, but TVTMS
+        # converts the whole Greek 10:5 to MT / Latin 10:5, which the Studio gives neither of Greek 10:5's own
+        # Saints verses (10:9, 10:4): a real disagreement, still flagged on every verse of the span (verifier
+        # finding on the round-2 gate; at 0ba6960 all six were flagged at verse level)
+        for v in (4, 5, 9):
+            for lang in ("hebrew", "latin"):
+                m = M.saints_row("jeremiah", 10, v, opinions={"tvtms": fn})[lang]
+                self.assertEqual((m.status, m.reason), (STATUS_UNCERTAIN, M.REASON_SOURCES_DISAGREE),
+                                 (v, lang, m.notes))
+                sp = m.span_opinions["tvtms"]
+                self.assertEqual((sp.label, sp.verdict, sp.outside, sp.unplaced),
+                                 ("Saints 10:4, 10:5, 10:9 via Greek 10:5, 10:9", M.SPAN_DISAGREE, (), ()))
+                self.assertEqual(sp.opinion, sp.studio)                # the union alone would agree
+                self.assertEqual([(c.greek, c.targets, c.opinion, c.extra, dict(c.extra_at)) for c in sp.via_conflicts],
+                                 [((10, 5), ((10, 9), (10, 4)), ((10, 5),), ((10, 5),), {(10, 5): ((10, 5),)})])
+                self.assertTrue(any("converts the shared Greek 10:5 (Saints 10:9, 10:4) to %s 10:5" % lang in n
+                                    for n in m.notes), m.notes)
+        # a verse with no Greek counterpart (Sir 1:1: the Prologue + 1:1 source verse) gets no opinion
+        self.assertIsNone(fn("latin", "sirach", 1, 1))
+        m = M.saints_row("sirach", 1, 1, opinions={"tvtms": fn})["latin"]
+        self.assertEqual((m.status, m.reason, m.refs), (STATUS_UNCERTAIN, M.REASON_HOLDS_PROLOGUE, ((1, 1),)))
+        rep = tvtms.crosscheck_versification(books=["leviticus", "numbers"], examples=50)
+        for lang in ("hebrew", "latin"):
+            lev = rep["saints"][lang]["leviticus"]
+            self.assertGreater(lev["span_level"], 0)
+            self.assertNotIn("8:19", [e["saints"] for e in lev["examples"]])
+            self.assertIn({"saints": "8:20", "span": "Saints 8:20-21 via Greek 8:19"},
+                          [{k: e[k] for k in ("saints", "span")} for e in lev["examples"] if "span" in e])
+        self.assertNotIn("27:4", [e["saints"] for e in rep["saints"]["hebrew"]["numbers"]["examples"]])
+        self.assertEqual(rep["totals"]["saints_hebrew"]["span_level"],
+                         sum(rep["saints"]["hebrew"][b]["span_level"] for b in ("leviticus", "numbers")))
+        for lang in ("hebrew", "latin"):
+            tot = rep["totals"]["saints_" + lang]
+            # in Leviticus and Numbers the vendored TVTMS answers every verse of every span and drops no Greek ref of
+            # one (nothing incomplete), and its unshared-Greek conflicts all lie in spans that disagree anyway
+            self.assertEqual((tot["span_incomplete"], tot["span_unshared_conflict"]), (0, 0), tot)
+            self.assertEqual(tot["compared"], tot["agree"] + tot["disagree"])
+
+    def test_span_refs_dropped_by_the_studio_greek_inventory_are_not_contested(self):
+        """MT / Latin Jer 23:7-8 are TVTMS Greek 23:7-8, which the Studio Greek (Swete) holds inside its 23:40, a
+        verse shared by Saints 23:7, 23:8, 23:40; Latin Sir 6:1 is TVTMS Greek 6:1, inside Swete's 6:2 (Saints
+        5:15, 6:2).  TVTMS's conversion of the Studio Greek drops those Greek refs (the inventory filter), so it
+        names the Studio refs at no Saints verse: not comparable, the span 'incomplete', nothing flagged (verifier
+        finding on the round-3 gate; Jer 23:40 H / L and Sir 6:2 L were flagged there, Jer 23:7-8 H / L and Sir
+        5:15 L also at 0ba6960).  Sir 33:32-33 L stays flagged: TVTMS gives the span no counterpart at all."""
+        from studio.trilingual import mapping as M
+        fn = tvtms.mapping_opinion()
+        rev = getattr(fn, M.OPINION_SOURCE_GREEK_ATTR)
+        t = tvtms.default()
+        for lang in ("hebrew", "latin"):
+            for v in (7, 8):
+                self.assertEqual(rev(lang, "jeremiah", 23, v), [(23, v)])
+                self.assertEqual(rev(lang, "jeremiah", 23, v),
+                                 t.studio_refs(lang, "greek", "jeremiah", 23, v, inventory_filter=False))
+                self.assertEqual(t.studio_refs(lang, "greek", "jeremiah", 23, v), [])
+                self.assertNotIn(v, vf.inventory("greek")["jeremiah"][23])
+        self.assertIsNone(rev("greek", "jeremiah", 23, 7))
+        self.assertIsNone(rev("hebrew", "sirach", 6, 1))                 # no Hebrew Sirach
+        self.assertEqual(rev("latin", "sirach", 6, 1), [(6, 1)])
+        self.assertNotIn(1, vf.inventory("greek")["sirach"][6])
+        cases = [("jeremiah", 23, v, lang, "Saints 23:7, 23:8, 23:40 via Greek 23:40",
+                  {(23, 7): ((23, 7),), (23, 8): ((23, 8),)}) for v in (7, 8, 40) for lang in ("hebrew", "latin")]
+        cases += [("sirach", c, v, "latin", "Saints 5:15, 6:2 via Greek 6:2", {(6, 1): ((6, 1),)})
+                  for c, v in ((5, 15), (6, 2))]
+        for book, c, v, lang, label, gone in cases:
+            m = M.saints_row(book, c, v, opinions={"tvtms": fn})[lang]
+            self.assertEqual(m.status, STATUS_ALIGNED, (book, c, v, lang, m.notes))
+            self.assertIn(m.reason, (M.REASON_ONE_TO_ONE, M.REASON_WHOLE_VERSES))
+            sp = m.span_opinions["tvtms"]
+            self.assertEqual((sp.label, sp.verdict, sp.unplaced, sp.outside, sp.via_conflicts, sp.no_answer),
+                             (label, M.SPAN_INCOMPLETE, (), (), (), ()))
+            self.assertEqual(dict(sp.not_in_studio_stream), gone)
+            self.assertFalse(any("at no Saints verse" in n or "placed nowhere" in n for n in m.notes), m.notes)
+            self.assertTrue(any("which the Studio Greek stream does not have" in n for n in m.notes), m.notes)
+        m = M.saints_row("sirach", 33, 32, opinions={"tvtms": fn})["latin"]
+        sp = m.span_opinions["tvtms"]
+        self.assertEqual((m.reason, sp.verdict, sp.opinion), (M.REASON_SOURCES_DISAGREE, M.SPAN_DISAGREE, ()))
+        self.assertTrue(any("one side gives no counterpart" in n for n in m.notes), m.notes)
+        rep = tvtms.crosscheck_versification(books=["jeremiah"], examples=200)
+        for lang in ("hebrew", "latin"):
+            jer = rep["saints"][lang]["jeremiah"]
+            self.assertEqual(jer["span_incomplete"], 3)                   # Saints 23:7, 23:8, 23:40
+            self.assertFalse({"23:7", "23:8", "23:40"} & {e["saints"] for e in jer["examples"]})
+
+    def test_covers_part_needs_a_landing_verse_the_studio_does_not_give_the_ref(self):
+        """Sir 51:11-12 (Latin, span via the shared Greek 51:12): TVTMS converts Greek 51:12 to Latin 51:16-17 and
+        names the Studio's Latin 51:15 only at Saints 51:10 (via Greek 51:11), where the Studio gives it too
+        (Latin 51:15 is shared by Saints 51:10 and 51:11).  The comparison at 51:10 agrees, so 'covers_part' would
+        leave the difference flagged nowhere: the span disagrees (verifier finding, option A) -- both 51:11 and
+        51:12 are mapping_sources_disagree, as at 0ba6960, now with the span named."""
+        from studio.trilingual import mapping as M
+        fn = tvtms.mapping_opinion()
+        by = getattr(fn, M.OPINION_BY_GREEK_ATTR)
+        self.assertEqual((by("latin", "sirach", 51, 11), by("latin", "sirach", 51, 12)), ([(51, 15)], [(51, 16), (51, 17)]))
+        self.assertEqual(vf.to_saints("latin", "sirach", 51, 15), [(51, 10), (51, 11)])
+        for v in (11, 12):
+            m = M.saints_row("sirach", 51, v, opinions={"tvtms": fn})["latin"]
+            self.assertEqual((m.status, m.reason), (STATUS_UNCERTAIN, M.REASON_SOURCES_DISAGREE), m.notes)
+            sp = m.span_opinions["tvtms"]
+            self.assertEqual((sp.label, sp.verdict, dict(sp.elsewhere), dict(sp.elsewhere_held)),
+                             ("Saints 51:11-12 via Greek 51:12", M.SPAN_DISAGREE, {}, {(51, 15): ((51, 10),)}))
+            self.assertTrue(any("over the span Saints 51:11-12 via Greek 51:12" in n for n in m.notes), m.notes)
+            self.assertFalse(any("(compared there)" in n for n in m.notes), m.notes)
+        m = M.saints_row("sirach", 51, 10, opinions={"tvtms": fn})["latin"]
+        self.assertEqual((m.reason, m.opinions["tvtms"]), (M.REASON_SHARED, ((51, 14), (51, 15))))
+        # the other covers_part spans keep their verdict: each landing verse lacks the ref in the Studio
+        for book, c, v, lang in (("leviticus", 8, 19, "hebrew"), ("numbers", 27, 4, "hebrew"),
+                                 ("exodus", 39, 13, "latin"), ("sirach", 41, 19, "latin")):
+            sp = M.saints_row(book, c, v, opinions={"tvtms": fn})[lang].span_opinions["tvtms"]
+            self.assertEqual((sp.verdict, dict(sp.elsewhere_held)), (M.SPAN_COVERS_PART, {}), (book, c, v, lang))
+        # a landing verse inside a span is compared at span level: Latin 41:27 lands at Saints 41:24-25 (a span via
+        # Greek 41:22) whose union the Studio gives it too, so no comparison there shows it (not '(compared there)')
+        m = M.saints_row("sirach", 41, 23, opinions={"tvtms": fn})["latin"]
+        sp = m.span_opinions["tvtms"]
+        self.assertEqual((sp.verdict, dict(sp.elsewhere), dict(sp.elsewhere_held)),
+                         (M.SPAN_DISAGREE, {}, {(41, 27): ((41, 24), (41, 25))}), m.notes)
+        self.assertFalse(any("(compared there)" in n for n in m.notes), m.notes)
+        # each landing verse says how the Studio holds the ref: Saints 41:24 itself, 41:25 only through its span
+        self.assertEqual(sp.held_how[(41, 27)],
+                         ("to Saints 41:24", "to the span Saints 41:24-25 via Greek 41:22, compared as a whole"))
+        self.assertTrue(any("gives it too (to Saints 41:24; to the span Saints 41:24-25 via Greek 41:22, compared "
+                            "as a whole)" in n for n in m.notes), m.notes)
+
 
 # ---------------------------------------------------------------------------------------------------
 # Sefaria licence labels (most restrictive wins), HebPs opt-in, registry construction

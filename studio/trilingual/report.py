@@ -942,6 +942,17 @@ def _lang_rows(view: Mapping[str, Any]) -> List[List[str]]:
             notes.append("shared: Saints %s%s" % (tg, "" if r.get("primary") else "; not the primary target"))
         if r.get("bracketed"):
             notes.append("printed in ⟦ ⟧")
+        if r.get("partial"):
+            # the text cell shows the part only when the split is exact; otherwise the whole source verse
+            pt = r["partial"]
+            left = pt.get("left_out") or "left-out text"
+            if pt.get("split") == "exact":
+                notes.append("part after the %s; split exact" % left)
+            elif pt.get("split"):
+                notes.append("holds the %s + this verse; split %s: whole source verse shown"
+                             % (left, str(pt["split"]).replace("_", " ")))
+            else:
+                notes.append("holds the %s + this verse; split not checked" % left)
         ref = _ref_text(r["ref"]) + (" (%s)" % "; ".join(notes) if notes else "")
         text = r.get("text") or ""
         if r.get("status") not in ("present", None):
@@ -1229,10 +1240,22 @@ def source_only_markdown(row: Mapping[str, Any]) -> List[str]:
         where = "before the first verse of the book"
     else:
         where = "after Saints %s" % _ref_text(after)
+    anchor = (" (extra-site anchor %s)" % _ref_text(row["extra_site_anchor"])) if row.get("extra_site_anchor") else ""
+    if row.get("source_kind") == "prologue":
+        # Sirach 1:1 = Prologue + Saints 1:1 (mapping.PARTIAL_SOURCES): only the left-out part is source-only
+        from .mapping import partial_source_of
+        part = partial_source_of(str(lang), str(row.get("book") or ""), tuple(row["source_ref"]))
+        left = part.left_out if part is not None else "Prologue"
+        rest = (" (the rest is Saints %s)" % _ref_text(part.saints)) if part is not None else ""
+        what = "the %s part of this source verse has no Saints.Bible verse%s" % (left, rest)
+    elif row.get("source_kind") == "not_in_pinned_versification":
+        # only missing from the pinned inventory: whether Saints.Bible has a counterpart is not known
+        what = ("the pinned versification does not hold this source verse: no Saints.Bible verse is assumed and it "
+                "is never paired by number")
+    else:
+        what = "this source verse has no Saints.Bible verse"
     out = ["### Source-only verse: %s %s (%s)" % (name, ref, where), "",
-           "%s — this source verse has no Saints.Bible verse%s." % (
-               _status(row.get("status"), row.get("reason")),
-               (" (extra-site anchor %s)" % _ref_text(row["extra_site_anchor"])) if row.get("extra_site_anchor") else ""),
+           "%s — %s%s." % (_status(row.get("status"), row.get("reason")), what, anchor),
            ""]
     text = row.get("text") or ""
     if row.get("export_status") != "present":
@@ -1240,6 +1263,10 @@ def source_only_markdown(row: Mapping[str, Any]) -> List[str]:
     out.extend(md_table(["Language", "Source ref (native)", "Export", "Text"],
                         [[name, ref, row.get("export_status") or "", text]]))
     out.append("")
+    notes = [str(n) for n in (row.get("notes") or []) if n]
+    if notes:
+        out.append("- **Notes**: " + " · ".join(notes))
+        out.append("")
     return out
 
 
@@ -1728,7 +1755,8 @@ def english_markdown(report: Mapping[str, Any], open_only: bool = True) -> str:
     s = report.get("summary") or {}
     lines.extend(md_table(["Count", "Value"], [[k, s.get(k)] for k in (
         "english_units", "english_units_unanchored", "english_bracketed_units", "saints_verses_checked",
-        "saints_verses_with_english", "saints_verses_with_studio_greek", "groups_compared", "rival_flags")]))
+        "saints_verses_with_english", "saints_verses_with_studio_greek", "groups_compared",
+        "groups_content_undetermined", "rival_flags")]))
     lines.append("")
     fk = s.get("findings_by_kind") or {}
     if fk:
@@ -1947,6 +1975,13 @@ def bridge_markdown(payload: Mapping[str, Any]) -> str:
 
 
 def write_bridge(writer: ReportWriter, bridge: Any, lemmatizer: Any = None, include_links: bool = True) -> Dict[str, Any]:
+    if writer.open_only:
+        for name, rec in (("bridge", getattr(bridge, "source", None)), ("lemmatizer", getattr(lemmatizer, "fingerprint", None))):
+            pr = rec.get("pack_rights") if isinstance(rec, Mapping) else None
+            used = [l for l, v in (pr or {}).items() if isinstance(v, Mapping) and v.get("distribution") != DISTRIBUTION_OPEN
+                    and v.get("used", True)]
+            if used:
+                raise OutputRefused("open output: the %s was built from local-only pack stream(s) %s" % (name, ", ".join(used)))
     payload = bridge_payload(bridge, lemmatizer)
     writer.write_json(BRIDGE_SUMMARY_JSON, payload, "bridge_summary_json")
     writer.write_text(BRIDGE_MD, bridge_markdown(payload), "bridge_summary_md")

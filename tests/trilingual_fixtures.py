@@ -484,6 +484,10 @@ def check_texts(tc: Any, row: Any, texts: Mapping[str, Any]) -> Counter:
             tc.assertEqual(t.status, STATUS_UNCERTAIN, where)
             tc.assertIn(m.status, (STATUS_MISSING_MATERIAL, STATUS_MISSING_DATA), where)
             tc.assertTrue(t.notes, where)
+        tc.assertTrue(set(t.parts) <= set(m.partial), where)          # only reviewed partial source verses
+        if t.reason == mapping.REASON_PROLOGUE_SPLIT:
+            tc.assertEqual(m.reason, mapping.REASON_HOLDS_PROLOGUE, where)
+            tc.assertTrue(t.parts and all(p["split"] == "exact" for p in t.parts.values()), where)
         json.dumps(t.to_dict(), ensure_ascii=False)
     return seen
 
@@ -503,7 +507,11 @@ def check_source_only_rows(tc: Any, items: Sequence[Any], lang: str, book: str, 
     for u in items:
         where = (lang, book, u.ref, u.kind)
         kinds[u.kind] += 1
-        tc.assertIn(u.kind, (mapping.KIND_SOURCE_ONLY, mapping.KIND_DUPLICATE, mapping.KIND_NOT_IN_PINNED), where)
+        tc.assertIn(u.kind, (mapping.KIND_SOURCE_ONLY, mapping.KIND_DUPLICATE, mapping.KIND_NOT_IN_PINNED,
+                             mapping.KIND_PROLOGUE), where)
+        if u.kind == mapping.KIND_PROLOGUE:           # the left-out part of a reviewed partial source verse
+            tc.assertIsNotNone(mapping.partial_source_of(lang, book, u.ref), where)
+            tc.assertEqual(u.reason, mapping.REASON_UNNUMBERED_PROLOGUE, where)
         tc.assertIn(u.status, STATUSES, where)
         tc.assertTrue(u.reason, where)
         tc.assertEqual((u.lang, u.book), (lang, book), where)
