@@ -1,0 +1,936 @@
+"""Version records, the licence gate and numbering routes for versional witnesses (never voting).
+
+A *version record* is one edition of one versional witness as read from one source: a SWORD module, one
+Sefaria version file, a Text-Fabric corpus or a ``ref<TAB>text`` file.  Records are never merged: two
+Sefaria editions of Onkelos are two records, displayed side by side and never counted as votes.
+
+Every record carries ``licence``, ``tier`` and ``distribution`` (``open`` | ``local_only``).  The gate is the
+one of ``studio.trilingual.exports.classify_distribution`` (build spec section 6): a path containing
+``05_Tier5``, ``Quarantined`` or ``.local-nc-only``, tier >= 5, or a NonCommercial / NoDerivatives /
+unknown licence makes a record ``local_only``.  ``filter_open`` re-checks both the stored distribution and
+the licence/path on every call, so a record whose fields were edited after loading cannot slip through.
+
+Numbering
+---------
+Records keep their verses under the *source-native* reference ``(book_slug, chapter, verse)`` in the
+record's ``numbering``.  ``lookup_native`` reads that directly.  ``lookup_saints`` routes every native verse
+of the book to Saints.Bible numbering and inverts the result:
+
+* ``MT`` / ``ETCBC``  -> Studio Hebrew (MT) -> ``to_saints('hebrew')``;
+* ``Sefaria-MT``      -> MT, with Sefaria's own numbering of Exod 20 (23 verses), Deut 5 (30) and Num 25-26
+  undone when the record's chapter has exactly those counts (otherwise the chapter is flagged);
+* ``KJV`` OT          -> TVTMS ``kjv_to_hebrew`` -> MT -> ``to_saints('hebrew')`` (partial / several targets
+  -> uncertain);
+* ``KJV`` NT          -> the same number in the Studio Greek NT -> ``to_saints('greek')``; where TVTMS says the
+  KJV and Greek numbering differ, TVTMS's Greek refs are added and the verse is ``uncertain_alignment``;
+  a ref the Studio Greek does not have is ``uncertain_alignment`` too;
+* ``Vulg-Stuttgart``  -> Clementine (Stuttgart Ps 115:10-19 = Clementine 115:1-10, Ps 147:12-20 =
+  147:1-9) -> ``to_saints('latin')``; optional TVTMS Latin -> Hebrew cross-check (disagreement -> uncertain);
+* ``Clementine`` / ``Studio-Greek`` / ``Saints`` -> the Studio stream of that numbering;
+* anything else       -> identity assumed and labelled ``uncertain_alignment`` (heuristic).
+
+Each lookup returns ``{text, status, reason, source_refs, ...}`` with status ``aligned``,
+``missing_material`` (the record covers the book but has no text here), ``missing_data`` (the record does
+not cover the book / is not loaded) or ``uncertain_alignment``.  A native verse that maps onto several
+Saints verses is reported under ``shared`` with its full target list and is never ``aligned``.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import re
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Callable, Dict, Iterable, Iterator, List, Optional, Sequence, Set, Tuple, Union
+
+from ..exports import (
+    DISTRIBUTION_LOCAL,
+    DISTRIBUTION_OPEN,
+    LOCAL_ONLY_PATH_MARKERS,
+    classify_distribution,
+    path_is_local_only,
+)
+from ..refs import (
+    STATUS_ALIGNED,
+    STATUS_MISSING_DATA,
+    STATUS_MISSING_MATERIAL,
+    STATUS_UNCERTAIN,
+    STATUSES,
+)
+
+Ref = Tuple[int, int]
+NativeKey = Tuple[str, int, int]
+
+#: Re-exported from ``studio.trilingual.exports`` so callers of this module see the one gate it applies.
+GATE = {"open": DISTRIBUTION_OPEN, "local_only": DISTRIBUTION_LOCAL, "path_markers": LOCAL_ONLY_PATH_MARKERS,
+        "path_is_local_only": path_is_local_only}
+
+# ---------------------------------------------------------------------------------------------------
+# Vocabulary
+# ---------------------------------------------------------------------------------------------------
+
+NUMBERING_MT = "MT"
+NUMBERING_ETCBC = "ETCBC"                  # ETCBC Text-Fabric corpora use MT numbering
+NUMBERING_SEFARIA = "Sefaria-MT"           # MT except Sefaria's Exod 20 / Deut 5 / Num 25-26
+NUMBERING_KJV = "KJV"
+NUMBERING_VULG_STUTTGART = "Vulg-Stuttgart"
+NUMBERING_CLEMENTINE = "Clementine"        # = the Studio Latin stream
+NUMBERING_STUDIO_GREEK = "Studio-Greek"
+NUMBERING_SAINTS = "Saints"
+NUMBERING_UNKNOWN = "unknown"
+NUMBERINGS = (NUMBERING_MT, NUMBERING_ETCBC, NUMBERING_SEFARIA, NUMBERING_KJV, NUMBERING_VULG_STUTTGART,
+              NUMBERING_CLEMENTINE, NUMBERING_STUDIO_GREEK, NUMBERING_SAINTS, NUMBERING_UNKNOWN)
+
+_NUMBERING_ALIASES = {
+    "mt": NUMBERING_MT, "masoretic": NUMBERING_MT, "hebrew": NUMBERING_MT, "bhs": NUMBERING_MT,
+    "etcbc": NUMBERING_ETCBC, "bhsa": NUMBERING_ETCBC,
+    "sefaria": NUMBERING_SEFARIA, "sefaria-mt": NUMBERING_SEFARIA,
+    "kjv": NUMBERING_KJV, "eng-kjv": NUMBERING_KJV, "english": NUMBERING_KJV,
+    "vulg-stuttgart": NUMBERING_VULG_STUTTGART, "stuttgart": NUMBERING_VULG_STUTTGART,
+    "clementine": NUMBERING_CLEMENTINE, "latin": NUMBERING_CLEMENTINE, "vulg": NUMBERING_CLEMENTINE,
+    "vulgate": NUMBERING_CLEMENTINE,
+    "studio-greek": NUMBERING_STUDIO_GREEK, "greek": NUMBERING_STUDIO_GREEK, "swete": NUMBERING_STUDIO_GREEK,
+    "saints": NUMBERING_SAINTS,
+    "unknown": NUMBERING_UNKNOWN, "": NUMBERING_UNKNOWN,
+}
+
+KIND_SWORD = "sword"
+KIND_SEFARIA = "sefaria"
+KIND_TEXTFABRIC = "textfabric"
+KIND_TSV = "tsv"
+
+#: Tier given to a versional witness when neither the path (``NN_TierN``) nor the caller says otherwise.
+DEFAULT_VERSION_TIER = 4
+
+# Reasons (machine-readable; the per-lookup ``reason`` joins the ones that apply with ';').
+R_NOT_LOADED = "version_not_loaded"
+R_BOOK_NOT_COVERED = "version_does_not_cover_book"
+R_BOOK_NOT_IN_STUDIO = "book_not_in_studio"
+R_NATIVE_PRESENT = "native_verse_present"
+R_NATIVE_EMPTY = "native_slot_empty"
+R_NATIVE_ABSENT = "native_verse_absent"
+R_NO_NATIVE_COUNTERPART = "no_native_counterpart"
+R_NOT_SAINTS_VERSE = "not_a_saints_verse"          # the requested ref is not in the Saints numbering
+R_NO_SAINTS_COUNTERPART = "no_saints_counterpart"
+R_ONE_TO_ONE = "one_to_one"
+R_SEVERAL_WHOLE = "several_whole_source_verses"
+R_SHARED = "shared_source_verse"
+R_SOME_EMPTY = "some_native_verses_empty"
+R_NUMBERING_UNKNOWN = "numbering_unknown_identity_assumed"
+R_NOT_IN_STUDIO_INVENTORY = "ref_not_in_studio_inventory"
+R_TVTMS_DIFFERS = "tvtms_kjv_and_greek_numbering_differ"
+R_TVTMS_PARTIAL = "tvtms_partial_or_several"
+R_TVTMS_NONE = "tvtms_no_counterpart"
+R_TVTMS_CROSSCHECK = "tvtms_crosscheck_disagrees"
+R_CHAPTER_LENGTH = "chapter_length_differs_from_mt"
+R_SEFARIA_EXCEPTION = "sefaria_numbering_exception"
+R_OVERRIDE = "curated_slot_override"
+R_SPLIT = "split_at_inline_verse_number"
+
+
+def norm_numbering(name: Optional[str]) -> str:
+    """Canonical numbering name; unknown names become ``'unknown'`` (never silently MT/KJV)."""
+    if name in NUMBERINGS:
+        return name  # type: ignore[return-value]
+    return _NUMBERING_ALIASES.get(str(name or "").strip().lower(), NUMBERING_UNKNOWN)
+
+
+# ---------------------------------------------------------------------------------------------------
+# Licence gate
+# ---------------------------------------------------------------------------------------------------
+
+_TIER_RE = re.compile(r"(?:^|[/\\])0?(\d)_Tier(\d)", re.I)
+
+
+def tier_from_path(path: Any) -> Optional[int]:
+    """The tier a corpus folder name declares (``04_Tier4_...`` -> 4), or None."""
+    if path is None:
+        return None
+    found = _TIER_RE.findall(str(path))
+    return int(found[-1][1]) if found else None
+
+
+def classify_licence(licence: Optional[str], tier: Any = None, path: Any = None, siglum: Optional[str] = None) -> str:
+    """``'open'`` or ``'local_only'`` (delegates to ``exports.classify_distribution`` so the trilingual layer
+    has a single gate)."""
+    return classify_distribution(licence, tier=tier, siglum=siglum, path=path)
+
+
+def is_local_only(path: Any, licence: Optional[str], tier: Any = None) -> bool:
+    """True when material read from ``path`` under ``licence`` must stay local: a quarantine path marker
+    (``05_Tier5``, ``Quarantined``, ``.local-nc-only``), tier >= 5, or an NC / ND / unknown licence."""
+    return classify_licence(licence, tier=tier, path=path) == DISTRIBUTION_LOCAL
+
+
+# ---------------------------------------------------------------------------------------------------
+# Records
+# ---------------------------------------------------------------------------------------------------
+
+@dataclass
+class NativeVerse:
+    """One verse of a version under its source-native reference.  ``raw`` is the text as stored (markup
+    included); ``text`` the plain text; ``source_ref`` says where it was read (slot, file, node)."""
+
+    book: str
+    chapter: int
+    verse: int
+    text: str
+    raw: str
+    source_ref: str
+    notes: Tuple[str, ...] = ()
+
+    @property
+    def key(self) -> NativeKey:
+        return (self.book, self.chapter, self.verse)
+
+    def to_dict(self, include_raw: bool = True) -> Dict[str, Any]:
+        d = {"book": self.book, "chapter": self.chapter, "verse": self.verse, "text": self.text,
+             "source_ref": self.source_ref}
+        if include_raw:
+            d["raw"] = self.raw
+        if self.notes:
+            d["notes"] = list(self.notes)
+        return d
+
+
+@dataclass
+class Override:
+    """A curated statement about one native verse: where it goes in a Studio stream, with its status.
+    Used for slot-order anomalies verified against the slot content (e.g. Peshitta Rom 16:24-27)."""
+
+    studio_lang: str                      # 'hebrew' | 'latin' | 'greek' | 'saints'
+    refs: Tuple[Ref, ...]
+    status: str
+    reason: str
+
+
+@dataclass
+class VersionRecord:
+    """One edition of one versional witness.  ``verses`` maps native ``(book_slug, chapter, verse)`` to
+    ``NativeVerse``; ``empty_refs`` are native refs whose slot/entry exists but holds no text; ``books``
+    are the book slugs the record covers (anything else is ``missing_data``)."""
+
+    id: str
+    title: str
+    language: str                         # as declared by the source (e.g. Sefaria 'he' for Aramaic)
+    script: str
+    numbering: str
+    licence: str
+    tier: Optional[int]
+    distribution: str
+    kind: str
+    classification: str = ""              # our classification (e.g. 'arc' for a Targum declared 'he')
+    source_path: str = ""
+    source_url: str = ""
+    sha256: Optional[str] = None
+    edition: Dict[str, Any] = field(default_factory=dict)
+    sections: Dict[str, str] = field(default_factory=dict)
+    verses: Dict[NativeKey, NativeVerse] = field(default_factory=dict)
+    empty_refs: Set[NativeKey] = field(default_factory=set)
+    books: Tuple[str, ...] = ()
+    overrides: Dict[NativeKey, Override] = field(default_factory=dict)
+    crosscheck: Optional[str] = None      # e.g. 'tvtms-latin-hebrew'
+    notes: List[str] = field(default_factory=list)
+    _cache: Dict[Any, Any] = field(default_factory=dict, repr=False, compare=False)
+
+    def _stamp(self) -> Tuple[int, int, int]:
+        return (len(self.verses), len(self.empty_refs), len(self.overrides))
+
+    def cached(self, key: Any, build: Callable[[], Any]) -> Any:
+        """Per-record cache, rebuilt when verses / empty refs / overrides change size."""
+        hit = self._cache.get(key)
+        stamp = self._stamp()
+        if hit is None or hit[0] != stamp:
+            hit = (stamp, build())
+            self._cache[key] = hit
+        return hit[1]
+
+    # -- access ---------------------------------------------------------------------------------------
+
+    @property
+    def is_open(self) -> bool:
+        return self.distribution == DISTRIBUTION_OPEN
+
+    def covers_book(self, book_slug: str) -> bool:
+        return book_slug in self.books
+
+    def verse(self, book_slug: str, chapter: int, verse: int) -> Optional[NativeVerse]:
+        return self.verses.get((book_slug, chapter, verse))
+
+    def chapter_length(self, book_slug: str, chapter: int) -> int:
+        """Highest native verse number present or declared empty in a chapter (0 when none)."""
+        return _chapter_lengths(self).get((book_slug, chapter), 0)
+
+    def native_refs(self, book_slug: str) -> List[Ref]:
+        refs = {(c, v) for (b, c, v) in self.verses if b == book_slug}
+        refs |= {(c, v) for (b, c, v) in self.empty_refs if b == book_slug}
+        return sorted(refs)
+
+    def nonempty_count(self) -> int:
+        return sum(1 for nv in self.verses.values() if nv.text)
+
+    def metadata(self) -> Dict[str, Any]:
+        return {
+            "id": self.id, "title": self.title, "language": self.language, "classification": self.classification,
+            "script": self.script, "numbering": self.numbering, "licence": self.licence, "tier": self.tier,
+            "distribution": self.distribution, "kind": self.kind, "source_path": self.source_path,
+            "source_url": self.source_url, "sha256": self.sha256, "edition": dict(self.edition),
+            "books": list(self.books), "section_names": sorted(self.sections), "notes": list(self.notes),
+            "verse_count": self.nonempty_count(), "empty_count": len(self.empty_refs),
+        }
+
+    def to_dict(self, include_text: bool = True, include_raw: bool = False) -> Dict[str, Any]:
+        d = self.metadata()
+        if include_text:
+            d["sections"] = dict(self.sections)
+            d["verses"] = [self.verses[k].to_dict(include_raw) for k in sorted(self.verses, key=_key_order)]
+        return d
+
+
+def _key_order(k: NativeKey) -> Tuple[int, str, int, int]:
+    from ..refs import book_order
+    try:
+        order = book_order(k[0])
+    except Exception:
+        order = 10_000
+    return (order, k[0], k[1], k[2])
+
+
+def _chapter_lengths(record: VersionRecord) -> Dict[Tuple[str, int], int]:
+    def build() -> Dict[Tuple[str, int], int]:
+        out: Dict[Tuple[str, int], int] = {}
+        for (b, c, v) in list(record.verses) + list(record.empty_refs):
+            if v > out.get((b, c), 0):
+                out[(b, c)] = v
+        return out
+    return record.cached("chapter_lengths", build)
+
+
+def make_record(*, id: str, title: str, language: str, script: str, numbering: str, licence: Optional[str],
+                kind: str, source_path: Any = "", tier: Optional[int] = None, distribution: Optional[str] = None,
+                **kw: Any) -> VersionRecord:
+    """Build a record with the licence gate applied: tier from the argument, else the path, else
+    ``DEFAULT_VERSION_TIER``; distribution is the gate's verdict and can only be made *stricter* by the
+    caller (asking for 'open' on NC material still gives 'local_only')."""
+    lic = (licence or "").strip() or "unknown"
+    t = tier if tier is not None else tier_from_path(source_path)
+    if t is None:
+        t = DEFAULT_VERSION_TIER
+    gate = classify_licence(lic, tier=t, path=source_path)
+    dist = DISTRIBUTION_LOCAL if (gate == DISTRIBUTION_LOCAL or distribution == DISTRIBUTION_LOCAL) else DISTRIBUTION_OPEN
+    return VersionRecord(id=id, title=title, language=language, script=script, numbering=norm_numbering(numbering),
+                         licence=lic, tier=t, distribution=dist, kind=kind, source_path=str(source_path or ""), **kw)
+
+
+def filter_open(records: Iterable[VersionRecord]) -> List[VersionRecord]:
+    """Only records that may go into committed / public output: stored distribution 'open' AND the gate
+    still says open for their licence, tier and path (defence in depth)."""
+    out = []
+    for r in records:
+        if r.distribution != DISTRIBUTION_OPEN:
+            continue
+        if classify_licence(r.licence, tier=r.tier, path=r.source_path) != DISTRIBUTION_OPEN:
+            continue
+        out.append(r)
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------
+# Known modules (profiles measured on the real downloads; see tests)
+# ---------------------------------------------------------------------------------------------------
+
+KNOWN_MODULES: Dict[str, Dict[str, Any]] = {
+    "vulgate_hebps": {
+        "id": "sword-vulgate-hebps",
+        "title": "Psalterium iuxta Hebraeos (Jerome), CrossWire Vulgate_HebPs",
+        "language": "la", "script": "Latn", "classification": "lat-iuxta-hebraeos",
+        "numbering": NUMBERING_VULG_STUTTGART,
+        "crosscheck": "tvtms-latin-hebrew",
+        "notes": [
+            "Slots follow the KJV index, but the content is numbered like the Stuttgart Vulgate (Gallican "
+            "chapter:verse, titles counted as verses): KJV slot Ps 39:7 holds 'aures fodisti mihi' (MT 40:7).",
+            "Verses the KJV table cannot hold are packed into the chapter's last slot as '[ (Psalms 9:21) ... ]' "
+            "and are split out under the number the module prints.",
+            "Stuttgart Ps 115:10-19 and 147:12-20 are Clementine 115:1-10 and 147:1-9.",
+            "Measured on v1.1: slot Ps 150:6 is empty (the module has no text there).",
+        ],
+    },
+    "peshitta": {
+        "id": "sword-peshitta-nt",
+        "title": "Syriac Peshitta NT (BFBS 1905), CrossWire Peshitta",
+        "language": "syc", "script": "Syrc", "classification": "syc",
+        "numbering": NUMBERING_KJV,
+        "inline_splits": {("Mark", 9, 49): 50},
+        "overrides": {
+            ("Phil", 1, 16): ("greek", ((1, 16),), STATUS_ALIGNED,
+                              "Peshitta slot Phil 1:16 holds the Greek (NA) 1:16 clause ('defence of the gospel'), "
+                              "not KJV 1:16"),
+            ("Phil", 1, 17): ("greek", ((1, 17),), STATUS_ALIGNED,
+                              "Peshitta slot Phil 1:17 holds the Greek (NA) 1:17 clause ('out of contention')"),
+            ("Rom", 16, 24): ("greek", ((16, 25),), STATUS_ALIGNED,
+                              "Peshitta slots Rom 16:24-26 hold the doxology (Greek 16:25-27)"),
+            ("Rom", 16, 25): ("greek", ((16, 26),), STATUS_ALIGNED,
+                              "Peshitta slots Rom 16:24-26 hold the doxology (Greek 16:25-27)"),
+            ("Rom", 16, 26): ("greek", ((16, 27),), STATUS_ALIGNED,
+                              "Peshitta slots Rom 16:24-26 hold the doxology (Greek 16:25-27)"),
+            ("Rom", 16, 27): ("greek", ((16, 24),), STATUS_UNCERTAIN,
+                              "Peshitta slot Rom 16:27 holds the grace benediction (KJV 16:24) after the doxology; "
+                              "placed at Studio Greek 16:24, position differs"),
+        },
+        "notes": [
+            "OT data files are 0 bytes: the OT is missing_data, not missing_material.",
+            "Slot Mark 9:50 is empty; slot 9:49 carries the verse after an inline '50' and is split there.",
+            "Rom 16:24-27 and Phil 1:16-17 follow the Greek order, not the KJV slot order (curated overrides, "
+            "checked against the slot text).",
+        ],
+    },
+}
+
+
+# ---------------------------------------------------------------------------------------------------
+# Numbering routes
+# ---------------------------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Route:
+    """Where one native verse goes: refs in a Studio stream, then Saints refs."""
+
+    studio_lang: Optional[str]
+    studio_refs: Tuple[Ref, ...]
+    saints_refs: Tuple[Ref, ...]
+    status: str                    # aligned | uncertain_alignment (the verse-level doubt)
+    reasons: Tuple[str, ...] = ()
+    via: Tuple[str, ...] = ()
+
+
+def _versification():
+    from ...lexica import versification
+    return versification
+
+
+@lru_cache(maxsize=8)
+def _inventory(lang: str) -> Dict[str, Dict[int, frozenset]]:
+    return _versification().inventory(lang)
+
+
+def _in_inventory(lang: str, slug: str, c: int, v: int) -> bool:
+    return v in _inventory(lang).get(slug, {}).get(c, ())
+
+
+def _tvtms():
+    from . import tvtms
+    return tvtms.default()
+
+
+#: Sefaria numbers some chapters differently from the Studio MT (measured on the Onkelos / Jonathan
+#: files: Exod 20 has 23 verses, Deut 5 has 30, Num 25 has 18 with MT 25:19 opening Sefaria 26:1).
+SEFARIA_EXCEPTIONS = {
+    ("exodus", 20): {"length": 23, "merged": 13, "span": 4},
+    ("deuteronomy", 5): {"length": 30, "merged": 17, "span": 4},
+}
+
+
+def sefaria_to_mt(record: Optional[VersionRecord], slug: str, c: int, v: int) -> Tuple[List[Ref], List[str], List[str]]:
+    """MT refs for a Sefaria-numbered verse, the doubts that apply and a description of what was done.
+
+    Sefaria's own Tanakh structure (measured on the Onkelos / Jonathan files): Exod 20 has 23 verses and
+    Deut 5 has 30, the verse holding the four short commandments being MT 20:13-16 / 5:17-20 (one source
+    verse, four MT verses: reported as shared downstream) and later verses shifted by 3; Num 25 has 18
+    verses and Sefaria 26:1 is MT 25:19 + 26:1.  These hold for any record declared ``Sefaria-MT`` whose
+    chapter is not longer than Sefaria's (fragmentary texts drop trailing empty verses).  A chapter longer
+    than that, a complete chapter shorter than it, or any other chapter whose length differs from the
+    Studio MT is flagged ``chapter_length_differs_from_mt``."""
+    exc = SEFARIA_EXCEPTIONS.get((slug, c))
+    length = record.chapter_length(slug, c) if record is not None else 0
+    gaps = record is not None and _chapter_has_gaps(record, slug, c)
+    if exc and length <= exc["length"]:
+        reasons = []
+        if length < exc["length"] and not gaps:
+            reasons.append("%s(%d vs Sefaria %d)" % (R_CHAPTER_LENGTH, length, exc["length"]))
+        m, span = exc["merged"], exc["span"]
+        if v < m:
+            return [(c, v)], reasons, []
+        if v == m:
+            refs = [(c, m + i) for i in range(span)]
+            return refs, reasons, ["%s: Sefaria %d:%d = MT %d:%d-%d" % (R_SEFARIA_EXCEPTION, c, v, c, m, m + span - 1)]
+        return [(c, v + span - 1)], reasons, ["%s: Sefaria %d:%d = MT %d:%d" % (R_SEFARIA_EXCEPTION, c, v, c, v + span - 1)]
+    if slug == "numbers" and c in (25, 26) and record is not None and record.chapter_length("numbers", 25) <= 18:
+        if c == 26 and v == 1:
+            return [(25, 19), (26, 1)], [], ["%s: Sefaria 26:1 = MT 25:19 + 26:1" % R_SEFARIA_EXCEPTION]
+        if c == 25:
+            n25 = record.chapter_length("numbers", 25)
+            if n25 < 18 and not _chapter_has_gaps(record, "numbers", 25):
+                return [(c, v)], ["%s(%d vs Sefaria 18)" % (R_CHAPTER_LENGTH, n25)], []
+            return [(c, v)], [], []
+    reasons: List[str] = []
+    via: List[str] = []
+    if length:
+        mt = _inventory("hebrew").get(slug, {}).get(c)
+        if mt and length != max(mt):
+            if length < max(mt) and gaps:
+                # A fragmentary text (Targum Jerusalem): Sefaria drops trailing empty verses, so a short
+                # chapter with gaps is not a numbering difference.
+                via.append("fragmentary chapter (%d of %d MT verses, with gaps)" % (length, max(mt)))
+            else:
+                reasons.append("%s(%d vs %d)" % (R_CHAPTER_LENGTH, length, max(mt)))
+    return [(c, v)], reasons, via
+
+
+def _chapter_has_gaps(record: VersionRecord, slug: str, c: int) -> bool:
+    gaps = record.cached("gaps", lambda: {(b, cc) for (b, cc, _v) in record.empty_refs})
+    return (slug, c) in gaps
+
+
+_STUTTGART_SHIFT = {115: 9, 147: 11}   # Stuttgart verse - shift = Clementine verse (Ps 115 from 10, 147 from 12)
+
+
+def stuttgart_to_clementine(slug: str, c: int, v: int) -> List[Ref]:
+    if slug == "psalms" and c in _STUTTGART_SHIFT:
+        nv = v - _STUTTGART_SHIFT[c]
+        return [(c, nv)] if nv >= 1 else []
+    return [(c, v)]
+
+
+def clementine_to_stuttgart(slug: str, c: int, v: int) -> Ref:
+    if slug == "psalms" and c in _STUTTGART_SHIFT:
+        return (c, v + _STUTTGART_SHIFT[c])
+    return (c, v)
+
+
+def _osis(slug: str) -> Optional[str]:
+    from .sword_versification import slug_to_osis
+    return slug_to_osis(slug)
+
+
+def _kjv_nt_targets(slug: str, c: int, v: int) -> Tuple[List[Ref], List[str], List[str]]:
+    """Studio Greek refs for a KJV-numbered NT verse, reasons, via."""
+    V = _versification()
+    reasons: List[str] = []
+    via = ["KJV NT = Studio Greek number"]
+    refs: List[Ref] = []
+    if V.studio_greek_has(slug, c, v):
+        refs.append((c, v))
+    else:
+        reasons.append(R_NOT_IN_STUDIO_INVENTORY)
+    try:
+        corr = _tvtms().convert("KJV", "Greek", slug, c, v)
+    except (KeyError, ValueError):
+        corr = None
+    if corr is not None and not corr.identity:
+        extra = [(int(cc), int(vv)) for (cc, vv) in corr.pairs if isinstance(cc, int) or str(cc).isdigit()]
+        extra = [r for r in extra if V.studio_greek_has(slug, r[0], r[1])]
+        if corr.refs or corr.actions:
+            reasons.append(R_TVTMS_DIFFERS)
+            via.append("TVTMS: " + corr.describe())
+        for r in extra:
+            if r not in refs:
+                refs.append(r)
+    return refs, reasons, via
+
+
+def native_route(record: VersionRecord, slug: str, c: int, v: int) -> Route:
+    """Route one native verse of ``record`` to Studio and Saints numbering."""
+    V = _versification()
+    ov = record.overrides.get((slug, c, v))
+    if ov is not None:
+        lang = ov.studio_lang
+        saints = _to_saints(lang, slug, ov.refs)
+        return Route(lang, tuple(ov.refs), saints, ov.status, (R_OVERRIDE,), ("override: " + ov.reason,))
+
+    num = record.numbering
+    reasons: List[str] = []
+    via: List[str] = []
+    lang: Optional[str]
+    refs: List[Ref]
+    if num in (NUMBERING_MT, NUMBERING_ETCBC, NUMBERING_SEFARIA):
+        lang = "hebrew"
+        if num == NUMBERING_SEFARIA:
+            refs, rs, vi = sefaria_to_mt(record, slug, c, v)
+            reasons += rs
+            via += vi
+        else:
+            refs = [(c, v)]
+        if slug not in _inventory("hebrew"):
+            reasons.append(R_BOOK_NOT_IN_STUDIO)
+            refs = []
+        elif any(not _in_inventory("hebrew", slug, *r) for r in refs):
+            reasons.append(R_NOT_IN_STUDIO_INVENTORY)
+            refs = [r for r in refs if _in_inventory("hebrew", slug, *r)]
+    elif num == NUMBERING_KJV:
+        from .sword_versification import get as v11n_get
+        osis = _osis(slug)
+        testament = v11n_get("KJV").testament_of(osis) if osis else None
+        if testament == "nt":
+            lang = "greek"
+            refs, rs, vi = _kjv_nt_targets(slug, c, v)
+            reasons += rs
+            via += vi
+        else:
+            lang = "hebrew"
+            try:
+                corr = _tvtms().kjv_to_hebrew(slug, c, v)
+            except (KeyError, ValueError):
+                corr = None
+            if corr is None:
+                refs = [(c, v)]
+                reasons.append(R_TVTMS_NONE)
+            else:
+                refs = [(int(cc), int(vv)) for (cc, vv) in corr.pairs
+                        if isinstance(cc, int) or str(cc).isdigit()]
+                if not corr.identity:
+                    via.append("TVTMS: " + corr.describe())
+                if not refs:
+                    reasons.append(R_TVTMS_NONE)
+                elif corr.partial or corr.maybe_empty or len(refs) > 1 or corr.alternatives:
+                    reasons.append(R_TVTMS_PARTIAL)
+            if slug not in _inventory("hebrew"):
+                reasons.append(R_BOOK_NOT_IN_STUDIO)
+                refs = []
+    elif num == NUMBERING_VULG_STUTTGART:
+        lang = "latin"
+        refs = stuttgart_to_clementine(slug, c, v)
+        if refs and refs[0] != (c, v):
+            via.append("Stuttgart -> Clementine %d:%d" % refs[0])
+    elif num == NUMBERING_CLEMENTINE:
+        lang, refs = "latin", [(c, v)]
+    elif num == NUMBERING_STUDIO_GREEK:
+        lang, refs = "greek", [(c, v)]
+    elif num == NUMBERING_SAINTS:
+        lang, refs = "saints", [(c, v)]
+    else:
+        lang, refs = "saints", [(c, v)]
+        reasons.append(R_NUMBERING_UNKNOWN)
+
+    if lang in ("latin", "greek") and refs:
+        missing = [r for r in refs if not _in_inventory(lang, slug, *r)]
+        if missing and lang == "latin":
+            reasons.append(R_NOT_IN_STUDIO_INVENTORY)
+            refs = [r for r in refs if r not in missing]
+    saints = _to_saints(lang, slug, refs)
+    if lang == "saints":
+        saints = tuple(r for r in saints if V.saints_has(slug, r[0], r[1]))
+
+    if record.crosscheck == "tvtms-latin-hebrew" and lang == "latin" and saints:
+        alt = _latin_hebrew_crosscheck(slug, refs)
+        if alt is not None and set(alt) != set(saints):
+            reasons.append(R_TVTMS_CROSSCHECK)
+            via.append("TVTMS Latin->Hebrew gives Saints " + ", ".join("%d:%d" % r for r in alt))
+
+    doubtful = [r for r in reasons if r not in (R_BOOK_NOT_IN_STUDIO,)]
+    status = STATUS_UNCERTAIN if doubtful else STATUS_ALIGNED
+    return Route(lang, tuple(refs), saints, status, tuple(reasons), tuple(via))
+
+
+def _to_saints(lang: Optional[str], slug: str, refs: Sequence[Ref]) -> Tuple[Ref, ...]:
+    if not lang or not refs:
+        return ()
+    if lang == "saints":
+        return tuple(dict.fromkeys(tuple(r) for r in refs))
+    V = _versification()
+    out: List[Ref] = []
+    for (c, v) in refs:
+        for t in V.to_saints(lang, slug, c, v):
+            t = (int(t[0]), int(t[1]))
+            if t not in out:
+                out.append(t)
+    return tuple(sorted(out))
+
+
+def _latin_hebrew_crosscheck(slug: str, clementine_refs: Sequence[Ref]) -> Optional[Tuple[Ref, ...]]:
+    """Saints refs reached from Clementine refs through TVTMS Latin -> Hebrew -> ``to_saints('hebrew')``;
+    None when TVTMS has nothing to say (book outside its Latin/Hebrew tables)."""
+    out: List[Ref] = []
+    try:
+        tv = _tvtms()
+        for (c, v) in clementine_refs:
+            corr = tv.convert("Latin", "Hebrew", slug, c, v)
+            heb = [(int(cc), int(vv)) for (cc, vv) in corr.pairs if isinstance(cc, int) or str(cc).isdigit()]
+            for r in _to_saints("hebrew", slug, heb):
+                if r not in out:
+                    out.append(r)
+    except (KeyError, ValueError):
+        return None
+    return tuple(out) if out else None
+
+
+def _numbering_inventory(record: VersionRecord, slug: str) -> List[Ref]:
+    """Native refs the record's numbering defines for a book (so an absent verse is ``missing_material``
+    and not ``no counterpart``)."""
+    num = record.numbering
+    if num in (NUMBERING_MT, NUMBERING_ETCBC):
+        inv = _inventory("hebrew").get(slug, {})
+    elif num == NUMBERING_CLEMENTINE:
+        inv = _inventory("latin").get(slug, {})
+    elif num == NUMBERING_VULG_STUTTGART:
+        inv = _inventory("latin").get(slug, {})
+        return [clementine_to_stuttgart(slug, c, v) for c, vs in inv.items() for v in vs]
+    elif num == NUMBERING_STUDIO_GREEK:
+        inv = _inventory("greek").get(slug, {})
+    elif num == NUMBERING_SAINTS:
+        inv = _inventory("saints").get(slug, {})
+    elif num == NUMBERING_KJV:
+        from .sword_versification import get as v11n_get
+        osis = _osis(slug)
+        try:
+            counts = v11n_get("KJV").chapters(osis) if osis else ()
+        except KeyError:
+            counts = ()
+        return [(c, v) for c, n in enumerate(counts, 1) for v in range(1, n + 1)]
+    else:
+        return []
+    return [(c, v) for c, vs in inv.items() for v in vs]
+
+
+def saints_index(record: VersionRecord, book_slug: str) -> Tuple[Dict[Ref, List[Tuple[Ref, Route]]], Dict[Ref, Route]]:
+    """``({saints_ref: [(native_ref, route), ...]}, {native_ref: route})`` for one book of a record."""
+    def build():
+        native = set(record.native_refs(book_slug)) | set(_numbering_inventory(record, book_slug))
+        forward: Dict[Ref, Route] = {}
+        inverse: Dict[Ref, List[Tuple[Ref, Route]]] = {}
+        for ref in sorted(native):
+            route = native_route(record, book_slug, ref[0], ref[1])
+            forward[ref] = route
+            for s_ in route.saints_refs:
+                inverse.setdefault(s_, []).append((ref, route))
+        return inverse, forward
+    return record.cached(("saints_index", book_slug, record.numbering, record.crosscheck), build)
+
+
+def unmapped_native_verses(record: VersionRecord, book_slug: str) -> List[Dict[str, Any]]:
+    """Native verses with text that reach no Saints verse (e.g. a Studio-absent ref), with their reasons."""
+    _inv, forward = saints_index(record, book_slug)
+    out = []
+    for ref, route in sorted(forward.items()):
+        nv = record.verse(book_slug, *ref)
+        if nv is not None and nv.text and not route.saints_refs:
+            out.append({"native_ref": "%d:%d" % ref, "source_ref": nv.source_ref,
+                        "reasons": [R_NO_SAINTS_COUNTERPART] + list(route.reasons), "via": list(route.via),
+                        "studio_lang": route.studio_lang, "studio_refs": ["%d:%d" % r for r in route.studio_refs]})
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------
+# Lookups
+# ---------------------------------------------------------------------------------------------------
+
+def _result(record: Optional[VersionRecord], status: str, reason: str, text: str = "",
+            source_refs: Sequence[str] = (), **extra: Any) -> Dict[str, Any]:
+    assert status in STATUSES, status
+    d: Dict[str, Any] = {"text": text, "status": status, "reason": reason, "source_refs": list(source_refs),
+                         "native_refs": [], "shared": {}, "via": [], "empty_native_refs": []}
+    if record is not None:
+        d.update({"version_id": record.id, "numbering": record.numbering, "licence": record.licence,
+                  "tier": record.tier, "distribution": record.distribution, "language": record.language,
+                  "classification": record.classification})
+    d.update(extra)
+    return d
+
+
+def lookup_native(record: Optional[VersionRecord], book_slug: str, chapter: int, verse: int) -> Dict[str, Any]:
+    """The record's own verse under its native reference."""
+    if record is None:
+        return _result(None, STATUS_MISSING_DATA, R_NOT_LOADED)
+    if not record.covers_book(book_slug):
+        return _result(record, STATUS_MISSING_DATA, R_BOOK_NOT_COVERED)
+    nv = record.verse(book_slug, chapter, verse)
+    ref = "%s %d:%d" % (book_slug, chapter, verse)
+    if nv is not None and nv.text:
+        return _result(record, STATUS_ALIGNED, R_NATIVE_PRESENT, nv.text, [nv.source_ref], raw=nv.raw,
+                       native_refs=[ref], notes=list(nv.notes))
+    why = R_NATIVE_EMPTY if (nv is not None or (book_slug, chapter, verse) in record.empty_refs) else R_NATIVE_ABSENT
+    return _result(record, STATUS_MISSING_MATERIAL, why, "", [nv.source_ref] if nv else [], native_refs=[ref])
+
+
+def lookup_saints(record: Optional[VersionRecord], book_slug: str, chapter: int, verse: int) -> Dict[str, Any]:
+    """The record's text for one Saints.Bible verse, with status, reason and the native refs used."""
+    if record is None:
+        return _result(None, STATUS_MISSING_DATA, R_NOT_LOADED)
+    if not record.covers_book(book_slug):
+        return _result(record, STATUS_MISSING_DATA, R_BOOK_NOT_COVERED)
+    inverse, _forward = saints_index(record, book_slug)
+    cands = inverse.get((chapter, verse), [])
+    if not cands:
+        why = R_NO_NATIVE_COUNTERPART
+        if not _versification().saints_has(book_slug, chapter, verse):
+            why = R_NOT_SAINTS_VERSE
+        return _result(record, STATUS_MISSING_MATERIAL, why, native_refs=[])
+    texts: List[str] = []
+    source_refs: List[str] = []
+    native_refs: List[str] = []
+    reasons: List[str] = []
+    via: List[str] = []
+    shared: Dict[str, List[str]] = {}
+    empty: List[str] = []
+    slot_exists = False
+    uncertain = False
+    for nref, route in cands:
+        label = "%s %d:%d" % (book_slug, nref[0], nref[1])
+        native_refs.append(label)
+        nv = record.verse(book_slug, *nref)
+        if nv is None or not nv.text:
+            empty.append(label)
+            if nv is not None or (book_slug, nref[0], nref[1]) in record.empty_refs:
+                slot_exists = True
+            continue
+        texts.append(nv.text)
+        source_refs.append(nv.source_ref)
+        via.extend(x for x in route.via if x not in via)
+        if route.status == STATUS_UNCERTAIN:
+            uncertain = True
+            reasons.extend(r for r in route.reasons if r not in reasons)
+        elif route.reasons:
+            reasons.extend(r for r in route.reasons if r not in reasons)
+        if len(route.saints_refs) > 1:
+            shared[label] = ["%d:%d" % r for r in route.saints_refs]
+            uncertain = True
+            if R_SHARED not in reasons:
+                reasons.append(R_SHARED)
+        for n in nv.notes:
+            if n.startswith(R_SPLIT) and R_SPLIT not in reasons:
+                reasons.append(R_SPLIT)
+    if not texts:
+        why = R_NATIVE_EMPTY if slot_exists else R_NATIVE_ABSENT
+        return _result(record, STATUS_MISSING_MATERIAL, why, native_refs=native_refs)
+    if empty:
+        uncertain = True
+        reasons.append(R_SOME_EMPTY)
+    if not uncertain:
+        reasons.insert(0, R_ONE_TO_ONE if len(texts) == 1 else R_SEVERAL_WHOLE)
+    status = STATUS_UNCERTAIN if uncertain else STATUS_ALIGNED
+    return _result(record, status, ";".join(reasons), " ".join(texts), source_refs, native_refs=native_refs,
+                   shared=shared, via=via, empty_native_refs=empty)
+
+
+# ---------------------------------------------------------------------------------------------------
+# Registry
+# ---------------------------------------------------------------------------------------------------
+
+class VersionRegistry:
+    """A set of loaded records.  Lookups return one result per record (never merged, never voted)."""
+
+    def __init__(self, records: Iterable[VersionRecord] = ()):
+        self._records: Dict[str, VersionRecord] = {}
+        for r in records:
+            self.add(r)
+
+    def add(self, record: VersionRecord) -> VersionRecord:
+        if record.id in self._records:
+            base, n = record.id, 2
+            while "%s#%d" % (base, n) in self._records:
+                n += 1
+            record.id = "%s#%d" % (base, n)
+        self._records[record.id] = record
+        return record
+
+    def get(self, record_id: str) -> Optional[VersionRecord]:
+        return self._records.get(record_id)
+
+    def __len__(self) -> int:
+        return len(self._records)
+
+    def __iter__(self) -> Iterator[VersionRecord]:
+        return iter(self._records.values())
+
+    def records(self, open_only: bool = True) -> List[VersionRecord]:
+        recs = list(self._records.values())
+        return filter_open(recs) if open_only else recs
+
+    def lookup_saints(self, book_slug: str, chapter: int, verse: int, open_only: bool = True,
+                      ids: Optional[Sequence[str]] = None) -> List[Dict[str, Any]]:
+        out = []
+        wanted = list(ids) if ids is not None else None
+        for r in self.records(open_only):
+            if wanted is not None and r.id not in wanted:
+                continue
+            out.append(lookup_saints(r, book_slug, chapter, verse))
+        if wanted is not None:
+            have = {r.id for r in self.records(open_only)}
+            for w in wanted:
+                if w not in have:
+                    out.append(_result(None, STATUS_MISSING_DATA, R_NOT_LOADED, version_id=w))
+        return out
+
+    def summary(self, open_only: bool = True) -> List[Dict[str, Any]]:
+        return [r.metadata() for r in self.records(open_only)]
+
+
+def write_records(records: Iterable[VersionRecord], out_dir: Union[str, Path], open_only: bool = True,
+                  include_text: bool = True) -> List[Path]:
+    """Write one JSON file per record into an explicit ``out_dir`` (created).  With ``open_only`` (default)
+    local-only records are excluded entirely: no file, no metadata, no counts."""
+    out = Path(out_dir)
+    recs = list(records)
+    chosen = filter_open(recs) if open_only else recs
+    out.mkdir(parents=True, exist_ok=True)
+    written = []
+    used: Set[str] = set()
+    for r in chosen:
+        name = re.sub(r"[^A-Za-z0-9._-]+", "_", r.id).strip("_") or "record"
+        base, n = name, 2
+        while name.lower() in used:
+            name, n = "%s_%d" % (base, n), n + 1
+        used.add(name.lower())
+        p = out / (name + ".json")
+        p.write_text(json.dumps(r.to_dict(include_text=include_text), ensure_ascii=False, indent=1), encoding="utf-8")
+        written.append(p)
+    index = {"open_only": open_only, "records": [r.metadata() for r in chosen]}
+    (out / "versions-index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
+    written.append(out / "versions-index.json")
+    return written
+
+
+# ---------------------------------------------------------------------------------------------------
+# Loading
+# ---------------------------------------------------------------------------------------------------
+
+def detect_kind(path: Union[str, Path]) -> str:
+    p = Path(path)
+    if p.is_file():
+        low = p.name.lower()
+        if low.endswith(".zip"):
+            return KIND_SWORD
+        if low.endswith((".tsv", ".txt")):
+            return KIND_TSV
+        if low.endswith(".json"):
+            return KIND_SEFARIA
+        if low.endswith(".tf"):
+            return KIND_TEXTFABRIC
+        raise ValueError("cannot tell what kind of version file %s is" % p)
+    if p.is_dir():
+        if (p / "mods.d").is_dir():
+            return KIND_SWORD
+        names = [q.name.lower() for q in p.iterdir()]
+        if "otype.tf" in names or any(n.endswith(".tf") for n in names):
+            return KIND_TEXTFABRIC
+        if any(n.endswith(".json") for n in names):
+            return KIND_SEFARIA
+        raise ValueError("cannot tell what kind of version directory %s is" % p)
+    raise FileNotFoundError(str(p))
+
+
+def load_versions(path: Union[str, Path], kind: Optional[str] = None, **kw: Any) -> List[VersionRecord]:
+    """Load every record a source holds (a Sefaria directory gives one record per file)."""
+    k = kind or detect_kind(path)
+    if k == KIND_SWORD:
+        from .sword import load_record
+        return [load_record(path, **kw)]
+    if k == KIND_SEFARIA:
+        from .sefaria import load_path
+        return load_path(path, **kw)
+    if k == KIND_TEXTFABRIC:
+        from .textfabric import load_record as tf_load
+        return [tf_load(path, **kw)]
+    if k == KIND_TSV:
+        from .tsv import load_record as tsv_load
+        return [tsv_load(path, **kw)]
+    raise ValueError("unknown version kind %r" % k)
+
+
+def load_version(path: Union[str, Path], kind: Optional[str] = None, **kw: Any) -> VersionRecord:
+    """Load a source that holds exactly one record (raises ValueError otherwise)."""
+    recs = load_versions(path, kind=kind, **kw)
+    if len(recs) != 1:
+        raise ValueError("%s holds %d records; use load_versions" % (path, len(recs)))
+    return recs[0]
