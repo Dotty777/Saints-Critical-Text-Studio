@@ -1278,6 +1278,55 @@ class LexicalCheckSyntheticTests(unittest.TestCase):
         self.assertEqual(rep.findings_of("base_difference_lexical"), [])
 
 
+class LocalExportTests(unittest.TestCase):
+    """A newer local export holds Greek Daniel 13-14 and 3:67, which the pinned versification lacks: the
+    English check (which passes its reader to ``mapping.unmapped_source_verses``) lists them as Greek source
+    verses without a Saints verse, ``uncertain_alignment`` / ``not_in_pinned_versification``, never paired with
+    a Saints verse by number; the local-mode invariants hold."""
+
+    @classmethod
+    def setUpClass(cls):
+        from studio.trilingual import mapping
+        cls.mapping = mapping
+        cls.root = Path(tempfile.mkdtemp(prefix="en_local_", dir=_SANDBOX))
+        fx.daniel_13_14_tree(cls.root / "exports", extra_greek_3=[67])
+        lemmas = [[1, "grc", "λόγος", "G3056", 1, "N", "word", "", 1, 1, "logos"]]
+        fx.write_pack(cls.root / "pack", {"greek": (lemmas, {1: [refs.encode_anchor("daniel", 12, 1)]})},
+                      with_lex=False)
+        exports.clear_cache()
+        cls.ctx = E.EnglishCheckContext(exports_root=cls.root / "exports", pack_dir=cls.root / "pack",
+                                        use_lemmatizer=False)
+
+    def test_export_only_greek_verses_are_reported_not_paired(self):
+        M = self.mapping
+        rep = E.check_book(self.ctx, "daniel", None, chapters=[3, 12, 13, 14], apparatus=False)
+        fs = rep.findings_of("studio_greek_source_verse_without_saints_anchor")
+        pinned = [f for f in fs if f.reason == M.REASON_NOT_IN_PINNED]
+        by_chapter = {}
+        for f in pinned:
+            self.assertEqual(f.status, refs.STATUS_UNCERTAIN, f)
+            self.assertIsNone(f.detail.get("extra_site_anchor"), f)
+            self.assertEqual(f.detail.get("source_kind"), M.KIND_NOT_IN_PINNED, f)
+            ref, = f.greek_refs
+            by_chapter.setdefault(ref[0], []).append(ref[1])
+        counts = fx.DANIEL_LOCAL_COUNTS["greek"]
+        self.assertEqual(sorted(by_chapter.get(13, [])), list(range(1, counts[13] + 1)))
+        self.assertEqual(sorted(by_chapter.get(14, [])), list(range(1, counts[14] + 1)))
+        self.assertEqual(by_chapter.get(3), [67])
+        for f in pinned:                                   # placed after a Saints verse, never on one
+            if f.greek_refs[0][0] in (13, 14):
+                self.assertEqual(f.saints, ((12, 13),), f)
+                self.assertEqual(f.detail.get("after_saints"), [12, 13], f)
+        # without the reader (the pinned versification only) these verses are not known at all
+        self.assertFalse([u for u in M.unmapped_source_verses("greek", "daniel")
+                          if u.reason == M.REASON_NOT_IN_PINNED])
+        self.assertEqual(fx.absolute_path_hits(rep.to_dict(), folders=[self.root, _SANDBOX]), [])
+
+    def test_local_mode_invariants(self):
+        summary = fx.local_mode_invariants(self, self.ctx.reader, ["daniel"], chapters={"daniel": [3, 12]})
+        self.assertGreater(summary["source_only"][self.mapping.KIND_NOT_IN_PINNED], 0)
+
+
 # ---------------------------------------------------------------------------------------------------
 # real data
 # ---------------------------------------------------------------------------------------------------
@@ -1307,11 +1356,20 @@ def _cache_dir() -> Path:
 @unittest.skipUnless(_EN_DIR and Path(_EN_DIR).is_dir(), "CTS_TRILINGUAL_ENGLISH_DIR not set")
 @unittest.skipUnless(_HAVE_GREEK and _HAVE_PACK, "committed Greek exports / pack not found")
 class RealDataTests(unittest.TestCase):
+    """The pinned Saints English samples against the exports and pack (``CTS_TRILINGUAL_EXPORTS_ROOT`` / the
+    committed ones).  Facts measured on the public snapshot (GitHub main 8cba0d5: which Greek verse an export
+    lacks, apparatus numbers, rival-reading counts, lemmatizer results) are asserted after
+    ``fx.require_public_snapshot`` (inside a ``public snapshot`` subTest where the rest of a test still runs);
+    the English-side facts and ``test_local_mode_invariants`` run on any exports."""
+
     @classmethod
     def setUpClass(cls):
         cache = _cache_dir()
         cls.ctx = E.EnglishCheckContext(lemmatizer_cache=cache / "lemmatizer-greek-english.json.gz",
                                         bridge_cache=cache / "bridge.json.gz")
+
+    def public_snapshot(self, what, pack_too=True):
+        return fx.require_public_snapshot(self, exports=True, pack=pack_too, what=what)
 
     def load(self, book):
         if not _have(book):
@@ -1329,13 +1387,16 @@ class RealDataTests(unittest.TestCase):
         self.assertTrue(p10[0].text.startswith("For the end. A psalm of David."))
         self.assertEqual(len(p9), len(refs.saints_verses("psalms", 9)))
         rep = E.check_book(self.ctx, "psalms", ps, chapters=[9, 10])
-        for kind in ("english_without_studio_greek", "studio_greek_without_english",
-                     "english_unit_without_saints_anchor"):
-            self.assertEqual(rep.findings_of(kind), [], kind)
+        self.assertEqual(rep.findings_of("english_unit_without_saints_anchor"), [])     # English side only
         r = rep.row(9, 1)
-        self.assertEqual((r.greek_status, r.greek_refs), ("aligned", ((9, 1),)))
+        self.assertEqual(r.greek_refs, ((9, 1),))
         self.assertEqual(rep.base_difference["critical_text_base_id"], "studio_greek_ot_swete")
         self.assertEqual(rep.summary["saints_verses_checked"], len(p9) + len(p10))
+        with self.subTest("public snapshot"):
+            self.public_snapshot("the Studio Greek of every Saints verse of Ps 9-10", pack_too=False)
+            for kind in ("english_without_studio_greek", "studio_greek_without_english"):
+                self.assertEqual(rep.findings_of(kind), [], kind)
+            self.assertEqual(r.greek_status, "aligned")
 
     def test_daniel(self):
         da = self.load("daniel")
@@ -1353,14 +1414,16 @@ class RealDataTests(unittest.TestCase):
         for f in rep.findings:
             self.assertEqual(f.base_difference["english_base_id"], E.BASE_OG_DANIEL)
         self.assertIn(((4, 17),), [f.saints for f in rep.findings_of("english_label_folded")])
-        nm = [f for f in rep.findings_at(4, 4) if f.kind == "number_mismatch"]
-        self.assertTrue(nm and 18 in [x["value"] for x in nm[0].detail["found_in_apparatus"]])
-        self.assertIn(((6, 16),), [f.saints for f in rep.findings_of("english_without_studio_greek")])
-        rivals = rep.findings_of("english_may_follow_rival_reading")
-        self.assertTrue(rivals)
-        self.assertGreater(sum(f.detail["english_base_witness_reads"] for f in rivals), len(rivals) // 2)
         self.assertTrue(any(f.saints == ((5, 26), (5, 27), (5, 28)) for f in
                             rep.findings_of("english_unit_spans_several_saints_verses")))
+        with self.subTest("public snapshot"):
+            self.public_snapshot("the Daniel 4-6 apparatus numbers, absent Greek verse and rival readings")
+            nm = [f for f in rep.findings_at(4, 4) if f.kind == "number_mismatch"]
+            self.assertTrue(nm and 18 in [x["value"] for x in nm[0].detail["found_in_apparatus"]])
+            self.assertIn(((6, 16),), [f.saints for f in rep.findings_of("english_without_studio_greek")])
+            rivals = rep.findings_of("english_may_follow_rival_reading")
+            self.assertTrue(rivals)
+            self.assertGreater(sum(f.detail["english_base_witness_reads"] for f in rivals), len(rivals) // 2)
 
     def test_jeremiah(self):
         je = self.load("jeremiah")
@@ -1382,16 +1445,19 @@ class RealDataTests(unittest.TestCase):
         self.assertIn("body", u.text)
         rep = E.check_book(self.ctx, "hebrews", he, chapters=[10])
         r = rep.row(10, 5)
-        self.assertEqual((r.greek_status, r.greek_refs), ("aligned", ((10, 5),)))
-        lk = self.ctx.reader.verse("greek", "hebrews", 10, 5)
-        self.assertIn("σῶμα", lk.text)
-        self.assertEqual([f for f in rep.findings_at(10, 5) if f.kind in
-                          ("english_may_follow_rival_reading", "number_mismatch")], [])
+        self.assertEqual(r.greek_refs, ((10, 5),))
         bd = rep.base_difference
         self.assertEqual((bd["english_base_id"], bd["critical_text_base_id"]), (E.BASE_NA28, "studio_greek_nt"))
         g = self.ctx.greek
         soma = next(l for l in g.lemmas.values() if l.lemma == "σῶμα")
         self.assertTrue(E.gloss_hits(soma.gloss, E.english_stems(u.text)))
+        with self.subTest("public snapshot"):
+            self.public_snapshot("the Greek and the findings of Heb 10:5")
+            self.assertEqual(r.greek_status, "aligned")
+            lk = self.ctx.reader.verse("greek", "hebrews", 10, 5)
+            self.assertIn("σῶμα", lk.text)
+            self.assertEqual([f for f in rep.findings_at(10, 5) if f.kind in
+                              ("english_may_follow_rival_reading", "number_mismatch")], [])
 
     def test_statistical_resolver_by_default(self):
         da = self.load("daniel")
@@ -1399,6 +1465,8 @@ class RealDataTests(unittest.TestCase):
         res = rep.summary["resolver"]
         self.assertIn(res["lemmatizer"]["status"], ("built", "loaded"))
         self.assertEqual(res["prefix_fallback"], "unseen")
+        # what the lemmatizer learns depends on the exports and pack: measured on the public snapshot
+        self.public_snapshot("the lemmatizer's resolution of Daniel 4 and of four Greek forms")
         wm = res["words_by_method"]
         self.assertGreater(wm.get("adopted:" + E.METHOD_STATISTICAL, 0), wm.get("adopted:" + E.METHOD_UNRESOLVED, 0))
         # augmented / suppletive forms: the prefix rule leaves them unresolved or picks a wrong lemma
@@ -1426,6 +1494,33 @@ class RealDataTests(unittest.TestCase):
         self.assertEqual(len(m), 1)
         self.assertIn("אֹזֶן", [e.get("hebrew_lemma") for e in m[0]["evidence"]])
         self.assertIn("σῶμα", self.ctx.reader.verse("greek", "psalms", 39, 7).text)
+
+    def test_local_mode_invariants(self):
+        """Any exports: the mapping / text invariants (``fx.local_mode_invariants``) on the books checked here,
+        and the English check's own contract: every finding has a status of the vocabulary and a reason, a
+        Greek source verse without a Saints verse is never paired by number (one beyond the pinned
+        versification is ``uncertain_alignment`` / ``not_in_pinned_versification``), no absolute path."""
+        from studio.trilingual import mapping
+        fx.local_mode_invariants(self, self.ctx.reader, ["psalms", "daniel", "hebrews"],
+                                 chapters={"psalms": [9, 10, 39], "daniel": [3, 4, 12], "hebrews": [10]})
+        checked = 0
+        for slug, chapters in (("daniel", None), ("psalms", [9, 10, 39]), ("hebrews", [10])):
+            if not _have(slug):
+                continue
+            rep = E.check_book(self.ctx, slug, self.load(slug), chapters=chapters, apparatus=False)
+            for f in rep.findings:
+                self.assertIn(f.status, refs.STATUSES + (refs.PRESENT,), (slug, f.kind))
+                self.assertTrue(f.reason, (slug, f.kind))
+            for f in rep.findings_of("studio_greek_source_verse_without_saints_anchor"):
+                self.assertEqual(len(f.greek_refs), 1, f)
+                if f.reason == mapping.REASON_NOT_IN_PINNED:
+                    self.assertEqual(f.status, refs.STATUS_UNCERTAIN, f)
+                    self.assertIsNone(f.detail.get("extra_site_anchor"), f)
+            self.assertEqual(fx.absolute_path_hits(rep.to_dict(), folders=[ROOT, Path.home(), _cache_dir()]), [],
+                             slug)
+            checked += 1
+        if not checked:
+            self.skipTest("none of Daniel, Psalms, Hebrews under %s" % _EN_DIR)
 
     def test_open_output_has_no_english_words(self):
         checked = 0

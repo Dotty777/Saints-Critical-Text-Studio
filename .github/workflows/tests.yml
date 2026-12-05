@@ -1,0 +1,51 @@
+name: tests
+
+# Runs the whole unittest suite offline on a fresh checkout. The research corpora (Saints-*-Critical-Text/*_Tier*/,
+# *-base/, ...) and data/ are git-ignored, so corpus-dependent Studio tests skip themselves; the trilingual
+# real-data tests use only the committed chapter exports and Concordance pack, and every optional real input
+# (CrossWire modules, Targums, TVTMS, Swete page, Saints English) is absent here, so those tests skip. The tests
+# fetch nothing from the network. CTS_DATA_DIR / CTS_OUTPUT_ROOT point at the runner's temp folder (AGENTS.md
+# invariant 1); CTS_TRILINGUAL_TEST_CACHE shares the trained lemmatizer / bridge caches between test modules.
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  unittest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+
+      - name: Install Tk and a virtual display (GUI tests import tkinter and create a Tk root)
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y python3-tk xvfb
+
+      # The two GUI tests (test_concordance, test_translit) build the desktop app, whose first background
+      # collation fails here (no corpora) and can open a modal error dialog before the window is built; nobody
+      # clicks it under Xvfb. `timeout -s ABRT` with -X faulthandler turns such a hang into a failure that prints
+      # every thread's Python traceback, instead of a stall until the job timeout.
+      - name: Run the test suite in a sandbox
+        timeout-minutes: 40
+        env:
+          CTS_DATA_DIR: ${{ runner.temp }}/cts-data
+          CTS_OUTPUT_ROOT: ${{ runner.temp }}/cts-out
+          CTS_TRILINGUAL_TEST_CACHE: ${{ runner.temp }}/cts-trilingual-cache
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python -c "import sys, tkinter; print(sys.version); print('Tk', tkinter.TkVersion)"
+          xvfb-run -a timeout --signal=ABRT 30m python -X faulthandler -m unittest discover -s tests -v

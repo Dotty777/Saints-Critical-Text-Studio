@@ -2747,7 +2747,8 @@ def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook
         if mp.unplaced and mp.anchors:
             add("english_label_part_without_saints_verse", mp.anchors, [u.label], (), STATUS_UNCERTAIN,
                 "label_part_not_in_saints_numbering", unplaced=[list(x) for x in mp.unplaced])
-    for uv in mapping.unmapped_source_verses("greek", slug):
+    # with the reader: verses a newer local export holds beyond the pinned versification are reported too
+    for uv in mapping.unmapped_source_verses("greek", slug, reader=ctx.reader):
         if chap_filter is not None and uv.ref[0] not in chap_filter:
             continue
         add("studio_greek_source_verse_without_saints_anchor", [uv.after_saints] if uv.after_saints != (0, 0) else (),

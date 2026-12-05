@@ -104,7 +104,6 @@ from .refs import (
     STATUS_UNCERTAIN,
     book as book_info,
     cv,
-    encode_anchor,
     format_source_ref,
     is_canon_book,
     norm_lang,
@@ -314,10 +313,13 @@ class CompareContext:
 
     def describe(self) -> Dict[str, Any]:
         """What the context reads, with portable provenance only: the exports root and the pack folder as
-        ``exports.portable_location`` labels them (``.`` / a path inside the repository / ``<external>``), the
-        pack manifest's text sha256 (CR LF -> LF), never an absolute path."""
+        ``ExportsReader.info()`` / ``ConcordancePack.info()`` label them (``exports.portable_location``: ``.`` /
+        a path inside the repository / ``<external>``), the pack manifest's text sha256 (CR LF -> LF), never an
+        absolute path."""
+        rd_info = self.reader.info() if hasattr(self.reader, "info") else {}
         pk_info = self.pack.info() if hasattr(self.pack, "info") else {}
-        return {"open_only": self.open_only, "exports_root": portable_location(self.reader.root),
+        return {"open_only": self.open_only,
+                "exports_root": rd_info.get("exports_root", portable_location(self.reader.root)),
                 "pack_dir": pk_info.get("pack_dir", portable_location(self.pack.pack_dir)),
                 "pack_manifest_sha256": pk_info.get("manifest_sha256"),
                 "bridge": {"params": self.bridge.params, "source": self.bridge.source},

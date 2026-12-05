@@ -19,6 +19,7 @@ import shutil
 import sqlite3
 import tkinter as tk
 import unittest
+from unittest import mock
 
 try:
     from . import test_studio as _ts  # Share sandbox env initialized before studio import
@@ -456,19 +457,25 @@ class TestDesktopFifthTabGUI(unittest.TestCase):
         except tk.TclError as exc:
             self.skipTest(f"Tk display unavailable: {exc}")
         root.withdraw()
-        try:
-            gui = CriticalTextDesktopApp(root)
-            tabs = gui.notebook.tabs()
-            self.assertEqual(len(tabs), 5)
-            self.assertIn("5 · Saints Concordance", gui.notebook.tab(tabs[4], "text"))
-            gui.notebook.select(gui.tab_concordance)
-            root.update_idletasks()
-            gui._draw_concordance_graph()
-            self.assertGreater(len(gui.conc_canvas.find_all()), 0)
-            self.assertNotIn("99.1", gui.conc_savings_badge_var.get())
-            self.assertTrue(hasattr(gui, "conc_banner_submetrics_var"))
-        finally:
-            root.destroy()
+        # Without the corpora the app's first background collation fails and app._finish_bg reports it in a modal
+        # messagebox that nobody clicks under Xvfb (the test hung); dialogs are patched for the app's lifetime.
+        # What the test asserts is unchanged.
+        with mock.patch("app.messagebox") as dialogs:
+            dialogs.askyesno.return_value = False
+            dialogs.askokcancel.return_value = False
+            try:
+                gui = CriticalTextDesktopApp(root)
+                tabs = gui.notebook.tabs()
+                self.assertEqual(len(tabs), 5)
+                self.assertIn("5 · Saints Concordance", gui.notebook.tab(tabs[4], "text"))
+                gui.notebook.select(gui.tab_concordance)
+                root.update_idletasks()
+                gui._draw_concordance_graph()
+                self.assertGreater(len(gui.conc_canvas.find_all()), 0)
+                self.assertNotIn("99.1", gui.conc_savings_badge_var.get())
+                self.assertTrue(hasattr(gui, "conc_banner_submetrics_var"))
+            finally:
+                root.destroy()
 
 
 if __name__ == "__main__":

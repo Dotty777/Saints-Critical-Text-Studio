@@ -52,7 +52,7 @@ from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
 from .. import catalog
-from .exports import DISTRIBUTION_LOCAL, DISTRIBUTION_OPEN, EXPORT_DIRS, classify_distribution, path_is_local_only
+from .exports import DISTRIBUTION_LOCAL, DISTRIBUTION_OPEN, classify_distribution, path_is_local_only
 from .refs import LANGS, book as book_info, norm_lang
 
 SCHEMA = "saints-trilingual-manifest/v1"
@@ -334,7 +334,15 @@ def _record_files(rec: Any) -> List[Path]:
 
 
 def _record_source(rec: Any, label: str) -> Optional[str]:
-    """Portable provenance of a record: ``<label>/<relative source_path>`` (never an absolute path)."""
+    """Portable provenance of a record: its own portable ``source_label`` (``<evidence root name>/<relative
+    path>``, set by ``versions.registry``) first, because ``source_path`` is relative to the record's evidence root
+    (the topmost licence manifest's folder or a ``.trilingual-root`` folder), which may lie ABOVE the folder
+    given on the command line; else ``<label>/<relative source_path>``.  Never an absolute path."""
+    lab = str(getattr(rec, "source_label", "") or "").replace("\\", "/")
+    if lab:
+        if Path(lab).is_absolute() or (len(lab) > 1 and lab[1] == ":") or lab.startswith("//"):
+            return display_path(lab, label)
+        return lab.lstrip("/")
     sp = str(getattr(rec, "source_path", "") or "")
     if not sp:
         return None

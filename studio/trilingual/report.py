@@ -74,6 +74,7 @@ import json
 import os
 import re
 from collections import Counter
+from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
@@ -729,32 +730,69 @@ def _generator_line() -> str:
 # Paths of the per-book outputs (the chapter-export convention)
 # ---------------------------------------------------------------------------------------------------
 
+#: Output division of a book outside the 70-book canon that a newer local export holds (e.g. Tobit): it has
+#: no Saints.Bible verse, so its comparison holds source-only rows only (``compare.compare_book``).
+OUTSIDE_CANON_DIVISION = "00_Outside_Saints_Canon"
+#: Section-name order number of such a book (after the 70 canon books).
+OUTSIDE_CANON_ORDER = 99
+
+
+@dataclass(frozen=True)
+class BookMeta:
+    """What the writers need of a book: the canon book's slug, title, division, folder name and order, or for a
+    book outside the canon its export key (``exports.norm_book_key``), a title and folder made from that key
+    (letters and digits only), ``OUTSIDE_CANON_DIVISION`` and ``OUTSIDE_CANON_ORDER``."""
+
+    slug: str
+    title: str
+    division: str
+    folder_name: str
+    order: int
+    in_canon: bool
+
+
+def book_meta(slug: str) -> BookMeta:
+    try:
+        b = book_info(slug)
+    except KeyError:
+        from .exports import norm_book_key
+        key = norm_book_key(slug)
+        words = [w for w in re.split(r"[^0-9A-Za-z]+", key) if w]
+        folder = "_".join(w[:1].upper() + w[1:] for w in words) or "Book_%s" % sha256_bytes(key.encode("utf-8"))[:8]
+        return BookMeta(key, " ".join(folder.split("_")), OUTSIDE_CANON_DIVISION, folder, OUTSIDE_CANON_ORDER, False)
+    return BookMeta(b.slug, b.title, b.division, b.folder_name, b.order, True)
+
+
+def _scope_key(slug: str) -> str:
+    """The book part of a scope / section name: the canon slug, or a book key outside the canon reduced to
+    lower-case letters, digits and hyphens."""
+    m = book_meta(slug)
+    return m.slug if m.in_canon else (re.sub(r"[^0-9a-z]+", "-", m.slug).strip("-") or m.folder_name.lower())
+
+
 def book_dir(slug: str) -> str:
-    b = book_info(slug)
-    return "%s/%s" % (b.division, b.folder_name)
+    m = book_meta(slug)
+    return "%s/%s" % (m.division, m.folder_name)
 
 
 def chapter_md_rel(slug: str, chapter: int) -> str:
-    b = book_info(slug)
-    return "%s/%s_%02d_Trilingual.md" % (book_dir(slug), b.folder_name, int(chapter))
+    return "%s/%s_%02d_Trilingual.md" % (book_dir(slug), book_meta(slug).folder_name, int(chapter))
 
 
 def book_json_rel(slug: str) -> str:
-    b = book_info(slug)
-    return "%s/%s_Trilingual.json.gz" % (book_dir(slug), b.folder_name)
+    return "%s/%s_Trilingual.json.gz" % (book_dir(slug), book_meta(slug).folder_name)
 
 
 def chapter_json_rel(slug: str, chapter: int) -> str:
     """The JSON.gz of one chapter compared by ``compare --chapter`` (the book JSON is never rewritten with a
     subset of the book)."""
-    b = book_info(slug)
-    return "%s/%s_%02d_Trilingual.json.gz" % (book_dir(slug), b.folder_name, int(chapter))
+    return "%s/%s_%02d_Trilingual.json.gz" % (book_dir(slug), book_meta(slug).folder_name, int(chapter))
 
 
 def compare_scope(slug: str, chapter: Optional[int] = None) -> str:
     """Run-marker scope of a whole compared book (``compare:<slug>``) or of one chapter compared alone
     (``compare:<slug>:<chapter>``)."""
-    slug = book_info(slug).slug
+    slug = _scope_key(slug)
     return "compare:%s" % slug if chapter is None else "compare:%s:%d" % (slug, int(chapter))
 
 
@@ -1070,7 +1108,12 @@ def source_only_markdown(row: Mapping[str, Any]) -> List[str]:
     name = LANG_NAMES.get(lang, lang)
     ref = _ref_text(row["source_ref"])
     after = row.get("after_saints") or [0, 0]
-    where = "before the first verse of the book" if tuple(after) == (0, 0) else "after Saints %s" % _ref_text(after)
+    if not book_meta(str(row.get("book") or "")).in_canon:
+        where = "outside the Saints.Bible canon"
+    elif tuple(after) == (0, 0):
+        where = "before the first verse of the book"
+    else:
+        where = "after Saints %s" % _ref_text(after)
     out = ["### Source-only verse: %s %s (%s)" % (name, ref, where), "",
            "%s — this source verse has no Saints.Bible verse%s." % (
                _status(row.get("status"), row.get("reason")),
@@ -1100,15 +1143,28 @@ def chapter_markdown(ch: Mapping[str, Any], open_only: bool = True, data_name: O
     """The Markdown file of one compared Saints chapter (``compare.ChapterComparison.to_dict()``).
     ``data_name``: the JSON file next to it holding the data (default: the book JSON)."""
     slug = ch["book"]
-    b = book_info(slug)
-    lines = ["# %s %d — Greek · Hebrew · Latin (Saints.Bible numbering)" % (b.title, ch["chapter"]), ""]
+    b = book_meta(slug)
+    in_studio = bool(ch.get("in_studio", True)) and b.in_canon
+    lines = ["# %s %d — Greek · Hebrew · Latin (%s)" % (
+        b.title, ch["chapter"], "Saints.Bible numbering" if in_studio else "source-only rows"), ""]
     lines += _legend() + _banner(open_only) + [""]
     lines.append("Saints verses: %d · source-only rows: %d · %s" % (
         ch.get("rows_saints", 0), ch.get("rows_source_only", 0), _generator_line()))
     lines.append("")
-    counts = ch.get("status_counts") or {}
-    lines.extend(md_table(["Language"] + list(STATUSES),
-                          [[LANG_NAMES[l]] + [str((counts.get(l) or {}).get(s, 0)) for s in STATUSES] for l in LANGS]))
+    if in_studio:
+        counts = ch.get("status_counts") or {}
+        lines.extend(md_table(["Language"] + list(STATUSES),
+                              [[LANG_NAMES[l]] + [str((counts.get(l) or {}).get(s, 0)) for s in STATUSES]
+                               for l in LANGS]))
+    else:
+        # a book outside the canon (a newer local export, e.g. Tobit): no Saints.Bible verse exists, so every
+        # verse the export holds is a source-only row, never paired with a Saints verse by number
+        lines.append("%s — this book is outside the Saints.Bible canon: every verse the export holds is listed "
+                     "as a source-only row in source order, never paired with a Saints verse by number." % (
+                         _status(ch.get("status"), ch.get("reason"))))
+        lines.append("")
+        per = Counter(r.get("lang") for r in ch.get("rows") or [] if r.get("kind") == "source_only")
+        lines.extend(md_table(["Language", "Source-only rows"], [[LANG_NAMES[l], per.get(l, 0)] for l in LANGS]))
     lines.append("")
     lines.append("Data: `%s` (this folder). Inputs, hashes and thresholds: [%s](../../%s)." % (
         data_name or book_json_rel(slug).rsplit("/", 1)[-1], SUMMARY_NAME, SUMMARY_NAME))
@@ -1146,8 +1202,15 @@ def compare_stats(book: Mapping[str, Any], min_bridgeable: int = 3) -> Dict[str,
                           "latin_follows_undetermined_causes": {}, "apparatus": {}, "pair_undetermined": {},
                           "numbers": {}, "keyed_entries": 0, "keyed_status": {}, "versions": {},
                           "version_records": {}}
+    outside = not (bool(book.get("in_studio", True)) and book_meta(str(book.get("book") or "")).in_canon)
+    if outside:
+        st["in_studio"] = False             # a book outside the canon: source-only rows, no Saints chapter
+        st["source_only_chapters"] = 0
     for ch in book.get("chapters") or []:
-        st["chapters"] += 1
+        if outside:
+            st["source_only_chapters"] += 1
+        else:
+            st["chapters"] += 1
         for r in ch.get("rows") or []:
             if r.get("kind") == "source_only":
                 _bump(st["source_only_rows"], r.get("lang") or "?")
@@ -1224,7 +1287,7 @@ def compare_stats(book: Mapping[str, Any], min_bridgeable: int = 3) -> Dict[str,
 def book_payload(book: Mapping[str, Any], *, open_only: bool, parameters: Mapping[str, Any],
                  inputs: Sequence[Mapping[str, Any]] = ()) -> Dict[str, Any]:
     """The per-book JSON: the comparison of every compared chapter plus what it was computed with."""
-    b = book_info(book["book"])
+    b = book_meta(book["book"])
     body = strip_volatile({k: v for k, v in book.items() if k not in ("chapters",)})
     return {
         "schema": SCHEMA_BOOK,
@@ -1233,6 +1296,7 @@ def book_payload(book: Mapping[str, Any], *, open_only: bool, parameters: Mappin
         "open_only": bool(open_only),
         "distribution": DISTRIBUTION_OPEN if open_only else DISTRIBUTION_LOCAL,
         "book": b.slug, "title": b.title, "division": b.division, "folder": b.folder_name,
+        "in_studio": bool(book.get("in_studio", True)) and b.in_canon,
         "numbering": {"rows": "Saints.Bible", "refs": dict(SOURCE_NUMBERING)},
         "statuses": dict(STATUS_HELP),
         "summary": body,
@@ -1319,11 +1383,18 @@ def quotations_stats(records: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
     checks = Counter((s.get("numbering_check") or {}).get("outcome") or "none"
                      for r in records for c in r.get("candidates") or [] for s in c.get("swete") or [])
     in_swete = sum(1 for r in records for c in r.get("candidates") or [] if c.get("in_swete"))
+    cands = [c for r in records for c in r.get("candidates") or []]
+    bases = Counter(b.get("basis") or "?" for c in cands for b in c.get("analysis_bases") or [] if isinstance(b, Mapping))
+    primary = Counter(((c.get("analysis") or {}).get("ot_basis") or {}).get("basis") or "?"
+                      for c in cands if c.get("analysis"))
+    alternatives = Counter(k for c in cands for k in (c.get("alternative_analyses") or {}))
     return {"passages": len(records), "candidates": sum(len(r.get("candidates") or []) for r in records),
             "candidates_in_swete": in_swete, "cardinality": dict(sorted(card.items())),
             "candidate_sources": dict(sorted(sources.items())), "nt_books": len(books),
             "passages_by_book": {k: books[k] for k in sorted(books, key=lambda s: book_info(s).order)},
-            "formula_kinds": dict(sorted(formulas.items())), "swete_numbering_checks": dict(sorted(checks.items()))}
+            "formula_kinds": dict(sorted(formulas.items())), "swete_numbering_checks": dict(sorted(checks.items())),
+            "analysis_bases": dict(sorted(bases.items())), "primary_analysis_basis": dict(sorted(primary.items())),
+            "alternative_analyses": dict(sorted(alternatives.items()))}
 
 
 def _texts_line(items: Sequence[Mapping[str, Any]]) -> str:
@@ -1332,6 +1403,29 @@ def _texts_line(items: Sequence[Mapping[str, Any]]) -> str:
         txt = t.get("text") or ("[%s]" % t.get("status"))
         parts.append("%s %s" % (_ref_text(t["ref"]), txt))
     return " ".join(parts)
+
+
+#: Analysis bases of a quotation candidate in the order ``quotations`` chooses the primary one
+#: (``quotations.BASES``): Swete's cited span, the n-gram channel's detected span, the numbering suggestion.
+QUOTATION_BASES = ("cited", "detected", "numbering_suggestion")
+
+
+def _basis_text(ob: Any, name: Optional[str] = None) -> str:
+    """The analysis basis of a quotation analysis (``analysis['ot_basis']``) in words: which basis, its OT and NT
+    verses, and whether it is the primary one."""
+    if not isinstance(ob, Mapping):
+        return "%s basis" % (name or "unnamed")
+    return "%s basis%s (OT %s; NT %s)" % (ob.get("basis") or name or "unnamed",
+                                         ", primary" if ob.get("primary") else "",
+                                         ob.get("label") or "—", ob.get("nt_label") or "—")
+
+
+def _agreement_text(a: Mapping[str, Any]) -> str:
+    sa = a.get("specific_agreements") or {}
+    return "LXX %s · MT %s%s%s" % (
+        _num(a.get("lxx_agreement")), _num(a.get("mt_agreement")),
+        ("; LXX-only lemmas: " + _lemma_list(sa.get("lxx_only") or [])) if sa.get("lxx_only") else "",
+        ("; MT-only lemmas: " + _lemma_list(sa.get("mt_only") or [])) if sa.get("mt_only") else "")
 
 
 def _candidate_lines(i: int, c: Mapping[str, Any]) -> List[str]:
@@ -1365,14 +1459,20 @@ def _candidate_lines(i: int, c: Mapping[str, Any]) -> List[str]:
         out.append("   - mapping: " + "; ".join(maps))
     a = c.get("analysis")
     if a:
-        sa = a.get("specific_agreements") or {}
-        out.append("   - agreement (statistical; never a vote): LXX %s · MT %s%s%s" % (
-            _num(a.get("lxx_agreement")), _num(a.get("mt_agreement")),
-            ("; LXX-only lemmas: " + _lemma_list(sa.get("lxx_only") or [])) if sa.get("lxx_only") else "",
-            ("; MT-only lemmas: " + _lemma_list(sa.get("mt_only") or [])) if sa.get("mt_only") else ""))
+        out.append("   - agreement (statistical; never a vote) on the %s: %s" % (_basis_text(a.get("ot_basis")),
+                                                                          _agreement_text(a)))
         lacking = [x for x in a.get("mt_lemmas") or [] if x.get("category") in ("neither", "lxx_only")]
         if lacking:
             out.append("   - MT lemmas with no Greek partner in the NT passage (statistical): " + _lemma_list(lacking))
+        alts = c.get("alternative_analyses") or {}
+        for name in sorted(alts, key=lambda k: (QUOTATION_BASES.index(k) if k in QUOTATION_BASES else 99, k)):
+            alt = alts[name] or {}
+            out.append("   - alternative analysis on the %s: %s" % (_basis_text(alt.get("ot_basis"), name),
+                                                                    _agreement_text(alt)))
+        same = [b for b in c.get("analysis_bases") or [] if isinstance(b, Mapping) and b.get("same_as")]
+        for b in same:
+            out.append("   - %s basis (OT %s; NT %s) = the %s basis's verses: analysed once" % (
+                b.get("basis"), b.get("ot_label"), b.get("nt_label"), b.get("same_as")))
     t = c.get("texts") or {}
     if t.get("greek"):
         out.append("   - Greek OT: " + _texts_line(t["greek"]))
@@ -1559,6 +1659,11 @@ def write_english_book(writer: ReportWriter, report: Any) -> Dict[str, Any]:
 # ---------------------------------------------------------------------------------------------------
 
 VERSIONS_JSON = "versions/versions-summary.json"
+#: Fields of a TVTMS erratum (``tvtms.Erratum.to_dict()``) carried into the versions summary: the correction,
+#: who verified it and the review record (reviewer, sources, the upstream anchor as printed with its file lines,
+#: the corrected anchor, and what stays uncertain).
+ERRATA_KEYS = ("id", "tradition", "source", "standard_was", "standard", "applied", "rows", "reason", "verified_by",
+               "reviewed_by", "review_sources", "upstream_anchor", "corrected_anchor", "uncertainty")
 VERSIONS_MD = "versions/VERSIONS-SUMMARY.md"
 
 
@@ -1576,8 +1681,7 @@ def versions_payload(registry: Any, *, open_only: bool, inputs: Sequence[Mapping
             "open_only": bool(open_only), "distribution": DISTRIBUTION_OPEN if open_only else DISTRIBUTION_LOCAL,
             "inputs": [dict(x) for x in inputs], "records": records,
             "tvtms": {"routes_use": R.tvtms_source() if R.tvtms_source() == "vendored" else "given file",
-                      "errata": [{k: e.get(k) for k in ("id", "tradition", "source", "standard_was", "standard",
-                                                        "applied", "rows", "reason", "verified_by")}
+                      "errata": [{k: e.get(k) for k in ERRATA_KEYS}
                                  if isinstance(e, dict) else str(e) for e in errata]},
             "stats": {"records": len(records),
                       "by_classification": dict(sorted(Counter(r.get("classification") or r.get("language") or "?"
@@ -1619,9 +1723,37 @@ def versions_markdown(payload: Mapping[str, Any], open_only: bool = True) -> str
         lines.append("No version records" + (" with an open licence" if open_only else "") + " were loaded.")
     lines.append("")
     tv = payload.get("tvtms") or {}
+    errata = [e for e in tv.get("errata") or [] if isinstance(e, dict)]
     lines += ["## TVTMS", "", "Routes use the %s TVTMS tables; errata applied: %d." % (
-        tv.get("routes_use"), sum(1 for e in tv.get("errata") or [] if isinstance(e, dict) and e.get("applied")))]
+        tv.get("routes_use"), sum(1 for e in errata if e.get("applied")))]
+    if errata:
+        lines += ["", "Errata (each keeps the upstream anchor as printed, with its file lines, and the corrected "
+                      "anchor; an uncertain anchor stays `uncertain_alignment`):", ""]
+        lines.extend(md_table(["Id", "Tradition · source", "Upstream anchor (as printed)", "Corrected anchor",
+                               "Applied", "Verified by", "Reviewed by", "Review sources", "Uncertainty"],
+                              [[e.get("id"), "%s %s" % (e.get("tradition"), e.get("source")),
+                                _upstream_anchor_text(e.get("upstream_anchor")),
+                                e.get("corrected_anchor") or e.get("standard") or "",
+                                "yes (%s row%s)" % (e.get("rows"), "" if e.get("rows") == 1 else "s")
+                                if e.get("applied") else "no",
+                                e.get("verified_by") or "", e.get("reviewed_by") or "not reviewed",
+                                ", ".join(str(x) for x in e.get("review_sources") or []) or "",
+                                e.get("uncertainty") or "—"] for e in errata]))
     return "\n".join(lines).rstrip("\n") + "\n"
+
+
+def _upstream_anchor_text(a: Any) -> str:
+    """``tvtms.Erratum.to_dict()['upstream_anchor']`` in words: the standard anchor as printed and where."""
+    if not isinstance(a, Mapping):
+        return str(a or "")
+    where = []
+    if a.get("file"):
+        where.append("%s%s" % (a["file"], " @ %s" % a["commit"] if a.get("commit") else ""))
+    if a.get("expanded_line") is not None:
+        where.append("expanded line %s" % a["expanded_line"])
+    if a.get("condensed_lines"):
+        where.append("condensed lines %s" % a["condensed_lines"])
+    return "%s (%s)" % (a.get("standard"), "; ".join(where)) if where else str(a.get("standard") or "")
 
 
 def write_versions_summary(writer: ReportWriter, registry: Any,
@@ -1765,8 +1897,8 @@ def section_rel(name: str) -> str:
 
 
 def compare_section_name(slug: str) -> str:
-    b = book_info(slug)
-    return "compare-%02d-%s" % (b.order, b.slug)
+    b = book_meta(slug)
+    return "compare-%02d-%s" % (b.order, _scope_key(slug))
 
 
 def compare_chapter_section_name(slug: str, chapter: int) -> str:
@@ -1922,7 +2054,9 @@ def summary_markdown(sections: Mapping[str, Mapping[str, Any]], open_only: bool 
     if comp["books"]:
         lines += ["## Comparison (`compare`)", ""]
         names = [b + (" (chapters %s only)" % ", ".join(str(c) for c in comp["partial"][b])
-                      if b in (comp.get("partial") or {}) else "") for b in comp["books"]]
+                      if b in (comp.get("partial") or {}) else "")
+                 + ("" if b in _known_slugs() else " (outside the Saints.Bible canon: source-only rows)")
+                 for b in comp["books"]]
         lines.append("Books: %d (%s) · Saints chapters: %d · Saints verses: %d · source-only rows: %s" % (
             len(comp["books"]), ", ".join(names), comp["chapters"], comp["saints_verses"],
             ", ".join("%s %d" % (LANG_NAMES.get(k, k), v) for k, v in (comp.get("source_only_rows") or {}).items())
@@ -2029,6 +2163,13 @@ def summary_markdown(sections: Mapping[str, Mapping[str, Any]], open_only: bool 
         lines.append("Swete numbering checks (heuristic): " + " · ".join(
             "%s %d" % (k, v) for k, v in (q.get("swete_numbering_checks") or {}).items()))
         lines.append("")
+        if q.get("analysis_bases"):
+            lines.append("Analysis bases (cited = Swete's printed span; detected = the n-gram channel's verses; "
+                         "numbering_suggestion = heuristic): candidates with each basis %s · primary basis %s · "
+                         "alternative analyses %s" % tuple(
+                             " · ".join("%s %d" % (k, v) for k, v in (q.get(key) or {}).items()) or "none"
+                             for key in ("analysis_bases", "primary_analysis_basis", "alternative_analyses")))
+            lines.append("")
     eng = {name: s for name, s in sections.items() if name.startswith("english-")}
     if eng or "english" in sections:
         lines += ["## Saints English check (`english`)", ""]

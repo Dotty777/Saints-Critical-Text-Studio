@@ -423,6 +423,79 @@ class TestRenderers(unittest.TestCase):
         text = RP.chapter_markdown(ch)
         self.assertIn("`mapping_opinion_unavailable` (2 verse(s)): OSError: tables", text)
 
+    def test_versions_errata_carry_the_review_record(self):
+        """The versions summary carries each TVTMS erratum's review record (``report.ERRATA_KEYS``: reviewer,
+        review sources, the upstream anchor as printed with its TVTMS.txt lines, the corrected anchor and what
+        stays uncertain) and the Markdown shows it.  Input: the vendored TVTMS tables (``tvtms.default()``)."""
+        from studio.trilingual.versions import tvtms as T
+        payload = RP.versions_payload(None, open_only=True)
+        errata = payload["tvtms"]["errata"]
+        self.assertTrue(errata)
+        for e in errata:
+            self.assertEqual(set(e), set(RP.ERRATA_KEYS))
+            self.assertEqual(e["reviewed_by"], T.REVIEWED_BY)
+            self.assertTrue(e["review_sources"])
+            self.assertEqual(e["corrected_anchor"], e["standard"])
+            self.assertEqual(e["upstream_anchor"]["standard"], e["standard_was"])
+            self.assertEqual(e["upstream_anchor"]["file"], "TVTMS.txt")
+            self.assertIsInstance(e["upstream_anchor"]["expanded_line"], int)
+        by_id = {e["id"]: e for e in errata}
+        dan = by_id["dan-greek2-4:33!0"]
+        self.assertIn("uncertain at subverse level", dan["uncertainty"])
+        self.assertEqual(by_id["mal-greek2-3:22"]["uncertainty"], "")
+        md = RP.versions_markdown(payload, True)
+        self.assertIn("| Upstream anchor (as printed) | Corrected anchor |", md)
+        self.assertIn("Dan.4:30!0 (TVTMS.txt @ %s; expanded line 20455; condensed lines 2723 (header), 2728)"
+                      % dan["upstream_anchor"]["commit"], md)
+        self.assertIn(T.REVIEWED_BY, md)
+        self.assertIn(dan["review_sources"][0], md)
+        self.assertIn(dan["uncertainty"], md)
+        self.assertEqual(md.count("| " + T.REVIEWED_BY + " |"), len(errata))
+        # an erratum without a review record says so; no "None" leaks into the table
+        bare = dict(by_id["mal-greek2-3:22"], reviewed_by=None, review_sources=[], upstream_anchor=None,
+                    uncertainty=None)
+        md = RP.versions_markdown({"tvtms": {"routes_use": "vendored", "errata": [bare]}}, True)
+        self.assertIn("| not reviewed |", md)
+        self.assertNotIn("None", md)
+
+    def test_quotation_analysis_names_its_basis_and_alternatives(self):
+        """A quotation candidate's Markdown names the basis its agreement was computed on (``analysis['ot_basis']``)
+        and lists every alternative analysis with its basis and agreement; a basis whose verses equal an earlier
+        one's is shown as analysed once.  Input: one hand-written candidate (not real data)."""
+        def ob(basis, primary, ot, nt):
+            return {"basis": basis, "primary": primary, "label": ot, "nt_label": nt}
+        def analysis(basis, primary, ot, nt, lxx, mt, lxx_only=()):
+            return {"ot_basis": ob(basis, primary, ot, nt), "lxx_agreement": lxx, "mt_agreement": mt,
+                    "specific_agreements": {"lxx_only": [{"lemma": x} for x in lxx_only], "mt_only": []},
+                    "mt_lemmas": []}
+        cand = {"ot": {"label": "Isaiah 7:14", "numbering": "Studio Greek"}, "sources": ["swete", "ngram"],
+                "analysis_bases": [
+                    {"basis": "cited", "ot_label": "Isaiah 7:14", "nt_label": "Matthew 1:23", "same_as": None},
+                    {"basis": "detected", "ot_label": "Isaiah 7:14-15", "nt_label": "Matthew 1:23", "same_as": None},
+                    {"basis": "numbering_suggestion", "ot_label": "Isaiah 7:14", "nt_label": "Matthew 1:23",
+                     "same_as": "cited"}],
+                "analysis": analysis("cited", True, "Isaiah 7:14", "Matthew 1:23", 0.75, 0.5, ["παρθένος"]),
+                "alternative_analyses": {
+                    "detected": analysis("detected", False, "Isaiah 7:14-15", "Matthew 1:23", 0.6, 0.4)}}
+        text = "\n".join(RP._candidate_lines(1, cand))
+        self.assertIn("agreement (statistical; never a vote) on the cited basis, primary (OT Isaiah 7:14; "
+                      "NT Matthew 1:23): LXX 0.75 · MT 0.5; LXX-only lemmas:", text)
+        self.assertIn("παρθένος", text)
+        self.assertIn("alternative analysis on the detected basis (OT Isaiah 7:14-15; NT Matthew 1:23): "
+                      "LXX 0.6 · MT 0.4", text)
+        self.assertIn("numbering_suggestion basis (OT Isaiah 7:14; NT Matthew 1:23) = the cited basis's verses: "
+                      "analysed once", text)
+        self.assertLess(text.index("on the cited basis"), text.index("alternative analysis on the detected"))
+        st = RP.quotations_stats([{"nt": {"book": "matthew"}, "cardinality": "one", "candidates": [cand]}])
+        self.assertEqual(st["analysis_bases"], {"cited": 1, "detected": 1, "numbering_suggestion": 1})
+        self.assertEqual(st["primary_analysis_basis"], {"cited": 1})
+        self.assertEqual(st["alternative_analyses"], {"detected": 1})
+        # no analysis (``--no-analyse``): no agreement line, no alternative lines
+        bare = {k: v for k, v in cand.items() if k not in ("analysis", "alternative_analyses")}
+        text = "\n".join(RP._candidate_lines(1, bare))
+        self.assertNotIn("agreement", text)
+        self.assertNotIn("alternative analysis", text)
+
 
 # =====================================================================================================
 # the run marker
@@ -652,7 +725,14 @@ class TestVersionRecordsExport(unittest.TestCase):
             self.assertEqual("nc-record-ZQ" in blob, not open_only)
         rec = M.registry_inputs(reg, True)[0]
         self.assertTrue(rec["coverage_complete"])
-        self.assertEqual(rec["open_records"][0]["source"], "<targum-dir>/open.tsv")
+        # the record's own portable label (evidence root name / relative path) comes first
+        self.assertEqual(rec["open_records"][0]["source"], self.open_a.source_label)
+        self.assertEqual(rec["open_records"][0]["source"], "%s/open.tsv" % self.base.name)
+        bare = self.R.load_version(self.base / "open.tsv", record_id="open-bare")
+        bare.source_label = ""                         # no label: the CLI's input label + the relative path
+        reg2 = _FakeRegistry([bare])
+        reg2.inputs = {"targum_dir": {"status": "loaded", "path": str(self.base), "records": ["open-bare"]}}
+        self.assertEqual(M.registry_inputs(reg2, True)[0]["open_records"][0]["source"], "<targum-dir>/open.tsv")
 
     def test_registry_isolation_is_applied(self):
         R = self.R
@@ -1129,9 +1209,18 @@ class TestSubprocess(unittest.TestCase):
 # real data (skipped when the committed exports / pack are absent)
 # =====================================================================================================
 
-REAL_EXPORTS = all((ROOT / d).is_dir() for d in ("Saints-Greek-Critical-Text", "Saints-Hebrew-Critical-Text",
-                                                  "Saints-Latin-Critical-Text"))
-REAL_PACK = (ROOT / "Saints-Concordance-Pack" / "manifest.json").is_file()
+#: The real inputs: the readers' defaults (the repository, or ``CTS_TRILINGUAL_EXPORTS_ROOT`` /
+#: ``CTS_TRILINGUAL_PACK_DIR`` when set), read at import because ``_run`` hides the CTS_TRILINGUAL_* variables
+#: from the CLI.  The snapshot gate (``fx.require_public_snapshot``) reads the same defaults, so exact counts are
+#: asserted only when these inputs are the pinned public snapshot.
+from studio.trilingual import exports as _EXPORTS  # noqa: E402
+from studio.trilingual import pack as _PACK  # noqa: E402
+
+REAL_ROOT = Path(_EXPORTS.default_exports_root())
+REAL_PACK_DIR = Path(_PACK.default_pack_dir())
+REAL_EXPORTS = all((REAL_ROOT / d).is_dir() for d in ("Saints-Greek-Critical-Text", "Saints-Hebrew-Critical-Text",
+                                                       "Saints-Latin-Critical-Text"))
+REAL_PACK = (REAL_PACK_DIR / "manifest.json").is_file()
 
 
 def _real_cache() -> Path:
@@ -1147,7 +1236,7 @@ class TestRealData(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         cls.out = Path(tempfile.mkdtemp(prefix="real_", dir=_SANDBOX)) / "out"
-        base = ["--exports-root", ROOT, "--pack-dir", ROOT / "Saints-Concordance-Pack", "--cache-dir", _real_cache(),
+        base = ["--exports-root", REAL_ROOT, "--pack-dir", REAL_PACK_DIR, "--cache-dir", _real_cache(),
                 "--quiet", "--out", cls.out]
         cls.r1 = _run(["compare", "--book", "ruth"] + base)
         cls.r2 = _run(["compare", "--book", "psalms", "--chapter", "9-10"] + base)
@@ -1182,11 +1271,11 @@ class TestRealData(unittest.TestCase):
         text = _all_text(self.out)
         for sig in KNOWN_TIER5_SIGLA:
             self.assertNotIn(sig, text)
-        self.assertEqual(_abs_path_hits(self.out, [_SANDBOX, ROOT]), [])
+        self.assertEqual(_abs_path_hits(self.out, [_SANDBOX, ROOT, REAL_ROOT, REAL_PACK_DIR]), [])
 
     def test_local_mode_invariants(self):
         from studio.trilingual.exports import ExportsReader
-        fx.local_mode_invariants(self, ExportsReader(ROOT), ["ruth"])
+        fx.local_mode_invariants(self, ExportsReader(REAL_ROOT), ["ruth"])
 
     def test_exact_counts_on_the_public_snapshot(self):
         fx.require_public_snapshot(self, exports=True, pack=True, what="Ruth comparison counts")

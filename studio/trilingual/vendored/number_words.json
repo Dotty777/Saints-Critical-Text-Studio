@@ -1,6 +1,14 @@
 {
  "schema": "saints-trilingual-number-words/v1",
  "description": "Number lemmas of the Saints Concordance pack (keyed by the pack's lemma key: Strong's-style for Hebrew/Greek, 'lat:<lemma>' for Latin) with their value and kind. Facts about words (no edition text). Used by studio.trilingual.compare to extract numbers per language (heuristic).",
+ "provenance": {
+  "compiled_by": "a Claude build agent of this repository (trilingual comparison layer, compare round), first committed in 2986cf5 on 2026-12-05",
+  "keys_from": "the lemma keys of this repository's Saints-Concordance-Pack (Strong's-style keys for Hebrew and Greek, 'lat:<lemma>' for Latin)",
+  "values": "the number each lemma means (value and cardinal / ordinal kind) and the fallback surface forms were entered by the build agent as lexical facts; no edition text is included",
+  "checked_by": "tests/test_trilingual_compare.py RealDataTests.test_number_words_exist_in_the_pack (every key of 'values' is a lemma of the pack) and the number-extraction tests of that file",
+  "review": "no human review recorded"
+ },
+ "licence": "MIT, as the rest of this repository (LICENSE); facts about words (lemma key -> number), no edition text",
  "multipliers": {
   "hebrew": {
    "H3967": "plural_only",

@@ -7,6 +7,7 @@ import sqlite3
 import sys
 import tkinter as tk
 import unittest
+from unittest import mock
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -194,46 +195,52 @@ class DispatcherAndIntegrationTests(unittest.TestCase):
 
         root = tk.Tk()
         root.withdraw()
-        try:
-            gui = CriticalTextDesktopApp(root)
-            self.assertTrue(gui.show_translit_var.get())
-            # Render sample Greek & Hebrew chapters in Workbench and Home Reader
-            sample_grc = {
-                "language": "greek",
-                "book_slug": "john",
-                "book_title": "John",
-                "chapter": 1,
-                "verse_count": 1,
-                "variant_verse_count": 0,
-                "updated_at": "2026-11-19T23:00:00Z",
-                "verses": [{
-                    "verse": 1,
-                    "critical_text": "Ἐν ἀρχῇ ἦν ὁ λόγος.",
-                    "confidence": 0.99,
-                    "decision_source": "Offline",
-                    "apparatus": [],
-                    "disregarded": [],
-                    "witness_readings": {"SBLGNT": "Ἐν ἀρχῇ ἦν ὁ λόγος."},
-                    "rationale": "ok",
-                    "human_locked": False,
-                }],
-            }
-            gui.home_selected_chapter = sample_grc
-            gui._render_home_reader()
-            home_txt = gui.home_reader_text.get("1.0", "end")
-            self.assertIn("En arche en ho logos.", home_txt)
+        # Without the corpora the app's first background collation fails and app._finish_bg reports it in a modal
+        # messagebox that nobody clicks under Xvfb (the test hung); dialogs are patched for the app's lifetime.
+        # What the test asserts is unchanged.
+        with mock.patch("app.messagebox") as dialogs:
+            dialogs.askyesno.return_value = False
+            dialogs.askokcancel.return_value = False
+            try:
+                gui = CriticalTextDesktopApp(root)
+                self.assertTrue(gui.show_translit_var.get())
+                # Render sample Greek & Hebrew chapters in Workbench and Home Reader
+                sample_grc = {
+                    "language": "greek",
+                    "book_slug": "john",
+                    "book_title": "John",
+                    "chapter": 1,
+                    "verse_count": 1,
+                    "variant_verse_count": 0,
+                    "updated_at": "2026-11-19T23:00:00Z",
+                    "verses": [{
+                        "verse": 1,
+                        "critical_text": "Ἐν ἀρχῇ ἦν ὁ λόγος.",
+                        "confidence": 0.99,
+                        "decision_source": "Offline",
+                        "apparatus": [],
+                        "disregarded": [],
+                        "witness_readings": {"SBLGNT": "Ἐν ἀρχῇ ἦν ὁ λόγος."},
+                        "rationale": "ok",
+                        "human_locked": False,
+                    }],
+                }
+                gui.home_selected_chapter = sample_grc
+                gui._render_home_reader()
+                home_txt = gui.home_reader_text.get("1.0", "end")
+                self.assertIn("En arche en ho logos.", home_txt)
 
-            gui._render_chapter(sample_grc)
-            insp_tr = gui.verse_translit_text.get("1.0", "end").strip()
-            self.assertEqual(insp_tr, "En arche en ho logos.")
+                gui._render_chapter(sample_grc)
+                insp_tr = gui.verse_translit_text.get("1.0", "end").strip()
+                self.assertEqual(insp_tr, "En arche en ho logos.")
 
-            # Toggle OFF and verify transliteration hides cleanly
-            gui.show_translit_var.set(False)
-            gui._on_translit_toggled()
-            home_off = gui.home_reader_text.get("1.0", "end")
-            self.assertNotIn("En arche en ho logos.", home_off)
-        finally:
-            root.destroy()
+                # Toggle OFF and verify transliteration hides cleanly
+                gui.show_translit_var.set(False)
+                gui._on_translit_toggled()
+                home_off = gui.home_reader_text.get("1.0", "end")
+                self.assertNotIn("En arche en ho logos.", home_off)
+            finally:
+                root.destroy()
 
 
 if __name__ == "__main__":

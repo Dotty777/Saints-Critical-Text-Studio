@@ -45,14 +45,14 @@ Measured build (committed pack, default parameters, 5 Dec 2026): heb-grc 22,815 
 
 Determinism and cache
     Every iteration is over sorted ids; scores are rounded to 4 decimals only in the output.  ``Bridge.save``
-    writes JSON (gzip for ``.gz``) with ``source.pack_manifest_sha256`` (content hash of the pack manifest),
-    the pack's language file sizes and the parameters; ``build_or_load`` reuses a cache only when they match.
+    writes JSON (gzip for ``.gz``) with ``source`` (``source_info``: the cache algorithm version, the text
+    sha256 of the pack manifest and the digests of the pack files' decompressed payloads, all line-ending
+    independent) and the parameters; ``build_or_load`` reuses a cache only when they match.
 """
 
 from __future__ import annotations
 
 import gzip
-import hashlib
 import json
 import math
 import time
@@ -65,7 +65,8 @@ from .lemmatize import write_cache_bytes
 from .refs import PRESENT, STATUS_ALIGNED, books as all_books, norm_lang, pack_code
 
 SCHEMA = "saints-trilingual-bridge/v1"
-VERSION = 1
+#: Cache algorithm version, part of ``source_info`` (2: line-ending / gzip independent source digests, 6 Dec 2026).
+VERSION = 2
 LABEL = "statistical"
 
 #: (a, b) language pairs and their names.
@@ -319,20 +320,14 @@ class Bridge:
 
 
 def source_info(pack: Any) -> Dict[str, Any]:
-    """Content hash of the pack manifest plus the language files' sizes (what a cache was built from)."""
-    man = Path(pack.pack_dir) / "manifest.json"
-    try:
-        sha = hashlib.sha256(man.read_bytes()).hexdigest()
-    except OSError:
-        sha = None
-    sizes = {}
-    for lang in ("hebrew", "greek", "latin"):
-        lp = pack.lang(lang)
-        try:
-            sizes[pack_code(lang)] = lp.path.stat().st_size if lp.path is not None else None
-        except OSError:
-            sizes[pack_code(lang)] = None
-    return {"pack_manifest_sha256": sha, "pack_file_bytes": sizes, "algorithm_version": VERSION}
+    """What a cache was built from, independent of line endings and of gzip bytes (``snapshot.pack_fingerprint``:
+    a Windows checkout with ``core.autocrlf`` or a re-compressed pack reuses the cache): the cache algorithm
+    version (``VERSION``), the pack manifest's text sha256 (CR LF -> LF) and per pack file the text digest of its
+    DECOMPRESSED payload (``None`` when absent)."""
+    from .snapshot import pack_fingerprint
+    fp = pack_fingerprint(pack.pack_dir)
+    return {"pack_manifest_sha256": fp["manifest_sha256"], "pack_files": dict(sorted(fp["files"].items())),
+            "algorithm_version": VERSION}
 
 
 def _learn_pair(pack: Any, a: str, b: str, units: Sequence[Tuple[int, FrozenSet[int], FrozenSet[int]]],

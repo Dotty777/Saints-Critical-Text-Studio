@@ -482,6 +482,115 @@ class BridgeSyntheticTests(unittest.TestCase):
                 self.assertTrue(bd.called)
 
 
+class LineEndingCacheTests(unittest.TestCase):
+    """The lemmatizer fingerprint and the bridge's ``source_info`` do not depend on line endings or gzip bytes
+    (integration item, 6 Dec 2026): a checkout with ``core.autocrlf`` (CR LF exports and manifest) and a pack
+    re-compressed with another zlib level reuse caches built from the LF files; a content change does not;
+    a cache of the previous algorithm version (no / another ``algorithm_version``) is rebuilt once."""
+
+    @classmethod
+    def setUpClass(cls):
+        w = _World.get()
+        src = w["paths"]
+        root = Path(tempfile.mkdtemp(prefix="crlf_", dir=_SANDBOX))
+        cls.ex = {"lf": root / "lf" / "exports", "crlf": root / "crlf" / "exports"}
+        for f in sorted(Path(src["exports"]).rglob("*.json")):
+            rel = f.relative_to(src["exports"])
+            data = f.read_bytes().replace(b"\r\n", b"\n")
+            for kind, out in (("lf", data), ("crlf", data.replace(b"\n", b"\r\n"))):
+                (cls.ex[kind] / rel).parent.mkdir(parents=True, exist_ok=True)
+                (cls.ex[kind] / rel).write_bytes(out)
+        cls.pk = {"lf": root / "lf" / "pack", "crlf": root / "crlf" / "pack"}
+        for d in cls.pk.values():
+            d.mkdir(parents=True)
+        for f in sorted(Path(src["pack"]).iterdir()):
+            if not f.is_file():
+                continue
+            if f.name == "manifest.json":           # indented, so that it has line ends to convert
+                text = json.dumps(json.loads(f.read_text(encoding="utf-8")), ensure_ascii=False, indent=1)
+                (cls.pk["lf"] / f.name).write_bytes(text.encode("utf-8"))
+                (cls.pk["crlf"] / f.name).write_bytes(text.replace("\n", "\r\n").encode("utf-8"))
+            elif f.name.endswith(".gz"):            # same payload, other zlib level and gzip header
+                (cls.pk["lf"] / f.name).write_bytes(f.read_bytes())
+                (cls.pk["crlf"] / f.name).write_bytes(gzip.compress(gzip.decompress(f.read_bytes()),
+                                                                    compresslevel=1, mtime=12345))
+            else:
+                (cls.pk["lf"] / f.name).write_bytes(f.read_bytes())
+                (cls.pk["crlf"] / f.name).write_bytes(f.read_bytes())
+        exports.clear_cache()
+        cls.reader = {k: exports.ExportsReader(v, open_only=True) for k, v in cls.ex.items()}
+        cls.pack = {k: pack.ConcordancePack(v) for k, v in cls.pk.items()}
+        cls.root = root
+
+    def test_inputs_really_differ_in_bytes(self):
+        lf = sorted(self.ex["lf"].rglob("*.json"))
+        crlf = sorted(self.ex["crlf"].rglob("*.json"))
+        self.assertEqual(len(lf), len(crlf))
+        self.assertGreater(sum(p.stat().st_size for p in crlf), sum(p.stat().st_size for p in lf))
+        self.assertIn(b"\r\n", (self.pk["crlf"] / "manifest.json").read_bytes())
+        gz = [p.name for p in self.pk["lf"].glob("*.gz")]
+        self.assertTrue(gz)
+        self.assertTrue(any((self.pk["lf"] / n).read_bytes() != (self.pk["crlf"] / n).read_bytes() for n in gz))
+
+    def test_lemmatizer_fingerprint_and_cache_reuse(self):
+        fl = L.fingerprint(self.reader["lf"], self.pack["lf"])
+        fc = L.fingerprint(self.reader["crlf"], self.pack["crlf"])
+        self.assertEqual(fl, fc)
+        self.assertEqual(fl["algorithm_version"], L.VERSION)
+        self.assertGreaterEqual(L.VERSION, 2)
+        self.assertGreater(fl["exports"]["greek"]["files"], 0)
+        self.assertEqual(len(fl["pack_manifest_sha256"]), 64)
+        self.assertNotIn("bytes", json.dumps(fl))
+        cache = self.root / "lem.json.gz"
+        built = L.Lemmatizer.build_or_load(self.reader["lf"], self.pack["lf"], cache)
+        with mock.patch.object(L.Lemmatizer, "train", side_effect=AssertionError("retrained")):
+            again = L.Lemmatizer.build_or_load(self.reader["crlf"], self.pack["crlf"], cache)
+        self.assertEqual(again.to_dict(), built.to_dict())
+        # an older cache (fingerprint without this algorithm version) is retrained once
+        old = built.to_dict()
+        old["fingerprint"] = dict(old["fingerprint"], algorithm_version=L.VERSION - 1)
+        old_path = self.root / "lem-old.json.gz"
+        L.write_cache_bytes(old_path, json.dumps(old, ensure_ascii=False).encode("utf-8"))
+        with mock.patch.object(L.Lemmatizer, "train", return_value=built) as tr:
+            L.Lemmatizer.build_or_load(self.reader["lf"], self.pack["lf"], old_path)
+            self.assertTrue(tr.called)
+        # a content change (one word of one export file) changes the fingerprint
+        f = sorted(self.ex["crlf"].rglob("*_Critical_Text.json"))[0]
+        data = json.loads(f.read_bytes().decode("utf-8"))
+        data["verses"][0]["critical_text"] = data["verses"][0]["critical_text"] + " changed"
+        changed = self.root / "changed" / "exports"
+        for g in self.ex["crlf"].rglob("*.json"):
+            rel = g.relative_to(self.ex["crlf"])
+            (changed / rel).parent.mkdir(parents=True, exist_ok=True)
+            (changed / rel).write_bytes(g.read_bytes())
+        (changed / f.relative_to(self.ex["crlf"])).write_text(json.dumps(data, ensure_ascii=False, indent=1),
+                                                             encoding="utf-8")
+        exports.clear_cache()
+        fx_ = L.fingerprint(exports.ExportsReader(changed, open_only=True), self.pack["crlf"])
+        self.assertNotEqual(fx_["exports"], fl["exports"])
+
+    def test_bridge_source_info_and_cache_reuse(self):
+        sl, sc = B.source_info(self.pack["lf"]), B.source_info(self.pack["crlf"])
+        self.assertEqual(sl, sc)
+        self.assertEqual(sl["algorithm_version"], B.VERSION)
+        self.assertGreaterEqual(B.VERSION, 2)
+        self.assertEqual(len(sl["pack_manifest_sha256"]), 64)
+        self.assertTrue(any(v for k, v in sl["pack_files"].items() if k.endswith(".gz")))
+        self.assertNotIn("pack_file_bytes", sl)
+        cache = self.root / "bridge.json.gz"
+        with mock.patch.object(B, "pair_books", return_value=["genesis"]):
+            built = B.Bridge.build_or_load(self.pack["lf"], cache)
+            with mock.patch.object(B.Bridge, "build", side_effect=AssertionError("rebuilt")):
+                self.assertEqual(B.Bridge.build_or_load(self.pack["crlf"], cache).to_dict(), built.to_dict())
+            old = built.to_dict()
+            old["source"] = dict(old["source"], algorithm_version=B.VERSION - 1)
+            old_path = self.root / "bridge-old.json.gz"
+            L.write_cache_bytes(old_path, json.dumps(old, ensure_ascii=False).encode("utf-8"))
+            with mock.patch.object(B.Bridge, "build", return_value=built) as bd:
+                B.Bridge.build_or_load(self.pack["lf"], old_path)
+                self.assertTrue(bd.called)
+
+
 # =====================================================================================================
 # keyed apparatus
 # =====================================================================================================
@@ -1115,6 +1224,43 @@ class LocalExportTests(unittest.TestCase):
     def test_local_mode_invariants(self):
         summary = fx.local_mode_invariants(self, self.reader, ["daniel", "tobit"], chapters={"daniel": [3, 12]})
         self.assertGreater(summary["source_only"][mapping.KIND_NOT_IN_PINNED], 0)
+
+    def test_tobit_report_renders_source_only_rows(self):
+        """report.py writes a book outside the canon (``compare_book`` with ``in_studio`` False) as source-only
+        rows: its own output folder, no Saints verse or Saints chapter counted, never paired by number."""
+        from studio.trilingual import report as RP
+        b = C.compare_book(self.ctx, "tobit").to_dict()
+        out = Path(tempfile.mkdtemp(prefix="tobit_report_", dir=_SANDBOX)) / "out"
+        w = RP.ReportWriter(out, True, claims=RP.compare_claims("tobit"))
+        stats = RP.write_compare_book(w, b, parameters={})
+        w.remove_stale()
+        RP.write_summary(w)
+        w.write_marker()
+        n = sum(fx.TOBIT_COUNTS.values())
+        self.assertEqual((stats["saints_verses"], stats["chapters"], stats["source_only_chapters"]),
+                         (0, 0, len(fx.TOBIT_COUNTS)))
+        self.assertEqual(stats["source_only_rows"], {"greek": n, "latin": n})
+        self.assertFalse(stats["in_studio"])
+        self.assertEqual(RP.book_dir("tobit"), RP.OUTSIDE_CANON_DIVISION + "/Tobit")
+        md = (out / RP.chapter_md_rel("tobit", 1)).read_text(encoding="utf-8")
+        self.assertTrue(md.startswith("# Tobit 1 — Greek · Hebrew · Latin (source-only rows)"), md[:80])
+        self.assertIn("`uncertain_alignment` · not_in_pinned_versification — this book is outside the Saints.Bible canon", md)
+        self.assertIn("### Source-only verse: Greek 1:1 (outside the Saints.Bible canon)", md)
+        self.assertIn(fx.placeholder("latin", "tobit", 1, 22), md)
+        self.assertNotIn("\n## ", md)                       # no Saints verse block
+        self.assertEqual(md.count("### Source-only verse:"), 2 * fx.TOBIT_COUNTS[1])
+        with gzip.open(out / RP.book_json_rel("tobit"), "rt", encoding="utf-8") as fh:
+            payload = json.load(fh)
+        self.assertEqual((payload["book"], payload["in_studio"], payload["division"], payload["folder"]),
+                         ("tobit", False, RP.OUTSIDE_CANON_DIVISION, "Tobit"))
+        rows = [r for ch in payload["chapters"] for r in ch["rows"]]
+        self.assertEqual(len(rows), 2 * n)
+        self.assertTrue(all(r["kind"] == "source_only" and r["status"] == STATUS_UNCERTAIN for r in rows))
+        summary = (out / RP.SUMMARY_NAME).read_text(encoding="utf-8")
+        self.assertIn("tobit (outside the Saints.Bible canon: source-only rows)", summary)
+        self.assertIn("Saints verses: 0", summary)
+        self.assertTrue((out / "summary" / "compare-99-tobit.json").is_file())
+        self.assertEqual(fx.absolute_path_hits(payload, folders=[self.root, _SANDBOX]), [])
 
 
 class PortableProvenanceTests(unittest.TestCase):

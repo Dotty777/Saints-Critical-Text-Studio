@@ -109,6 +109,13 @@ def _file_digest(path: Union[str, Path], kind: str = "text", st: Optional[os.sta
     return digest
 
 
+def file_text_digest(path: Union[str, Path]) -> str:
+    """The text digest of one file (CR LF -> LF; ``text_digest_bytes``), cached like the fingerprint's own
+    digests.  Used by the lemmatizer cache fingerprint, so a cache built from LF files is reused on a checkout
+    with CR LF line endings."""
+    return _file_digest(path, "text")
+
+
 def clear_cache() -> None:
     """Forget cached file digests (they are keyed by mtime and size, so this is rarely needed)."""
     _DIGEST_CACHE.clear()
@@ -256,6 +263,26 @@ def compute_public_snapshot(exports_root: Optional[Any] = None, pack_dir: Option
         "exports": ex,
         "pack": {"files": pk["files"], "manifest_sha256": pk["manifest_sha256"], "digest": pk["digest"]},
         "public_counts": {"chapter_json_files": {l: ex[l]["files"] for l in ex}},
+        "provenance": provenance_note(repo_commit),
+        "licence": LICENCE_NOTE,
+    }
+
+
+#: Licence of ``vendored/public_snapshot.json``: project data of this repository (digests and counts of its own
+#: committed files; no edition text).
+LICENCE_NOTE = ("MIT, as the rest of this repository (LICENSE); the file holds only sha256 digests and counts of "
+                "this repository's committed chapter exports and Concordance pack, never their text")
+
+
+def provenance_note(repo_commit: str = "") -> Dict[str, str]:
+    """Where the stored fingerprint comes from (stored next to the expected values; ``measured`` says who ran it,
+    on which checkout and when)."""
+    return {
+        "inputs": "Saints-Greek-Critical-Text, Saints-Hebrew-Critical-Text, Saints-Latin-Critical-Text and "
+                  "Saints-Concordance-Pack of this repository at %s" % (repo_commit or "the given checkout"),
+        "computed_by": "studio/trilingual/snapshot.py compute_public_snapshot (method_version %d; the rules are in "
+                       "'method')" % METHOD_VERSION,
+        "verify": "python -m studio.trilingual.snapshot --check",
     }
 
 
@@ -465,8 +492,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
 
 
 __all__ = [
-    "METHOD_VERSION", "SCHEMA", "VENDORED_PATH", "PACK_FILES", "STATS", "text_digest_bytes", "clear_cache",
-    "exports_fingerprint", "pack_fingerprint", "compute_public_snapshot", "method_description",
+    "METHOD_VERSION", "SCHEMA", "VENDORED_PATH", "PACK_FILES", "STATS", "text_digest_bytes", "file_text_digest",
+    "clear_cache",
+    "exports_fingerprint", "pack_fingerprint", "compute_public_snapshot", "method_description", "provenance_note",
+    "LICENCE_NOTE",
     "load_public_snapshot", "matches_public", "summarize", "main",
 ]
 

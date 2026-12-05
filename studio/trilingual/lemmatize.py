@@ -46,8 +46,9 @@ Determinism
 
 Cache
     ``Lemmatizer.save(path)`` writes JSON (gzip when the path ends in ``.gz``) holding the decision tables, the
-    parameters, a fingerprint of the inputs (sha256 of the pack manifest; per language the count and total
-    size of the export chapter files) and the measured statistics.  ``build_or_load(..., cache_path=)`` reuses
+    parameters, a fingerprint of the inputs (``fingerprint``: the cache algorithm version, the text sha256 of the
+    pack manifest, per language the count and a rollup of the text digests of the export chapter files, all
+    line-ending independent) and the measured statistics.  ``build_or_load(..., cache_path=)`` reuses
     a cache whose fingerprint and parameters match and otherwise retrains and rewrites it.  Nothing is written
     unless the caller passes a path; there is no default cache location inside the repository.
 
@@ -75,10 +76,11 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple, Union
 
-from .refs import LANGS, PRESENT, STATUS_ALIGNED, books as all_books, encode_anchor, norm_lang
+from .refs import LANGS, PRESENT, STATUS_ALIGNED, books as all_books, norm_lang
 
 SCHEMA = "saints-trilingual-lemmatizer/v1"
-VERSION = 1
+#: Cache algorithm version, part of the cache fingerprint (2: line-ending independent fingerprint, 6 Dec 2026).
+VERSION = 2
 LABEL = "statistical"
 
 #: Levels of each language, most specific first.
@@ -626,13 +628,6 @@ def _decide(lang: str, form: str, n_form: int, counts: Counter, lemma_df: Counte
 # Fingerprint and evaluation
 # ---------------------------------------------------------------------------------------------------
 
-def _file_sha256(path: Path) -> Optional[str]:
-    try:
-        return hashlib.sha256(path.read_bytes()).hexdigest()
-    except OSError:
-        return None
-
-
 def write_cache_bytes(path: Union[str, Path], data: bytes) -> Path:
     """Write a cache file atomically: gzip (header mtime 0, no file name, so equal data gives equal files) when
     the name ends in ``.gz``; written to a temporary sibling first and moved into place with ``os.replace``."""
@@ -656,22 +651,34 @@ def write_cache_bytes(path: Union[str, Path], data: bytes) -> Path:
 
 
 def fingerprint(reader: Any, pack: Any, langs: Sequence[str] = LANGS) -> Dict[str, Any]:
-    """What a cache was built from: sha256 of the pack manifest; per language the number and total size of the
-    export chapter files (``*_Critical_Text.json``) and the reader's open_only flag."""
-    out: Dict[str, Any] = {"pack_manifest_sha256": _file_sha256(Path(pack.pack_dir) / "manifest.json"),
+    """What a cache was built from, independent of line endings (a Windows checkout with ``core.autocrlf``
+    reuses a cache built from LF files): the cache algorithm version (``VERSION``); the pack manifest's text
+    sha256 (``snapshot.text_digest_bytes``: CR LF -> LF); per language the number of export chapter files
+    (``<division>/<book>/*_Critical_Text.json``, the files the reader reads) and ``digest``, the sha256 of the
+    lines ``<path relative to the language folder> TAB <text digest> LF`` sorted by that path (NFC, ``/``;
+    ``snapshot.file_text_digest``, cached per process); and the reader's open_only flag."""
+    from .snapshot import file_text_digest, text_digest_bytes
+    try:
+        manifest = text_digest_bytes((Path(pack.pack_dir) / "manifest.json").read_bytes())
+    except OSError:
+        manifest = None
+    out: Dict[str, Any] = {"algorithm_version": VERSION, "pack_manifest_sha256": manifest,
                            "open_only": bool(getattr(reader, "open_only", True)), "exports": {}}
     for lang in langs:
         files = 0
-        size = 0
+        h = hashlib.sha256()
         base = reader.language_dir(lang)
         if base.is_dir():
-            for p in sorted(base.glob("*/*/*_Critical_Text.json")):
+            entries = sorted((unicodedata.normalize("NFC", p.relative_to(base).as_posix()), p)
+                             for p in base.glob("*/*/*_Critical_Text.json"))
+            for rel, p in entries:
                 try:
-                    size += p.stat().st_size
-                    files += 1
+                    digest = file_text_digest(p)
                 except OSError:
                     continue
-        out["exports"][lang] = {"files": files, "bytes": size}
+                h.update(("%s\t%s\n" % (rel, digest)).encode("utf-8"))
+                files += 1
+        out["exports"][lang] = {"files": files, "digest": h.hexdigest()}
     return out
 
 

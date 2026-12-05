@@ -924,6 +924,7 @@
    "present": true
   }
  },
+ "licence": "MIT, as the rest of this repository (LICENSE); the file holds only sha256 digests and counts of this repository's committed chapter exports and Concordance pack, never their text",
  "measured": {
   "by": "Claude agent (final-foundation) with studio.trilingual.snapshot.compute_public_snapshot",
   "checkout": "branch claude/great-maxwell-kzbpt9 at 002fdb9 (Linux, Python 3.13); its Saints-Greek-Critical-Text, Saints-Hebrew-Critical-Text, Saints-Latin-Critical-Text and Saints-Concordance-Pack trees are those of 8cba0d5: 'git diff --quiet 8cba0d5 -- <those four folders>' exited 0 and 'git status --porcelain' listed no file under them",
@@ -955,6 +956,11 @@
    "saints-concordance-lat.json.gz": "1c65d39d097755f4d562b285a7d8d043e9308cd7b182b37157af917d78c2a003"
   },
   "manifest_sha256": "0501fcf759e6e269be250437f2b19069d9c61f6ddfe31ecce2b6d94d42666b66"
+ },
+ "provenance": {
+  "computed_by": "studio/trilingual/snapshot.py compute_public_snapshot (method_version 1; the rules are in 'method')",
+  "inputs": "Saints-Greek-Critical-Text, Saints-Hebrew-Critical-Text, Saints-Latin-Critical-Text and Saints-Concordance-Pack of this repository at 8cba0d582dcbe89485f14c2891133c684dc6fbfb",
+  "verify": "python -m studio.trilingual.snapshot --check"
  },
  "public_counts": {
   "chapter_json_files": {

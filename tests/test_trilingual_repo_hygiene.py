@@ -134,11 +134,12 @@ _KNOWN_VENDORED = {
     "vendored/swete_nt_quotations.json": {
         "provenance": ["source.title", "source.url"], "licence": ["source.licence"]},
     "vendored/number_words.json": {
-        "provenance": ["schema", "description"],
-        "licence": None, "reason": "facts about words (pack lemma key -> numeric value); no edition text"},
+        "provenance": ["schema", "description", "provenance.compiled_by", "provenance.keys_from",
+                       "provenance.checked_by", "provenance.review"],
+        "licence": ["licence"]},
     "vendored/public_snapshot.json": {
-        "provenance": ["repo_commit", "method", "measured"],
-        "licence": None, "reason": "digests and counts of this repository's own committed files"},
+        "provenance": ["repo_commit", "method", "measured", "provenance.inputs", "provenance.computed_by"],
+        "licence": ["licence"]},
     "versions/vendored/sefaria_known_licences.json": {
         "provenance": ["_about", "_decided", "entries.*.reason"], "licence": ["entries.*.licence"]},
     "versions/vendored/sword_v11n_kjv_vulg.json": {
