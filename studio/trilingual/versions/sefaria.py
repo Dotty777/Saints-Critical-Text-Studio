@@ -958,13 +958,14 @@ def _shown_path(value: Optional[str], rel: str) -> Optional[str]:
 
 def _relativised_row(row: ManifestRow, rel: str) -> Tuple[Any, List[str]]:
     """The row's raw fields for the record's provenance; an absolute local path (drive letter, '/', '~')
-    is replaced by '…/' + the matched relative path so that no user folder is carried into outputs."""
+    is replaced by '…/' + the matched relative path (a path to a .json file) or '…(absolute path omitted)'
+    so that no user folder is carried into outputs."""
     if not isinstance(row.raw, dict):
-        return row.raw, []
+        return (_shown_path(row.raw, rel) if isinstance(row.raw, str) else row.raw), []
     out, changed = {}, []
     for k, v in row.raw.items():
-        if isinstance(v, str) and _looks_absolute(v) and v.strip().lower().endswith(".json"):
-            out[k] = "…/" + rel
+        if isinstance(v, str) and _looks_absolute(v.strip()):
+            out[k] = ("…/" + rel) if v.strip().lower().endswith(".json") else "…(absolute path omitted)"
             changed.append(str(k))
         else:
             out[k] = v
