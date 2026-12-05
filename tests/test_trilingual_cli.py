@@ -339,7 +339,7 @@ class TestRenderers(unittest.TestCase):
         Windows root as a separator and wrote ``/n``.  JSON text is now read with its escapes decoded: only the
         escape of a backslash (``\\\\``) separates path components; any other escape ends the path."""
         w = RP.ReportWriter(_out("scrub-json"), True, claims=[])
-        win, uni = "C:\\Users\\someone\\exports", "C:\\Users\\José\\Saints"
+        win, uni = "C:\\Users\\someone\\exports", "C:\\Users\\someone\\Écritures"
         w._labels += [(win, "<exports-root>"), (uni, "<english-dir>"), ("/srv/xroot", "<posix>")]
         w._label_re = None
         cases = [
