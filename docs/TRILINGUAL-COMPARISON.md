@@ -68,7 +68,7 @@ numbering). Each language keeps its **source-native** numbering, the numbering o
 
 | Stream | Source-native numbering |
 | :--- | :--- |
-| Studio Greek, OT | Swete's edition (Codex Vaticanus numbering); Proverbs as Saints.Bible numbers it |
+| Studio Greek, OT | Swete's edition of Codex Vaticanus (the B text of Judges, KJV-style Deuteronomy 29, Sirach 30–36 in manuscript order, Swete's own divisions in Lev 8, Num 21/27, Ps 12, Exod 39, Wisd 17 …; `studio/lexica/versification.py` docstring) |
 | Studio Greek, Daniel | **Theodotion** (Swete 57). Saints.Bible Daniel is the Old Greek in Rahlfs numbering, paired with Theodotion by Rahlfs numbers |
 | Studio Greek, NT | standard NT numbering (versification anchor SBLGNT) |
 | Hebrew | Masoretic (MT); Psalms 10–147 one higher than the Greek / Latin |
@@ -380,16 +380,19 @@ Nothing below is built; these are future inputs, each needing the owner's decisi
 Validate on a **fresh clone of the branch** in a temporary folder, with the Studio's data and output folders pointed at
 temporary folders. Do not use the owner's working tree: its local exports differ from the committed ones (they include
 Daniel 13–14, Tobit and CSP-OT), and several real-data tests assert exact counts measured on the committed exports.
-None of the commands below opens or creates `data/studio.db` in the clone or anywhere else; the trilingual modules do
-not import `studio.engine`, `studio.collator` or `studio.db` (checked 5 Dec 2026 by importing them and inspecting
-`sys.modules`).
+None of the commands below opens or creates a `studio.db`: importing the trilingual modules imports neither
+`studio.engine`, `studio.collator` nor `studio.db` (checked 5 Dec 2026 by inspecting `sys.modules`); at run time the
+open-licence gate imports `studio.exporter` for `KNOWN_TIER5_SIGLA` and its scrub helpers, which loads the `studio.db`
+module without opening or creating a database. Checked on 5 Dec 2026 with the Ruth command below (working tree at
+`1be5242`, sandboxed `CTS_DATA_DIR` / `CTS_OUTPUT_ROOT`, cold cache): exit 0, 8 files written, 56 s, no `studio.db` and
+no `data/` folder created anywhere.
 
 Environment variables:
 
 | Variable | Use |
 | :--- | :--- |
 | `CTS_DATA_DIR`, `CTS_OUTPUT_ROOT` | Studio data / output folders: point both at a temporary folder (the test modules also set their own) |
-| `CTS_TRILINGUAL_TEST_CACHE` | optional; a folder **outside the clone** where the real-data tests keep the bridge and lemmatizer caches (cold build about 75–95 s per module; warm about 20 s) |
+| `CTS_TRILINGUAL_TEST_CACHE` | optional; a folder **outside the clone** where the real-data tests keep the bridge and lemmatizer caches (cold builds take about a minute or more per module, as reported by the build agents; warm runs are much faster) |
 | `CTS_TRILINGUAL_EXPORTS_ROOT`, `CTS_TRILINGUAL_PACK_DIR` | leave **unset** so the clone's committed exports and pack are read |
 | `CTS_TRILINGUAL_HEBPS_ZIP`, `CTS_TRILINGUAL_PESHITTA_ZIP`, `CTS_TRILINGUAL_TARGUM_DIR`, `CTS_TRILINGUAL_TVTMS`, `CTS_TRILINGUAL_SWETE_HTML`, `CTS_TRILINGUAL_ENGLISH_DIR`, `CTS_TRILINGUAL_ENGLISH_JSON_DIR` | optional real inputs ([section 13](#13-real-inputs-for-the-real-data-checks)); each enables its real-data tests, which skip cleanly when unset |
 | `CTS_TRILINGUAL_HEBPS_ACCEPT_PD`, `CTS_TRILINGUAL_ENGLISH_OPEN` | owner opt-ins; leave unset for the default (conservative) behaviour |
@@ -403,6 +406,7 @@ git clone -c core.autocrlf=false --branch claude/great-maxwell-kzbpt9 --single-b
 cd "$WORK/studio"
 export CTS_DATA_DIR="$WORK/data" CTS_OUTPUT_ROOT="$WORK/out" CTS_TRILINGUAL_TEST_CACHE="$WORK/cache"
 unset CTS_TRILINGUAL_EXPORTS_ROOT CTS_TRILINGUAL_PACK_DIR CTS_REPO_ROOT
+# "python" below means Python 3.11+ (use python3 where python is not on PATH)
 # optional real inputs (section 13), e.g.:
 # export CTS_TRILINGUAL_HEBPS_ZIP=/path/Vulgate_HebPs.zip CTS_TRILINGUAL_PESHITTA_ZIP=/path/Peshitta.zip
 
@@ -440,7 +444,11 @@ if (-not (Test-Path data\studio.db)) { "no studio.db in the clone" }
 `-c core.autocrlf=false` keeps the committed bytes (export files and vendored data are fingerprinted by content).
 Expect the corpus-dependent Studio tests (`test_studio`, `test_stage1_*`, lexica) to skip or fail without the
 git-ignored research corpora; see [section 14](#14-known-limitations-and-open-items) for the ones that still error.
-The import line should print `engine/db imported: []`.
+The import line should print `engine/db imported: []`. Checked on 5 Dec 2026 with the bash steps on a local clone of
+the branch at `cf2d32d` (cloned from the working copy, not from GitHub; Python 3.13, cold cache): the import line
+printed `[]`; `test_trilingual_*.py` ran 330 tests in 3 min 30 s with `failures=1, skipped=24` (the failure is the
+English-check test `test_report_without_english_text`, whose module was being changed that day); no `studio.db` and
+no `data/` folder appeared in the clone.
 
 ## 13. Real inputs for the real-data checks
 
@@ -482,9 +490,10 @@ Licence and rights gate:
 3. *Pending (2nd batch):* `versions.sword.load_record(<Vulgate_HebPs.zip>, apply_profile=False)` returns an `open`
    tier-4 record, bypassing the HebPs `local_only` default (the default path and `registry.load_version` give
    `local_only`, tier 5).
-4. *Pending (6th batch):* `VersionRecord.source_path` (in `metadata()`, `summary()`, `to_dict()`) and the English
-   report's `english.source` / `summary.measured_on` hold absolute local paths. The CLI writers replace them with labels
-   (`<hebps-zip>/...`), but other writers (`registry.write_records`) do not yet.
+4. *Pending (6th batch):* `VersionRecord.source_path` (in `metadata()`, `summary()`, `to_dict()`) holds absolute local
+   paths. The CLI writers replace them with labels (`<hebps-zip>/...`), but other writers (`registry.write_records`) do
+   not yet. (The English report's `summary.measured_on` names the source file, not its path, as of the English fixes in
+   progress on 5 Dec 2026; `EnglishBook.to_dict(redact=True)` gives the file name as `source`.)
 5. Until 1–4 are fixed and the licence decisions of section 7 are confirmed by the owner, treat Targum and versional
    output as unreviewed; do not publish it.
 
@@ -527,7 +536,7 @@ Tests and validation:
     exports.
 17. *Pending (4th batch):* `test_reparse_saved_page_equals_vendored` turns every warning into an error, so a freshly
     downloaded CCEL page (different CSRF token, different raw sha256) fails; use the archived copy.
-18. Real-data test modules build the bridge and lemmatizer cold (about 75–95 s each) unless `CTS_TRILINGUAL_TEST_CACHE`
+18. Real-data test modules build the bridge and lemmatizer cold (about a minute each; 56 s for the Ruth CLI run measured here) unless `CTS_TRILINGUAL_TEST_CACHE`
     names a folder outside the repository.
 19. Full-suite ordering on an interpreter without `tkinter`: `tests/test_concordance.py` fails at `import tkinter`
     before it imports `tests/test_studio.py`, so `tests/test_concordance_align.py` (which only `setdefault`s the
@@ -544,5 +553,10 @@ Tests and validation:
 `python3-tk` and `xvfb` (the GUI tests need a display), points `CTS_DATA_DIR`, `CTS_OUTPUT_ROOT` and
 `CTS_TRILINGUAL_TEST_CACHE` at the runner's temporary folder and runs `python -m unittest discover -s tests -v` under
 `xvfb-run`. It needs no network data: the real-data trilingual tests use the committed exports and pack; every other
-real input is optional and skipped. The research corpora are git-ignored, so the corpus-dependent Studio tests skip or
-error there exactly as in a fresh clone (section 14, item 19).
+real input is optional and skipped. The research corpora are git-ignored, so the corpus-dependent Studio tests skip
+there. A CI-like local run on 5 Dec 2026 (Python 3.12 with Tk under `xvfb-run`, sandboxed variables as in the workflow,
+this checkout without the research corpora, working tree at `cf2d32d` plus in-progress edits) gave `Ran 809 tests`,
+`failures=1, errors=11, skipped=322`: the 11 errors are all `tests/test_stage1_greek.py`, which reads the git-ignored
+Greek corpora and has no skip guard yet (section 14, item 19), and the failure was an English-check test whose module
+was being edited at the time. With Tk present the module order is right, so `test_outputs_go_to_sandbox` passes. The
+workflow stays red until `test_stage1_greek.py` skips cleanly without the corpora.
