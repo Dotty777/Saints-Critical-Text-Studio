@@ -356,8 +356,8 @@ def sort_refs(refs: Iterable[Sequence[int]]) -> List[Ref]:
 def saints_verses(book_key: Union[str, int], chapter: Optional[int] = None) -> List[Ref]:
     """The Saints.Bible verses of a book (or one chapter) in order, from the versification inventory.
 
-    Empty for a book outside the canon is impossible (``book`` raises); empty for a chapter the site
-    does not have.
+    Raises ``KeyError`` for a book outside the canon (via ``book``); empty for a chapter the site does
+    not have.
     """
     from ..lexica import versification as vf
     b = book(book_key)
