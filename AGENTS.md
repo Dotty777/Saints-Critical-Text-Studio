@@ -36,3 +36,14 @@ Zero mandatory third-party dependencies; `app.py` (GUI) and `cli.py` talk only t
 ```powershell
 python -m unittest discover -s tests -v
 ```
+
+## Trilingual comparison layer (`studio/trilingual/`)
+
+Details: [docs/TRILINGUAL-COMPARISON.md](docs/TRILINGUAL-COMPARISON.md) and the module docstrings.
+
+1. **Non-voting.** It only reads the committed chapter exports and the Concordance pack and reports; it never votes, weights, edits or re-adjudicates a critical text. Never import or call `studio.engine`, `studio.collator`, the gatekeeper or the exporter's writers from it (`studio.exporter.KNOWN_TIER5_SIGLA` and the pure scrub helpers `scrub_chapter_for_open_export` / `scrub_verse_for_open_export` are the only exporter names it uses).
+2. **Never touches the database or the corpora.** No `studio.db`, nothing written into `data/`, `Saints-*-Critical-Text/` or `Saints-Concordance-Pack/`; every writer goes through `report.ReportWriter` bound to an explicit `--out` folder. Network only in `versions fetch --allow-network`, into `--cache-dir`, and never while the offline lock is on.
+3. **`open_only=True` is the default.** Local-only material (paths with `05_Tier5` / `Quarantined` / `.local-nc-only`, tier 5, NonCommercial, NoDerivatives or unknown licences) leaves no text, siglum or count in open output; local reports need `--include-local-only` and an `--out` folder outside the repository. Licence decisions only ever get stricter automatically; owner opt-ins are explicit flags or env vars recorded in the output.
+4. **Explicit mappings.** Saints.Bible numbering is the hub; convert only through `studio.lexica.versification` (`mapping.py`); 0/1/many source verses per Saints verse with a status and reason, never a silent 1:1 by verse number.
+5. **Tests.** New modules are `tests/test_trilingual_*.py`; set `CTS_DATA_DIR` / `CTS_OUTPUT_ROOT` with `os.environ.setdefault` to a temp folder *before* importing `studio`. Tests that need real inputs read them from `CTS_TRILINGUAL_*` env vars and `skipTest` cleanly when absent; compare gzip outputs by decompressed content, never by gzip bytes.
+6. **Exception to the opening line:** `cli.py` dispatches `python cli.py trilingual ...` to `studio.trilingual.cli` with `importlib` *before* importing the engine, so that command never constructs `CriticalTextEngine`.
