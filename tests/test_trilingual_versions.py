@@ -2001,6 +2001,27 @@ class PortableProvenanceTests(unittest.TestCase):
             self.assertNoAbsolutePath(json.loads(json.dumps(rep.to_dict(), default=str)), d.name)
             self.assertFalse(os.path.isabs(rep.directory))
 
+    def test_manifest_rows_with_absolute_paths(self):
+        """Unmatched rows, rows left out and rows without a licence that hold absolute Windows / UNC / POSIX
+        paths (in path fields and in free text) are reported without them."""
+        d = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "owner"
+        _write_json(d / "a" / "x.json", {"title": "Targum Jonathan on Joshua", "language": "he", "versionTitle": "X",
+                                         "license": "Public Domain", "text": [["x"]]})
+        _write_json(d / "LICENCE_MANIFEST.json", {
+            "kept": [{"path": "a/x.json", "licence": "Public Domain"},
+                     {"local_path": "C:\\Users\\someone\\Corpora\\owner\\gone.json", "licence": "Public Domain",
+                      "note": "copied from C:\\Users\\someone\\Downloads"},
+                     {"dest": "/home/someone/corpora/owner/no_licence.json"}],
+            "excluded": [{"relative_path": "D:\\Data\\owner\\b.json", "abs": "\\\\nas\\share\\owner\\b.json",
+                          "license": "CC-BY-NC"}]})
+        rep = sefaria.load_report(d)
+        self.assertEqual(len(rep.unmatched_rows), 3)
+        self.assertTrue(rep.manifest.problems)                                   # the row without a licence
+        self.assertNoAbsolutePath(json.loads(json.dumps(rep.to_dict(), default=str)), "load report")
+        for r in rep.records:
+            self.assertNoAbsolutePath(json.loads(json.dumps(r.to_dict(), default=str)), r.id)
+            self.assertNotIn("someone", json.dumps(r.to_dict(), ensure_ascii=False))
+
     def test_registry_inputs_summary_and_errors(self):
         with mock.patch.dict(os.environ, {"CTS_TRILINGUAL_HEBPS_ACCEPT_PD": ""}):
             reg = R.VersionRegistry.from_paths(hebps_zip=self.hebps, peshitta_zip=self.nt, targum_dir=self.owner,

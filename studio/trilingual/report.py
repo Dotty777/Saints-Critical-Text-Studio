@@ -10,16 +10,41 @@ or published: the comparison objects handed in were built through the open gate 
 ``registry.records(open_only=True)``), the English check is written only when the English source is open,
 and local-only material leaves no text, siglum or count behind.  ``open_only=False`` (local reports) is
 refused unless the output folder lies OUTSIDE the repository tree; such a folder gets the marker file
-``LOCAL-ONLY-OUTPUT.txt`` and a banner in every Markdown file, and an open run refuses to write into a
-folder that carries the marker (no mixing).
+``LOCAL-ONLY-OUTPUT.txt`` and a banner in every Markdown file.
+
+Output-folder safety (the same rules as ``versions.registry.write_records``).  Every run leaves a run marker
+``.trilingual-output.json`` (``RUN_MARKER``: the mode ``open`` | ``local_only`` and every product file with
+its sha256 and *scope*, e.g. ``compare:psalms``, ``english:psalms``, ``quotations``).  Before anything is
+written (``ReportWriter.begin``):
+
+* an open run refuses a folder whose marker says ``local_only`` (and a local run one marked ``open``);
+* a folder holding trilingual product files but no marker (legacy output, or output of a failed copy) is
+  refused: its files cannot be verified, so nothing there is overwritten or removed (the message says when
+  it holds local-only output);
+* a product file the marker does not list, or a listed file whose sha256 no longer matches, makes the run
+  refuse the folder (the output can no longer be vouched for).
+
+A run *claims* the scopes it recomputes (``compare --book psalms`` claims ``compare:psalms`` and its chapter
+scopes; ``english`` claims ``english:<book>`` even when the English is withheld from open output).  After the
+run (``ReportWriter.remove_stale``), the files of a claimed scope that this run did not rewrite are *stale*:
+they are removed when their sha256 still equals the marker's, and otherwise the run FAILS (``OutputRefused``,
+asking for a fresh ``--out``) -- it never reports success with stale files present.  Files of scopes the run
+did not claim are kept (runs accumulate: ``compare --book ruth`` then ``--book psalms`` into one folder).
+``compare --chapter`` writes per-chapter JSON (``<NN_Book>_<CC>_Trilingual.json.gz``, scope
+``compare:<book>:<chapter>``) and never the book JSON; a whole-book run supersedes (removes) those, and a
+chapter run into a folder holding the whole-book comparison of that book is refused by the CLI (the book JSON
+would no longer match the chapter files).  Version records (``versions import``) are written by
+``versions.registry.write_records`` into ``versions/records/`` with its own export marker and isolation.
 
 Layout of an output folder::
 
+    <out>/.trilingual-output.json                     run marker (mode, files, sha256, scopes)
     <out>/TRILINGUAL-SUMMARY.md                       measured counts of every section present
     <out>/manifest.json                               reproducibility manifest of the last run (manifest.py)
     <out>/summary/<section>.json                      per-section counts the summary is built from
     <out>/<division>/<NN_Book>/<NN_Book>_<CC>_Trilingual.md     one per Saints chapter (``compare``)
-    <out>/<division>/<NN_Book>/<NN_Book>_Trilingual.json.gz     one per book (``compare``)
+    <out>/<division>/<NN_Book>/<NN_Book>_Trilingual.json.gz     one per book (``compare --book``)
+    <out>/<division>/<NN_Book>/<NN_Book>_<CC>_Trilingual.json.gz  one per chapter (``compare --chapter``)
     <out>/quotations/NT-OT-Quotations.json.gz / .md   quotation index (``quotations``)
     <out>/english/<division>/<NN_Book>/<NN_Book>_English_Check.md / .json.gz   (``english``)
     <out>/versions/VERSIONS-SUMMARY.md / versions-summary.json  (``versions``); records/ (``versions import``)
@@ -31,9 +56,14 @@ Division / ``NN_Book`` / chapter padding follow the chapter exports (``studio.ex
 
 Determinism.  JSON is written with a fixed key order (the producers' insertion order), ``ensure_ascii=False``
 and ``\\n`` line ends; gzip with ``mtime=0`` and no file name; timings (``seconds`` fields) are removed and
-kept for the manifest only.  Two runs on the same inputs give byte-identical files apart from
-``manifest.json``.  Absolute input paths inside payloads (English sources, version records) are replaced by
-labels such as ``<english-dir>/Joel.txt`` (``ReportWriter.add_label``).
+kept for the manifest only.  Two runs on the same inputs give the same files apart from ``manifest.json``
+(compare JSON.gz by its decompressed content: gzip bytes may differ between zlib builds).  Provenance is
+portable: absolute input paths are replaced by labels such as ``<english-dir>/Joel.txt``
+(``ReportWriter.add_label``) in every file written; no absolute path, drive letter or user name is written.
+
+Field contract (apparatus lexical comparison, shared with ``compare.py`` and ``english.py``): each Greek
+apparatus unit carries ``lexical_relation`` ``same`` | ``different`` | ``undetermined``; this module counts and
+renders that field (``unit_lexical_relation``), never infers sameness from ``distinct_lemmas``.
 """
 
 from __future__ import annotations
@@ -42,16 +72,18 @@ import gzip
 import io
 import json
 import os
+import re
 from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
 from .. import catalog
 from .exports import DISTRIBUTION_LOCAL, DISTRIBUTION_OPEN, EXPORT_DIRS
-from .manifest import GENERATOR, GENERATOR_VERSION, display_path, is_within, repo_root, sha256_bytes
+from .manifest import GENERATOR, GENERATOR_VERSION, display_path, is_within, repo_root, sha256_bytes, sha256_file
 from .refs import LANGS, SOURCE_NUMBERING, STATUSES, book as book_info, cv
 
 SCHEMA_BOOK = "saints-trilingual-book/v1"
+SCHEMA_CHAPTER = "saints-trilingual-chapter/v1"
 SCHEMA_QUOTATIONS = "saints-trilingual-quotations/v1"
 SCHEMA_SECTION = "saints-trilingual-summary-section/v1"
 SCHEMA_VERSIONS = "saints-trilingual-versions-summary/v1"
@@ -195,24 +227,144 @@ def strip_volatile(obj: Any) -> Any:
 
 
 # ---------------------------------------------------------------------------------------------------
+# The run marker (output-folder safety)
+# ---------------------------------------------------------------------------------------------------
+
+RUN_MARKER = ".trilingual-output.json"
+RUN_MARKER_SCHEMA = "saints-trilingual-output/v1"
+MODE_OPEN = DISTRIBUTION_OPEN
+MODE_LOCAL = DISTRIBUTION_LOCAL
+#: Scope of the files every run rewrites (summary, manifest, local-only marker): never stale.
+SCOPE_RUN = "run"
+#: Top-level folders whose files are products of this writer.
+PRODUCT_DIRS = ("summary", "quotations", "english", "versions", "bridge", "witnesses")
+VERSION_RECORDS_DIR = "versions/records"
+
+
+def is_product_rel(rel: str) -> bool:
+    """True for a path (relative to an output folder, '/' separators) that this writer produces."""
+    rel = rel.replace("\\", "/")
+    if rel in (SUMMARY_NAME, MANIFEST_NAME, LOCAL_MARKER, RUN_MARKER):
+        return True
+    if rel.split("/", 1)[0] in PRODUCT_DIRS:
+        return True
+    name = rel.rsplit("/", 1)[-1]
+    return name.endswith(("_Trilingual.md", "_Trilingual.json.gz"))
+
+
+def product_files(out: Union[str, Path]) -> List[str]:
+    """Product files present in ``out`` (relative, '/' separators, sorted), the run marker excluded."""
+    root = Path(out)
+    if not root.is_dir():
+        return []
+    found = []
+    for dirpath, _dirs, files in os.walk(root):
+        for f in files:
+            rel = (Path(dirpath) / f).relative_to(root).as_posix()
+            if rel != RUN_MARKER and is_product_rel(rel):
+                found.append(rel)
+    return sorted(found)
+
+
+def read_run_marker(out: Union[str, Path]) -> Optional[Dict[str, Any]]:
+    """The run marker of ``out`` (``RUN_MARKER``) or None; ``OutputRefused`` when one exists but cannot be
+    read (the folder's mode is then unknown)."""
+    p = Path(out) / RUN_MARKER
+    if not p.is_file():
+        return None
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise OutputRefused("the run marker %s is unreadable (%s); the folder's mode is unknown -- use a fresh "
+                            "--out" % (p, type(exc).__name__))
+    if (not isinstance(data, dict) or data.get("schema") != RUN_MARKER_SCHEMA
+            or data.get("mode") not in (MODE_OPEN, MODE_LOCAL) or not isinstance(data.get("files"), list)):
+        raise OutputRefused("the run marker %s is not valid (schema %s with a mode and a file list); use a fresh "
+                            "--out" % (p, RUN_MARKER_SCHEMA))
+    return data
+
+
+def _local_only_hint(out: Path, rels: Sequence[str]) -> List[str]:
+    """Product files of ``out`` that say they hold local-only material (the marker file, a Markdown banner,
+    a JSON ``open_only: false`` / ``distribution: local_only``): for refusal messages."""
+    import re
+    flag = re.compile(r'"open_only"\s*:\s*false|"distribution"\s*:\s*"local_only"|"mode"\s*:\s*"local_only"')
+    hits = []
+    for rel in rels:
+        p = out / rel
+        try:
+            if rel == LOCAL_MARKER:
+                hits.append(rel)
+            elif rel.endswith(".md"):
+                with p.open("rb") as fh:
+                    if b"LOCAL-ONLY OUTPUT" in fh.read(8192):
+                        hits.append(rel)
+            elif rel.endswith(".json.gz"):
+                with gzip.open(p, "rb") as fh:
+                    if flag.search(fh.read(1 << 16).decode("utf-8", "replace")):
+                        hits.append(rel)
+            elif rel.endswith(".json"):
+                with p.open("rb") as fh:
+                    if flag.search(fh.read(1 << 16).decode("utf-8", "replace")):
+                        hits.append(rel)
+        except (OSError, EOFError, ValueError):
+            continue
+    return hits
+
+
+def _short_list(items: Sequence[str], n: int = 6) -> str:
+    items = list(items)
+    return ", ".join(items[:n]) + (" ... (+%d more)" % (len(items) - n) if len(items) > n else "")
+
+
+def scope_matches(scope: Optional[str], claims: Iterable[str]) -> bool:
+    """True when ``scope`` is claimed: equal to a claim, or below a claim ending in ``*``
+    (``compare:psalms:*`` claims every chapter scope of Psalms)."""
+    if not scope:
+        return False
+    for c in claims:
+        if c == scope or (c.endswith("*") and scope.startswith(c[:-1])):
+            return True
+    return False
+
+
+# ---------------------------------------------------------------------------------------------------
 # The writer
 # ---------------------------------------------------------------------------------------------------
 
 class ReportWriter:
-    """Writes files under one checked output folder and remembers what it wrote (for the manifest)."""
+    """Writes files under one checked output folder and remembers what it wrote (for the manifest and the run
+    marker).
+
+    Use: ``ReportWriter(out, open_only, claims=[...])`` (or ``begin(claims)`` before the first write) ->
+    writes (``scope`` names the scope of what follows) -> ``remove_stale()`` -> summary / manifest ->
+    ``write_marker()`` (``finalize()`` does the last two steps for callers without a summary).  ``begin``
+    refuses a folder the rules above do not allow before anything is written (``OutputRefused``)."""
 
     def __init__(self, out: Union[str, Path], open_only: bool = True, *, exports_root: Any = None,
-                 pack_dir: Any = None, inputs: Iterable[Any] = ()) -> None:
+                 pack_dir: Any = None, inputs: Iterable[Any] = (), claims: Optional[Iterable[str]] = None) -> None:
         self.open_only = bool(open_only)
         self.out = check_output_dir(out, open_only=self.open_only, exports_root=exports_root,
                                     pack_dir=pack_dir, inputs=inputs)
         self.written: Dict[str, Dict[str, Any]] = {}
         self._labels: List[Tuple[str, str]] = []
+        self.scope = SCOPE_RUN
+        self.claims: List[str] = []
+        self.previous: Dict[str, Dict[str, Any]] = {}
+        self.previous_marker: Optional[Dict[str, Any]] = None
+        self.removed: List[str] = []
+        self._begun = False
+        if claims is not None:
+            self.begin(claims)
 
     # -- paths ------------------------------------------------------------------------------------
     @property
     def distribution(self) -> str:
         return DISTRIBUTION_OPEN if self.open_only else DISTRIBUTION_LOCAL
+
+    @property
+    def mode(self) -> str:
+        return MODE_OPEN if self.open_only else MODE_LOCAL
 
     def path(self, rel: str) -> Path:
         p = (self.out / rel).resolve()
@@ -220,24 +372,221 @@ class ReportWriter:
             raise OutputRefused("%r leaves the output folder" % rel)
         return p
 
+    # -- the run marker -----------------------------------------------------------------------------
+    def begin(self, claims: Iterable[str] = ()) -> None:
+        """Check the folder against its run marker (module docstring) and remember the scopes this run
+        claims.  Nothing is written.  ``OutputRefused`` names the files and asks for a fresh ``--out``."""
+        self.claims = list(claims)
+        if self._begun:
+            return
+        out = self.out
+        if out.exists() and not out.is_dir():
+            raise OutputRefused("%s exists and is not a folder" % out)
+        marker = read_run_marker(out)
+        products = product_files(out)
+        if marker is None:
+            if products:
+                local = _local_only_hint(out, products)
+                if self.open_only and local:
+                    raise OutputRefused(
+                        "%s holds local-only output (%s) and no run marker; open output must go to another folder "
+                        "(nothing was written)" % (out, _short_list(local)))
+                raise OutputRefused(
+                    "%s holds trilingual output without a run marker (%s: %d file(s), e.g. %s) -- legacy output or "
+                    "files copied in; they cannot be verified, so nothing there is overwritten or removed. Use a "
+                    "fresh --out (nothing was written)" % (out, RUN_MARKER, len(products), _short_list(products)))
+            self.previous, self.previous_marker = {}, None
+            self._begun = True
+            return
+        if marker["mode"] != self.mode:
+            raise OutputRefused(
+                "%s holds %s output (run marker %s); %s output must go to a separate folder (nothing was written)"
+                % (out, "local-only" if marker["mode"] == MODE_LOCAL else "open", RUN_MARKER,
+                   "open" if self.open_only else "local-only"))
+        listed: Dict[str, Dict[str, Any]] = {}
+        for e in marker["files"]:
+            if isinstance(e, dict) and isinstance(e.get("path"), str):
+                listed[e["path"]] = dict(e)
+        unlisted = [r for r in products if r not in listed]
+        if unlisted:
+            local = _local_only_hint(out, unlisted)
+            raise OutputRefused(
+                "%s holds %d product file(s) its run marker does not list (%s)%s; they cannot be verified -- use a "
+                "fresh --out (nothing was written)" % (out, len(unlisted), _short_list(unlisted),
+                                                      ("; local-only: %s" % _short_list(local)) if local else ""))
+        changed = []
+        for rel, e in sorted(listed.items()):
+            p = out / rel
+            if not p.exists():
+                continue
+            if not p.is_file():
+                changed.append("%s (not a file)" % rel)
+            elif e.get("sha256") and sha256_file(p) != e["sha256"]:
+                changed.append(rel)
+        if changed:
+            raise OutputRefused(
+                "%s: %d file(s) changed since the run that wrote them (sha256 differs from the run marker: %s); "
+                "this folder can no longer be vouched for -- use a fresh --out (nothing was written)"
+                % (out, len(changed), _short_list(changed)))
+        if self.open_only and (out / LOCAL_MARKER).exists():
+            raise OutputRefused("%s holds local-only output (%s); write open output to another folder"
+                                % (out, LOCAL_MARKER))
+        self.previous, self.previous_marker = listed, marker
+        self._begun = True
+
+    def previous_scopes(self) -> Dict[str, int]:
+        """{scope: number of files} of the previous run marker."""
+        out: Dict[str, int] = {}
+        for e in self.previous.values():
+            s = str(e.get("scope") or "")
+            out[s] = out.get(s, 0) + 1
+        return dict(sorted(out.items()))
+
+    def stale_files(self) -> List[str]:
+        """Files of the previous marker in a scope this run claims that this run did not rewrite."""
+        out = []
+        for rel, e in sorted(self.previous.items()):
+            if e.get("scope") == SCOPE_RUN or rel in self.written:
+                continue
+            if scope_matches(e.get("scope"), self.claims) and (self.out / rel).exists():
+                out.append(rel)
+        return out
+
+    def remove_stale(self) -> List[str]:
+        """Remove the stale files whose sha256 still equals the marker's; ``OutputRefused`` (nothing removed)
+        when any stale file cannot be removed safely (changed since, no recorded digest, not a file)."""
+        self._ensure_begun()
+        stale = self.stale_files()
+        unsafe, removable = [], []
+        for rel in stale:
+            p = self.out / rel
+            sha = self.previous[rel].get("sha256")
+            if not p.is_file():
+                unsafe.append("%s (not a file)" % rel)
+            elif not sha:
+                unsafe.append("%s (no digest recorded)" % rel)
+            elif sha256_file(p) != sha:
+                unsafe.append("%s (changed since it was written)" % rel)
+            else:
+                removable.append(rel)
+        if unsafe:
+            raise OutputRefused(
+                "%s: %d stale file(s) of an earlier run would be left behind and cannot be removed safely (%s); "
+                "use a fresh --out" % (self.out, len(unsafe), _short_list(unsafe)))
+        for rel in removable:
+            p = self.out / rel
+            try:
+                p.unlink()
+            except OSError as exc:
+                raise OutputRefused("stale file %s could not be removed (%s); use a fresh --out"
+                                    % (rel, type(exc).__name__))
+            self.removed.append(rel)
+            parent = p.parent
+            while parent != self.out and is_within(parent, self.out):
+                try:
+                    parent.rmdir()               # only when empty
+                except OSError:
+                    break
+                parent = parent.parent
+        return list(removable)
+
+    def marker_files(self) -> List[Dict[str, Any]]:
+        files: Dict[str, Dict[str, Any]] = {}
+        for rel, e in self.previous.items():
+            if rel in self.written or rel in self.removed or not (self.out / rel).is_file():
+                continue
+            files[rel] = {"path": rel, "scope": e.get("scope"), "kind": e.get("kind"), "sha256": e.get("sha256")}
+        for rel, rec in self.written.items():
+            files[rel] = {"path": rel, "scope": rec.get("scope"), "kind": rec.get("kind"), "sha256": rec.get("sha256")}
+        if (self.out / MANIFEST_NAME).is_file():
+            files[MANIFEST_NAME] = {"path": MANIFEST_NAME, "scope": SCOPE_RUN, "kind": "manifest_json",
+                                    "sha256": None}
+        return [files[k] for k in sorted(files)]
+
+    def write_marker(self, complete: bool = True) -> Path:
+        """Write the run marker (``RUN_MARKER``): mode and every product file with scope and sha256
+        (``manifest.json`` without a digest: every run rewrites it).  Deterministic (no timestamps)."""
+        self._ensure_begun()
+        marker = {"schema": RUN_MARKER_SCHEMA, "writer": "studio.trilingual.report.ReportWriter",
+                  "mode": self.mode, "open_only": self.open_only,
+                  "note": ("open-licence output: no local-only text, siglum or count" if self.open_only else
+                           "LOCAL-ONLY OUTPUT: may hold restricted material; never commit or publish this folder"),
+                  "rules": "a later run refuses this folder when a listed file changed or an unlisted product file "
+                           "appears; stale files of the scopes a run claims are removed only when unchanged",
+                  "last_run_complete": bool(complete),
+                  "files": self.marker_files()}
+        self.out.mkdir(parents=True, exist_ok=True)
+        p = self.out / RUN_MARKER
+        p.write_bytes(dumps_json(marker))
+        return p
+
+    def finalize(self) -> Path:
+        """``remove_stale()`` then ``write_marker()``."""
+        self.remove_stale()
+        return self.write_marker()
+
+    def _ensure_begun(self) -> None:
+        if not self._begun:
+            self.begin(self.claims)
+
+    # -- labels -----------------------------------------------------------------------------------
     def add_label(self, path: Any, label: str) -> None:
-        """Replace the absolute ``path`` by ``<label>`` inside written payloads."""
+        """Replace the absolute ``path`` by ``<label>`` in every file written (and in ``scrub``)."""
         if path is None or str(path) == "":
             return
         p = Path(path)
-        for s in {str(p), str(p.resolve())}:
-            if len(s) > 1:
+        spellings = {str(p), os.path.abspath(str(p))}
+        try:
+            spellings.add(str(p.resolve()))
+        except OSError:
+            pass
+        spellings |= {x.replace("\\", "/") for x in list(spellings)}
+        for s in spellings:
+            if len(s) > 1 and (s, "<%s>" % label) not in self._labels:
                 self._labels.append((s, "<%s>" % label))
-        self._labels.sort(key=lambda x: -len(x[0]))
+        self._labels.sort(key=lambda x: (-len(x[0]), x[0]))
+        self._label_re = None
+
+    def _compiled(self):
+        import re
+        if getattr(self, "_label_re", None) is None:
+            pats = []
+            self._label_map: Dict[str, str] = {}
+            for prefix, label in self._labels:
+                for form in (prefix, json.dumps(prefix, ensure_ascii=False)[1:-1]):
+                    if form not in self._label_map:
+                        self._label_map[form] = label
+                        pats.append(form)
+            pats.sort(key=len, reverse=True)
+            if pats:
+                # a labelled prefix (raw or JSON-escaped), then -- for Windows spellings only -- the rest of the
+                # path, whose backslashes become '/'
+                self._label_re = re.compile(r"(%s)(?=[\\/\"'\s`)\]|<>,;:]|$)((?:\\{1,2}[^\\\s\"'<>|`]+)*)"
+                                            % "|".join(re.escape(x) for x in pats))
+            else:
+                self._label_re = False
+        return self._label_re
+
+    def _label_sub(self, m: Any) -> str:
+        prefix, tail = m.group(1), m.group(2) or ""
+        if tail and "\\" in prefix:
+            tail = tail.replace("\\\\", "/").replace("\\", "/")
+        return self._label_map[prefix] + tail
+
+    def scrub_text(self, text: str) -> str:
+        """``text`` with every labelled absolute path replaced by its label (also in JSON-escaped form); after
+        a Windows spelling the rest of the path's backslashes become '/'."""
+        rx = self._compiled()
+        if not rx:
+            return text
+        return rx.sub(self._label_sub, text)
 
     def scrub(self, obj: Any) -> Any:
+        """A JSON-ready value with labelled absolute paths replaced (``scrub_text`` on every string)."""
         if not self._labels:
             return obj
         if isinstance(obj, str):
-            for prefix, label in self._labels:
-                if prefix in obj:
-                    obj = obj.replace(prefix, label)
-            return obj.replace("\\", "/") if obj.startswith("<") and "\\" in obj else obj
+            return self.scrub_text(obj)
         if isinstance(obj, dict):
             return {k: self.scrub(v) for k, v in obj.items()}
         if isinstance(obj, list):
@@ -248,33 +597,50 @@ class ReportWriter:
     def mark_local_only(self) -> None:
         if self.open_only:
             return
-        p = self.out / LOCAL_MARKER
-        if not p.exists():
-            self.out.mkdir(parents=True, exist_ok=True)
-            p.write_bytes(("LOCAL-ONLY OUTPUT\n\nThis folder was written with --include-local-only: it may hold "
-                           "text, sigla or counts from local-only sources (Tier 5, NonCommercial, NoDerivatives, "
-                           "unknown licence, the Saints English without a stated licence).  Never commit or "
-                           "publish it.  An open-licence run refuses to write into this folder.\n").encode("utf-8"))
+        saved, self.scope = self.scope, SCOPE_RUN
+        try:
+            self.write_bytes(LOCAL_MARKER, (
+                "LOCAL-ONLY OUTPUT\n\nThis folder was written with --include-local-only: it may hold text, sigla or "
+                "counts from local-only sources (Tier 5, NonCommercial, NoDerivatives, unknown licence, the Saints "
+                "English without a stated licence).  Never commit or publish it.  An open-licence run refuses to "
+                "write into this folder.\n").encode("utf-8"), "local_marker")
+        finally:
+            self.scope = saved
+
+    def _record(self, rel: str, size: int, sha: str, kind: str) -> None:
+        self.written[rel] = {"path": rel, "kind": kind, "bytes": size, "sha256": sha, "scope": self.scope}
 
     def write_bytes(self, rel: str, data: bytes, kind: str) -> Path:
+        self._ensure_begun()
+        rel = Path(rel).as_posix()
         p = self.path(rel)
+        if p.exists() and rel not in self.previous and rel not in self.written:
+            raise OutputRefused("refusing to overwrite %s in %s: no run marker of this folder lists it"
+                                % (rel, self.out))
         p.parent.mkdir(parents=True, exist_ok=True)
         p.write_bytes(data)
-        self.written[Path(rel).as_posix()] = {"path": Path(rel).as_posix(), "kind": kind, "bytes": len(data),
-                                              "sha256": sha256_bytes(data)}
+        self._record(rel, len(data), sha256_bytes(data), kind)
         return p
 
     def write_text(self, rel: str, text: str, kind: str) -> Path:
         if not text.endswith("\n"):
             text += "\n"
-        return self.write_bytes(rel, text.encode("utf-8"), kind)
+        return self.write_bytes(rel, self.scrub_text(text).encode("utf-8"), kind)
 
     def write_json(self, rel: str, obj: Any, kind: str, gz: bool = False, compact: bool = False) -> Path:
         data = dumps_json(obj, compact=compact)
+        if self._labels:
+            data = self.scrub_text(data.decode("utf-8")).encode("utf-8")
         return self.write_bytes(rel, gzip_bytes(data) if gz else data, kind)
 
+    def register_external(self, path: Union[str, Path], kind: str) -> None:
+        """Record a file another writer put under the output folder (``versions.registry.write_records``)."""
+        p = Path(path)
+        rel = p.resolve().relative_to(self.out).as_posix()
+        self._record(rel, p.stat().st_size, sha256_file(p), kind)
+
     def outputs(self) -> List[Dict[str, Any]]:
-        return [self.written[k] for k in sorted(self.written)]
+        return [{k: v for k, v in self.written[k].items()} for k in sorted(self.written)]
 
     def sizes_by_kind(self) -> Dict[str, Dict[str, int]]:
         out: Dict[str, Dict[str, int]] = {}
@@ -378,6 +744,28 @@ def book_json_rel(slug: str) -> str:
     return "%s/%s_Trilingual.json.gz" % (book_dir(slug), b.folder_name)
 
 
+def chapter_json_rel(slug: str, chapter: int) -> str:
+    """The JSON.gz of one chapter compared by ``compare --chapter`` (the book JSON is never rewritten with a
+    subset of the book)."""
+    b = book_info(slug)
+    return "%s/%s_%02d_Trilingual.json.gz" % (book_dir(slug), b.folder_name, int(chapter))
+
+
+def compare_scope(slug: str, chapter: Optional[int] = None) -> str:
+    """Run-marker scope of a whole compared book (``compare:<slug>``) or of one chapter compared alone
+    (``compare:<slug>:<chapter>``)."""
+    slug = book_info(slug).slug
+    return "compare:%s" % slug if chapter is None else "compare:%s:%d" % (slug, int(chapter))
+
+
+def compare_claims(slug: str, chapters: Optional[Sequence[int]] = None) -> List[str]:
+    """Scopes a compare run of ``slug`` claims: the whole book claims the book and every chapter scope (their
+    files become stale and are removed when unchanged); a chapter run claims its chapters only."""
+    if chapters is None:
+        return [compare_scope(slug), compare_scope(slug) + ":*"]
+    return [compare_scope(slug, c) for c in chapters]
+
+
 def english_rel(slug: str, ext: str) -> str:
     b = book_info(slug)
     return "english/%s/%s_English_Check.%s" % (book_dir(slug), b.folder_name, ext)
@@ -426,6 +814,8 @@ def _coverage_text(name: str, p: Mapping[str, Any]) -> str:
     c = p.get("coverage")
     if not c:
         return "%s not compared (`%s`: %s)" % (name, p.get("status"), p.get("reason"))
+    if c.get("status") == "undetermined" or c.get("value") is None or not c.get("a_to_b") or not c.get("b_to_a"):
+        return "%s `undetermined` (%s)" % (name, c.get("reason") or p.get("reason") or "no value")
     a, b = PAIR_SIDES.get(name, ("a", "b"))
     ab, ba = c.get("a_to_b") or {}, c.get("b_to_a") or {}
     return "%s %s (%s→%s %s/%s, %s→%s %s/%s)" % (
@@ -440,6 +830,28 @@ def _support_text(sup: Mapping[str, Any]) -> str:
     return "%d/%d" % (len(sup.get("supported") or []), n) if n else "–"
 
 
+LEXICAL_RELATIONS = ("same", "different", "undetermined")
+LEXICAL_RELATION_TEXT = {"same": "same lemmas", "different": "different lemmas",
+                         "undetermined": "lexical relation undetermined (unresolved words)"}
+
+
+def unit_lexical_relation(u: Mapping[str, Any]) -> str:
+    """The apparatus unit's ``lexical_relation`` (field contract): the unit's own field when present, else
+    derived from its readings -- 'different' when two readings' resolved lemma sets differ (whatever is
+    unresolved), 'same' when every set is identical and no reading has an unresolved token, 'undetermined'
+    otherwise.  Never derived from ``distinct_lemmas`` (display only)."""
+    rel = u.get("lexical_relation")
+    if rel in LEXICAL_RELATIONS:
+        return str(rel)
+    readings = list(u.get("readings") or [])
+    sets = [frozenset(r.get("lemmas") or []) for r in readings]
+    if len(set(sets)) > 1:
+        return "different"
+    if any(r.get("unresolved_tokens") for r in readings):
+        return "undetermined"
+    return "same"
+
+
 def _apparatus_lines(app: Mapping[str, Any]) -> List[str]:
     units = app.get("units") or []
     if not units:
@@ -450,14 +862,19 @@ def _apparatus_lines(app: Mapping[str, Any]) -> List[str]:
         head = "%s" % _ref_text(u.get("source_ref") or (0, 0))
         if u.get("variant_type"):
             head += " · %s" % u["variant_type"]
-        if u.get("same_lemmas"):
-            head += " · same lemmas"
+        rel = unit_lexical_relation(u)
+        head += " · %s" % LEXICAL_RELATION_TEXT[rel]
+        if rel == "different" and u.get("difference_confirmed") is False:
+            head += " (not confirmed: an unresolved word may account for it)"
         readings = []
         for r in u.get("readings") or []:
             wit = ", ".join(r.get("witnesses") or []) or "—"
             txt = "*%s* — %s" % (r.get("reading") or "om.", wit)
             if r.get("apparatus_only"):
                 txt += " (apparatus-only)"
+            unres = r.get("unresolved_content_tokens", r.get("unresolved_tokens")) or []
+            if unres:
+                txt += " [unresolved: %s]" % _plain_list(list(unres))
             if r.get("distinct_lemmas"):
                 txt += " [only here: %s; Hebrew support %s, Latin support %s]" % (
                     ", ".join(r["distinct_lemmas"]), _support_text(r.get("distinct_hebrew_support") or {}),
@@ -467,19 +884,27 @@ def _apparatus_lines(app: Mapping[str, Any]) -> List[str]:
     return out
 
 
-def _keyed_lines(entries: Sequence[Mapping[str, Any]]) -> List[str]:
+def _keyed_lines(entries: Sequence[Mapping[str, Any]], status: Optional[Mapping[str, Any]] = None) -> List[str]:
+    """The keyed-apparatus entries of a verse, each with its provenance as recorded (``verified_by``,
+    ``verified_how``, ``human_signoff``); a line when the keyed file could not be used."""
+    out: List[str] = []
+    st = dict(status or {})
+    if st and st.get("status") not in (None, "available"):
+        out.append("- **Keyed apparatus** `%s`%s: %s" % (
+            st.get("status"), (" (%s)" % st["cause"]) if st.get("cause") else "", st.get("reason") or "no reason given"))
     if not entries:
-        return []
-    out = ["- **Keyed apparatus** (hand-keyed, visually verified entries; apparatus only, never votes):"]
+        return out
+    out.append("- **Keyed apparatus** (hand-keyed entries; apparatus only, never votes):")
     for e in entries:
+        signoff = e.get("human_signoff")
         out.append("  - %s vol. %s part %s (%s) p. %s, %s band: printed `%s` — lemma %s, reading *%s*, sigla %s, "
-                   "%s; verified by %s (%s, %s); %s" % (
+                   "%s; verified by %s: %s (%s); human sign-off: %s; %s" % (
                        e.get("short_title") or e.get("edition"), e.get("volume"), e.get("part"), e.get("year"),
                        e.get("printed_page"), e.get("apparatus_band"),
                        e.get("printed_line") or e.get("reading_as_printed"), e.get("lemma"),
                        e.get("reading_as_printed"), " ".join(e.get("sigla_as_printed") or []),
                        e.get("classification"), e.get("verified_by"), e.get("verified_how"), e.get("verified_on"),
-                       e.get("source_url")))
+                       signoff if signoff else "none recorded", e.get("source_url")))
     return out
 
 
@@ -496,9 +921,16 @@ def _version_lines(versions: Sequence[Mapping[str, Any]]) -> List[str]:
     present = [v for v in versions if v.get("version_id")]
     absent = [v for v in versions if not v.get("version_id")]
     out: List[str] = []
+
+    def absent_text(v: Mapping[str, Any]) -> str:
+        if v.get("reason") == "excluded_from_open_output":
+            return "%s `excluded_from_open_output` · a local-only edition was supplied and is left out of open " \
+                   "output (no text, siglum or count)%s" % (
+                       v.get("family"), "; open editions of the family are shown" if v.get("other_editions_shown") else "")
+        return "%s `%s` · %s" % (v.get("family"), v.get("status"), v.get("reason"))
+
     if absent:
-        out.append("- **Versions** (displayed, never vote): " + "; ".join(
-            "%s `%s` · %s" % (v.get("family"), v.get("status"), v.get("reason")) for v in absent))
+        out.append("- **Versions** (displayed, never vote): " + "; ".join(absent_text(v) for v in absent))
     if present:
         if not absent:
             out.append("- **Versions** (displayed, never vote; one row per edition, never pooled):")
@@ -543,6 +975,13 @@ def verse_markdown(row: Mapping[str, Any]) -> List[str]:
     if pairs:
         out.append("- **Lexical coverage** (statistical; share of bridgeable content lemmas whose bridge partner is "
                    "present): " + " · ".join(_coverage_text(n, p) for n, p in pairs.items()))
+    und = []
+    for name, p in pairs.items():
+        items = [u for u in (p.get("undetermined") or []) if isinstance(u, Mapping)]
+        if items:
+            und.append("%s — %s" % (name, "; ".join("%s: %s" % (u.get("finding"), u.get("reason")) for u in items)))
+    if und:
+        out.append("- **Undetermined** (not computed; never read as a difference): " + " | ".join(und))
     um = []
     for name, p in pairs.items():
         u = p.get("unmatched") or {}
@@ -565,8 +1004,11 @@ def verse_markdown(row: Mapping[str, Any]) -> List[str]:
         a, b = PAIR_SIDES.get(name, ("a", "b"))
         if n["verdict"] == "match":
             nums.append("%s match" % name)
+        elif n["verdict"] == "undetermined":
+            nums.append("%s `undetermined` (%s)" % (name, n.get("reason") or "no reason given"))
         else:
-            nums.append("%s %s (%s only %s; %s only %s)" % (name, n["verdict"], a, _plain_list(n.get("only_a") or [])
+            word = NUMBER_VERDICT_TEXT.get(n["verdict"], n["verdict"])
+            nums.append("%s %s (%s only %s; %s only %s)" % (name, word, a, _plain_list(n.get("only_a") or [])
                                                             or "–", b, _plain_list(n.get("only_b") or []) or "–"))
     if nums:
         out.append("- **Numbers** (heuristic): " + " · ".join(nums))
@@ -602,8 +1044,15 @@ def verse_markdown(row: Mapping[str, Any]) -> List[str]:
         counts = " · ".join("%s %d" % (k, v) for k, v in (summ.get("counts") or {}).items())
         out.append("- **Latin follows** (heuristic, where Greek and Hebrew diverge): %s (%s): %s"
                    % (summ.get("verdict"), counts, items))
+    elif lf.get("status") == "undetermined":
+        streams = [s for s in (lf.get("streams") or []) if isinstance(s, Mapping)]
+        # a language with no text here (NT / Tobit Hebrew) is already in the table: say nothing more then
+        if not streams or any(s.get("cause") != "missing_text" for s in streams):
+            causes = "; ".join("%s %s" % (LANG_NAMES.get(s.get("lang"), s.get("lang")), s.get("cause"))
+                               for s in streams) or (lf.get("reason") or "no reason given")
+            out.append("- **Latin follows** (heuristic) `undetermined`: %s" % causes)
     out.extend(_apparatus_lines(row.get("apparatus") or {}))
-    out.extend(_keyed_lines(row.get("keyed_apparatus") or []))
+    out.extend(_keyed_lines(row.get("keyed_apparatus") or [], row.get("keyed_apparatus_status")))
     out.extend(_version_lines(row.get("versions") or []))
     if out[-1] != "":
         out.append("")
@@ -611,6 +1060,9 @@ def verse_markdown(row: Mapping[str, Any]) -> List[str]:
 
 
 DEFAULT_LENGTH = {"low": 0.6, "high": 1.67}
+NUMBER_VERDICT_TEXT = {"sum_match": "sum match (different items, same total)",
+                       "differ_minor": "minor difference (only a lone idiomatic one / two differs)",
+                       "differ": "differ"}
 
 
 def source_only_markdown(row: Mapping[str, Any]) -> List[str]:
@@ -633,8 +1085,20 @@ def source_only_markdown(row: Mapping[str, Any]) -> List[str]:
     return out
 
 
-def chapter_markdown(ch: Mapping[str, Any], open_only: bool = True) -> str:
-    """The Markdown file of one compared Saints chapter (``compare.ChapterComparison.to_dict()``)."""
+def _chapter_warnings(ch: Mapping[str, Any]) -> List[str]:
+    """Distinct verse warnings of a chapter (context-wide ones repeat on every verse: shown once)."""
+    seen: Dict[Tuple[str, str], int] = {}
+    for r in ch.get("rows") or []:
+        for w in r.get("warnings") or []:
+            if isinstance(w, Mapping):
+                key = (str(w.get("warning")), str(w.get("reason") or ""))
+                seen[key] = seen.get(key, 0) + 1
+    return ["- `%s` (%d verse(s)): %s" % (k[0], n, k[1] or "no reason given") for k, n in sorted(seen.items())]
+
+
+def chapter_markdown(ch: Mapping[str, Any], open_only: bool = True, data_name: Optional[str] = None) -> str:
+    """The Markdown file of one compared Saints chapter (``compare.ChapterComparison.to_dict()``).
+    ``data_name``: the JSON file next to it holding the data (default: the book JSON)."""
     slug = ch["book"]
     b = book_info(slug)
     lines = ["# %s %d — Greek · Hebrew · Latin (Saints.Bible numbering)" % (b.title, ch["chapter"]), ""]
@@ -646,9 +1110,12 @@ def chapter_markdown(ch: Mapping[str, Any], open_only: bool = True) -> str:
     lines.extend(md_table(["Language"] + list(STATUSES),
                           [[LANG_NAMES[l]] + [str((counts.get(l) or {}).get(s, 0)) for s in STATUSES] for l in LANGS]))
     lines.append("")
-    lines.append("Book data: `%s` (this folder). Inputs, hashes and thresholds: [%s](../../%s)." % (
-        book_json_rel(slug).rsplit("/", 1)[-1], SUMMARY_NAME, SUMMARY_NAME))
+    lines.append("Data: `%s` (this folder). Inputs, hashes and thresholds: [%s](../../%s)." % (
+        data_name or book_json_rel(slug).rsplit("/", 1)[-1], SUMMARY_NAME, SUMMARY_NAME))
     lines.append("")
+    warns = _chapter_warnings(ch)
+    if warns:
+        lines += ["**Warnings** (the comparison ran; these parts are missing or doubtful):"] + warns + [""]
     for r in ch.get("rows") or []:
         if r.get("kind") == "source_only":
             lines.extend(source_only_markdown(r))
@@ -675,8 +1142,10 @@ def compare_stats(book: Mapping[str, Any], min_bridgeable: int = 3) -> Dict[str,
     sum and a histogram of the eligible values rounded to 2 decimals."""
     st: Dict[str, Any] = {"book": book.get("book"), "chapters": 0, "saints_verses": 0, "source_only_rows": {},
                           "status_counts": {}, "reason_counts": {}, "pair_status": {}, "coverage": {},
-                          "signals": {}, "pack_filing": {}, "latin_follows": {}, "apparatus": {},
-                          "keyed_entries": 0, "versions": {}, "version_records": {}}
+                          "signals": {}, "pack_filing": {}, "latin_follows": {},
+                          "latin_follows_undetermined_causes": {}, "apparatus": {}, "pair_undetermined": {},
+                          "numbers": {}, "keyed_entries": 0, "keyed_status": {}, "versions": {},
+                          "version_records": {}}
     for ch in book.get("chapters") or []:
         st["chapters"] += 1
         for r in ch.get("rows") or []:
@@ -690,6 +1159,12 @@ def compare_stats(book: Mapping[str, Any], min_bridgeable: int = 3) -> Dict[str,
                 _bump(st["pack_filing"], lang, v.get("pack_filing") or "none")
             for name, p in (r.get("pairs") or {}).items():
                 _bump(st["pair_status"], name, p.get("status"))
+                for u in p.get("undetermined") or []:
+                    if isinstance(u, Mapping):
+                        _bump(st["pair_undetermined"], name, str(u.get("finding") or "?"))
+                nv = (p.get("numbers") or {}).get("verdict")
+                if nv not in (None, "none"):
+                    _bump(st["numbers"], name, nv)
                 c = p.get("coverage")
                 if c and c.get("value") is not None:
                     cov = st["coverage"].setdefault(name, {"with_value": 0, "eligible": 0, "eligible_sum": 0.0,
@@ -705,30 +1180,43 @@ def compare_stats(book: Mapping[str, Any], min_bridgeable: int = 3) -> Dict[str,
             if lf.get("status") == "computed":
                 _bump(st["latin_follows"], (lf.get("summary") or {}).get("verdict") or "?")
             else:
-                _bump(st["latin_follows"], "not_applicable")
+                _bump(st["latin_follows"], "undetermined")
+                streams = [s for s in (lf.get("streams") or []) if isinstance(s, Mapping)]
+                if not streams:
+                    _bump(st["latin_follows_undetermined_causes"], "no_stream_cause")
+                for s_ in streams:
+                    _bump(st["latin_follows_undetermined_causes"], "%s:%s" % (s_.get("lang"), s_.get("cause")))
             app = r.get("apparatus") or {}
             units = app.get("units") or []
             if units:
                 _bump(st["apparatus"], "verses_with_units")
                 _bump(st["apparatus"], "units", n=len(units))
-                _bump(st["apparatus"], "same_lemmas_units", n=sum(1 for u in units if u.get("same_lemmas")))
+                for u in units:
+                    _bump(st["apparatus"], "lexical_relation", unit_lexical_relation(u))
                 rd = [x for u in units for x in (u.get("readings") or [])]
                 _bump(st["apparatus"], "readings", n=len(rd))
                 _bump(st["apparatus"], "apparatus_only_readings", n=sum(1 for x in rd if x.get("apparatus_only")))
             st["keyed_entries"] += len(r.get("keyed_apparatus") or [])
+            ks = (r.get("keyed_apparatus_status") or {}).get("status")
+            if ks:
+                _bump(st["keyed_status"], str(ks))
             for v in r.get("versions") or []:
                 _bump(st["versions"], v.get("family") or "?", v.get("status") or "?")
                 if v.get("version_id"):
                     _bump(st["version_records"], v["version_id"], v.get("status") or "?")
     for cov in st["coverage"].values():
         cov["hist"] = dict(sorted(cov["hist"].items()))
-    for k in ("status_counts", "pack_filing", "signals", "pair_status"):
+    if "lexical_relation" in st["apparatus"]:
+        st["apparatus"]["lexical_relation"] = dict(sorted(st["apparatus"]["lexical_relation"].items()))
+    for k in ("status_counts", "pack_filing", "signals", "pair_status", "pair_undetermined", "numbers"):
         st[k] = {a: dict(sorted(b.items())) for a, b in sorted(st[k].items())}
     st["reason_counts"] = {l: {s: dict(sorted(r.items())) for s, r in sorted(v.items())}
                            for l, v in sorted(st["reason_counts"].items())}
     st["versions"] = {f: dict(sorted(v.items())) for f, v in sorted(st["versions"].items())}
     st["version_records"] = {f: dict(sorted(v.items())) for f, v in sorted(st["version_records"].items())}
     st["latin_follows"] = dict(sorted(st["latin_follows"].items()))
+    st["latin_follows_undetermined_causes"] = dict(sorted(st["latin_follows_undetermined_causes"].items()))
+    st["keyed_status"] = dict(sorted(st["keyed_status"].items()))
     st["source_only_rows"] = dict(sorted(st["source_only_rows"].items()))
     return st
 
@@ -754,19 +1242,65 @@ def book_payload(book: Mapping[str, Any], *, open_only: bool, parameters: Mappin
     }
 
 
+def chapter_payload(book: Mapping[str, Any], ch: Mapping[str, Any], *, open_only: bool,
+                    parameters: Mapping[str, Any], inputs: Sequence[Mapping[str, Any]] = ()) -> Dict[str, Any]:
+    """The JSON of one chapter compared alone (``compare --chapter``): the book payload's fields with one
+    chapter and ``scope`` saying so (book medians are still measured on the whole book)."""
+    d = book_payload(dict(book, chapters=[ch]), open_only=open_only, parameters=parameters, inputs=inputs)
+    d["schema"] = SCHEMA_CHAPTER
+    d["scope"] = {"whole_book": False, "chapter": int(ch["chapter"]),
+                  "note": "one chapter compared alone; book-level medians (length ratio) are measured on the "
+                          "whole book, so the rows equal those of a whole-book run"}
+    return d
+
+
 def write_compare_book(writer: ReportWriter, book: Mapping[str, Any], *, parameters: Mapping[str, Any],
-                       inputs: Sequence[Mapping[str, Any]] = ()) -> Dict[str, Any]:
-    """Write one Markdown file per compared chapter and the book's JSON.gz; return ``compare_stats``."""
+                       inputs: Sequence[Mapping[str, Any]] = (), section_inputs: Optional[Sequence[Mapping[str, Any]]] = None,
+                       whole_book: bool = True) -> Dict[str, Any]:
+    """Write a compared book (``compare.BookComparison.to_dict()``) with its summary section(s).
+
+    ``whole_book`` (every chapter compared): one Markdown file per chapter, the book's JSON.gz and the section
+    ``compare_section_name`` (scope ``compare:<slug>``).  Otherwise (``compare --chapter``) each chapter is
+    written alone: its Markdown, its own JSON.gz (``chapter_json_rel``; the book JSON is never rewritten with
+    a subset) and its section ``compare_chapter_section_name`` (scope ``compare:<slug>:<chapter>``).
+    Returns ``compare_stats`` of everything written (``chapters_written``)."""
     slug = book["book"]
-    for ch in book.get("chapters") or []:
-        writer.write_text(chapter_md_rel(slug, ch["chapter"]), chapter_markdown(ch, writer.open_only),
-                          "compare_chapter_md")
-    payload = book_payload(book, open_only=writer.open_only, parameters=parameters, inputs=inputs)
-    writer.write_json(book_json_rel(slug), payload, "compare_book_json_gz", gz=True, compact=True)
     mb = int(((parameters.get("thresholds") or {}).get("low_lexical_coverage") or {}).get("min_bridgeable", 3))
-    stats = compare_stats(book, mb)
-    stats["chapters_written"] = [int(ch["chapter"]) for ch in book.get("chapters") or []]
-    return stats
+    sec_inputs = inputs if section_inputs is None else section_inputs
+    saved = writer.scope
+    try:
+        if whole_book:
+            writer.scope = compare_scope(slug)
+            for ch in book.get("chapters") or []:
+                writer.write_text(chapter_md_rel(slug, ch["chapter"]), chapter_markdown(ch, writer.open_only),
+                                  "compare_chapter_md")
+            payload = book_payload(book, open_only=writer.open_only, parameters=parameters, inputs=inputs)
+            writer.write_json(book_json_rel(slug), payload, "compare_book_json_gz", gz=True, compact=True)
+            stats = compare_stats(book, mb)
+            stats["whole_book"] = True
+            stats["chapters_written"] = [int(ch["chapter"]) for ch in book.get("chapters") or []]
+            write_section(writer, compare_section_name(slug), stats, inputs=sec_inputs, parameters=parameters)
+            return stats
+        for ch in book.get("chapters") or []:
+            c = int(ch["chapter"])
+            writer.scope = compare_scope(slug, c)
+            jrel = chapter_json_rel(slug, c)
+            writer.write_text(chapter_md_rel(slug, c), chapter_markdown(ch, writer.open_only,
+                                                                        jrel.rsplit("/", 1)[-1]),
+                              "compare_chapter_md")
+            writer.write_json(jrel, chapter_payload(book, ch, open_only=writer.open_only, parameters=parameters,
+                                                    inputs=inputs), "compare_chapter_json_gz", gz=True, compact=True)
+            cst = compare_stats(dict(book, chapters=[ch]), mb)
+            cst["whole_book"] = False
+            cst["chapters_written"] = [c]
+            write_section(writer, compare_chapter_section_name(slug, c), cst, inputs=sec_inputs,
+                          parameters=parameters)
+        stats = compare_stats(book, mb)
+        stats["whole_book"] = False
+        stats["chapters_written"] = [int(ch["chapter"]) for ch in book.get("chapters") or []]
+        return stats
+    finally:
+        writer.scope = saved
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -934,6 +1468,15 @@ def _finding_text(f: Mapping[str, Any]) -> str:
     if f.get("kind") == "apparatus_translation_impact" and d.get("draft_note"):
         extra = " (singular apparatus witness)" if d.get("singular_apparatus_witness") else ""
         return str(d["draft_note"]) + extra
+    if f.get("kind") == "apparatus_impact_undetermined":
+        return ("lexical relation `undetermined`: resolved lemmas agree, unresolved words could hide a "
+                "difference (adopted: %s; reading *%s* — %s: %s)%s" % (
+                    _plain_list(d.get("unresolved_adopted") or []) or "–", d.get("reading"),
+                    ", ".join(d.get("witnesses") or []) or "—",
+                    _plain_list(d.get("unresolved_reading") or []) or "–",
+                    (" · spelling-similar pairs (information only): %s" % ", ".join(
+                        "%s/%s" % tuple(x) for x in d.get("spelling_similar") or [] if len(x) == 2))
+                    if d.get("spelling_similar") else ""))
     if f.get("kind") == "number_mismatch":
         return "English only %s; Greek only %s%s" % (
             _plain_list(d.get("english_only") or []) or "–", _plain_list(d.get("greek_only") or []) or "–",
@@ -1021,9 +1564,8 @@ VERSIONS_MD = "versions/VERSIONS-SUMMARY.md"
 
 def versions_payload(registry: Any, *, open_only: bool, inputs: Sequence[Mapping[str, Any]] = ()) -> Dict[str, Any]:
     from .versions import registry as R
+    # ``source_path`` is portable (relative to the input root); ``source_label`` names the input
     records = [] if registry is None else registry.records_summary(open_only=open_only)
-    for r in records:
-        r.pop("source_path", None)
     tv = getattr(registry, "tvtms", None) if registry is not None else None
     if tv is None:
         from .versions import tvtms as T
@@ -1091,23 +1633,26 @@ def write_versions_summary(writer: ReportWriter, registry: Any,
 
 
 def write_version_records(writer: ReportWriter, registry: Any) -> List[str]:
-    """One JSON.gz per record (with text) under ``versions/records/`` (``versions import``).  Open mode writes
-    open records only (``registry.records(open_only=True)``)."""
-    import re
-    written = []
-    used = set()
-    for r in registry.records(open_only=writer.open_only):
-        name = re.sub(r"[^A-Za-z0-9._-]+", "_", r.id).strip("_") or "record"
-        base, n = name, 2
-        while name.lower() in used:
-            name, n = "%s_%d" % (base, n), n + 1
-        used.add(name.lower())
-        d = writer.scrub(r.to_dict(include_text=True))
-        d.pop("source_path", None)
-        rel = "versions/records/%s.json.gz" % name
-        writer.write_json(rel, d, "version_record_json_gz", gz=True, compact=True)
-        written.append(rel)
-    return written
+    """The version records (with text) under ``versions/records/`` (``versions import``), written by
+    ``versions.registry.write_records``: one plain JSON per record, ``versions-index.json`` and the export
+    marker, with the registry's isolation rules (``check_export_target``: an open export refuses a folder
+    holding local-only records, a local-only export refuses an open one; stale records are removed only
+    when unchanged).  Open mode writes open records only.  ``versions.registry.ExportIsolationError`` (a
+    ``ValueError``) propagates; nothing is written then.  Returns the relative paths written."""
+    from .versions import registry as R
+    target = writer.path(VERSION_RECORDS_DIR)
+    if not is_within(target, writer.out):
+        raise OutputRefused("%s leaves the output folder" % VERSION_RECORDS_DIR)
+    writer._ensure_begun()
+    paths = R.write_records(registry.records(open_only=False), target, open_only=writer.open_only,
+                            include_text=True)
+    saved, writer.scope = writer.scope, "versions-records"
+    try:
+        for p in paths:
+            writer.register_external(p, "version_records_export")
+    finally:
+        writer.scope = saved
+    return sorted(Path(p).resolve().relative_to(writer.out).as_posix() for p in paths)
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -1160,7 +1705,11 @@ def write_bridge(writer: ReportWriter, bridge: Any, lemmatizer: Any = None, incl
     writer.write_text(BRIDGE_MD, bridge_markdown(payload), "bridge_summary_md")
     if include_links:
         full = strip_volatile(bridge.to_dict())
-        writer.write_json(BRIDGE_JSON, full, "bridge_json_gz", gz=True, compact=True)
+        saved, writer.scope = writer.scope, "bridge-links"
+        try:
+            writer.write_json(BRIDGE_JSON, full, "bridge_json_gz", gz=True, compact=True)
+        finally:
+            writer.scope = saved
     return {"links": payload["bridge"]["links"], "linked": payload["bridge"]["linked"],
             "units": {k: (v or {}).get("units") for k, v in (payload["bridge"]["stats"] or {}).items()},
             "params": payload["bridge"]["params"],
@@ -1218,6 +1767,10 @@ def section_rel(name: str) -> str:
 def compare_section_name(slug: str) -> str:
     b = book_info(slug)
     return "compare-%02d-%s" % (b.order, b.slug)
+
+
+def compare_chapter_section_name(slug: str, chapter: int) -> str:
+    return "%s-c%03d" % (compare_section_name(slug), int(chapter))
 
 
 def english_section_name(slug: str) -> str:
@@ -1291,22 +1844,46 @@ def _hist_quantiles(hist: Mapping[str, int], qs: Sequence[float]) -> Dict[str, O
     return out
 
 
+COMPARE_COUNT_KEYS = ("source_only_rows", "status_counts", "reason_counts", "pair_status", "pair_undetermined",
+                      "coverage", "signals", "pack_filing", "latin_follows", "latin_follows_undetermined_causes",
+                      "numbers", "apparatus", "keyed_status", "versions", "version_records")
+
+
 def aggregate_compare(sections: Mapping[str, Mapping[str, Any]]) -> Dict[str, Any]:
-    books = [s for name, s in sorted(sections.items()) if name.startswith("compare-")]
-    agg: Dict[str, Any] = {"books": [], "chapters": 0, "saints_verses": 0}
-    counts: Dict[str, Any] = {}
-    for s in books:
+    """Counts of every compare section.  A book is counted once: from its whole-book section when there is
+    one (its chapter sections are then ignored), else from its chapter sections (``partial`` lists those
+    books with the chapters compared)."""
+    whole: Dict[str, Mapping[str, Any]] = {}
+    parts: Dict[str, List[Mapping[str, Any]]] = {}
+    for name, s in sorted(sections.items()):
+        if not name.startswith("compare-"):
+            continue
         d = s.get("data") or {}
-        agg["books"].append(d.get("book"))
-        agg["chapters"] += int(d.get("chapters") or 0)
-        agg["saints_verses"] += int(d.get("saints_verses") or 0)
-        _merge_counts(counts, {k: d.get(k) or {} for k in ("source_only_rows", "status_counts", "reason_counts",
-                                                           "pair_status", "coverage", "signals", "pack_filing",
-                                                           "latin_follows", "apparatus", "versions",
-                                                           "version_records")})
-        counts["keyed_entries"] = counts.get("keyed_entries", 0) + int(d.get("keyed_entries") or 0)
+        slug = str(d.get("book"))
+        if d.get("whole_book", True) and not re.search(r"-c\d{3}$", name):
+            whole[slug] = d
+        else:
+            parts.setdefault(slug, []).append(d)
+    agg: Dict[str, Any] = {"books": [], "partial": {}, "chapters": 0, "saints_verses": 0}
+    counts: Dict[str, Any] = {}
+    order = sorted(set(whole) | set(parts), key=lambda x: (book_info(x).order if x in _known_slugs() else 999, x))
+    for slug in order:
+        datas = [whole[slug]] if slug in whole else parts.get(slug, [])
+        agg["books"].append(slug)
+        if slug not in whole:
+            agg["partial"][slug] = sorted(int(c) for d in datas for c in (d.get("chapters_written") or []))
+        for d in datas:
+            agg["chapters"] += int(d.get("chapters") or 0)
+            agg["saints_verses"] += int(d.get("saints_verses") or 0)
+            _merge_counts(counts, {k: d.get(k) or {} for k in COMPARE_COUNT_KEYS})
+            counts["keyed_entries"] = counts.get("keyed_entries", 0) + int(d.get("keyed_entries") or 0)
     agg.update(counts)
     return agg
+
+
+def _known_slugs() -> set:
+    from .refs import books as _books
+    return {b.slug for b in _books()}
 
 
 def _inputs_table(sections: Mapping[str, Mapping[str, Any]]) -> List[List[Any]]:
@@ -1344,8 +1921,10 @@ def summary_markdown(sections: Mapping[str, Mapping[str, Any]], open_only: bool 
     comp = aggregate_compare(sections)
     if comp["books"]:
         lines += ["## Comparison (`compare`)", ""]
+        names = [b + (" (chapters %s only)" % ", ".join(str(c) for c in comp["partial"][b])
+                      if b in (comp.get("partial") or {}) else "") for b in comp["books"]]
         lines.append("Books: %d (%s) · Saints chapters: %d · Saints verses: %d · source-only rows: %s" % (
-            len(comp["books"]), ", ".join(comp["books"]), comp["chapters"], comp["saints_verses"],
+            len(comp["books"]), ", ".join(names), comp["chapters"], comp["saints_verses"],
             ", ".join("%s %d" % (LANG_NAMES.get(k, k), v) for k, v in (comp.get("source_only_rows") or {}).items())
             or "0"))
         lines.append("")
@@ -1368,6 +1947,23 @@ def summary_markdown(sections: Mapping[str, Mapping[str, Any]], open_only: bool 
         lines.extend(md_table(["Pair"] + list(STATUSES), [[p] + [(ps.get(p) or {}).get(s, 0) for s in STATUSES]
                                                           for p in sorted(ps)]))
         lines.append("")
+        pu = comp.get("pair_undetermined") or {}
+        if pu:
+            lines += ["Findings left `undetermined` (not computed for the stated reason; never read as a difference), "
+                      "per pair and finding, in Saints verses:", ""]
+            lines.extend(md_table(["Pair", "Finding", "Saints verses"],
+                                  [[p, f, n] for p in sorted(pu) for f, n in sorted(pu[p].items())]))
+            lines.append("")
+        nm = comp.get("numbers") or {}
+        if nm:
+            lines += ["Numbers (heuristic; verdict per pair and Saints verse; `differ_minor` = the only difference is "
+                      "a lone idiomatic one / two, shown apart from `differ`):", ""]
+            verdicts = [v for v in ("match", "sum_match", "differ_minor", "differ", "undetermined")
+                        if any(v in (nm.get(p) or {}) for p in nm)]
+            verdicts += sorted({v for p in nm for v in (nm.get(p) or {})} - set(verdicts))
+            lines.extend(md_table(["Pair"] + verdicts, [[p] + [(nm.get(p) or {}).get(v, 0) for v in verdicts]
+                                                        for p in sorted(nm)]))
+            lines.append("")
         lines += ["### Lexical coverage (statistical)", "",
                   "Coverage of a pair = the smaller of the two directions' share of bridgeable content lemmas whose "
                   "bridge partner is present. *Eligible* verses have at least the stated number of bridgeable lemmas "
@@ -1397,10 +1993,23 @@ def summary_markdown(sections: Mapping[str, Mapping[str, Any]], open_only: bool 
         lf = comp.get("latin_follows") or {}
         lines.append("Latin follows (heuristic; verdict per Saints verse): " +
                      (" · ".join("%s %d" % (k, v) for k, v in sorted(lf.items())) or "none"))
-        app = comp.get("apparatus") or {}
+        lfc = comp.get("latin_follows_undetermined_causes") or {}
+        if lfc:
+            lines.append("Latin follows `undetermined`, by language stream and cause (a verse may have several): " +
+                         " · ".join("%s %d" % (k, v) for k, v in sorted(lfc.items())))
+        app = dict(comp.get("apparatus") or {})
+        rel = app.pop("lexical_relation", {}) or {}
         lines.append("Greek apparatus units shown (Old Testament; informational, never a vote): " +
                      (" · ".join("%s %d" % (k, v) for k, v in sorted(app.items())) or "none"))
-        lines.append("Keyed apparatus entries shown: %d" % int(comp.get("keyed_entries") or 0))
+        if rel:
+            lines.append("Apparatus units by lexical relation of their readings (`same` = every resolved lemma set "
+                         "equal and nothing unresolved; `different` = two resolved sets differ; `undetermined` = "
+                         "sets equal so far but unresolved words): " +
+                         " · ".join("%s %d" % (k, int(rel.get(k, 0))) for k in LEXICAL_RELATIONS))
+        ks = comp.get("keyed_status") or {}
+        lines.append("Keyed apparatus entries shown: %d%s" % (int(comp.get("keyed_entries") or 0), (
+            " (keyed file status per Saints verse: %s)" % " · ".join("%s %d" % (k, v) for k, v in sorted(ks.items())))
+            if any(k != "available" for k in ks) else ""))
         vs = comp.get("versions") or {}
         lines.append("Versions (per Saints verse and family; never vote): " +
                      ("; ".join("%s: %s" % (f, ", ".join("%s %d" % (k, v) for k, v in sorted(c.items())))
@@ -1497,7 +2106,7 @@ def output_sizes(out: Union[str, Path]) -> Dict[str, Dict[str, int]]:
     kinds: Dict[str, Dict[str, int]] = {}
 
     def kind_of(rel: str) -> Optional[str]:
-        if rel in (SUMMARY_NAME, MANIFEST_NAME, LOCAL_MARKER):
+        if rel in (SUMMARY_NAME, MANIFEST_NAME, LOCAL_MARKER, RUN_MARKER):
             return None
         if rel.startswith(SECTIONS_DIR + "/"):
             return "summary sections (json)"
@@ -1506,13 +2115,15 @@ def output_sizes(out: Union[str, Path]) -> Dict[str, Dict[str, int]]:
         if rel.startswith("english/"):
             return "english (%s)" % ("json.gz" if rel.endswith(".gz") else "md")
         if rel.startswith("versions/records/"):
-            return "version records (json.gz)"
+            return "version records (json)"
         if rel.startswith("versions/"):
             return "versions summary"
         if rel.startswith("bridge/"):
             return "bridge (%s)" % ("json.gz" if rel.endswith(".gz") else "summary")
         if rel.startswith("witnesses/"):
             return "witness manifest"
+        if re.search(r"_\d+_Trilingual\.json\.gz$", rel):
+            return "compare chapter json.gz"
         if rel.endswith("_Trilingual.json.gz"):
             return "compare book json.gz"
         if rel.endswith("_Trilingual.md"):
@@ -1533,22 +2144,37 @@ def output_sizes(out: Union[str, Path]) -> Dict[str, Dict[str, int]]:
 
 
 def write_summary(writer: ReportWriter) -> Path:
-    """(Re)build ``TRILINGUAL-SUMMARY.md`` from every section file of the output folder."""
+    """(Re)build ``TRILINGUAL-SUMMARY.md`` from every section file of the output folder (call after
+    ``ReportWriter.remove_stale``, so removed sections are not counted)."""
     sections = load_sections(writer.out, writer.open_only)
-    text = summary_markdown(sections, writer.open_only, output_sizes(writer.out))
-    return writer.write_text(SUMMARY_NAME, writer.scrub(text), "summary_md")
+    saved, writer.scope = writer.scope, SCOPE_RUN
+    try:
+        text = summary_markdown(sections, writer.open_only, output_sizes(writer.out))
+        return writer.write_text(SUMMARY_NAME, text, "summary_md")
+    finally:
+        writer.scope = saved
 
 
 def write_manifest(writer: ReportWriter, manifest: Mapping[str, Any]) -> Path:
-    """``manifest.json`` (the only output with timestamps); not listed in its own ``outputs``."""
+    """``manifest.json`` (the only output with timestamps); not listed in its own ``outputs``.  Labelled
+    paths become their labels and any other absolute path ``<path>/<name>``
+    (``versions.registry.scrub_paths``): the manifest carries portable provenance only."""
+    from .versions.registry import scrub_paths
+    writer._ensure_begun()
+    text = writer.scrub_text(dumps_json(dict(manifest)).decode("utf-8"))
+    text = scrub_paths(text)
+    json.loads(text)                      # still JSON
     p = writer.path(MANIFEST_NAME)
+    if p.exists() and MANIFEST_NAME not in writer.previous:
+        raise OutputRefused("refusing to overwrite %s in %s: no run marker of this folder lists it"
+                            % (MANIFEST_NAME, writer.out))
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_bytes(dumps_json(dict(manifest)))
+    p.write_bytes(text.encode("utf-8"))
     return p
 
 
 __all__ = [
-    "SCHEMA_BOOK", "SCHEMA_QUOTATIONS", "SCHEMA_SECTION", "SCHEMA_VERSIONS", "SCHEMA_BRIDGE", "SUMMARY_NAME",
+    "SCHEMA_BOOK", "SCHEMA_CHAPTER", "SCHEMA_QUOTATIONS", "SCHEMA_SECTION", "SCHEMA_VERSIONS", "SCHEMA_BRIDGE", "SUMMARY_NAME",
     "MANIFEST_NAME", "LOCAL_MARKER", "SECTIONS_DIR", "OutputRefused", "protected_dirs", "check_output_dir",
     "dumps_json", "gzip_bytes", "strip_volatile", "ReportWriter", "md_cell", "md_table", "book_dir",
     "chapter_md_rel", "book_json_rel", "english_rel", "verse_markdown", "source_only_markdown",
@@ -1560,4 +2186,8 @@ __all__ = [
     "WITNESS_MD", "witness_markdown", "write_witness_manifest", "section_rel", "compare_section_name",
     "english_section_name", "SECTION_INPUT_KEYS", "compact_input", "write_section", "load_sections", "aggregate_compare", "summary_markdown",
     "output_sizes", "write_summary", "write_manifest",
+    "RUN_MARKER", "RUN_MARKER_SCHEMA", "SCOPE_RUN", "VERSION_RECORDS_DIR", "is_product_rel", "product_files",
+    "read_run_marker", "scope_matches", "chapter_json_rel", "compare_scope", "compare_claims", "chapter_payload",
+    "compare_chapter_section_name", "COMPARE_COUNT_KEYS", "LEXICAL_RELATIONS", "unit_lexical_relation",
+    "NUMBER_VERDICT_TEXT",
 ]

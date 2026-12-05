@@ -45,12 +45,17 @@ default) and the Concordance pack (``pack.ConcordancePack``):
   default: see "Numbers" below);
 * proper names (``name_unmatched``, heuristic): English capitalised names against the Greek PROPN lemmas
   the pack files under the verse, by gloss or transliteration similarity (threshold ``NAME_THRESHOLD``);
-* Greek apparatus units with translation impact (``apparatus_translation_impact``): a variant whose
-  content words differ from the adopted text's after orthographic normalisation (accents, breathings,
-  case, itacism, movable nu, elision, assimilation, doubled letters), with a DRAFT English note; two
-  words count as one when they resolve to one pack lemma or, unresolved, they are spelt alike
-  (``SPELLING_SIMILARITY``); a transcription given with its expansion (``θυ̅ (= θεοῦ)``) is compared
-  expanded; a reading of one apparatus-only witness is marked ``singular_apparatus_witness``;
+* Greek apparatus units with translation impact (``apparatus_translation_impact``): a content variant
+  (not only orthography -- accents, breathings, case, itacism, movable nu, elision, assimilation, doubled
+  letters --, word order or function words) whose lexical relation to the adopted text is ``different``,
+  with a DRAFT English note.  The relation is three-way (``lexical_diff``, the field contract shared with
+  ``compare.py``): words spelt alike after orthographic normalisation are one word; then ``same`` = equal
+  resolved pack-lemma sets and no unresolved content word, ``different`` = the resolved sets differ,
+  ``undetermined`` = the sets agree but an unresolved word could hide a difference (finding
+  ``apparatus_impact_undetermined``, reason ``unresolved_content_words``, never counted as same lemmas or as
+  a translation impact; spelling similarity, ``SPELLING_SIMILARITY``, is listed as information only).  A
+  transcription given with its expansion (``θυ̅ (= θεοῦ)``) is compared expanded; a reading of one
+  apparatus-only witness is marked ``singular_apparatus_witness``;
 * ``english_may_follow_rival_reading`` (heuristic, rule in ``RIVAL_RULE``; prepositions, particles,
   number words and the copula are no evidence);
 * ``base_difference_lexical`` (heuristic, rule in ``LEXICAL_RULE``; OFF by default, see below): an English
@@ -113,8 +118,11 @@ In open-licence output (``open_only=True``, the default) of a ``local_only`` Eng
 names, matched gloss words, the stated-base sentence, title, header lines, headings and verse text are
 withheld (``WITHHELD``; ``english_fragments: 'withheld'``), ``include_text`` is ignored; finding kinds,
 statuses, labels, refs, values, Greek words and pack lemma data stay.  With the owner's declaration, or in a
-local report (``open_only=False``), the fragments are included.  Open output carries portable paths only (the
-English file's pinned path or name).  Greek sigla come only through the open gate of ``ExportsReader``.
+local report (``open_only=False``), the fragments are included.  Open and local reports carry portable
+paths only (the English file's pinned path or name; chapter exports relative to the exports root).  Greek
+sigla come only through the open gate of ``ExportsReader``.  The English stays ``local_only`` by default
+(owner decision: the repository states no licence); the CLI writes English reports only to local output
+(``--include-local-only``) unless the owner declares it open.
 """
 
 from __future__ import annotations
@@ -2151,10 +2159,11 @@ class EnglishBookReport:
         """Plain data.  ``redact_english`` (default ``english_redacted``): no English words of the source
         anywhere -- number words, names, matched gloss words, the stated-base sentence, headings and verse
         text are withheld (``WITHHELD``), ``include_text`` is ignored; finding kinds, statuses, labels, refs,
-        values, Greek words and pack lemma data stay.  ``english_fragments`` says which applied.  In open
-        output (``open_only``) paths are portable (the English file's pinned path or name)."""
+        values, Greek words and pack lemma data stay.  ``english_fragments`` says which applied.  Paths are
+        always portable, in open and local reports alike: the English file's pinned path or its name, the
+        chapter export relative to the exports root -- never an absolute path, drive letter or user name."""
         redact = self.english_redacted if redact_english is None else bool(redact_english)
-        eng = (self.english.to_dict(include_text, redact=redact, portable=self.open_only)
+        eng = (self.english.to_dict(include_text, redact=redact, portable=True)
                if self.english is not None else None)
         bd = _plain(self.base_difference) if self.base_difference else None
         if redact:
@@ -2355,47 +2364,81 @@ def _rival_evidence(g_pack: Any, lemma_id: Optional[int]) -> bool:
     return lem.pos != "NUM" and _greek_number_word(lem.lemma) is None     # numbers: number_mismatch
 
 
-def _diff_content(ctx: EnglishCheckContext, adopted: str, reading: str, prefer: Iterable[int],
-                  methods: Optional[Counter] = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    """Content words only in the adopted text / only in the reading (same pack lemma or same stem pair off).
-    ``methods`` (optional) counts how each word was resolved (``adopted:<method>`` / ``reading:<method>``)."""
+#: The three-way lexical relation of an adopted text and a variant (field contract shared with
+#: ``compare.py`` and ``report.py``): ``same`` only when both resolved content-lemma sets are identical and no
+#: content word is left unresolved (an unresolved word counts as matched only when the other side has the same
+#: word after orthographic normalisation, ``gk_ortho``); ``different`` when the resolved sets differ (whatever
+#: the unresolved words); ``undetermined`` otherwise (the sets agree so far, but an unresolved word could hide
+#: a difference).  Spelling similarity (``SPELLING_SIMILARITY``) never decides sameness; it is only reported.
+LEXICAL_SAME = "same"
+LEXICAL_DIFFERENT = "different"
+LEXICAL_UNDETERMINED = "undetermined"
+LEXICAL_RELATIONS = (LEXICAL_SAME, LEXICAL_DIFFERENT, LEXICAL_UNDETERMINED)
+
+
+def lexical_diff(ctx: EnglishCheckContext, adopted: str, reading: str, prefer: Iterable[int],
+                 methods: Optional[Counter] = None) -> Dict[str, Any]:
+    """The lexical relation of the content words of ``adopted`` and ``reading`` (``LEXICAL_RELATIONS``).
+
+    Words with the same orthographic key (``gk_ortho``) pair off first and count as one word (resolved to the
+    lemma either side resolved them to).  The relation is then read from the resolved lemma SETS of both sides
+    and the unresolved words left over (see ``LEXICAL_SAME``).  Returns ``{relation, adopted_only,
+    reading_only, unresolved_adopted, unresolved_reading, spelling_similar}``: ``*_only`` are the words whose
+    lemma the other side lacks plus the unpaired unresolved words (lemma None), for the DRAFT note;
+    ``spelling_similar`` lists unresolved pairs spelt alike (heuristic, ``SPELLING_SIMILARITY``; information
+    only, never sameness).  ``methods`` (optional) counts how each word was resolved
+    (``adopted:<method>`` / ``reading:<method>``)."""
     pref = list(prefer)
 
-    def res(side: str, text: str) -> List[Tuple[str, str, Optional[int]]]:
+    def res(side: str, text: str) -> List[List[Any]]:
         out = []
         for s, k in _content_tokens(text):
             lid, how = ctx.resolve_with_method(s, pref)
             if methods is not None:
                 methods["%s:%s" % (side, how)] += 1
-            out.append((s, k, lid))
+            out.append([s, k, lid, False])            # surface, ortho key, lemma id, paired by spelling
         return out
     a = res("adopted", adopted)
     b = res("reading", reading)
-    used = [False] * len(b)
-    a_only = []
-    for s, k, lid in a:
-        hit = None
-        for j, (s2, k2, lid2) in enumerate(b):
-            if used[j]:
-                continue
-            if _same_word(k, k2, lid, lid2):
-                hit = j
+    for x in a:                                       # orthographically identical words are one word
+        for y in b:
+            if not y[3] and y[1] == x[1]:
+                lid = x[2] if x[2] is not None else y[2]
+                x[2] = y[2] = lid
+                x[3] = y[3] = True
                 break
-        if hit is None:
-            a_only.append((s, k, lid))
-        else:
-            used[hit] = True
-    b_only = [b[j] for j in range(len(b)) if not used[j]]
+    sa = {x[2] for x in a if x[2] is not None}
+    sb = {y[2] for y in b if y[2] is not None}
+    ua = [x for x in a if x[2] is None and not x[3]]
+    ub = [y for y in b if y[2] is None and not y[3]]
+    if sa != sb:
+        relation = LEXICAL_DIFFERENT
+    elif ua or ub:
+        relation = LEXICAL_UNDETERMINED
+    else:
+        relation = LEXICAL_SAME
+    a_only = [x for x in a if not x[3] and (x[2] is None or x[2] not in sb)]
+    b_only = [y for y in b if not y[3] and (y[2] is None or y[2] not in sa)]
+    similar = [[x[0], y[0]] for x in ua for y in ub if _same_word(x[1], y[1])]
     g = ctx.greek
 
     def info(items):
         out = []
-        for s, _k, lid in items:
+        for s, _k, lid, _p in items:
             lem = g.lemmas.get(lid) if (lid is not None and g.present) else None
             out.append({"word": s, "lemma_id": lid, "lemma": lem.lemma if lem else None,
                         "gloss": lemma_gloss(lem) if lem else None, "pos": lem.pos if lem else None})
         return out
-    return info(a_only), info(b_only)
+    return {"relation": relation, "adopted_only": info(a_only), "reading_only": info(b_only),
+            "unresolved_adopted": [x[0] for x in ua], "unresolved_reading": [y[0] for y in ub],
+            "spelling_similar": similar}
+
+
+def _diff_content(ctx: EnglishCheckContext, adopted: str, reading: str, prefer: Iterable[int],
+                  methods: Optional[Counter] = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Content words only in the adopted text / only in the reading (``lexical_diff``)."""
+    d = lexical_diff(ctx, adopted, reading, prefer, methods)
+    return d["adopted_only"], d["reading_only"]
 
 
 def _gloss_phrase(items: Sequence[Mapping[str, Any]]) -> str:
@@ -2883,22 +2926,36 @@ def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook
                     stats["apparatus_" + cls] += 1
                     if cls != "content":
                         continue
-                    a_only, b_only = _diff_content(ctx, lemma, compared, lemma_ids, methods)
-                    if not a_only and not b_only:
+                    lx = lexical_diff(ctx, lemma, compared, lemma_ids, methods)
+                    relation = lx["relation"]
+                    a_only, b_only = lx["adopted_only"], lx["reading_only"]
+                    stats["apparatus_lexical_" + relation] += 1
+                    if relation == LEXICAL_SAME:
                         stats["apparatus_same_lemmas"] += 1
                         continue
-                    stats["apparatus_translation_impact"] += 1
                     app_only = [s for s in sigla if s in app_only_sigla]
                     singular = len(sigla) == 1 and sigla[0] in app_only_sigla
+                    note = draft_note(lemma, reading, sigla, a_only, b_only, app_only)
+                    common = dict(unit_index=ui, lemma=lemma, reading=reading, witnesses=sigla,
+                                  lemma_witnesses=[str(s) for s in unit.get("lemma_witnesses") or []],
+                                  apparatus_only_witnesses=app_only, variant_type=unit.get("variant_type") or "",
+                                  singular_apparatus_witness=singular, lexical_relation=relation,
+                                  adopted_only=a_only, reading_only=b_only,
+                                  unresolved_adopted=lx["unresolved_adopted"],
+                                  unresolved_reading=lx["unresolved_reading"],
+                                  spelling_similar=lx["spelling_similar"], draft_note=note)
+                    if relation == LEXICAL_UNDETERMINED:
+                        # the resolved lemmas agree but an unresolved word could hide a difference: reported
+                        # as undetermined, never as 'same lemmas' and never as a translation impact
+                        stats["apparatus_translation_impact_undetermined"] += 1
+                        add("apparatus_impact_undetermined", members, labels, [ref], gstatus,
+                            "unresolved_content_words", RULE, **common)
+                        continue
+                    stats["apparatus_translation_impact"] += 1
                     if singular:
                         stats["apparatus_translation_impact_singular"] += 1
-                    note = draft_note(lemma, reading, sigla, a_only, b_only, app_only)
                     add("apparatus_translation_impact", members, labels, [ref], gstatus, "content_lemma_differs",
-                        RULE, unit_index=ui, lemma=lemma, reading=reading, witnesses=sigla,
-                        lemma_witnesses=[str(s) for s in unit.get("lemma_witnesses") or []],
-                        apparatus_only_witnesses=app_only, variant_type=unit.get("variant_type") or "",
-                        singular_apparatus_witness=singular,
-                        adopted_only=a_only, reading_only=b_only, draft_note=note)
+                        RULE, **common)
                     # rival heuristic
                     # adopted words count only when their lemma is filed under the verse in the pack (a
                     # prefix guess outside the verse's lemmas is not trusted: γενέσθαι is not γένεσις)
@@ -3029,4 +3086,5 @@ __all__ = [
     "EnglishBookReport", "critical_text_base", "classify_unit", "draft_note", "check_book", "summary_counts",
     "check_dir", "DISTRIBUTION_OPEN", "DISTRIBUTION_LOCAL", "SPELLING_SIMILARITY", "WEAK_NUMBER_KINDS",
     "EXTRA_GLOSSES", "lemma_gloss", "reading_for_compare", "english_base_witnesses", "english_common_words",
+    "LEXICAL_SAME", "LEXICAL_DIFFERENT", "LEXICAL_UNDETERMINED", "LEXICAL_RELATIONS", "lexical_diff",
 ]

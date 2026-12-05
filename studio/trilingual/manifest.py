@@ -322,12 +322,25 @@ def pack_inputs(pack: Any) -> List[Dict[str, Any]]:
 
 
 def _record_files(rec: Any) -> List[Path]:
-    p = Path(rec.source_path) if getattr(rec, "source_path", "") else None
+    """The local file a record was read from (``versions.registry.local_path_of``: runtime only, for hashing
+    on this machine; record ``source_path`` is portable and relative)."""
+    from .versions.registry import local_path_of
+    p = local_path_of(rec)
     if p is None:
         return []
     if p.is_file():
         return [p]
     return []
+
+
+def _record_source(rec: Any, label: str) -> Optional[str]:
+    """Portable provenance of a record: ``<label>/<relative source_path>`` (never an absolute path)."""
+    sp = str(getattr(rec, "source_path", "") or "")
+    if not sp:
+        return None
+    if Path(sp).is_absolute() or (len(sp) > 1 and sp[1] == ":") or sp.startswith("\\\\"):
+        return display_path(sp, label)
+    return "<%s>/%s" % (label, sp.replace("\\", "/").lstrip("/"))
 
 
 def registry_inputs(registry: Any, open_only: bool = True) -> List[Dict[str, Any]]:
@@ -364,7 +377,11 @@ def registry_inputs(registry: Any, open_only: bool = True) -> List[Dict[str, Any
                             "digest_scope": "files of the records listed (%s)" %
                                             ("open records only" if open_only else "all records")})
         if info.get("error"):
-            rec["error"] = info["error"]
+            from .versions.registry import scrub_paths
+            rec["error"] = scrub_paths(info["error"], [(path, "<%s>" % label)] if path else [])
+        if "coverage_complete" in info:
+            rec["coverage_complete"] = bool(info["coverage_complete"])
+        # ``info['load_report']`` (a sefaria.LoadReport naming local-only files) is never copied here
         records = []
         for rid in info.get("records") or []:
             r = registry.get(rid)
@@ -372,7 +389,7 @@ def registry_inputs(registry: Any, open_only: bool = True) -> List[Dict[str, Any
                 continue
             records.append({"id": r.id, "title": r.title, "licence": r.licence, "tier": r.tier,
                             "distribution": r.distribution, "sha256": r.sha256,
-                            "source": display_path(r.source_path, label, path) if r.source_path else None,
+                            "source": _record_source(r, label),
                             "licence_decision": dict(r.licence_decision) or None})
         rec["licence"] = "per record (see %s)" % ("open_records" if open_only else "records")
         rec["distribution"] = "per record"

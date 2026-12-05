@@ -1,8 +1,8 @@
 # Third-Party Notices, Licensing & Attribution
 
-**Saints Critical Text Studio** combines MIT-licensed original software with open-licence reconstructed critical texts and the Saints Concordance Pack (`SEED_VERSION = 9`, **114 ADMITTED witnesses**).
+**Saints Critical Text Studio** combines MIT-licensed original software with open-licence reconstructed critical texts and the Saints Concordance Pack (`SEED_VERSION = 10`, **114 ADMITTED witnesses**).
 
-> **Important Redistribution Boundary (Catalogue v9):**
+> **Important Redistribution Boundary (Catalogue v10):**
 > - The **Voting Critical Texts** (`*_Critical_Text.tsv`, Section II of `*_Critical_Text.md`, and `verses[].critical_text` in `data/studio.db`) and the entire **Saints Concordance Pack** (`Saints-Concordance-Pack/`) are built **exclusively from open-licence / Public Domain Tiers 1–4 witnesses**. No NonCommercial (`CC BY-NC*`), NoDerivatives (`CC BY-ND`), or copyrighted modern critical edition ever votes on the 3,510 canonical Bible chapters or enters the Concordance Pack.
 > - At the Studio owner's explicit directive, **22 Tier 5 / NonCommercial / study-only apparatus witnesses** (plus `11QPsᵃ Col. XXVIII` for on-demand Hebrew Psalm 151) are wired locally inside `catalog.APPARATUS_ONLY` for comparative textual criticism inside this Studio. Every Tier 5 witness is explicitly tagged `Tier 5` with its upstream licence in Section I of exported `.md` and `.json` files. **Before publishing or commercially redistributing `.md` or `.json` chapter files outside this local Studio, strip Tier 5 apparatus witnesses (or publish the pure open-licence `.tsv` / `Saints-Concordance-Pack` outputs).**
 
@@ -64,9 +64,9 @@ Raw witness research corpora are excluded from Git (`.gitignore`).
 - **BenChayyim (1525)** *(apparatus-only)* — Jacob ben Chayyim Second Rabbinic Bible tradition via eBible.org (**Public Domain**).
 - **Letteris (1852)** *(apparatus-only)* — Meir Halevi Letteris 1852/1866 Masoretic Hebrew Bible (**Public Domain**; digital repo **GNU GPL-3.0**).
 
-### Latin (3 Voting + 14 Open Apparatus)
-- **Clem1598-USFX / Clem-Saints** *(voting, 1 family)* — Sixto-Clementine Vulgate (1598 Official Edition, **Public Domain**).
-- **Amiatinus (A)** *(Genesis voting; all 27 NT books apparatus-only)* — *Codex Amiatinus*, Digital Latin Library TEI transcription (**CC BY-SA 4.0**).
+### Latin (1 Voting + 16 Open Apparatus)
+- **Clem1598-USFX** *(voting)* / **Clem-Saints** *(apparatus-only)* — Sixto-Clementine Vulgate (1598 Official Edition, **Public Domain**).
+- **Amiatinus (A)** *(apparatus-only: Genesis and all 27 NT books)* — *Codex Amiatinus*, Digital Latin Library TEI transcription (**CC BY-SA 4.0**).
 - **VulgHetzenauer (1906)**, **VulgSistina (1590)**, **VulgConte (2009)** *(apparatus-only)* — Public Domain Vulgate editions via Scrollmapper MIT database.
 - **Psalt-Pianum (1945)** *(apparatus-only)* — Pontifical Biblical Institute Hebrew-Based Psalter via DivinumOfficium (**Public Domain**).
 - **9 COMPAUL Old Latin Pauline Witnesses** (`AMst`, `PEL`, `VL 51 (gig)`, `VL 61 (ar)`, `VL 64 (r)`, `VL 75 (d)`, `VL 77 (g)`, `VL 78 (f)`, `VL 89`, *apparatus-only*) — ITSEE Birmingham / UBIRA eData COMPAUL project (**CC BY 4.0**).

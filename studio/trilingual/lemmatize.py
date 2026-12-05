@@ -206,6 +206,35 @@ def tokenize(lang: str, text: str) -> List[str]:
     return [m.group(0) for m in _LAT_TOKEN_RE.finditer(_nfc(_strip_marks(text)))]
 
 
+#: Bare forms (``greek_bare``) of Greek function words: article, pronouns, particles, prepositions,
+#: conjunctions (moved here from ``quotations``, which re-exports it unchanged).  The pack indexes content
+#: words only, so these never resolve; callers use the list to tell an unresolved CONTENT word from a
+#: function word.
+GREEK_FUNCTION_FORMS = frozenset(greek_bare(w) for w in """
+ὁ ἡ τό τοῦ τῆς τῷ τῇ τόν τήν οἱ αἱ τά τῶν τοῖς ταῖς τούς τάς
+καί δέ δ τε γάρ οὖν ἀλλά ἀλλ ἤ εἰ ἐάν ἄν ὅτι ἵνα ὡς ὥσπερ καθώς ἕως ὅπως ὅταν ὅτε μέν μή μηδέ οὐ οὐκ οὐχ οὐδέ
+οὔτε μήτε εἴτε διό διότι ὅθεν ἄρα γε ἐπεί ἐπειδή πλήν ὅπου μήποτε ἄχρι μέχρι ἰδού
+ἐν εἰς ἐκ ἐξ ἀπό ἀπ ἀφ πρός ἐπί ἐπ ἐφ διά δι κατά κατ καθ μετά μετ μεθ περί ὑπό ὑπ ὑφ ὑπέρ παρά παρ σύν ἀντί ἀντ
+ἔμπροσθεν ἐνώπιον
+ἐγώ μου μοι με ἐμοῦ ἐμοί ἐμέ ἡμεῖς ἡμῶν ἡμῖν ἡμᾶς σύ σου σοι σε σοῦ σοί σέ ὑμεῖς ὑμῶν ὑμῖν ὑμᾶς
+αὐτός αὐτοῦ αὐτῷ αὐτόν αὐτή αὐτῆς αὐτῇ αὐτήν αὐτό αὐτοί αὐτῶν αὐτοῖς αὐτούς αὐταῖς αὐτάς αὐτά
+ὅς ἥ ὅ οὗ ᾧ ὅν ἧς ᾗ ἥν οἵ αἵ ἅ ὧν οἷς οὕς αἷς ἅς ὅστις ἥτις οἵτινες αἵτινες
+οὗτος αὕτη τοῦτο τούτου ταύτης τούτῳ ταύτῃ τοῦτον ταύτην οὗτοι αὗται ταῦτα τούτων τούτοις ταύταις τούτους ταύτας
+ἐκεῖνος ἐκείνου ἐκείνῳ ἐκεῖνον ἐκείνη ἐκείνης ἐκείνην ἐκεῖνο ἐκεῖνοι ἐκείνων ἐκείνοις ἐκείνους
+τίς τί τις τι τινα τινες τινος τινι
+""".split())
+
+#: Bare forms of the Greek negations.  They are in ``GREEK_FUNCTION_FORMS`` but change what a reading says, so
+#: a lexical comparison of readings (``compare.lexical_relation``) counts them as content words.
+GREEK_NEGATION_FORMS = frozenset(greek_bare(w) for w in "οὐ οὐκ οὐχ οὐχί μή μηδέ οὐδέ οὔτε μήτε".split())
+
+
+def is_greek_content_token(token: str) -> bool:
+    """True unless ``token`` is a Greek function word (``GREEK_FUNCTION_FORMS``); negations count as content."""
+    key = greek_bare(token)
+    return bool(key) and (key not in GREEK_FUNCTION_FORMS or key in GREEK_NEGATION_FORMS)
+
+
 def form_key(lang: str, level: str, token: str) -> str:
     """The key of ``token`` at one level of ``lang``."""
     lang = norm_lang(lang)
@@ -391,15 +420,10 @@ class Lemmatizer:
         }
 
     def save(self, path: Union[str, Path]) -> Path:
-        p = Path(path)
-        p.parent.mkdir(parents=True, exist_ok=True)
+        """Write the cache (gzip when the name ends in ``.gz``; header mtime 0, no file name).  The file is
+        written next to ``path`` and moved into place, so a reader never sees a half-written cache."""
         data = json.dumps(self.to_dict(), ensure_ascii=False, separators=(",", ":"), sort_keys=False).encode("utf-8")
-        if p.name.endswith(".gz"):
-            with open(p, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as fh:
-                fh.write(data)
-        else:
-            p.write_bytes(data)
-        return p
+        return write_cache_bytes(path, data)
 
     @classmethod
     def from_dict(cls, d: Mapping[str, Any]) -> "Lemmatizer":
@@ -453,13 +477,16 @@ class Lemmatizer:
         if cache_path is not None and Path(cache_path).is_file():
             try:
                 cached = cls.load(cache_path)
-            except (OSError, ValueError, KeyError):
+            except (OSError, EOFError, ValueError, KeyError):    # unreadable / truncated cache: retrain
                 cached = None
             if cached is not None and cached.params == prm and cached.fingerprint == fingerprint(reader, pack, want_langs):
                 return cached
         model = cls.train(reader, pack, want_langs, params=prm)
         if cache_path is not None:
-            model.save(cache_path)
+            try:
+                model.save(cache_path)
+            except OSError:                                       # the cache is an optimisation only
+                pass
         return model
 
 
@@ -606,6 +633,28 @@ def _file_sha256(path: Path) -> Optional[str]:
         return None
 
 
+def write_cache_bytes(path: Union[str, Path], data: bytes) -> Path:
+    """Write a cache file atomically: gzip (header mtime 0, no file name, so equal data gives equal files) when
+    the name ends in ``.gz``; written to a temporary sibling first and moved into place with ``os.replace``."""
+    p = Path(path)
+    p.parent.mkdir(parents=True, exist_ok=True)
+    tmp = p.with_name("%s.tmp-%d" % (p.name, os.getpid()))
+    try:
+        if p.name.endswith(".gz"):
+            with open(tmp, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as fh:
+                fh.write(data)
+        else:
+            tmp.write_bytes(data)
+        os.replace(tmp, p)
+    finally:
+        if tmp.exists():
+            try:
+                tmp.unlink()
+            except OSError:
+                pass
+    return p
+
+
 def fingerprint(reader: Any, pack: Any, langs: Sequence[str] = LANGS) -> Dict[str, Any]:
     """What a cache was built from: sha256 of the pack manifest; per language the number and total size of the
     export chapter files (``*_Critical_Text.json``) and the reader's open_only flag."""
@@ -690,7 +739,8 @@ def evaluate_holdout(reader: Any, pack: Any, langs: Sequence[str] = LANGS, modul
 
 __all__ = [
     "SCHEMA", "VERSION", "LABEL", "LEVELS", "DEFAULT_PARAMS", "greek_bare", "greek_accented", "hebrew_consonants",
-    "hebrew_pointed", "latin_norm", "latin_enclitic_alternates", "tokenize", "form_key", "guard_key",
+    "hebrew_pointed", "latin_norm", "latin_enclitic_alternates", "tokenize", "GREEK_FUNCTION_FORMS",
+    "GREEK_NEGATION_FORMS", "is_greek_content_token", "form_key", "guard_key",
     "prefix_guard", "Resolution", "Lemmatizer", "headword_index", "training_verses", "fingerprint",
-    "holdout_split", "evaluate", "evaluate_holdout",
+    "holdout_split", "evaluate", "evaluate_holdout", "write_cache_bytes",
 ]

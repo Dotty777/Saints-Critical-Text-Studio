@@ -899,12 +899,26 @@ class CheckBookSyntheticTests(unittest.TestCase):
 
     def test_open_gate(self):
         # the variant at 10:8 is read only by a Tier 5 (local-only) witness: absent through the open gate
-        self.assertNotIn("apparatus_translation_impact", self.kinds_at(self.rep, 8))
+        impact = ("apparatus_translation_impact", "apparatus_impact_undetermined")
+        for kind in impact:
+            self.assertNotIn(kind, self.kinds_at(self.rep, 8))
         full = E.EnglishCheckContext(exports.ExportsReader(self.exports_root, open_only=False),
                                      pack.ConcordancePack(self.pack_dir, langs=("greek",)))
         rep = E.check_book(full, "hebrews", self.heb, chapters=[10])
         self.assertFalse(rep.open_only)
-        self.assertIn("apparatus_translation_impact", self.kinds_at(rep, 8))
+        # εἶπεν / ἔγραψεν: neither word resolves in the synthetic pack, so the local report says the unit's
+        # lexical relation is undetermined (field contract) -- never 'same lemmas', never a translation impact
+        fs = [f for f in rep.findings_at(10, 8) if f.kind in impact]
+        self.assertEqual([f.kind for f in fs], ["apparatus_impact_undetermined"])
+        d = fs[0].detail
+        self.assertEqual(d["lexical_relation"], E.LEXICAL_UNDETERMINED)
+        self.assertEqual((d["unresolved_adopted"], d["unresolved_reading"]), (["εἶπεν"], ["ἔγραψεν"]))
+        self.assertEqual(fs[0].reason, "unresolved_content_words")
+        n = len([f for f in rep.findings if f.kind == "apparatus_impact_undetermined"])
+        self.assertGreaterEqual(n, 1)
+        self.assertEqual(rep.summary["apparatus"]["translation_impact_undetermined"], n)
+        self.assertEqual(rep.summary["apparatus"]["lexical_undetermined"], n)
+        self.assertNotIn("english_may_follow_rival_reading", self.kinds_at(rep, 8))
         self.assertTrue(self.rep.open_only)
         blob = json.dumps(self.rep.to_dict(), ensure_ascii=False)
         self.assertNotIn(fx.TIER5_SIGLUM, blob)
@@ -1011,6 +1025,12 @@ class CheckBookSyntheticTests(unittest.TestCase):
         for root in (folder, self.root):
             self.assertNotIn(str(root), blob)
             self.assertNotIn(root.as_posix(), blob)
+        # local reports (English words kept on request) carry portable paths too
+        full = E.EnglishCheckContext(exports.ExportsReader(self.exports_root, open_only=False),
+                                     pack.ConcordancePack(self.pack_dir, langs=("greek",)), open_only=False)
+        local = E.check_book(full, "hebrews", eb, chapters=[10]).to_dict(include_text=True, redact_english=False)
+        self.assertEqual(local["english"]["source"], "Hebrews.txt")
+        self.assertEqual(fx.absolute_path_hits(local, [folder, self.root]), [])
         self.assertEqual(E._iso_date("15 October 2026"), "2026-10-15")
         self.assertEqual(E._iso_date("2026-10-15"), "2026-10-15")
         self.assertIsNone(E._iso_date("Michaelmas 2026"))
@@ -1066,6 +1086,27 @@ class CheckBookSyntheticTests(unittest.TestCase):
         self.assertEqual([i["lemma_id"] for i in impact.detail["reading_only"]], [2])
         self.assertEqual(rep.summary["resolver"]["lemmatizer"]["status"], "given")
         self.assertGreater(rep.summary["resolver"]["words_by_method"]["reading:" + E.METHOD_STATISTICAL], 0)
+
+    def test_lexical_diff_three_way_relation(self):
+        """The apparatus field contract: 'different' when the resolved sets differ (whatever is unresolved),
+        'undetermined' when they agree but an unresolved word is left over, 'same' only when nothing is left
+        -- unresolved words spelt the same (same orthographic key) pair off and count as one word."""
+        table = {"θυσίαν": 5, "θυσίας": 5, "ἄρτους": 3, "ἄρτων": 3}
+        ctx = self._ctx(lemma_resolver=table.get)
+
+        def rel(a, b):
+            return E.lexical_diff(ctx, a, b, [])
+        self.assertEqual(rel("θυσίαν ἄρτους", "θυσίας ἄρτων")["relation"], E.LEXICAL_SAME)
+        d = rel("θυσίαν εἶπεν", "θυσίας ἔγραψεν")
+        self.assertEqual(d["relation"], E.LEXICAL_UNDETERMINED)
+        self.assertEqual((d["unresolved_adopted"], d["unresolved_reading"]), (["εἶπεν"], ["ἔγραψεν"]))
+        self.assertEqual(rel("θυσίαν εἶπεν", "ἄρτους")["relation"], E.LEXICAL_DIFFERENT)
+        self.assertEqual(rel("θυσίαν", "θυσίας ἔγραψεν")["relation"], E.LEXICAL_UNDETERMINED)
+        self.assertEqual(rel("θυσίαν εἶπεν", "εἶπεν θυσίας")["relation"], E.LEXICAL_SAME)     # identical spelling
+        if E.gk_ortho("εἶπεν") == E.gk_ortho("εἴπεν"):                                         # accent only
+            self.assertEqual(rel("εἶπεν", "εἴπεν")["relation"], E.LEXICAL_SAME)
+        self.assertEqual(rel("θυσίαν", "om.")["relation"], E.LEXICAL_DIFFERENT)
+        self.assertEqual(set(E.LEXICAL_RELATIONS), {"same", "different", "undetermined"})
 
     def test_lemmatizer_cache(self):
         cache = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "lemmatizer-greek.json.gz"
@@ -1370,6 +1411,8 @@ class RealDataTests(unittest.TestCase):
 
     def test_psalms_39_7_lexical(self):
         ps = self.load("psalms")
+        # one finding with these Hebrew refs: measured on the public snapshot (statistical bridge of its pack)
+        fx.require_public_snapshot(self, exports=True, pack=True, what="the Ps 39:7 lexical finding")
         self.assertEqual(E.check_book(self.ctx, "psalms", ps, chapters=[39]).findings_of("base_difference_lexical"),
                          [])                                              # off by default
         rep = E.check_book(self.ctx, "psalms", ps, chapters=[39], lexical_check=True)

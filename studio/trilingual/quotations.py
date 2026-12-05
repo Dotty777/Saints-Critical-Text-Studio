@@ -26,7 +26,14 @@ Three parts, each usable on its own:
 
    The extracted facts (reference pairs, printed reference strings, page, row, table) are vendored in
    ``vendored/swete_nt_quotations.json`` with the citation, the page's sha256 and ``PARSER_VERSION``.  Re-parsing
-   a local copy of the page gives the same file (``parse_swete_html(path)``; a different sha256 only warns).
+   the archived copy gives the same file (``parse_swete_html(path)``).  Two digests are pinned: the raw sha256 of
+   the archived copy (``SWETE_SOURCE['sha256']``) and a normalised sha256 (``normalised_sha256``: the page with
+   only the value of its per-request ``<meta name="csrf-token">`` blanked, rule ``SWETE_NORMALISATION``).  A
+   freshly saved CCEL page differs in the raw digest only: recorded (``SweteDigestWarning``, ``sha256_matches``
+   False), never an error, and its logical payload equals the vendored one except ``source.parsed_sha256`` /
+   ``source.sha256_matches``.  A page whose normalised digest or shape (``EXPECTED_SHAPE``: tables, rows, pairs,
+   rows that failed to parse) differs is rejected (``SweteContentWarning`` / ``SweteShapeWarning``;
+   ``SweteSourceError`` with ``strict=True``).
 
    Numbering.  Swete gives the Old Testament "according to the order and numeration of the Greek Bible"
    (p. 392); the Studio Greek follows Swete's edition, so a printed reference is read as a Studio Greek
@@ -60,6 +67,12 @@ Three parts, each usable on its own:
      quotation, as in Heb 10:7, is reported too);
    * every NT passage gets 0 / 1 / many candidates, each marked when Swete's table names the pair; no candidate
      is ever chosen over another;
+   * analysis bases (``analysis_bases``; Codex QA, second batch): Swete's CITED span (his printed OT verses
+     against the NT verses his NT span covers) and the n-gram DETECTED span (the OT verses found against the NT
+     verses they were found for) are distinct bases, both reported; a single n-gram hit inside a two-verse
+     citation never shrinks the cited span.  A third basis is the numbering check's suggested nearby verse.
+     ``analysis`` is the primary basis (cited, else detected, else the suggestion) and says which one it uses
+     (``analysis['ot_basis']['basis']``); the other distinct bases are analysed in ``alternative_analyses``;
    * per candidate (``analyse_candidate``): shared Greek tokens and lemmas with the LXX verse(s) (NT lemmas from
      the lemmatizer; a pack lemma of the NT verse that no token was resolved to is credited to the quoted words
      only when every unresolved non-function token lies there, ``via: 'pack_residual'``); MT agreement
@@ -93,7 +106,7 @@ from typing import Any, Dict, FrozenSet, Iterable, List, Mapping, Optional, Sequ
 
 from ..lexica import versification as vf
 from . import mapping
-from .lemmatize import greek_bare
+from .lemmatize import GREEK_FUNCTION_FORMS as _GREEK_FUNCTION_FORMS, greek_bare
 from .refs import (
     PRESENT,
     STATUS_MISSING_DATA,
@@ -125,6 +138,10 @@ SWETE_SOURCE: Dict[str, Any] = {
     "fetched": "2026-12-04",
     "bytes": 485916,
     "sha256": "e4e0369d7bc707b19348549598f87de293c15d021710ef4ee80b163a7b69beef",
+    "sha256_pins": "the archived copy of 4 Dec 2026 (raw bytes); a freshly saved page has another raw sha256 "
+                   "because of its per-request CSRF token (SweteDigestWarning, recorded, not a failure)",
+    "normalised_sha256": "a075dab963542d2458b3bb630ffcc6a6fe73e508a3e43e0ddb0ddf8eb19c397b",
+    "normalisation": "",                     # SWETE_NORMALISATION (filled in below)
     "what_is_kept": "reference pairs and the printed reference strings only (facts from a public-domain book); "
                     "no running text of the book",
     "numbering": "Swete prints the O. T. 'according to the order and numeration of the Greek Bible' (p. 392); read as "
@@ -144,12 +161,78 @@ TEXT_LICENCES: Dict[str, str] = {
 #: Rows Codex counted in the first five (Old Testament order) tables; ``parse_swete_html`` checks it.
 EXPECTED_OT_ORDER_ROWS = 171
 
+#: Shape of the parsed archived page (Codex reproduced it on four fresh fetches: 368 rows, 590 pairs, 5 Old
+#: Testament order / 8 New Testament order tables).  ``parse_swete_html`` checks it when the page is checked
+#: against the pinned source (no ``expected_sha256`` given) and warns ``SweteShapeWarning`` on any difference.
+EXPECTED_SHAPE: Dict[str, int] = {"ot_order_tables": 5, "nt_order_tables": 8, "ot_order_rows": 171,
+                                  "nt_order_rows": 197, "rows": 368, "pairs": 590, "rows_with_errors": 0}
+
 #: Matching window of an open-ended 'ff.' (the printed verse and this many following verses).  Heuristic.
 FF_SPAN = 3
 
 
 class SweteSourceWarning(UserWarning):
-    """The local copy of the Swete page is not the one the vendored table was parsed from."""
+    """The local copy of the Swete page is not the one the vendored table was parsed from (base class)."""
+
+
+class SweteDigestWarning(SweteSourceWarning):
+    """The page's RAW sha256 differs from the pin.  Expected for a freshly saved CCEL page: CCEL writes a new
+    CSRF token into every response (Codex QA, fourth batch: four GETs, four raw digests, one normalised
+    digest).  Recorded (``source.sha256_matches`` False), never a failure on its own."""
+
+
+class SweteContentWarning(SweteSourceWarning):
+    """The page's NORMALISED sha256 (``normalise_swete_page``) differs from the pin: the page differs from the
+    archived copy in more than the CSRF token value."""
+
+
+class SweteShapeWarning(SweteSourceWarning):
+    """The parsed tables do not have the expected shape (tables, rows, pairs, rows that failed to parse)."""
+
+
+class SweteSourceError(ValueError):
+    """``parse_swete_html(..., strict=True)``: a content or shape problem (never a raw-digest difference)."""
+
+
+#: The per-request CSRF meta tag of a CCEL page: ``<meta name="csrf-token" content="...">`` (either attribute
+#: order).  ``normalise_swete_page`` blanks exactly its content value.
+_META_TAG_RE = re.compile(rb"<meta\b[^>]*>", re.IGNORECASE)
+_CSRF_NAME_RE = re.compile(rb"""\bname\s*=\s*(["'])csrf-token\1""", re.IGNORECASE)
+_CONTENT_VALUE_RE = re.compile(rb"""(\bcontent\s*=\s*)(["'])(.*?)\2""", re.IGNORECASE | re.DOTALL)
+
+#: How the normalised digest is computed (recorded in the provenance, ``SWETE_SOURCE['normalisation']``).
+SWETE_NORMALISATION = ("sha256 of the page bytes after the value of the CSRF meta token -- the content attribute "
+                       "of <meta name=\"csrf-token\" content=\"...\"> -- is replaced by the empty string "
+                       "(quotations.normalise_swete_page); no other byte is changed (no line-ending, white-space or "
+                       "encoding normalisation).  CCEL writes a new token into every response, which is the only "
+                       "difference between fetches (Codex QA, fourth batch).")
+
+
+def normalise_swete_page(data: bytes) -> Tuple[bytes, int]:
+    """(page bytes with the value of every ``<meta name="csrf-token" content="...">`` tag blanked, number of
+    tokens blanked).  Exactly the token value changes; the quotes and every other byte stay as they are."""
+    count = 0
+
+    def one(m: "re.Match[bytes]") -> bytes:
+        nonlocal count
+        tag = m.group(0)
+        if not _CSRF_NAME_RE.search(tag):
+            return tag
+        new, n = _CONTENT_VALUE_RE.subn(lambda c: c.group(1) + c.group(2) + c.group(2), tag, count=1)
+        count += n
+        return new
+    return _META_TAG_RE.sub(one, data), count
+
+
+SWETE_SOURCE["normalisation"] = SWETE_NORMALISATION
+
+
+def swete_page_digests(path: Union[str, Path]) -> Dict[str, Any]:
+    """``{sha256, bytes, normalised_sha256, csrf_tokens_blanked}`` of a local copy of the Swete page."""
+    data = Path(path).read_bytes()
+    norm, n = normalise_swete_page(data)
+    return {"sha256": hashlib.sha256(data).hexdigest(), "bytes": len(data),
+            "normalised_sha256": hashlib.sha256(norm).hexdigest(), "csrf_tokens_blanked": n}
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -748,20 +831,60 @@ def _row_checks(row: Mapping[str, Any]) -> List[str]:
     return out
 
 
+_PINNED = object()     # default of the keyword-only checks of parse_swete_html: "the pinned value"
+
+
+def _shape_of(data: Mapping[str, Any]) -> Dict[str, int]:
+    c = data["counts"]
+    return {"ot_order_tables": c["ot_order_tables"], "nt_order_tables": c["nt_order_tables"],
+            "ot_order_rows": c["ot_order"]["rows"], "nt_order_rows": c["nt_order"]["rows"],
+            "rows": len(data["rows"]), "pairs": len(data["pairs"]),
+            "rows_with_errors": c["ot_order"]["rows_with_errors"] + c["nt_order"]["rows_with_errors"]}
+
+
 def parse_swete_html(path: Union[str, Path], expected_sha256: Optional[str] = None,
-                     expected_ot_rows: Optional[int] = EXPECTED_OT_ORDER_ROWS) -> Dict[str, Any]:
+                     expected_ot_rows: Optional[int] = EXPECTED_OT_ORDER_ROWS, *,
+                     expected_normalised_sha256: Any = _PINNED, expected_shape: Any = _PINNED,
+                     strict: bool = False) -> Dict[str, Any]:
     """Parse a local copy of the CCEL page into the vendored-table structure (``load_swete_table`` reads it).
 
-    The file's sha256 is compared with ``expected_sha256`` (default: the vendored source's); a mismatch only
-    warns (``SweteSourceWarning``) and is recorded in ``source.sha256_matches``: the page may have been
-    re-transcribed.  The number of rows of the Old Testament order tables is compared with ``expected_ot_rows``
-    (default ``EXPECTED_OT_ORDER_ROWS``; None skips the check); a difference also warns.
+    Integrity checks (Codex QA, fourth batch), each a ``SweteSourceWarning`` subclass:
+
+    * raw digest: the file's sha256 against ``expected_sha256`` (default: the pinned archived copy,
+      ``SWETE_SOURCE['sha256']``) -> ``SweteDigestWarning`` and ``source.sha256_matches`` False.  A freshly
+      saved CCEL page always differs here (per-request CSRF token): recorded, never an error;
+    * normalised digest: sha256 after ``normalise_swete_page`` (exactly the CSRF meta token value blanked)
+      against ``expected_normalised_sha256`` (default: the pin ``SWETE_SOURCE['normalised_sha256']`` when the
+      page is checked against the pinned source, i.e. no ``expected_sha256`` is given; None skips) ->
+      ``SweteContentWarning`` (the page differs in more than the token);
+    * shape: ``expected_shape`` (default: ``EXPECTED_SHAPE`` when checked against the pinned source; None
+      skips; a mapping checks those keys), ``expected_ot_rows`` (None skips) and any row that failed to parse
+      (always) -> ``SweteShapeWarning`` (one per difference).
+
+    ``strict=True`` raises ``SweteSourceError`` instead of warning for a content or shape problem (a raw-digest
+    difference still only warns).  ``source`` records ``parsed_sha256`` / ``parsed_bytes`` / ``sha256_matches``
+    and ``parsed_normalised_sha256`` / ``normalised_sha256_matches``; for a fresh copy that differs only in
+    the token, only ``parsed_sha256`` and ``sha256_matches`` differ from the vendored file.
     """
-    sha, size = _file_sha256(path)
+    name = Path(path).name
+    dig = swete_page_digests(path)
+    sha, size = dig["sha256"], dig["bytes"]
+    pinned_source = expected_sha256 is None
     want = expected_sha256 or SWETE_SOURCE["sha256"]
+    if expected_normalised_sha256 is _PINNED:
+        expected_normalised_sha256 = SWETE_SOURCE["normalised_sha256"] if pinned_source else None
+    if expected_shape is _PINNED:
+        expected_shape = EXPECTED_SHAPE if pinned_source else None
+    problems: List[Tuple[type, str]] = []
     if sha != want:
-        warnings.warn("Swete page %s has sha256 %s, expected %s: re-check the parsed rows" % (path, sha, want),
-                      SweteSourceWarning, stacklevel=2)
+        warnings.warn("Swete page %s has sha256 %s, expected %s (raw digest; a freshly saved CCEL page differs in "
+                      "its per-request CSRF token): re-check the parsed rows" % (name, sha, want),
+                      SweteDigestWarning, stacklevel=2)
+    if expected_normalised_sha256 is not None and dig["normalised_sha256"] != expected_normalised_sha256:
+        problems.append((SweteContentWarning,
+                         "Swete page %s: normalised sha256 %s (%d CSRF token(s) blanked), expected %s: the page "
+                         "differs from the archived copy in more than the CSRF token"
+                         % (name, dig["normalised_sha256"], dig["csrf_tokens_blanked"], expected_normalised_sha256)))
     parser = _PageParser()
     parser.feed(Path(path).read_text(encoding="utf-8"))
     parser.close()
@@ -775,7 +898,9 @@ def parse_swete_html(path: Union[str, Path], expected_sha256: Optional[str] = No
     for r in ot_rows + nt_rows:
         r["checks"] = _row_checks(r)
     source = dict(SWETE_SOURCE)
-    source.update({"parsed_sha256": sha, "parsed_bytes": size, "sha256_matches": sha == SWETE_SOURCE["sha256"]})
+    source.update({"parsed_sha256": sha, "parsed_bytes": size, "sha256_matches": sha == SWETE_SOURCE["sha256"],
+                   "parsed_normalised_sha256": dig["normalised_sha256"],
+                   "normalised_sha256_matches": dig["normalised_sha256"] == SWETE_SOURCE["normalised_sha256"]})
     data = {
         "schema": SCHEMA, "parser_version": PARSER_VERSION, "label": LABEL, "source": source,
         "counts": {},
@@ -783,9 +908,22 @@ def parse_swete_html(path: Union[str, Path], expected_sha256: Optional[str] = No
     }
     data["counts"] = _counts(data["rows"], len(ot_tables), len(nt_tables))
     data["pairs"] = [p.to_compact() for p in _pairs_of_rows(data["rows"])]
+    shape = _shape_of(data)
     if expected_ot_rows is not None and len(ot_rows) != expected_ot_rows:
-        warnings.warn("Swete page %s: %d rows in the Old Testament order tables, expected %d"
-                      % (path, len(ot_rows), expected_ot_rows), SweteSourceWarning, stacklevel=2)
+        problems.append((SweteShapeWarning, "Swete page %s: %d rows in the Old Testament order tables, expected %d"
+                         % (name, len(ot_rows), expected_ot_rows)))
+    for key, want_n in (expected_shape or {}).items():
+        if key == "ot_order_rows" and expected_ot_rows is not None:
+            continue                                  # reported above
+        if shape.get(key) != want_n:
+            problems.append((SweteShapeWarning, "Swete page %s: %s = %s, expected %s" % (name, key, shape.get(key), want_n)))
+    if shape["rows_with_errors"] and "rows_with_errors" not in (expected_shape or {}):
+        problems.append((SweteShapeWarning, "Swete page %s: %d row(s) failed to parse (%s)" % (
+            name, shape["rows_with_errors"], ", ".join(r["row"] for r in data["rows"] if r.get("error")))))
+    if problems and strict:
+        raise SweteSourceError("; ".join(msg for _cls, msg in problems))
+    for cls, msg in problems:
+        warnings.warn(msg, cls, stacklevel=2)
     return data
 
 
@@ -1484,20 +1622,9 @@ def _segment(text: str, formulas: Sequence[Mapping[str, Any]]) -> Tuple[str, Opt
 
 
 # Bare forms of Greek function words (article, pronouns, particles, prepositions, conjunctions).  They are
-# ignored when deciding where an unresolved content word lies (``analyse_candidate``'s pack residual).
-GREEK_FUNCTION_FORMS = frozenset(greek_bare(w) for w in """
-ὁ ἡ τό τοῦ τῆς τῷ τῇ τόν τήν οἱ αἱ τά τῶν τοῖς ταῖς τούς τάς
-καί δέ δ τε γάρ οὖν ἀλλά ἀλλ ἤ εἰ ἐάν ἄν ὅτι ἵνα ὡς ὥσπερ καθώς ἕως ὅπως ὅταν ὅτε μέν μή μηδέ οὐ οὐκ οὐχ οὐδέ
-οὔτε μήτε εἴτε διό διότι ὅθεν ἄρα γε ἐπεί ἐπειδή πλήν ὅπου μήποτε ἄχρι μέχρι ἰδού
-ἐν εἰς ἐκ ἐξ ἀπό ἀπ ἀφ πρός ἐπί ἐπ ἐφ διά δι κατά κατ καθ μετά μετ μεθ περί ὑπό ὑπ ὑφ ὑπέρ παρά παρ σύν ἀντί ἀντ
-ἔμπροσθεν ἐνώπιον
-ἐγώ μου μοι με ἐμοῦ ἐμοί ἐμέ ἡμεῖς ἡμῶν ἡμῖν ἡμᾶς σύ σου σοι σε σοῦ σοί σέ ὑμεῖς ὑμῶν ὑμῖν ὑμᾶς
-αὐτός αὐτοῦ αὐτῷ αὐτόν αὐτή αὐτῆς αὐτῇ αὐτήν αὐτό αὐτοί αὐτῶν αὐτοῖς αὐτούς αὐταῖς αὐτάς αὐτά
-ὅς ἥ ὅ οὗ ᾧ ὅν ἧς ᾗ ἥν οἵ αἵ ἅ ὧν οἷς οὕς αἷς ἅς ὅστις ἥτις οἵτινες αἵτινες
-οὗτος αὕτη τοῦτο τούτου ταύτης τούτῳ ταύτῃ τοῦτον ταύτην οὗτοι αὗται ταῦτα τούτων τούτοις ταύταις τούτους ταύτας
-ἐκεῖνος ἐκείνου ἐκείνῳ ἐκεῖνον ἐκείνη ἐκείνης ἐκείνην ἐκεῖνο ἐκεῖνοι ἐκείνων ἐκείνοις ἐκείνους
-τίς τί τις τι τινα τινες τινος τινι
-""".split())
+# ignored when deciding where an unresolved content word lies (``analyse_candidate``'s pack residual).  The
+# list lives in ``lemmatize`` (shared with ``compare``); the name is kept here for callers.
+GREEK_FUNCTION_FORMS = _GREEK_FUNCTION_FORMS
 
 
 def _greek_lemma_ids(ctx: Any, text: str) -> List[int]:
@@ -1811,6 +1938,89 @@ def _hebrew_columns(ctx: Any, book: str, refs: Sequence[Tuple[int, int]]) -> Lis
     return out
 
 
+#: Analysis bases of a candidate (``analysis_bases``), in the order the primary one is chosen.
+BASIS_CITED = "cited"                       # Swete's printed span (NT verses of the passage it covers, OT verses)
+BASIS_DETECTED = "detected"                 # the n-gram channel's verses (NT verses with a hit, OT verses hit)
+BASIS_SUGGESTED = "numbering_suggestion"    # the numbering check's nearby verse for a Swete pair (heuristic)
+BASES = (BASIS_CITED, BASIS_DETECTED, BASIS_SUGGESTED)
+_BASIS_WHY = {
+    BASIS_CITED: "Swete's cited span: the OT verses his table prints (Studio Greek numbering; an open 'ff.' "
+                 "covers FF_SPAN more verses) against the NT verses of the passage his NT span covers; never "
+                 "narrowed to the verses the n-gram channel found",
+    BASIS_DETECTED: "the detected span: the OT verses the n-gram channel found against the NT verses where it "
+                    "found them (heuristic)",
+    BASIS_SUGGESTED: "the numbering check's suggestion for a Swete pair: a nearby verse whose text the NT passage "
+                     "shares more than the printed verse (heuristic; never substituted for the cited span)",
+}
+
+
+def _analysis_bases(nt_refs: Sequence[Tuple[str, int, int]], dverses: Sequence["VerseCandidate"],
+                    pairs: Sequence[SwetePair], checks: Mapping[int, Mapping[str, Any]]) -> List[Dict[str, Any]]:
+    """The distinct analysis bases of one candidate (``BASES`` order; the first is the primary one).
+
+    ``cited``: every printed OT verse of the candidate's Swete pairs that the Studio Greek has, against the
+    passage's NT verses their NT spans cover -- a single n-gram hit inside a two-verse citation never shrinks
+    it (Codex QA, second batch).  ``detected``: the OT verses the n-gram channel found, against the NT verses
+    it found them for.  ``numbering_suggestion``: the numbering check's nearby verse (``check_numbering``
+    outcome ``nearby_verse_shares_more`` / ``printed_ref_not_in_studio_greek``).  A basis whose NT and OT
+    verses equal an earlier one's is listed with ``same_as`` (analysed once)."""
+    in_passage = set(nt_refs)
+    out: List[Dict[str, Any]] = []
+
+    def add(name: str, nt: Iterable[Tuple[str, int, int]], ot: Iterable[Tuple[str, int, int]],
+            rows: Sequence[str] = ()) -> None:
+        nt_l, ot_l = sorted(set(nt)), sorted(set(ot))
+        if not nt_l or not ot_l:
+            return
+        same = next((b["basis"] for b in out if b["nt"] == nt_l and b["ot"] == ot_l), None)
+        out.append({"basis": name, "nt": nt_l, "ot": ot_l, "rows": sorted(set(rows)), "same_as": same})
+
+    cited_nt: Set[Tuple[str, int, int]] = set()
+    cited_ot: Set[Tuple[str, int, int]] = set()
+    sug_nt: Set[Tuple[str, int, int]] = set()
+    sug_ot: Set[Tuple[str, int, int]] = set()
+    rows: List[str] = []
+    sug_rows: List[str] = []
+    for p in pairs:
+        nts = {(p.nt.book, c, v) for c, v in p.nt.verses()} & in_passage if p.nt.book else set()
+        ots = {(p.ot.book, c, v) for c, v in p.ot.verses() if p.ot.book and vf.studio_greek_has(p.ot.book, c, v)}
+        if nts and ots:
+            cited_nt |= nts
+            cited_ot |= ots
+            rows.append(p.row)
+        chk = checks.get(id(p), {})
+        if nts and p.ot.book and chk.get("suggested") and chk.get("outcome") in (CHECK_NEARBY, CHECK_ABSENT):
+            sc, sv = chk["suggested"]["ref"]
+            sug_nt |= nts
+            sug_ot.add((p.ot.book, int(sc), int(sv)))
+            sug_rows.append(p.row)
+    add(BASIS_CITED, cited_nt, cited_ot, rows)
+    add(BASIS_DETECTED, (c.nt for c in dverses), (c.ot for c in dverses))
+    add(BASIS_SUGGESTED, sug_nt, sug_ot, sug_rows)
+    return out
+
+
+def _basis_view(b: Mapping[str, Any]) -> Dict[str, Any]:
+    ob = b["ot"][0][0]
+    nb = b["nt"][0][0]
+    return {"basis": b["basis"], "ot_refs": [[x[1], x[2]] for x in b["ot"]],
+            "ot_label": _label_refs(ob, [(x[1], x[2]) for x in b["ot"]]),
+            "nt_refs": [[x[1], x[2]] for x in b["nt"]], "nt_label": _label_refs(nb, [(x[1], x[2]) for x in b["nt"]]),
+            "swete_rows": list(b["rows"]), "same_as": b["same_as"], "why": _BASIS_WHY[b["basis"]],
+            "label": HEURISTIC if b["basis"] != BASIS_CITED else "printed (Swete)"}
+
+
+def _ot_basis(b: Mapping[str, Any], bases: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
+    """``analysis['ot_basis']``: which basis this analysis uses (``basis``), its OT / NT verses and why, and the
+    other bases of the candidate (their analyses are in ``alternative_analyses`` unless ``same_as``)."""
+    v = _basis_view(b)
+    return {"basis": b["basis"], "primary": b is bases[0], "refs": v["ot_refs"], "label": v["ot_label"],
+            "nt_refs": v["nt_refs"], "nt_label": v["nt_label"], "why": v["why"],
+            "other_bases": [{"basis": x["basis"], "ot_label": _basis_view(x)["ot_label"],
+                             "nt_label": _basis_view(x)["nt_label"], "same_as": x["same_as"]}
+                            for x in bases if x is not b]}
+
+
 def _formula_view(text: str) -> List[Dict[str, Any]]:
     return [{k: f[k] for k in ("kind", "matched", "segment_text", "label")} for f in find_formulas(text)]
 
@@ -1828,7 +2038,11 @@ def quotation_index(ctx: Any, nt_books: Optional[Iterable[str]] = None, swete: A
     chapter within ``NT_LINK_GAP`` verses.  A passage's OT verses are grouped into candidate passages (one OT
     chapter, verses within ``OT_CLUSTER_GAP``); every candidate is listed with its sources (``ngram`` and / or
     ``swete``), detection scores, Swete rows (with the numbering check), mapping (Saints / MT / Latin refs and
-    statuses) and, with ``analyse``, the LXX / MT / Latin comparison.  Nothing is chosen."""
+    statuses), its analysis bases (``analysis_bases``: ``cited`` / ``detected`` / ``numbering_suggestion``,
+    each with its NT and OT verses, ``same_as`` when identical to an earlier one) and, with ``analyse``, the LXX
+    / MT / Latin comparison of the primary basis (``analysis``, whose ``ot_basis`` names the basis) and of every
+    other distinct basis (``alternative_analyses``); ``texts`` show the OT verses of all bases.  Nothing is
+    chosen."""
     t0 = time.perf_counter()
     idx = index if index is not None else shingle_index(ctx, ot_books, params)
     table: Optional[SweteTable]
@@ -1922,7 +2136,7 @@ def quotation_index(ctx: Any, nt_books: Optional[Iterable[str]] = None, swete: A
                 if all(p is not q for q in uniq):
                     uniq.append(p)
             sources = ([SOURCE_NGRAM] if dverses else []) + ([SOURCE_SWETE] if uniq else [])
-            basis_refs = sorted({c.ot for c in dverses}) or sorted(x for x in cset if vf.studio_greek_has(*x))
+            bases = _analysis_bases(nt_refs, dverses, uniq, checks)
             cand: Dict[str, Any] = {
                 "ot": {"book": ob, "chapter": oc, "refs": [[x[1], x[2]] for x in sorted(cset)],
                        "label": _label_refs(ob, [(x[1], x[2]) for x in sorted(cset)]), "numbering": "Studio Greek"},
@@ -1940,16 +2154,24 @@ def quotation_index(ctx: Any, nt_books: Optional[Iterable[str]] = None, swete: A
                     "longest_run": max(c.longest_run for c in dverses),
                     "params": dict(idx.params), "label": HEURISTIC,
                 }
-            if analyse and basis_refs:
+            cand["analysis_bases"] = [_basis_view(b) for b in bases]
+            if analyse and bases:
                 texts = {r: nt_by_ref[r].text for r in nt_refs}
-                cand["analysis"] = analyse_candidate(ctx, nt_refs, basis_refs, texts)
-                cand["analysis"]["ot_basis"] = {"refs": [[x[1], x[2]] for x in basis_refs],
-                                               "why": "verses found by the n-gram channel" if dverses
-                                               else "Swete's printed verses (or the numbering check's suggestion)"}
-                cand["texts"] = {"greek": _texts(ctx, "greek", ob, [(x[1], x[2]) for x in basis_refs]),
-                                 "hebrew": _hebrew_columns(ctx, ob, [(x[1], x[2]) for x in basis_refs]),
-                                 "latin": _latin_columns(ctx, ob, [(x[1], x[2]) for x in basis_refs]),
-                                 "latin_iuxta_hebraeos": _hebps_columns(ctx, ob, [(x[1], x[2]) for x in basis_refs])}
+                done: Dict[str, Dict[str, Any]] = {}
+                for b in bases:
+                    if b["same_as"] is not None:
+                        continue
+                    a = analyse_candidate(ctx, b["nt"], b["ot"], texts)
+                    a["ot_basis"] = _ot_basis(b, bases)
+                    done[b["basis"]] = a
+                primary = bases[0]["basis"]
+                cand["analysis"] = done[primary]
+                cand["alternative_analyses"] = {k: v for k, v in done.items() if k != primary}
+                shown = sorted({(x[1], x[2]) for b in bases for x in b["ot"]})
+                cand["texts"] = {"greek": _texts(ctx, "greek", ob, shown),
+                                 "hebrew": _hebrew_columns(ctx, ob, shown),
+                                 "latin": _latin_columns(ctx, ob, shown),
+                                 "latin_iuxta_hebraeos": _hebps_columns(ctx, ob, shown)}
                 if ob == "psalms" and not cand["texts"]["latin_iuxta_hebraeos"]:
                     cand["texts"]["latin_iuxta_hebraeos"] = [{"family": "vulgate_hebps", "status": STATUS_MISSING_DATA,
                                                               "reason": "version_not_loaded", "voting": False}]

@@ -206,11 +206,13 @@ def validate_entry(entry: Any) -> List[str]:
 
 
 def _read(path: Union[str, Path]) -> Dict[str, Any]:
+    """The parsed file; errors name the file by its name only (no folder: portable provenance)."""
+    name = Path(path).name
     data = json.loads(Path(path).read_bytes().decode("utf-8"))
     if not isinstance(data, dict) or data.get("schema") != SCHEMA:
-        raise ValueError("%s is not a keyed apparatus file (schema %r)" % (path, getattr(data, "get", lambda k: None)("schema")))
+        raise ValueError("%s is not a keyed apparatus file (schema %r)" % (name, getattr(data, "get", lambda k: None)("schema")))
     if not isinstance(data.get("entries"), list):
-        raise ValueError("%s has no 'entries' list" % path)
+        raise ValueError("%s has no 'entries' list" % name)
     return data
 
 

@@ -61,6 +61,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Any, Dict, FrozenSet, Iterable, List, Mapping, Optional, Sequence, Set, Tuple, Union
 
+from .lemmatize import write_cache_bytes
 from .refs import PRESENT, STATUS_ALIGNED, books as all_books, norm_lang, pack_code
 
 SCHEMA = "saints-trilingual-bridge/v1"
@@ -256,15 +257,9 @@ class Bridge:
                 "links": {name: [l.to_dict() for l in self.links[name]] for name in sorted(self.links)}}
 
     def save(self, path: Union[str, Path]) -> Path:
-        p = Path(path)
-        p.parent.mkdir(parents=True, exist_ok=True)
+        """Write the cache (gzip when the name ends in ``.gz``), atomically (``lemmatize.write_cache_bytes``)."""
         data = json.dumps(self.to_dict(), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-        if p.name.endswith(".gz"):
-            with open(p, "wb") as raw, gzip.GzipFile(filename="", mode="wb", fileobj=raw, mtime=0) as fh:
-                fh.write(data)
-        else:
-            p.write_bytes(data)
-        return p
+        return write_cache_bytes(path, data)
 
     @classmethod
     def from_dict(cls, d: Mapping[str, Any]) -> "Bridge":
@@ -310,13 +305,16 @@ class Bridge:
         if cache_path is not None and Path(cache_path).is_file():
             try:
                 cached = cls.load(cache_path)
-            except (OSError, ValueError, KeyError):
+            except (OSError, EOFError, ValueError, KeyError):    # unreadable / truncated cache: rebuild
                 cached = None
             if cached is not None and cached.params == prm and cached.source == source_info(pack):
                 return cached
         bridge = cls.build(pack, params=prm)
         if cache_path is not None:
-            bridge.save(cache_path)
+            try:
+                bridge.save(cache_path)
+            except OSError:                                       # the cache is an optimisation only
+                pass
         return bridge
 
 

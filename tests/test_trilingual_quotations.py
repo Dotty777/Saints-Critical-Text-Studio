@@ -20,6 +20,7 @@ Run:  python3 -B -m unittest tests.test_trilingual_quotations -v
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -28,6 +29,7 @@ import tempfile
 import unicodedata
 import unittest
 import warnings
+from collections import Counter
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -38,8 +40,13 @@ os.environ.setdefault("CTS_OUTPUT_ROOT", os.path.join(_SANDBOX, "out"))
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import trilingual_fixtures as fx  # noqa: E402
 
 from studio.exporter import KNOWN_TIER5_SIGLA  # noqa: E402
+from studio.lexica import versification as vf  # noqa: E402
 from studio.trilingual import exports, pack  # noqa: E402
 from studio.trilingual import quotations as Q  # noqa: E402
 from studio.trilingual.lemmatize import greek_bare, tokenize  # noqa: E402
@@ -304,6 +311,133 @@ class SyntheticPageTests(unittest.TestCase):
             Q.SweteTable({"schema": "something else"})
 
 
+def _logical(data):
+    """The logical payload of a parsed table: a JSON round trip (as the vendored file is read back) without the
+    two raw-digest fields that a freshly saved CCEL page changes (``parsed_sha256``, ``sha256_matches``)."""
+    d = json.loads(json.dumps(data, ensure_ascii=False))
+    for k in ("parsed_sha256", "sha256_matches"):
+        d["source"].pop(k, None)
+    return d
+
+
+TOKEN_A = "AbCdEfGhIjKlMnOpQrStUvWxYz0123456789abcd"     # 40 characters, the length of CCEL's token
+TOKEN_B = "ZyXwVuTsRqPoNmLkJiHgFeDcBa9876543210zyxw"
+
+
+def _page_with_token(token, page=PAGE):
+    return page.replace("<head>", '<head><meta name="csrf-token" content="%s" />'
+                        '<meta name="description" content="Swete, Introduction" />' % token, 1)
+
+
+class SwetePageIntegrityTests(unittest.TestCase):
+    """Raw digest (recorded), normalised digest (CSRF meta token blanked) and shape (rejected) on synthetic
+    variants of a page in the CCEL shape.  The pins are those of the TOKEN_A page, passed explicitly."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.dir = Path(tempfile.mkdtemp(prefix="swete_integrity_", dir=_SANDBOX))
+        cls.page_a = cls.dir / "page_a.html"
+        cls.page_a.write_bytes(_page_with_token(TOKEN_A).encode("utf-8"))
+        cls.dig_a = Q.swete_page_digests(cls.page_a)
+        with warnings.catch_warnings():
+            warnings.simplefilter("error")
+            cls.data_a = Q.parse_swete_html(cls.page_a, expected_sha256=cls.dig_a["sha256"], expected_ot_rows=10)
+        cls.pins = {"expected_sha256": cls.dig_a["sha256"], "expected_ot_rows": 10,
+                    "expected_normalised_sha256": cls.dig_a["normalised_sha256"],
+                    "expected_shape": Q._shape_of(cls.data_a)}
+
+    def write(self, name, text):
+        path = self.dir / name
+        path.write_bytes(text.encode("utf-8"))
+        return path
+
+    def parse(self, path, **kw):
+        args = dict(self.pins)
+        args.update(kw)
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            data = Q.parse_swete_html(path, **args)
+        return data, [w.category for w in caught]
+
+    def test_normalisation_blanks_only_the_csrf_token(self):
+        raw = self.page_a.read_bytes()
+        norm, n = Q.normalise_swete_page(raw)
+        self.assertEqual(n, 1)
+        self.assertEqual(norm, raw.replace(TOKEN_A.encode("ascii"), b""))       # every other byte unchanged
+        self.assertIn(b'content="Swete, Introduction"', norm)                    # another meta tag: untouched
+        single = b"<head><META NAME='csrf-token' CONTENT='xyz'></head>"
+        self.assertEqual(Q.normalise_swete_page(single), (b"<head><META NAME='csrf-token' CONTENT=''></head>", 1))
+        self.assertEqual(Q.normalise_swete_page(PAGE.encode("utf-8")), (PAGE.encode("utf-8"), 0))
+        self.assertEqual(self.dig_a, {"sha256": hashlib.sha256(raw).hexdigest(), "bytes": len(raw),
+                                      "normalised_sha256": hashlib.sha256(norm).hexdigest(),
+                                      "csrf_tokens_blanked": 1})
+        self.assertIn("csrf-token", Q.SWETE_NORMALISATION)
+
+    def test_fresh_token_is_recorded_not_rejected(self):
+        page_b = self.write("page_b.html", _page_with_token(TOKEN_B))
+        dig_b = Q.swete_page_digests(page_b)
+        self.assertNotEqual(dig_b["sha256"], self.dig_a["sha256"])
+        self.assertEqual(dig_b["normalised_sha256"], self.dig_a["normalised_sha256"])
+        data_b, cats = self.parse(page_b)
+        self.assertEqual(cats, [Q.SweteDigestWarning])                           # recorded once, nothing else
+        self.assertTrue(issubclass(Q.SweteDigestWarning, Q.SweteSourceWarning))
+        self.assertEqual(data_b["source"]["parsed_sha256"], dig_b["sha256"])
+        self.assertEqual(data_b["source"]["parsed_normalised_sha256"], self.dig_a["normalised_sha256"])
+        self.assertNotEqual(data_b, self.data_a)
+        self.assertEqual(_logical(data_b), _logical(self.data_a))                # the entire logical payload
+        data_s, cats = self.parse(page_b, strict=True)                           # strict: still not an error
+        self.assertEqual(cats, [Q.SweteDigestWarning])
+        self.assertEqual(_logical(data_s), _logical(self.data_a))
+
+    def test_damaged_row_is_rejected(self):
+        extra_cell = _page_with_token(TOKEN_A).replace('<td>Heb.</td><td>i. 6</td>', '<td>Heb.</td><td>i. 6</td><td>i. 7</td>')
+        self.assertNotEqual(extra_cell, _page_with_token(TOKEN_A))
+        path = self.write("extra_cell.html", extra_cell)
+        data, cats = self.parse(path)
+        self.assertIn(Q.SweteContentWarning, cats)
+        self.assertIn(Q.SweteShapeWarning, cats)
+        self.assertEqual(sum(1 for r in data["rows"] if r.get("error")), 1)
+        with self.assertRaises(Q.SweteSourceError):
+            self.parse(path, strict=True)
+        # with the normalised and shape pins skipped, a row that failed to parse is still a shape problem
+        _data, cats = self.parse(path, expected_normalised_sha256=None, expected_shape=None, expected_ot_rows=None)
+        self.assertEqual(cats, [Q.SweteDigestWarning, Q.SweteShapeWarning])
+        with self.assertRaises(Q.SweteSourceError):
+            self.parse(path, expected_normalised_sha256=None, expected_shape=None, expected_ot_rows=None,
+                       strict=True)
+        # a whole row removed (and a fresh token): the row count and the normalised digest differ
+        no_row = re.sub(r'<tr id="r9">.*?</tr>', "", _page_with_token(TOKEN_B), flags=re.S)
+        path = self.write("no_row.html", no_row)
+        data, cats = self.parse(path)
+        self.assertEqual(data["counts"]["ot_order"]["rows"], 9)
+        self.assertEqual(set(cats), {Q.SweteDigestWarning, Q.SweteContentWarning, Q.SweteShapeWarning})
+        with self.assertRaises(Q.SweteSourceError):
+            self.parse(path, strict=True)
+        with self.assertRaises(ValueError):                                      # SweteSourceError is a ValueError
+            self.parse(path, strict=True)
+
+    def test_pinned_source_records_both_digests_and_the_rule(self):
+        src = Q.SWETE_SOURCE
+        self.assertEqual(src["sha256"], "e4e0369d7bc707b19348549598f87de293c15d021710ef4ee80b163a7b69beef")
+        self.assertEqual(src["normalised_sha256"],
+                         "a075dab963542d2458b3bb630ffcc6a6fe73e508a3e43e0ddb0ddf8eb19c397b")
+        self.assertEqual(src["normalisation"], Q.SWETE_NORMALISATION)
+        self.assertEqual(set(Q.EXPECTED_SHAPE), set(Q._shape_of(self.data_a)))
+        self.assertEqual(Q.EXPECTED_SHAPE["ot_order_rows"], Q.EXPECTED_OT_ORDER_ROWS)
+        # the defaults check a page against the pinned archived copy: this page is not it
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            Q.parse_swete_html(self.page_a)
+        cats = {w.category for w in caught}
+        self.assertTrue({Q.SweteDigestWarning, Q.SweteContentWarning, Q.SweteShapeWarning} <= cats)
+        with warnings.catch_warnings():
+            warnings.simplefilter("ignore", Q.SweteDigestWarning)            # strict: the raw digest only warns
+            with self.assertRaises(Q.SweteSourceError):
+                Q.parse_swete_html(self.page_a, strict=True)
+        for w in caught:                                                         # file name only, no folder
+            self.assertNotIn(str(self.dir), str(w.message))
+
+
 # =====================================================================================================
 # the vendored table
 # =====================================================================================================
@@ -328,6 +462,11 @@ class VendoredTableTests(unittest.TestCase):
         src = self.table.source
         self.assertEqual(src["sha256"], "e4e0369d7bc707b19348549598f87de293c15d021710ef4ee80b163a7b69beef")
         self.assertTrue(src["sha256_matches"])
+        self.assertEqual(src["normalised_sha256"], Q.SWETE_SOURCE["normalised_sha256"])
+        self.assertEqual(src["parsed_normalised_sha256"], Q.SWETE_SOURCE["normalised_sha256"])
+        self.assertTrue(src["normalised_sha256_matches"])
+        self.assertEqual(src["normalisation"], Q.SWETE_NORMALISATION)
+        self.assertEqual(Q._shape_of(self.table.to_dict()), Q.EXPECTED_SHAPE)
         self.assertEqual(src["licence"], "Public Domain")
         self.assertIn("Swete", src["author"])
         self.assertEqual(self.table.parser_version, Q.PARSER_VERSION)
@@ -404,9 +543,68 @@ class VendoredTableTests(unittest.TestCase):
                          "CTS_TRILINGUAL_SWETE_HTML does not name the saved CCEL page")
     def test_reparse_saved_page_equals_vendored(self):
         with warnings.catch_warnings():
-            warnings.simplefilter("error")
-            data = Q.parse_swete_html(os.environ["CTS_TRILINGUAL_SWETE_HTML"])
-        self.assertEqual(Q.dump_swete_json(data), self.text)
+            warnings.simplefilter("error")                                       # no warning of any kind
+            data = Q.parse_swete_html(os.environ["CTS_TRILINGUAL_SWETE_HTML"], strict=True)
+        self.assertTrue(data["source"]["sha256_matches"])                       # the archived copy: raw pin holds
+        self.assertTrue(data["source"]["normalised_sha256_matches"])
+        self.assertEqual(_logical(data), _logical(json.loads(self.text)))       # the entire logical payload
+        self.assertEqual(Q.dump_swete_json(data), self.text)                    # and the very same file
+
+    def _saved_page_variant(self, name, change):
+        raw = Path(os.environ["CTS_TRILINGUAL_SWETE_HTML"]).read_bytes()
+        new = change(raw)
+        self.assertNotEqual(new, raw)
+        folder = Path(tempfile.mkdtemp(prefix="swete_saved_", dir=_SANDBOX))
+        path = folder / name
+        path.write_bytes(new)
+        return path
+
+    @unittest.skipUnless(os.environ.get("CTS_TRILINGUAL_SWETE_HTML")
+                         and Path(os.environ.get("CTS_TRILINGUAL_SWETE_HTML", "")).is_file(),
+                         "CTS_TRILINGUAL_SWETE_HTML does not name the saved CCEL page")
+    def test_saved_page_with_a_fresh_csrf_token_is_recorded_not_rejected(self):
+        tok = re.compile(rb'(<meta name="csrf-token" content=")([^"]*)(")')
+
+        def fresh(raw):
+            m = tok.search(raw)
+            self.assertIsNotNone(m)
+            value = m.group(2)
+            other = bytes(reversed(value)) if bytes(reversed(value)) != value else b"x" * len(value)
+            return raw[:m.start(2)] + other + raw[m.end(2):]            # same length: only the token value changes
+        path = self._saved_page_variant("greekot.v.ii.html", fresh)
+        with warnings.catch_warnings(record=True) as caught:
+            warnings.simplefilter("always")
+            data = Q.parse_swete_html(path, strict=True)
+        self.assertEqual([w.category for w in caught], [Q.SweteDigestWarning])
+        self.assertFalse(data["source"]["sha256_matches"])
+        self.assertTrue(data["source"]["normalised_sha256_matches"])
+        self.assertEqual(_logical(data), _logical(json.loads(self.text)))
+
+    @unittest.skipUnless(os.environ.get("CTS_TRILINGUAL_SWETE_HTML")
+                         and Path(os.environ.get("CTS_TRILINGUAL_SWETE_HTML", "")).is_file(),
+                         "CTS_TRILINGUAL_SWETE_HTML does not name the saved CCEL page")
+    def test_saved_page_with_a_damaged_row_is_rejected(self):
+        row = re.compile(rb'(<tr id="v\.ii-p7\.2">)(.*?)(</tr>)', re.S)
+
+        def extra_cell(raw):                                              # Gen 1:27 / Matt 19:4 gets a fifth cell
+            return row.sub(lambda m: m.group(1) + b"<td>Gen.</td>" + m.group(2) + m.group(3), raw, count=1)
+
+        def no_row(raw):
+            return row.sub(b"", raw, count=1)
+        for name, change, rows in (("extra_cell.html", extra_cell, 171), ("no_row.html", no_row, 170)):
+            with self.subTest(variant=name):
+                path = self._saved_page_variant(name, change)
+                with warnings.catch_warnings(record=True) as caught:
+                    warnings.simplefilter("always")
+                    data = Q.parse_swete_html(path)
+                cats = {w.category for w in caught}
+                self.assertTrue({Q.SweteDigestWarning, Q.SweteContentWarning, Q.SweteShapeWarning} <= cats, cats)
+                self.assertEqual(data["counts"]["ot_order"]["rows"], rows)
+                self.assertFalse(data["source"]["normalised_sha256_matches"])
+                with warnings.catch_warnings():
+                    warnings.simplefilter("ignore", Q.SweteDigestWarning)
+                    with self.assertRaises(Q.SweteSourceError):
+                        Q.parse_swete_html(path, strict=True)
 
 
 # =====================================================================================================
@@ -856,6 +1054,107 @@ class AgreementTests(unittest.TestCase):
         self.assertEqual(self.cat(a)["κόσμος"], (Q.AGREE_UNBRIDGEABLE, "pack"))
 
 
+def _one_row_page(row):
+    """A page with one Old Testament order table of one row (the analysis-bases tests)."""
+    return ('<html><body><span class="pb" id="v.ii-Page_382">p. 382</span>'
+            '<p class="center"><i>Table of O. T. passages quoted in the N. T.</i></p><table id="t1">%s</table>'
+            '<p>Thus upon a rough estimate the passages directly quoted are counted.</p></body></html>' % row)
+
+
+class AnalysisBasesSyntheticTests(unittest.TestCase):
+    """Swete's cited span and the n-gram detected span are distinct analysis bases (Codex QA, second batch).
+
+    The world is WORLD without Heb 10:6-7, so Heb 10:5 is a passage of its own whose only n-gram hit is
+    Ps 39:7; the one-row Swete page cites Ps 39:7-8 (a two-verse citation), Ps 39:7 (the same span) or Ps 39:9
+    (a printed verse the numbering check moves to Ps 39:7)."""
+
+    WORLD = {k: v for k, v in WORLD.items() if k not in {("greek", "hebrews", 10, 6), ("greek", "hebrews", 10, 7)}}
+
+    def candidate(self, printed_ot, analyse=True):
+        folder = Path(tempfile.mkdtemp(prefix="swete_bases_", dir=_SANDBOX))
+        path = folder / "page.html"
+        path.write_text(_one_row_page('<tr id="a1"><td>Ps.</td><td>%s</td><td>Heb.</td><td>x. 5</td></tr>'
+                                      % printed_ot), encoding="utf-8")
+        sha, _n = Q._file_sha256(path)
+        table = Q.SweteTable(Q.parse_swete_html(path, expected_sha256=sha, expected_ot_rows=None))
+        ctx = _fake_ctx()
+        ctx.reader = FakeReader(self.WORLD)
+        idx = Q.ShingleIndex(ctx.reader, params=TINY_PARAMS)
+        recs = {r["nt"]["label"]: r.to_dict()
+                for r in Q.quotation_index(ctx, nt_books=["hebrews"], swete=table, index=idx, analyse=analyse)}
+        rec = recs["hebrews 10:5"]
+        self.assertEqual(rec["n_candidates"], 1)
+        return rec["candidates"][0]
+
+    @staticmethod
+    def bases(cand):
+        return {b["basis"]: b for b in cand["analysis_bases"]}
+
+    def test_two_verse_citation_is_not_narrowed_to_the_detected_verse(self):
+        c = self.candidate("xxxix. 7 f.")
+        self.assertEqual(c["sources"], ["ngram", "swete"])
+        self.assertEqual([b["basis"] for b in c["analysis_bases"]], [Q.BASIS_CITED, Q.BASIS_DETECTED])
+        cited, det = self.bases(c)[Q.BASIS_CITED], self.bases(c)[Q.BASIS_DETECTED]
+        self.assertEqual((cited["ot_refs"], cited["nt_refs"], cited["ot_label"]), ([[39, 7], [39, 8]], [[10, 5]],
+                                                                                    "psalms 39:7-8"))
+        self.assertEqual((cited["swete_rows"], cited["same_as"], cited["label"]), (["ot-001"], None, "printed (Swete)"))
+        self.assertEqual((det["ot_refs"], det["nt_refs"], det["swete_rows"], det["same_as"], det["label"]),
+                         ([[39, 7]], [[10, 5]], [], None, Q.HEURISTIC))
+        self.assertNotEqual(cited["why"], det["why"])
+        # the analysis says which basis it uses; the other basis is analysed too
+        ob = c["analysis"]["ot_basis"]
+        self.assertEqual((ob["basis"], ob["primary"], ob["refs"], ob["label"], ob["nt_refs"]),
+                         (Q.BASIS_CITED, True, [[39, 7], [39, 8]], "psalms 39:7-8", [[10, 5]]))
+        self.assertEqual([(x["basis"], x["ot_label"], x["same_as"]) for x in ob["other_bases"]],
+                         [(Q.BASIS_DETECTED, "psalms 39:7", None)])
+        self.assertEqual(list(c["alternative_analyses"]), [Q.BASIS_DETECTED])
+        alt = c["alternative_analyses"][Q.BASIS_DETECTED]["ot_basis"]
+        self.assertEqual((alt["basis"], alt["primary"], alt["refs"]), (Q.BASIS_DETECTED, False, [[39, 7]]))
+        # Ps 39:8 is in the cited analysis and in the texts, though the n-gram channel never found it
+        self.assertEqual([t["ref"] for t in c["texts"]["greek"]], [[39, 7], [39, 8]])
+        self.assertEqual(c["ot"]["refs"], [[39, 7], [39, 8]])
+        self.assertEqual(c["analysis"]["lxx_agreement"], 1.0)
+        self.assertEqual(c["alternative_analyses"][Q.BASIS_DETECTED]["lxx_agreement"], 1.0)
+
+    def test_same_span_is_analysed_once(self):
+        c = self.candidate("xxxix. 7")
+        self.assertEqual([(b["basis"], b["same_as"]) for b in c["analysis_bases"]],
+                         [(Q.BASIS_CITED, None), (Q.BASIS_DETECTED, Q.BASIS_CITED)])
+        self.assertEqual(c["analysis"]["ot_basis"]["basis"], Q.BASIS_CITED)
+        self.assertEqual(c["alternative_analyses"], {})
+
+    def test_numbering_suggestion_is_a_third_basis_never_a_substitute(self):
+        c = self.candidate("xxxix. 9")
+        chk = c["swete"][0]["numbering_check"]
+        self.assertEqual((chk["outcome"], chk["suggested"]["ref"]), (Q.CHECK_NEARBY, [39, 7]))
+        self.assertEqual([(b["basis"], b["ot_label"], b["same_as"]) for b in c["analysis_bases"]],
+                         [(Q.BASIS_CITED, "psalms 39:9", None), (Q.BASIS_DETECTED, "psalms 39:7", None),
+                          (Q.BASIS_SUGGESTED, "psalms 39:7", Q.BASIS_DETECTED)])
+        self.assertEqual(c["analysis"]["ot_basis"]["refs"], [[39, 9]])          # the printed verse stays primary
+        self.assertEqual(sorted(c["alternative_analyses"]), [Q.BASIS_DETECTED])
+        self.assertEqual(c["analysis"]["lxx_agreement"], 0.0)
+        self.assertEqual(c["alternative_analyses"][Q.BASIS_DETECTED]["lxx_agreement"], 1.0)
+
+    def test_bases_without_analysis_and_swete_only(self):
+        c = self.candidate("xxxix. 7 f.", analyse=False)
+        self.assertEqual([b["basis"] for b in c["analysis_bases"]], [Q.BASIS_CITED, Q.BASIS_DETECTED])
+        self.assertNotIn("analysis", c)
+        self.assertNotIn("alternative_analyses", c)
+        ctx = SimpleNamespace(reader=FakeReader(WORLD), pack=None, bridge=None, lemmatizer=None, registry=None,
+                              open_only=True)
+        path = Path(tempfile.mkdtemp(prefix="swete_page_", dir=_SANDBOX)) / "page.html"
+        path.write_text(PAGE, encoding="utf-8")
+        sha, _n = Q._file_sha256(path)
+        table = Q.SweteTable(Q.parse_swete_html(path, expected_sha256=sha, expected_ot_rows=None))
+        recs = {r["nt"]["label"]: r.to_dict() for r in Q.quotation_index(
+            ctx, nt_books=["matthew"], swete=table, index=Q.ShingleIndex(ctx.reader, params=TINY_PARAMS),
+            analyse=False)}
+        m = recs["matthew 2:15"]["candidates"][0]                            # Swete only: one basis, cited
+        self.assertEqual([(b["basis"], b["ot_label"], b["nt_label"]) for b in m["analysis_bases"]],
+                         [(Q.BASIS_CITED, "hosea 11:1", "matthew 2:15")])
+        self.assertEqual(Q.BASES, (Q.BASIS_CITED, Q.BASIS_DETECTED, Q.BASIS_SUGGESTED))
+
+
 # =====================================================================================================
 # real data
 # =====================================================================================================
@@ -878,6 +1177,11 @@ def _cache_dir() -> Path:
 
 @unittest.skipUnless(_HAVE_EXPORTS and _HAVE_PACK, "committed chapter exports / Concordance pack not found")
 class RealDataTests(unittest.TestCase):
+    """The committed exports and pack.  What was measured on the public snapshot (GitHub main 8cba0d5: n-gram
+    hits, agreement categories, recall numbers) is asserted inside a ``public snapshot`` subTest that
+    ``fx.require_public_snapshot`` skips on other (local) exports; the ``test_local_mode_*`` invariants and the
+    vendored-table facts run on any exports."""
+
     @classmethod
     def setUpClass(cls):
         from studio.trilingual import compare as C
@@ -900,13 +1204,24 @@ class RealDataTests(unittest.TestCase):
     def cats(self, cand):
         return {_nfc(x["lemma"]): x for x in cand["analysis"]["nt_lemmas"]}
 
+    def public_snapshot(self, what):
+        """Skip the rest of the enclosing subTest unless exports and pack equal the public snapshot."""
+        return fx.require_public_snapshot(self, exports=True, pack=True, what=what)
+
     def test_heb_10_5_body_is_an_lxx_only_agreement(self):
         r = self.record("hebrews", 10, 5)
         c = self.cand(r, "psalms 39:7")
         self.assertTrue(c["in_swete"])
-        self.assertEqual(c["sources"], ["ngram", "swete"])
         self.assertEqual(c["mapping"][0]["saints"][0]["ref"], [39, 7])
         self.assertEqual(c["mapping"][0]["saints"][0]["hebrew"]["refs"], [[40, 7]])
+        hp = c["texts"]["latin_iuxta_hebraeos"]                      # no registry passed: reported missing
+        self.assertTrue(hp and all(x["status"] == STATUS_MISSING_DATA for x in hp))
+        with self.subTest("public snapshot"):
+            self.public_snapshot("the Heb 10:5 n-gram hit, agreement categories and texts")
+            self.assertEqual(c["sources"], ["ngram", "swete"])
+            self._heb_10_5_snapshot(c)
+
+    def _heb_10_5_snapshot(self, c):
         soma = self.cats(c)[_nfc("σῶμα")]
         self.assertTrue(soma["in_lxx"])
         self.assertEqual(soma["category"], Q.AGREE_LXX_ONLY)
@@ -918,8 +1233,6 @@ class RealDataTests(unittest.TestCase):
         self.assertIn("auris", c["analysis"]["latin_lemmas"]["ot_only"])
         heb = " ".join(t["text"] for col in c["texts"]["hebrew"] for t in col["texts"])
         self.assertIn("אזנים", _consonants(heb))
-        hp = c["texts"]["latin_iuxta_hebraeos"]                      # no registry passed: reported missing
-        self.assertTrue(hp and all(x["status"] == STATUS_MISSING_DATA for x in hp))
 
     def test_heb_1_6_reports_every_candidate(self):
         r = self.record("hebrews", 1, 6)
@@ -937,6 +1250,7 @@ class RealDataTests(unittest.TestCase):
         r = self.record("matthew", 2, 15)
         c = self.cand(r, "hosea 11:1")
         self.assertTrue(c["in_swete"])
+        self.public_snapshot("the Matt 2:15 / Hos 11:1 n-gram result and agreement categories")
         self.assertNotIn("ngram", c["sources"])                    # not an LXX rendering: no shared trigram
         greek = " ".join(t["text"] for t in c["texts"]["greek"])
         self.assertIn(_nfc("τὰ τέκνα αὐτοῦ"), _nfc(greek))
@@ -949,6 +1263,7 @@ class RealDataTests(unittest.TestCase):
         r = self.record("john", 19, 37)
         c = self.cand(r, "zechariah 12:10")
         self.assertEqual([s["row"] for s in c["swete"]], ["nt-058"])
+        self.public_snapshot("the John 19:37 / Zech 12:10 texts and agreement categories")
         greek = " ".join(t["text"] for t in c["texts"]["greek"])
         self.assertIn(_nfc("κατωρχήσαντο"), _nfc(greek))
         pierce = self.cats(c)[_nfc("ἐκκεντέω")]
@@ -960,22 +1275,57 @@ class RealDataTests(unittest.TestCase):
         r = self.record("acts", 2, 25)
         self.assertEqual(r["nt"]["label"], "acts 2:25-28")
         c = self.cand(r, "psalms 15:8")
-        self.assertEqual(c["sources"], ["ngram", "swete"])
         self.assertEqual([m["saints"][0]["hebrew"]["refs"][0] for m in c["mapping"]],
                          [[16, 8], [16, 9], [16, 10], [16, 11]])
+        self.assertEqual(c["analysis"]["ot_basis"]["basis"], Q.BASIS_CITED)
+        self.assertEqual(c["analysis"]["ot_basis"]["refs"], [[15, 8], [15, 9], [15, 10], [15, 11]])
+        self.public_snapshot("the Acts 2:25-28 n-gram hit, formula and LXX agreement")
+        self.assertEqual(c["sources"], ["ngram", "swete"])
         self.assertEqual(r["formulas"][0]["formulas"][0]["kind"], Q.FORMULA_SPEAKER)
         self.assertGreater(c["analysis"]["lxx_agreement"], 0.8)
 
+    def test_acts_7_49_cited_span_is_not_narrowed_to_the_detected_verse(self):
+        """Codex QA, second batch: Swete cites Isa 66:1-2 for Acts 7:49-50; the n-gram channel finds Isa 66:1 from
+        Acts 7:49 only.  The cited span stays the primary analysis basis; the detected span is analysed apart."""
+        r = self.record("acts", 7, 49)
+        self.assertEqual(r["nt"]["label"], "acts 7:49-50")
+        c = self.cand(r, "isaiah 66:1")
+        bases = {b["basis"]: b for b in c["analysis_bases"]}
+        cited = bases[Q.BASIS_CITED]
+        self.assertEqual((cited["ot_refs"], cited["nt_refs"]), ([[66, 1], [66, 2]], [[7, 49], [7, 50]]))
+        self.assertEqual(cited["swete_rows"], ["nt-072", "ot-165"])
+        ob = c["analysis"]["ot_basis"]
+        self.assertEqual((ob["basis"], ob["primary"], ob["refs"], ob["nt_refs"]),
+                         (Q.BASIS_CITED, True, [[66, 1], [66, 2]], [[7, 49], [7, 50]]))
+        self.assertEqual([t["ref"] for t in c["texts"]["greek"]][:2], [[66, 1], [66, 2]])
+        self.public_snapshot("the Acts 7:49 / Isa 66:1 detected span")
+        det = bases[Q.BASIS_DETECTED]
+        self.assertEqual((det["ot_refs"], det["nt_refs"], det["same_as"]), ([[66, 1]], [[7, 49]], None))
+        self.assertEqual(c["sources"], ["ngram", "swete"])
+        alt = c["alternative_analyses"][Q.BASIS_DETECTED]
+        self.assertEqual((alt["ot_basis"]["basis"], alt["ot_basis"]["refs"]), (Q.BASIS_DETECTED, [[66, 1]]))
+        self.assertEqual((c["analysis"]["lxx_agreement"], alt["lxx_agreement"]), (1.0, 1.0))
+
     def test_recall_against_swete(self):
         rec = Q.measure_recall(self.ctx)
-        g = rec["groups"]["ot_order"]
-        self.assertEqual(g["pairs"], 270)
-        # measured on this checkout's exports with DEFAULT_PARAMS (tuned on these pairs): 148 / 270 = 0.548
-        self.assertGreaterEqual(g["recall_strict"], 0.5)
-        self.assertGreaterEqual(g["recall_with_numbering_check"], g["recall_strict"])
-        self.assertGreaterEqual(g["row_recall_strict"], g["recall_strict"])
-        self.assertEqual(len(g["missed"]), g["measured"] - g["found_with_numbering_check"])
-        self.assertGreaterEqual(rec["groups"]["nt_order"]["recall_strict"], 0.5)
+        for name, g in rec["groups"].items():                      # invariants: any exports
+            with self.subTest(group=name):
+                self.assertGreater(g["pairs"], 0)
+                self.assertGreaterEqual(g["pairs"], g["measured"])
+                for k in ("recall_strict", "recall_with_numbering_check", "row_recall_strict"):
+                    self.assertTrue(0.0 <= g[k] <= 1.0, (k, g[k]))
+                self.assertGreaterEqual(g["recall_with_numbering_check"], g["recall_strict"])
+                self.assertGreaterEqual(g["found_with_numbering_check"], g["found_strict"])
+                self.assertEqual(len(g["missed"]), g["measured"] - g["found_with_numbering_check"])
+        self.assertEqual(fx.absolute_path_hits(rec, folders=[ROOT, _SANDBOX, Path.home()]), [])
+        with self.subTest("public snapshot"):
+            self.public_snapshot("the recall measured on GitHub main 8cba0d5")
+            g = rec["groups"]["ot_order"]
+            self.assertEqual(g["pairs"], 270)
+            # measured on the public snapshot with DEFAULT_PARAMS (tuned on these pairs): 148 / 270 = 0.548
+            self.assertGreaterEqual(g["recall_strict"], 0.5)
+            self.assertGreaterEqual(g["row_recall_strict"], g["recall_strict"])
+            self.assertGreaterEqual(rec["groups"]["nt_order"]["recall_strict"], 0.5)
 
     def test_numbering_check_suggests_without_replacing(self):
         t = Q.load_swete_table()
@@ -983,10 +1333,74 @@ class RealDataTests(unittest.TestCase):
         chk = Q.check_numbering(self.ctx, p)
         self.assertEqual(chk["outcome"], Q.CHECK_ABSENT)
         self.assertEqual(p.ot.label(), "joel 2:28-32")
+        self.public_snapshot("the Acts 2:17 / Joel 3:1 candidate")
         r = self.record("acts", 2, 17)
         c = self.cand(r, "joel 3:1")
         self.assertTrue(c["in_swete"])
         self.assertEqual(c["swete"][0]["ot"], "joel 2:28-32")
+
+    def test_local_mode_invariants_of_the_analysis_bases(self):
+        """Any exports: the cited basis is every printed OT verse (Studio Greek has it) of the candidate's Swete
+        pairs against the passage's NT verses they cover; the detected basis is the n-gram verses; the analysis
+        uses the first basis and says so; the other distinct bases are analysed apart; texts show all bases."""
+        table = Q.load_swete_table()
+        by_key = {(p.row, p.role, p.nt.label(), p.ot.label()): p for p in table.pairs}
+        seen = Counter()
+        for rec in self.records:
+            d = rec.to_dict()
+            passage = {(d["nt"]["book"], c, v) for c, v in d["nt"]["refs"]}
+            self.assertEqual(d["n_candidates"], len(d["candidates"]))
+            for c in d["candidates"]:
+                where = (d["nt"]["label"], c["ot"]["label"])
+                bases = c["analysis_bases"]
+                names = [b["basis"] for b in bases]
+                self.assertEqual(names, [b for b in Q.BASES if b in names], where)
+                seen.update(names)
+                got = {b["basis"]: b for b in bases}
+                want_nt, want_ot = set(), set()
+                for sv in c["swete"]:
+                    p = by_key[(sv["row"], sv["role"], sv["nt"], sv["ot"])]
+                    nts = {(p.nt.book, x, y) for x, y in p.nt.verses()} & passage
+                    ots = {(p.ot.book, x, y) for x, y in p.ot.verses() if vf.studio_greek_has(p.ot.book, x, y)}
+                    if nts and ots:
+                        want_nt |= nts
+                        want_ot |= ots
+                if want_ot:
+                    self.assertEqual(got[Q.BASIS_CITED]["ot_refs"], [[x[1], x[2]] for x in sorted(want_ot)], where)
+                    self.assertEqual(got[Q.BASIS_CITED]["nt_refs"], [[x[1], x[2]] for x in sorted(want_nt)], where)
+                else:
+                    self.assertNotIn(Q.BASIS_CITED, got, where)
+                if c["detection"]:
+                    vs = c["detection"]["verses"]
+                    ot_hit = sorted({(v["ot"]["chapter"], v["ot"]["verse"]) for v in vs})
+                    nt_hit = sorted({(v["nt"]["chapter"], v["nt"]["verse"]) for v in vs})
+                    self.assertEqual(got[Q.BASIS_DETECTED]["ot_refs"], [list(x) for x in ot_hit], where)
+                    self.assertEqual(got[Q.BASIS_DETECTED]["nt_refs"], [list(x) for x in nt_hit], where)
+                else:
+                    self.assertNotIn(Q.BASIS_DETECTED, got, where)
+                for i, b in enumerate(bases):
+                    if b["same_as"] is not None:
+                        e = got[b["same_as"]]
+                        self.assertLess(names.index(b["same_as"]), i, where)
+                        self.assertEqual((e["ot_refs"], e["nt_refs"]), (b["ot_refs"], b["nt_refs"]), where)
+                if not bases:
+                    self.assertNotIn("analysis", c, where)
+                    continue
+                ob = c["analysis"]["ot_basis"]
+                self.assertEqual((ob["basis"], ob["primary"], ob["refs"]), (names[0], True, bases[0]["ot_refs"]), where)
+                self.assertEqual(sorted(c["alternative_analyses"]),
+                                 sorted(b["basis"] for b in bases[1:] if b["same_as"] is None), where)
+                for k, a in c["alternative_analyses"].items():
+                    self.assertEqual((a["ot_basis"]["basis"], a["ot_basis"]["primary"]), (k, False), where)
+                shown = sorted({tuple(x) for b in bases for x in b["ot_refs"]})
+                self.assertEqual([tuple(t["ref"]) for t in c["texts"]["greek"]], shown, where)
+        self.assertGreater(seen[Q.BASIS_CITED], 0)
+        self.assertGreater(seen[Q.BASIS_DETECTED], 0)
+
+    def test_local_mode_no_absolute_paths(self):
+        out = [r.to_dict() for r in self.records]
+        self.assertEqual(fx.absolute_path_hits(out, folders=[ROOT, _SANDBOX, Path.home(), _cache_dir()]), [])
+        self.assertEqual(fx.absolute_path_hits(Q.load_swete_table().source, folders=[ROOT, Path.home()]), [])
 
     def test_deterministic_and_open_only(self):
         a = [r.to_dict() for r in Q.quotation_index(self.ctx, nt_books=["jude", "2-peter"])]

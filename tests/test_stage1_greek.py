@@ -11,12 +11,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
-if "CTS_DATA_DIR" not in os.environ:
+_OWN_SANDBOX = "CTS_DATA_DIR" not in os.environ
+if _OWN_SANDBOX:
     _SANDBOX_ROOT = Path(tempfile.mkdtemp(prefix="cts_stage1_grk_"))
     os.environ["CTS_DATA_DIR"] = str(_SANDBOX_ROOT / "data")
     os.environ["CTS_OUTPUT_ROOT"] = str(_SANDBOX_ROOT / "out")
 
-from studio import catalog, db  # noqa: E402
+from studio import catalog, db, parsers  # noqa: E402
 from studio.brains.offline_philological import _latin_u_to_v, _strip_quotes  # noqa: E402
 from studio.collator import align_versification  # noqa: E402
 from studio.engine import CriticalTextEngine  # noqa: E402
@@ -24,18 +25,55 @@ from studio.lexica import greek as glx  # noqa: E402
 
 _LIVE_DATA_DIR = (catalog.STUDIO_ROOT / "data").resolve()
 assert _LIVE_DATA_DIR not in db.DB_PATH.resolve().parents, f"Sandbox isolation violated: {db.DB_PATH}"
-assert db.DB_PATH.resolve().is_relative_to(Path(os.environ["CTS_DATA_DIR"]).resolve()), (
-    f"Sandbox isolation violated: {db.DB_PATH} not under {os.environ['CTS_DATA_DIR']}"
+# Measured at import (the environment of this module's own import), acted on when a test first needs the engine:
+# under `unittest discover` another test module may have imported studio first (freezing db.DB_PATH under its own
+# temporary sandbox) and a later module may then have re-pointed CTS_DATA_DIR (tests/test_studio.py sets it
+# unconditionally), so the environment no longer names the sandbox studio actually uses.  Failing the import
+# there also hid the pure unit tests below, which need no engine.
+_SANDBOX_MISMATCH = (
+    None if db.DB_PATH.resolve().is_relative_to(Path(os.environ["CTS_DATA_DIR"]).resolve())
+    else f"Sandbox isolation violated: {db.DB_PATH} not under {os.environ['CTS_DATA_DIR']}"
 )
+assert not (_OWN_SANDBOX and _SANDBOX_MISMATCH), _SANDBOX_MISMATCH
 
-_ENGINE = CriticalTextEngine()
+_ENGINE = None
 _CHAPTER_CACHE: dict = {}
+_WIT_BY_ID: dict = {}
+
+
+def _engine() -> CriticalTextEngine:
+    global _ENGINE
+    if _ENGINE is None:
+        if _SANDBOX_MISMATCH:
+            raise unittest.SkipTest(_SANDBOX_MISMATCH + " (studio was first imported by another test module "
+                                    "under a different CTS_DATA_DIR; run this module on its own)")
+        _ENGINE = CriticalTextEngine()
+    return _ENGINE
+
+
+def _skip_unless_corpus(test: unittest.TestCase, *wids: str) -> None:
+    """Skip cleanly when a witness file the test reads is absent (the research corpora are git-ignored).
+    Uses the parser's own path resolution, so nothing changes when the corpus is present."""
+    if not _WIT_BY_ID:
+        _engine()  # initialises and seeds the sandbox database
+        with db.get_conn() as conn:
+            _WIT_BY_ID.update({r["id"]: dict(r) for r in conn.execute("SELECT * FROM witnesses").fetchall()})
+    missing = [w for w in wids
+               if not parsers.resolve_corpus_path(Path(str(_WIT_BY_ID[w]["file_path"]))).exists()]
+    if missing:
+        test.skipTest("research corpus not present: %s" % ", ".join(missing))
+
+
+# The anchors and copies the collations below read (catalog.VERSIFICATION_ANCHORS).
+_GREEK_NT_CORPUS = ("grk-nt-sblgnt",)
+_GREEK_OT_CORPUS = ("grk-brenton-sixtine", "grk-swete-csv", "grk-swete-lxx", "grk-1st1k-lxx")
+_HEBREW_DSS_CORPUS = ("heb-mam-aleppo", "heb-wlc-tsv", "heb-dss-torah", "heb-dss-11qpsa")
 
 
 def _chapter_map(lang: str, slug: str, ch: int) -> dict:
     key = (lang, slug, ch)
     if key not in _CHAPTER_CACHE:
-        res = _ENGINE.collate_and_adjudicate(lang, slug, ch)
+        res = _engine().collate_and_adjudicate(lang, slug, ch)
         _CHAPTER_CACHE[key] = {v["verse"]: v for v in res["verses"]}
     return _CHAPTER_CACHE[key]
 
@@ -45,6 +83,9 @@ def _ct(lang: str, slug: str, ch: int, verse: int) -> str:
 
 
 class TestStage1GreekNT(unittest.TestCase):
+    def setUp(self) -> None:
+        _skip_unless_corpus(self, *_GREEK_NT_CORPUS)
+
     def test_raised_dot_punctuation_splice_fixed(self) -> None:
         self.assertIn("πνεύματος Θεοῦ· ὥστε", _ct("greek", "romans", 15, 19))
         self.assertNotIn("πνεύματος· Θεοῦ", _ct("greek", "romans", 15, 19))
@@ -97,6 +138,9 @@ class TestStage1GreekNT(unittest.TestCase):
 
 
 class TestStage1GreekOT(unittest.TestCase):
+    def setUp(self) -> None:
+        _skip_unless_corpus(self, *_GREEK_OT_CORPUS)
+
     def test_cross_chapter_misalignments_fixed(self) -> None:
         # Exod 39:15 no longer steals 40:8; 39:14 keeps Codex B's ark clause.
         self.assertIn("κιβωτὸν τῆς διαθήκης", _ct("greek", "exodus", 39, 14))
@@ -278,6 +322,7 @@ class TestStage1GreekConcordanceNumerals(unittest.TestCase):
 
 class TestStage1CrossLanguageGuards(unittest.TestCase):
     def test_hebrew_dss_cross_chapter_guard(self) -> None:
+        _skip_unless_corpus(self, *_HEBREW_DSS_CORPUS)
         d4 = _chapter_map("hebrew", "deuteronomy", 4)[40]
         self.assertNotIn("DSS-Torah (4Q)", d4["witness_readings"])
         d5 = _chapter_map("hebrew", "deuteronomy", 5)[16]

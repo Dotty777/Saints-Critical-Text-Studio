@@ -21,12 +21,14 @@ Run:  python3 -B -m unittest tests.test_trilingual_compare -v
 from __future__ import annotations
 
 import gzip
+import hashlib
 import json
 import os
 import sys
 import tempfile
 import unicodedata
 import unittest
+from collections import Counter
 from pathlib import Path
 from unittest import mock
 
@@ -59,6 +61,23 @@ from studio.trilingual.versions import registry as R  # noqa: E402
 
 def _nfc(s: str) -> str:
     return unicodedata.normalize("NFC", s)
+
+
+def canonical_cache_json(path) -> bytes:
+    """The canonical JSON of a cache file (decompressed when ``.gz``): sorted keys, compact, UTF-8.  Caches are
+    compared through this and its sha256, never through gzip bytes (the gzip header differs between zlib builds
+    and platforms; Codex QA, fourth batch)."""
+    p = Path(path)
+    if p.name.endswith(".gz"):
+        with gzip.open(p, "rb") as fh:
+            obj = json.loads(fh.read().decode("utf-8"))
+    else:
+        obj = json.loads(p.read_text(encoding="utf-8"))
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+
+
+def canonical_sha256(path) -> str:
+    return hashlib.sha256(canonical_cache_json(path)).hexdigest()
 
 
 def _consonants(text: str) -> str:
@@ -322,10 +341,34 @@ class LemmatizerSyntheticTests(unittest.TestCase):
         self.assertEqual(again.to_dict(), self.lem.to_dict())
         d = Path(tempfile.mkdtemp(prefix="lemcache_", dir=_SANDBOX))
         p1, p2 = self.lem.save(d / "a.json.gz"), again.save(d / "b.json.gz")
-        self.assertEqual(p1.read_bytes(), p2.read_bytes())                         # byte-identical caches
+        # equal canonical decompressed JSON and digest (never gzip bytes: platform-dependent headers)
+        self.assertEqual(canonical_cache_json(p1), canonical_cache_json(p2))
+        self.assertEqual(canonical_sha256(p1), canonical_sha256(p2))
         self.assertEqual(L.Lemmatizer.load(p1).to_dict(), self.lem.to_dict())
         plain = self.lem.save(d / "c.json")
         self.assertEqual(json.loads(plain.read_text(encoding="utf-8"))["schema"], L.SCHEMA)
+        self.assertEqual(canonical_sha256(plain), canonical_sha256(p1))           # .json and .json.gz: same data
+        self.assertEqual(sorted(x.name for x in d.iterdir()), ["a.json.gz", "b.json.gz", "c.json"])   # no temp left
+
+    def test_truncated_or_broken_cache_is_retrained(self):
+        w = self.w
+        d = Path(tempfile.mkdtemp(prefix="lemcache_", dir=_SANDBOX))
+        good = L.Lemmatizer.build_or_load(w["reader"], w["pack"], d / "lem.json.gz")
+        data = (d / "lem.json.gz").read_bytes()
+        for name, broken in (("truncated", data[:len(data) // 2]), ("not gzip", b"{not gzip"), ("empty", b"")):
+            with self.subTest(cache=name):
+                (d / "lem.json.gz").write_bytes(broken)
+                with mock.patch.object(L.Lemmatizer, "train", return_value=good) as tr:
+                    got = L.Lemmatizer.build_or_load(w["reader"], w["pack"], d / "lem.json.gz")
+                self.assertTrue(tr.called)
+                self.assertEqual(got.to_dict(), good.to_dict())
+                want = json.loads(json.dumps(good.to_dict(), ensure_ascii=False))   # as stored (JSON keys)
+                self.assertEqual(canonical_sha256(d / "lem.json.gz"), hashlib.sha256(
+                    json.dumps(want, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+                    .encode("utf-8")).hexdigest())                                 # rewritten whole
+        with mock.patch.object(L.Lemmatizer, "save", side_effect=PermissionError("cache folder is read-only")):
+            self.assertEqual(L.Lemmatizer.build_or_load(w["reader"], w["pack"], d / "other.json.gz",
+                                                        params={"min_share": 0.8}).params["min_share"], 0.8)
 
     def test_build_or_load_reuses_a_matching_cache(self):
         w = self.w
@@ -403,6 +446,14 @@ class BridgeSyntheticTests(unittest.TestCase):
         d = Path(tempfile.mkdtemp(prefix="brcache_", dir=_SANDBOX))
         p = self.br.save(d / "bridge.json.gz")
         self.assertEqual(B.Bridge.load(p).to_dict(), self.br.to_dict())
+        again = B.Bridge.from_dict(json.loads(json.dumps(self.br.to_dict()))).save(d / "again.json.gz")
+        self.assertEqual(canonical_cache_json(p), canonical_cache_json(again))      # canonical JSON, not gzip bytes
+        self.assertEqual(canonical_sha256(p), canonical_sha256(again))
+        self.assertEqual(sorted(x.name for x in d.iterdir()), ["again.json.gz", "bridge.json.gz"])
+        (d / "again.json.gz").write_bytes((d / "again.json.gz").read_bytes()[:40])  # truncated: rebuilt
+        with mock.patch.object(B.Bridge, "build", return_value=self.br) as bd:
+            B.Bridge.build_or_load(self.w["pack"], d / "again.json.gz")
+            self.assertTrue(bd.called)
         with gzip.open(p, "rt", encoding="utf-8") as fh:
             raw = json.load(fh)
         self.assertEqual(raw["source"]["pack_manifest_sha256"], self.br.source["pack_manifest_sha256"])
@@ -794,6 +845,16 @@ class CompareSyntheticTests(unittest.TestCase):
         self.assertEqual((lemma["witnesses"], lemma["apparatus_only"]), ([SWETE, BRENTON], False))
         self.assertEqual((var["witnesses"], var["apparatus_only"]), ([APP_SIGLUM], True))
         self.assertEqual(var["distinct_lemmas"], ["οὐρανός"])
+        # the lexical relation of the unit (resolved content-lemma sets) and its per-reading basis
+        self.assertEqual((unit["lexical_relation"], unit["difference_confirmed"], unit["same_lemmas"]),
+                         (C.LEX_DIFFERENT, True, False))
+        self.assertEqual((unit["undetermined_tokens"], unit["function_words_differ"], unit["lexical_basis"]),
+                         ([], False, C.LEXICAL_BASIS))
+        self.assertIn("sets differ", unit["lexical_relation_reason"])
+        for r, lem in ((lemma, "θεός"), (var, "οὐρανός")):
+            self.assertEqual((r["lemmas"], r["unresolved_tokens"], r["unresolved_content_tokens"],
+                              r["spelling_resolved"]), ([lem], [], [], []))
+            self.assertEqual(len(r["lemma_ids"]), 1)
         self.assertEqual([s["lemma"] for s in var["distinct_hebrew_support"]["supported"]], ["οὐρανός"])
         self.assertEqual(var["distinct_latin_support"]["score"], 1.0)
         blob = json.dumps(d, ensure_ascii=False)
@@ -967,6 +1028,195 @@ class CompareSyntheticTests(unittest.TestCase):
         m = C.measure_coverage_thresholds(self.ctx, ["genesis"])
         self.assertEqual(m["pairs"]["lat-grc"]["threshold"], 1.0)
         self.assertGreater(m["pairs"]["lat-grc"]["n"], 0)
+
+
+# =====================================================================================================
+# exports newer than the public snapshot (local mode): Daniel 13-14, a Greek Daniel 3:67, Tobit
+# =====================================================================================================
+
+class LocalExportTests(unittest.TestCase):
+    """Verses and books a newer local export holds beyond the pinned versification become source-only rows
+    (``uncertain_alignment`` / ``not_in_pinned_versification``), never paired by number; the world's pack,
+    bridge and lemmatizer are reused (they file nothing in Daniel or Tobit)."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.root = Path(tempfile.mkdtemp(prefix="local_exports_", dir=_SANDBOX))
+        fx.daniel_13_14_tree(cls.root, extra_greek_3=[67])
+        fx.tobit_tree(cls.root)
+        exports.clear_cache()
+        w = _World.get()
+        cls.reader = exports.ExportsReader(cls.root, open_only=True)
+        cls.ctx = C.CompareContext(cls.reader, w["pack"], w["bridge"], w["lemmatizer"])
+
+    def test_daniel_greek_13_14_are_not_in_pinned_source_only_rows(self):
+        ch = C.compare_chapter(self.ctx, "daniel", 12).to_dict()
+        self.assertTrue(ch["in_studio"])
+        self.assertEqual(ch["rows_saints"], 13)
+        extra = [r for r in ch["rows"] if r["kind"] == "source_only"]
+        by = Counter((r["lang"], r["source_ref"][0], r["source_kind"]) for r in extra)
+        self.assertEqual(by, Counter({("greek", 13, mapping.KIND_NOT_IN_PINNED): 64,
+                                      ("greek", 14, mapping.KIND_NOT_IN_PINNED): 42,
+                                      ("latin", 13, mapping.KIND_SOURCE_ONLY): 65,
+                                      ("latin", 14, mapping.KIND_SOURCE_ONLY): 42}))
+        for r in extra:
+            if r["lang"] == "greek":
+                self.assertEqual((r["status"], r["reason"]), (STATUS_UNCERTAIN, mapping.REASON_NOT_IN_PINNED))
+            self.assertEqual(r["after_saints"], [12, 13])
+            self.assertTrue(r["text"])
+            self.assertEqual(r["export_status"], "present")
+        saints = [r for r in ch["rows"] if r["kind"] == "saints_verse"]
+        self.assertEqual([r["verse"] for r in saints], list(range(1, 14)))
+        for r in saints:                                          # Greek 13:1 is never read as Saints 12:1 etc.
+            self.assertEqual([x["ref"] for x in r["langs"]["greek"]["refs"]], [[12, r["verse"]]])
+        self.assertEqual(fx.absolute_path_hits(ch, folders=[self.root, _SANDBOX]), [])
+
+    def test_greek_daniel_3_67_is_a_source_only_row(self):
+        ch = C.compare_chapter(self.ctx, "daniel", 3).to_dict()
+        extra = [r for r in ch["rows"] if r["kind"] == "source_only" and r["lang"] == "greek"]
+        self.assertEqual([r["source_ref"] for r in extra], [[3, 67]])
+        r, = extra
+        self.assertEqual((r["status"], r["reason"], r["source_kind"]),
+                         (STATUS_UNCERTAIN, mapping.REASON_NOT_IN_PINNED, mapping.KIND_NOT_IN_PINNED))
+        self.assertEqual(r["text"], fx.placeholder("greek", "daniel", 3, 67))
+        self.assertIn("before_saints", r)
+        self.assertIsInstance(r["notes"], list)
+
+    def test_tobit_book_and_chapters(self):
+        b = C.compare_book(self.ctx, "Tobit")
+        d = b.to_dict()
+        self.assertEqual((d["book"], d["in_studio"], d["status"], d["reason"]),
+                         ("tobit", False, STATUS_UNCERTAIN, mapping.REASON_NOT_IN_PINNED))
+        n = sum(fx.TOBIT_COUNTS.values())
+        self.assertEqual((d["chapters_compared"], d["rows_source_only"]), (len(fx.TOBIT_COUNTS), 2 * n))
+        for ch in b.chapters:
+            c = ch.to_dict()
+            self.assertEqual((c["in_studio"], c["rows_saints"]), (False, 0))
+            rows = c["rows"]
+            self.assertEqual([(r["lang"], r["source_ref"]) for r in rows],
+                             [(l, [c["chapter"], v]) for l in ("greek", "latin")
+                              for v in range(1, fx.TOBIT_COUNTS[c["chapter"]] + 1)])
+            for r in rows:
+                self.assertEqual((r["kind"], r["status"], r["reason"], r["licence"]),
+                                 ("source_only", STATUS_UNCERTAIN, mapping.REASON_NOT_IN_PINNED, None))
+                self.assertEqual(r["text"], fx.placeholder(r["lang"], "tobit", *r["source_ref"]))
+        one = C.compare_chapter(self.ctx, "tobit", 1).to_dict()
+        self.assertEqual(one["rows_source_only"], 2 * fx.TOBIT_COUNTS[1])
+        absent = C.compare_chapter(self.ctx, "tobit", 9).to_dict()               # a chapter the export lacks
+        self.assertEqual((absent["status"], absent["reason"], absent["rows"]),
+                         (STATUS_MISSING_DATA, "export_chapter_absent", []))
+        v = C.compare_verse(self.ctx, "tobit", 1, 1).to_dict()                 # no Saints verse: never paired
+        self.assertEqual({l: x["status"] for l, x in v["langs"].items()},
+                         {l: STATUS_MISSING_DATA for l in ("greek", "hebrew", "latin")})
+        self.assertEqual(fx.absolute_path_hits(d, folders=[self.root, _SANDBOX]), [])
+        # a book the export lacks stays missing_data with no chapter
+        self.assertEqual(C.compare_book(self.ctx, "judith").to_dict()["chapters"], [])
+
+    def test_local_mode_invariants(self):
+        summary = fx.local_mode_invariants(self, self.reader, ["daniel", "tobit"], chapters={"daniel": [3, 12]})
+        self.assertGreater(summary["source_only"][mapping.KIND_NOT_IN_PINNED], 0)
+
+
+class PortableProvenanceTests(unittest.TestCase):
+    def test_portable_reason(self):
+        err = FileNotFoundError(2, "No such file or directory", "/home/someone/data/brooke.json")
+        self.assertEqual(C._portable_reason(err), "FileNotFoundError: No such file or directory (brooke.json)")
+        err = PermissionError(13, "Permission denied", "C:\\Users\\someone\\cache\\x.json")
+        self.assertEqual(C._portable_reason(err, shown="vendored/x.json"),
+                         "PermissionError: Permission denied (vendored/x.json)")
+        err = ValueError("bad JSON in /tmp/abc/def/keyed.json at line 3; see C:\\x\\y.json")
+        got = C._portable_reason(err)
+        self.assertEqual(got, "ValueError: bad JSON in keyed.json at line 3; see y.json")
+        self.assertEqual(fx.absolute_path_hits([got]), [])
+        err = ValueError("cannot read %s" % (Path(_SANDBOX) / "k.json"))
+        self.assertEqual(C._portable_reason(err, Path(_SANDBOX) / "k.json", "k.json"), "ValueError: cannot read k.json")
+
+    def test_describe_and_outputs_are_portable(self):
+        ctx = world_ctx()
+        desc = ctx.describe()
+        self.assertEqual(fx.absolute_path_hits(desc, folders=[_SANDBOX, ROOT, Path.home()]), [])
+        self.assertEqual(desc["exports_root"], exports.portable_location(ctx.reader.root))
+        d = C.compare_verse(ctx, "genesis", 1, 5).to_dict()
+        self.assertEqual(fx.absolute_path_hits(d, folders=[_SANDBOX, ROOT, Path.home()]), [])
+        ch = C.compare_chapter(ctx, "jeremiah", 40).to_dict()
+        self.assertEqual(fx.absolute_path_hits(ch, folders=[_SANDBOX, ROOT, Path.home()]), [])
+
+
+# =====================================================================================================
+# the lexical relation of an apparatus unit (field contract: lexical_relation / lemmas / unresolved_tokens /
+# distinct_lemmas; same_lemmas == (lexical_relation == 'same'))
+# =====================================================================================================
+
+class LexicalRelationTests(unittest.TestCase):
+    """``compare.lexical_relation`` on token lists with given lemma ids (None = unresolved)."""
+
+    def rel(self, *readings):
+        return C.lexical_relation([list(r) for r in readings])
+
+    def test_vocabulary(self):
+        self.assertEqual(C.LEXICAL_RELATIONS, ("same", "different", "undetermined"))
+        self.assertEqual((C.LEX_SAME, C.LEX_DIFFERENT, C.LEX_UNDETERMINED), C.LEXICAL_RELATIONS)
+
+    def test_equal_sets_are_same(self):
+        r = self.rel([("θεὸς", 1), ("γῆ", 2)], [("γῆ", 2), ("θεὸς", 1)])            # order does not matter
+        self.assertEqual((r["relation"], r["difference_confirmed"], r["undetermined_tokens"]), (C.LEX_SAME, None, []))
+        self.assertEqual([x["lemma_ids"] for x in r["readings"]], [[1, 2], [1, 2]])
+        self.assertIn("no unresolved content token", r["reason"])
+
+    def test_gen_5_9_shape_no_exclusive_lemma_but_different_sets(self):
+        """The old rule (no reading has a lemma no other reading has) called this 'same'."""
+        r = self.rel([("ἑκατὸν", 1), ("ἐνενήκοντα", 2), ("ἔτη", 3)],
+                     [("ἔτη", 3), ("ἑκατὸν", 1), ("ἐννεήκοντα", None)],
+                     [("ἑκατὸν", 1), ("ἐνενήκοντα", 2)])
+        self.assertEqual((r["relation"], r["difference_confirmed"]), (C.LEX_DIFFERENT, True))
+        self.assertEqual([x["lemma_ids"] for x in r["readings"]], [[1, 2, 3], [1, 3], [1, 2]])
+        self.assertEqual(r["readings"][1]["unresolved_content"], ["ἐννεήκοντα"])
+
+    def test_difference_not_confirmed_when_the_reading_lacking_a_lemma_has_unresolved_content(self):
+        r = self.rel([("θεὸς", 1), ("γῆ", 2)], [("θεὸς", 1), ("ἄγνωστον", None)])
+        self.assertEqual((r["relation"], r["difference_confirmed"]), (C.LEX_DIFFERENT, False))
+        self.assertIn("not confirmed", r["reason"])
+        r = self.rel([("θεὸς", 1), ("γῆ", 2)], [])                                  # an omission: confirmed
+        self.assertEqual((r["relation"], r["difference_confirmed"]), (C.LEX_DIFFERENT, True))
+
+    def test_unresolved_content_makes_equal_sets_undetermined(self):
+        r = self.rel([("θεὸς", 1)], [("θεὸς", 1), ("ἄγνωστον", None)])
+        self.assertEqual(r["relation"], C.LEX_UNDETERMINED)
+        self.assertEqual(r["undetermined_tokens"], [{"reading": 1, "tokens": ["ἄγνωστον"]}])
+        self.assertIsNone(r["difference_confirmed"])
+        self.assertIn("could hide a difference", r["reason"])
+
+    def test_negation_counts_as_content(self):
+        r = self.rel([("οὐκ", None), ("οἶδα", 7)], [("οἶδα", 7)])
+        self.assertEqual(r["relation"], C.LEX_UNDETERMINED)
+        self.assertEqual(r["readings"][0]["unresolved_content"], ["οὐκ"])
+        r = self.rel([("καὶ", None), ("οἶδα", 7)], [("οἶδα", 7)])                     # a function word only
+        self.assertEqual((r["relation"], r["function_words_differ"]), (C.LEX_SAME, True))
+        self.assertEqual((r["readings"][0]["unresolved"], r["readings"][0]["unresolved_content"]), (["καὶ"], []))
+
+    def test_unresolved_spelling_alike_in_every_reading_is_same(self):
+        r = self.rel([("θεὸς", 1), ("ἐννεήκοντα", None)], [("ἐννεήκοντα", None), ("θεός", 1)])
+        self.assertEqual(r["relation"], C.LEX_SAME)
+        self.assertIn("same unresolved spelling", r["reason"])
+        r = self.rel([("θεὸς", 1), ("ἐννεήκοντα", None)], [("θεὸς", 1), ("ἐνενήκοντα", None)])  # spelt apart
+        self.assertEqual(r["relation"], C.LEX_UNDETERMINED)
+        self.assertEqual([x["reading"] for x in r["undetermined_tokens"]], [0, 1])
+
+    def test_spelling_propagation(self):
+        r = self.rel([("ᾔδει", 5)], [("Ἤδει", None)])
+        self.assertEqual(r["relation"], C.LEX_SAME)
+        self.assertEqual(r["readings"][1]["spelling_resolved"], [{"token": "Ἤδει", "lemma_id": 5, "from_reading": 0}])
+        self.assertEqual((r["readings"][1]["lemma_ids"], r["readings"][1]["unresolved"]), ([5], []))
+        # a spelling that resolves to two lemmas in the unit is not propagated
+        r = self.rel([("λόγος", 1)], [("λόγος", 2)], [("λόγος", None)])
+        self.assertEqual(r["readings"][2]["spelling_resolved"], [])
+        self.assertEqual((r["relation"], r["difference_confirmed"]), (C.LEX_DIFFERENT, True))
+
+    def test_function_words_differ_is_reported_apart(self):
+        r = self.rel([("ὁ", None), ("θεὸς", 1)], [("θεὸς", 1)])
+        self.assertEqual((r["relation"], r["function_words_differ"]), (C.LEX_SAME, True))
+        r = self.rel([("θεὸς", 1)], [("θεὸς", 1)])
+        self.assertFalse(r["function_words_differ"])
 
 
 # =====================================================================================================
@@ -1223,8 +1473,43 @@ def _cache_dir() -> Path:
     return Path(tempfile.mkdtemp(prefix="real_cache_", dir=_SANDBOX))
 
 
+def check_apparatus_invariants(tc, ap, where=()):
+    """Field contract of an apparatus block on any exports: the relation follows from the per-reading sets."""
+    tc.assertIn(ap["status"], ("computed", "not_applicable", STATUS_MISSING_DATA), where)
+    for u in ap.get("units", []):
+        w = tuple(where) + (u["source_ref"], u["slot_index"])
+        rel = u["lexical_relation"]
+        tc.assertIn(rel, C.LEXICAL_RELATIONS, w)
+        tc.assertIs(u["same_lemmas"], rel == C.LEX_SAME, w)
+        tc.assertEqual(u["lexical_basis"], C.LEXICAL_BASIS, w)
+        rs = u["readings"]
+        tc.assertGreaterEqual(len(rs), 2, w)
+        sets = [frozenset(r["lemma_ids"]) for r in rs]
+        for r in rs:
+            tc.assertEqual(len(r["lemmas"]), len(r["lemma_ids"]), w)
+            tc.assertTrue(set(r["distinct_lemmas"]) <= set(r["lemmas"]), w)
+            tc.assertTrue(set(r["unresolved_content_tokens"]) <= set(r["unresolved_tokens"]), w)
+        if rel == C.LEX_DIFFERENT:
+            tc.assertGreater(len(set(sets)), 1, w)
+            tc.assertIn(u["difference_confirmed"], (True, False), w)
+        else:
+            tc.assertEqual(len(set(sets)), 1, w)
+            tc.assertIsNone(u["difference_confirmed"], w)
+        if rel == C.LEX_UNDETERMINED:
+            tc.assertTrue(u["undetermined_tokens"], w)
+        else:
+            tc.assertEqual(u["undetermined_tokens"], [], w)
+        if any(r["distinct_lemmas"] for r in rs):
+            tc.assertEqual(rel, C.LEX_DIFFERENT, w)      # an exclusive lemma is always a different set
+
+
 @unittest.skipUnless(_HAVE_EXPORTS and _HAVE_PACK, "committed chapter exports / Concordance pack not found")
 class RealDataTests(unittest.TestCase):
+    """The committed exports and pack.  Facts measured on the public snapshot (GitHub main 8cba0d5: words of a
+    text, apparatus units, numbers, bridge links, source-only rows) are asserted after
+    ``fx.require_public_snapshot`` (skipped on other local exports, inside a subTest where the rest of a test
+    still runs); the ``test_local_mode_*`` tests check invariants on any exports."""
+
     @classmethod
     def setUpClass(cls):
         cache = _cache_dir()
@@ -1234,12 +1519,16 @@ class RealDataTests(unittest.TestCase):
     def cv(self, book, c, v):
         return C.compare_verse(self.ctx, book, c, v).to_dict()
 
+    def public_snapshot(self, what, pack_too=True):
+        return fx.require_public_snapshot(self, exports=True, pack=pack_too, what=what)
+
     def _raw(self, lang, book, ch, v):
         path = self.ctx.reader.chapter_files(lang, book)[ch]
         data = json.loads(path.read_text(encoding="utf-8"))
         return next(x["critical_text"] for x in data["verses"] if x["verse"] == v)
 
     def test_bridge_sanity_pairs(self):
+        self.public_snapshot("bridge links learned from the public pack", pack_too=True)
         br, pk = self.ctx.bridge, self.ctx.pack
         for (a, ka), (b, kb) in [(("hebrew", "H3068"), ("greek", "G2962")), (("hebrew", "H0430"), ("greek", "G2316")),
                                  (("latin", "lat:deus"), ("greek", "G2316")),
@@ -1265,19 +1554,22 @@ class RealDataTests(unittest.TestCase):
         h = d["langs"]["hebrew"]
         self.assertEqual([r["ref"] for r in h["refs"]], [[10, 1]])
         self.assertEqual(h["text"], self._raw("hebrew", "psalms", 10, 1))
-        self.assertTrue(_consonants(h["text"]).startswith("למה"))
-        self.assertIn(_nfc("ἀφέστηκας"), _nfc(d["langs"]["greek"]["text"]))
-        self.assertIn("recessisti", d["langs"]["latin"]["text"])
-        self.assertEqual(d["pairs"]["heb-grc"]["status"], STATUS_ALIGNED)
-        d = self.cv("psalms", 9, 1)
-        self.assertEqual({l: [r["ref"] for r in x["refs"]] for l, x in d["langs"].items()},
+        d1 = self.cv("psalms", 9, 1)
+        self.assertEqual({l: [r["ref"] for r in x["refs"]] for l, x in d1["langs"].items()},
                          {"greek": [[9, 1]], "hebrew": [[9, 1]], "latin": [[9, 1]]})
-        self.assertIn("למנצח", _consonants(d["langs"]["hebrew"]["text"]))
-        self.assertIn(_nfc("κρυφίων"), _nfc(d["langs"]["greek"]["text"]))
-        d = self.cv("psalms", 10, 1)
-        self.assertEqual([r["ref"] for r in d["langs"]["latin"]["refs"]], [[10, 1], [10, 2]])
-        self.assertTrue(d["langs"]["latin"]["text"].startswith("In finem. Psalmus David."))
-        self.assertEqual(d["langs"]["hebrew"]["refs"][0]["ref"], [11, 1])
+        d10 = self.cv("psalms", 10, 1)
+        self.assertEqual([r["ref"] for r in d10["langs"]["latin"]["refs"]], [[10, 1], [10, 2]])
+        self.assertEqual(d10["langs"]["hebrew"]["refs"][0]["ref"], [11, 1])
+        with self.subTest("public snapshot"):
+            self.public_snapshot("the words of Ps 9:1, 9:22 and 10:1", pack_too=False)
+            self.assertTrue(_consonants(h["text"]).startswith("למה"))
+            self.assertIn(_nfc("ἀφέστηκας"), _nfc(d["langs"]["greek"]["text"]))
+            self.assertIn("recessisti", d["langs"]["latin"]["text"])
+            self.public_snapshot("the Ps 9:22 pair status", pack_too=True)
+            self.assertEqual(d["pairs"]["heb-grc"]["status"], STATUS_ALIGNED)
+            self.assertIn("למנצח", _consonants(d1["langs"]["hebrew"]["text"]))
+            self.assertIn(_nfc("κρυφίων"), _nfc(d1["langs"]["greek"]["text"]))
+            self.assertTrue(d10["langs"]["latin"]["text"].startswith("In finem. Psalmus David."))
 
     def test_daniel_3_additions_are_missing_material_in_hebrew(self):
         for v in range(24, 91):
@@ -1287,9 +1579,11 @@ class RealDataTests(unittest.TestCase):
             self.assertNotEqual(d["langs"]["latin"]["status"], STATUS_MISSING_DATA, v)
             if not 67 <= v <= 70:
                 self.assertTrue(d["langs"]["greek"]["text"], v)
-        d = self.cv("daniel", 3, 24)
-        self.assertIn(_nfc("περιεπάτουν"), _nfc(d["langs"]["greek"]["text"]))
-        self.assertEqual(d["pairs"]["lat-grc"]["status"], STATUS_ALIGNED)
+        with self.subTest("public snapshot"):
+            self.public_snapshot("the words and pair status of Dan 3:24")
+            d = self.cv("daniel", 3, 24)
+            self.assertIn(_nfc("περιεπάτουν"), _nfc(d["langs"]["greek"]["text"]))
+            self.assertEqual(d["pairs"]["lat-grc"]["status"], STATUS_ALIGNED)
 
     def test_daniel_4_theodotion_text_old_greek_apparatus_only(self):
         d = self.cv("daniel", 4, 4)
@@ -1297,6 +1591,7 @@ class RealDataTests(unittest.TestCase):
         self.assertEqual([r["ref"] for r in g["refs"]], [[4, 4]])
         self.assertTrue(any("Theodotion" in n for n in g["notes"]))
         self.assertEqual(g["text"], self._raw("greek", "daniel", 4, 4))           # the critical (Theodotion) text
+        self.public_snapshot("the Old Greek apparatus entries and source-only rows of Daniel 4")
         og = [r for u in d["apparatus"]["units"] for r in u["readings"] if "OG-Daniel" in r["witnesses"]]
         self.assertTrue(og)
         for r in og:
@@ -1317,6 +1612,7 @@ class RealDataTests(unittest.TestCase):
         d = C.compare_chapter(self.ctx, "jeremiah", 40).to_dict()
         rows = [(r["kind"], r.get("verse"), r.get("lang"), r.get("source_ref")) for r in d["rows"]]
         i = rows.index(("saints_verse", 13, None, None))
+        self.public_snapshot("the Hebrew source-only rows of Jeremiah 33:14-26", pack_too=False)
         self.assertEqual(rows[i + 1:i + 14], [("source_only", None, "hebrew", [33, v]) for v in range(14, 27)])
         row = d["rows"][i + 1]
         self.assertEqual(row["after_saints"], [40, 13])
@@ -1394,13 +1690,58 @@ class RealDataTests(unittest.TestCase):
         p = d["pairs"]["lat-grc"]
         self.assertEqual(p["status"], STATUS_ALIGNED)
         self.assertIsNotNone(p["coverage"]["value"])
+        self.assertEqual(d["apparatus"]["status"], "not_applicable")
+        self.public_snapshot("the words of Heb 10:5", pack_too=False)
         self.assertIn(_nfc("σῶμα"), _nfc(d["langs"]["greek"]["text"]))
         self.assertIn("corpus autem aptasti mihi", d["langs"]["latin"]["text"])
-        self.assertEqual(d["apparatus"]["status"], "not_applicable")
+
+    def test_genesis_5_9_slot_3_is_a_different_lemma_set(self):
+        """Codex QA: the three readings of Gen 5:9 slot 3 have no exclusive lemma each, so the old
+        ``same_lemmas`` said True; their resolved sets differ ({ἔτος, ἑκατόν, ἐνενήκοντα} / {ἔτος, ἑκατόν} with
+        ἐννεήκοντα unresolved / {ἑκατόν, ἐνενήκοντα}), and the third reading has no unresolved token, so the
+        difference is confirmed."""
+        d = self.cv("genesis", 5, 9)
+        check_apparatus_invariants(self, d["apparatus"], ("genesis", 5, 9))
+        self.public_snapshot("the Gen 5:9 apparatus unit and its lemmatization")
+        u, = [u for u in d["apparatus"]["units"] if u["slot_index"] == 3]
+        self.assertEqual((u["lexical_relation"], u["difference_confirmed"], u["same_lemmas"]),
+                         (C.LEX_DIFFERENT, True, False))
+        got = [(_nfc(r["reading"]), sorted(_nfc(x) for x in r["lemmas"]), [_nfc(t) for t in r["unresolved_tokens"]],
+                r["distinct_lemmas"]) for r in u["readings"]]
+        self.assertEqual(got, [
+            (_nfc("ἑκατὸν ἐνενήκοντα ἔτη"), sorted(_nfc(x) for x in ("ἔτος", "ἑκατόν", "ἐνενήκοντα")), [], []),
+            (_nfc("ἔτη ἑκατὸν ἐννεήκοντα"), sorted(_nfc(x) for x in ("ἔτος", "ἑκατόν")), [_nfc("ἐννεήκοντα")], []),
+            (_nfc("ἑκατὸν ἐνενήκοντα"), sorted(_nfc(x) for x in ("ἑκατόν", "ἐνενήκοντα")), [], [])])
+        self.assertEqual([_nfc(t) for t in u["readings"][1]["unresolved_content_tokens"]], [_nfc("ἐννεήκοντα")])
+
+    def test_local_mode_invariants(self):
+        """Any exports: the mapping / text invariants of ``fx.local_mode_invariants`` on two books and the
+        comparison's own contract (apparatus relation, statuses, portable provenance) on a few chapters."""
+        summary = fx.local_mode_invariants(self, self.ctx.reader, ["ruth", "daniel"], chapters={"daniel": [3, 4]})
+        self.assertGreater(summary["rows"], 0)
+        units = Counter()
+        for book, c in (("genesis", 5), ("daniel", 4), ("ruth", 1)):
+            ch = C.compare_chapter(self.ctx, book, c).to_dict()
+            self.assertEqual(ch["rows_saints"] + ch["rows_source_only"], len(ch["rows"]))
+            for row in ch["rows"]:
+                if row["kind"] != "saints_verse":
+                    continue
+                for lang, x in row["langs"].items():
+                    self.assertIn(x["status"], (STATUS_ALIGNED, STATUS_MISSING_DATA, STATUS_MISSING_MATERIAL,
+                                                STATUS_UNCERTAIN), (book, c, row["verse"], lang))
+                check_apparatus_invariants(self, row["apparatus"], (book, c, row["verse"]))
+                units.update(u["lexical_relation"] for u in row["apparatus"].get("units", []))
+            self.assertEqual(fx.absolute_path_hits(ch, folders=[ROOT, _SANDBOX, Path.home(), _cache_dir()]), [],
+                             (book, c))
+        self.assertGreater(sum(units.values()), 0)
+        desc = self.ctx.describe()
+        self.assertEqual(fx.absolute_path_hits(desc, folders=[ROOT, Path.home(), _cache_dir()]), [])
+        self.assertEqual(desc["exports_root"], exports.portable_location(self.ctx.reader.root))
+        self.assertEqual(len(desc["pack_manifest_sha256"]), 64)
 
     def test_genesis_7_4_keyed_brooke_mclean_entry(self):
         d = self.cv("genesis", 7, 4)
-        e, = d["keyed_apparatus"]
+        e, = d["keyed_apparatus"]                                                   # vendored: any exports
         self.assertEqual((e["reading_as_printed"], e["sigla_as_printed"], e["voting"], e["classification"]),
                          ("αναστεμα", ["A"], False, "orthographic"))
         self.assertEqual(e["reading_as_printed"].encode("utf-8"),
@@ -1410,13 +1751,15 @@ class RealDataTests(unittest.TestCase):
                          "visually verified by a Codex agent against the source scan; no human sign-off recorded.")
         self.assertIsNone(e["human_signoff"])
         self.assertEqual(d["keyed_apparatus_status"]["status"], "available")
-        self.assertEqual({l: n["values"] for l, n in d["numbers"].items()},
-                         {"greek": [7, 40, 40], "hebrew": [7, 40, 40], "latin": [7, 40, 40]})
         blob = json.dumps(d, ensure_ascii=False)
         for s in KNOWN_TIER5_SIGLA:
             self.assertNotIn(s, blob)
+        self.public_snapshot("the numbers of Gen 7:4")
+        self.assertEqual({l: n["values"] for l, n in d["numbers"].items()},
+                         {"greek": [7, 40, 40], "hebrew": [7, 40, 40], "latin": [7, 40, 40]})
 
     def test_numbers_1_46(self):
+        self.public_snapshot("the numbers of Num 1:46")
         d = self.cv("numbers", 1, 46)
         self.assertEqual({l: n["values"] for l, n in d["numbers"].items()},
                          {"greek": [603550], "hebrew": [603550], "latin": [550, 603000]})

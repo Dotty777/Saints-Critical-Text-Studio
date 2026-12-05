@@ -1,11 +1,16 @@
 """Command line of the trilingual comparison layer (informational; never a vote).
 
     python -m studio.trilingual <command> [options]
-    python cli.py trilingual <command> [options]        (same; dispatched before the engine is imported)
+
+(The entry point is the package; the Studio's root ``cli.py`` has no trilingual command -- whether to add one
+is the owner's decision.)
 
 Commands::
 
-    compare     --book B [--book B2 ...] [--chapter 9-10] | --all      per-chapter Markdown + per-book JSON.gz
+    compare     --book B [--book B2 ...] | --all                       per-chapter Markdown + per-book JSON.gz
+    compare     --book B --chapter 9-10                                 those chapters only: Markdown + per-chapter
+                                                                        JSON.gz (the book JSON is never rewritten
+                                                                        with a subset of the book)
     quotations  [--book matthew ...]                                    NT -> OT quotation index (JSON.gz + Markdown)
     english     --book B ... | --all  [--english-dir D]                 Saints English fidelity reports
     versions    list | import | fetch                                   versional witnesses (displayed, never voting)
@@ -26,11 +31,27 @@ Common options (each falls back to an environment variable where one is named)::
     --accept-crosswire-pd-label  CTS_TRILINGUAL_HEBPS_ACCEPT_PD  owner accepts CrossWire's PD label (Vulgate_HebPs)
     --include-local-only         local report: may hold local-only material; --out must lie OUTSIDE the repository
     --cache-dir DIR              bridge / lemmatizer caches (and `versions fetch` downloads)
-    --tvtms-opinion              add TVTMS as a second mapping opinion (off by default)
+    --no-tvtms-opinion           compare with the Studio's own versification only (TVTMS, the second mapping
+                                 opinion, is ON by default: where it gives other source refs the language is
+                                 `uncertain_alignment`); `--tvtms-opinion` is a no-op alias of the default
     --include-nt-apparatus       show the Greek apparatus for New Testament verses too (off by default)
 
 Exit codes: 0 done; 2 usage error or refused (an output folder or a write the rules do not allow, network
 without --allow-network, offline lock); 3 a required input is missing.
+
+Output folders (``report`` module docstring): every run records its mode (open / local_only) and every file
+it wrote with its sha256 in the run marker ``.trilingual-output.json``.  A run refuses (nothing written) a
+folder of the other mode, a folder holding trilingual output without a marker (legacy output; local-only
+output is named as such), product files the marker does not list, and listed files changed since.  Files
+of the scopes a run claims that it does not rewrite (e.g. a book's chapter files after a whole-book run,
+English reports after the English opt-in is withdrawn) are removed only when unchanged; otherwise the run
+fails and asks for a fresh --out.  ``compare --chapter`` refuses a folder holding the whole-book comparison
+of that book.  ``versions import`` writes the records through ``versions.registry.write_records`` (plain
+JSON per record, with the registry's own isolation marker).  Outputs carry portable provenance only
+(``<label>/relative`` paths; no absolute path, drive letter or user name).
+
+The Saints English is ``local_only`` by default (no stated licence; owner decision): its reports are written
+only with --include-local-only, unless the owner declares it open (``CTS_TRILINGUAL_ENGLISH_OPEN=1``).
 
 Rules (build spec): reads its inputs only; writes only under ``--out`` (never into ``data/``, a
 ``Saints-*-Critical-Text`` folder or the Concordance pack) and, for caches and fetches, ``--cache-dir``; needs
@@ -109,8 +130,11 @@ def _common_parser() -> argparse.ArgumentParser:
     g.add_argument("--include-local-only", action="store_true",
                    help="local report: may include local-only material; --out must lie outside the repository")
     g.add_argument("--cache-dir", help="folder for the bridge / lemmatizer caches and for `versions fetch`")
+    g.add_argument("--no-tvtms-opinion", action="store_true",
+                   help="leave out the TVTMS second mapping opinion (on by default; disagreements with the Studio's "
+                        "versification -> uncertain_alignment)")
     g.add_argument("--tvtms-opinion", action="store_true",
-                   help="use TVTMS as a second mapping opinion (disagreements -> uncertain_alignment)")
+                   help="no-op alias of the default (TVTMS second mapping opinion on); kept for old scripts")
     g.add_argument("--include-nt-apparatus", action="store_true",
                    help="show the Greek apparatus for New Testament verses as well")
     g.add_argument("--quiet", action="store_true", help="no progress lines on stderr")
@@ -329,12 +353,11 @@ class Run:
     def context(self):
         if self._ctx is None:
             from .compare import CompareContext
-            opinions = None
-            if getattr(self.args, "tvtms_opinion", False):
-                from .versions import tvtms as T
-                reg = self.registry()
-                tv = getattr(reg, "tvtms", None) if reg is not None else None
-                opinions = {"tvtms": T.mapping_opinion(tv)}
+            if getattr(self.args, "no_tvtms_opinion", False) and getattr(self.args, "tvtms_opinion", False):
+                raise UsageError("give --no-tvtms-opinion or --tvtms-opinion (a no-op alias of the default), "
+                                 "not both")
+            # None = the context's default opinions (TVTMS, vendored tables); {} = none
+            opinions: Optional[Dict[str, Any]] = {} if getattr(self.args, "no_tvtms_opinion", False) else None
             self._ctx = CompareContext(self.reader(), self.pack(), self.bridge(), self.lemmatizer(),
                                        registry=self.registry(), keyed=None, open_only=self.open_only,
                                        opinions=opinions,
@@ -342,17 +365,24 @@ class Run:
         return self._ctx
 
     # -- output -----------------------------------------------------------------------------------
-    def make_writer(self) -> RP.ReportWriter:
+    def make_writer(self, claims: Sequence[str] = (),
+                    check: Optional[Callable[[RP.ReportWriter], None]] = None) -> RP.ReportWriter:
+        """The checked output folder (``ReportWriter`` with the run marker rules) for a run claiming the
+        scopes ``claims``; ``check(writer)`` may refuse it (``UsageError``) before anything is written."""
         out = self.paths.get("out")
         if out is None:
             raise UsageError("%s writes files: --out DIR is required (there is no default output folder)"
                              % self.command)
-        inputs = [self.paths.get(k) for k in ("english_dir", "targum_dir", "cache_dir")]
+        inputs = [self.paths.get(k) for k in ("english_dir", "targum_dir", "cache_dir", "hebps_zip",
+                                              "peshitta_zip", "tvtms")]
         try:
             w = RP.ReportWriter(out, self.open_only, exports_root=self.exports_root,
-                                pack_dir=self.paths.get("pack_dir") or _default_pack_dir(), inputs=inputs)
+                                pack_dir=self.paths.get("pack_dir") or _default_pack_dir(),
+                                inputs=[x for x in inputs if x is not None], claims=list(claims))
         except RP.OutputRefused as exc:
             raise UsageError(str(exc))
+        if check is not None:
+            check(w)
         root = M.repo_root()
         w.add_label(root, "repo")
         for opt, label in PATH_LABELS.items():
@@ -360,15 +390,21 @@ class Run:
             if p is not None and not M.is_within(p, root):
                 w.add_label(p, label)
         w.add_label(w.out, "out")
-        w.mark_local_only()
+        try:
+            w.add_label(Path.home(), "home")
+        except (RuntimeError, OSError, KeyError):
+            pass
         self.writer = w
+        w.mark_local_only()
         return w
 
     def parameters(self) -> Dict[str, Any]:
+        """Parameters in effect.  ``mapping_opinions`` is read from the comparison context (the opinions it
+        actually uses and where they came from), never from the flags."""
         out: Dict[str, Any] = {"open_only": self.open_only,
-                               "mapping_opinions": ["tvtms"] if getattr(self.args, "tvtms_opinion", False) else [],
                                "include_nt_apparatus": bool(getattr(self.args, "include_nt_apparatus", False))}
         if self._ctx is not None:
+            out["mapping_opinions"] = mapping_opinions_of(self._ctx)
             out["thresholds"] = self._ctx.thresholds
         if self._bridge is not None:
             out["bridge"] = dict(sorted((self._bridge.params or {}).items()))
@@ -398,17 +434,25 @@ class Run:
         opts["accept_crosswire_pd_label"] = (True if self.accept_pd else
                                              (os.environ.get(ENV_HEBPS_ACCEPT_PD) or None))
         opts["english_owner_declares_open"] = os.environ.get("CTS_TRILINGUAL_ENGLISH_OPEN") or None
-        for k in ("book", "chapter", "all", "tvtms_opinion", "include_nt_apparatus", "module", "english",
-                  "allow_network"):
+        for k in ("book", "chapter", "all", "no_tvtms_opinion", "tvtms_opinion", "include_nt_apparatus", "module",
+                  "english", "allow_network"):
             if hasattr(self.args, k):
                 opts[k] = getattr(self.args, k)
         return opts
 
     def finish(self, started: str, inputs: Sequence[Mapping[str, Any]]) -> None:
-        """Rebuild the summary and write the run manifest."""
+        """Remove the stale files of the claimed scopes (only when unchanged; else ``OutputRefused``),
+        rebuild the summary, write the run manifest and then the run marker."""
         w = self.writer
         if w is None:
             return
+        removed = w.remove_stale()
+        if removed:
+            self.notes.append("removed %d stale file(s) of an earlier run (unchanged since written): %s"
+                              % (len(removed), ", ".join(removed[:20]) + (" ..." if len(removed) > 20 else "")))
+        if self._ctx is not None:
+            for wd in getattr(self._ctx, "warnings", []) or []:
+                self.notes.append("comparison warning %s: %s" % (wd.get("warning"), wd.get("reason")))
         self.timed("summary", lambda: RP.write_summary(w))
         uniq: Dict[Tuple[Any, Any], Dict[str, Any]] = {}
         for x in inputs:
@@ -419,8 +463,26 @@ class Run:
                                timings=self.timings, started=started, finished=M.utc_now(), notes=self.notes,
                                options=self.options())
         man["outputs_by_kind"] = w.sizes_by_kind()
+        if w.removed:
+            man["removed_stale"] = list(w.removed)
         RP.write_manifest(w, w.scrub(man))
-        self.log("wrote %d file(s) under %s (manifest: %s)" % (len(w.written) + 1, w.out, RP.MANIFEST_NAME))
+        w.write_marker(complete=True)
+        self.log("wrote %d file(s) under %s (manifest: %s; run marker: %s)" % (
+            len(w.written) + 1, w.out, RP.MANIFEST_NAME, RP.RUN_MARKER))
+
+
+def mapping_opinions_of(ctx: Any) -> Dict[str, Any]:
+    """The second mapping opinions a ``compare.CompareContext`` uses: ``names``, ``source`` (default /
+    given / none) and, for the default, the tables (the vendored compact STEPBible TVTMS)."""
+    names = list(getattr(ctx, "opinion_names", []) or [])
+    src = getattr(ctx, "opinion_source", None)
+    out: Dict[str, Any] = {"names": names, "source": src}
+    if src == "default" and names:
+        out["tables"] = "vendored compact STEPBible TVTMS (versions/vendored/tvtms_compact.json.gz)"
+    warn = [w for w in (getattr(ctx, "warnings", []) or []) if w.get("warning") == "mapping_opinion_unavailable"]
+    if warn:
+        out["unavailable"] = [{"opinion": w.get("opinion"), "reason": w.get("reason")} for w in warn]
+    return out
 
 
 def _default_pack_dir() -> Path:
@@ -508,9 +570,9 @@ def do_compare(run: Run, books: Sequence[str], chapters: Optional[Sequence[int]]
     for slug in books:
         t0 = time.perf_counter()
         bc = run.timed("compare", lambda: compare_book(ctx, slug, chapters).to_dict())
-        stats = run.timed("write_compare", lambda: RP.write_compare_book(w, bc, parameters=params,
-                                                                         inputs=_book_inputs(run, slug)))
-        RP.write_section(w, RP.compare_section_name(slug), stats, inputs=ginputs, parameters=params)
+        stats = run.timed("write_compare", lambda: RP.write_compare_book(
+            w, bc, parameters=params, inputs=_book_inputs(run, slug), section_inputs=ginputs,
+            whole_book=chapters is None))
         if tally is not None:
             run.timed("witness_tally", lambda: tally.add_reader_books(run.reader(), [slug]))
         totals["books"] += 1
@@ -530,9 +592,11 @@ def do_quotations(run: Run, nt_books: Optional[Sequence[str]]) -> Dict[str, Any]
     params = dict(run.parameters())
     params["quotations"] = dict(Q.DEFAULT_PARAMS)
     ginputs = run.global_inputs()
+    w.scope = "quotations"
     stats = run.timed("write_quotations", lambda: RP.write_quotations(
         w, recs, parameters=params, swete=Q.SWETE_SOURCE, inputs=ginputs))
     RP.write_section(w, "quotations", stats, inputs=ginputs, parameters=params)
+    w.scope = RP.SCOPE_RUN
     run.log("quotations: %s passage(s), %s candidate(s)" % (stats.get("passages"), stats.get("candidates")))
     return {"inputs": ginputs, "stats": stats}
 
@@ -578,10 +642,24 @@ def do_english(run: Run, books: Optional[Sequence[str]], found: Optional[Dict[st
     w = run.writer
     if found is None:
         found, missing = load_english_books(run, books)
-    # The English check resolves Greek words with its own prefix rule (tuned for it); no lemma_resolver.
-    ectx = E.EnglishCheckContext(run.reader(), run.pack(), open_only=run.open_only)
+    # Greek words: the statistical lemmatizer first (the run's own when compare already built it -- its Greek
+    # tables equal a Greek-only one's -- else a Greek-only one, cached under --cache-dir), then the English
+    # check's prefix rule for what it leaves unresolved (english.EnglishCheckContext).
+    kw: Dict[str, Any] = {}
+    if run._lemmatizer is not None:
+        kw["lemmatizer"] = run._lemmatizer
+        lem_from = "the run's lemmatizer (shared with compare)"
+    else:
+        cache = run._cache_path("lemmatizer-greek-%s.json.gz" % ("open" if run.open_only else "local"))
+        if cache is not None:
+            kw["lemmatizer_cache"] = cache
+        lem_from = ("Greek-only lemmatizer, cache <cache-dir>/%s" % cache.name) if cache is not None else \
+            "Greek-only lemmatizer built in memory (no --cache-dir)"
+    if run._bridge is not None:
+        kw["bridge"] = run._bridge
+    ectx = E.EnglishCheckContext(run.reader(), run.pack(), open_only=run.open_only, **kw)
     params = {"open_only": run.open_only, "rules": "english.check_book defaults",
-              "name_threshold": getattr(E, "NAME_THRESHOLD", None)}
+              "name_threshold": getattr(E, "NAME_THRESHOLD", None), "greek_lemmatizer": lem_from}
     base_inputs = (M.exports_inputs(run.reader(), langs=("greek",)) +
                    [x for x in M.pack_inputs(run.pack()) if x.get("name") in ("pack/manifest", "pack/greek")] +
                    M.vendored_inputs(["vendored/english_sources", "vendored/number_words"]))
@@ -594,6 +672,7 @@ def do_english(run: Run, books: Optional[Sequence[str]], found: Optional[Dict[st
             continue
         t0 = time.perf_counter()
         rep = run.timed("english", lambda: E.check_book(ectx, slug, eb))
+        w.scope = "english:%s" % slug
         stats = run.timed("write_english", lambda: RP.write_english_book(w, rep))
         RP.write_section(w, RP.english_section_name(slug), stats,
                          inputs=base_inputs + M.english_inputs({slug: eb}, run.open_only, run.paths.get("english_dir")),
@@ -607,7 +686,12 @@ def do_english(run: Run, books: Optional[Sequence[str]], found: Optional[Dict[st
                             "(no stated licence); run with --include-local-only for a local report")
     if missing and books is not None:
         info["no_english_file"] = list(missing)
+    if checked:
+        st = ectx.lemmatizer_status
+        info["greek_lemmatizer_status"] = {k: st.get(k) for k in ("status", "reason") if st.get(k) is not None}
+    w.scope = "english"
     RP.write_section(w, "english", info, inputs=[], parameters=params)
+    w.scope = RP.SCOPE_RUN
     return {"inputs": base_inputs + M.english_inputs(found, run.open_only, run.paths.get("english_dir")),
             "checked": checked, "withheld": withheld}
 
@@ -615,8 +699,10 @@ def do_english(run: Run, books: Optional[Sequence[str]], found: Optional[Dict[st
 def do_versions_summary(run: Run) -> Dict[str, Any]:
     reg = run.registry()
     inputs = M.registry_inputs(reg, run.open_only) if reg is not None else [M.tvtms_input(None)]
+    run.writer.scope = "versions"
     stats = RP.write_versions_summary(run.writer, reg, inputs=inputs)
     RP.write_section(run.writer, "versions", stats, inputs=inputs, parameters={"open_only": run.open_only})
+    run.writer.scope = RP.SCOPE_RUN
     if reg is None:
         run.notes.append("no versional input given (--hebps-zip / --peshitta-zip / --targum-dir / --tvtms)")
     return {"inputs": inputs, "stats": stats}
@@ -625,10 +711,12 @@ def do_versions_summary(run: Run) -> Dict[str, Any]:
 def do_bridge(run: Run, include_links: bool) -> Dict[str, Any]:
     br, lem = run.bridge(), run.lemmatizer()
     inputs = M.pack_inputs(run.pack()) + M.exports_inputs(run.reader())
+    run.writer.scope = "bridge"
     data = RP.write_bridge(run.writer, br, lem, include_links=include_links)
     params = {"bridge": dict(sorted((br.params or {}).items())), "lemmatizer": dict(sorted((lem.params or {}).items())),
               "open_only": run.open_only}
     RP.write_section(run.writer, "bridge", data, inputs=inputs, parameters=params)
+    run.writer.scope = RP.SCOPE_RUN
     return {"inputs": inputs}
 
 
@@ -648,10 +736,12 @@ def do_witnesses(run: Run, books: Optional[Sequence[str]], tally: Optional[M.Wit
             run.log("warning: keyed apparatus entries not loaded (%s)" % exc)
         wm = tally.to_dict("books: %s" % ", ".join(books) if books is not None else
                            "every compared book")
+    run.writer.scope = "witnesses"
     data = RP.write_witness_manifest(run.writer, wm)
     inputs = M.exports_inputs(reader, books) + (M.registry_inputs(reg, run.open_only) if reg is not None else []) \
         + M.vendored_inputs(["vendored/keyed_apparatus"])
     RP.write_section(run.writer, "witnesses", data, inputs=inputs, parameters={"open_only": run.open_only})
+    run.writer.scope = RP.SCOPE_RUN
     return {"inputs": inputs}
 
 
@@ -671,17 +761,27 @@ def cmd_compare(run: Run) -> int:
         chapters = parse_chapters(args.chapter, books[0])
     run.reader(), run.pack()
     started = M.utc_now()
-    run.make_writer()
+    claims = [c for slug in books for c in RP.compare_claims(slug, chapters)]
+    run.make_writer(claims, check=(lambda w: refuse_chapter_run_over_book(w, books[0])) if chapters else None)
     res = do_compare(run, books, chapters)
     run.finish(started, res["inputs"])
     return EXIT_OK
+
+
+def refuse_chapter_run_over_book(w: RP.ReportWriter, slug: str) -> None:
+    """``compare --chapter`` into a folder holding the whole-book comparison of ``slug``: refused (the book
+    JSON and section would no longer match the chapter files)."""
+    if RP.compare_scope(slug) in w.previous_scopes():
+        raise UsageError("%s holds the whole-book comparison of %s (run marker scope %s); a --chapter run would "
+                         "leave it inconsistent. Rerun the whole book there, or write the chapters to a fresh --out"
+                         % (w.out, slug, RP.compare_scope(slug)))
 
 
 def cmd_quotations(run: Run) -> int:
     nt = select_books(run.args, nt_only=True)
     run.reader(), run.pack()
     started = M.utc_now()
-    run.make_writer()
+    run.make_writer(["quotations"])
     res = do_quotations(run, nt)
     run.finish(started, res["inputs"])
     return EXIT_OK
@@ -703,7 +803,7 @@ def cmd_english(run: Run) -> int:
         if why:
             raise UsageError(why)
     started = M.utc_now()
-    run.make_writer()
+    run.make_writer(english_claims(books, every=bool(run.args.all)))
     res = do_english(run, None if run.args.all else books, found, missing)
     run.finish(started, res["inputs"])
     return EXIT_OK
@@ -714,7 +814,7 @@ def _print_versions(run: Run) -> None:
     reg = run.registry()
     recs = reg.records_summary(open_only=run.open_only) if reg is not None else []
     for r in recs:
-        r["source_path"] = M.display_path(r.get("source_path"), "input") if r.get("source_path") else None
+        r["source_path"] = r.get("source_label") or r.get("source_path") or None    # portable, never absolute
     if getattr(run.args, "json", False):
         print(json.dumps({"open_only": run.open_only, "records": recs}, ensure_ascii=False, indent=1))
     else:
@@ -745,18 +845,19 @@ def cmd_versions(run: Run) -> int:
     if sub == "import" and not run.versional_given():
         raise MissingInput("versions import: no versional input given (--hebps-zip / --peshitta-zip / "
                            "--targum-dir / --tvtms or their environment variables)")
-    if run.paths.get("out") is not None:
-        run.make_writer()                      # check the folder before loading anything
+    if run.paths.get("out") is not None:              # check the folder before loading anything
+        run.make_writer(["versions", "versions-records"] if sub == "import" else ["versions"])
     if sub == "list":
         _print_versions(run)
     if run.writer is None:
         return EXIT_OK
     started = M.utc_now()
+    if sub == "import":                               # the registry's isolation first: nothing else written yet
+        written = RP.write_version_records(run.writer, run.registry())
+        run.log("versions import: %d file(s) under %s (records, index, export marker)"
+                % (len(written), RP.VERSION_RECORDS_DIR))
     res = do_versions_summary(run)
     inputs = list(res["inputs"])
-    if sub == "import":
-        written = RP.write_version_records(run.writer, run.registry())
-        run.log("versions import: %d record file(s)" % len(written))
     run.finish(started, inputs)
     return EXIT_OK
 
@@ -798,7 +899,7 @@ def cmd_bridge(run: Run) -> int:
     run.reader(), run.pack()
     started = M.utc_now()
     if run.paths.get("out") is not None:
-        run.make_writer()
+        run.make_writer(["bridge", "bridge-links"])
     run.check_cache_dir()
     br, lem = run.bridge(), run.lemmatizer()
     if run.writer is None:
@@ -813,7 +914,7 @@ def cmd_manifest(run: Run) -> int:
     books = select_books(run.args)
     run.reader()
     started = M.utc_now()
-    run.make_writer()
+    run.make_writer(["witnesses"])
     res = do_witnesses(run, books)
     inputs = list(res["inputs"])
     run.finish(started, inputs)
@@ -834,27 +935,38 @@ def cmd_all(run: Run) -> int:
     else:
         eng_skip = "no Saints English folder given (--english-dir / %s)" % ENV_ENGLISH_DIR
     started = M.utc_now()
-    run.make_writer()
+    nt = [b for b in books if book_info(b).testament == "NT"]
+    every = len(books) == len(list(all_books()))
+    claims = [c for slug in books for c in RP.compare_claims(slug)] + english_claims(books, every=every) \
+        + (["quotations"] if nt else []) + ["versions", "bridge", "witnesses"]
+    run.make_writer(claims)
     run.check_cache_dir()
     inputs: List[Dict[str, Any]] = []
     tally = M.WitnessTally(run.open_only)
     res = do_compare(run, books, None, tally=tally)
     inputs += res["inputs"]
-    nt = [b for b in books if book_info(b).testament == "NT"]
     if nt:
-        inputs += do_quotations(run, nt if len(books) != len(list(all_books())) else None)["inputs"]
+        inputs += do_quotations(run, nt if not every else None)["inputs"]
     if eng_skip:
         run.notes.append("english: skipped — " + eng_skip)
+        run.writer.scope = "english"
         RP.write_section(run.writer, "english", {"books_checked": [], "withheld": eng_skip}, inputs=[],
                          parameters={"open_only": run.open_only})
+        run.writer.scope = RP.SCOPE_RUN
         run.log("english: skipped — " + eng_skip)
     else:
         inputs += do_english(run, books, found, missing)["inputs"]
     inputs += do_versions_summary(run)["inputs"]
     inputs += do_bridge(run, include_links=False)["inputs"]
-    inputs += do_witnesses(run, books if len(books) != len(list(all_books())) else None, tally=tally)["inputs"]
+    inputs += do_witnesses(run, books if not every else None, tally=tally)["inputs"]
     run.finish(started, inputs)
     return EXIT_OK
+
+
+def english_claims(books: Sequence[str], every: bool = False) -> List[str]:
+    """Scopes of an English run: its info section and each book's report (every book's with ``every``), so
+    that reports a run no longer writes (opt-in withdrawn, file gone) are removed when unchanged."""
+    return ["english"] + (["english:*"] if every else ["english:%s" % book_info(s).slug for s in books])
 
 
 COMMANDS: Dict[str, Callable[[Run], int]] = {
@@ -877,17 +989,25 @@ def main(argv: Optional[Sequence[str]] = None, prog: Optional[str] = None) -> in
         code = exc.code
         return int(code) if isinstance(code, int) else (EXIT_OK if code is None else EXIT_USAGE)
     run = Run(args, argv)
+    from .versions.registry import ExportIsolationError
+    code: Optional[int] = None
     try:
+        if getattr(args, "no_tvtms_opinion", False) and getattr(args, "tvtms_opinion", False):
+            raise UsageError("give --no-tvtms-opinion or --tvtms-opinion (a no-op alias of the default), not both")
         run.check_given_paths()
         if run.include_local_only and args.command != "versions":
             out = run.paths.get("out")
             if out is None:
                 raise UsageError("--include-local-only needs --out (a folder outside the repository)")
-        return COMMANDS[args.command](run)
+        code = COMMANDS[args.command](run)
+        return code
     except UsageError as exc:
         print("error: %s" % exc, file=sys.stderr)
         return EXIT_USAGE
     except RP.OutputRefused as exc:
+        print("refused: %s" % exc, file=sys.stderr)
+        return EXIT_USAGE
+    except ExportIsolationError as exc:
         print("refused: %s" % exc, file=sys.stderr)
         return EXIT_USAGE
     except PermissionError as exc:
@@ -899,6 +1019,24 @@ def main(argv: Optional[Sequence[str]] = None, prog: Optional[str] = None) -> in
     except FileNotFoundError as exc:
         print("missing input: %s" % exc, file=sys.stderr)
         return EXIT_MISSING
+    finally:
+        if code is None:
+            _mark_incomplete(run)
+
+
+def _mark_incomplete(run: Run) -> None:
+    """After a failed run that wrote files: rewrite the run marker (``last_run_complete`` false) so the
+    folder stays verifiable -- every file written is listed with its sha256, earlier files keep their
+    recorded digests (a changed one is still refused next time).  Nothing when the folder was refused before
+    a write or nothing was written."""
+    w = run.writer
+    if w is None or not getattr(w, "_begun", False) or not w.written:
+        return
+    try:
+        w.write_marker(complete=False)
+    except OSError as exc:
+        print("warning: the run marker could not be written (%s); use a fresh --out next time"
+              % type(exc).__name__, file=sys.stderr)
 
 
 __all__ = ["EXIT_OK", "EXIT_USAGE", "EXIT_MISSING", "ENV_FALLBACKS", "UsageError", "MissingInput",

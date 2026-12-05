@@ -51,7 +51,12 @@ Per verse
     * ``apparatus``: the Greek export's apparatus units (Old Testament books by default): each reading's tokens
       lemmatised (``lemmatize``) and the Hebrew / Latin support (bridged partners present) of its lemmas and of
       the lemmas only it has, with the fixed caveat ``APPARATUS_CAVEAT``.  Apparatus-only witnesses (e.g. the
-      Old Greek of Daniel) are flagged; their readings are apparatus entries, never a witness text;
+      Old Greek of Daniel) are flagged; their readings are apparatus entries, never a witness text.  Each unit
+      carries ``lexical_relation`` ``same`` / ``different`` / ``undetermined`` (``lexical_relation``: the
+      resolved content-lemma SETS of the readings shown, with the unresolved content tokens that could hide a
+      difference; Codex QA sixth batch, Gen 5:9 slot 3), ``same_lemmas`` == (``lexical_relation`` == 'same'),
+      and per reading ``lemma_ids``, ``unresolved_content_tokens`` and ``distinct_lemmas`` (the lemmas no
+      other reading has: a display, never the test of sameness);
     * ``keyed_apparatus``: verified Brooke-McLean entries (``keyed_apparatus``), each with its provenance
       (``verified_by`` / ``verified_how`` / ``human_signoff``); ``keyed_apparatus_status`` says whether the
       keyed file could be loaded (``keyed_apparatus_unavailable`` + reason otherwise, also in ``warnings``);
@@ -86,8 +91,9 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set, 
 
 from . import mapping
 from .bridge import PAIRS, Bridge, pair_name
-from .exports import DISTRIBUTION_LOCAL, DISTRIBUTION_OPEN, PSEUDO_SIGLA, ExportsReader
-from .lemmatize import Lemmatizer, hebrew_consonants, hebrew_pointed, latin_norm, tokenize, greek_bare
+from .exports import DISTRIBUTION_LOCAL, DISTRIBUTION_OPEN, PSEUDO_SIGLA, ExportsReader, portable_location
+from .lemmatize import (Lemmatizer, greek_bare, hebrew_consonants, hebrew_pointed, is_greek_content_token,
+                        latin_norm, tokenize)
 from .pack import ConcordancePack
 from .refs import (
     LANGS,
@@ -164,6 +170,25 @@ W_KEYED_LOOKUP = "keyed_apparatus_lookup_failed"
 W_OPINION_UNAVAILABLE = "mapping_opinion_unavailable"
 
 
+def _portable_reason(exc: BaseException, path: Any = None, shown: str = "") -> str:
+    """'<ExceptionType>: <message>' that never quotes an absolute path: an ``OSError`` gives its strerror and the
+    file's shown name only; ``path`` (when given) is replaced by ``shown`` in any other message, and every other
+    absolute-looking path by its last component."""
+    if isinstance(exc, OSError) and (exc.strerror or exc.filename):
+        name = shown or (Path(str(exc.filename)).name if exc.filename else "")
+        return "%s: %s%s" % (type(exc).__name__, exc.strerror or "error", (" (%s)" % name) if name else "")
+    msg = str(exc)
+    if path is not None:
+        for form in {str(path), str(Path(str(path)).resolve()) if str(path) else "", Path(str(path)).as_posix()}:
+            if form:
+                msg = msg.replace(form, shown or Path(str(path)).name)
+    msg = _ABS_PATH_RE.sub(lambda m: Path(m.group(0).replace("\\", "/")).name, msg)
+    return "%s: %s" % (type(exc).__name__, msg)
+
+
+_ABS_PATH_RE = re.compile(r"(?:(?<![\w.])/(?:[^/\s'\"]+/)+[^/\s'\",;)]+|[A-Za-z]:[\\/][^\s'\",;)]+|\\\\[^\s'\",;)]+)")
+
+
 def default_opinions() -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
     """``({'tvtms': versions.tvtms.mapping_opinion()}, warnings)``: the second mapping opinion a context uses
     when none is given.  When the TVTMS tables cannot be read, the opinion is left out and the reason is
@@ -173,7 +198,7 @@ def default_opinions() -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
         return {DEFAULT_OPINION: _tvtms.mapping_opinion()}, []
     except Exception as exc:                                  # noqa: BLE001 - any failure is reported
         return {}, [{"warning": W_OPINION_UNAVAILABLE, "opinion": DEFAULT_OPINION,
-                     "reason": "%s: %s" % (type(exc).__name__, exc)}]
+                     "reason": _portable_reason(exc)}]
 
 
 def _short_path(path: Any) -> str:
@@ -267,7 +292,7 @@ class CompareContext:
         try:
             entries = load_entries(path, strict=True)
         except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
-            reason = ("%s: %s" % (type(exc).__name__, exc)).replace(str(path), shown)
+            reason = _portable_reason(exc, path, shown)
             status = {"status": W_KEYED_UNAVAILABLE, "source": shown, "entries": 0, "reason": reason}
             self.warnings.append({"warning": W_KEYED_UNAVAILABLE, "source": shown, "reason": reason})
             return [], status
@@ -288,7 +313,13 @@ class CompareContext:
         return cls(reader, pk, br, lem, registry=registry, keyed_path=keyed_path, open_only=open_only, **kw)
 
     def describe(self) -> Dict[str, Any]:
-        return {"open_only": self.open_only, "exports_root": str(self.reader.root), "pack_dir": str(self.pack.pack_dir),
+        """What the context reads, with portable provenance only: the exports root and the pack folder as
+        ``exports.portable_location`` labels them (``.`` / a path inside the repository / ``<external>``), the
+        pack manifest's text sha256 (CR LF -> LF), never an absolute path."""
+        pk_info = self.pack.info() if hasattr(self.pack, "info") else {}
+        return {"open_only": self.open_only, "exports_root": portable_location(self.reader.root),
+                "pack_dir": pk_info.get("pack_dir", portable_location(self.pack.pack_dir)),
+                "pack_manifest_sha256": pk_info.get("manifest_sha256"),
                 "bridge": {"params": self.bridge.params, "source": self.bridge.source},
                 "lemmatizer": None if self.lemmatizer is None else {"params": self.lemmatizer.params},
                 "registry_records": None if self.registry is None else len(self.registry.records(self.open_only)),
@@ -1115,6 +1146,100 @@ def _support(ctx: CompareContext, lemmas: Sequence[int], target: str, tset: Set[
             "score": round(len(sup) / n, 4) if n else None}
 
 
+#: ``units[*]['lexical_relation']`` of a Greek apparatus unit (``lexical_relation``).
+LEX_SAME = "same"
+LEX_DIFFERENT = "different"
+LEX_UNDETERMINED = "undetermined"
+LEXICAL_RELATIONS = (LEX_SAME, LEX_DIFFERENT, LEX_UNDETERMINED)
+LEXICAL_BASIS = ("resolved content-lemma SETS of the readings shown (lemmatize.Lemmatizer, statistical; a token "
+                 "unresolved in one reading takes the lemma its same bare spelling resolves to in another reading); "
+                 "function words (lemmatize.GREEK_FUNCTION_FORMS) are not content words, negations are")
+
+
+def lexical_relation(readings: Sequence[Sequence[Tuple[str, Optional[int]]]]) -> Dict[str, Any]:
+    """The lexical relation of the readings of one apparatus unit (field contract of the build spec).
+
+    ``readings``: per reading its Greek tokens with the lemma id each resolves to (None = unresolved), e.g.
+    ``[(t, lemmatizer.resolve('greek', t)) for t in tokenize('greek', text)]`` (an omission has no token).
+
+    1. Same spelling: an unresolved token takes the lemma that a token with the same bare form
+       (``greek_bare``) resolves to in another reading of the unit, when that form resolves to one lemma only
+       (``spelling_resolved``: the token, its lemma id and the reading it came from).
+    2. Per reading the resolved content-lemma SET (``lemma_ids``) and the unresolved content tokens
+       (``unresolved_content``: unresolved tokens that are not function words; negations count as content).
+    3. ``relation``:
+
+       * ``different`` -- at least two readings' resolved sets differ (whatever their unresolved tokens);
+         ``difference_confirmed`` is True when some lemma of one reading is missing from a reading that has no
+         unresolved content token (the difference cannot be an artefact of an unresolved word), else False;
+       * ``same`` -- every set is identical and no reading has an unresolved content token, except tokens
+         spelt alike (bare form) in EVERY reading, which cannot hide a difference between them;
+       * ``undetermined`` -- every set is identical but some reading has an unresolved content token not spelt
+         alike in every reading: it could hide a difference (``undetermined_tokens`` per reading).
+
+    ``function_words_differ``: the readings' function words differ (article, pronoun, preposition,
+    conjunction...): not a lexical difference under this contract, reported so that ``same`` is not read as
+    "identical readings".  Independent of the exclusive-lemma display (``distinct_lemmas``)."""
+    n = len(readings)
+    toks: List[List[Tuple[str, str, Optional[int]]]] = [[(t, greek_bare(t), i) for t, i in r] for r in readings]
+    by_key: Dict[str, Dict[int, int]] = {}
+    for k, r in enumerate(toks):
+        for _t, key, lid in r:
+            if lid is not None and key:
+                by_key.setdefault(key, {}).setdefault(int(lid), k)
+    per: List[Dict[str, Any]] = []
+    for k, r in enumerate(toks):
+        ids: Set[int] = set()
+        spelled: List[Dict[str, Any]] = []
+        unresolved: List[str] = []
+        content_un: Dict[str, List[str]] = {}
+        func: List[str] = []
+        for t, key, lid in r:
+            if lid is None and key in by_key and len(by_key[key]) == 1:
+                (lid, src), = by_key[key].items()
+                spelled.append({"token": t, "lemma_id": lid, "from_reading": src})
+            if lid is not None:
+                ids.add(int(lid))
+                continue
+            unresolved.append(t)
+            if is_greek_content_token(t):
+                content_un.setdefault(key, []).append(t)
+            elif key:
+                func.append(key)
+        per.append({"lemma_ids": ids, "spelling_resolved": spelled, "unresolved": unresolved,
+                    "unresolved_content": [t for ts in content_un.values() for t in ts], "_ukeys": content_un,
+                    "_func": sorted(func)})
+    out: Dict[str, Any] = {"relation": LEX_SAME, "reason": "", "difference_confirmed": None,
+                           "undetermined_tokens": [], "function_words_differ": False, "readings": per}
+    if n:
+        out["function_words_differ"] = any(p["_func"] != per[0]["_func"] for p in per[1:])
+    sets = [p["lemma_ids"] for p in per]
+    if any(s != sets[0] for s in sets[1:]):
+        confirmed = any((sets[a] - sets[b]) and not per[b]["_ukeys"] for a in range(n) for b in range(n) if a != b)
+        out.update({"relation": LEX_DIFFERENT, "difference_confirmed": confirmed,
+                    "reason": "the readings' resolved content-lemma sets differ" + (
+                        "" if confirmed else "; every reading that lacks a lemma of another has unresolved content "
+                                             "tokens, which might hold it (difference not confirmed)")})
+    else:
+        common = set.intersection(*[set(p["_ukeys"]) for p in per]) if n else set()
+        left = [[t for key, ts in p["_ukeys"].items() if key not in common for t in ts] for p in per]
+        if any(left):
+            out["relation"] = LEX_UNDETERMINED
+            out["undetermined_tokens"] = [{"reading": k, "tokens": ts} for k, ts in enumerate(left) if ts]
+            out["reason"] = ("the resolved content-lemma sets are equal, but unresolved content tokens could hide a "
+                             "difference: " + "; ".join("reading %d: %s" % (x["reading"], ", ".join(x["tokens"]))
+                                                        for x in out["undetermined_tokens"]))
+        else:
+            out["reason"] = "every reading has the same resolved content-lemma set" + (
+                " and the same unresolved spelling(s) %s" % ", ".join(sorted(common)) if common
+                else " and no unresolved content token")
+    for p in per:
+        p.pop("_ukeys")
+        p.pop("_func")
+        p["lemma_ids"] = sorted(p["lemma_ids"])
+    return out
+
+
 def _apparatus(ctx: CompareContext, slug: str, views: Mapping[str, Dict[str, Any]], lt_greek: Any,
                sets: Mapping[str, Set[int]]) -> Dict[str, Any]:
     out: Dict[str, Any] = {"status": "computed", "reason": "ok", "units": [], "caveat": APPARATUS_CAVEAT,
@@ -1147,26 +1272,32 @@ def _apparatus(ctx: CompareContext, slug: str, views: Mapping[str, Dict[str, Any
             readings = []
             raw = [("lemma", unit.get("lemma") or "", unit.get("lemma_witnesses") or ())]
             raw += [("variant", v.get("reading") or "", v.get("witnesses") or ()) for v in (unit.get("variants") or ())]
+            resolved: List[List[Tuple[str, Optional[int]]]] = []
             for role, text, wits in raw:
                 wl = _gate_sigla(ctx, wits, allowed)
                 if ctx.open_only and role == "variant" and not wl:
                     continue                      # a reading only local-only witnesses carry: not shown at all
                 omission = text.strip() in ("om.", "om", "")
                 toks = [] if omission else tokenize("greek", text)
-                res = [(t, ctx.lemmatizer.resolve("greek", t)) for t in toks]
-                lem_ids = sorted({i for _t, i in res if i is not None})
+                resolved.append([(t, ctx.lemmatizer.resolve("greek", t)) for t in toks])
                 readings.append({
                     "role": role, "reading": text, "omission": omission, "witnesses": wl,
                     "apparatus_only": bool(wl) and all(w in app_only for w in wl if w not in PSEUDO_SIGLA),
                     "witness_distribution": {w: dist.get(w, DISTRIBUTION_OPEN if w in PSEUDO_SIGLA else DISTRIBUTION_LOCAL)
                                              for w in wl},
-                    "lemmas": [_lemma_info(ctx, "greek", i)["lemma"] for i in lem_ids],
-                    "unresolved_tokens": [t for t, i in res if i is None],
-                    "_ids": lem_ids,
                 })
             if len(readings) < 2:
                 continue
-            ids_of = [list(r.pop("_ids")) for r in readings]
+            rel = lexical_relation(resolved)
+            ids_of = []
+            for r, info in zip(readings, rel["readings"]):
+                ids_of.append(list(info["lemma_ids"]))
+                r["lemmas"] = [_lemma_info(ctx, "greek", i)["lemma"] for i in info["lemma_ids"]]
+                r["lemma_ids"] = list(info["lemma_ids"])
+                r["unresolved_tokens"] = list(info["unresolved"])
+                r["unresolved_content_tokens"] = list(info["unresolved_content"])
+                r["spelling_resolved"] = [{"token": x["token"], "lemma": _lemma_info(ctx, "greek", x["lemma_id"])["lemma"],
+                                           "from_reading": x["from_reading"]} for x in info["spelling_resolved"]]
             for k, r in enumerate(readings):
                 others = set().union(*[set(ids_of[j]) for j in range(len(readings)) if j != k])
                 distinct = [i for i in ids_of[k] if i not in others]
@@ -1179,7 +1310,12 @@ def _apparatus(ctx: CompareContext, slug: str, views: Mapping[str, Dict[str, Any
                 "source_ref": [look.chapter, look.verse],
                 "slot_index": unit.get("slot_index"), "word_index": unit.get("word_index"),
                 "kind": unit.get("kind"), "variant_type": unit.get("variant_type") or "",
-                "same_lemmas": all(not r["distinct_lemmas"] for r in readings),
+                "lexical_relation": rel["relation"], "lexical_relation_reason": rel["reason"],
+                "difference_confirmed": rel["difference_confirmed"],
+                "undetermined_tokens": rel["undetermined_tokens"],
+                "function_words_differ": rel["function_words_differ"],
+                "lexical_basis": LEXICAL_BASIS,
+                "same_lemmas": rel["relation"] == LEX_SAME,      # kept for callers: == (lexical_relation == 'same')
                 "readings": readings,
             })
     if not out["units"]:
@@ -1410,7 +1546,7 @@ def _keyed(ctx: CompareContext, slug: str, c: int, v: int) -> Tuple[List[Dict[st
     try:
         return entries_for_saints(slug, c, v, entries=entries), None
     except (OSError, ValueError, KeyError, TypeError) as exc:
-        return [], {"warning": W_KEYED_LOOKUP, "reason": "%s: %s" % (type(exc).__name__, exc)}
+        return [], {"warning": W_KEYED_LOOKUP, "reason": _portable_reason(exc)}
 
 
 def compare_verse(ctx: CompareContext, book: str, chapter: int, verse: int) -> VerseComparison:
@@ -1426,33 +1562,79 @@ def compare_verse(ctx: CompareContext, book: str, chapter: int, verse: int) -> V
 def _source_only_row(ctx: CompareContext, u: mapping.UnmappedSourceVerse) -> VerseComparison:
     look = ctx.reader.verse(u.lang, u.book, u.ref[0], u.ref[1])
     text = look.text if look.status == PRESENT else ""
+    canon = is_canon_book(u.book)
+    try:
+        label_ref = format_source_ref(u.lang, u.book, u.ref)
+    except KeyError:                          # a book outside the canon (a newer local export, e.g. Tobit)
+        label_ref = "%s %s %d:%d" % (u.lang, u.book, u.ref[0], u.ref[1])
     return VerseComparison({
         "kind": "source_only", "book": u.book, "lang": u.lang, "source_ref": list(u.ref),
-        "label_ref": format_source_ref(u.lang, u.book, u.ref),
+        "label_ref": label_ref,
         "after_saints": list(u.after_saints), "after_source": list(u.after_source) if u.after_source else None,
+        "before_saints": list(u.before_saints) if u.before_saints else None,
         "source_kind": u.kind, "extra_site_anchor": list(u.extra_site_anchor) if u.extra_site_anchor else None,
-        "status": u.status, "reason": u.reason,
+        "status": u.status, "reason": u.reason, "notes": list(u.notes),
         "export_status": look.status, "export_reason": look.reason, "text": text,
-        "licence": CRITICAL_TEXT_LICENCES.get((u.lang, _testament(u.book))) if text else None,
+        "licence": (CRITICAL_TEXT_LICENCES.get((u.lang, _testament(u.book))) if canon else None) if text else None,
         "distribution": DISTRIBUTION_OPEN if text else None, "label": LABEL,
     })
 
 
 def _unmapped_by_chapter(ctx: CompareContext, slug: str) -> Dict[int, List[mapping.UnmappedSourceVerse]]:
-    first = min((c for c, _v in saints_verses(slug)), default=1)
+    """Source-only rows of a book per Saints chapter they are placed in.  The reader is passed on
+    (``mapping.unmapped_source_verses(..., reader=)``), so verses the export holds beyond the pinned
+    versification (a newer local export) become ``not_in_pinned_versification`` source-only rows, never
+    paired by number.  A book outside the canon groups its rows by their own source chapter."""
+    canon = is_canon_book(slug)
+    first = min((c for c, _v in saints_verses(slug)), default=1) if canon else 1
     out: Dict[int, List[mapping.UnmappedSourceVerse]] = {}
     for lang in LANGS:
-        for u in mapping.unmapped_source_verses(lang, slug):
-            ch = u.after_saints[0] if u.after_saints != (0, 0) else first
+        for u in mapping.unmapped_source_verses(lang, slug, reader=ctx.reader):
+            if not canon:
+                ch = u.ref[0]
+            else:
+                ch = u.after_saints[0] if u.after_saints != (0, 0) else first
             out.setdefault(ch, []).append(u)
     return out
 
 
+def _extra_book(ctx: CompareContext, book: str) -> Optional[str]:
+    """The export's key of a book outside the canon that some language of the reader holds, else None."""
+    from .exports import norm_book_key
+    key = norm_book_key(book)
+    for lang in LANGS:
+        if key in ctx.reader.extra_books(lang):
+            return key
+    return None
+
+
+def _extra_chapter(ctx: CompareContext, key: str, chapter: int,
+                   unmapped: Optional[Dict[int, List[mapping.UnmappedSourceVerse]]] = None) -> ChapterComparison:
+    """A chapter of a book outside the canon that the export holds (e.g. Tobit in a newer local export): no
+    Saints verse exists, so every verse the export holds is a source-only row (``uncertain_alignment`` /
+    ``not_in_pinned_versification``), in language order then source order; never paired by number."""
+    unmapped = unmapped if unmapped is not None else _unmapped_by_chapter(ctx, key)
+    items = sorted(unmapped.get(int(chapter), []), key=lambda u: (LANGS.index(u.lang), u.ref))
+    rows = [_source_only_row(ctx, u) for u in items]
+    held = any(int(chapter) in ctx.reader.chapter_files(lang, key) for lang in LANGS)
+    status, reason = ((STATUS_UNCERTAIN, mapping.REASON_NOT_IN_PINNED) if held or rows
+                      else (STATUS_MISSING_DATA, "export_chapter_absent"))
+    return ChapterComparison({"book": key, "chapter": int(chapter), "label": LABEL, "in_studio": False,
+                              "status": status, "reason": reason,
+                              "rows_saints": 0, "rows_source_only": len(rows),
+                              "status_counts": {l: {} for l in LANGS}, "_rows": rows})
+
+
 def compare_chapter(ctx: CompareContext, book: str, chapter: int,
                     _unmapped: Optional[Dict[int, List[mapping.UnmappedSourceVerse]]] = None) -> ChapterComparison:
-    """Rows of one Saints chapter in Saints order; source-only verses (``mapping.unmapped_source_verses``) are
-    inserted after the Saints verse they follow (``after_saints``), in language order then source order."""
+    """Rows of one Saints chapter in Saints order; source-only verses (``mapping.unmapped_source_verses`` with
+    the context's reader) are inserted after the Saints verse they follow (``after_saints``), in language order
+    then source order.  A book outside the canon that the export holds gives its source-only rows only
+    (``_extra_chapter``); one the export lacks gives ``missing_data`` / ``book_not_in_studio`` and no rows."""
     if not is_canon_book(book):
+        key = _extra_book(ctx, book)
+        if key is not None:
+            return _extra_chapter(ctx, key, int(chapter), _unmapped)
         return ChapterComparison({"book": str(book), "chapter": int(chapter), "label": LABEL, "in_studio": False,
                                   "status": STATUS_MISSING_DATA, "reason": mapping.REASON_BOOK_NOT_IN_STUDIO,
                                   "_rows": []})
@@ -1491,10 +1673,25 @@ def _status_counts(rows: Sequence[VerseComparison]) -> Dict[str, Dict[str, int]]
 
 
 def compare_book(ctx: CompareContext, book: str, chapters: Optional[Iterable[int]] = None) -> BookComparison:
-    """All chapters of a book (or the given Saints chapters), in order."""
+    """All chapters of a book (or the given Saints chapters), in order.  A book outside the canon: the chapters
+    the export holds, as source-only rows (``uncertain_alignment`` / ``not_in_pinned_versification``), or
+    ``missing_data`` / ``book_not_in_studio`` with no chapter when the export has no such book."""
     if not is_canon_book(book):
-        return BookComparison({"book": str(book), "label": LABEL, "in_studio": False, "status": STATUS_MISSING_DATA,
-                               "reason": mapping.REASON_BOOK_NOT_IN_STUDIO, "_chapters": []})
+        key = _extra_book(ctx, book)
+        if key is None:
+            return BookComparison({"book": str(book), "label": LABEL, "in_studio": False,
+                                   "status": STATUS_MISSING_DATA, "reason": mapping.REASON_BOOK_NOT_IN_STUDIO,
+                                   "_chapters": []})
+        t0 = time.perf_counter()
+        unmapped = _unmapped_by_chapter(ctx, key)
+        held = sorted({c for lang in LANGS for c in ctx.reader.chapter_files(lang, key)})
+        chs = held if chapters is None else [int(c) for c in chapters]
+        out_x = [_extra_chapter(ctx, key, c, unmapped) for c in chs]
+        return BookComparison({"book": key, "label": LABEL, "in_studio": False, "status": STATUS_UNCERTAIN,
+                               "reason": mapping.REASON_NOT_IN_PINNED, "chapters_compared": len(out_x),
+                               "status_counts": {l: {} for l in LANGS},
+                               "rows_source_only": sum(len(c.rows) for c in out_x),
+                               "seconds": round(time.perf_counter() - t0, 2), "_chapters": out_x})
     slug = book_info(book).slug
     t0 = time.perf_counter()
     unmapped = _unmapped_by_chapter(ctx, slug)
