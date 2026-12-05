@@ -1,68 +1,353 @@
 {
- "_about": "Known licence labels for Sefaria Targum editions, used by studio.trilingual.versions.sefaria next to each file's own 'license' field and the owner's LICENCE_MANIFEST.json: the most restrictive of the labels seen wins (it can only make a record stricter, never more open). Each entry matches a file by regular expressions on its 'title', 'versionTitle' and/or 'versionSource' (all given must match, case-insensitive); the first matching entry applies. 'flags' are carried into the record's licence_decision (e.g. 'upstream unclear': open, but the upstream status should be re-checked). Project licence decisions of 5 Dec 2026 (build spec, round 2) and the measured Sefaria labels (export of Nov 2026 and archive of March 2026).",
- "_decided": "project licence decisions, build spec round 2 (5 Dec 2026); entered by build agent 'versions-fix'",
+ "_about": "Known Sefaria Targum editions and licence relabels, used by studio.trilingual.versions.sefaria next to each file's own 'license' field and the owner's LICENCE_MANIFEST.json; the most restrictive label seen wins. Two kinds of match (rights fixes of 5 Dec 2026, Codex QA batches 2 and 5): 'identity' lists verified edition identities: a file matches only when its title AND versionTitle AND versionSource all equal one listed triple after normalisation (Unicode NFC, whitespace collapsed, ends stripped, case folded; no substring, pattern or URL rewriting); only such a match is licence evidence and can make an unlabelled file open. 'restrict' holds regular expressions (case-insensitive; all given must match): a pattern match adds the entry's label as a restriction only (it can make a record stricter, never more open). An unlabelled file that matches no identity has no licence evidence: 'unknown', local_only (reason 'unverified_edition'). 'flags' are carried into the record's licence_decision (e.g. 'upstream unclear'). The identity triples are the ones measured on the Sefaria export of Nov 2026 (54 Targum version files; the same metadata as the owner's nested tree), including two upstream spellings as found (Onkelos Genesis Taj source 'http://https//he.wikisource.org/...', Targum Jonathan on Zechariah source 'Mikraot Gedolot').",
+ "_decided": "project licence decisions, build spec round 2 (5 Dec 2026); identity / restriction split: final rights fixes (5 Dec 2026)",
+ "_format": 2,
  "entries": [
   {
    "id": "torat-emet-onkelos",
-   "match": {"title": "^Onkelos (Genesis|Exodus|Leviticus|Numbers|Deuteronomy)$", "versionSource": "toratemetfreeware"},
    "licence": "CC-BY-NC",
    "reason": "Sefaria relabelled the Torat Emet Onkelos from 'Public Domain' (versionTitle 'Onkelos Genesis' ..., archive of March 2026) to 'CC-BY-NC' (versionTitle 'Torat Emet', export of Nov 2026) for all five books; the current, more restrictive label is kept even when an older file says Public Domain",
+   "restrict": {
+    "title": "^Onkelos (Genesis|Exodus|Leviticus|Numbers|Deuteronomy)$",
+    "versionSource": "toratemetfreeware"
+   },
+   "identity": [
+    {
+     "title": "Onkelos Genesis",
+     "versionTitle": "Torat Emet",
+     "versionSource": "http://toratemetfreeware.com/"
+    },
+    {
+     "title": "Onkelos Exodus",
+     "versionTitle": "Torat Emet",
+     "versionSource": "http://toratemetfreeware.com/"
+    },
+    {
+     "title": "Onkelos Leviticus",
+     "versionTitle": "Torat Emet",
+     "versionSource": "http://toratemetfreeware.com/"
+    },
+    {
+     "title": "Onkelos Numbers",
+     "versionTitle": "Torat Emet",
+     "versionSource": "http://toratemetfreeware.com/"
+    },
+    {
+     "title": "Onkelos Deuteronomy",
+     "versionTitle": "Torat Emet",
+     "versionSource": "http://toratemetfreeware.com/"
+    }
+   ],
    "flags": []
   },
   {
    "id": "taj-onkelos",
-   "match": {"title": "^Onkelos (Genesis|Exodus|Leviticus|Numbers|Deuteronomy)$", "versionTitle": "Yemenite Taj"},
    "licence": "CC-BY-SA",
    "reason": "Targum Onkelos vocalized according to the Yemenite Taj (he.wikisource): CC-BY-SA as labelled by Sefaria",
+   "identity": [
+    {
+     "title": "Onkelos Genesis",
+     "versionTitle": "Targum Onkelos, vocalized according to the Yemenite Taj",
+     "versionSource": "https://he.wikisource.org/wiki/%D7%AA%D7%A8%D7%92%D7%95%D7%9D_%D7%90%D7%95%D7%A0%D7%A7%D7%9C%D7%95%D7%A1"
+    },
+    {
+     "title": "Onkelos Exodus",
+     "versionTitle": "Targum Onkelos, vocalized according to the Yemenite Taj",
+     "versionSource": "https://he.wikisource.org/wiki/%D7%AA%D7%A8%D7%92%D7%95%D7%9D_%D7%90%D7%95%D7%A0%D7%A7%D7%9C%D7%95%D7%A1"
+    },
+    {
+     "title": "Onkelos Leviticus",
+     "versionTitle": "Targum Onkelos, vocalized according to the Yemenite Taj",
+     "versionSource": "https://he.wikisource.org/wiki/%D7%AA%D7%A8%D7%92%D7%95%D7%9D_%D7%90%D7%95%D7%A0%D7%A7%D7%9C%D7%95%D7%A1"
+    },
+    {
+     "title": "Onkelos Numbers",
+     "versionTitle": "Targum Onkelos, vocalized according to the Yemenite Taj",
+     "versionSource": "https://he.wikisource.org/wiki/%D7%AA%D7%A8%D7%92%D7%95%D7%9D_%D7%90%D7%95%D7%A0%D7%A7%D7%9C%D7%95%D7%A1"
+    },
+    {
+     "title": "Onkelos Deuteronomy",
+     "versionTitle": "Targum Onkelos, vocalized according to the Yemenite Taj",
+     "versionSource": "https://he.wikisource.org/wiki/%D7%AA%D7%A8%D7%92%D7%95%D7%9D_%D7%90%D7%95%D7%A0%D7%A7%D7%9C%D7%95%D7%A1"
+    },
+    {
+     "title": "Onkelos Genesis",
+     "versionTitle": "Targum Onkelos, vocalized according to the Yemenite Taj",
+     "versionSource": "http://https//he.wikisource.org/wiki/%D7%AA%D7%A8%D7%92%D7%95%D7%9D_%D7%90%D7%95%D7%A0%D7%A7%D7%9C%D7%95%D7%A1"
+    }
+   ],
+   "restrict": {
+    "title": "^Onkelos (Genesis|Exodus|Leviticus|Numbers|Deuteronomy)$",
+    "versionTitle": "Yemenite Taj"
+   },
    "flags": []
   },
   {
    "id": "targum-jonathan-prophets",
-   "match": {"title": "^Targum Jonathan on (Joshua|Judges|I Samuel|II Samuel|I Kings|II Kings|Isaiah|Jeremiah|Ezekiel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi)$"},
    "licence": "Public Domain",
    "reason": "Targum Jonathan on the Prophets (Mikraot Gedolot): Public Domain",
+   "identity": [
+    {
+     "title": "Targum Jonathan on Joshua",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Judges",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on I Samuel",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on II Samuel",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on I Kings",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on II Kings",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Isaiah",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Jeremiah",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Ezekiel",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Hosea",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Joel",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Amos",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Obadiah",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Jonah",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Micah",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Nahum",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Habakkuk",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Zephaniah",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Haggai",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Zechariah",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Malachi",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Targum Jonathan on Zechariah",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "Mikraot Gedolot"
+    }
+   ],
    "flags": []
   },
   {
    "id": "writings-targums",
-   "match": {"title": "^Aramaic Targum to (Psalms|Proverbs|Job|Song of Songs|Ruth|Lamentations|Ecclesiastes|Esther)$"},
    "licence": "Public Domain",
    "reason": "Targums of the Writings (Mikraot Gedolot; the Yemenite MSS edition of Canticles, 1921): Public Domain",
+   "identity": [
+    {
+     "title": "Aramaic Targum to Psalms",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Aramaic Targum to Proverbs",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Aramaic Targum to Job",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Aramaic Targum to Song of Songs",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Aramaic Targum to Ruth",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Aramaic Targum to Lamentations",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Aramaic Targum to Ecclesiastes",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Aramaic Targum to Esther",
+     "versionTitle": "Mikraot Gedolot",
+     "versionSource": "https://www.sefaria.org"
+    },
+    {
+     "title": "Aramaic Targum to Song of Songs",
+     "versionTitle": "The Targum to Canticles according to six Yemen MSS, Raphael Hai Melamed, 1921",
+     "versionSource": "https://archive.org/stream/targumtocanticle00melauoft#page/56/mode/2up"
+    }
+   ],
    "flags": []
   },
   {
    "id": "pseudo-jonathan",
-   "match": {"title": "^Targum Jonathan on (Genesis|Exodus|Leviticus|Numbers|Deuteronomy)$"},
    "licence": "Public Domain",
    "reason": "Targum Pseudo-Jonathan on the Torah: Public Domain per Sefaria; its source is toratemetfreeware.com, whose Onkelos Sefaria has relabelled CC-BY-NC, so the upstream status is unclear",
-   "flags": ["upstream unclear"]
+   "identity": [
+    {
+     "title": "Targum Jonathan on Genesis",
+     "versionTitle": "Targum Jonathan on Genesis",
+     "versionSource": "http://toratemetfreeware.com/"
+    },
+    {
+     "title": "Targum Jonathan on Exodus",
+     "versionTitle": "Targum Jonathan on Exodus",
+     "versionSource": "http://toratemetfreeware.com/"
+    },
+    {
+     "title": "Targum Jonathan on Leviticus",
+     "versionTitle": "Targum Jonathan on Leviticus",
+     "versionSource": "http://toratemetfreeware.com/"
+    },
+    {
+     "title": "Targum Jonathan on Numbers",
+     "versionTitle": "Targum Jonathan on Numbers",
+     "versionSource": "http://toratemetfreeware.com/"
+    },
+    {
+     "title": "Targum Jonathan on Deuteronomy",
+     "versionTitle": "Targum Jonathan on Deuteronomy",
+     "versionSource": "http://toratemetfreeware.com/"
+    }
+   ],
+   "flags": [
+    "upstream unclear"
+   ]
   },
   {
    "id": "chronicles-targum",
-   "match": {"title": "^Targum of (I|II) Chronicles$"},
    "licence": "CC BY-SA",
    "reason": "Targum to Chronicles (he.wikisource transcription): treated as CC BY-SA by project decision (Sefaria says Public Domain)",
+   "identity": [
+    {
+     "title": "Targum of I Chronicles",
+     "versionTitle": "Wikisource Aramaic Targum to Chronicles",
+     "versionSource": "https://he.wikisource.org/wiki/%D7%AA%D7%A8%D7%92%D7%95%D7%9D_%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D"
+    },
+    {
+     "title": "Targum of II Chronicles",
+     "versionTitle": "Wikisource Aramaic Targum to Chronicles",
+     "versionSource": "https://he.wikisource.org/wiki/%D7%AA%D7%A8%D7%92%D7%95%D7%9D_%D7%93%D7%91%D7%A8%D7%99_%D7%94%D7%99%D7%9E%D7%99%D7%9D"
+    }
+   ],
+   "restrict": {
+    "title": "^Targum of (I|II) Chronicles$"
+   },
    "flags": []
   },
   {
    "id": "targum-jerusalem",
-   "match": {"title": "^Targum Jerusalem"},
    "licence": "CC BY-SA",
    "reason": "Targum Jerusalem (Fragment Targum, he.wikisource transcription): treated as CC BY-SA by project decision (Sefaria says Public Domain)",
+   "identity": [
+    {
+     "title": "Targum Jerusalem",
+     "versionTitle": "Targum Jerusalem on Torah",
+     "versionSource": "https://he.wikisource.org/wiki/%D7%AA%D7%A8%D7%92%D7%95%D7%9D_%D7%99%D7%A8%D7%95%D7%A9%D7%9C%D7%9E%D7%99_(%D7%A7%D7%98%D7%A2%D7%99%D7%9D)_%D7%9C%D7%AA%D7%95%D7%A8%D7%94"
+    }
+   ],
+   "restrict": {
+    "title": "^Targum Jerusalem"
+   },
    "flags": []
   },
   {
    "id": "targum-sheni",
-   "match": {"title": "^Targum Sheni"},
    "licence": "unknown",
    "reason": "Targum Sheni on Esther (Berlin 1898, he.wikisource): no licence established; unknown -> local_only",
+   "identity": [
+    {
+     "title": "Targum Sheni on Esther",
+     "versionTitle": "Berlin, 1898",
+     "versionSource": "https://he.wikisource.org/wiki/%D7%AA%D7%A8%D7%92%D7%95%D7%9D_%D7%A9%D7%A0%D7%99_%D7%A2%D7%9C_%D7%90%D7%A1%D7%AA%D7%A8"
+    }
+   ],
+   "restrict": {
+    "title": "^Targum Sheni"
+   },
    "flags": []
   },
   {
    "id": "targum-neofiti",
-   "match": {"title": "Neofiti"},
    "licence": "unknown",
    "reason": "Targum Neofiti: no licence established; unknown -> local_only",
+   "restrict": {
+    "title": "Neofiti"
+   },
    "flags": []
   }
  ]

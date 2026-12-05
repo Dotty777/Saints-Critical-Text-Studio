@@ -11,10 +11,13 @@ File format (UTF-8)::
     matthew.1.2<TAB>text ...   (Studio slug or OSIS id with dots also accepted)
 
 Header lines are ``#key: value`` before the first data line; any other ``#`` line is a comment.  Keyword
-arguments override the header.  Without a declared numbering the record says ``unknown`` and every
-Saints lookup is labelled ``uncertain_alignment`` (identity assumed); without a licence it is
-``unknown`` and therefore ``local_only``.  A repeated reference keeps the first line and is noted (never
-merged); an empty text marks the verse as present-but-empty.
+arguments override the header, except the licence: the file's own ``#licence`` is the licence evidence
+and a caller's ``licence=`` can only make the record stricter (``registry.decide_rights``).  Without a
+declared numbering (or with ``apply_profile=False``) the record says ``unknown`` and every Saints lookup
+is labelled ``uncertain_alignment`` (identity assumed); the numbering never changes the rights.  Without a
+licence label it is ``unknown`` and therefore ``local_only`` (``unverified_edition``).  A repeated
+reference keeps the first line and is noted (never merged); an empty text marks the verse as
+present-but-empty.
 """
 
 from __future__ import annotations
@@ -52,7 +55,10 @@ def parse_ref(ref: str, naming: str = "english", default_book: Optional[str] = N
 def load_record(path: Union[str, Path], numbering: Optional[str] = None, licence: Optional[str] = None,
                 language: Optional[str] = None, script: Optional[str] = None, title: Optional[str] = None,
                 record_id: Optional[str] = None, naming: Optional[str] = None, tier: Optional[int] = None,
-                default_book: Optional[str] = None, source_url: Optional[str] = None) -> R.VersionRecord:
+                default_book: Optional[str] = None, source_url: Optional[str] = None, *,
+                apply_profile: bool = True) -> R.VersionRecord:
+    """One ``ref<TAB>text`` file -> one record.  ``apply_profile=False`` ignores the declared numbering
+    (``unknown``); licence, tier and distribution are decided the same way either way."""
     p = Path(path)
     data = p.read_bytes()
     lines = data.decode("utf-8-sig").splitlines()
@@ -73,18 +79,24 @@ def load_record(path: Union[str, Path], numbering: Optional[str] = None, licence
             continue
         ref, text = line.split("\t", 1)
         rows.append((n, ref.strip(), text))
-    num = numbering or header.get("numbering") or R.NUMBERING_UNKNOWN
-    lic = licence or header.get("licence") or header.get("license") or "unknown"
+    num = (numbering or header.get("numbering") or R.NUMBERING_UNKNOWN) if apply_profile else R.NUMBERING_UNKNOWN
+    own = header.get("licence") or header.get("license") or ""
+    labels = [{"source": "file header #licence", "licence": own, "evidence": True}]
+    if licence:
+        labels.append({"source": "caller (licence=; restriction only)", "licence": licence, "evidence": False})
     nm = naming or header.get("naming") or "english"
     hdr_tier = header.get("tier")
+    t = tier if tier is not None else (int(hdr_tier) if hdr_tier and hdr_tier.isdigit() else None)
+    decision = R.decide_rights(labels, tier=t, path=str(p.absolute()))
+    decision["profile_applied"] = bool(apply_profile)
     rec = R.make_record(
         id=record_id or header.get("id") or "tsv-" + re.sub(r"[^a-z0-9]+", "-", p.stem.lower()).strip("-"),
         title=title or header.get("title") or p.stem,
         language=language or header.get("language") or header.get("lang") or "und",
         script=script or header.get("script") or "",
         classification=header.get("classification") or language or header.get("language") or "",
-        numbering=num, licence=lic, kind=R.KIND_TSV, source_path=str(p),
-        tier=tier if tier is not None else (int(hdr_tier) if hdr_tier and hdr_tier.isdigit() else None),
+        numbering=num, licence=decision["licence"], kind=R.KIND_TSV, source_path=p, tier=t,
+        distribution=decision["distribution"], licence_decision=decision,
         source_url=source_url or header.get("source_url") or header.get("url") or "",
         sha256=hashlib.sha256(data).hexdigest(),
     )

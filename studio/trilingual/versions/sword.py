@@ -428,7 +428,7 @@ class SwordModule:
                         raise ChecksumMismatch(msg + " (use force to read it anyway)")
                     warnings.append(msg + " - read anyway (force)")
         elif expected_sha256:
-            warnings.append("expected_sha256 ignored: %s is a directory, not a ZIP" % path)
+            warnings.append("expected_sha256 ignored: %s is a directory, not a ZIP" % Path(path).name)
         return cls(path, files, root, conf, sha, expected, verified, warnings)
 
     def close(self) -> None:
@@ -614,11 +614,17 @@ def load_record(path, module: Optional[str] = None, expected_sha256: Optional[st
     lookups are ``missing_data``.  ``KNOWN_MODULES`` (registry) supplies the measured profile of known
     modules (content numbering, curated slot overrides, inline splits); ``profile`` adds/overrides keys.
 
-    A profile with ``restricted_text`` (Vulgate_HebPs: labelled Public Domain, but the text is the Stuttgart
-    Vulgate, Tier 5 for the project) gives a ``local_only`` record at that tier unless the owner opts in:
-    ``accept_crosswire_pd_label=True``, or (when the argument is None) the profile's environment variable
-    (``CTS_TRILINGUAL_HEBPS_ACCEPT_PD=1``).  Opted in, the module's own label goes through the licence gate
-    as usual; ``record.licence_decision`` records the decision, how it was made and why."""
+    Rights are decided from the module's *identity* only, never from a numbering profile
+    (``apply_profile`` / ``profile`` change numbering, overrides and splits, not the distribution): the
+    module's ``.conf`` licence label is the evidence, ``licence`` (caller) can only restrict (the most
+    restrictive label wins, ``registry.decide_rights``), and a known module recorded in
+    ``registry.KNOWN_MODULE_RIGHTS`` (by module name, or by the pinned ZIP sha256 of ``KNOWN_ZIP_SHA256``)
+    keeps its rights whatever profile is used.  Vulgate_HebPs (labelled Public Domain, but the text is the
+    Stuttgart Vulgate, Tier 5 for the project) is ``local_only`` at that tier unless the owner opts in:
+    ``accept_crosswire_pd_label=True``, or (when the argument is None) the environment variable
+    ``CTS_TRILINGUAL_HEBPS_ACCEPT_PD=1``.  Opted in, the module's own label goes through the licence gate as
+    usual.  A caller ``profile`` may add a ``restricted_text`` (stricter), never remove the known one.
+    ``record.licence_decision`` records the decision, how it was made, why, and the local-only reasons."""
     from . import registry as R
 
     mod = SwordModule.open(path, module=module, expected_sha256=expected_sha256, force=force)
@@ -628,6 +634,9 @@ def load_record(path, module: Optional[str] = None, expected_sha256: Optional[st
         if profile:
             prof.update(profile)
         notes: List[str] = list(prof.get("notes", []))
+        if not apply_profile:
+            notes.append("numbering profile not applied (apply_profile=False): rights are decided as for the "
+                         "known module all the same")
         num = numbering or prof.get("numbering")
         if not num:
             if mod.v11n.name == "KJV":
@@ -636,10 +645,20 @@ def load_record(path, module: Optional[str] = None, expected_sha256: Optional[st
                 num = R.NUMBERING_CLEMENTINE
                 notes.append("SWORD Vulg versification taken as Clementine numbering (heuristic; refs the "
                              "Studio Latin lacks are flagged uncertain)")
-        lic = licence or conf.license or "unknown"
+        # -- rights: module identity and licence evidence, independent of the profile ----------------------
+        identity = conf.name.lower()
+        if identity not in R.KNOWN_MODULE_RIGHTS and mod.sha256:
+            identity = next((k for k, v in KNOWN_ZIP_SHA256.items() if v.lower() == mod.sha256.lower()), identity)
+        rights = R.KNOWN_MODULE_RIGHTS.get(identity, {})
+        restricted = rights.get("restricted_text")
+        if profile and profile.get("restricted_text") and not restricted:
+            restricted = dict(profile["restricted_text"])          # a caller may add a restriction
+        labels: List[Dict[str, object]] = [{"source": "module .conf DistributionLicense",
+                                            "licence": conf.license or "", "evidence": True}]
+        if licence:
+            labels.append({"source": "caller (licence=; restriction only)", "licence": licence, "evidence": False})
+        force_reasons: List[Tuple[str, str]] = []
         decision: Dict[str, object] = {}
-        forced_dist: Optional[str] = None
-        restricted = prof.get("restricted_text")
         if restricted:
             env_name = str(restricted.get("env") or "")
             env_val = os.environ.get(env_name, "") if env_name else ""
@@ -650,32 +669,42 @@ def load_record(path, module: Optional[str] = None, expected_sha256: Optional[st
             else:
                 accepted = bool(accept_crosswire_pd_label)
                 how = "accept_crosswire_pd_label=%s" % accepted
-            labels = [{"source": "module .conf DistributionLicense", "licence": conf.license or "unknown"},
-                      {"source": "project policy (siglum %s)" % restricted.get("siglum"),
-                       "licence": "Tier %s (restricted)" % restricted.get("tier")}]
+            policy = {"source": "project policy (siglum %s)" % restricted.get("siglum"),
+                      "licence": "Tier %s (restricted)" % restricted.get("tier")}
             if accepted:
                 decision = {"decision": restricted.get("accepted", "owner accepted the module's licence label"),
                             "owner_opt_in": True, "how": how, "why": restricted.get("reason", ""),
-                            "labels_seen": labels, "default_without_opt_in": R.DISTRIBUTION_LOCAL}
+                            "default_without_opt_in": R.DISTRIBUTION_LOCAL}
                 notes.append("licence: %s (%s); default without the opt-in is local_only: %s"
                              % (decision["decision"], how, restricted.get("reason", "")))
             else:
                 decision = {"decision": "local_only (restricted text; no owner opt-in)", "owner_opt_in": False,
-                            "how": how, "why": restricted.get("reason", ""), "labels_seen": labels,
+                            "how": how, "why": restricted.get("reason", ""),
                             "opt_in": "accept_crosswire_pd_label=True or env %s=1" % env_name}
-                forced_dist = R.DISTRIBUTION_LOCAL
+                force_reasons.append((R.RIGHTS_RESTRICTED_TEXT, str(restricted.get("reason", ""))))
                 if tier is None:
                     tier = int(restricted.get("tier", 5))
                 notes.append("licence: local_only by default: %s; opt in with %s"
                              % (restricted.get("reason", ""), decision["opt_in"]))
+            decision["module_identity"] = identity
+            decision["policy_label"] = policy
+        rights_decision = R.decide_rights(labels, tier=tier, path=os.path.abspath(str(path)),
+                                          force_local=force_reasons)
+        if restricted:
+            rights_decision["labels_seen"] = list(rights_decision["labels_seen"]) + [dict(decision["policy_label"])]
+            rights_decision.update(decision)
+            rights_decision.pop("policy_label", None)
+        decision = rights_decision
+        decision["profile_applied"] = bool(apply_profile)
+        lic = decision["licence"]
         rec = R.make_record(
             id=record_id or prof.get("id") or "sword-" + conf.name.lower(),
             title=title or prof.get("title") or conf.description or conf.name,
             language=prof.get("language") or conf.lang or "und",
             script=prof.get("script") or "",
             classification=prof.get("classification") or conf.lang or "",
-            numbering=num, licence=lic, kind=R.KIND_SWORD, source_path=str(path), tier=tier,
-            distribution=forced_dist, licence_decision=decision,
+            numbering=num, licence=lic, kind=R.KIND_SWORD, source_path=path, tier=tier,
+            distribution=decision["distribution"], licence_decision=decision,
             source_url=prof.get("source_url") or (CROSSWIRE_RAWZIP_URL % conf.name if conf.name.lower() in KNOWN_ZIP_SHA256 else ""),
             sha256=mod.sha256,
             crosscheck=prof.get("crosscheck"),

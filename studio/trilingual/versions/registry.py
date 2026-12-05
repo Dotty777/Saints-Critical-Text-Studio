@@ -155,6 +155,7 @@ R_NUMBERING_UNKNOWN = "numbering_unknown_identity_assumed"
 R_NOT_IN_STUDIO_INVENTORY = "ref_not_in_studio_inventory"
 R_TVTMS_DIFFERS = "tvtms_kjv_and_greek_numbering_differ"
 R_TVTMS_PARTIAL = "tvtms_partial_or_several"
+R_TVTMS_UNCERTAIN = "tvtms_anchor_uncertain"       # a TVTMS row kept as printed but marked uncertain
 R_TVTMS_NONE = "tvtms_no_counterpart"
 R_TVTMS_CROSSCHECK = "tvtms_crosscheck_disagrees"
 R_CHAPTER_LENGTH = "chapter_length_differs_from_mt"
@@ -275,8 +276,9 @@ def decide_rights(labels: Sequence[Dict[str, Any]], *, tier: Any = None, path: A
     detail)`` pairs that make the record local-only whatever the labels say.  ``tier`` / ``path`` go
     through the gate as usual (``classify_licence``).
 
-    Returns ``{"rule", "labels_seen", "winner", "licence", "evidence_labels", "distribution",
-    "local_only_reasons" (codes, in order), "local_only_details" ([{"code", "detail"}])}``."""
+    Returns ``{"rule", "labels_seen", "winner", "licence", "evidence_labels", "distribution"}`` and, for a
+    local-only decision only, ``"local_only_reasons"`` (codes, in order) and ``"local_only_details"``
+    (``[{"code", "detail"}]``)."""
     seen: List[Dict[str, Any]] = []
     for lab in labels:
         lic = str(lab.get("licence") or "").strip()
@@ -310,11 +312,14 @@ def decide_rights(labels: Sequence[Dict[str, Any]], *, tier: Any = None, path: A
     for code, detail in force_local:
         add(str(code), str(detail))
     dist = DISTRIBUTION_LOCAL if details else DISTRIBUTION_OPEN
-    return {"rule": "most restrictive label wins; only evidence labels (own label, applying manifest row, "
-                    "exact known edition) can establish a licence",
-            "labels_seen": seen, "winner": {"source": win["source"], "licence": lic}, "licence": lic,
-            "evidence_labels": n_evidence, "distribution": dist,
-            "local_only_reasons": [x["code"] for x in details], "local_only_details": details}
+    out = {"rule": "most restrictive label wins; only evidence labels (own label, applying manifest row, "
+                   "exact known edition) can establish a licence",
+           "labels_seen": seen, "winner": {"source": win["source"], "licence": lic}, "licence": lic,
+           "evidence_labels": n_evidence, "distribution": dist}
+    if details:
+        out["local_only_reasons"] = [x["code"] for x in details]
+        out["local_only_details"] = details
+    return out
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -878,6 +883,8 @@ def _kjv_nt_targets(slug: str, c: int, v: int) -> Tuple[List[Ref], List[str], Li
         for r in extra:
             if r not in refs:
                 refs.append(r)
+    if corr is not None and getattr(corr, "uncertain", False):
+        reasons.append(R_TVTMS_UNCERTAIN)
     return refs, reasons, via
 
 
@@ -936,6 +943,8 @@ def native_route(record: VersionRecord, slug: str, c: int, v: int) -> Route:
                     reasons.append(R_TVTMS_NONE)
                 elif corr.partial or corr.maybe_empty or len(refs) > 1 or corr.alternatives:
                     reasons.append(R_TVTMS_PARTIAL)
+                if getattr(corr, "uncertain", False):
+                    reasons.append(R_TVTMS_UNCERTAIN)
             if slug not in _inventory("hebrew"):
                 reasons.append(R_BOOK_NOT_IN_STUDIO)
                 refs = []
@@ -1474,7 +1483,7 @@ def check_export_target(out_dir: Union[str, Path], open_only: bool = True,
             reasons.append("%s: a markerless open export index" % rel)
     if offending:
         raise ExportIsolationError(
-            "refusing a %s export into %s: %s. Keep open and local-only exports in separate directories "
+            "refusing the %s export into %s: %s. Keep open and local-only exports in separate directories "
             "(nothing was written)" % (mode, out, "; ".join(reasons)), offending)
     clash = []
     for n in names:
@@ -1585,12 +1594,12 @@ def write_records(records: Iterable[VersionRecord], out_dir: Union[str, Path], o
     removable, unsafe = stale_product_files(out, rewrite, info)
     if unsafe:
         raise ExportIsolationError(
-            "refusing a %s export into %s: %d stale product file(s) from an earlier export would be left "
+            "refusing the %s export into %s: %d stale product file(s) from an earlier export would be left "
             "behind and cannot be removed safely (%s). Use a fresh output directory (nothing was written)"
             % (info["mode"], out, len(unsafe), "; ".join("%s: %s" % u for u in unsafe)), [n for n, _ in unsafe])
     if removable and not remove_stale:
         raise ExportIsolationError(
-            "refusing a %s export into %s with remove_stale=False: %d stale product file(s) would be left "
+            "refusing the %s export into %s with remove_stale=False: %d stale product file(s) would be left "
             "behind (%s). Use a fresh output directory or allow their removal (nothing was written)"
             % (info["mode"], out, len(removable), ", ".join(removable)), removable)
     removed: List[str] = []

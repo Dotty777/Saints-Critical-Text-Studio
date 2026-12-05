@@ -11,6 +11,11 @@ imported (AGENTS.md invariant 1).  Groups:
   index / books JSON to skip); a Text-Fabric directory; a TSV file; a TVTMS snippet; the licence gate
   proved through ``filter_open`` / ``write_records``; open / local-only export isolation (product marker,
   repeated exports);
+* final rights gate (Codex final QA): exact known-edition identities (merged and unverified editions stay
+  local_only), the manifest digest rule, ancestor / nested manifests from every entry point, rights
+  independent of numbering profiles (``apply_profile=False``), no absolute path in anything serialised,
+  stale export files (a changed newline, a markerless folder, a metadata-only rerun); the TVTMS errata
+  review record and its seven anchors;
 * vendored tables: JSword-derived KJV/Vulg slot tables and the compact TVTMS file;
 * real data, each skipped unless its variable is set:
   ``CTS_TRILINGUAL_HEBPS_ZIP`` (CrossWire Vulgate_HebPs.zip), ``CTS_TRILINGUAL_PESHITTA_ZIP``
@@ -26,6 +31,7 @@ import gzip
 import hashlib
 import json
 import os
+import re
 import shutil
 import struct
 import sys
@@ -37,6 +43,9 @@ from pathlib import Path
 from unittest import mock
 
 _SANDBOX = tempfile.mkdtemp(prefix="cts_trilingual_versions_")
+# The licence-evidence search (LICENCE_MANIFEST.json files above an imported folder) stops at this marker,
+# so a stray manifest in the system temp folder can never reach these tests.
+Path(_SANDBOX, ".trilingual-root").write_text("", encoding="utf-8")
 os.environ["CTS_DATA_DIR"] = os.path.join(_SANDBOX, "data")
 os.environ["CTS_OUTPUT_ROOT"] = os.path.join(_SANDBOX, "out")
 
@@ -522,7 +531,9 @@ _NESTED = {
     "Tanakh/Targum/Onkelos/Onkelos Exodus_index.json": {"title": "Onkelos Exodus", "categories": ["Tanakh"],
                                                           "schema": {"nodeType": "JaggedArrayNode"}},
     "books.json": {"books": [{"title": "Onkelos Exodus"}]},
-    "Tanakh/Targum/LICENCE_MANIFEST.json": {"kept": []},
+    # A manifest in a subfolder with no rows: licence evidence for the files below it (none here), and
+    # never a version file.  (One with rows applies to them: SefariaManifestChainTests.)
+    "Tanakh/Targum/LICENCE_MANIFEST.json": {"note": "per-folder notes kept by the owner", "files": []},
 }
 
 
@@ -583,7 +594,7 @@ class SefariaNestedOwnerLayoutTests(unittest.TestCase):
                                         "Tanakh/Targum/Onkelos/Onkelos Exodus_index.json"})
         self.assertIn("index / schema", skipped["Tanakh/Targum/Onkelos/Onkelos Exodus_index.json"])
         self.assertIn("no 'text'", skipped["books.json"])
-        self.assertIn("below the root", skipped["Tanakh/Targum/LICENCE_MANIFEST.json"])
+        self.assertIn("licence manifest in a subfolder", skipped["Tanakh/Targum/LICENCE_MANIFEST.json"])
         self.assertTrue(any(n.startswith("skipped: books.json") for n in self.rep.records[0].notes))
         # The round-1 behaviour (top level only) finds nothing here: that is what Codex measured (0 loaded).
         self.assertEqual(sefaria.load_dir(self.dir, recursive=False), [])
@@ -650,7 +661,14 @@ class SefariaNestedOwnerLayoutTests(unittest.TestCase):
             self.assertIsInstance(prov["manifest_row"], int)
             self.assertEqual(prov["sha256"], r.sha256)
             self.assertEqual(r.edition["file"], Path(rel).name)
-            self.assertEqual(r.source_path, str(self.dir / rel))
+            # Portable: relative to the evidence root (the topmost manifest's folder), forward slashes; the
+            # local path is a runtime attribute only.
+            self.assertEqual(r.source_path, rel)
+            self.assertEqual(r.source_label, "04_Tier4_Aramaic_Targums_Open/" + rel)
+            self.assertEqual(os.path.normcase(str(R.local_path_of(r))), os.path.normcase(str(self.dir / rel)))
+            self.assertNotIn("local_path", r.to_dict(include_text=False))
+            self.assertEqual([m["manifest"] for m in prov["manifests"]],
+                             ["LICENCE_MANIFEST.json", "Tanakh/Targum/LICENCE_MANIFEST.json"])
         jer = next(r for k, r in self.by_rel.items() if "Jeremiah" in k)
         prov = jer.edition["provenance"]
         self.assertEqual(prov["manifest_fields_relativised"], ["local_path"])
@@ -968,12 +986,17 @@ class ExportIsolationTests(unittest.TestCase):
         self.assertEqual(marker["removed_stale"], ["open-b.json"])
         self.assertEqual(sorted(e["name"] for e in marker["files"]), ["open-a.json", "versions-index.json"])
         self.assertEqual([p.name for p in written], ["open-a.json", "versions-index.json", R.EXPORT_MARKER])
-        # A stale file changed since the last export is left in place and named, not deleted.
+        self.assertEqual(marker["left_in_place"], [])
+        # A stale file changed since the last export cannot be removed safely: the export fails, names it and
+        # changes nothing (it never reports success with a stale file left behind).
         R.write_records([self.open_a, self.open_b], d)
         (d / "open-b.json").write_text((d / "open-b.json").read_text(encoding="utf-8") + " ", encoding="utf-8")
-        R.write_records([self.open_a], d)
-        self.assertTrue((d / "open-b.json").exists())
-        self.assertEqual(json.loads((d / R.EXPORT_MARKER).read_text(encoding="utf-8"))["left_in_place"], ["open-b.json"])
+        before = self.snapshot(d)
+        with self.assertRaises(R.ExportIsolationError) as cm:
+            R.write_records([self.open_a], d)
+        self.assertEqual(cm.exception.offending, ["open-b.json"])
+        self.assertIn("fresh output directory", str(cm.exception))
+        self.assertEqual(self.snapshot(d), before)
 
     def test_local_then_local_is_fine(self):
         d = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "exp"
@@ -1525,12 +1548,644 @@ class RegistryRound2Tests(unittest.TestCase):
 
 
 # ---------------------------------------------------------------------------------------------------
+# Final rights gate (Codex final QA): exact edition identities, manifest digests, the manifest chain,
+# rights independent of numbering profiles, portable provenance, stale export files
+# ---------------------------------------------------------------------------------------------------
+
+def _write_json(p: Path, data) -> Path:
+    p.parent.mkdir(parents=True, exist_ok=True)
+    p.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    return p
+
+
+def _sha(p: Path) -> str:
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _rights(rec):
+    """What decides publication, and nothing that depends on how the record was reached."""
+    dec = rec.licence_decision
+    return {"licence": rec.licence, "distribution": rec.distribution, "tier": rec.tier,
+            "reasons": sorted(dec.get("local_only_reasons", [])),
+            "labels": [(d["source"], d["licence"], d.get("evidence")) for d in dec.get("labels_seen", [])]}
+
+
+def _same_record_view(rec):
+    """A record's rights and provenance as serialised (canonical JSON), to compare entry points."""
+    return _canonical_json(json.dumps({"id": rec.id, "source_path": rec.source_path, "source_label": rec.source_label,
+                                       "relative_path": rec.edition.get("relative_path"),
+                                       "provenance": rec.edition.get("provenance"),
+                                       "licence_decision": rec.licence_decision, **_rights(rec)}))
+
+
+class RightsIdentityTests(unittest.TestCase):
+    """A known-licence rule opens a file only on an exact edition identity (title AND versionTitle AND
+    versionSource, compared after NFC / whitespace / case folding).  Patterns only restrict.  Merged or
+    unverified versions stay local_only, through the single-file and the directory loaders alike."""
+
+    def setUp(self):
+        self.d = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "targums"
+        self.d.mkdir()
+
+    def both(self, p: Path):
+        one = sefaria.load_file(p)
+        many = {r.edition["file"]: r for r in sefaria.load_dir(self.d)}
+        self.assertEqual(_same_record_view(one), _same_record_view(many[p.name]))
+        return one, many[p.name]
+
+    def test_unlabelled_merged_targum_jonathan_on_genesis(self):
+        p = _sefaria_file(self.d, "tj_gen_merged.json", title="Targum Jonathan on Genesis", versionTitle="merged",
+                          versions=[["Targum Jonathan on Genesis", "he"]])
+        for rec in self.both(p):
+            self.assertEqual((rec.licence, rec.distribution), ("unknown", "local_only"))
+            dec = rec.licence_decision
+            self.assertEqual(sorted(dec["local_only_reasons"]), sorted([R.RIGHTS_MERGED, R.RIGHTS_UNVERIFIED]))
+            self.assertIsNone(dec["known_identity_entry"])
+            self.assertEqual(dec["evidence_labels"], 0)
+            self.assertTrue(dec["winner"]["source"].startswith("no licence evidence"))
+            self.assertEqual(R.filter_open([rec]), [])
+        # A merged export stays local_only even when it carries an open label of its own.
+        q = _sefaria_file(self.d, "onk_merged_pd.json", title="Onkelos Genesis", versionTitle="merged",
+                          license="Public Domain", versions=[["Torat Emet", "he"]])
+        rec = sefaria.load_file(q)
+        self.assertEqual((rec.licence, rec.distribution), ("Public Domain", "local_only"))
+        self.assertEqual(rec.licence_decision["local_only_reasons"], [R.RIGHTS_MERGED])
+
+    def test_unverified_modern_transcription_of_isaiah(self):
+        p = _sefaria_file(self.d, "tj_isa_unverified.json", title="Targum Jonathan on Isaiah",
+                          versionTitle="Unverified Modern Transcription",
+                          versionSource="https://example.invalid/unrelated")
+        for rec in self.both(p):
+            self.assertEqual((rec.licence, rec.distribution), ("unknown", "local_only"))
+            dec = rec.licence_decision
+            self.assertEqual(dec["local_only_reasons"], [R.RIGHTS_UNVERIFIED])
+            self.assertIsNone(dec["known_identity_entry"])
+            self.assertEqual(dec["known_restriction_entries"], [])
+            self.assertEqual([d["evidence"] for d in dec["labels_seen"]], [False])     # the sentinel only
+            self.assertTrue(any("unverified_edition" in n for n in rec.notes))
+            self.assertEqual(R.filter_open([rec]), [])
+
+    def test_exact_identity_is_evidence_and_nothing_less(self):
+        ident = {"title": "Targum Jonathan on Isaiah", "versionTitle": "Mikraot Gedolot",
+                 "versionSource": "https://www.sefaria.org"}
+        exact = sefaria.load_file(_sefaria_file(self.d, "exact.json", **ident))
+        self.assertEqual((exact.licence, exact.distribution), ("Public Domain", "open"))
+        self.assertEqual(exact.licence_decision["known_identity_entry"], "targum-jonathan-prophets")
+        self.assertNotIn("local_only_reasons", exact.licence_decision)
+        spaced = dict(ident, title="  targum  jonathan on ISAIAH ", versionSource="https://www.sefaria.org ")
+        self.assertEqual(sefaria.load_file(_sefaria_file(self.d, "spaced.json", **spaced)).distribution, "open")
+        for name, change in (("other_source.json", {"versionSource": "https://www.sefaria.org/x"}),
+                             ("no_source.json", {"versionSource": ""}),
+                             ("other_version.json", {"versionTitle": "Mikraot Gedolot (edited)"}),
+                             ("other_book.json", {"title": "Targum Jonathan on Genesis"})):
+            rec = sefaria.load_file(_sefaria_file(self.d, name, **dict(ident, **change)))
+            self.assertEqual((rec.licence, rec.distribution), ("unknown", "local_only"), name)
+            self.assertEqual(rec.licence_decision["local_only_reasons"], [R.RIGHTS_UNVERIFIED], name)
+        self.assertIsNone(sefaria.match_known_identity({"title": ident["title"], "versionTitle": ident["versionTitle"]}))
+        self.assertEqual(sefaria.match_known_identity(ident)["id"], "targum-jonathan-prophets")
+        self.assertEqual(sefaria.match_known_licence(ident), sefaria.match_known_identity(ident))
+        self.assertIsNone(sefaria.match_known_licence(dict(ident, versionTitle="Unverified Modern Transcription")))
+
+    def test_patterns_only_restrict(self):
+        taj_vt = "Targum Onkelos, vocalized according to the Yemenite Taj"
+        copy = sefaria.load_file(_sefaria_file(self.d, "taj_copy.json", title="Onkelos Exodus", versionTitle=taj_vt,
+                                               versionSource="https://example.invalid/copy"))
+        self.assertEqual((copy.licence, copy.distribution), ("unknown", "local_only"))
+        self.assertEqual(copy.licence_decision["known_restriction_entries"], ["taj-onkelos"])
+        self.assertIsNone(copy.licence_decision["known_identity_entry"])
+        self.assertEqual(copy.licence_decision["local_only_reasons"], [R.RIGHTS_UNVERIFIED])
+        # The caller's licence= can make a record stricter, never open an unverified one.
+        loose = sefaria.load_file(_sefaria_file(self.d, "loose.json", title="Targum Jonathan on Isaiah",
+                                                versionTitle="Unverified Modern Transcription"), licence="CC0")
+        self.assertEqual(loose.distribution, "local_only")
+        self.assertIn(R.RIGHTS_UNVERIFIED, loose.licence_decision["local_only_reasons"])
+
+
+class ManifestDigestTests(unittest.TestCase):
+    """Digest rule: a manifest row that pins a sha256 applies only to a file with that sha256, whether the
+    folder or the single file is imported.  Fixture: two nested files share the name 'Mikraot Gedolot.json'
+    and carry no licence of their own; the root manifest keeps one row with an open licence."""
+
+    def build(self, row_path, row_sha):
+        root = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "owner"
+        a = _write_json(root / "Ruth" / "Hebrew" / "Mikraot Gedolot.json",
+                        {"title": "Aramaic Targum to Ruth", "language": "he", "versionTitle": "Copy A",
+                         "text": [["ruth-a 1:1"]]})
+        b = _write_json(root / "Esther" / "Hebrew" / "Mikraot Gedolot.json",
+                        {"title": "Aramaic Targum to Esther", "language": "he", "versionTitle": "Copy B",
+                         "text": [["esther-b 1:1"]]})
+        sha = {"a": _sha(a), "b": _sha(b), "other": "0" * 64}[row_sha]
+        _write_json(root / "LICENCE_MANIFEST.json",
+                    {"kept": [{"path": row_path, "licence": "Public Domain", "sha256": sha}], "excluded": []})
+        return root, a, b
+
+    def entry_points(self, root, f):
+        """The record of ``f`` from load_path(folder), load_path(file) and load_report(folder)."""
+        rel = f.relative_to(root).as_posix()
+        from_dir = {r.edition["relative_path"]: r for r in sefaria.load_path(root)}[rel]
+        from_file = sefaria.load_path(f)[0]
+        self.assertEqual(_same_record_view(from_dir), _same_record_view(from_file))
+        return from_dir, from_file
+
+    def test_shared_name_and_contradicting_sha_stay_local_only(self):
+        root, a, b = self.build("Mikraot Gedolot.json", "other")
+        for f in (a, b):
+            for rec in self.entry_points(root, f):
+                self.assertEqual((rec.licence, rec.distribution), ("unknown", "local_only"), f)
+                reasons = rec.licence_decision["local_only_reasons"]
+                self.assertIn(R.RIGHTS_NOT_KEPT, reasons)
+                self.assertIn(R.RIGHTS_UNVERIFIED, reasons)
+                self.assertIsNone(rec.edition["provenance"]["manifest_row"])
+                # The row's Public Domain is a restriction-only label here (it may name this file).
+                self.assertEqual([d["evidence"] for d in rec.licence_decision["labels_seen"]
+                                  if d["licence"] == "Public Domain"], [False])
+        rep = sefaria.load_report(root)
+        self.assertEqual(rep.matches, [])
+        self.assertIn("ambiguous", rep.unmatched_rows[0]["reason"])
+        self.assertFalse(rep.coverage()["complete"])
+
+    def test_unique_path_with_contradicting_sha(self):
+        root, a, b = self.build("Ruth\\Hebrew\\Mikraot Gedolot.json", "other")
+        for rec in self.entry_points(root, a):
+            self.assertEqual((rec.licence, rec.distribution), ("unknown", "local_only"))
+            self.assertIn(R.RIGHTS_DIGEST_MISMATCH, rec.licence_decision["local_only_reasons"])
+            prov = rec.edition["provenance"]
+            self.assertIsNone(prov["manifest_row"])
+            self.assertFalse(prov["sha256_matches_manifest"])
+            mm = prov["manifest_digest_mismatch"]
+            self.assertEqual(len(mm), 1)
+            self.assertEqual((mm[0]["manifest"], mm[0]["row"], mm[0]["expected_sha256"], mm[0]["actual_sha256"]),
+                             ("LICENCE_MANIFEST.json", 0, "0" * 64, _sha(a)))
+            self.assertEqual(mm[0]["path_value"], "Ruth\\Hebrew\\Mikraot Gedolot.json")
+        for rec in self.entry_points(root, b):        # the row names Ruth only: no digest claim on Esther
+            self.assertEqual(rec.distribution, "local_only")
+            self.assertNotIn(R.RIGHTS_DIGEST_MISMATCH, rec.licence_decision["local_only_reasons"])
+            self.assertNotIn("manifest_digest_mismatch", rec.edition["provenance"])
+        rep = sefaria.load_report(root)
+        self.assertIn("manifest_digest_mismatch", rep.unmatched_rows[0]["reason"])
+
+    def test_matching_sha_names_the_file(self):
+        root, a, b = self.build("Mikraot Gedolot.json", "b")          # shared name, but the digest is B's
+        rb = self.entry_points(root, b)
+        for rec in rb:
+            self.assertEqual((rec.licence, rec.distribution), ("Public Domain", "open"))
+            self.assertEqual(rec.edition["provenance"]["matched_by"], "sha256")
+            self.assertTrue(rec.edition["provenance"]["sha256_matches_manifest"])
+        for rec in self.entry_points(root, a):
+            self.assertEqual(rec.distribution, "local_only")
+            self.assertIn(R.RIGHTS_NOT_KEPT, rec.licence_decision["local_only_reasons"])
+        cov = sefaria.load_report(root).coverage()
+        self.assertEqual((cov["kept_rows_matched"], cov["records_without_kept_row"], cov["complete"]),
+                         (1, ["Ruth/Hebrew/Mikraot Gedolot.json"], False))          # Ruth is not kept
+
+
+class SefariaManifestChainTests(unittest.TestCase):
+    """Every licence manifest above a file applies, from every entry point (parent folder, child folder,
+    single file), with identical provenance; each manifest's rows are relative to its own folder."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "Owner Targums"
+        cls.root = root
+        cls.child = root / "Prophets"
+        cls.x = _write_json(cls.child / "Hebrew" / "x.json",          # own label Public Domain
+                            {"title": "Targum Jonathan on Joshua", "language": "he", "versionTitle": "X edition",
+                             "license": "Public Domain", "text": [["x 1:1"]]})
+        cls.y = _write_json(cls.child / "Hebrew" / "y.json",          # own label PD; left out by the child manifest
+                            {"title": "Targum Jonathan on Judges", "language": "he", "versionTitle": "Y edition",
+                             "license": "Public Domain", "text": [["y 1:1"]]})
+        cls.z = _write_json(cls.child / "Hebrew" / "z.json",          # own label PD; listed nowhere
+                            {"title": "Targum Jonathan on Ruth", "language": "he", "versionTitle": "Z edition",
+                             "license": "Public Domain", "text": [["z 1:1"]]})
+        # The ancestor: rows for files below it, no kept list; x is CC-BY-NC there.
+        _write_json(root / "LICENCE_MANIFEST.json",
+                    {"files": [{"path": "Prophets/Hebrew/x.json", "licence": "CC-BY-NC"}]})
+        # The child's own manifest: rows relative to its folder; y left out.
+        _write_json(cls.child / "LICENCE_MANIFEST.json",
+                    {"excluded": [{"path": "Hebrew/y.json", "licence": "CC-BY-NC", "reason": "NonCommercial"}]})
+
+    def three(self, f: Path):
+        rel = f.relative_to(self.root).as_posix()
+        recs = [{r.edition["relative_path"]: r for r in sefaria.load_path(self.root)}[rel],
+                {r.edition["relative_path"]: r for r in sefaria.load_path(self.child)}[rel],
+                sefaria.load_path(f)[0]]
+        views = [_same_record_view(r) for r in recs]
+        self.assertEqual(views[0], views[1], rel)
+        self.assertEqual(views[0], views[2], rel)
+        return recs
+
+    def test_ancestor_kept_row_is_stricter_than_the_file(self):
+        for rec in self.three(self.x):
+            self.assertEqual((rec.licence, rec.distribution), ("CC-BY-NC", "local_only"))
+            self.assertEqual(rec.licence_decision["local_only_reasons"], [R.RIGHTS_LICENCE])
+            prov = rec.edition["provenance"]
+            self.assertEqual(prov["relative_path"], "Prophets/Hebrew/x.json")
+            self.assertEqual(prov["directory"], "Owner Targums")
+            self.assertEqual((prov["manifest"], prov["manifest_row"]), ("LICENCE_MANIFEST.json", 0))
+            self.assertEqual([m["manifest"] for m in prov["manifests"]],
+                             ["LICENCE_MANIFEST.json", "Prophets/LICENCE_MANIFEST.json"])
+            self.assertEqual(rec.source_path, "Prophets/Hebrew/x.json")
+            self.assertEqual(rec.source_label, "Owner Targums/Prophets/Hebrew/x.json")
+
+    def test_child_manifest_left_out_row(self):
+        for rec in self.three(self.y):
+            self.assertEqual(rec.distribution, "local_only")
+            self.assertIn(R.RIGHTS_LEFT_OUT, rec.licence_decision["local_only_reasons"])
+            child = rec.edition["provenance"]["manifests"][1]
+            self.assertEqual((child["manifest"], child["relative_path"], child["decision"]),
+                             ("Prophets/LICENCE_MANIFEST.json", "Hebrew/y.json", "left out"))
+
+    def test_file_listed_nowhere_keeps_its_own_label(self):
+        for rec in self.three(self.z):
+            self.assertEqual((rec.licence, rec.distribution), ("Public Domain", "open"))
+
+    def test_child_import_report_is_scoped(self):
+        rep = sefaria.load_report(self.child)
+        self.assertEqual(rep.directory, "Prophets")
+        self.assertIn("Owner Targums", rep.evidence_root)
+        self.assertEqual(sorted(r.edition["relative_path"] for r in rep.records),
+                         ["Prophets/Hebrew/x.json", "Prophets/Hebrew/y.json", "Prophets/Hebrew/z.json"])
+        self.assertEqual([m["file"] for m in rep.manifests],
+                         ["LICENCE_MANIFEST.json", "Prophets/LICENCE_MANIFEST.json"])
+        self.assertEqual(rep.unmatched_rows, [])
+
+    def test_nested_empty_kept_list_keeps_nothing_below_it(self):
+        d = build_owner_targum_dir(Path(tempfile.mkdtemp(dir=_SANDBOX)) / "04_Tier4_Aramaic_Targums_Open")
+        onk = d / "Tanakh" / "Targum" / "Onkelos"
+        _write_json(onk / "LICENCE_MANIFEST.json", {"kept": []})
+        taj = next(onk.rglob("*Yemenite Taj.json"))
+        recs = [next(r for r in sefaria.load_path(d) if "Taj" in r.edition["relative_path"]),
+                next(r for r in sefaria.load_path(onk) if "Taj" in r.edition["relative_path"]),
+                sefaria.load_path(taj)[0]]
+        for rec in recs:
+            self.assertEqual(rec.distribution, "local_only")
+            self.assertIn(R.RIGHTS_NOT_KEPT, rec.licence_decision["local_only_reasons"])
+        self.assertEqual(len({_same_record_view(r) for r in recs}), 1)
+        isa = next(r for r in sefaria.load_path(d) if "Isaiah" in r.edition["relative_path"])
+        self.assertEqual(isa.distribution, "open")                       # not below that manifest
+
+    def test_evidence_stops_at_the_root_marker(self):
+        outer = Path(tempfile.mkdtemp(dir=_SANDBOX))
+        _write_json(outer / "LICENCE_MANIFEST.json", {"kept": []})       # above the marker: ignored
+        inner = outer / "project"
+        (inner / R.ROOT_MARKER).parent.mkdir(parents=True)
+        (inner / R.ROOT_MARKER).write_text("", encoding="utf-8")
+        f = _write_json(inner / "t" / "a.json", {"title": "Targum Jonathan on Joshua", "language": "he",
+                                                 "versionTitle": "A", "license": "Public Domain", "text": [["a"]]})
+        self.assertEqual(sefaria.manifest_chain(f.parent), [])
+        rec = sefaria.load_path(f)[0]
+        self.assertEqual(rec.distribution, "open")
+        self.assertEqual((rec.source_path, rec.source_label), ("t/a.json", "project/t/a.json"))
+        self.assertEqual(sefaria.load_path(inner / "t")[0].source_path, "t/a.json")     # same from the folder
+
+
+class RightsIndependentOfProfileTests(unittest.TestCase):
+    """Rights do not depend on numbering profiles: every loader, with ``apply_profile=False``, decides the
+    licence, tier and distribution exactly as with its profile; the Weber-Gryson Psalter stays local_only."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(dir=_SANDBOX))
+        cls.hebps = _hebps_dir(cls.tmp / "hebps")
+        cls.hebps_zip = zip_dir(cls.hebps, cls.tmp / "hebps_synthetic.zip")      # not the pinned CrossWire ZIP
+        cls.nt = build_ztext(cls.tmp / "nt", "Peshitta", {"nt": nt_fixture_slots()},
+                             conf_extra="DistributionLicense=Public Domain\nVersification=KJV\n",
+                             empty_testaments=("ot",))
+        cls.targums = build_sefaria_dir(cls.tmp / "targums")
+        cls.tf = build_tf(cls.tmp / "tf")
+        cls.tsv_open = cls.tmp / "open.tsv"
+        cls.tsv_open.write_text("#licence: CC0\n#numbering: KJV\nJohn 1:1\twords\n", encoding="utf-8")
+        cls.tsv_nc = cls.tmp / "nc.tsv"
+        cls.tsv_nc.write_text("#licence: CC BY-NC 4.0\n#numbering: KJV\nJohn 1:1\twords\n", encoding="utf-8")
+
+    def test_sword_hebps_stays_local_only(self):
+        with mock.patch.dict(os.environ, {"CTS_TRILINGUAL_HEBPS_ACCEPT_PD": ""}):
+            for src in (self.hebps, self.hebps_zip):            # force: a synthetic ZIP of a pinned module
+                on = sword.load_record(src, force=True)
+                off = sword.load_record(src, apply_profile=False, force=True)
+                self.assertEqual(_rights(off), _rights(on), src.name)
+                self.assertEqual((off.distribution, off.tier, off.licence), ("local_only", 5, "Public Domain"))
+                self.assertIn(R.RIGHTS_RESTRICTED_TEXT, off.licence_decision["local_only_reasons"])
+                self.assertFalse(off.licence_decision["profile_applied"])
+                self.assertEqual(off.licence_decision["module_identity"], "vulgate_hebps")
+                self.assertEqual(R.filter_open([off]), [])
+                self.assertNotEqual(off.numbering, R.NUMBERING_VULG_STUTTGART)       # the profile is off
+                via_registry = R.load_version(src, apply_profile=False, force=True)
+                self.assertEqual(_rights(via_registry), _rights(on))
+                # A caller profile cannot lift the restriction either.
+                self.assertEqual(sword.load_record(src, profile={"numbering": "KJV"}, force=True).distribution,
+                                 "local_only")
+        # The owner's explicit opt-in decides the same way with or without the profile.
+        self.assertEqual(_rights(sword.load_record(self.hebps, apply_profile=False, accept_crosswire_pd_label=True)),
+                         _rights(sword.load_record(self.hebps, accept_crosswire_pd_label=True)))
+
+    def test_sword_peshitta_same_rights(self):
+        on, off = sword.load_record(self.nt), sword.load_record(self.nt, apply_profile=False)
+        self.assertEqual(_rights(off), _rights(on))
+        self.assertEqual(off.distribution, "open")
+
+    def test_sefaria_same_rights(self):
+        on = {r.edition["file"]: r for r in sefaria.load_dir(self.targums)}
+        off = {r.edition["file"]: r for r in sefaria.load_dir(self.targums, apply_profile=False)}
+        self.assertEqual(sorted(on), sorted(off))
+        for name in on:
+            self.assertEqual(_rights(off[name]), _rights(on[name]), name)
+            self.assertEqual(off[name].numbering, R.NUMBERING_UNKNOWN)
+            self.assertFalse(off[name].licence_decision["profile_applied"])
+        one = sefaria.load_path(self.targums / "onkelos_exod_te.json", apply_profile=False)[0]
+        self.assertEqual(_rights(one), _rights(on["onkelos_exod_te.json"]))
+        self.assertEqual(sorted(_rights(r)["distribution"] for r in R.load_versions(self.targums, apply_profile=False)),
+                         sorted(_rights(r)["distribution"] for r in on.values()))
+
+    def test_tsv_and_textfabric_same_rights(self):
+        for p in (self.tsv_open, self.tsv_nc):
+            on, off = tsv.load_record(p), tsv.load_record(p, apply_profile=False)
+            self.assertEqual(_rights(off), _rights(on), p.name)
+            self.assertEqual(off.numbering, R.NUMBERING_UNKNOWN)
+        self.assertEqual(tsv.load_record(self.tsv_open, apply_profile=False).distribution, "open")
+        self.assertEqual(tsv.load_record(self.tsv_nc, apply_profile=False).distribution, "local_only")
+        on, off = textfabric.load_record(self.tf, licence="CC0"), textfabric.load_record(self.tf, licence="CC0",
+                                                                                         apply_profile=False)
+        self.assertEqual(_rights(off), _rights(on))
+        self.assertEqual(off.distribution, "local_only")
+        self.assertIn(R.RIGHTS_ALWAYS_LOCAL, off.licence_decision["local_only_reasons"])
+
+
+_ABS_PATH_PATTERNS = (
+    ("Windows drive path", re.compile(r"(?<![A-Za-z0-9])[A-Za-z]:[\\/]")),
+    ("Windows UNC path", re.compile(r"(?:^|(?<=[\s\"'(=,;]))\\\\[A-Za-z0-9._$-]+\\")),
+    ("POSIX absolute path", re.compile(r"(?<![\w.<>-])/(?:home|Users|tmp|var|private|root|mnt|media|opt|srv|"
+                                       r"Volumes|etc|usr|data|workspace)/")),
+    ("home-relative path", re.compile(r"(?<![\w.])~[\\/]")),
+)
+
+
+def _strings(obj):
+    """Every string in a JSON-able object (dict keys included); a str is itself."""
+    if isinstance(obj, str):
+        yield obj
+    elif isinstance(obj, dict):
+        for k, v in obj.items():
+            yield str(k)
+            yield from _strings(v)
+    elif isinstance(obj, (list, tuple)):
+        for v in obj:
+            yield from _strings(v)
+    elif obj is not None and not isinstance(obj, (int, float, bool)):
+        yield str(obj)
+
+
+def _absolute_path_hits(obj):
+    """Every absolute local path (POSIX or Windows forms, or this test run's sandbox) in the strings of a
+    serialised object: checked on the decoded strings, so JSON escaping cannot hide or fake a match."""
+    sandbox = {str(_SANDBOX), Path(_SANDBOX).as_posix(), os.path.realpath(_SANDBOX)}
+    hits = []
+    for text in _strings(obj):
+        hits += [(name, m.group(0)) for name, rx in _ABS_PATH_PATTERNS for m in rx.finditer(text)]
+        hits += [("sandbox path", sp) for sp in sandbox if sp and sp in text]
+    return hits
+
+
+class PortableProvenanceTests(unittest.TestCase):
+    """No absolute local path in anything serialised: record to_dict / metadata / summary, the Sefaria
+    LoadReport, the registry's inputs summary, error texts and the files an export writes."""
+
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(dir=_SANDBOX))
+        cls.hebps = _hebps_dir(cls.tmp / "hebps")
+        cls.nt = build_ztext(cls.tmp / "nt", "Peshitta", {"nt": nt_fixture_slots()},
+                             conf_extra="DistributionLicense=Public Domain\nVersification=KJV\n",
+                             empty_testaments=("ot",))
+        cls.nt_zip = zip_dir(cls.nt, cls.tmp / "Peshitta.zip")          # fails the pinned SHA-256 unless forced
+        cls.owner = build_owner_targum_dir(cls.tmp / "04_Tier4_Aramaic_Targums_Open")   # a C:\Users\... row
+        cls.flat = build_sefaria_dir(cls.tmp / "targums")
+        cls.tsv = cls.tmp / "v.tsv"
+        cls.tsv.write_text("#licence: CC0\n#numbering: KJV\nJohn 1:1\twords\n", encoding="utf-8")
+        cls.tf = build_tf(cls.tmp / "tf")
+        with mock.patch.dict(os.environ, {"CTS_TRILINGUAL_HEBPS_ACCEPT_PD": ""}):
+            cls.recs = (R.load_versions(cls.hebps) + R.load_versions(cls.nt_zip, force=True) + R.load_versions(cls.owner)
+                        + R.load_versions(cls.flat) + R.load_versions(cls.tsv) + R.load_versions(cls.tf)
+                        + [sefaria.load_file(next(cls.owner.rglob("Torat Emet.json")))])
+
+    def assertNoAbsolutePath(self, obj, what):
+        """``obj``: a JSON-able object, or JSON text (decoded first)."""
+        if isinstance(obj, str):
+            obj = json.loads(obj)
+        self.assertEqual(_absolute_path_hits(obj), [], what)
+
+    def test_the_scanner_finds_each_form(self):
+        for bad in ("C:\\Users\\me\\x.json", "c:/data/x.json", "\\\\server\\share\\x.json", "/home/me/x.json",
+                    "/Users/me/x.json", "/tmp/x/y.json", "~/x.json", str(Path(_SANDBOX) / "x.json"),
+                    "read (C:\\Users\\me\\x.json)", "see \\\\nas\\owner\\x.json"):
+            self.assertTrue(_absolute_path_hits({"p": [bad]}), bad)
+            self.assertTrue(_absolute_path_hits({bad: 1}), bad)
+        for fine in ("https://www.sefaria.org/x", "Tanakh/Targum/x.json", "<path>/x.json", "Mal.4:4",
+                     "04_Tier4_Aramaic_Targums_Open/Tanakh/x.json", "cts/tmpab12/x.json",
+                     "Tanakh\\Targum\\x.json", ".\\Tanakh\\\\targum\\x.json"):
+            self.assertEqual(_absolute_path_hits({"p": fine}), [], fine)
+
+    def test_records(self):
+        self.assertEqual(len({r.kind for r in self.recs}), 4)
+        for r in self.recs:
+            for what, obj in (("to_dict", r.to_dict()), ("metadata", r.metadata()), ("summary", r.summary())):
+                self.assertNoAbsolutePath(json.loads(json.dumps(obj, default=str)), (r.id, what))
+            self.assertFalse(os.path.isabs(r.source_path), r.id)
+            self.assertNotIn("\\", r.source_path)
+            self.assertTrue(r.source_label, r.id)
+            self.assertTrue(Path(R.local_path_of(r)).exists(), r.id)                # runtime only
+
+    def test_load_report(self):
+        for d in (self.owner, self.flat, self.owner / "Tanakh"):
+            rep = sefaria.load_report(d)
+            self.assertNoAbsolutePath(json.loads(json.dumps(rep.to_dict(), default=str)), d.name)
+            self.assertFalse(os.path.isabs(rep.directory))
+
+    def test_registry_inputs_summary_and_errors(self):
+        with mock.patch.dict(os.environ, {"CTS_TRILINGUAL_HEBPS_ACCEPT_PD": ""}):
+            reg = R.VersionRegistry.from_paths(hebps_zip=self.hebps, peshitta_zip=self.nt, targum_dir=self.owner,
+                                               strict=False)
+        summ = reg.inputs_summary(open_only=False)
+        self.assertNoAbsolutePath(json.loads(json.dumps(summ, default=str)), "inputs_summary")
+        self.assertNoAbsolutePath(json.loads(json.dumps(reg.records_summary(open_only=False), default=str)),
+                                  "records_summary")
+        self.assertEqual(summ["targum_dir"]["label"], "%s/%s" % (self.tmp.name, self.owner.name))
+        self.assertEqual({k: v["status"] for k, v in summ.items()},
+                         {"hebps_zip": "loaded", "peshitta_zip": "loaded", "targum_dir": "loaded",
+                          "tvtms_path": "not_given"})
+        soft = R.VersionRegistry.from_paths(targum_dir=self.tmp / "absent", peshitta_zip=self.nt_zip, strict=False)
+        errs = soft.inputs_summary()
+        self.assertEqual((errs["targum_dir"]["status"], errs["peshitta_zip"]["status"]), ("error", "error"))
+        self.assertIn("absent", errs["targum_dir"]["error"])
+        self.assertIn("Peshitta.zip: SHA-256", errs["peshitta_zip"]["error"])
+        self.assertNoAbsolutePath(errs, "error text")
+
+    def test_export_files(self):
+        for open_only in (True, False):
+            out = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "exp"
+            written = R.write_records(self.recs, out, open_only=open_only)
+            self.assertGreater(len(written), 2)
+            for p in written:
+                self.assertNoAbsolutePath(p.read_text(encoding="utf-8"), (open_only, p.name))
+
+
+class StaleExportTests(unittest.TestCase):
+    """Codex final QA: an export never reports success while a product file of an earlier export, which it
+    does not rewrite, is left in the folder.  Fixture: record B is exported open, then downgraded
+    (local-only), so the next open export drops it and its old file is stale."""
+
+    @classmethod
+    def setUpClass(cls):
+        tmp = Path(tempfile.mkdtemp(dir=_SANDBOX))
+        (tmp / "a.tsv").write_text("#licence: CC0\n#numbering: KJV\nJohn 1:1\talpha words\n", encoding="utf-8")
+        (tmp / "b.tsv").write_text("#licence: Public Domain\n#numbering: KJV\nJohn 1:2\tBETASECRET words\n",
+                                   encoding="utf-8")
+        cls.a = R.load_version(tmp / "a.tsv", record_id="rec-a")
+        cls.b = R.load_version(tmp / "b.tsv", record_id="rec-b")
+        cls.b_down = R.load_version(tmp / "b.tsv", record_id="rec-b", licence="CC BY-NC 4.0")
+        assert (cls.a.distribution, cls.b.distribution, cls.b_down.distribution) == ("open", "open", "local_only")
+
+    snapshot = staticmethod(ExportIsolationTests.snapshot)
+
+    def fresh(self):
+        return Path(tempfile.mkdtemp(dir=_SANDBOX)) / "exp"
+
+    @staticmethod
+    def change_one_newline(p: Path):
+        raw = p.read_bytes()
+        assert b"\n" in raw
+        p.write_bytes(raw.replace(b"\n", b"\r\n", 1))
+
+    def test_unchanged_stale_file_is_removed_after_a_downgrade(self):
+        d = self.fresh()
+        R.write_records([self.a, self.b], d)
+        R.write_records([self.a, self.b_down], d)
+        self.assertFalse((d / "rec-b.json").exists())
+        self.assertNotIn(b"BETASECRET", b"".join(self.snapshot(d).values()))
+        marker = json.loads((d / R.EXPORT_MARKER).read_text(encoding="utf-8"))
+        self.assertEqual((marker["removed_stale"], marker["left_in_place"]), (["rec-b.json"], []))
+
+    def test_one_changed_newline_after_a_downgrade_fails(self):
+        d = self.fresh()
+        R.write_records([self.a, self.b], d)
+        self.change_one_newline(d / "rec-b.json")
+        before = self.snapshot(d)
+        for kw in ({}, {"remove_stale": False}, {"include_text": False}):
+            with self.assertRaises(R.ExportIsolationError) as cm:
+                R.write_records([self.a, self.b_down], d, **kw)
+            self.assertEqual(cm.exception.offending, ["rec-b.json"], kw)
+            self.assertIn("fresh output directory", str(cm.exception))
+            self.assertEqual(self.snapshot(d), before, kw)                     # nothing written or removed
+        removable, unsafe = R.stale_product_files(d, ["rec-a.json", R.INDEX_NAME])
+        self.assertEqual(removable, [])
+        self.assertEqual([n for n, _ in unsafe], ["rec-b.json"])
+        self.assertIn("changed since the previous export", unsafe[0][1])
+
+    def test_legacy_markerless_directory_fails(self):
+        d = self.fresh()
+        R.write_records([self.a, self.b], d)
+        (d / R.EXPORT_MARKER).unlink()                                          # a round-1 export: no marker
+        before = self.snapshot(d)
+        with self.assertRaises(R.ExportIsolationError) as cm:
+            R.write_records([self.a, self.b_down], d)
+        self.assertEqual(cm.exception.offending, ["rec-b.json"])
+        self.assertIn("no export marker", str(cm.exception))
+        self.assertEqual(self.snapshot(d), before)
+        R.write_records([self.a, self.b], d)                                    # nothing left behind: fine
+        self.assertEqual(json.loads((d / R.EXPORT_MARKER).read_text(encoding="utf-8"))["mode"], "open")
+
+    def test_metadata_only_rerun_after_a_downgrade(self):
+        d = self.fresh()
+        R.write_records([self.a, self.b], d)
+        R.write_records([self.a, self.b_down], d, include_text=False)
+        self.assertEqual(sorted(self.snapshot(d)), sorted(["rec-a.json", R.INDEX_NAME, R.EXPORT_MARKER]))
+        blob = b"".join(self.snapshot(d).values())
+        self.assertNotIn(b"BETASECRET", blob)
+        self.assertNotIn(b"alpha words", blob)                                  # metadata only
+        removable, unsafe = R.stale_product_files(d, ["rec-a.json", R.INDEX_NAME])
+        self.assertEqual((removable, unsafe), ([], []))
+
+
+class TvtmsErrataReviewTests(unittest.TestCase):
+    """The errata review record (Codex, 5 Dec 2026) and the seven corrected anchors, on the vendored compact
+    TVTMS (the original file: RealTvtmsTests)."""
+
+    REVIEWED_BY = ("Codex agent, checked against primary editions (Rahlfs\u2013Hanhart LXX, BHS) on 5 Dec 2026; "
+                   "no human sign-off recorded")
+
+    @classmethod
+    def setUpClass(cls):
+        cls.t = tvtms.default()
+        cls.errata = {e.id: e.to_dict() for e in tvtms.ERRATA}
+
+    def test_review_fields(self):
+        self.assertEqual(len(self.errata), 7)
+        for eid, d in self.errata.items():
+            self.assertEqual(d["reviewed_by"], self.REVIEWED_BY, eid)
+            self.assertEqual((d["upstream_anchor"]["commit"], d["upstream_anchor"]["file"]), ("5de0a47f", "TVTMS.txt"))
+            self.assertEqual(d["upstream_anchor"]["standard"], d["standard_was"])
+            self.assertEqual(d["corrected_anchor"], d["standard"])
+            self.assertTrue(d["review_sources"] and all(u.startswith("https://") for u in d["review_sources"]))
+            self.assertTrue(d["reason"] and d["evidence"] and d["verified_by"])
+        mal = {k: (v["upstream_anchor"]["standard"], v["corrected_anchor"], v["upstream_anchor"]["expanded_line"])
+               for k, v in self.errata.items() if k.startswith("mal-")}
+        self.assertEqual(mal, {"mal-greek2-3:22": ("Mal.4:6", "Mal.4:5", 21413),
+                               "mal-greek2-3:23": ("Mal.4:4", "Mal.4:6", 21414),
+                               "mal-greek2-3:24": ("Mal.4:5", "Mal.4:4", 21415)})
+        for k in mal:
+            v = self.errata[k]
+            self.assertEqual(v["upstream_anchor"]["condensed_lines"], "2836 (header), 2842-2844")
+            self.assertEqual(v["review_sources"], list(tvtms.MALACHI_SOURCES))
+            self.assertEqual(v["uncertainty"], "")
+        for s, line in zip("0abc", (20455, 20456, 20457, 20458)):
+            v = self.errata["dan-greek2-4:33!%s" % s]
+            self.assertEqual((v["upstream_anchor"]["standard"], v["corrected_anchor"], v["upstream_anchor"]["expanded_line"],
+                              v["upstream_anchor"]["condensed_lines"]),
+                             ("Dan.4:30!%s" % s, "Dan.4:33!%s" % s, line, "2723 (header), 2728"))
+            self.assertEqual(v["review_sources"], list(tvtms.DANIEL_SOURCES))
+            self.assertIn("uncertain at subverse level", v["uncertainty"])
+
+    def test_daniel_suffixes_via_to_standard(self):
+        for s in ("0", "a", "b", "c"):
+            refs, _actions, _missing = self.t.to_standard("Greek2", ("Dan", 4, 33, s))
+            self.assertEqual(refs, [("Dan", 4, 33, s)], s)
+            self.assertEqual(self.t.to_standard("Greek2", "Dan", 4, 33, s)[0], refs, s)     # the older call form
+            self.assertTrue(self.t.uncertainty("Greek2", ("Dan", 4, 33, s)), s)
+
+    def test_malachi_bare_greek_column_is_uncertain(self):
+        for v in (4, 5, 6):
+            c = self.t.convert("Greek", "Hebrew", "malachi", 4, v)
+            self.assertTrue(c.uncertain, v)
+            self.assertIn("UNCERTAIN", c.uncertain_reasons[0])
+            self.assertIn("uncertain anchor", c.describe())
+            self.assertTrue(self.t.uncertainty("Greek", ("Mal", 4, v, "")), v)
+            self.assertIn(("Greek", "Mal.4:%d" % v), tvtms.UNCERTAIN_ROWS)
+        for heb, grk in ((22, 24), (23, 22), (24, 23)):               # the corrected Greek2 / Studio stream
+            for dst in ("Greek2", "Studio-Greek"):
+                c = self.t.convert("Hebrew", dst, "malachi", 3, heb)
+                self.assertEqual((c.pairs, c.uncertain), ([(3, grk)], False), (dst, heb))
+        self.assertEqual(self.t.uncertainty("Hebrew", ("Gen", 1, 1, "")), [])
+
+    def test_studio_theodotion_daniel_4_33(self):
+        for other in ("Hebrew", "Latin"):
+            self.assertEqual(self.t.convert("Studio-Greek", other, "daniel", 4, 33).pairs, [(4, 30)], other)
+            self.assertEqual(self.t.convert(other, "Studio-Greek", "daniel", 4, 30).pairs, [(4, 33)], other)
+
+
+# ---------------------------------------------------------------------------------------------------
 # Real data (optional)
 # ---------------------------------------------------------------------------------------------------
 
 def _env_path(name):
     v = os.environ.get(name)
     return Path(v) if v and Path(v).exists() else None
+
+
+def _canonical_json(data) -> bytes:
+    """JSON text or bytes in one canonical form (sorted keys, fixed separators, UTF-8): what the tests
+    compare instead of gzip or formatting bytes."""
+    obj = json.loads(data.decode("utf-8-sig") if isinstance(data, bytes) else data)
+    return json.dumps(obj, sort_keys=True, ensure_ascii=False, separators=(",", ":")).encode("utf-8")
 
 
 @unittest.skipUnless(_env_path(ENV_HEBPS), "%s not set" % ENV_HEBPS)
@@ -1596,6 +2251,19 @@ class RealHebPsTests(unittest.TestCase):
         opened = sword.load_record(self.path, accept_crosswire_pd_label=True)
         self.assertEqual(opened.distribution, "open")
         self.assertEqual(opened.licence_decision["decision"], "owner accepted CrossWire PD label")
+
+    def test_rights_independent_of_profile(self):
+        with mock.patch.dict(os.environ, {"CTS_TRILINGUAL_HEBPS_ACCEPT_PD": ""}):
+            on = sword.load_record(self.path)
+            off = sword.load_record(self.path, apply_profile=False)
+        self.assertEqual(_rights(off), _rights(on))
+        self.assertEqual((off.distribution, off.tier, off.licence), ("local_only", 5, "Public Domain"))
+        self.assertIn(R.RIGHTS_RESTRICTED_TEXT, off.licence_decision["local_only_reasons"])
+        self.assertEqual(off.licence_decision["module_identity"], "vulgate_hebps")
+        self.assertTrue(off.edition["sha256_verified"])
+        self.assertEqual((off.source_path, off.source_label), (self.path.name, "%s/%s" % (self.path.parent.name,
+                                                                                          self.path.name)))
+        self.assertEqual(_absolute_path_hits(json.loads(json.dumps(off.to_dict(include_text=False), default=str))), [])
 
     def test_stuttgart_to_clementine_frame(self):
         # Every native psalm verse, moved into the Clementine frame (Ps 115 and 147 shifted), equals the
@@ -1666,6 +2334,12 @@ class RealPeshittaTests(unittest.TestCase):
             self.assertEqual((x["status"], x["reason"]), (STATUS_MISSING_DATA, R.R_BOOK_NOT_COVERED))
         reg = R.VersionRegistry.from_paths(peshitta_zip=self.path)
         self.assertEqual([r["id"] for r in reg.records_summary()], ["sword-peshitta-nt"])
+
+    def test_rights_independent_of_profile(self):
+        off = sword.load_record(self.path, apply_profile=False)
+        self.assertEqual(_rights(off), _rights(self.rec))
+        self.assertEqual(off.distribution, "open")
+        self.assertEqual(_absolute_path_hits(json.loads(json.dumps(off.to_dict(include_text=False), default=str))), [])
 
     def test_fetch_reuses_a_verified_copy_without_network(self):
         cache = Path(tempfile.mkdtemp(dir=_SANDBOX))
@@ -1770,10 +2444,36 @@ class RealTargumDirTests(unittest.TestCase):
                                                                                 "Numbers", "Deuteronomy"):
                 self.assertIn("upstream unclear", dec["flags"])
         for r in self.recs:
+            if r.distribution != "open":
+                self.assertTrue(r.licence_decision.get("local_only_reasons"), r.id)
+            elif r.edition["provenance"].get("manifest") is None:
+                # open with no manifest: only an own label or an exact known edition can have opened it
+                self.assertTrue(r.licence_decision["evidence_labels"] > 0, r.id)
+        for r in self.recs:
             if r.covers_book("exodus") and r.chapter_length("exodus", 20) == 23 and r.verse("exodus", 20, 13):
                 x = R.lookup_saints(r, "exodus", *vf.to_saints("hebrew", "exodus", 20, 13)[0])
                 self.assertEqual(x["status"], STATUS_UNCERTAIN, r.id)
                 self.assertIn("exodus 20:13", x["shared"])
+
+
+    def test_every_entry_point_gives_the_same_rights_and_provenance(self):
+        """Each version file loaded on its own (``load_path(file)``) gets exactly the record view of the
+        directory import: licence, distribution, reasons, labels, provenance, portable paths."""
+        for r in self.recs:
+            one = sefaria.load_path(R.local_path_of(r))[0]
+            self.assertEqual(_same_record_view(one), _same_record_view(r), r.edition["relative_path"])
+
+    def test_rights_independent_of_profile(self):
+        off = {r.edition["relative_path"]: r for r in sefaria.load_report(self.dir, apply_profile=False).records}
+        for r in self.recs:
+            self.assertEqual(_rights(off[r.edition["relative_path"]]), _rights(r), r.id)
+
+    def test_no_absolute_path_in_serialised_output(self):
+        self.assertEqual(_absolute_path_hits(json.loads(json.dumps(self.rep.to_dict(), default=str))), [])
+        for r in self.recs:
+            for obj in (r.to_dict(include_text=False), r.metadata(), r.summary()):
+                self.assertEqual(_absolute_path_hits(json.loads(json.dumps(obj, default=str))), [], r.id)
+            self.assertFalse(os.path.isabs(r.source_path))
 
 
 @unittest.skipUnless(_env_path(ENV_TVTMS), "%s not set" % ENV_TVTMS)
@@ -1794,15 +2494,43 @@ class RealTvtmsTests(unittest.TestCase):
         out = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "tvtms_compact.json.gz"
         src = json.loads(gzip.decompress(tvtms.VENDORED_COMPACT.read_bytes()))["_source"]
         tvtms.write_compact(_env_path(ENV_TVTMS), out, commit=src["commit"], repo_path=src["path"])
-        # Same content, regenerated: the decompressed JSON bytes and their sha256 (not the gzip bytes,
-        # which depend on the zlib build; Codex measured zlib-ng on Windows Python 3.15).
+        # Same content, regenerated: compared as canonical JSON (sorted keys, fixed separators) and its
+        # sha256, never as gzip bytes (those depend on the zlib build; Codex measured zlib-ng on Windows
+        # Python 3.15).
         got, want = gzip.decompress(out.read_bytes()), gzip.decompress(tvtms.VENDORED_COMPACT.read_bytes())
-        self.assertEqual(hashlib.sha256(got).hexdigest(), hashlib.sha256(want).hexdigest())
-        self.assertEqual(json.loads(got), json.loads(want))
+        self.assertEqual(_canonical_json(got), _canonical_json(want))
+        self.assertEqual(hashlib.sha256(_canonical_json(got)).hexdigest(),
+                         hashlib.sha256(_canonical_json(want)).hexdigest())
         full = tvtms.load_tvtms(_env_path(ENV_TVTMS))
         self.assertTrue(all(e["applied"] for e in full.errata_report))
         self.assertEqual(full.convert("Greek", "Hebrew", "jeremiah", 33, 14).pairs, [(26, 14)])
         self.assertEqual(full.convert("Studio-Greek", "Hebrew", "daniel", 4, 1).pairs, [(3, 31)])
+
+    def test_seven_anchors_and_cited_lines(self):
+        """The seven corrected anchors on the original file, and the upstream lines each erratum cites hold
+        the row it describes (read as text: '\\n' line ends, a '\\r' from a Windows checkout stripped)."""
+        path = _env_path(ENV_TVTMS)
+        full = tvtms.load_tvtms(path)
+        rep = {e["id"]: e for e in full.errata_report}
+        self.assertEqual(sorted(rep), sorted(e.id for e in tvtms.ERRATA))
+        self.assertTrue(all(e["applied"] and e["rows"] == 1 for e in rep.values()), rep)
+        for s in ("0", "a", "b", "c"):
+            self.assertEqual(full.to_standard("Greek2", ("Dan", 4, 33, s))[0], [("Dan", 4, 33, s)], s)
+        for heb, grk in ((22, 24), (23, 22), (24, 23)):
+            self.assertEqual(full.convert("Hebrew", "Greek2", "malachi", 3, heb).pairs, [(3, grk)], heb)
+        for v in (4, 5, 6):
+            self.assertTrue(full.convert("Greek", "Hebrew", "malachi", 4, v).uncertain, v)
+        for other in ("Hebrew", "Latin"):
+            self.assertEqual(full.convert("Studio-Greek", other, "daniel", 4, 33).pairs, [(4, 30)])
+        lines = [ln.rstrip("\r") for ln in path.read_bytes().decode("utf-8-sig").split("\n")]
+        for e in tvtms.ERRATA:
+            cols = lines[e.expanded_line - 1].split("\t")
+            self.assertEqual(cols[:3], [e.tradition, e.source, e.standard_was], e.id)
+            header = int(e.condensed_lines.split()[0])
+            self.assertTrue(lines[header - 1].startswith("$%s.%d:" % (e.source[:3], 4)), e.id)
+        for (col, ref) in tvtms.UNCERTAIN_ROWS:
+            if col == "Greek":
+                self.assertTrue(any(ln.split("\t")[:2] == [col, ref] for ln in lines[21400:21403]), ref)
 
     def test_crosscheck_against_studio_versification(self):
         rep = tvtms.crosscheck_versification(tvtms.load_tvtms(_env_path(ENV_TVTMS)))

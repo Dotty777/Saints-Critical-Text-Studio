@@ -47,11 +47,21 @@ Rules used to read the rows (for one tradition T):
 Errata
 ------
 ``ERRATA`` lists expanded rows that contradict the file's own condensed tables and the Studio's verified
-versification (``studio.lexica.versification``); each entry names the row as printed, the corrected
-standard ref, the reason, the evidence and who verified it.  They are applied when the tables are
-built (the vendored compact file keeps the rows exactly as printed) and reported in
-``Tvtms.errata_report``; an erratum whose row is not found (a corrected upstream file) is reported as
-not applied, never forced.
+versification (``studio.lexica.versification``); each entry keeps BOTH the upstream anchor as printed in
+the pinned file (``standard_was`` / ``upstream_anchor``, commit 5de0a47f, with the TVTMS.txt line numbers
+of the expanded row and of the condensed block) and the corrected anchor (``standard``), the reason, the
+evidence, who verified it and the review (``reviewed_by``: "Codex agent, checked against primary editions
+(Rahlfs-Hanhart LXX, BHS) on 5 Dec 2026; no human sign-off recorded", with ``review_sources``).  They are
+applied when the tables are built (the vendored compact file keeps the rows exactly as printed) and
+reported in ``Tvtms.errata_report``; an erratum whose row is not found (a corrected upstream file) is
+reported as not applied, never forced.
+
+``UNCERTAIN_ROWS`` marks rows that are kept as printed but must not be trusted as clause equivalences
+(Codex review, 5 Dec 2026): the bare 'Greek' column of Malachi 4:4-6 (consistent with its condensed column,
+but not confirmed: left uncorrected) and the Greek2 anchors Dan 4:33!0/a/b/c (TVTMS anchors only; the
+subverse level stays uncertain).  A ``Correspondence`` that uses such a row has ``uncertain`` True with the
+reasons; whole-verse routes are unaffected (Studio Theodotion Dan 4:33, numbered like the KJV, is one
+whole verse = MT / Latin 4:30).
 
 Streams
 -------
@@ -322,42 +332,108 @@ class Erratum:
     evidence: str
     verified_by: str
     action: str = ""            # corrected action ('' keeps the printed one)
+    #: Review of the correction (who, against what, when) and the sources consulted.
+    reviewed_by: str = ""
+    review_sources: Tuple[str, ...] = ()
+    #: Where the upstream anchor is printed in the pinned TVTMS.txt (commit ``upstream_commit``): the
+    #: expanded row's line and the condensed block's line(s).
+    upstream_commit: str = ""
+    expanded_line: Optional[int] = None
+    condensed_lines: str = ""
+    #: What the correction does NOT establish (kept with the erratum; '' when nothing).
+    uncertainty: str = ""
 
-    def to_dict(self) -> Dict[str, str]:
+    @property
+    def upstream_anchor(self) -> str:
+        """The standard ref as printed upstream (= ``standard_was``)."""
+        return self.standard_was
+
+    @property
+    def corrected_anchor(self) -> str:
+        """The standard ref used after the correction (= ``standard``)."""
+        return self.standard
+
+    def to_dict(self) -> Dict[str, Any]:
         return {"id": self.id, "tradition": self.tradition, "source": self.source,
                 "standard_was": self.standard_was, "standard": self.standard, "action": self.action,
-                "reason": self.reason, "evidence": self.evidence, "verified_by": self.verified_by}
+                "upstream_anchor": {"standard": self.standard_was, "commit": self.upstream_commit,
+                                    "file": "TVTMS.txt", "expanded_line": self.expanded_line,
+                                    "condensed_lines": self.condensed_lines},
+                "corrected_anchor": self.standard,
+                "reason": self.reason, "evidence": self.evidence, "verified_by": self.verified_by,
+                "reviewed_by": self.reviewed_by, "review_sources": list(self.review_sources),
+                "uncertainty": self.uncertainty}
 
 
 _VERIFIED_BY = ("build agent 'versions-fix' (5 Dec 2026), checked against studio.lexica.versification "
                 "and the TVTMS condensed table; not yet reviewed by the owner")
+#: The review of the seven errata (Codex, 5 Dec 2026), recorded as given.
+REVIEWED_BY = ("Codex agent, checked against primary editions (Rahlfs\u2013Hanhart LXX, BHS) on 5 Dec 2026; "
+               "no human sign-off recorded")
+UPSTREAM_COMMIT = "5de0a47f"
+MALACHI_SOURCES = ("https://www.die-bibel.de/en/bible/LXX%2CLXXA/MAL.3",
+                   "https://www.die-bibel.de/en/bible/BHS/MAL.3")
+DANIEL_SOURCES = ("https://ccat.sas.upenn.edu/nets/edition/40-daniel-nets.pdf#page=16",
+                  "https://www.die-bibel.de/bibel/LXX/DAG.4")
+_DAN_UNCERTAINTY = ("TVTMS anchors only: they do not establish clause equivalence across editions; the comparison "
+                    "stays uncertain at subverse level (one whole Studio Theodotion 4:33 = MT / Latin 4:30)")
 
 #: Expanded rows of the TVTMS file (commit 5de0a47f) that contradict the file's own condensed table.
 ERRATA: Tuple[Erratum, ...] = (
     Erratum("mal-greek2-3:22", "Greek2", "Mal.3:22", "Mal.4:6", "Mal.4:5",
-            "Greek2 (3-chapter Greek) Mal 3:22 is the Elijah verse, KJV 4:5; the three expanded Greek2 rows "
-            "Mal 3:22-24 are rotated by one",
+            "Greek2 (3-chapter Greek) Mal 3:22 is the Elijah verse, KJV 4:5 / MT 3:23; the three expanded "
+            "Greek2 rows Mal 3:22-24 are rotated by one",
             "TVTMS condensed block $Mal.4:1-4:6, Greek2 column: KJV 4:4 = 3:24, 4:5 = 3:22, 4:6 = 3:23; "
-            "studio.lexica.versification: MT 3:23 -> Studio Greek (Swete) 3:22", _VERIFIED_BY),
+            "studio.lexica.versification: MT 3:23 -> Studio Greek (Swete) 3:22; Rahlfs-Hanhart LXX 3:22 "
+            "(Elijah) = BHS 3:23", _VERIFIED_BY,
+            reviewed_by=REVIEWED_BY, review_sources=MALACHI_SOURCES, upstream_commit=UPSTREAM_COMMIT,
+            expanded_line=21413, condensed_lines="2836 (header), 2842-2844"),
     Erratum("mal-greek2-3:23", "Greek2", "Mal.3:23", "Mal.4:4", "Mal.4:6",
-            "Greek2 Mal 3:23 ('he shall turn the heart') is KJV 4:6 (rotated expanded rows)",
+            "Greek2 Mal 3:23 ('he shall turn the heart') is KJV 4:6 / MT 3:24 (rotated expanded rows)",
             "TVTMS condensed block $Mal.4:1-4:6, Greek2 column; studio.lexica.versification: MT 3:24 -> "
-            "Studio Greek 3:23", _VERIFIED_BY),
+            "Studio Greek 3:23; Rahlfs-Hanhart LXX 3:23 (hearts) = BHS 3:24", _VERIFIED_BY,
+            reviewed_by=REVIEWED_BY, review_sources=MALACHI_SOURCES, upstream_commit=UPSTREAM_COMMIT,
+            expanded_line=21414, condensed_lines="2836 (header), 2842-2844"),
     Erratum("mal-greek2-3:24", "Greek2", "Mal.3:24", "Mal.4:5", "Mal.4:4",
-            "Greek2 Mal 3:24 ('remember the law of Moses') is KJV 4:4 (rotated expanded rows)",
+            "Greek2 Mal 3:24 ('remember the law of Moses') is KJV 4:4 / MT 3:22 (rotated expanded rows)",
             "TVTMS condensed block $Mal.4:1-4:6, Greek2 column; studio.lexica.versification: MT 3:22 -> "
-            "Studio Greek 3:24", _VERIFIED_BY),
+            "Studio Greek 3:24; Rahlfs-Hanhart LXX 3:24 (Moses) = BHS 3:22", _VERIFIED_BY,
+            reviewed_by=REVIEWED_BY, review_sources=MALACHI_SOURCES, upstream_commit=UPSTREAM_COMMIT,
+            expanded_line=21415, condensed_lines="2836 (header), 2842-2844"),
     Erratum("dan-greek2-4:33!0", "Greek2", "Dan.4:33!0", "Dan.4:30!0", "Dan.4:33!0",
             "Greek2 (37-verse) Dan 4:33 is KJV 4:33; the expanded rows give the Old Greek's 4:30",
             "TVTMS condensed block $Dan.4:4-37: KJV 4:33 = Greek2 4:33.0-3 (and the 'Greek' rows map "
-            "Greek 4:30!0-c to standard 4:33!0-c)", _VERIFIED_BY),
+            "Greek 4:30!0-c to standard 4:33!0-c)", _VERIFIED_BY,
+            reviewed_by=REVIEWED_BY, review_sources=DANIEL_SOURCES, upstream_commit=UPSTREAM_COMMIT,
+            expanded_line=20455, condensed_lines="2723 (header), 2728", uncertainty=_DAN_UNCERTAINTY),
     Erratum("dan-greek2-4:33!a", "Greek2", "Dan.4:33!a", "Dan.4:30!a", "Dan.4:33!a",
-            "as dan-greek2-4:33!0 (subverse a)", "TVTMS condensed block $Dan.4:4-37", _VERIFIED_BY),
+            "as dan-greek2-4:33!0 (subverse a)", "TVTMS condensed block $Dan.4:4-37", _VERIFIED_BY,
+            reviewed_by=REVIEWED_BY, review_sources=DANIEL_SOURCES, upstream_commit=UPSTREAM_COMMIT,
+            expanded_line=20456, condensed_lines="2723 (header), 2728", uncertainty=_DAN_UNCERTAINTY),
     Erratum("dan-greek2-4:33!b", "Greek2", "Dan.4:33!b", "Dan.4:30!b", "Dan.4:33!b",
-            "as dan-greek2-4:33!0 (subverse b)", "TVTMS condensed block $Dan.4:4-37", _VERIFIED_BY),
+            "as dan-greek2-4:33!0 (subverse b)", "TVTMS condensed block $Dan.4:4-37", _VERIFIED_BY,
+            reviewed_by=REVIEWED_BY, review_sources=DANIEL_SOURCES, upstream_commit=UPSTREAM_COMMIT,
+            expanded_line=20457, condensed_lines="2723 (header), 2728", uncertainty=_DAN_UNCERTAINTY),
     Erratum("dan-greek2-4:33!c", "Greek2", "Dan.4:33!c", "Dan.4:30!c", "Dan.4:33!c",
-            "as dan-greek2-4:33!0 (subverse c)", "TVTMS condensed block $Dan.4:4-37", _VERIFIED_BY),
+            "as dan-greek2-4:33!0 (subverse c)", "TVTMS condensed block $Dan.4:4-37", _VERIFIED_BY,
+            reviewed_by=REVIEWED_BY, review_sources=DANIEL_SOURCES, upstream_commit=UPSTREAM_COMMIT,
+            expanded_line=20458, condensed_lines="2723 (header), 2728", uncertainty=_DAN_UNCERTAINTY),
 )
+
+#: Rows kept as printed whose use makes a conversion ``uncertain`` (Codex review of 5 Dec 2026):
+#: ``(tradition column, source ref as printed) -> reason``.
+_MAL_GREEK_UNCERTAIN = ("bare 'Greek' column, Malachi 4:4-6 (TVTMS.txt expanded lines 21401-21403, condensed "
+                        "block line 2836 'Greek*'): left UNCERTAIN by the Codex review of 5 Dec 2026, not "
+                        "corrected; the Studio Greek stream reads Malachi in the corrected 'Greek2' column")
+UNCERTAIN_ROWS: Dict[Tuple[str, str], str] = {
+    ("Greek", "Mal.4:4"): _MAL_GREEK_UNCERTAIN,
+    ("Greek", "Mal.4:5"): _MAL_GREEK_UNCERTAIN,
+    ("Greek", "Mal.4:6"): _MAL_GREEK_UNCERTAIN,
+    ("Greek2", "Dan.4:33!0"): "Greek2 Dan 4:33!0 (corrected anchor): " + _DAN_UNCERTAINTY,
+    ("Greek2", "Dan.4:33!a"): "Greek2 Dan 4:33!a (corrected anchor): " + _DAN_UNCERTAINTY,
+    ("Greek2", "Dan.4:33!b"): "Greek2 Dan 4:33!b (corrected anchor): " + _DAN_UNCERTAINTY,
+    ("Greek2", "Dan.4:33!c"): "Greek2 Dan 4:33!c (corrected anchor): " + _DAN_UNCERTAINTY,
+}
 
 
 @dataclass(frozen=True)
@@ -441,8 +517,10 @@ class Correspondence:
     row for a step (edition variants); ``maybe_empty``: an 'IfEmpty verse' row was met on the target
     side; ``absent_in_target``: TVTMS says the target tradition lacks this text (missing material: no
     target is given, e.g. MT Jer 33:14 -> Greek); ``absent_in_source``: the source tradition itself
-    lacks text at this number; ``via``: the standard refs the conversion went through.  A title is
-    verse 0; a title that a tradition prints inside verse 1 comes back as ``(c, 1, 'title')``."""
+    lacks text at this number; ``via``: the standard refs the conversion went through; ``uncertain``: a
+    row used is in ``UNCERTAIN_ROWS`` (kept as printed but not trusted as a clause equivalence), with
+    ``uncertain_reasons``.  A title is verse 0; a title that a tradition prints inside verse 1 comes back
+    as ``(c, 1, 'title')``."""
 
     source: TRef
     src_tradition: str
@@ -456,6 +534,8 @@ class Correspondence:
     maybe_empty: bool = False
     absent_in_target: bool = False
     absent_in_source: bool = False
+    uncertain: bool = False
+    uncertain_reasons: Tuple[str, ...] = ()
 
     @property
     def pairs(self) -> List[Tuple[int, int]]:
@@ -491,6 +571,7 @@ class Correspondence:
         else:
             how = "no TVTMS row and the verse is outside the %s tradition's books" % self.dst_tradition
         flags = "".join([", partial" if self.partial else "", ", maybe empty" if self.maybe_empty else "",
+                         ", uncertain anchor" if self.uncertain else "",
                          ", absent in %s" % self.dst_tradition if self.absent_in_target else "",
                          ", absent in %s" % self.src_tradition if self.absent_in_source else ""])
         return "%s %s -> %s %s [%s%s]" % (self.src_tradition, format_ref(self.source), self.dst_tradition,
@@ -518,8 +599,14 @@ for _s in STREAMS.values():
 _PARTIAL_ACTIONS = {"Concatenation", "MergedPrev verse", "MergedNext verse", "DividedPrev verse",
                     "DividedNext verse", "Renumber title", "Psalm title"}
 
-# One table entry: (source TRef, standard TRefs, action, absent: the tradition lacks this text, tests).
-_Entry = Tuple[TRef, Tuple[TRef, ...], str, bool, str]
+# One table entry: (source TRef, standard TRefs, action, absent: the tradition lacks this text, tests,
+# the tradition column the row was read from).
+_Entry = Tuple[TRef, Tuple[TRef, ...], str, bool, str, str]
+
+
+def _entry_uncertainty(entry: _Entry) -> Optional[str]:
+    """The ``UNCERTAIN_ROWS`` reason for a table entry, or None."""
+    return UNCERTAIN_ROWS.get((entry[5], format_ref(entry[0])))
 
 
 # -- TVTMS row tests --------------------------------------------------------------------------------
@@ -634,7 +721,7 @@ class Tvtms:
                     if t not in self._by_src:
                         continue
                     entry: _Entry = (src, stds, row.action,
-                                     row.action.rstrip("*") == IFEMPTY and t in row.absent, row.tests)
+                                     row.action.rstrip("*") == IFEMPTY and t in row.absent, row.tests, t)
                     self._by_src[t][src[:3]].append(entry)
                     for std in stds:
                         self._by_std[t][std[:3]].append(entry)
@@ -789,17 +876,34 @@ class Tvtms:
             hits = [h for h in hits if h[0][3] == sub] or hits
         return hits
 
-    def to_standard(self, tradition: str, book: str, chapter, verse: int,
+    def to_standard(self, tradition: str, book: Union[str, TRef], chapter=None, verse: Optional[int] = None,
                     sub: str = "") -> Tuple[List[TRef], List[str], bool]:
         """(standard refs, non-identity actions, alternatives) for a verse numbered in ``tradition``.
+        ``book`` may be a whole ``TRef`` (``('Dan', 4, 33, 'a')``: book, chapter, verse, subverse; the
+        subverse marker is kept in the answer, which ``Correspondence.pairs`` folds away).
         Identity when the tradition has no row for the verse (callers ask only for verses the
         tradition has: TVTMS cannot say that Hebrew lacks Mal 4:1).  A verse whose only rows say the
         tradition lacks its text ('IfEmpty', absent) gives no standard ref."""
+        if isinstance(book, tuple):
+            book, chapter, verse, sub = (tuple(book) + ("",))[:4]
+        if chapter is None or verse is None:
+            raise TypeError("to_standard needs a TRef or book, chapter and verse")
         stds, actions, alternatives, _absent = self._to_standard(tradition, book, chapter, verse, sub)
         return stds, actions, alternatives
 
+    def uncertainty(self, tradition: str, ref: TRef) -> List[str]:
+        """The ``UNCERTAIN_ROWS`` reasons of the rows a verse of ``tradition`` (a TRef) is read through."""
+        code, ch, v, sub = (tuple(ref) + ("",))[:4]
+        hits = self._src_entries(norm_tradition(tradition), book_code(code), _chapter(str(ch)), int(v), sub)
+        out: List[str] = []
+        for h in hits:
+            why = _entry_uncertainty(h)
+            if why and why not in out:
+                out.append(why)
+        return out
+
     def _to_standard(self, tradition: str, book: str, chapter, verse: int,
-                     sub: str = "") -> Tuple[List[TRef], List[str], bool, bool]:
+                     sub: str = "", notes: Optional[List[str]] = None) -> Tuple[List[TRef], List[str], bool, bool]:
         t = norm_tradition(tradition)
         code = book_code(book)
         ch = _chapter(str(chapter))
@@ -811,12 +915,16 @@ class Tvtms:
             return [], [IFEMPTY], False, True
         out: List[TRef] = []
         actions: List[str] = []
-        for src, stds, action, _a, _t in present:
+        for h in present:
+            src, stds, action = h[0], h[1], h[2]
             for st in stds:
                 if st not in out:
                     out.append(st)
             if not (_identity_action(action) and list(stds) == [src]) and action not in actions:
                 actions.append(action)
+            why = _entry_uncertainty(h)
+            if notes is not None and why and why not in notes:
+                notes.append(why)
         alternatives = len(present) > len({h[0] for h in present})
         return out, actions, alternatives, False
 
@@ -832,7 +940,8 @@ class Tvtms:
         out, actions, alternatives, maybe_empty, _absent = self._from_standard(tradition, std)
         return out, actions, alternatives, maybe_empty
 
-    def _from_standard(self, tradition: str, std: TRef) -> Tuple[List[TRef], List[str], bool, bool, bool]:
+    def _from_standard(self, tradition: str, std: TRef,
+                       notes: Optional[List[str]] = None) -> Tuple[List[TRef], List[str], bool, bool, bool]:
         t = norm_tradition(tradition)
         code, ch, v, sub = std
         by_src = self._table(t, "src")
@@ -843,7 +952,11 @@ class Tvtms:
         present = [h for h in hits if not _is_absent(h)]
         out: List[TRef] = []
         actions: List[str] = []
-        for src, stds, action, _a, _t in present:
+        for h in present:
+            src, stds, action = h[0], h[1], h[2]
+            why = _entry_uncertainty(h)
+            if notes is not None and why and why not in notes:
+                notes.append(why)
             if src not in out:
                 out.append(src)
             same = any(s[:3] == src[:3] for s in stds)
@@ -876,13 +989,14 @@ class Tvtms:
         st, dt = norm_tradition(src_tradition), norm_tradition(dst_tradition)
         code = book_code(book)
         source: TRef = (code, _chapter(str(chapter)), int(verse), sub)
-        stds, a1, alt, absent_src = self._to_standard(st, code, chapter, verse, sub)
+        notes: List[str] = []
+        stds, a1, alt, absent_src = self._to_standard(st, code, chapter, verse, sub, notes)
         refs: List[TRef] = []
         actions: List[str] = list(a1)
         maybe_empty = absent_src
         absent_dst = False
         for std in stds:
-            got, a2, alt2, empty, gone = self._from_standard(dt, std)
+            got, a2, alt2, empty, gone = self._from_standard(dt, std, notes)
             alt = alt or alt2
             maybe_empty = maybe_empty or empty
             absent_dst = absent_dst or gone
@@ -896,7 +1010,8 @@ class Tvtms:
         partial = (any(r[3] for r in refs) or bool(sub) or any(x[3] for x in stds) or len(stds) > 1
                    or any(a.rstrip("*") in _PARTIAL_ACTIONS for a in actions) or source[2] == 0)
         return Correspondence(source, st, dt, tuple(refs), tuple(actions), tuple(stds), identity, partial,
-                              alt, maybe_empty, absent_dst and not refs, absent_src)
+                              alt, maybe_empty, absent_dst and not refs, absent_src,
+                              uncertain=bool(notes), uncertain_reasons=tuple(notes))
 
     def kjv_to_hebrew(self, book: str, chapter, verse: int) -> Correspondence:
         """MT verse(s) holding a KJV-numbered verse (Psalm titles: ``verse=0``; Mal 4, Joel 2:28-3:21 ...)."""

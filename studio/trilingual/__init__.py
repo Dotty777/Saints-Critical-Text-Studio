@@ -14,7 +14,12 @@ importable while other modules are being added):
 * ``studio.trilingual.exports``  read-only chapter-export loader with the open-licence gate;
 * ``studio.trilingual.pack``     Concordance pack loader / posting decoder;
 * ``studio.trilingual.mapping``  the explicit per-Saints-verse map built from
-                                 ``studio.lexica.versification``.
+                                 ``studio.lexica.versification``;
+* ``studio.trilingual.snapshot`` a portable fingerprint of the exports and the pack, compared with the
+                                 vendored public snapshot (``vendored/public_snapshot.json``), so that
+                                 exact counts are asserted only on the public data and a local
+                                 checkout gets invariant checks instead
+                                 (``python -m studio.trilingual.snapshot --check``).
 """
 
 from .refs import (  # noqa: F401  (re-exported vocabulary; refs only imports studio.catalog)

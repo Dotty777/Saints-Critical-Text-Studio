@@ -671,6 +671,7 @@ class SnapshotSyntheticTests(_TempDirCase):
         for p in self.root.rglob("*.json"):
             p.write_bytes(p.read_bytes().replace(b"\n", b"\r\n"))
         self.assertIn(b"\r\n", fx.chapter_path(self.root, "latin", "psalms", 10).read_bytes())
+        snapshot.clear_cache()                                    # re-hash: never rely on mtime resolution
         crlf = snapshot.exports_fingerprint(self.root)
         self.assertEqual({l: crlf[l]["digest"] for l in crlf}, {l: fp[l]["digest"] for l in fp})
         # the same files written in another order (another folder) give the same rolled-up digest
@@ -684,6 +685,7 @@ class SnapshotSyntheticTests(_TempDirCase):
         pk = snapshot.pack_fingerprint(self.pack_dir)
         for p in self.pack_dir.glob("*.json.gz"):
             _gz_rewrite(p, 1, 12345.0)
+        snapshot.clear_cache()
         self.assertEqual(snapshot.pack_fingerprint(self.pack_dir), pk)
         self.assertIsNotNone(pk["files"]["saints-concordance-grc.json.gz"])
         self.assertEqual(pk["manifest_sha256"], pk["files"]["manifest.json"])
@@ -710,7 +712,7 @@ class SnapshotSyntheticTests(_TempDirCase):
 
     def test_content_and_pack_changes(self):
         p = fx.chapter_path(self.root, "hebrew", "psalms", 10)
-        p.write_bytes(p.read_bytes() + b"\n")                   # one more newline
+        p.write_bytes(p.read_bytes() + b"\n")                   # one more newline (the size changes)
         ok, details = self._check(pack=False)
         self.assertFalse(ok)
         self.assertEqual(details["differences"], ["hebrew 03_Wisdom/21_Psalms: file contents differ from the public snapshot"])
@@ -722,6 +724,7 @@ class SnapshotSyntheticTests(_TempDirCase):
         payload["lemmas"][0][6] = "changed gloss"
         lex.write_bytes(gzip.compress(json.dumps(payload).encode("utf-8")))
         (self.pack_dir / "manifest.json").unlink()
+        snapshot.clear_cache()                                    # the size may not change; mtimes may be coarse
         ok, details = self._check(exports=False)
         self.assertFalse(ok)
         self.assertTrue(any(d.startswith("pack saints-concordance-grc-lex.json.gz: content differs") for d in details["differences"]))

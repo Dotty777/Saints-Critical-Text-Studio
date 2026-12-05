@@ -254,15 +254,24 @@ class TfCorpus:
 def load_record(path: Union[str, Path], licence: Optional[str] = None, language: str = "hbo",
                 script: str = "Hebr", record_id: Optional[str] = None, title: Optional[str] = None,
                 tier: Optional[int] = None, word_feature: Optional[Sequence[str]] = None,
-                naming: str = "etcbc") -> R.VersionRecord:
-    """A Text-Fabric directory -> one record.  ``distribution`` is always ``local_only``."""
+                naming: str = "etcbc", *, apply_profile: bool = True) -> R.VersionRecord:
+    """A Text-Fabric directory -> one record.  ``distribution`` is always ``local_only`` (reason
+    ``local_only_source_kind``), whatever the licence, path or ``apply_profile`` (False: numbering
+    ``unknown`` instead of ETCBC/MT; the rights are the same)."""
     corpus = TfCorpus(path)
     p = Path(path)
+    labels = [{"source": "caller (licence=; restriction only)", "licence": licence, "evidence": False}] if licence else []
+    decision = R.decide_rights(labels, tier=tier, path=str(p.absolute()),
+                               force_local=[(R.RIGHTS_ALWAYS_LOCAL, "Text-Fabric corpora are always local_only "
+                                                                     "(build spec section 6)")])
+    decision["profile_applied"] = bool(apply_profile)
+    parent = R.safe_name(Path(str(p.absolute())).parent.name)
     rec = R.make_record(
-        id=record_id or "tf-" + "-".join(x for x in (p.parent.name, p.name) if x).lower().replace(" ", "-"),
+        id=record_id or "tf-" + "-".join(x for x in (parent if parent != "<input>" else "", p.name) if x).lower().replace(" ", "-"),
         title=title or "Text-Fabric corpus %s" % p.name, language=language, script=script,
-        classification=language, numbering=R.NUMBERING_ETCBC, licence=licence or "unknown",
-        kind=R.KIND_TEXTFABRIC, source_path=str(p), tier=tier, distribution=R.DISTRIBUTION_LOCAL,
+        classification=language, numbering=R.NUMBERING_ETCBC if apply_profile else R.NUMBERING_UNKNOWN,
+        licence=decision["licence"], kind=R.KIND_TEXTFABRIC, source_path=p, tier=tier,
+        distribution=R.DISTRIBUTION_LOCAL, licence_decision=decision,
         notes=["Text-Fabric corpora are always local_only (build spec section 6)."],
     )
     rec.edition = {"directory": p.name, "otype_meta": dict(corpus.otype_meta), "slot_type": corpus.slot_type,
