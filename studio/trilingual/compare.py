@@ -128,18 +128,60 @@ _HEB_DUAL = "\u05b7\u05d9\u05b4\u05de"     # -ayim (patah, yod, hiriq, mem) in t
 # Context
 # ---------------------------------------------------------------------------------------------------
 
+#: Name of the default second mapping opinion: STEPBible TVTMS (``versions.tvtms.mapping_opinion()``).
+DEFAULT_OPINION = "tvtms"
+
+#: Context / verse warnings (``CompareContext.warnings``, ``VerseComparison['warnings']``).
+W_KEYED_UNAVAILABLE = "keyed_apparatus_unavailable"
+W_KEYED_REJECTED = "keyed_apparatus_entries_rejected"
+W_KEYED_LOOKUP = "keyed_apparatus_lookup_failed"
+W_OPINION_UNAVAILABLE = "mapping_opinion_unavailable"
+
+
+def default_opinions() -> Tuple[Dict[str, Any], List[Dict[str, Any]]]:
+    """``({'tvtms': versions.tvtms.mapping_opinion()}, warnings)``: the second mapping opinion a context uses
+    when none is given.  When the TVTMS tables cannot be read, the opinion is left out and the reason is
+    returned as a ``mapping_opinion_unavailable`` warning (never a silent fallback)."""
+    try:
+        from .versions import tvtms as _tvtms
+        return {DEFAULT_OPINION: _tvtms.mapping_opinion()}, []
+    except Exception as exc:                                  # noqa: BLE001 - any failure is reported
+        return {}, [{"warning": W_OPINION_UNAVAILABLE, "opinion": DEFAULT_OPINION,
+                     "reason": "%s: %s" % (type(exc).__name__, exc)}]
+
+
+def _short_path(path: Any) -> str:
+    """A path as shown in outputs: the vendored file relative to the package, else the file name only."""
+    p = Path(str(path))
+    try:
+        return p.resolve().relative_to(Path(__file__).resolve().parent).as_posix()
+    except (ValueError, OSError):
+        return p.name
+
+
 class CompareContext:
     """Everything a comparison reads.  Build one with ``CompareContext.default()`` or pass the parts.
 
-    ``registry``: an optional ``versions.registry.VersionRegistry``; ``keyed``: keyed apparatus entries (None =
-    the vendored Brooke-McLean file); ``opinions``: a second mapping opinion for ``mapping.saints_row``.
+    ``registry``: an optional ``versions.registry.VersionRegistry``.
+
+    ``keyed``: keyed apparatus entries (each validated with ``keyed_apparatus.validate_entry``; rejected ones
+    are named in a ``keyed_apparatus_entries_rejected`` warning), or None = the file ``keyed_path`` (default:
+    the vendored Brooke-McLean file).  A file that cannot be loaded (missing, unreadable, wrong schema, any
+    invalid entry) is never skipped silently: ``keyed_status`` is ``keyed_apparatus_unavailable`` with the
+    reason, the context's ``warnings`` and every verse's ``warnings`` / ``keyed_apparatus_status`` say so.
+
+    ``opinions``: second mapping opinions for ``mapping.saints_row`` (``{name: callable | table}``).  None (the
+    default) = ``default_opinions()``, i.e. STEPBible TVTMS (``versions.tvtms.mapping_opinion()``); pass ``{}``
+    to compare with the Studio's own versification only.  Where an opinion gives other source refs than the
+    Studio, the language is ``uncertain_alignment`` / ``mapping_sources_disagree`` (``mapping``).  The names
+    in use are ``opinion_names``; ``opinion_source`` is 'default', 'given' or 'none'.
     """
 
     def __init__(self, reader: ExportsReader, pack: ConcordancePack, bridge: Bridge,
                  lemmatizer: Optional[Lemmatizer] = None, registry: Any = None,
                  keyed: Optional[Sequence[Mapping[str, Any]]] = None, open_only: bool = True,
                  thresholds: Optional[Mapping[str, Any]] = None, opinions: Optional[Mapping[str, Any]] = None,
-                 include_nt_apparatus: bool = False) -> None:
+                 include_nt_apparatus: bool = False, keyed_path: Any = None) -> None:
         self.open_only = bool(open_only)
         if self.open_only and not getattr(reader, "open_only", True):
             reader = ExportsReader(reader.root, open_only=True)      # the gate is never weaker than the context
@@ -149,7 +191,15 @@ class CompareContext:
         self.lemmatizer = lemmatizer
         self.registry = registry
         self.keyed = keyed
-        self.opinions = opinions
+        self.keyed_path = keyed_path
+        self.warnings: List[Dict[str, Any]] = []
+        if opinions is None:
+            self.opinions, warn = default_opinions()
+            self.opinion_source = "default"
+            self.warnings.extend(warn)
+        else:
+            self.opinions = dict(opinions)
+            self.opinion_source = "given" if self.opinions else "none"
         self.include_nt_apparatus = bool(include_nt_apparatus)
         th = json.loads(json.dumps(DEFAULT_THRESHOLDS))
         for k, v in (thresholds or {}).items():
@@ -160,6 +210,42 @@ class CompareContext:
         self.thresholds = th
         self._medians: Dict[Tuple[str, str], Optional[float]] = {}
         self._numbers = _number_table()
+        self._keyed_entries, self.keyed_status = self._load_keyed()
+
+    @property
+    def opinion_names(self) -> List[str]:
+        """Names of the second mapping opinions in use (``[]`` = the Studio's versification only)."""
+        return sorted(self.opinions)
+
+    def _load_keyed(self) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+        from .keyed_apparatus import DEFAULT_PATH, load_entries, validate_entry
+        if self.keyed is not None:
+            good: List[Dict[str, Any]] = []
+            rejected = []
+            for i, e in enumerate(self.keyed):
+                probs = validate_entry(e)
+                if probs:
+                    eid = str(e.get("id") or "") if isinstance(e, Mapping) else ""
+                    rejected.append({"index": i, "id": eid, "problems": probs})
+                else:
+                    good.append(dict(e))
+            if rejected:
+                self.warnings.append({"warning": W_KEYED_REJECTED, "source": "entries given to the context",
+                                      "reason": "%d of %d keyed entries failed validation and are not shown"
+                                                % (len(rejected), len(self.keyed)),
+                                      "rejected": rejected})
+            return good, {"status": "available", "source": "entries given to the context", "entries": len(good),
+                          "rejected": len(rejected)}
+        path = Path(self.keyed_path) if self.keyed_path is not None else DEFAULT_PATH
+        shown = _short_path(path)
+        try:
+            entries = load_entries(path, strict=True)
+        except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+            reason = ("%s: %s" % (type(exc).__name__, exc)).replace(str(path), shown)
+            status = {"status": W_KEYED_UNAVAILABLE, "source": shown, "entries": 0, "reason": reason}
+            self.warnings.append({"warning": W_KEYED_UNAVAILABLE, "source": shown, "reason": reason})
+            return [], status
+        return entries, {"status": "available", "source": shown, "entries": len(entries), "rejected": 0}
 
     @classmethod
     def default(cls, exports_root: Any = None, pack_dir: Any = None, bridge_cache: Any = None,
@@ -167,20 +253,22 @@ class CompareContext:
                 **kw: Any) -> "CompareContext":
         """Everything from committed data: the chapter exports (``exports_root`` / env / repo), the pack
         (``pack_dir`` / env / repo), the bridge and the lemmatizer (built, or loaded from the optional cache
-        paths), the vendored keyed apparatus (or ``keyed_path``)."""
-        from .keyed_apparatus import load_entries
+        paths), the vendored keyed apparatus (or ``keyed_path``; a broken file gives a warning, not an error)
+        and the default TVTMS mapping opinion (``opinions={}`` to leave it out)."""
         reader = ExportsReader(exports_root, open_only=open_only)
         pk = ConcordancePack(pack_dir)
         br = Bridge.build_or_load(pk, bridge_cache)
         lem = Lemmatizer.build_or_load(reader, pk, lemmatizer_cache)
-        keyed = load_entries(keyed_path) if keyed_path is not None else None
-        return cls(reader, pk, br, lem, registry=registry, keyed=keyed, open_only=open_only, **kw)
+        return cls(reader, pk, br, lem, registry=registry, keyed_path=keyed_path, open_only=open_only, **kw)
 
     def describe(self) -> Dict[str, Any]:
         return {"open_only": self.open_only, "exports_root": str(self.reader.root), "pack_dir": str(self.pack.pack_dir),
                 "bridge": {"params": self.bridge.params, "source": self.bridge.source},
                 "lemmatizer": None if self.lemmatizer is None else {"params": self.lemmatizer.params},
                 "registry_records": None if self.registry is None else len(self.registry.records(self.open_only)),
+                "mapping_opinions": self.opinion_names, "mapping_opinion_source": self.opinion_source,
+                "keyed_apparatus": dict(self.keyed_status),
+                "warnings": json.loads(json.dumps(self.warnings, ensure_ascii=False)),
                 "thresholds": self.thresholds}
 
 
@@ -357,7 +445,8 @@ def _lang_view(ctx: CompareContext, slug: str, chapter: int, verse: int, lt: Any
             "primary": (targets[0] == (chapter, verse)) if targets is not None else True,
         })
     texts = [t for _r, t in lt.texts]
-    non_primary = [x["label"] for x in refs if x["shared"] and not x["primary"]]
+    non_primary = [x for x in refs if x["shared"] and not x["primary"]]
+    primary_shared = [x for x in refs if x["shared"] and x["primary"]]
     # How the pack files this verse's lemmas: 'complete'; 'secondary_target' when a shared source verse is
     # filed under another Saints verse (its primary target), so this verse's set lacks (some of) its words;
     # 'none' (no lemma filed) or 'pack_<reason>' (no pack data for the language).
@@ -369,6 +458,9 @@ def _lang_view(ctx: CompareContext, slug: str, chapter: int, verse: int, lt: Any
         filing = "none"
     else:
         filing = "complete"
+    scope, scope_reason = _lemma_scope(lt.lang, lt.status, lt.reason, bool(texts), pack_reason, non_primary,
+                                       primary_shared, bool(lemmas))
+    shared_labels = [x["label"] for x in refs if x["shared"]]
     licence = CRITICAL_TEXT_LICENCES.get((lt.lang, _testament(slug)), "")
     return {
         "lang": lt.lang,
@@ -384,13 +476,69 @@ def _lang_view(ctx: CompareContext, slug: str, chapter: int, verse: int, lt: Any
         "pack_lemmas": [_lemma_info(ctx, lt.lang, i) for i in sorted(lemmas)],
         "pack_filing": filing,
         "pack_licence": ctx.pack.lang(lt.lang).licence or None,
+        "lemma_scope": scope, "lemma_scope_reason": scope_reason,
+        "text_scope": (SCOPE_UNAVAILABLE if not texts else SCOPE_SHARED_SPAN if shared_labels else SCOPE_VERSE),
+        "text_scope_reason": ("ok" if texts and not shared_labels else
+                              "%s shared with other Saints verses: the text is the whole source verse, a span "
+                              "larger than this Saints verse whose split point is not recorded"
+                              % ", ".join(shared_labels) if texts else
+                              "no %s text (%s: %s)" % (lt.lang, lt.status, lt.reason)),
     }
 
 
+#: ``langs[lang]['lemma_scope']``: how far the pack lemma set of a language stands for THIS Saints verse.
+#: Lexical findings (coverage, pluses / minuses, names, numbers, Latin affinity, apparatus support) are
+#: computed only when both sides are ``verse``; otherwise they are ``undetermined`` with the reason.
+SCOPE_VERSE = "verse"                 # the set is the words of this verse's source text (no shared source verse)
+SCOPE_SUPERSET = "superset"           # primary target of a shared source verse: also words of other Saints verses
+SCOPE_PARTIAL = "partial"             # secondary target: the shared verse's words are filed under another verse
+SCOPE_EMPTY = "empty"                 # text present but no lemma filed under this verse
+SCOPE_UNAVAILABLE = "unavailable"     # no text in the language here, or no pack data for the language
+#: ``langs[lang]['text_scope']``: ``verse``, ``shared_span`` (a shared source verse: the text is longer than
+#: this Saints verse; length ratio and numbers are not judged) or ``unavailable``.
+SCOPE_SHARED_SPAN = "shared_span"
+
+
+def _lemma_scope(lang: str, status: str, reason: str, has_text: bool, pack_reason: str,
+                 non_primary: Sequence[Mapping[str, Any]], primary_shared: Sequence[Mapping[str, Any]],
+                 has_lemmas: bool) -> Tuple[str, str]:
+    if not has_text:
+        return SCOPE_UNAVAILABLE, "no %s text here (%s: %s), so no %s pack stream for this verse" % (
+            lang, status, reason, lang)
+    if pack_reason != "ok":
+        return SCOPE_UNAVAILABLE, "no %s pack stream (%s)" % (lang, pack_reason)
+    if non_primary:
+        return SCOPE_PARTIAL, "; ".join(
+            "%s is shared by Saints %s and the pack files its words under Saints %s (its first target): "
+            "this verse is only a secondary target, so its %s lemma set lacks those words"
+            % (x["label"], ", ".join(cv(t) for t in x["saints_targets"]), cv(x["saints_targets"][0]), lang)
+            for x in non_primary)
+    if not has_lemmas:
+        return SCOPE_EMPTY, "no %s lemma is filed under this Saints verse in the pack" % lang
+    if primary_shared:
+        return SCOPE_SUPERSET, "; ".join(
+            "%s is shared by Saints %s and the pack files all its words under this verse (its first target): "
+            "the %s lemma set also holds words of the other Saints verse(s)"
+            % (x["label"], ", ".join(cv(t) for t in x["saints_targets"]), lang) for x in primary_shared)
+    return SCOPE_VERSE, "ok"
+
+
+def _scope_problem(views: Sequence[Mapping[str, Any]], key: str = "lemma_scope") -> Optional[str]:
+    """None when every view's ``key`` scope is ``verse``, else the reasons (one per language)."""
+    bad = [v for v in views if v.get(key) != SCOPE_VERSE]
+    if not bad:
+        return None
+    return "; ".join("%s %s %s: %s" % (v["lang"], key.replace("_", " "), v.get(key), v.get(key + "_reason"))
+                     for v in bad)
+
+
 def _missing_lang_view(lang: str, reason: str) -> Dict[str, Any]:
+    why = "no %s text here (%s: %s), so no %s pack stream for this verse" % (lang, STATUS_MISSING_DATA, reason, lang)
     return {"lang": lang, "status": STATUS_MISSING_DATA, "reason": reason, "mapping_status": STATUS_MISSING_DATA,
             "mapping_reason": reason, "cardinality": "0", "refs": [], "text": "", "notes": [], "licence": None,
-            "distribution": None, "source": None, "pack_lemmas": [], "pack_filing": "none", "pack_licence": None}
+            "distribution": None, "source": None, "pack_lemmas": [], "pack_filing": "none", "pack_licence": None,
+            "lemma_scope": SCOPE_UNAVAILABLE, "lemma_scope_reason": why,
+            "text_scope": SCOPE_UNAVAILABLE, "text_scope_reason": "no %s text (%s: %s)" % (lang, STATUS_MISSING_DATA, reason)}
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -579,7 +727,17 @@ def extract_numbers(ctx: CompareContext, lang: str, text: str,
             "unconfirmed_tokens": unconfirmed_tokens, "label": HEURISTIC}
 
 
+#: Values whose LONE difference gives the softer verdict ``differ_minor``: idiomatic 'one' / 'two' that one
+#: language writes as a number word and another does not (Greek heis / Latin unus 'a certain', Hebrew
+#: shneihem 'both (lit. the two of them)').
+MINOR_NUMBER_VALUES: Tuple[int, ...] = (1, 2)
+NUMBER_VERDICTS: Tuple[str, ...] = ("none", "match", "sum_match", "differ_minor", "differ", "undetermined")
+
+
 def _compare_numbers(na: Mapping[str, Any], nb: Mapping[str, Any]) -> Dict[str, Any]:
+    """Verdict on two number extractions (heuristic): ``none`` (no number either side), ``match`` (same
+    multiset), ``sum_match`` (different items, same total), ``differ_minor`` (the ONLY difference is one
+    value 1 or 2 on one side, ``MINOR_NUMBER_VALUES``), else ``differ``."""
     from collections import Counter
     ca, cb = Counter(na["values"]), Counter(nb["values"])
     only_a = sorted((ca - cb).elements())
@@ -590,9 +748,17 @@ def _compare_numbers(na: Mapping[str, Any], nb: Mapping[str, Any]) -> Dict[str, 
         verdict = "match"
     elif na["sum"] == nb["sum"]:
         verdict = "sum_match"
+    elif len(only_a) + len(only_b) == 1 and (only_a + only_b)[0] in MINOR_NUMBER_VALUES:
+        verdict = "differ_minor"
     else:
         verdict = "differ"
-    return {"verdict": verdict, "only_a": only_a, "only_b": only_b, "label": HEURISTIC}
+    return {"verdict": verdict, "status": "computed", "only_a": only_a, "only_b": only_b, "label": HEURISTIC,
+            "minor_values": list(MINOR_NUMBER_VALUES)}
+
+
+def _undetermined_numbers(reason: str) -> Dict[str, Any]:
+    return {"verdict": "undetermined", "status": "undetermined", "reason": reason, "only_a": [], "only_b": [],
+            "label": HEURISTIC, "minor_values": list(MINOR_NUMBER_VALUES)}
 
 
 _NAME_SUBS = (("ph", "p"), ("th", "t"), ("ch", "k"), ("kh", "k"), ("sh", "s"), ("ts", "s"), ("tz", "s"),
@@ -682,6 +848,8 @@ def book_median_ratio(ctx: CompareContext, slug: str, a: str, b: str) -> Optiona
     for row in mapping.book_rows(slug, opinions=ctx.opinions):
         if row.langs[a].status != STATUS_ALIGNED or row.langs[b].status != STATUS_ALIGNED:
             continue
+        if row.langs[a].shared or row.langs[b].shared:
+            continue                    # a reviewed shared verse: its text spans several Saints verses
         txt = mapping.row_texts(row, ctx.reader)
         if txt[a].status != STATUS_ALIGNED or txt[b].status != STATUS_ALIGNED:
             continue

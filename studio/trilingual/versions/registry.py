@@ -1018,28 +1018,216 @@ def _truthy(val: Optional[str]) -> bool:
     return str(val or "").strip().lower() in ("1", "true", "yes", "on")
 
 
+# ---------------------------------------------------------------------------------------------------
+# Export (product files with an isolation marker)
+# ---------------------------------------------------------------------------------------------------
+
+#: The marker every ``write_records`` export leaves in its directory.
+EXPORT_MARKER = ".trilingual-versions-export.json"
+EXPORT_MARKER_SCHEMA = "trilingual-versions-export/v1"
+EXPORT_MODE_OPEN = DISTRIBUTION_OPEN
+EXPORT_MODE_LOCAL = DISTRIBUTION_LOCAL
+INDEX_NAME = "versions-index.json"
+
+
+class ExportIsolationError(ValueError):
+    """An export was refused because its directory holds another mode's product (or files it must not
+    overwrite).  ``offending`` names the files (relative to the directory); nothing was written."""
+
+    def __init__(self, message: str, offending: Sequence[str] = ()):
+        super().__init__(message)
+        self.offending = list(offending)
+
+
+def _sha256_file(p: Path) -> str:
+    import hashlib
+    h = hashlib.sha256()
+    with p.open("rb") as fh:
+        for chunk in iter(lambda: fh.read(1 << 20), b""):
+            h.update(chunk)
+    return h.hexdigest()
+
+
+def _has_local_only(obj: Any) -> bool:
+    """True when parsed product JSON says anything in it is local-only (a ``distribution: local_only``
+    anywhere, or a top-level ``open_only: false``)."""
+    stack = [obj]
+    top = True
+    while stack:
+        x = stack.pop()
+        if isinstance(x, dict):
+            if x.get("distribution") == DISTRIBUTION_LOCAL:
+                return True
+            if top and x.get("open_only") is False:
+                return True
+            stack.extend(x.values())
+        elif isinstance(x, list):
+            stack.extend(x)
+        top = False
+    return False
+
+
+def _looks_like_product(obj: Any, name: str) -> bool:
+    """A JSON written by ``write_records`` (a record's ``to_dict`` or the index), with or without a marker."""
+    if not isinstance(obj, dict):
+        return False
+    if name == INDEX_NAME:
+        return "open_only" in obj and "records" in obj
+    return {"id", "kind", "distribution", "licence"} <= set(obj)
+
+
+def read_export_marker(out_dir: Union[str, Path]) -> Optional[Dict[str, Any]]:
+    """The export marker of a directory (``EXPORT_MARKER``), or None.  Raises ExportIsolationError when a
+    marker exists but cannot be read (the directory's mode is then unknown)."""
+    p = Path(out_dir) / EXPORT_MARKER
+    if not p.is_file():
+        return None
+    try:
+        data = json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        raise ExportIsolationError("export marker %s is unreadable (%s); the directory's mode is unknown — "
+                                   "use an empty directory" % (p, exc), [EXPORT_MARKER])
+    if not isinstance(data, dict) or data.get("mode") not in (EXPORT_MODE_OPEN, EXPORT_MODE_LOCAL):
+        raise ExportIsolationError("export marker %s has no valid 'mode'; the directory's mode is unknown — "
+                                   "use an empty directory" % p, [EXPORT_MARKER])
+    return data
+
+
+def check_export_target(out_dir: Union[str, Path], open_only: bool = True,
+                        names: Sequence[str] = ()) -> Dict[str, Any]:
+    """Check that ``out_dir`` may receive an export in this mode; raise ``ExportIsolationError`` otherwise.
+
+    * an open export refuses a directory whose marker says ``local_only``, or that holds any JSON product
+      whose metadata says local-only (``distribution: local_only`` anywhere, or an index with
+      ``open_only: false``) — markerless legacy products included;
+    * a local-only export refuses a directory whose marker says ``open``, or that holds a markerless
+      legacy open product (an index with ``open_only: true``);
+    * a file the export would write (``names``) may replace only a product file: one listed in the
+      directory's marker, or (no marker) a legacy product of this writer; any other file of that name is
+      refused rather than overwritten.
+    Returns ``{"mode", "previous_marker", "previous_files"}`` (files listed in the previous marker)."""
+    out = Path(out_dir)
+    mode = EXPORT_MODE_OPEN if open_only else EXPORT_MODE_LOCAL
+    info: Dict[str, Any] = {"mode": mode, "previous_marker": None, "previous_files": {}}
+    if not out.exists():
+        return info
+    if not out.is_dir():
+        raise ExportIsolationError("%s exists and is not a directory" % out, [str(out)])
+    marker = read_export_marker(out)
+    listed: Dict[str, str] = {}
+    if marker is not None:
+        info["previous_marker"] = marker
+        for e in marker.get("files") or []:
+            if isinstance(e, dict) and isinstance(e.get("name"), str):
+                listed[e["name"]] = str(e.get("sha256") or "")
+        info["previous_files"] = listed
+        if marker["mode"] != mode:
+            raise ExportIsolationError(
+                "%s holds a %s export (marker %s, %d files: %s); a %s export must go to a separate directory"
+                % (out, marker["mode"], EXPORT_MARKER, len(listed), ", ".join(sorted(listed)) or "none", mode),
+                [EXPORT_MARKER] + sorted(listed))
+    offending: List[str] = []
+    reasons: List[str] = []
+    legacy_products: Set[str] = set()
+    for p in sorted(out.rglob("*.json")):
+        rel = p.relative_to(out).as_posix()
+        if rel == EXPORT_MARKER or not p.is_file():
+            continue
+        try:
+            obj = json.loads(p.read_text(encoding="utf-8-sig"))
+        except (OSError, ValueError):
+            obj = None
+        if obj is None:
+            continue
+        product = _looks_like_product(obj, p.name)
+        if product and "/" not in rel:
+            legacy_products.add(rel)
+        if mode == EXPORT_MODE_OPEN and _has_local_only(obj):
+            offending.append(rel)
+            reasons.append("%s: its metadata says local_only" % rel)
+        elif (mode == EXPORT_MODE_LOCAL and marker is None and p.name == INDEX_NAME and isinstance(obj, dict)
+              and obj.get("open_only") is True):
+            offending.append(rel)
+            reasons.append("%s: a markerless open export index" % rel)
+    if offending:
+        raise ExportIsolationError(
+            "refusing a %s export into %s: %s. Keep open and local-only exports in separate directories "
+            "(nothing was written)" % (mode, out, "; ".join(reasons)), offending)
+    clash = []
+    for n in names:
+        p = out / n
+        if p.exists() and n not in listed and not (marker is None and n in legacy_products):
+            clash.append(n)
+    if clash:
+        raise ExportIsolationError(
+            "refusing to overwrite %d file(s) in %s that no earlier export of this writer listed: %s "
+            "(nothing was written)" % (len(clash), out, ", ".join(clash)), clash)
+    return info
+
+
+def _export_name(record_id: str) -> str:
+    return re.sub(r"[^A-Za-z0-9._-]+", "_", record_id).strip("_") or "record"
+
+
 def write_records(records: Iterable[VersionRecord], out_dir: Union[str, Path], open_only: bool = True,
-                  include_text: bool = True) -> List[Path]:
-    """Write one JSON file per record into an explicit ``out_dir`` (created).  With ``open_only`` (default)
-    local-only records are excluded entirely: no file, no metadata, no counts."""
+                  include_text: bool = True, *, remove_stale: bool = True) -> List[Path]:
+    """Write one JSON file per record plus ``versions-index.json`` into an explicit ``out_dir`` (created),
+    and the export marker ``.trilingual-versions-export.json`` (mode ``open`` | ``local_only``, the files
+    written with their sha256).  Returns the paths written (records, index, marker).
+
+    With ``open_only`` (default) local-only records are excluded entirely: no file, no metadata, no counts.
+
+    Isolation (``check_export_target``, before anything is written): an open export refuses a directory
+    marked ``local_only`` or holding any product JSON whose metadata says local-only (also markerless
+    legacy products); a local-only export refuses a directory marked ``open`` (or a markerless open index);
+    neither overwrites a file that no earlier export listed.  Refusal raises ``ExportIsolationError``
+    (a ValueError) naming the files; the directory is left unchanged.  A repeated export in the same mode
+    removes the files its previous marker listed that it does not write again (``remove_stale``), but only
+    when their sha256 still equals the marker's (a file changed since is left in place and named in the
+    new marker's ``left_in_place``); no other file is touched."""
     out = Path(out_dir)
     recs = list(records)
     chosen = filter_open(recs) if open_only else recs
-    out.mkdir(parents=True, exist_ok=True)
-    written = []
+    names: List[Tuple[str, VersionRecord]] = []
     used: Set[str] = set()
     for r in chosen:
-        name = re.sub(r"[^A-Za-z0-9._-]+", "_", r.id).strip("_") or "record"
+        name = _export_name(r.id)
         base, n = name, 2
-        while name.lower() in used:
+        while name.lower() in used or (name + ".json").lower() == INDEX_NAME:
             name, n = "%s_%d" % (base, n), n + 1
         used.add(name.lower())
-        p = out / (name + ".json")
+        names.append((name + ".json", r))
+    info = check_export_target(out, open_only=open_only, names=[n for n, _ in names] + [INDEX_NAME])
+    out.mkdir(parents=True, exist_ok=True)
+    written: List[Path] = []
+    for fname, r in names:
+        p = out / fname
         p.write_text(json.dumps(r.to_dict(include_text=include_text), ensure_ascii=False, indent=1), encoding="utf-8")
         written.append(p)
     index = {"open_only": open_only, "records": [r.metadata() for r in chosen]}
-    (out / "versions-index.json").write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
-    written.append(out / "versions-index.json")
+    (out / INDEX_NAME).write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
+    written.append(out / INDEX_NAME)
+    now = {p.name for p in written}
+    removed, left = [], []
+    if remove_stale:
+        for name, sha in sorted(info["previous_files"].items()):
+            p = out / name
+            if name in now or "/" in name or "\\" in name or name == EXPORT_MARKER or not p.is_file():
+                continue
+            if sha and _sha256_file(p) == sha:
+                p.unlink()
+                removed.append(name)
+            else:
+                left.append(name)
+    marker = {"schema": EXPORT_MARKER_SCHEMA, "mode": info["mode"], "open_only": bool(open_only),
+              "writer": "studio.trilingual.versions.registry.write_records",
+              "note": ("open export: no local-only record, text or count" if open_only else
+                       "LOCAL-ONLY export: holds restricted material; never publish this directory"),
+              "files": [{"name": p.name, "sha256": _sha256_file(p)} for p in written],
+              "removed_stale": removed, "left_in_place": left}
+    mp = out / EXPORT_MARKER
+    mp.write_text(json.dumps(marker, ensure_ascii=False, indent=1), encoding="utf-8")
+    written.append(mp)
     return written
 
 
