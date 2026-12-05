@@ -43,6 +43,7 @@ if str(Path(__file__).resolve().parent) not in sys.path:
 
 import trilingual_fixtures as fx  # noqa: E402
 
+from studio import catalog  # noqa: E402
 from studio.exporter import KNOWN_TIER5_SIGLA  # noqa: E402
 from studio.trilingual import cli as CLI  # noqa: E402
 from studio.trilingual import manifest as M  # noqa: E402
@@ -189,7 +190,7 @@ class TestReportHelpers(unittest.TestCase):
         with self.assertRaises(RP.OutputRefused):
             RP.check_output_dir(ROOT)
         with self.assertRaises(RP.OutputRefused):
-            RP.check_output_dir(Path(os.environ["CTS_DATA_DIR"]) / "x")
+            RP.check_output_dir(Path(catalog.DATA_DIR) / "x")
         with self.assertRaises(RP.OutputRefused):
             RP.check_output_dir(ROOT / "trilingual-local", open_only=False)
         with self.assertRaises(RP.OutputRefused):
@@ -390,7 +391,7 @@ class TestRefusalsAndExitCodes(unittest.TestCase):
         targets = [ROOT / "data" / "trilingual", ROOT / "Saints-Greek-Critical-Text" / "trilingual",
                    ROOT / "Saints-Concordance-Pack" / "trilingual", World.pack / "trilingual",
                    World.exports / "Saints-Greek-Critical-Text" / "trilingual", World.english / "trilingual",
-                   Path(os.environ["CTS_DATA_DIR"]) / "trilingual"]
+                   Path(catalog.DATA_DIR) / "trilingual"]
         for t in targets:
             existed = t.exists()
             code, _o, err = _run(["compare", "--book", "psalms", "--chapter", "9", "--english-dir", World.english,

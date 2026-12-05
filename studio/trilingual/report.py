@@ -41,6 +41,7 @@ from __future__ import annotations
 import gzip
 import io
 import json
+import os
 from collections import Counter
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
@@ -91,6 +92,9 @@ def protected_dirs(exports_root: Any = None, pack_dir: Any = None) -> List[Path]
     folder of the repository and of the exports root, and the Concordance pack folder(s)."""
     root = repo_root()
     out: List[Path] = [root / "data", Path(catalog.DATA_DIR), root / "Saints-Concordance-Pack"]
+    env_data = os.environ.get("CTS_DATA_DIR")
+    if env_data:
+        out.append(Path(env_data))           # the data folder a Studio started now would use
     bases = [root]
     if exports_root is not None:
         bases.append(Path(exports_root))
@@ -1221,10 +1225,20 @@ def english_section_name(slug: str) -> str:
     return "english-%02d-%s" % (b.order, b.slug)
 
 
+#: Fields of an input record kept in a section file (the full record, with the version records each input
+#: produced, is in ``manifest.json``).
+SECTION_INPUT_KEYS = ("name", "kind", "path", "status", "sha256", "files", "bytes", "scope", "format",
+                      "git_blob_sha1", "pinned_commit", "source_commit", "licence", "distribution")
+
+
+def compact_input(x: Mapping[str, Any]) -> Dict[str, Any]:
+    return {k: x[k] for k in SECTION_INPUT_KEYS if x.get(k) is not None}
+
+
 def write_section(writer: ReportWriter, name: str, data: Mapping[str, Any], *,
                   inputs: Sequence[Mapping[str, Any]] = (), parameters: Optional[Mapping[str, Any]] = None) -> Path:
     payload = {"schema": SCHEMA_SECTION, "section": name, "generator": {"name": GENERATOR, "version": GENERATOR_VERSION},
-               "open_only": writer.open_only, "inputs": [dict(x) for x in inputs],
+               "open_only": writer.open_only, "inputs": [compact_input(x) for x in inputs],
                "parameters": dict(parameters or {}), "data": dict(data)}
     return writer.write_json(section_rel(name), payload, "summary_section_json")
 
@@ -1544,6 +1558,6 @@ __all__ = [
     "versions_payload", "versions_markdown", "write_versions_summary", "write_version_records", "BRIDGE_JSON",
     "BRIDGE_SUMMARY_JSON", "BRIDGE_MD", "bridge_payload", "bridge_markdown", "write_bridge", "WITNESS_JSON",
     "WITNESS_MD", "witness_markdown", "write_witness_manifest", "section_rel", "compare_section_name",
-    "english_section_name", "write_section", "load_sections", "aggregate_compare", "summary_markdown",
+    "english_section_name", "SECTION_INPUT_KEYS", "compact_input", "write_section", "load_sections", "aggregate_compare", "summary_markdown",
     "output_sizes", "write_summary", "write_manifest",
 ]
