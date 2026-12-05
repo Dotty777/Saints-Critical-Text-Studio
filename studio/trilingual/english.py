@@ -847,7 +847,7 @@ def parse_verses_json(obj: Any, book: str, *, source: str = "", data: Optional[b
         if not label or not is_label(label):
             alt = label_from_id(str(v.get("id") or ""))
             if label and not is_label(label):
-                problems.append("row %d: reference %r not a recognised label; id gives %r" % (i, label, alt))
+                problems.append("row %d: reference «%s» not a recognised label; id gives «%s»" % (i, label, alt))
             label = alt
         text = str(v.get("text") if v.get("text") is not None else v.get("display_text") or "").strip()
         cont = [str(p).strip() for p in (v.get("continuation_paragraphs") or []) if str(p).strip()]
@@ -1925,12 +1925,68 @@ class Finding:
     detail: Mapping[str, Any] = field(default_factory=lambda: MappingProxyType({}))
     base_difference: Optional[Mapping[str, Any]] = None
 
-    def to_dict(self) -> Dict[str, Any]:
+    def to_dict(self, redact: bool = False) -> Dict[str, Any]:
+        """``redact``: English fragments of the detail (number words, names, matched gloss words, the stated-
+        base sentence) are replaced by ``WITHHELD``; kinds, labels, refs and Greek-side data stay."""
+        detail = _plain(self.detail)
+        bd = _plain(self.base_difference) if self.base_difference else None
+        if redact:
+            detail = redact_detail(self.kind, detail)
+            bd = redact_base_difference(bd)
         return {"kind": self.kind, "saints": [list(r) for r in self.saints],
                 "english_labels": list(self.english_labels), "greek_refs": [list(r) for r in self.greek_refs],
                 "status": self.status, "reason": self.reason, "method": self.method,
-                "detail": _plain(self.detail),
-                "base_difference": _plain(self.base_difference) if self.base_difference else None}
+                "detail": detail, "base_difference": bd}
+
+
+def redact_base_difference(bd: Optional[Mapping[str, Any]]) -> Optional[Dict[str, Any]]:
+    """A base-difference record without the English header sentence (``english_base_line``)."""
+    if not bd:
+        return None
+    out = dict(bd)
+    if out.get("english_base_line") is not None:
+        out["english_base_line"] = WITHHELD
+    return out
+
+
+def _withheld_list(items: Any) -> List[str]:
+    return [WITHHELD for _ in (items or [])]
+
+
+def _withheld_numbers(items: Any) -> List[Dict[str, Any]]:
+    out = []
+    for n in items or []:
+        d = dict(n)
+        if "words" in d:
+            d["words"] = WITHHELD
+        out.append(d)
+    return out
+
+
+def redact_detail(kind: str, detail: Mapping[str, Any]) -> Dict[str, Any]:
+    """A finding's detail with every English fragment replaced by ``WITHHELD`` (open output of a
+    ``local_only`` English source).  Counts, values, Greek words, pack lemmas / glosses and labels stay."""
+    d = dict(detail)
+    if kind == "number_mismatch":
+        for k in ("english_only", "english_numbers"):
+            if k in d:
+                d[k] = _withheld_numbers(d[k])
+    elif kind == "name_unmatched":
+        if "english_only" in d:
+            d["english_only"] = _withheld_list(d["english_only"])
+        if "matched" in d:
+            d["matched"] = [dict(m, english=WITHHELD) for m in d["matched"] or []]
+    elif kind == "english_may_follow_rival_reading":
+        if "rival_gloss_hits" in d:
+            d["rival_gloss_hits"] = {k: _withheld_list(v) for k, v in (d["rival_gloss_hits"] or {}).items()}
+    elif kind == "base_difference_lexical":
+        d["items"] = [dict(it, english_word=WITHHELD,
+                           matches=[dict(m, gloss_word=WITHHELD) for m in it.get("matches") or []])
+                      for it in d.get("items") or []]
+    for k in list(d):
+        if k.startswith("english_text") or k in ("english_words", "english_fragment"):
+            d[k] = WITHHELD
+    return d
 
 
 def _plain(obj: Any) -> Any:
@@ -1992,17 +2048,52 @@ class EnglishBookReport:
                 return r
         return None
 
-    def to_dict(self, include_text: bool = False) -> Dict[str, Any]:
-        eng = self.english.to_dict(include_text) if self.english is not None else None
-        return {"schema": "saints-trilingual-english-check/v1", "label": LABEL, "book": self.book,
-                "english_status": self.english_status, "english": eng,
-                "english_distribution": self.english.distribution if self.english is not None else None,
-                "critical_text_base": _plain(self.critical_text_base),
-                "base_difference": _plain(self.base_difference) if self.base_difference else None,
-                "open_only": self.open_only, "rows": [r.to_dict() for r in self.rows],
-                "findings": [f.to_dict() for f in self.findings], "summary": _plain(self.summary),
-                "rules": {"rival_reading": RIVAL_RULE % int(RIVAL_OMISSION_MIN_COVERAGE * 100),
-                          "name_threshold": NAME_THRESHOLD}}
+    @property
+    def english_redacted(self) -> bool:
+        """True when ``to_dict`` withholds every English fragment: the report is open-licence output
+        (``open_only``) and the English source is not open (no stated licence -> ``local_only`` unless the owner
+        declares it open: ``owner_declares_open=True`` / ``CTS_TRILINGUAL_ENGLISH_OPEN=1``)."""
+        return bool(self.open_only and self.english is not None and self.english.distribution != DISTRIBUTION_OPEN)
+
+    def to_dict(self, include_text: bool = False, redact_english: Optional[bool] = None) -> Dict[str, Any]:
+        """Plain data.  ``redact_english`` (default ``english_redacted``): no English words of the source
+        anywhere -- number words, names, matched gloss words, the stated-base sentence, headings and verse
+        text are withheld (``WITHHELD``), ``include_text`` is ignored; finding kinds, statuses, labels, refs,
+        values, Greek words and pack lemma data stay.  ``english_fragments`` says which applied.  In open
+        output (``open_only``) paths are portable (the English file's pinned path or name)."""
+        redact = self.english_redacted if redact_english is None else bool(redact_english)
+        eng = (self.english.to_dict(include_text, redact=redact, portable=self.open_only)
+               if self.english is not None else None)
+        bd = _plain(self.base_difference) if self.base_difference else None
+        if redact:
+            bd = redact_base_difference(bd)
+        if self.english is None:
+            fragments = "none"
+        elif redact:
+            fragments = "withheld"
+        else:
+            fragments = "included"
+        why = ("the English source is %s and this is open-licence output: English words are withheld; the owner "
+               "can declare the English open (owner_declares_open=True / %s=1) or a local report "
+               "(open_only=False) includes them" % (self.english.distribution, ENV_ENGLISH_OPEN)
+               if redact and self.english is not None else
+               ("the English source is open (owner declaration)" if self.english is not None
+                and self.english.distribution == DISTRIBUTION_OPEN else
+                ("local report (open_only=False)" if self.english is not None else "no English source")))
+        out = {"schema": "saints-trilingual-english-check/v1", "label": LABEL, "book": self.book,
+               "english_status": self.english_status, "english": eng,
+               "english_distribution": self.english.distribution if self.english is not None else None,
+               "english_fragments": fragments, "english_fragments_reason": why,
+               "critical_text_base": _plain(self.critical_text_base),
+               "base_difference": bd,
+               "open_only": self.open_only, "rows": [r.to_dict() for r in self.rows],
+               "findings": [f.to_dict(redact) for f in self.findings], "summary": _plain(self.summary),
+               "rules": {"rival_reading": RIVAL_RULE % int(RIVAL_OMISSION_MIN_COVERAGE * 100),
+                         "name_threshold": NAME_THRESHOLD,
+                         "base_difference_lexical": LEXICAL_RULE,
+                         "numbers": "heuristic: Greek numbers from %s, English numbers from english_numbers"
+                                    % (self.summary.get("numbers") or {}).get("greek", NUMBERS_LOCAL)}}
+        return out
 
 
 # ---------------------------------------------------------------------------------------------------
