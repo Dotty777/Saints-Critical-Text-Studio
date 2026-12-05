@@ -327,7 +327,69 @@ class TestRenderers(unittest.TestCase):
         self.assertIn("%s-other" % base, t)                                 # another folder: not a label match
         j = w.scrub_text(json.dumps({"p": "C:\\Users\\someone\\Saints\\Psalms.txt"}))
         self.assertEqual(json.loads(j)["p"], "<english-dir>/Psalms.txt")
-        self.assertEqual(w.scrub_text('"%s\\nnext"' % base), '"<exports-root>\\nnext"')   # JSON escape kept
+        # real JSON: a newline right after the root stays a newline; a real child beginning with n stays a child
+        for ascii_only in (True, False):
+            def via_json(x: str) -> str:
+                return json.loads(w.scrub_text(json.dumps({"d": x}, ensure_ascii=ascii_only)))["d"]
+            self.assertEqual(via_json(str(base) + "\nnext"), "<exports-root>\nnext")
+            self.assertEqual(via_json(str(base / "nnext" / "notes.json")), "<exports-root>/nnext/notes.json")
+
+    def test_scrub_keeps_json_escapes_after_a_labelled_windows_root(self):
+        """Codex QA on cb66353 (Windows): ``_label_sub`` read the JSON escape ``\\n`` right after a labelled
+        Windows root as a separator and wrote ``/n``.  JSON text is now read with its escapes decoded: only the
+        escape of a backslash (``\\\\``) separates path components; any other escape ends the path."""
+        w = RP.ReportWriter(_out("scrub-json"), True, claims=[])
+        win, uni = "C:\\Users\\someone\\exports", "C:\\Users\\José\\Saints"
+        w._labels += [(win, "<exports-root>"), (uni, "<english-dir>"), ("/srv/xroot", "<posix>")]
+        w._label_re = None
+        cases = [
+            (win + "\nnext", "<exports-root>\nnext"),                       # root, then a newline
+            (win + "\\nnext", "<exports-root>/nnext"),                      # root, then a child beginning with n
+            (win + "\\notes\\new.json\nnext", "<exports-root>/notes/new.json\nnext"),
+            (win + "\\n\\t.txt\tnext", "<exports-root>/n/t.txt\tnext"),
+            ('say "%s\\a.txt" ok' % win, 'say "<exports-root>/a.txt" ok'),   # an escaped quote ends the path
+            (win + "\\café\\x.txt", "<exports-root>/café/x.txt"),          # \u00e9 inside a component
+            (win + "é\\x.txt", win + "é\\x.txt"),                          # another folder: no label
+            (win + "\\\n", "<exports-root>\\\n"),                          # trailing separator, then a newline
+            (uni + "\\Psalms.txt", "<english-dir>/Psalms.txt"),            # non-ASCII root, either escaping
+            ("/srv/xroot\n/srv/xroot/a", "<posix>\n<posix>/a"),
+        ]
+        for raw, want in cases:
+            with self.subTest(raw=raw):
+                self.assertEqual(w.scrub(raw), want)
+                self.assertEqual(w.scrub([raw, {"k": (raw,)}]), [want, {"k": (want,)}])
+                for ascii_only in (True, False):
+                    text = w.scrub_text(json.dumps({"d": raw}, ensure_ascii=ascii_only))
+                    self.assertEqual(json.loads(text)["d"], want)
+        # raw (non-JSON) text: one backslash is a separator; a real newline ends the path
+        self.assertEqual(w.scrub_text(win + "\\nnext and " + win + "\nnext"),
+                         "<exports-root>/nnext and <exports-root>\nnext")
+        # serialising after scrubbing equals scrubbing the serialised text (seeded random strings)
+        rnd = __import__("random").Random(20261205)
+        alphabet = ["\\", "\\\\", "\n", "\t", '"', "'", "n", "u", "t", "é", "a", " ", "/", ":", "<", "\u2028",
+                    "\xa0", win, uni, "/srv/xroot"]
+        for _ in range(3000):
+            raw = "".join(rnd.choice(alphabet) for _ in range(rnd.randint(0, 10)))
+            for ascii_only in (True, False):
+                self.assertEqual(json.loads(w.scrub_text(json.dumps([raw], ensure_ascii=ascii_only)))[0],
+                                 w.scrub(raw), raw)
+        # the writers: JSON, gzip JSON and the manifest keep every escape and stay valid JSON
+        value = {"d": win + "\nnext", "c": win + "\\nnext", "q": 'x "%s\\a" y' % win,
+                 "o": "C:\\elsewhere\\b.txt\nnext", win + "\\key": 1}
+        w.write_json("scrub.json", value, "test_json")
+        w.write_json("scrub.json.gz", value, "test_json", gz=True, compact=True)
+        for got in (json.loads((w.out / "scrub.json").read_text("utf-8")),
+                    json.loads(gzip.decompress((w.out / "scrub.json.gz").read_bytes()))):
+            self.assertEqual(got, {"d": "<exports-root>\nnext", "c": "<exports-root>/nnext",
+                                   "q": 'x "<exports-root>/a" y', "o": "C:\\elsewhere\\b.txt\nnext",
+                                   "<exports-root>/key": 1})
+        RP.write_manifest(w, {"inputs": value})
+        man = json.loads((w.out / RP.MANIFEST_NAME).read_text("utf-8"))["inputs"]
+        self.assertEqual(man["d"], "<exports-root>\nnext")
+        self.assertEqual(man["c"], "<exports-root>/nnext")
+        self.assertEqual(man["q"], 'x "<exports-root>/a" y')
+        self.assertEqual(man["o"], "<path>/b.txt\nnext")                    # unlabelled: last component only
+        self.assertIn("<exports-root>/key", man)
 
     def test_lexical_relation_follows_the_field_contract(self):
         A, B, C = "α", "β", "γ"

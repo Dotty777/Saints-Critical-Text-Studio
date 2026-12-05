@@ -130,7 +130,7 @@ Python 3.11+ and the standard library only (`pymupdf` optional for PDF witnesses
 `studio/trilingual/` compares the three separately adjudicated critical texts verse by verse under Saints.Bible numbering (0, 1 or many source verses per language, never a silent 1:1), with versional witnesses (Targums, Jerome's Psalter *iuxta Hebraeos*, Peshitta), NT quotations of the OT and a Saints English fidelity check. It is informational only: it never votes, never opens `studio.db` and never imports the engine; output is open-licence only unless `--include-local-only` is given with an `--out` folder outside the repository.
 
 ```powershell
-python -m studio.trilingual compare --book ruth --out C:\temp\trilingual-ruth     # or: python cli.py trilingual ...
+python -m studio.trilingual compare --book ruth --out C:\temp\trilingual-ruth     # entry point: python -m studio.trilingual (no root cli.py hook)
 python -m unittest discover -s tests -p "test_trilingual_*.py" -v
 ```
 
