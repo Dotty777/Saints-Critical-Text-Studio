@@ -974,8 +974,13 @@ Every one of these keeps its conservative default (owner policy of 5 Dec 2026); 
 13. **Conservative licence-text closures** (rights repairs of 5 Dec 2026, build agent; fail closed, never more open
     than before). Labels that now read `unknown` or restricted although they may be genuinely open: a lower-case
     bracketed qualifier not on the attribution allowlist, a country name, an `r` / `tm` or trademark sign next to an
-    open token, and some attribution tails. No committed or real input label changes its decision; two vendored MIT
-    project-data description strings would read closed but are not classified at runtime. Confirm or relax.
+    open token, and some attribution tails. The verdict is also capped by the earlier exact-spelling gate (never more
+    open than it), so genuinely open spellings it did not know stay `unknown`: Creative Commons deed URLs of open
+    licences (`https://creativecommons.org/licenses/by/4.0/`, `.../publicdomain/zero/1.0/`), and Unicode dash, space
+    or width variants of `CC BY` and `Public Domain` (`CC‑BY 4.0` with a non-breaking hyphen, `CC–BY`, `CC BY` or
+    `Public Domain` with a no-break space, fullwidth `ＣＣ BY`). No committed or real input label changes its
+    decision; two vendored MIT project-data description strings would read closed but are not classified at runtime.
+    Confirm or relax.
 
 ### Known limits (each with its input)
 

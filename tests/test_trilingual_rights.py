@@ -1297,6 +1297,13 @@ class FreshResolutionTests(unittest.TestCase):
 # Round 3: verifier findings
 # ---------------------------------------------------------------------------------------------------
 
+def _manifest_entries(folder: Path) -> "list[str]":
+    """The licence-manifest names a folder really holds, read from its directory entries: on a case-insensitive
+    volume two case spellings of one name are one entry (``os.path.samefile`` is not relied on: some FUSE file
+    systems give the two spellings different inode numbers)."""
+    return sorted(n for n in os.listdir(folder) if n.casefold() in ("licence_manifest.json", "license_manifest.json"))
+
+
 class SeveralSefariaManifestsTests(unittest.TestCase):
     """Every licence manifest in a folder applies (LICENCE_ / LICENSE_ / case variants side by side): a malformed,
     empty, too deeply nested, NC or excluding one beside a valid CC0 manifest makes the record local_only, through
@@ -1341,14 +1348,44 @@ class SeveralSefariaManifestsTests(unittest.TestCase):
                     encoding="utf-8")
                 for name, data in extra.items():
                     (own / name).write_bytes(data)
-                if sys.platform != "linux" and len(os.listdir(own)) < 2 + (1 if where == "." else 1):
-                    self.skipTest("case-insensitive file system: two spellings are one file")
-                rep = self._check(d, case, invalid)
-                self.assertTrue(rep.several_manifests, case)
-                self.assertFalse(rep.complete)
-                self.assertTrue(any("licence manifests" in p for p in rep.problems()), rep.problems())
-                prov = rep.records[0].edition["provenance"]["manifests"]
-                self.assertEqual(len(prov), 2, prov)
+                (name, data), = extra.items()
+                entries = _manifest_entries(own)
+                if name.casefold() != "licence_manifest.json":
+                    # LICENSE_ beside LICENCE_: two names on every file system
+                    self.assertEqual(len(entries), 2, entries)
+                if len(entries) == 2:
+                    rep = self._check(d, case, invalid)
+                    self.assertTrue(rep.several_manifests, case)
+                    self.assertFalse(rep.complete)
+                    self.assertTrue(any("licence manifests" in p for p in rep.problems()), rep.problems())
+                    prov = rep.records[0].edition["provenance"]["manifests"]
+                    self.assertEqual(len(prov), 2, prov)
+                else:
+                    # a case-insensitive volume (NTFS, APFS / HFS+ default, a casefold folder): the case variant is
+                    # the same file, so the restrictive bytes replaced the CC0 ones -- one effective manifest
+                    self.assertEqual(len(entries), 1, entries)
+                    self.assertEqual((own / entries[0]).read_bytes(), data, case)
+                    self._check_one_effective(d, case, invalid)
+
+    def test_case_variant_on_a_case_insensitive_volume_is_one_restrictive_manifest(self):
+        """What a case-insensitive volume leaves when 'licence_manifest.json' / 'Licence_Manifest.json' is written
+        beside 'LICENCE_MANIFEST.json' (one file, the later bytes): the record is still local_only, from one
+        manifest, with no several-manifests report.  Built directly, so case-sensitive CI covers the same branch."""
+        rows = [("malformed lower-case licence_manifest.json", b"{bad", True),
+                ("Licence_Manifest.json excluding the file", json.dumps(
+                    {"excluded": [{"path": self.F, "reason": "NC"}]}).encode(), False)]
+        for case, data, invalid in rows:
+            with self.subTest(case=case):
+                d = self._tree("one_" + case.split()[0])
+                (d / "LICENCE_MANIFEST.json").write_bytes(data)
+                self.assertEqual(_manifest_entries(d), ["LICENCE_MANIFEST.json"])
+                self._check_one_effective(d, case, invalid)
+
+    def _check_one_effective(self, d: Path, case: str, invalid: bool) -> None:
+        rep = self._check(d, case, invalid)
+        self.assertFalse(rep.several_manifests, case)
+        prov = rep.records[0].edition["provenance"]["manifests"]
+        self.assertEqual(len(prov), 1, prov)
 
     def test_too_deeply_nested_manifest_is_invalid(self):
         d = self._tree("deep")
