@@ -15,7 +15,7 @@
  ],
  "retired_note": "Saints English is the only official English translation; the Modern-English-* folders are retired and are never read or fetched (build spec, round 2).",
  "licence": "none stated (no LICENSE file at the pinned commit; GitHub reports no licence)",
- "licence_note": "The owner's own translation, published on Saints.Bible. With no stated licence the layer's rule 6 treats the text as local_only unless the owner declares it open (EnglishBook.distribution, env CTS_TRILINGUAL_ENGLISH_OPEN=1 or owner_declares_open=True).",
+ "licence_note": "The owner's own translation, published on Saints.Bible. With no stated licence the layer's rule 6 treats the text as local_only unless the owner declares it open (EnglishBook.distribution, env CTS_TRILINGUAL_ENGLISH_OPEN=1 or owner_declares_open=True). In open-licence output of a local_only English the English check carries no English words of the source (number words, names, matched gloss words, header sentences, headings and verse text are withheld; finding kinds, labels, refs and Greek-side data stay); with the owner's declaration, or in a local report (open_only=False), they are included.",
  "distribution_default": "local_only",
  "books": {
   "1-chronicles": {

@@ -40,31 +40,80 @@ default) and the Concordance pack (``pack.ConcordancePack``):
   ``english_unit_without_saints_anchor``, ``studio_greek_source_verse_without_saints_anchor``), each with
   the Greek mapping status / reason / cardinality;
 * bracketed ``⟦ ⟧`` text on either side (``bracketed_text``);
-* numbers (``number_mismatch``, heuristic): English digits / number words / ordinals against Greek number
-  words, composed within a run; implemented here (``compare.py`` was being written concurrently, so its
-  number logic was not in a stable form to share);
+* numbers (``number_mismatch``, heuristic): English digits / number words / ordinals (``english_numbers``)
+  against Greek number words composed within a run (``greek_numbers``, this module's stem table, by
+  default: see "Numbers" below);
 * proper names (``name_unmatched``, heuristic): English capitalised names against the Greek PROPN lemmas
   the pack files under the verse, by gloss or transliteration similarity (threshold ``NAME_THRESHOLD``);
 * Greek apparatus units with translation impact (``apparatus_translation_impact``): a variant whose
   content words differ from the adopted text's after orthographic normalisation (accents, breathings,
   case, itacism, movable nu, elision, assimilation, doubled letters), with a DRAFT English note; two
-  words count as one when the pack resolves them to one lemma or, unresolved, they are spelt alike
+  words count as one when they resolve to one pack lemma or, unresolved, they are spelt alike
   (``SPELLING_SIMILARITY``); a transcription given with its expansion (``θυ̅ (= θεοῦ)``) is compared
-  expanded; a reading of one apparatus-only witness is marked ``singular_apparatus_witness``.  Greek
-  words are resolved to pack lemmas by a prefix rule (``EnglishCheckContext.resolve``) unless a
-  ``lemma_resolver`` is supplied;
-* ``english_may_follow_rival_reading`` (heuristic, rule in ``RIVAL_RULE``);
+  expanded; a reading of one apparatus-only witness is marked ``singular_apparatus_witness``;
+* ``english_may_follow_rival_reading`` (heuristic, rule in ``RIVAL_RULE``; prepositions, particles,
+  number words and the copula are no evidence);
+* ``base_difference_lexical`` (heuristic, rule in ``LEXICAL_RULE``; OFF by default, see below): an English
+  content word that no gloss of the Studio Greek verse covers but a gloss of a lemma of the Studio Greek
+  apparatus, or of a Hebrew lemma's bridge partner absent from the Greek, does (Ps 39:7: English 'ears' =
+  Rahlfs ὠτία / MT אֹזֶן, Studio Greek σῶμα);
 * Psalms ``Diapsalma`` on one side only (``diapsalma_mismatch``).
+
+Greek word -> pack lemma (``EnglishCheckContext.resolve``): an explicit ``lemma_resolver`` if given, else the
+statistical lemmatizer (``lemmatize.Lemmatizer``, built or loaded from a caller-given cache path, Greek
+tables only) with the local prefix rule (``resolve_prefix``) for words the lemmatizer never saw in training
+(``prefix_fallback='unseen'``), else -- no pack / exports to learn from, or ``use_lemmatizer=False`` -- the
+prefix rule alone.  ``summary['resolver']`` counts the words by method.
+
+Measured on the 14 sample books (Saints English ``<Book>.txt`` at the pinned commit 9bd952d7 of
+``vendored/english_sources.json``: Genesis, Deuteronomy, Esther, Psalms, Sirach, Hosea, Joel, Malachi,
+Jeremiah, Daniel, Matthew, Mark, John, Hebrews) against the committed exports and pack of branch commit
+c365dbd, default parameters, 5 Dec 2026:
+
+* adopted-text content words left unresolved in ``apparatus_translation_impact`` (``adopted_only`` items
+  with no lemma): 3,835 of 12,971 with the prefix rule alone -> 1,592 of 12,966 with the statistical
+  lemmatizer (εἶπον, ἦλθεν, ἔσονται now resolve); reading-only items 5,320 of 16,403 -> 4,357 of 16,398;
+* ``english_may_follow_rival_reading``: 565 flags before this change (prefix rule, no evidence filter);
+  503 with the prefix rule and the evidence filter; 677 with the statistical lemmatizer and the filter
+  (193 flags new and 81 gone against the 565).  The filter was added because resolving prepositions and
+  εἰμί made them spurious evidence (60 of 263 new flags in a first run); a hand check of 25 random new
+  flags found about 15 where the English plausibly follows the rival reading (Gen 21:21, 47:19; Ps 70:21,
+  120:4; Deut 11:7, 25:2; Matt 19:9; five Old Greek readings of Daniel) and about 10 gloss mismatches
+  (εὐλογητός 'praiseworthy' / 'blessed'; γῆ 'earth' / 'land'), several of which ``EXTRA_GLOSSES`` now
+  covers;
+* resolving words the lemmatizer saw but left unresolved by the prefix rule as well
+  (``prefix_fallback='all'``) would turn 1,161 apparatus tokens into mostly wrong lemmas (οὐκ -> Ουκαν
+  178 times), so the default falls back for unseen words only.
+
+Numbers: ``compare.extract_numbers`` (public) can supply the Greek side (``number_source=NUMBERS_COMPARE``,
+or ``NUMBERS_BOTH`` = this module's items plus compare's other values), but measured on the same inputs it
+is noisier for this check: ``number_mismatch`` 86 (local table) -> 143 (compare's items: its vendored
+number_words.json has no δεκάτη 'tenth', εἰκάς 'twentieth', compound ordinals 13th-19th; it reads
+δεκαδύο as 10 and the distributive ἓν τριάκοντα 'thirtyfold' as 31) and 89 with ``NUMBERS_BOTH`` (the
+three extra flags, Esth 2:12 and Mark 4:8, 4:20, are those misreadings).  So the local table stays the
+default (``NUMBERS_DEFAULT``); every ``number_mismatch`` names the extractor used (``implementation``).
+
+``base_difference_lexical`` is off by default (``LEXICAL_CHECK_DEFAULT``): on the same inputs (with the
+heb-grc bridge of the committed pack) it flags 1,335 of 11,461 compared verse groups (1,805 English words;
+834 groups on Hebrew evidence only, 501 with apparatus evidence) -- mostly words a terse pack gloss does
+not cover (ἄνθρωπος 'a human' / 'man', οἰκία 'home' / 'house'), with real cases among them (Ps 39:7
+'ears'; Ps 91:6 'deep' = Rahlfs ἐβαθύνθησαν; Gen 24:32 'wash' = Rahlfs νίψασθαι).  Ask for it with
+``EnglishCheckContext(lexical_check=True)`` or ``check_book(..., lexical_check=True)``.
 
 Every finding of a book whose stated English base differs from the base of the Studio Greek critical text
 carries ``base_difference`` naming both (Rahlfs–Hanhart vs the Swete-based OT text; Old Greek vs
 Theodotion Daniel; NA28 vs the Studio NT text, an eclectic text with SBLGNT as orthographic base and
 versification anchor in which NA28 is an apparatus-only witness).  A base difference is not an error.
 
-Licence: the English repository states no licence, so English text is ``local_only`` by rule 6 unless the
-owner declares it open (``owner_declares_open=True`` or ``$CTS_TRILINGUAL_ENGLISH_OPEN=1``).
-``EnglishBookReport.to_dict()`` carries no English verse text unless ``include_text=True``; Greek sigla
-come only through the open gate of ``ExportsReader`` (``open_only=True``).
+Licence: the English repository states no licence, so ``EnglishBook.distribution`` is ``local_only`` by
+rule 6 unless the owner declares it open (``owner_declares_open=True`` or ``$CTS_TRILINGUAL_ENGLISH_OPEN=1``).
+In open-licence output (``open_only=True``, the default) of a ``local_only`` English,
+``EnglishBookReport.to_dict()`` carries NO English words of the source: number words, unmatched and matched
+names, matched gloss words, the stated-base sentence, title, header lines, headings and verse text are
+withheld (``WITHHELD``; ``english_fragments: 'withheld'``), ``include_text`` is ignored; finding kinds,
+statuses, labels, refs, values, Greek words and pack lemma data stay.  With the owner's declaration, or in a
+local report (``open_only=False``), the fragments are included.  Open output carries portable paths only (the
+English file's pinned path or name).  Greek sigla come only through the open gate of ``ExportsReader``.
 """
 
 from __future__ import annotations
@@ -1633,11 +1682,17 @@ class EnglishCheckContext:
 
     ``lemmatizer_status`` says which applied and why.
 
-    Numbers (``number_source``): ``NUMBERS_COMPARE`` (default) takes the Greek numbers from
-    ``compare.extract_numbers`` (the vendored number-word table through the statistical lemmatizer); it needs
-    the lemmatizer, so without one (or with ``NUMBERS_LOCAL``) this module's ``greek_numbers`` is used.  The
-    English side is always ``english_numbers`` (compare.py has no English extractor).  ``compare_context``:
-    an optional ``compare.CompareContext`` whose lemmatizer and number table are reused.
+    Numbers (``number_source``): ``NUMBERS_LOCAL`` (the default, ``NUMBERS_DEFAULT``) uses this module's
+    ``greek_numbers``; ``NUMBERS_COMPARE`` takes the Greek numbers from ``compare.extract_numbers`` (the
+    vendored number-word table through the statistical lemmatizer) and ``NUMBERS_BOTH`` adds to the local
+    items every compare item whose value and parts they do not already have.  The compare extractor needs the lemmatizer, so without one it falls back to the local
+    one (the summary says so).  The English side is always ``english_numbers`` (compare.py has no English
+    extractor).  ``compare_context``: an optional ``compare.CompareContext`` whose lemmatizer, bridge and
+    number table are reused.
+
+    ``prefix_fallback`` (default ``"unseen"``): when the statistical lemmatizer gives no lemma, the old prefix
+    rule is tried only for forms it never saw (``"unseen"``), for every unresolved form (``"all"``) or never
+    (``"none"``).
 
     ``bridge`` / ``bridge_cache``: the statistical Hebrew-Greek bridge (``bridge.Bridge``) used only by the
     optional ``base_difference_lexical`` check (``lexical_check``; default ``LEXICAL_CHECK_DEFAULT``); built
@@ -1844,17 +1899,20 @@ class EnglishCheckContext:
             return {"status": "unavailable", "reason": "no Hebrew + Greek Concordance pack with postings"}
         try:
             from .bridge import Bridge
+            cache = self.bridge_cache
+            before = cache.stat().st_mtime_ns if cache is not None and cache.is_file() else None
             t0 = time.perf_counter()
-            if self.bridge_cache is not None:
-                self._bridge = Bridge.build_or_load(self.pack, self.bridge_cache)
+            if cache is not None:
+                self._bridge = Bridge.build_or_load(self.pack, cache)
             else:
                 self._bridge = Bridge.build(self.pack, pairs=(("hebrew", "greek"),))
             secs = round(time.perf_counter() - t0, 2)
         except Exception as exc:                          # noqa: BLE001 - reported, Hebrew evidence left out
             self._bridge = None
             return {"status": "unavailable", "reason": "%s: %s" % (type(exc).__name__, exc)}
-        return {"status": "built", "seconds": secs,
-                "cache": self.bridge_cache.name if self.bridge_cache is not None else None}
+        reused = cache is not None and before is not None and cache.is_file() and cache.stat().st_mtime_ns == before
+        return {"status": "loaded" if reused else "built", "seconds": secs,
+                "cache": cache.name if cache is not None else None}
 
     def _lemma_index(self) -> Dict[str, List[Tuple[str, int]]]:
         if self._index is None:
