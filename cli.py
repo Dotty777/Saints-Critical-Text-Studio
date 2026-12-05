@@ -20,6 +20,12 @@ from typing import List
 if hasattr(sys.stdout, "reconfigure"):
     sys.stdout.reconfigure(encoding="utf-8")
 
+# `python cli.py trilingual <command> ...`: the non-voting trilingual comparison layer, dispatched before the
+# engine is imported (it needs no database and never constructs the engine).  See studio/trilingual/cli.py.
+if __name__ == "__main__" and len(sys.argv) > 1 and sys.argv[1] == "trilingual":
+    import importlib
+    raise SystemExit(importlib.import_module("studio.trilingual.cli").main(sys.argv[2:], prog="cli.py trilingual"))
+
 from studio.catalog import BOOKS_BY_SLUG, chapters_for_language
 from studio.engine import CriticalTextEngine
 
