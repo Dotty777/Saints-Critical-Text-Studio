@@ -1,0 +1,1056 @@
+"""Tests for the non-voting comparison layer of the trilingual Studio: the statistical lemmatizer
+(``studio/trilingual/lemmatize.py``), the lemma bridge (``bridge.py``), the hand-keyed Brooke-McLean apparatus
+(``keyed_apparatus.py``) and the verse / chapter / book comparison (``compare.py``).
+
+The Studio is pointed at a fresh temporary folder (CTS_DATA_DIR / CTS_OUTPUT_ROOT) before ``studio`` is
+imported (AGENTS.md invariant 1).  Three groups:
+
+* synthetic: a small world (Genesis 1, Psalms 9-11, Jeremiah 33/40, Hebrews 10) of chapter exports and a
+  Concordance pack written by ``tests/trilingual_fixtures.py`` into temporary folders.  Every word of Genesis 1
+  appears in the verses whose number has a given bit set, so the lemmatizer and the bridge have something to
+  learn; single verses carry the differences the comparison must find (a Greek plus, numbers, a name, a long
+  verse, a Greek apparatus unit with open, Tier 5 and NonCommercial witnesses, a verse missing from an export);
+* the keyed apparatus file (vendored) and its validation;
+* real data: the committed chapter exports and Concordance pack of this checkout (skipped when absent).  The
+  bridge and the lemmatizer are built once (about a minute) into a temporary folder, or into
+  ``CTS_TRILINGUAL_TEST_CACHE`` when that names a folder (never inside the repository).
+
+Run:  python3 -B -m unittest tests.test_trilingual_compare -v
+"""
+
+from __future__ import annotations
+
+import gzip
+import json
+import os
+import sys
+import tempfile
+import unicodedata
+import unittest
+from pathlib import Path
+from unittest import mock
+
+_SANDBOX = tempfile.mkdtemp(prefix="cts_trilingual_compare_tests_")
+os.environ.setdefault("CTS_DATA_DIR", os.path.join(_SANDBOX, "data"))
+os.environ.setdefault("CTS_OUTPUT_ROOT", os.path.join(_SANDBOX, "out"))
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import trilingual_fixtures as fx  # noqa: E402
+
+from studio.exporter import KNOWN_TIER5_SIGLA  # noqa: E402
+from studio.trilingual import (  # noqa: E402
+    STATUS_ALIGNED,
+    STATUS_MISSING_DATA,
+    STATUS_MISSING_MATERIAL,
+    STATUS_UNCERTAIN,
+)
+from studio.trilingual import bridge as B  # noqa: E402
+from studio.trilingual import compare as C  # noqa: E402
+from studio.trilingual import exports, mapping, pack  # noqa: E402
+from studio.trilingual import keyed_apparatus as K  # noqa: E402
+from studio.trilingual import lemmatize as L  # noqa: E402
+from studio.trilingual.versions import registry as R  # noqa: E402
+
+
+def _nfc(s: str) -> str:
+    return unicodedata.normalize("NFC", s)
+
+
+def _consonants(text: str) -> str:
+    return "".join(ch for ch in unicodedata.normalize("NFD", text) if "א" <= ch <= "ת")
+
+
+# =====================================================================================================
+# the synthetic world
+# =====================================================================================================
+
+GEN_ORDER = fx.FIXTURE_BOOKS["genesis"][0]
+BITS = 5                                         # bit k of the verse number -> word k is in the verse
+G_TOK = ["θεὸς", "γῆ", "οὐρανὸς", "ποιεῖ", "φῶς"]
+H_TOK = ["אֱלֹהִים", "אֶרֶץ", "שָׁמַיִם", "עָשָׂה", "אוֹר"]
+L_TOK = ["deus", "terra", "caelum", "facit", "lux"]
+GLOSSES = ["God", "earth", "heaven", "make", "light"]
+
+#  [id, lang, lemma, key, rootId, pos, gloss, formula, content, verseCount, translit]
+G_LEMMAS = [
+    [101, "grc", "θεός", "G2316", 1, "N", "God", "", 1, 0, "theos"],
+    [102, "grc", "γῆ", "G1093", 1, "N", "earth", "", 1, 0, "ge"],
+    [103, "grc", "οὐρανός", "G3772", 1, "N", "heaven", "", 1, 0, "ouranos"],
+    [104, "grc", "ποιέω", "G4160", 1, "V", "make", "", 1, 0, "poieo"],
+    [105, "grc", "φῶς", "G5457", 1, "N", "light", "", 1, 0, "phos"],
+    [106, "grc", "ἑπτά", "G2033", 1, "NUM", "seven", "", 1, 0, "hepta"],
+    [107, "grc", "τεσσαράκοντα", "G5062", 1, "NUM", "forty", "", 1, 0, "tessarakonta"],
+    [108, "grc", "Ἀβραάμ", "G0011", 1, "PROPN", "Abraham", "", 1, 0, "Abraam"],
+    [109, "grc", "τρεῖς", "G5140", 1, "NUM", "three", "", 1, 0, "treis"],
+]
+H_LEMMAS = [
+    [201, "heb", "אֱלֹהִים", "H0430", 1, "N", "God", "", 1, 0, "ʾelohim"],
+    [202, "heb", "אֶרֶץ", "H0776", 1, "N", "earth", "", 1, 0, "ʾerets"],
+    [203, "heb", "שָׁמַיִם", "H8064", 1, "N", "heaven", "", 1, 0, "shamayim"],
+    [204, "heb", "עָשָׂה", "H6213", 1, "V", "make", "", 1, 0, "ʿasah"],
+    [205, "heb", "אוֹר", "H0216", 1, "N", "light", "", 1, 0, "ʾor"],
+    [206, "heb", "שֶׁבַע", "H7651", 1, "NUM", "seven", "", 1, 0, "shevaʿ"],
+    [207, "heb", "אַרְבָּעִים", "H0705", 1, "NUM", "forty", "", 1, 0, "ʾarbaʿim"],
+    [208, "heb", "אַבְרָהָם", "H0085", 1, "PROPN", "Abraham", "", 1, 0, "ʾAvraham"],
+]
+L_LEMMAS = [
+    [301, "lat", "deus", "lat:deus", 1, "N", "God", "", 1, 0, ""],
+    [302, "lat", "terra", "lat:terra", 1, "N", "earth", "", 1, 0, ""],
+    [303, "lat", "caelum", "lat:caelum", 1, "N", "heaven", "", 1, 0, ""],
+    [304, "lat", "facio", "lat:facio", 1, "V", "make", "", 1, 0, ""],
+    [305, "lat", "lux", "lat:lux", 1, "N", "light", "", 1, 0, ""],
+    [306, "lat", "septem", "lat:septem", 1, "NUM", "seven", "", 1, 0, ""],
+    [307, "lat", "quadraginta", "lat:quadraginta", 1, "NUM", "forty", "", 1, 0, ""],
+    [308, "lat", "Abraham", "lat:Abraham", 1, "PROPN", "Abraham", "", 1, 0, ""],
+    [309, "lat", "tres", "lat:tres", 1, "NUM", "three", "", 1, 0, ""],
+]
+
+AMBIGUOUS = "κοινὸν"                          # only in verses with both God and earth: two equal candidates
+FILLER = ["καὶ"] * 12                           # makes Greek 1:31 an outlier in length
+GEN_VERSES = range(1, 32)
+SWETE, BRENTON = fx.OPEN_WITNESSES["greek"][0]["siglum"], fx.OPEN_WITNESSES["greek"][1]["siglum"]
+APP_SIGLUM = fx.OPEN_APPARATUS_WITNESS["siglum"]
+
+
+def bits(v: int):
+    return [k for k in range(BITS) if (v >> k) & 1]
+
+
+def gen_texts():
+    """{lang: {verse: [tokens]}} and {lang: {lemma id: [verses]}} of Genesis 1 in the synthetic world."""
+    toks = {"greek": {}, "hebrew": {}, "latin": {}}
+    post = {"greek": {}, "hebrew": {}, "latin": {}}
+    base = {"greek": (G_TOK, 101), "hebrew": (H_TOK, 201), "latin": (L_TOK, 301)}
+    for v in GEN_VERSES:
+        for lang, (words, first) in base.items():
+            toks[lang][v] = [words[k] for k in bits(v)]
+            for k in bits(v):
+                post[lang].setdefault(first + k, []).append(v)
+        if v & 3 == 3:
+            toks["greek"][v].append(AMBIGUOUS)
+    extras = {
+        3: {"greek": [("οὐρανὸς", 103)]},                                   # a Greek plus
+        7: {"greek": [("ἑπτὰ", 106)], "hebrew": [("שֶׁבַע", 206)], "latin": [("septem", 306)]},
+        11: {"greek": [("τεσσαράκοντα", 107)], "hebrew": [("אַרְבָּעִים", 207)], "latin": [("septem", 306)]},
+        13: {"greek": [("Ἀβραὰμ", 108)], "hebrew": [("אַבְרָהָם", 208)], "latin": [("Abraham", 308)]},
+    }
+    for v, by_lang in extras.items():
+        for lang, items in by_lang.items():
+            for tok, lid in items:
+                toks[lang][v].append(tok)
+                post[lang].setdefault(lid, []).append(v)
+    toks["greek"][31] += FILLER
+    return toks, post
+
+
+def _with_counts(lemmas, post):
+    out = []
+    for row in lemmas:
+        r = list(row)
+        r[9] = len(set(post.get(r[0], [])))
+        out.append(r)
+    return out
+
+
+def write_world(root: Path) -> dict:
+    """Write the synthetic exports and pack under ``root``; return {'exports': path, 'pack': path}."""
+    ex = root / "exports"
+    toks, post = gen_texts()
+    # Genesis 1: Hebrew 1:9 is missing from its export (-> missing_material)
+    for lang in ("greek", "hebrew", "latin"):
+        verses = {}
+        for v in GEN_VERSES:
+            if lang == "hebrew" and v == 9:
+                continue
+            verses[v] = " ".join(toks[lang][v])
+        app_w = ()
+        if lang == "greek":
+            verses[5] = fx.verse_row(
+                5, verses[5], {SWETE: verses[5]},
+                apparatus=[fx.apparatus_unit("θεὸς", [SWETE, BRENTON],
+                                             [("οὐρανὸς", [APP_SIGLUM]), ("γῆ", [fx.TIER5_SIGLUM]),
+                                              ("φῶς", [fx.NC_SIGLUM])])],
+                apparatus_witnesses=[APP_SIGLUM, fx.TIER5_SIGLUM, fx.NC_SIGLUM])
+            app_w = [fx.OPEN_APPARATUS_WITNESS, fx.TIER5_WITNESS, fx.NC_WITNESS]
+        fx.write_chapter(ex, fx.chapter_payload(lang, "genesis", 1, verses, apparatus_witnesses=app_w))
+    # Psalms 9-11 (placeholders naming their source verse)
+    fx.psalms_9_10_tree(ex)
+    # Jeremiah: Hebrew 33:1-26 (33:14-26 have no Saints verse)
+    fx.write_chapter(ex, fx.chapter_payload("hebrew", "jeremiah", 33,
+                                            {v: fx.placeholder("hebrew", "jeremiah", 33, v) for v in range(1, 27)}))
+    # Hebrews 10 (Greek with an apparatus unit, Latin); no Hebrew NT
+    gverses = {v: fx.placeholder("greek", "hebrews", 10, v) for v in range(1, 40)}
+    gverses[5] = fx.verse_row(5, "σῶμα δὲ κατηρτίσω μοι", {SWETE: "σῶμα δὲ κατηρτίσω μοι"},
+                              apparatus=[fx.apparatus_unit("σῶμα", [SWETE], [("ὠτία", [BRENTON])])])
+    fx.write_chapter(ex, fx.chapter_payload("greek", "hebrews", 10, gverses))
+    fx.write_chapter(ex, fx.chapter_payload("latin", "hebrews", 10,
+                                            {v: fx.placeholder("latin", "hebrews", 10, v) for v in range(1, 40)}))
+    packs = {}
+    for lang, lemmas in (("greek", G_LEMMAS), ("hebrew", H_LEMMAS), ("latin", L_LEMMAS)):
+        postings = {lid: sorted({fx.anchor(GEN_ORDER, 1, v) for v in vs}) for lid, vs in post[lang].items()}
+        packs[lang] = (_with_counts(lemmas, post[lang]), postings)
+    pdir = fx.write_pack(root / "pack", packs)
+    return {"exports": ex, "pack": pdir}
+
+
+ONE_BOOK = {name: ["genesis"] for name in B.PAIR_NAMES.values()}
+
+
+class _World:
+    """The synthetic world, built once per process (training and bridge learning are deterministic)."""
+    _cache = None
+
+    @classmethod
+    def get(cls):
+        if cls._cache is None:
+            root = Path(tempfile.mkdtemp(prefix="world_", dir=_SANDBOX))
+            paths = write_world(root)
+            exports.clear_cache()
+            reader = exports.ExportsReader(paths["exports"], open_only=True)
+            pk = pack.ConcordancePack(paths["pack"])
+            lem = L.Lemmatizer.train(reader, pk, books=["genesis"])
+            br = B.Bridge.build(pk, books=ONE_BOOK)
+            cls._cache = {"root": root, "paths": paths, "reader": reader, "pack": pk, "lemmatizer": lem,
+                          "bridge": br}
+        return cls._cache
+
+
+def world_ctx(open_only=True, **kw) -> C.CompareContext:
+    w = _World.get()
+    reader = exports.ExportsReader(w["paths"]["exports"], open_only=open_only)
+    return C.CompareContext(reader, w["pack"], w["bridge"], w["lemmatizer"], open_only=open_only, **kw)
+
+
+def synthetic_keyed_entry(**over) -> dict:
+    e = {
+        "id": "synthetic-gen-001-005", "edition": "brooke-mclean", "short_title": "Brooke-McLean", "volume": "I",
+        "part": "I", "book": "genesis", "year": 1906, "printed_page": 1, "apparatus_band": "main/manuscripts",
+        "native_ref": {"book": "genesis", "chapter": 1, "verse": 5, "numbering": "Studio-Greek"},
+        "lemma": "θεός", "reading_as_printed": "κυριος", "sigla_as_printed": ["A", "M"],
+        "classification": "lexical", "voting": False, "verified_by": "a synthetic reviewer",
+        "verified_how": "visual check of the printed page image", "verified_on": "2026-12-04",
+        "source_url": "https://example.org/page-1", "licence": "Public Domain", "distribution": "open",
+    }
+    e.update(over)
+    return e
+
+
+# =====================================================================================================
+# lemmatizer
+# =====================================================================================================
+
+class LemmatizerNormalisationTests(unittest.TestCase):
+    def test_greek(self):
+        self.assertEqual(L.greek_bare("Θεὸς"), "θεοσ")
+        self.assertEqual(L.greek_accented("θεὸς"), L.greek_accented("θεός"))      # grave -> acute
+        self.assertNotEqual(L.greek_accented("θεός"), L.greek_bare("θεός"))
+        self.assertEqual(L.greek_bare("ᾠδῇ"), "ωδη")                               # iota subscript stripped
+
+    def test_hebrew(self):
+        self.assertEqual(L.hebrew_consonants("אֶרֶץ"), "ארצ")                      # final -> medial
+        self.assertEqual(L.hebrew_pointed("אֶ֖רֶץ"), L.hebrew_pointed("אֶרֶץ"))    # cantillation stripped
+        self.assertNotEqual(L.hebrew_pointed("שֶׁבַע"), L.hebrew_pointed("שָׂבַע"))
+        self.assertEqual(L.tokenize("hebrew", "בְרִית־אַבְרָם (ויבאו) וַיָּבֹאוּ׃"),
+                         ["בְרִית", "אַבְרָם", "וַיָּבֹאוּ"])                       # maqaf split, ketiv dropped
+
+    def test_latin(self):
+        self.assertEqual(L.latin_norm("Iustitiæ"), "iustitiae")
+        self.assertEqual(L.latin_norm("Vox"), "uox")
+        self.assertEqual(L.latin_norm("ejus"), "eius")
+        self.assertIn("filii", L.latin_enclitic_alternates("filiique"))
+        self.assertEqual(L.latin_enclitic_alternates("quoque"), [])
+        self.assertEqual(L.tokenize("latin", "Et dixit Deus: Fiat lux."), ["Et", "dixit", "Deus", "Fiat", "lux"])
+
+    def test_prefix_guard(self):
+        self.assertGreater(L.prefix_guard("latin", L.guard_key("latin", "terram"), L.guard_key("latin", "terra")), 0)
+        self.assertEqual(L.prefix_guard("latin", L.guard_key("latin", "fecit"), L.guard_key("latin", "facio")), 0)
+        self.assertGreater(L.prefix_guard("hebrew", L.guard_key("hebrew", "הָאָרֶץ"), L.guard_key("hebrew", "אֶרֶץ")), 0)
+
+
+class LemmatizerSyntheticTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.w = _World.get()
+        cls.lem = cls.w["lemmatizer"]
+
+    def test_resolves_what_it_learned(self):
+        for lang, words, first in (("greek", G_TOK, 101), ("hebrew", H_TOK, 201), ("latin", L_TOK, 301)):
+            for k, tok in enumerate(words):
+                self.assertEqual(self.lem.resolve(lang, tok), first + k, (lang, tok))
+        self.assertEqual(self.lem.resolve("latin", "Deus"), 301)
+        self.assertEqual(self.lem.resolve("latin", "deusque"), 301)                 # enclitic alternate
+        self.assertEqual(self.lem.resolve("greek", "θεός"), 101)                    # acute = grave
+        self.assertEqual(self.lem.resolve("greek", "ἑπτὰ"), 106)                    # one verse, share 1.0, guard
+        self.assertEqual(self.lem.lemma_ids("latin", "deus terra et lux"), [301, 302, 305])
+        r = self.lem.resolve_detail("greek", "θεὸς")
+        self.assertTrue(r.method.startswith("stat:accented"))
+        self.assertEqual((r.share, r.level), (1.0, "accented"))
+        json.dumps(r.to_dict())
+
+    def test_unresolved_stays_unresolved(self):
+        self.assertIsNone(self.lem.resolve("greek", AMBIGUOUS))                    # two equal candidates
+        r = self.lem.resolve_detail("greek", AMBIGUOUS)
+        self.assertEqual((r.lemma_id, r.method), (None, "unresolved"))
+        self.assertIsNone(self.lem.resolve("greek", "ξένος"))                      # never seen, no headword
+        self.assertIsNone(self.lem.resolve("greek", "καὶ"))                        # function word: no lemma
+        self.assertIsNone(self.lem.resolve("latin", "septemque" + "x"))
+
+    def test_headword_fallback_for_unseen_forms(self):
+        r = self.lem.resolve_detail("greek", "τρεῖς")                              # pack headword, no postings
+        self.assertEqual(r.lemma_id, 109)
+        self.assertTrue(r.method.startswith("headword"), r.method)
+
+    def test_training_uses_only_one_to_one_aligned_rows(self):
+        root = Path(tempfile.mkdtemp(prefix="card_", dir=_SANDBOX))
+        fx.psalms_9_10_tree(root / "ex")
+        a922, a101 = fx.anchor(21, 9, 22), fx.anchor(21, 10, 1)
+        lem = [[1, "lat", "uerbum", "lat:verbum", 1, "N", "word", "", 1, 2, ""]]
+        pdir = fx.write_pack(root / "pack", {"latin": (lem, {1: [a922, a101]})})
+        rd = exports.ExportsReader(root / "ex")
+        got = [a for a, _t, _l in L.training_verses(rd, pack.ConcordancePack(pdir), "latin", books=["psalms"])]
+        self.assertIn(a922, got)                                                    # Latin 9:22: one verse
+        self.assertNotIn(a101, got)                                                 # Saints 10:1 = Latin 10:1-2
+
+    def test_deterministic_cache_round_trip(self):
+        w = self.w
+        again = L.Lemmatizer.train(w["reader"], w["pack"], books=["genesis"])
+        self.assertEqual(again.to_dict(), self.lem.to_dict())
+        d = Path(tempfile.mkdtemp(prefix="lemcache_", dir=_SANDBOX))
+        p1, p2 = self.lem.save(d / "a.json.gz"), again.save(d / "b.json.gz")
+        self.assertEqual(p1.read_bytes(), p2.read_bytes())                         # byte-identical caches
+        self.assertEqual(L.Lemmatizer.load(p1).to_dict(), self.lem.to_dict())
+        plain = self.lem.save(d / "c.json")
+        self.assertEqual(json.loads(plain.read_text(encoding="utf-8"))["schema"], L.SCHEMA)
+
+    def test_build_or_load_reuses_a_matching_cache(self):
+        w = self.w
+        d = Path(tempfile.mkdtemp(prefix="lemcache_", dir=_SANDBOX))
+        cache = d / "lem.json.gz"
+        with mock.patch.object(L, "training_verses", wraps=L.training_verses) as spy:
+            first = L.Lemmatizer.build_or_load(w["reader"], w["pack"], cache)
+            self.assertTrue(spy.called)
+        self.assertTrue(cache.is_file())
+        with mock.patch.object(L.Lemmatizer, "train", side_effect=AssertionError("retrained")):
+            second = L.Lemmatizer.build_or_load(w["reader"], w["pack"], cache)
+        self.assertEqual(second.to_dict(), first.to_dict())
+        with mock.patch.object(L.Lemmatizer, "train", return_value=first) as tr:   # other parameters: retrain
+            L.Lemmatizer.build_or_load(w["reader"], w["pack"], cache, params={"min_share": 0.8})
+            self.assertTrue(tr.called)
+        fp = L.fingerprint(w["reader"], w["pack"])
+        self.assertIn("pack_manifest_sha256", json.dumps(fp))
+
+    def test_evaluate_reports_rate_and_precision(self):
+        w = self.w
+        rep = L.evaluate(self.lem, w["reader"], w["pack"])
+        for lang in ("greek", "hebrew", "latin"):
+            r = rep[lang]
+            self.assertGreater(r["resolution_rate"], 0.5)
+            self.assertEqual(r["precision"], 1.0)
+            self.assertIn("by_method", r)
+        held = L.holdout_split(10, 0)
+        self.assertTrue(held(fx.anchor(1, 1, 10)))
+        self.assertFalse(held(fx.anchor(1, 1, 11)))
+
+
+# =====================================================================================================
+# bridge
+# =====================================================================================================
+
+class BridgeScoreTests(unittest.TestCase):
+    def test_g2_and_dice(self):
+        self.assertAlmostEqual(B.g2_score(2, 4, 4, 8), 0.0, places=9)             # independent
+        self.assertGreater(B.g2_score(4, 4, 4, 8), 10.83)                          # perfect association
+        self.assertGreater(B.g2_score(10, 10, 10, 100), B.g2_score(5, 10, 10, 100))
+        self.assertEqual(B.dice_score(2, 4, 4), 0.5)
+        self.assertEqual(B.dice_score(0, 0, 0), 0.0)
+        self.assertEqual([B.pair_name(a, b) for a, b in B.PAIRS], ["heb-grc", "lat-grc", "lat-heb"])
+        self.assertEqual(B.DEFAULT_PARAMS["min_cooc"], 3)
+
+
+class BridgeSyntheticTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.w = _World.get()
+        cls.br = cls.w["bridge"]
+
+    def test_links_learned(self):
+        for a, b, first_a, first_b in (("hebrew", "greek", 201, 101), ("latin", "greek", 301, 101),
+                                       ("latin", "hebrew", 301, 201)):
+            for k in range(BITS):
+                ln = self.br.link(a, first_a + k, b)
+                self.assertIsNotNone(ln, (a, b, k))
+                self.assertEqual((ln.b_id, ln.linked, ln.rank), (first_b + k, True, 1))
+                self.assertGreaterEqual(ln.cooc, 15)
+                self.assertGreater(ln.g2, B.DEFAULT_PARAMS["min_g2"])
+                self.assertEqual(self.br.partners(a, first_a + k, b), frozenset({first_b + k}))
+                self.assertEqual(self.br.partners(b, first_b + k, a), frozenset({first_a + k}))
+        d = self.br.link("hebrew", 201, "greek").to_dict()
+        self.assertEqual(set(d) - {"b_rank"}, {"a_lang", "a_id", "a_lemma", "b_lang", "b_id", "b_lemma", "cooc",
+                                               "a_count", "b_count", "g2", "dice", "rank", "linked", "label"})
+        self.assertEqual((d["a_lemma"], d["b_lemma"], d["label"]), ("אֱלֹהִים", "θεός", "statistical"))
+
+    def test_rare_pairs_below_min_cooc_are_not_linked(self):
+        self.assertEqual(self.br.partners("hebrew", 206, "greek"), frozenset())    # seven: one verse only
+        self.assertFalse(self.br.has_entry("latin", 308, "greek"))
+        self.assertIsNone(self.br.find("hebrew", 206, "greek", 106))
+
+    def test_save_load_and_cache_key(self):
+        d = Path(tempfile.mkdtemp(prefix="brcache_", dir=_SANDBOX))
+        p = self.br.save(d / "bridge.json.gz")
+        self.assertEqual(B.Bridge.load(p).to_dict(), self.br.to_dict())
+        with gzip.open(p, "rt", encoding="utf-8") as fh:
+            raw = json.load(fh)
+        self.assertEqual(raw["source"]["pack_manifest_sha256"], self.br.source["pack_manifest_sha256"])
+        self.assertEqual(raw["label"], "statistical")
+        self.assertTrue(all(l["label"] == "statistical" for ls in raw["links"].values() for l in ls))
+        # build_or_load: reuse when the pack manifest hash matches, rebuild when it does not
+        root = Path(tempfile.mkdtemp(prefix="brpack_", dir=_SANDBOX))
+        toks, post = gen_texts()
+        packs = {lang: (_with_counts(lem, post[lang]),
+                        {lid: sorted({fx.anchor(GEN_ORDER, 1, v) for v in vs}) for lid, vs in post[lang].items()})
+                 for lang, lem in (("greek", G_LEMMAS), ("hebrew", H_LEMMAS), ("latin", L_LEMMAS))}
+        pdir = fx.write_pack(root / "pack", packs)
+        pk = pack.ConcordancePack(pdir)
+        cache = root / "b.json.gz"
+        with mock.patch.object(B, "pair_books", return_value=["genesis"]):
+            built = B.Bridge.build_or_load(pk, cache)
+            self.assertTrue(cache.is_file())
+            with mock.patch.object(B.Bridge, "build", side_effect=AssertionError("rebuilt")):
+                self.assertEqual(B.Bridge.build_or_load(pk, cache).to_dict(), built.to_dict())
+            man = json.loads((pdir / "manifest.json").read_text(encoding="utf-8"))
+            man["changed"] = "yes"
+            (pdir / "manifest.json").write_text(json.dumps(man), encoding="utf-8")
+            pk2 = pack.ConcordancePack(pdir)
+            with mock.patch.object(B.Bridge, "build", return_value=built) as bd:
+                B.Bridge.build_or_load(pk2, cache)
+                self.assertTrue(bd.called)
+
+
+# =====================================================================================================
+# keyed apparatus
+# =====================================================================================================
+
+class KeyedApparatusTests(unittest.TestCase):
+    def test_vendored_gen_7_4_entry_bytes(self):
+        entries = K.load_entries()
+        self.assertEqual(len(entries), 1)
+        e = entries[0]
+        self.assertEqual(e["reading_as_printed"].encode("utf-8"),
+                         b"\xce\xb1\xce\xbd\xce\xb1\xcf\x83\xcf\x84\xce\xb5\xce\xbc\xce\xb1")   # αναστεμα
+        self.assertEqual(e["sigla_as_printed"], ["A"])
+        self.assertEqual(e["sigla_as_printed"][0].encode("ascii"), b"A")
+        self.assertIs(e["voting"], False)
+        self.assertEqual((e["classification"], e["apparatus_band"]), ("orthographic", "upper/orthographic"))
+        self.assertEqual(e["native_ref"], {"book": "genesis", "chapter": 7, "verse": 4, "numbering": "Studio-Greek"})
+        self.assertEqual(K.validate_entry({k: v for k, v in e.items() if k != "edition_title"}), [])
+        raw = K.DEFAULT_PATH.read_bytes()
+        self.assertIn('"reading_as_printed": "αναστεμα"'.encode("utf-8"), raw)    # stored as printed, unescaped
+        self.assertIn(b'"sigla_as_printed": ["A"]', raw)
+        for f in ("verified_by", "verified_how", "source_url"):
+            self.assertIsNone(K.FORBIDDEN_PROVENANCE_RE.search(e[f]), f)
+
+    def test_entries_for_saints(self):
+        got = K.entries_for_saints("genesis", 7, 4)
+        self.assertEqual(len(got), 1)
+        self.assertEqual((got[0]["saints_targets"], got[0]["primary"], got[0]["label"]), ([[7, 4]], True, K.LABEL))
+        self.assertEqual(K.entries_for_saints("genesis", 7, 5), [])
+        self.assertEqual(K.entries_for_saints("tobit", 1, 1), [])
+        got[0]["reading_as_printed"] = "changed"                                    # copies, not the cache
+        self.assertEqual(K.entries_for_saints("Gen", 7, 4)[0]["reading_as_printed"], "αναστεμα")
+
+    def test_validation_rejects_votes_and_ocr(self):
+        self.assertEqual(K.validate_entry(synthetic_keyed_entry()), [])
+        bad = {
+            "votes": synthetic_keyed_entry(voting=True),
+            "string false": synthetic_keyed_entry(voting="false"),
+            "ocr": synthetic_keyed_entry(verified_how="OCR of the page image"),
+            "catss how": synthetic_keyed_entry(verified_how="taken from the CATSS remapping"),
+            "ccat url": synthetic_keyed_entry(source_url="https://ccat.sas.upenn.edu/gopher/text/religion/biblical/"),
+            "machine-read": synthetic_keyed_entry(verified_by="machine-read transcription"),
+            "no visual check": synthetic_keyed_entry(verified_how="copied from a list"),
+            "local only": synthetic_keyed_entry(distribution="local_only"),
+            "licence": synthetic_keyed_entry(licence="CC BY-NC 4.0"),
+            "date": synthetic_keyed_entry(verified_on="4 Dec 2026"),
+            "http": synthetic_keyed_entry(source_url="http://example.org"),
+            "unknown field": synthetic_keyed_entry(extra="x"),
+            "padded reading": synthetic_keyed_entry(reading_as_printed=" κυριος"),
+            "no sigla": synthetic_keyed_entry(sigla_as_printed=[]),
+            "band": synthetic_keyed_entry(apparatus_band="middle"),
+            "numbering": synthetic_keyed_entry(native_ref={"book": "genesis", "chapter": 1, "verse": 5,
+                                                           "numbering": "Rahlfs"}),
+            "book": synthetic_keyed_entry(book="tobit"),
+        }
+        for name, e in bad.items():
+            self.assertTrue(K.validate_entry(e), name)
+        missing = synthetic_keyed_entry()
+        del missing["voting"]
+        self.assertTrue(any("voting" in p for p in K.validate_entry(missing)))
+        self.assertEqual(K.validate_entry("not an entry"), ["entry is not an object"])
+
+    def test_files_are_read_as_printed_and_strictly(self):
+        d = Path(tempfile.mkdtemp(prefix="keyed_", dir=_SANDBOX))
+        nfd = unicodedata.normalize("NFD", "ἀνάστημα")
+        good = synthetic_keyed_entry(reading_as_printed=nfd, sigla_as_printed=["A*", "a₂"])
+        doc = {"schema": K.SCHEMA, "editions": {"brooke-mclean": {"edition": "B-M"}}, "entries": [good]}
+        p = d / "ok.json"
+        p.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+        e, = K.load_entries(p)
+        self.assertEqual(e["reading_as_printed"], nfd)                              # not normalised to NFC
+        self.assertEqual(e["reading_as_printed"].encode("utf-8"), nfd.encode("utf-8"))
+        self.assertEqual(e["sigla_as_printed"], ["A*", "a₂"])
+        self.assertEqual(e["edition_title"], "B-M")
+        doc["entries"] = [good, synthetic_keyed_entry(id="v", voting=True), dict(good)]
+        p2 = d / "bad.json"
+        p2.write_text(json.dumps(doc, ensure_ascii=False), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            K.load_entries(p2)
+        self.assertEqual(len(K.load_entries(p2, strict=False)), 1)
+        ok, bad = K.load_report(p2)
+        self.assertEqual([i for i, _id, _p in bad], [1, 2])                         # vote; duplicate id
+        p3 = d / "wrong.json"
+        p3.write_text(json.dumps({"schema": "other", "entries": []}), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            K.load_entries(p3)
+
+
+# =====================================================================================================
+# numbers (a stub lemmatizer over number lemmas)
+# =====================================================================================================
+
+NUM_LEMMAS = {
+    "greek": ["G1812", "G5505", "G5153", "G4001", "G4004", "G1520", "G5144", "G1540", "G2033", "G1442", "G5140"],
+    "hebrew": ["H8337", "H3967", "H0505", "H7969", "H2568", "H2572", "H7651", "H8147", "H6240", "H6235", "H0259",
+               "H8141"],
+    "latin": ["lat:sescenti", "lat:tres", "lat:mille", "lat:quingenti", "lat:quinquaginta", "lat:septimus",
+              "lat:septem", "lat:vir", "lat:centum", "lat:triginta"],
+}
+NUM_FORMS = {        # normalised surface form -> pack key (what the stub lemmatizer "resolves")
+    "greek": {"εξακοσιαι": "G1812", "χιλιαδεσ": "G5505", "τρισχιλιοι": "G5153", "πεντακοσιοι": "G4001",
+              "πεντηκοντα": "G4004", "εν": "G1520", "τριακοντα": "G5144", "εκατον": "G1540", "επτα": "G2033",
+              "εβδομω": "G1442"},
+    "hebrew": {"שש": "H8337", "מאות": "H3967", "אלפ": "H0505", "ושלשת": "H7969", "אלפימ": "H0505",
+               "וחמש": "H2568", "וחמשימ": "H2572", "שבע": "H7651", "שני": "H8147", "שנימ": "H8147",
+               "עשר": "H6240", "עשרה": "H6235", "אחת": "H0259", "מאתימ": "H3967", "שנה": "H8141"},
+    "latin": {"millia": "lat:mille", "uirorum": "lat:vir", "quingenti": "lat:quingenti",
+              "quinquaginta": "lat:quinquaginta", "septimo": "lat:septimus", "septem": "lat:septem",
+              "centum": "lat:centum", "triginta": "lat:triginta"},
+}
+
+
+class _StubLemmatizer:
+    def __init__(self, pk):
+        self.ids = {lang: {k: pk.lang(lang).lemma(k).id for k in keys} for lang, keys in NUM_LEMMAS.items()}
+
+    def resolve(self, lang, tok):
+        key = NUM_FORMS[lang].get(C._number_form_key(lang, tok))
+        return self.ids[lang].get(key) if key else None
+
+
+def number_ctx():
+    root = Path(tempfile.mkdtemp(prefix="nums_", dir=_SANDBOX))
+    packs = {}
+    for n, (lang, keys) in enumerate(NUM_LEMMAS.items()):
+        code = fx.PACK_CODES[lang]
+        rows = [[1000 * (n + 1) + i, code, key.split(":")[-1], key, 1, "NUM", "", "", 1, 0, ""]
+                for i, key in enumerate(keys)]
+        packs[lang] = (rows, {})
+    pk = pack.ConcordancePack(fx.write_pack(root / "pack", packs))
+    ctx = C.CompareContext(exports.ExportsReader(root / "none"), pk, B.Bridge({}), _StubLemmatizer(pk))
+    return ctx, pk
+
+
+class NumberTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.ctx, cls.pk = number_ctx()
+
+    def ids(self, lang, *keys):
+        return {self.pk.lang(lang).lemma(k).id for k in keys}
+
+    def vals(self, lang, text, confirm=None):
+        return C.extract_numbers(self.ctx, lang, text, confirm)["values"]
+
+    def test_numbers_1_46_in_three_languages(self):
+        self.assertEqual(self.vals("greek", "ἑξακόσιαι χιλιάδες καὶ τρισχίλιοι καὶ πεντακόσιοι καὶ πεντήκοντα."),
+                         [603550])
+        self.assertEqual(self.vals("hebrew", "שֵׁשׁ־מֵאוֹת אֶלֶף וּשְׁלֹשֶׁת אֲלָפִים וַחֲמֵשׁ מֵאוֹת וַחֲמִשִּׁים׃"),
+                         [603550])
+        r = C.extract_numbers(self.ctx, "latin", "sexcenta tria millia virorum quingenti quinquaginta.")
+        self.assertEqual(r["values"], [550, 603000])                               # a noun splits the number
+        self.assertEqual(r["fallback_tokens"], ["sexcenta", "tria"])               # irregular forms: the table
+        self.assertEqual(r["label"], C.HEURISTIC)
+
+    def test_composition_breaks(self):
+        self.assertEqual(self.vals("greek", "ἓν τριάκοντα καὶ ἑκατὸν"), [1, 130])  # 'one (bowl), 130 (weight)'
+        self.assertEqual(self.vals("hebrew", "שְׁנֵים עָשָׂר"), [12])                # teen: 'two ten'
+        self.assertEqual(self.vals("hebrew", "אַחַת עֲשָׂרָה"), [1, 10])             # 'one (pan of) ten'
+        self.assertEqual(self.vals("hebrew", "שֶׁבַע שְׁנֵי רָעָב"), [2, 7])          # two units never add up
+        self.assertEqual(self.vals("hebrew", "מָאתַיִם"), [200])                     # dual of a hundred
+        self.assertEqual(self.vals("latin", "centum triginta"), [130])
+        self.assertEqual(self.vals("latin", "anno XL et II"), [42])                 # Roman numerals
+        self.assertEqual(self.vals("latin", "I"), [])                               # 'I' alone is not a number
+        r = C.extract_numbers(self.ctx, "latin", "mense septimo")
+        self.assertEqual([(i["value"], i["kind"]) for i in r["items"]], [(7, "ordinal")])
+
+    def test_pack_confirmation(self):
+        confirm = self.ids("hebrew", "H7651", "H8141")                            # seven; year (no 'two')
+        r = C.extract_numbers(self.ctx, "hebrew", "שֶׁבַע שְׁנֵי רָעָב", confirm)
+        self.assertEqual((r["values"], r["unconfirmed_tokens"]), ([7], ["שְׁנֵי"]))
+        self.assertEqual(self.vals("latin", "tribus"), [])                          # ambiguous: three / tribe
+        self.assertEqual(self.vals("latin", "tribus", self.ids("latin", "lat:tres")), [3])
+        self.assertEqual(self.vals("latin", "tribus", self.ids("latin", "lat:vir")), [])
+        self.assertEqual(self.vals("greek", "τρία"), [3])                           # unambiguous fallback form
+        self.assertEqual(self.vals("hebrew", "וְאַחַת"), [1])                       # fallback after vav
+
+    def test_compare_numbers(self):
+        mk = lambda vals: {"values": vals, "sum": sum(vals)}                       # noqa: E731
+        self.assertEqual(C._compare_numbers(mk([7]), mk([7]))["verdict"], "match")
+        self.assertEqual(C._compare_numbers(mk([603550]), mk([550, 603000]))["verdict"], "sum_match")
+        v = C._compare_numbers(mk([7]), mk([40]))
+        self.assertEqual((v["verdict"], v["only_a"], v["only_b"]), ("differ", [7], [40]))
+        self.assertEqual(C._compare_numbers(mk([]), mk([]))["verdict"], "none")
+
+    def test_vendored_table_is_consistent(self):
+        t = json.loads(C._NUMBERS_PATH.read_text(encoding="utf-8"))
+        for lang, by_key in t["forms"].items():
+            for key in by_key:
+                self.assertIn(key, t["values"][lang])
+        for lang, m in t["multipliers"].items():
+            for key in m:
+                self.assertIn(key, t["values"][lang])
+        for lang, forms in t["ambiguous_forms"].items():
+            listed = {f for fs in t["forms"][lang].values() for f in fs}
+            self.assertTrue(set(forms) <= listed, lang)
+
+
+# =====================================================================================================
+# comparison on the synthetic world
+# =====================================================================================================
+
+class CompareSyntheticTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.ctx = world_ctx()
+
+    def cv(self, ctx, book, c, v):
+        return C.compare_verse(ctx, book, c, v).to_dict()
+
+    def test_verse_record(self):
+        d = self.cv(self.ctx, "genesis", 1, 15)                                    # God, earth, heaven, make
+        self.assertEqual((d["kind"], d["book"], d["chapter"], d["verse"], d["label"]),
+                         ("saints_verse", "genesis", 1, 15, C.LABEL))
+        for lang in ("greek", "hebrew", "latin"):
+            x = d["langs"][lang]
+            self.assertEqual((x["status"], x["cardinality"]), (STATUS_ALIGNED, "1"))
+            self.assertEqual([r["ref"] for r in x["refs"]], [[1, 15]])
+            self.assertEqual(x["distribution"], "open")
+            self.assertEqual(x["pack_filing"], "complete")
+        self.assertEqual(d["langs"]["latin"]["text"], "deus terra caelum facit")
+        self.assertEqual([l["gloss"] for l in d["langs"]["hebrew"]["pack_lemmas"]], GLOSSES[:4])
+        p = d["pairs"]["heb-grc"]
+        self.assertEqual((p["status"], p["coverage"]["value"]), (STATUS_ALIGNED, 1.0))
+        self.assertEqual(p["coverage"]["a_to_b"]["bridgeable"], 4)
+        self.assertEqual(d["signals"], [])
+        self.assertEqual(d["latin_follows"]["summary"]["verdict"], "no_divergence")
+        self.assertEqual(json.loads(C.compare_verse(self.ctx, "genesis", 1, 15).to_json()), d)
+        self.assertEqual(C.compare_verse(self.ctx, "genesis", 1, 15)["kind"], "saints_verse")
+        with self.assertRaises(KeyError):
+            C.compare_verse(self.ctx, "genesis", 1, 99)
+
+    def test_greek_plus_and_latin_follows(self):
+        d = self.cv(self.ctx, "genesis", 1, 3)                                     # Greek adds 'heaven'
+        p = d["pairs"]["heb-grc"]
+        self.assertEqual(p["unmatched"]["a"], [])
+        plus, = p["unmatched"]["b"]
+        self.assertEqual((plus["lemma"], plus["gloss"], plus["partners"]), ("οὐρανός", "heaven", ["שָׁמַיִם"]))
+        self.assertEqual(p["coverage"]["b_to_a"]["value"], round(2 / 3, 4))
+        self.assertEqual(p["coverage"]["label"], "statistical")
+        lf = d["latin_follows"]
+        self.assertEqual(lf["status"], "computed")
+        item, = lf["items"]
+        self.assertEqual((item["lemma"], item["side"], item["verdict"]), ("οὐρανός", "greek_plus", "hebrew"))
+        self.assertEqual(lf["summary"]["verdict"], "hebrew")
+        self.assertEqual(lf["label"], C.HEURISTIC)
+
+    def test_numbers(self):
+        d = self.cv(self.ctx, "genesis", 1, 7)
+        self.assertEqual({l: n["values"] for l, n in d["numbers"].items()}, {"greek": [7], "hebrew": [7], "latin": [7]})
+        self.assertEqual({k: p["numbers"]["verdict"] for k, p in d["pairs"].items()},
+                         {"heb-grc": "match", "lat-grc": "match", "lat-heb": "match"})
+        d = self.cv(self.ctx, "genesis", 1, 11)
+        self.assertEqual({k: p["numbers"]["verdict"] for k, p in d["pairs"].items()},
+                         {"heb-grc": "match", "lat-grc": "differ", "lat-heb": "differ"})
+        self.assertEqual(sorted((s["pair"], s["signal"]) for s in d["signals"] if s["signal"].startswith("numbers")),
+                         [("lat-grc", "numbers_differ"), ("lat-heb", "numbers_differ")])
+
+    def test_proper_names(self):
+        d = self.cv(self.ctx, "genesis", 1, 13)
+        m, = d["pairs"]["heb-grc"]["names"]["matches"]
+        self.assertEqual((m["a_lemma"], m["b_lemma"], m["score"], m["bridged"]), ("אַבְרָהָם", "Ἀβραάμ", 1.0, False))
+        m, = d["pairs"]["lat-grc"]["names"]["matches"]
+        self.assertEqual((m["a_lemma"], m["b_lemma"]), ("Abraham", "Ἀβραάμ"))
+        self.assertEqual(d["pairs"]["heb-grc"]["names"]["threshold"], C.DEFAULT_THRESHOLDS["name_similarity"])
+        self.assertEqual(C.name_similarity("Abraam", "ʾAvraham"), 1.0)
+        self.assertLess(C.name_similarity("Moses", "Dauid"), C.DEFAULT_THRESHOLDS["name_similarity"])
+        self.assertEqual(C.name_key("Ph"), ("p", "p"))
+
+    def test_length_ratio_against_the_book_median(self):
+        self.assertEqual(C.book_median_ratio(self.ctx, "genesis", "hebrew", "greek"), 1.0)
+        d = self.cv(self.ctx, "genesis", 1, 31)
+        ln = d["pairs"]["heb-grc"]["length"]
+        self.assertEqual((ln["a_tokens"], ln["b_tokens"]), (5, 5 + 1 + len(FILLER)))
+        self.assertTrue(ln["outlier"])
+        self.assertEqual(ln["thresholds"], C.DEFAULT_THRESHOLDS["length_ratio"])
+        self.assertIn(("heb-grc", "length_ratio_outlier"), [(s["pair"], s["signal"]) for s in d["signals"]])
+        self.assertFalse(d["pairs"]["lat-heb"]["length"]["outlier"])
+
+    def test_low_lexical_coverage_threshold(self):
+        th = C.DEFAULT_THRESHOLDS["low_lexical_coverage"]
+        self.assertNotIn("placeholder", th["measured_on"])
+        self.assertTrue(all(0 < th[k] < 1 for k in ("heb-grc", "lat-grc", "lat-heb")))
+        ctx = world_ctx(thresholds={"low_lexical_coverage": {"heb-grc": 1.01}})
+        d = C.compare_verse(ctx, "genesis", 1, 15).to_dict()
+        p = d["pairs"]["heb-grc"]
+        self.assertEqual((p["status"], p["reason"]), (STATUS_UNCERTAIN, "low_lexical_coverage"))
+        sig, = [s for s in p["signals"] if s["signal"] == "low_lexical_coverage"]
+        self.assertEqual((sig["value"], sig["threshold"], sig["min_bridgeable"]), (1.0, 1.01, 3))
+        self.assertEqual(d["langs"]["hebrew"]["status"], STATUS_ALIGNED)           # the mapping is untouched
+        d = C.compare_verse(ctx, "genesis", 1, 3).to_dict()                         # 2 Hebrew lemmas: too few
+        self.assertEqual(d["pairs"]["heb-grc"]["status"], STATUS_ALIGNED)
+        self.assertEqual(ctx.thresholds["low_lexical_coverage"]["lat-grc"], th["lat-grc"])   # merged
+
+    def test_missing_material_in_one_export(self):
+        d = self.cv(self.ctx, "genesis", 1, 9)
+        self.assertEqual((d["langs"]["hebrew"]["status"], d["langs"]["hebrew"]["reason"]),
+                         (STATUS_MISSING_MATERIAL, "verse_absent_in_export"))
+        for name in ("heb-grc", "lat-heb"):
+            self.assertEqual(d["pairs"][name]["status"], STATUS_MISSING_MATERIAL)
+            self.assertIsNone(d["pairs"][name]["coverage"])
+        self.assertEqual(d["pairs"]["lat-grc"]["status"], STATUS_ALIGNED)
+        self.assertEqual(d["latin_follows"]["status"], "not_applicable")
+
+    def test_greek_apparatus_open_only(self):
+        d = self.cv(self.ctx, "genesis", 1, 5)
+        ap = d["apparatus"]
+        self.assertEqual(ap["caveat"], C.APPARATUS_CAVEAT)
+        self.assertIn("never a vote", ap["label"])
+        unit, = ap["units"]
+        self.assertEqual([(r["role"], r["reading"]) for r in unit["readings"]], [("lemma", "θεὸς"), ("variant", "οὐρανὸς")])
+        lemma, var = unit["readings"]
+        self.assertEqual((lemma["witnesses"], lemma["apparatus_only"]), ([SWETE, BRENTON], False))
+        self.assertEqual((var["witnesses"], var["apparatus_only"]), ([APP_SIGLUM], True))
+        self.assertEqual(var["distinct_lemmas"], ["οὐρανός"])
+        self.assertEqual([s["lemma"] for s in var["distinct_hebrew_support"]["supported"]], ["οὐρανός"])
+        self.assertEqual(var["distinct_latin_support"]["score"], 1.0)
+        blob = json.dumps(d, ensure_ascii=False)
+        for s in (fx.TIER5_SIGLUM, fx.NC_SIGLUM) + tuple(KNOWN_TIER5_SIGLA):
+            self.assertNotIn(s, blob)
+        full = C.compare_verse(world_ctx(open_only=False), "genesis", 1, 5).to_dict()
+        readings = full["apparatus"]["units"][0]["readings"]
+        self.assertEqual(len(readings), 4)
+        self.assertEqual(readings[2]["witness_distribution"], {fx.TIER5_SIGLUM: "local_only"})
+        self.assertIn(fx.NC_SIGLUM, json.dumps(full, ensure_ascii=False))
+
+    def test_context_never_weaker_than_open_only(self):
+        w = _World.get()
+        loose = exports.ExportsReader(w["paths"]["exports"], open_only=False)
+        ctx = C.CompareContext(loose, w["pack"], w["bridge"], w["lemmatizer"])
+        self.assertTrue(ctx.open_only)
+        self.assertTrue(ctx.reader.open_only)
+        self.assertEqual(ctx.describe()["open_only"], True)
+
+    def test_keyed_entries(self):
+        e_open = synthetic_keyed_entry()
+        e_vote = synthetic_keyed_entry(id="vote", voting=True)
+        e_local = synthetic_keyed_entry(id="local", distribution="local_only")
+        ctx = world_ctx(keyed=[e_open, e_vote, e_local])
+        got = C.compare_verse(ctx, "genesis", 1, 5).to_dict()["keyed_apparatus"]
+        self.assertEqual([g["id"] for g in got], ["synthetic-gen-001-005"])
+        self.assertEqual((got[0]["reading_as_printed"], got[0]["sigla_as_printed"], got[0]["voting"]),
+                         ("κυριος", ["A", "M"], False))
+        self.assertEqual(got[0]["label"], K.LABEL)
+        self.assertEqual(C.compare_verse(ctx, "genesis", 1, 6)["keyed_apparatus"], [])
+
+    def test_versional_witnesses_open_only(self):
+        def rec(rid, licence, text):
+            nv = R.NativeVerse("genesis", 1, 1, text, text, "synthetic slot")
+            return R.make_record(id=rid, title="Synthetic Targum " + rid, language="he", script="Hebr",
+                                 numbering="MT", licence=licence, kind="tsv", classification="arc",
+                                 verses={("genesis", 1, 1): nv}, books=("genesis",))
+        reg = R.VersionRegistry([rec("tg-open", "CC0", "open targum words"),
+                                 rec("tg-nc", "CC BY-NC 4.0", "noncommercial targum words")])
+        d = C.compare_verse(world_ctx(registry=reg), "genesis", 1, 1).to_dict()
+        fams = [(x["family"], x["version_id"], x["voting"]) for x in d["versions"]]
+        self.assertEqual(fams, [("targum", "tg-open", False)])
+        self.assertEqual(d["versions"][0]["text"], "open targum words")
+        self.assertNotIn("noncommercial", json.dumps(d, ensure_ascii=False))
+        full = C.compare_verse(world_ctx(open_only=False, registry=reg), "genesis", 1, 1).to_dict()
+        self.assertEqual(sorted(x["version_id"] for x in full["versions"]), ["tg-nc", "tg-open"])
+        only_nc = R.VersionRegistry([rec("tg-nc", "CC BY-NC 4.0", "noncommercial targum words")])
+        d = C.compare_verse(world_ctx(registry=only_nc), "genesis", 1, 1).to_dict()
+        self.assertEqual([(x["family"], x["status"], x["reason"]) for x in d["versions"]],
+                         [("targum", STATUS_MISSING_DATA, R.R_NOT_LOADED)])
+        d = C.compare_verse(world_ctx(registry=reg), "psalms", 9, 22).to_dict()
+        self.assertEqual([(x["family"], x["reason"]) for x in d["versions"]],
+                         [("targum", R.R_BOOK_NOT_COVERED), ("vulgate_hebps", R.R_NOT_LOADED)])
+
+    def test_families(self):
+        self.assertEqual(C.expected_families("genesis"), ["targum"])
+        self.assertEqual(C.expected_families("psalms"), ["targum", "vulgate_hebps"])
+        self.assertEqual(C.expected_families("hebrews"), ["peshitta"])
+        self.assertEqual(C.expected_families("sirach"), [])
+        mk = lambda **kw: mock.Mock(**{"classification": "", "title": "", "id": "", **kw})   # noqa: E731
+        self.assertEqual(C._family(mk(classification="arc")), "targum")
+        self.assertEqual(C._family(mk(id="Vulgate_HebPs", classification="lat-iuxta-hebraeos")), "vulgate_hebps")
+        self.assertEqual(C._family(mk(classification="syc")), "peshitta")
+        self.assertEqual(C._family(mk()), "other")
+
+    def test_psalm_9_22_and_the_superscriptions(self):
+        d = self.cv(self.ctx, "psalms", 9, 22)
+        h = d["langs"]["hebrew"]
+        self.assertEqual(([r["ref"] for r in h["refs"]], h["text"]), ([[10, 1]], "heb psalms 10:1"))
+        self.assertEqual(d["langs"]["greek"]["text"], "grc psalms 9:22")
+        d = self.cv(self.ctx, "psalms", 9, 1)
+        self.assertEqual({l: [r["ref"] for r in x["refs"]] for l, x in d["langs"].items()},
+                         {"greek": [[9, 1]], "hebrew": [[9, 1]], "latin": [[9, 1]]})
+        d = self.cv(self.ctx, "psalms", 10, 1)
+        self.assertEqual(([r["ref"] for r in d["langs"]["latin"]["refs"]], d["langs"]["latin"]["cardinality"]),
+                         ([[10, 1], [10, 2]], "many"))
+        self.assertEqual(d["langs"]["latin"]["text"], "lat psalms 10:1 lat psalms 10:2")
+        self.assertEqual(d["langs"]["hebrew"]["refs"][0]["ref"], [11, 1])
+
+    def test_hebrews_10_5(self):
+        d = self.cv(self.ctx, "hebrews", 10, 5)
+        self.assertEqual((d["langs"]["hebrew"]["status"], d["langs"]["hebrew"]["reason"]),
+                         (STATUS_MISSING_DATA, mapping.REASON_LANGUAGE_LACKS_BOOK))
+        self.assertEqual(d["pairs"]["heb-grc"]["status"], STATUS_MISSING_DATA)
+        self.assertEqual(d["pairs"]["lat-grc"]["status"], STATUS_ALIGNED)
+        self.assertEqual(d["langs"]["greek"]["text"], "σῶμα δὲ κατηρτίσω μοι")
+        self.assertEqual(d["apparatus"]["status"], "not_applicable")               # Greek OT apparatus only
+        self.assertEqual([(x["family"], x["reason"]) for x in d["versions"]], [("peshitta", R.R_NOT_LOADED)])
+        d = C.compare_verse(world_ctx(include_nt_apparatus=True), "hebrews", 10, 5).to_dict()
+        self.assertEqual(len(d["apparatus"]["units"]), 1)
+
+    def test_tobit(self):
+        d = self.cv(self.ctx, "tobit", 1, 1)
+        self.assertFalse(d["in_studio"])
+        for lang in ("greek", "hebrew", "latin"):
+            self.assertEqual((d["langs"][lang]["status"], d["langs"][lang]["reason"]),
+                             (STATUS_MISSING_DATA, mapping.REASON_BOOK_NOT_IN_STUDIO))
+        self.assertTrue(all(p["status"] == STATUS_MISSING_DATA for p in d["pairs"].values()))
+        b = C.compare_book(self.ctx, "tobit").to_dict()
+        self.assertEqual((b["status"], b["chapters"]), (STATUS_MISSING_DATA, []))
+        self.assertEqual(C.compare_chapter(self.ctx, "tobit", 1).to_dict()["rows"], [])
+
+    def test_chapter_inserts_source_only_rows(self):
+        ch = C.compare_chapter(self.ctx, "jeremiah", 40)
+        d = ch.to_dict()
+        kinds = [(r["kind"], r.get("verse"), r.get("source_ref")) for r in d["rows"]]
+        i = kinds.index(("saints_verse", 13, None))
+        # Hebrew 33:14-26 then Latin 33:14-26 (the Vulgate has them too), all after Saints 40:13
+        self.assertEqual([(r["kind"], r.get("lang"), r.get("source_ref")) for r in d["rows"][i + 1:]],
+                         [("source_only", "hebrew", [33, v]) for v in range(14, 27)]
+                         + [("source_only", "latin", [33, v]) for v in range(14, 27)])
+        row = d["rows"][i + 1]
+        self.assertEqual((row["lang"], row["after_saints"], row["text"], row["status"], row["export_status"]),
+                         ("hebrew", [40, 13], "heb jeremiah 33:14", STATUS_MISSING_MATERIAL, "present"))
+        lat = d["rows"][i + 14]
+        self.assertEqual((lat["text"], lat["export_status"], lat["licence"]), ("", STATUS_MISSING_DATA, None))
+        self.assertEqual((d["rows_saints"], d["rows_source_only"]), (13, 26))
+        self.assertEqual(d["rows"][0]["langs"]["hebrew"]["refs"][0]["ref"], [33, 1])
+        self.assertEqual(d["rows"][0]["langs"]["greek"]["status"], STATUS_MISSING_DATA)   # no Greek file
+        self.assertEqual(ch.rows[i + 1].kind, "source_only")
+
+    def test_book_and_iteration(self):
+        b = C.compare_book(self.ctx, "genesis", chapters=[1])
+        d = b.to_dict()
+        self.assertEqual((d["book"], d["chapters_compared"]), ("genesis", 1))
+        self.assertEqual(sum(d["status_counts"]["greek"].values()), 31)
+        self.assertEqual(d["status_counts"]["hebrew"], {STATUS_ALIGNED: 30, STATUS_MISSING_MATERIAL: 1})
+        self.assertIn("seconds", d)
+        self.assertEqual(len(b.chapters[0].rows), 31)
+        n = sum(1 for _ in C.iter_verse_comparisons(self.ctx, ["ruth"]))
+        self.assertEqual(n, len(mapping.book_rows("ruth")))
+        m = C.measure_coverage_thresholds(self.ctx, ["genesis"])
+        self.assertEqual(m["pairs"]["lat-grc"]["threshold"], 1.0)
+        self.assertGreater(m["pairs"]["lat-grc"]["n"], 0)
+
+
+# =====================================================================================================
+# real data
+# =====================================================================================================
+
+_REAL_EXPORTS = exports.default_exports_root()
+_HAVE_EXPORTS = all((_REAL_EXPORTS / d).is_dir() for d in exports.EXPORT_DIRS.values())
+_REAL_PACK = pack.default_pack_dir()
+_HAVE_PACK = all((_REAL_PACK / pack.pack_file(l)).is_file() for l in ("greek", "hebrew", "latin"))
+
+
+def _cache_dir() -> Path:
+    env = os.environ.get("CTS_TRILINGUAL_TEST_CACHE")
+    if env:
+        p = Path(env).resolve()
+        if ROOT not in p.parents and p != ROOT:
+            p.mkdir(parents=True, exist_ok=True)
+            return p
+    return Path(tempfile.mkdtemp(prefix="real_cache_", dir=_SANDBOX))
+
+
+@unittest.skipUnless(_HAVE_EXPORTS and _HAVE_PACK, "committed chapter exports / Concordance pack not found")
+class RealDataTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cache = _cache_dir()
+        cls.ctx = C.CompareContext.default(bridge_cache=cache / "bridge.json.gz",
+                                           lemmatizer_cache=cache / "lemmatizer.json.gz")
+
+    def cv(self, book, c, v):
+        return C.compare_verse(self.ctx, book, c, v).to_dict()
+
+    def _raw(self, lang, book, ch, v):
+        path = self.ctx.reader.chapter_files(lang, book)[ch]
+        data = json.loads(path.read_text(encoding="utf-8"))
+        return next(x["critical_text"] for x in data["verses"] if x["verse"] == v)
+
+    def test_bridge_sanity_pairs(self):
+        br, pk = self.ctx.bridge, self.ctx.pack
+        for (a, ka), (b, kb) in [(("hebrew", "H3068"), ("greek", "G2962")), (("hebrew", "H0430"), ("greek", "G2316")),
+                                 (("latin", "lat:deus"), ("greek", "G2316")),
+                                 (("latin", "lat:dominus"), ("greek", "G2962")),
+                                 (("latin", "lat:rex"), ("greek", "G0935")), (("latin", "lat:terra"), ("greek", "G1093")),
+                                 (("hebrew", "H0776"), ("greek", "G1093")), (("hebrew", "H4428"), ("greek", "G0935"))]:
+            ia, ib = pk.lang(a).lemma(ka).id, pk.lang(b).lemma(kb).id
+            ln = br.find(a, ia, b, ib)
+            self.assertIsNotNone(ln, (ka, kb))
+            self.assertTrue(ln.linked, (ka, kb))
+            self.assertEqual(ln.rank, 1, (ka, kb))
+            self.assertGreaterEqual(ln.cooc, B.DEFAULT_PARAMS["min_cooc"])
+            self.assertIn(ib, br.partners(a, ia, b))
+
+    def test_number_words_exist_in_the_pack(self):
+        t = json.loads(C._NUMBERS_PATH.read_text(encoding="utf-8"))
+        for lang, keys in t["values"].items():
+            for key in keys:
+                self.assertIsNotNone(self.ctx.pack.lang(lang).lemma(key), (lang, key))
+
+    def test_psalm_9_22_is_hebrew_10_1_and_superscriptions(self):
+        d = self.cv("psalms", 9, 22)
+        h = d["langs"]["hebrew"]
+        self.assertEqual([r["ref"] for r in h["refs"]], [[10, 1]])
+        self.assertEqual(h["text"], self._raw("hebrew", "psalms", 10, 1))
+        self.assertTrue(_consonants(h["text"]).startswith("למה"))
+        self.assertIn(_nfc("ἀφέστηκας"), _nfc(d["langs"]["greek"]["text"]))
+        self.assertIn("recessisti", d["langs"]["latin"]["text"])
+        self.assertEqual(d["pairs"]["heb-grc"]["status"], STATUS_ALIGNED)
+        d = self.cv("psalms", 9, 1)
+        self.assertEqual({l: [r["ref"] for r in x["refs"]] for l, x in d["langs"].items()},
+                         {"greek": [[9, 1]], "hebrew": [[9, 1]], "latin": [[9, 1]]})
+        self.assertIn("למנצח", _consonants(d["langs"]["hebrew"]["text"]))
+        self.assertIn(_nfc("κρυφίων"), _nfc(d["langs"]["greek"]["text"]))
+        d = self.cv("psalms", 10, 1)
+        self.assertEqual([r["ref"] for r in d["langs"]["latin"]["refs"]], [[10, 1], [10, 2]])
+        self.assertTrue(d["langs"]["latin"]["text"].startswith("In finem. Psalmus David."))
+        self.assertEqual(d["langs"]["hebrew"]["refs"][0]["ref"], [11, 1])
+
+    def test_daniel_3_additions_are_missing_material_in_hebrew(self):
+        for v in range(24, 91):
+            d = self.cv("daniel", 3, v)
+            self.assertEqual(d["langs"]["hebrew"]["status"], STATUS_MISSING_MATERIAL, v)
+            self.assertEqual(d["pairs"]["heb-grc"]["status"], STATUS_MISSING_MATERIAL, v)
+            self.assertNotEqual(d["langs"]["latin"]["status"], STATUS_MISSING_DATA, v)
+            if not 67 <= v <= 70:
+                self.assertTrue(d["langs"]["greek"]["text"], v)
+        d = self.cv("daniel", 3, 24)
+        self.assertIn(_nfc("περιεπάτουν"), _nfc(d["langs"]["greek"]["text"]))
+        self.assertEqual(d["pairs"]["lat-grc"]["status"], STATUS_ALIGNED)
+
+    def test_daniel_4_theodotion_text_old_greek_apparatus_only(self):
+        d = self.cv("daniel", 4, 4)
+        g = d["langs"]["greek"]
+        self.assertEqual([r["ref"] for r in g["refs"]], [[4, 4]])
+        self.assertTrue(any("Theodotion" in n for n in g["notes"]))
+        self.assertEqual(g["text"], self._raw("greek", "daniel", 4, 4))           # the critical (Theodotion) text
+        og = [r for u in d["apparatus"]["units"] for r in u["readings"] if "OG-Daniel" in r["witnesses"]]
+        self.assertTrue(og)
+        for r in og:
+            self.assertEqual(r["role"], "variant")
+            self.assertTrue(r["apparatus_only"])
+            if not r["omission"]:
+                self.assertNotEqual(_nfc(r["reading"]), _nfc(g["text"]))           # an entry, not the text
+        texts = json.dumps(d["langs"], ensure_ascii=False)
+        self.assertNotIn("OG-Daniel", texts)                                        # never witness text
+        ch = C.compare_chapter(self.ctx, "daniel", 4).to_dict()
+        rows = [(r["kind"], r.get("verse"), r.get("source_ref")) for r in ch["rows"]]
+        i = rows.index(("saints_verse", 5, None))
+        self.assertEqual(rows[i + 1:i + 5], [("source_only", None, [4, v]) for v in (6, 7, 8, 9)])
+        so = ch["rows"][i + 1]
+        self.assertEqual((so["lang"], so["text"]), ("greek", self._raw("greek", "daniel", 4, 6)))
+
+    def test_jeremiah_33_14_after_saints_40_13(self):
+        d = C.compare_chapter(self.ctx, "jeremiah", 40).to_dict()
+        rows = [(r["kind"], r.get("verse"), r.get("lang"), r.get("source_ref")) for r in d["rows"]]
+        i = rows.index(("saints_verse", 13, None, None))
+        self.assertEqual(rows[i + 1:i + 14], [("source_only", None, "hebrew", [33, v]) for v in range(14, 27)])
+        row = d["rows"][i + 1]
+        self.assertEqual(row["after_saints"], [40, 13])
+        self.assertEqual(row["text"], self._raw("hebrew", "jeremiah", 33, 14))
+        self.assertEqual(row["reason"], mapping.REASON_NO_SAINTS_COUNTERPART)
+
+    def test_tobit_missing_data(self):
+        d = self.cv("tobit", 1, 1)
+        self.assertEqual({l: (x["status"], x["reason"]) for l, x in d["langs"].items()},
+                         {l: (STATUS_MISSING_DATA, mapping.REASON_BOOK_NOT_IN_STUDIO) for l in ("greek", "hebrew", "latin")})
+
+    def test_latin_numbers_27_3_shared_by_two_saints_verses(self):
+        seen = {}
+        for v in (3, 4):
+            lat = self.cv("numbers", 27, v)["langs"]["latin"]
+            ref, = lat["refs"]
+            self.assertEqual((ref["ref"], ref["shared"], ref["saints_targets"]), ([27, 3], True, [[27, 3], [27, 4]]))
+            self.assertEqual(lat["status"], STATUS_UNCERTAIN)
+            self.assertEqual(lat["text"], self._raw("latin", "numbers", 27, 3))
+            seen[v] = (ref["primary"], lat["pack_filing"])
+        self.assertEqual(seen[3][0], True)
+        self.assertEqual(seen[4], (False, "secondary_target"))
+
+    def test_hebrews_10_5(self):
+        d = self.cv("hebrews", 10, 5)
+        self.assertEqual((d["langs"]["hebrew"]["status"], d["langs"]["hebrew"]["reason"]),
+                         (STATUS_MISSING_DATA, mapping.REASON_LANGUAGE_LACKS_BOOK))
+        self.assertEqual(d["pairs"]["heb-grc"]["status"], STATUS_MISSING_DATA)
+        p = d["pairs"]["lat-grc"]
+        self.assertEqual(p["status"], STATUS_ALIGNED)
+        self.assertIsNotNone(p["coverage"]["value"])
+        self.assertIn(_nfc("σῶμα"), _nfc(d["langs"]["greek"]["text"]))
+        self.assertIn("corpus autem aptasti mihi", d["langs"]["latin"]["text"])
+        self.assertEqual(d["apparatus"]["status"], "not_applicable")
+
+    def test_genesis_7_4_keyed_brooke_mclean_entry(self):
+        d = self.cv("genesis", 7, 4)
+        e, = d["keyed_apparatus"]
+        self.assertEqual((e["reading_as_printed"], e["sigla_as_printed"], e["voting"], e["classification"]),
+                         ("αναστεμα", ["A"], False, "orthographic"))
+        self.assertEqual(e["reading_as_printed"].encode("utf-8"),
+                         b"\xce\xb1\xce\xbd\xce\xb1\xcf\x83\xcf\x84\xce\xb5\xce\xbc\xce\xb1")
+        self.assertEqual(e["label"], K.LABEL)
+        self.assertEqual({l: n["values"] for l, n in d["numbers"].items()},
+                         {"greek": [7, 40, 40], "hebrew": [7, 40, 40], "latin": [7, 40, 40]})
+        blob = json.dumps(d, ensure_ascii=False)
+        for s in KNOWN_TIER5_SIGLA:
+            self.assertNotIn(s, blob)
+
+    def test_numbers_1_46(self):
+        d = self.cv("numbers", 1, 46)
+        self.assertEqual({l: n["values"] for l, n in d["numbers"].items()},
+                         {"greek": [603550], "hebrew": [603550], "latin": [550, 603000]})
+        self.assertEqual({k: p["numbers"]["verdict"] for k, p in d["pairs"].items()},
+                         {"heb-grc": "match", "lat-grc": "sum_match", "lat-heb": "sum_match"})
+
+
+if __name__ == "__main__":
+    unittest.main()

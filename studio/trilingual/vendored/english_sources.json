@@ -1,0 +1,862 @@
+{
+ "schema": "saints-trilingual-english-sources/v1",
+ "description": "Pinned source metadata for the Saints English (the only official English of Saints.Bible) read by studio.trilingual.english: repository, commit, raw-URL template and, per book, the path and git blob SHA-1 of <slug>/<Book>.txt and <slug>/verses.json at that commit. Metadata only: no English text is stored here.",
+ "repository": "Dotty777/Greek-Translation",
+ "commit": "9bd952d74c86baacf14e3753d67842393f0d0e69",
+ "branch": "main",
+ "pinned_on": "2026-12-05",
+ "pinned_how": "git ls-remote https://github.com/Dotty777/Greek-Translation main -> 9bd952d74c86baacf14e3753d67842393f0d0e69 (5 Dec 2026); paths, sizes and git blob SHA-1 from the GitHub git/trees API at that commit (recursive, not truncated, 9,432 entries). The 14 sample .txt files and 19 verses.json files used by the tests were checked against these blob SHA-1s (all equal).",
+ "raw_url_template": "https://raw.githubusercontent.com/Dotty777/Greek-Translation/{commit}/{path}",
+ "folder_rule": "the folder is the lowercase Saints.Bible slug (e.g. 'song-of-songs'); a capitalised folder returns 404",
+ "retired_folders": [
+  "Modern-English-NT",
+  "Modern-English-OT",
+  "Modern-English-Pilot"
+ ],
+ "retired_note": "Saints English is the only official English translation; the Modern-English-* folders are retired and are never read or fetched (build spec, round 2).",
+ "licence": "none stated (no LICENSE file at the pinned commit; GitHub reports no licence)",
+ "licence_note": "The owner's own translation, published on Saints.Bible. With no stated licence the layer's rule 6 treats the text as local_only unless the owner declares it open (EnglishBook.distribution, env CTS_TRILINGUAL_ENGLISH_OPEN=1 or owner_declares_open=True).",
+ "distribution_default": "local_only",
+ "books": {
+  "1-chronicles": {
+   "txt": {
+    "path": "1-chronicles/1-Chronicles.txt",
+    "git_blob_sha1": "b50bc89c7c2565ec2c45503788e601d93f094574",
+    "size": 103708
+   },
+   "verses_json": {
+    "path": "1-chronicles/verses.json",
+    "git_blob_sha1": "2101f758b42ee75471f73d6e75912dbe9090a35b",
+    "size": 333264
+   }
+  },
+  "1-corinthians": {
+   "txt": {
+    "path": "1-corinthians/1-Corinthians.txt",
+    "git_blob_sha1": "b042ff9f61606003ab73fa5f23ec4c6c4d3e0d1b",
+    "size": 51165
+   },
+   "verses_json": {
+    "path": "1-corinthians/verses.json",
+    "git_blob_sha1": "5b11184ef872b9480dc4a1e7b63b078173f85545",
+    "size": 162936
+   }
+  },
+  "1-john": {
+   "txt": {
+    "path": "1-john/1-John.txt",
+    "git_blob_sha1": "deaf4e3bdaf2cb05a8bf71ba475f1988a9201214",
+    "size": 14016
+   },
+   "verses_json": {
+    "path": "1-john/verses.json",
+    "git_blob_sha1": "d5165122b8928b87c7fc9b31f9e9d1249e6b44c7",
+    "size": 41656
+   }
+  },
+  "1-kings": {
+   "txt": {
+    "path": "1-kings/1-Kings.txt",
+    "git_blob_sha1": "a319e8ab61ce331c81850169cdaffba475e01210",
+    "size": 125620
+   },
+   "verses_json": {
+    "path": "1-kings/verses.json",
+    "git_blob_sha1": "00f7db4eede7e186cc8b7986b2249079495b4cc2",
+    "size": 357508
+   }
+  },
+  "1-maccabees": {
+   "txt": {
+    "path": "1-maccabees/1-Maccabees.txt",
+    "git_blob_sha1": "f2d4b7111140f6726db49e22fde8eb740334ef06",
+    "size": 117644
+   },
+   "verses_json": {
+    "path": "1-maccabees/verses.json",
+    "git_blob_sha1": "41754e1990877ca2270f272220676773bd179b3c",
+    "size": 356558
+   }
+  },
+  "1-peter": {
+   "txt": {
+    "path": "1-peter/1-Peter.txt",
+    "git_blob_sha1": "b9a868f544ce6dec6ca4c7565bc9275e574312e4",
+    "size": 14178
+   },
+   "verses_json": {
+    "path": "1-peter/verses.json",
+    "git_blob_sha1": "a94a3d7b44548a8da0ac148e194adcdcbe63c01d",
+    "size": 42084
+   }
+  },
+  "1-samuel": {
+   "txt": {
+    "path": "1-samuel/1-Samuel.txt",
+    "git_blob_sha1": "82d26283faad616070340f06b6bc03398764ce34",
+    "size": 121335
+   },
+   "verses_json": {
+    "path": "1-samuel/verses.json",
+    "git_blob_sha1": "c7606f25f6b3fcff60b173f36fe520dbb050a540",
+    "size": 345764
+   }
+  },
+  "1-thessalonians": {
+   "txt": {
+    "path": "1-thessalonians/1-Thessalonians.txt",
+    "git_blob_sha1": "2d590c09eed308259b45b0152c245e68393c0d0b",
+    "size": 10618
+   },
+   "verses_json": {
+    "path": "1-thessalonians/verses.json",
+    "git_blob_sha1": "b38e8fb5397287f6648d6fd67faa7348d226bd1b",
+    "size": 33684
+   }
+  },
+  "1-timothy": {
+   "txt": {
+    "path": "1-timothy/1-Timothy.txt",
+    "git_blob_sha1": "ccf189c09b1801e66757367747184f78b65183c7",
+    "size": 13501
+   },
+   "verses_json": {
+    "path": "1-timothy/verses.json",
+    "git_blob_sha1": "02e0778c9eed12dfc0a8ca4552efbd5537e5a20b",
+    "size": 42226
+   }
+  },
+  "2-chronicles": {
+   "txt": {
+    "path": "2-chronicles/2-Chronicles.txt",
+    "git_blob_sha1": "d6491b70859c55997a96986189ac4e129f71ef8d",
+    "size": 133352
+   },
+   "verses_json": {
+    "path": "2-chronicles/verses.json",
+    "git_blob_sha1": "c1c5ed31124f98b1fba4823ec02afc0aee20f582",
+    "size": 381375
+   }
+  },
+  "2-corinthians": {
+   "txt": {
+    "path": "2-corinthians/2-Corinthians.txt",
+    "git_blob_sha1": "2cc830266d317688040f146fc705d5d9b8d38b30",
+    "size": 33389
+   },
+   "verses_json": {
+    "path": "2-corinthians/verses.json",
+    "git_blob_sha1": "2b83f1dc75d862ddb0a0a9fdbdbd63fc2682c346",
+    "size": 103008
+   }
+  },
+  "2-john": {
+   "txt": {
+    "path": "2-john/2-John.txt",
+    "git_blob_sha1": "5242153a92bd3dfdf77b44818dc6d1f5995d0e5a",
+    "size": 2248
+   },
+   "verses_json": {
+    "path": "2-john/verses.json",
+    "git_blob_sha1": "e308b9b59c710654550948423929144f2c156896",
+    "size": 5684
+   }
+  },
+  "2-kings": {
+   "txt": {
+    "path": "2-kings/2-Kings.txt",
+    "git_blob_sha1": "e35d72f569b9b7be5db244983d5cb89c52bf5044",
+    "size": 116611
+   },
+   "verses_json": {
+    "path": "2-kings/verses.json",
+    "git_blob_sha1": "2cd20f65a020ea02f6ccdda727d47c2feb2dbb55",
+    "size": 327986
+   }
+  },
+  "2-maccabees": {
+   "txt": {
+    "path": "2-maccabees/2-Maccabees.txt",
+    "git_blob_sha1": "4c5e9637441a7e78fcaf474a6fea11941d8d6ba8",
+    "size": 88343
+   },
+   "verses_json": {
+    "path": "2-maccabees/verses.json",
+    "git_blob_sha1": "7f54b48b4e284348aa8918b1cb14cd4300d227c2",
+    "size": 250484
+   }
+  },
+  "2-peter": {
+   "txt": {
+    "path": "2-peter/2-Peter.txt",
+    "git_blob_sha1": "1becdfbcfff81b8273500843e9065949b838d14c",
+    "size": 9488
+   },
+   "verses_json": {
+    "path": "2-peter/verses.json",
+    "git_blob_sha1": "4f2eb3a0b1cf30ce38641beba7e29ef2747f24e1",
+    "size": 26688
+   }
+  },
+  "2-samuel": {
+   "txt": {
+    "path": "2-samuel/2-Samuel.txt",
+    "git_blob_sha1": "7350f0fd6fdbaa3852329228254d920df408a8ca",
+    "size": 106227
+   },
+   "verses_json": {
+    "path": "2-samuel/verses.json",
+    "git_blob_sha1": "45c2375e2a91962e0f2b548c746560498b9b39f5",
+    "size": 304357
+   }
+  },
+  "2-thessalonians": {
+   "txt": {
+    "path": "2-thessalonians/2-Thessalonians.txt",
+    "git_blob_sha1": "a0f1740a3862de19f3c362f089994d537e41c792",
+    "size": 6373
+   },
+   "verses_json": {
+    "path": "2-thessalonians/verses.json",
+    "git_blob_sha1": "288f9670bb220cb4f5261ed43123800cbf81f400",
+    "size": 19090
+   }
+  },
+  "2-timothy": {
+   "txt": {
+    "path": "2-timothy/2-Timothy.txt",
+    "git_blob_sha1": "9b9ec4183c05befc422546caea10abe424cbd3b3",
+    "size": 9772
+   },
+   "verses_json": {
+    "path": "2-timothy/verses.json",
+    "git_blob_sha1": "5610758e3fe600b3819a62671c01cc6ce2458b60",
+    "size": 30428
+   }
+  },
+  "3-john": {
+   "txt": {
+    "path": "3-john/3-John.txt",
+    "git_blob_sha1": "9816d683aecf3e3cfad1112e00f47852fe53ab3a",
+    "size": 2306
+   },
+   "verses_json": {
+    "path": "3-john/verses.json",
+    "git_blob_sha1": "4f1d47f6a6209d1776fd733aa7ac1074b81231a4",
+    "size": 6046
+   }
+  },
+  "acts": {
+   "txt": {
+    "path": "acts/Acts.txt",
+    "git_blob_sha1": "76e5e543e37894664e67f6c042eb782eea9eaaef",
+    "size": 126968
+   },
+   "verses_json": {
+    "path": "acts/verses.json",
+    "git_blob_sha1": "e42eed0ff911e6ca2f0d5092fd38b496138ca58e",
+    "size": 382488
+   }
+  },
+  "amos": {
+   "txt": {
+    "path": "amos/Amos.txt",
+    "git_blob_sha1": "161d39fef1cbcde1a58429dcf7b20f811e7a7d04",
+    "size": 21968
+   },
+   "verses_json": {
+    "path": "amos/verses.json",
+    "git_blob_sha1": "93448e10e7339f7c6765e364f1d20b7cf7aadc88",
+    "size": 63494
+   }
+  },
+  "colossians": {
+   "txt": {
+    "path": "colossians/Colossians.txt",
+    "git_blob_sha1": "ed039bb4a6c9db7141edfe352a7e24ccc2e14674",
+    "size": 11745
+   },
+   "verses_json": {
+    "path": "colossians/verses.json",
+    "git_blob_sha1": "5e135d4d842ec8c19239abac374b1cbb547e0844",
+    "size": 35980
+   }
+  },
+  "daniel": {
+   "txt": {
+    "path": "daniel/Daniel.txt",
+    "git_blob_sha1": "f50c02098d866fa22e46440c03343c2880118f9e",
+    "size": 80383
+   },
+   "verses_json": {
+    "path": "daniel/verses.json",
+    "git_blob_sha1": "a5f238b35d6182e1e913dff88715e3870fbfb229",
+    "size": 222528
+   }
+  },
+  "deuteronomy": {
+   "txt": {
+    "path": "deuteronomy/Deuteronomy.txt",
+    "git_blob_sha1": "d6c12be377022d4883a92cff1e87993676ab4332",
+    "size": 158738
+   },
+   "verses_json": {
+    "path": "deuteronomy/verses.json",
+    "git_blob_sha1": "eb8309b456e5b6b87e756a4ff457a02237be00fb",
+    "size": 243585
+   }
+  },
+  "ecclesiastes": {
+   "txt": {
+    "path": "ecclesiastes/Ecclesiastes.txt",
+    "git_blob_sha1": "32d1bbe2e816d63feee34c909fc5611ce0e1e7d1",
+    "size": 28812
+   },
+   "verses_json": {
+    "path": "ecclesiastes/verses.json",
+    "git_blob_sha1": "48f381cd900cf9fee506ab8b3eeb02bbfdc242b3",
+    "size": 88938
+   }
+  },
+  "ephesians": {
+   "txt": {
+    "path": "ephesians/Ephesians.txt",
+    "git_blob_sha1": "2e8c0348d776ef7366b4e3d84dcc291558cfe729",
+    "size": 17481
+   },
+   "verses_json": {
+    "path": "ephesians/verses.json",
+    "git_blob_sha1": "5dff863a35c294f5f0377e58fd6553054c5d06b6",
+    "size": 55478
+   }
+  },
+  "esther": {
+   "txt": {
+    "path": "esther/Esther.txt",
+    "git_blob_sha1": "35cea03503633028bda31f1eebba2617810cc7d7",
+    "size": 39915
+   },
+   "verses_json": {
+    "path": "esther/verses.json",
+    "git_blob_sha1": "6df661a54d219eb4f3f340cfca93a84ee8a120ed",
+    "size": 111012
+   }
+  },
+  "exodus": {
+   "txt": {
+    "path": "exodus/Exodus.txt",
+    "git_blob_sha1": "0190e7c1bc743cf623a89494ca78aa1437e2bb7f",
+    "size": 158932
+   },
+   "verses_json": {
+    "path": "exodus/verses.json",
+    "git_blob_sha1": "10d700d84ea79ee19c32481f88ebc6c3d046a975",
+    "size": 331143
+   }
+  },
+  "ezekiel": {
+   "txt": {
+    "path": "ezekiel/Ezekiel.txt",
+    "git_blob_sha1": "abcd9007491ed37604bdb7d5d1247b646ba537c4",
+    "size": 189632
+   },
+   "verses_json": {
+    "path": "ezekiel/verses.json",
+    "git_blob_sha1": "b0ef2643ca9eec85f56f1b44e516672ca81e8b3d",
+    "size": 549181
+   }
+  },
+  "ezra": {
+   "txt": {
+    "path": "ezra/Ezra.txt",
+    "git_blob_sha1": "95d2c5551cc3540153868e9d5a7ae921efcebcec",
+    "size": 38875
+   },
+   "verses_json": {
+    "path": "ezra/verses.json",
+    "git_blob_sha1": "7556e4111c7d9cf947f31760284b62f5edca9302",
+    "size": 113340
+   }
+  },
+  "galatians": {
+   "txt": {
+    "path": "galatians/Galatians.txt",
+    "git_blob_sha1": "04771506aa1a7504dd818ae9698a54398461f3be",
+    "size": 17601
+   },
+   "verses_json": {
+    "path": "galatians/verses.json",
+    "git_blob_sha1": "1f559ceb0168206d5a0c1994096b5ebfb50897b5",
+    "size": 54962
+   }
+  },
+  "genesis": {
+   "txt": {
+    "path": "genesis/Genesis.txt",
+    "git_blob_sha1": "3d01bb374fc1f8d1e51a657fec547faefc293135",
+    "size": 208273
+   },
+   "verses_json": {
+    "path": "genesis/verses.json",
+    "git_blob_sha1": "cb03fe4a864c66380de2577e70a74b0c87a62886",
+    "size": 435355
+   }
+  },
+  "habakkuk": {
+   "txt": {
+    "path": "habakkuk/Habakkuk.txt",
+    "git_blob_sha1": "eb2654578572d041d7be35461917a4acc6f7e21e",
+    "size": 8329
+   },
+   "verses_json": {
+    "path": "habakkuk/verses.json",
+    "git_blob_sha1": "063a4d3ef92c24ad68dc9ab29277e898efb3e22e",
+    "size": 23878
+   }
+  },
+  "haggai": {
+   "txt": {
+    "path": "haggai/Haggai.txt",
+    "git_blob_sha1": "6b9b36e937f008b5b6880df7a745c89e661babfe",
+    "size": 6490
+   },
+   "verses_json": {
+    "path": "haggai/verses.json",
+    "git_blob_sha1": "b9623d3c2c80b65db6366f940ccbb200a2c4ba5d",
+    "size": 17598
+   }
+  },
+  "hebrews": {
+   "txt": {
+    "path": "hebrews/Hebrews.txt",
+    "git_blob_sha1": "f56698ba93d081d659ced66790c400b33780faff",
+    "size": 38829
+   },
+   "verses_json": {
+    "path": "hebrews/verses.json",
+    "git_blob_sha1": "9ad24eed19e8adcd5d206adeff4987038d035a93",
+    "size": 118186
+   }
+  },
+  "hosea": {
+   "txt": {
+    "path": "hosea/Hosea.txt",
+    "git_blob_sha1": "9fea530fce4ad918e0c8e2ccc94ff5c176ba48ad",
+    "size": 27924
+   },
+   "verses_json": {
+    "path": "hosea/verses.json",
+    "git_blob_sha1": "2001b9acc2907fe3e35437ddf342c38f8e060f59",
+    "size": 83173
+   }
+  },
+  "isaiah": {
+   "txt": {
+    "path": "isaiah/Isaiah.txt",
+    "git_blob_sha1": "6b1e5a0c0d8e5139ea74888a9ad246e169d48689",
+    "size": 183464
+   },
+   "verses_json": {
+    "path": "isaiah/verses.json",
+    "git_blob_sha1": "cdaf7ebfe417953d5f985f1e7e06d96dd697658c",
+    "size": 543469
+   }
+  },
+  "james": {
+   "txt": {
+    "path": "james/James.txt",
+    "git_blob_sha1": "894e28887b81e53fd6cb7ee364e7a3d3225d1879",
+    "size": 13210
+   },
+   "verses_json": {
+    "path": "james/verses.json",
+    "git_blob_sha1": "cc539b33b0fa3b9f0b2237961c0b3e99e5571e02",
+    "size": 40306
+   }
+  },
+  "jeremiah": {
+   "txt": {
+    "path": "jeremiah/Jeremiah.txt",
+    "git_blob_sha1": "dad65934b4ad8c2f297e3aa85e1380dc7103b2bf",
+    "size": 186384
+   },
+   "verses_json": {
+    "path": "jeremiah/verses.json",
+    "git_blob_sha1": "1b5ee4d35f52a584de692ac387fa5b0965183b68",
+    "size": 548693
+   }
+  },
+  "job": {
+   "txt": {
+    "path": "job/Job.txt",
+    "git_blob_sha1": "f03fdc20aa87cbed61a61dd31e6a7f78b24a5385",
+    "size": 100979
+   },
+   "verses_json": {
+    "path": "job/verses.json",
+    "git_blob_sha1": "07361990c34eac0a99553b11dd9d4b2482c3b37f",
+    "size": 342165
+   }
+  },
+  "joel": {
+   "txt": {
+    "path": "joel/Joel.txt",
+    "git_blob_sha1": "30b122ed1e3640e14c997a91741094a6b480ec1a",
+    "size": 11099
+   },
+   "verses_json": {
+    "path": "joel/verses.json",
+    "git_blob_sha1": "a0937b500e0c9ae37557ed4c84cbe39ecd5125be",
+    "size": 31533
+   }
+  },
+  "john": {
+   "txt": {
+    "path": "john/John.txt",
+    "git_blob_sha1": "2815ca6ccc9e9f9a9287ef94d5153d799721b6c4",
+    "size": 103218
+   },
+   "verses_json": {
+    "path": "john/verses.json",
+    "git_blob_sha1": "23685e2856ebeab2347c058309fecd009cc11fee",
+    "size": 318374
+   }
+  },
+  "jonah": {
+   "txt": {
+    "path": "jonah/Jonah.txt",
+    "git_blob_sha1": "0c489a84b17bdbfeb722a7fb87722e8e74fc02cd",
+    "size": 7069
+   },
+   "verses_json": {
+    "path": "jonah/verses.json",
+    "git_blob_sha1": "b2f33077a19167cd7c2c8cdb48562b942ce91380",
+    "size": 20495
+   }
+  },
+  "joshua": {
+   "txt": {
+    "path": "joshua/Joshua.txt",
+    "git_blob_sha1": "d28611e13d638f5f75fe5affb7061aae9b161e31",
+    "size": 91469
+   },
+   "verses_json": {
+    "path": "joshua/verses.json",
+    "git_blob_sha1": "20323ec8aab28987867dca2e8102276d626ad33e",
+    "size": 162833
+   }
+  },
+  "jude": {
+   "txt": {
+    "path": "jude/Jude.txt",
+    "git_blob_sha1": "59bb449f473d213326bb2974f91d9cde694b86ca",
+    "size": 4296
+   },
+   "verses_json": {
+    "path": "jude/verses.json",
+    "git_blob_sha1": "5527c8487028c457ae7feb94a41af6504db1e1eb",
+    "size": 11208
+   }
+  },
+  "judges": {
+   "txt": {
+    "path": "judges/Judges.txt",
+    "git_blob_sha1": "527b6365370c1c00f09b7a976d794475942761c1",
+    "size": 96547
+   },
+   "verses_json": {
+    "path": "judges/verses.json",
+    "git_blob_sha1": "09fb1589032e5367d2f1f0081d1060fdd601f88f",
+    "size": 162860
+   }
+  },
+  "lamentations": {
+   "txt": {
+    "path": "lamentations/Lamentations.txt",
+    "git_blob_sha1": "04298a53744926e21efb47f51c9bcf39059be853",
+    "size": 17878
+   },
+   "verses_json": {
+    "path": "lamentations/verses.json",
+    "git_blob_sha1": "05d7755a5e96cf65f30173d3e025cd7af50cdb5c",
+    "size": 55992
+   }
+  },
+  "leviticus": {
+   "txt": {
+    "path": "leviticus/Leviticus.txt",
+    "git_blob_sha1": "9cacb8bcab4a78b1e8cb84e2e7740582442260e8",
+    "size": 133805
+   },
+   "verses_json": {
+    "path": "leviticus/verses.json",
+    "git_blob_sha1": "579aa009229810013259f2f24296f6f9a2c3c8f4",
+    "size": 192188
+   }
+  },
+  "luke": {
+   "txt": {
+    "path": "luke/Luke.txt",
+    "git_blob_sha1": "a03d83b82e12e25886e9f15a7e1282f1dd1242e0",
+    "size": 133714
+   },
+   "verses_json": {
+    "path": "luke/verses.json",
+    "git_blob_sha1": "62ddf63ff9345e5ba106bb4675c028a0a2a21d21",
+    "size": 412433
+   }
+  },
+  "malachi": {
+   "txt": {
+    "path": "malachi/Malachi.txt",
+    "git_blob_sha1": "c09f6b2871148c5e3383800ae93816093c01a661",
+    "size": 10413
+   },
+   "verses_json": {
+    "path": "malachi/verses.json",
+    "git_blob_sha1": "a7fd092b220b6da8c5525e04c56db3a59786782e",
+    "size": 27867
+   }
+  },
+  "mark": {
+   "txt": {
+    "path": "mark/Mark.txt",
+    "git_blob_sha1": "fa0a9b9003aebbc6f97acfbd4765c5c3ff3a8630",
+    "size": 77309
+   },
+   "verses_json": {
+    "path": "mark/verses.json",
+    "git_blob_sha1": "2e0f4c9e09d7c94996a6bd808b9e7d196783de14",
+    "size": 239792
+   }
+  },
+  "matthew": {
+   "txt": {
+    "path": "matthew/Matthew.txt",
+    "git_blob_sha1": "65bd0e808f22918ddb8e0aefbc90d732e5773180",
+    "size": 123059
+   },
+   "verses_json": {
+    "path": "matthew/verses.json",
+    "git_blob_sha1": "c7b11cc0cf5be354821174a623ac0371f01ce59b",
+    "size": 385633
+   }
+  },
+  "micah": {
+   "txt": {
+    "path": "micah/Micah.txt",
+    "git_blob_sha1": "da725b59bd48def8d5b599f39fa492e681ad263b",
+    "size": 16925
+   },
+   "verses_json": {
+    "path": "micah/verses.json",
+    "git_blob_sha1": "319c7964e056f960bdff58c9abc8e9ddd04d7ed5",
+    "size": 47995
+   }
+  },
+  "nahum": {
+   "txt": {
+    "path": "nahum/Nahum.txt",
+    "git_blob_sha1": "85a2260e2101a2d39d18a9f7a3806fc164573359",
+    "size": 7138
+   },
+   "verses_json": {
+    "path": "nahum/verses.json",
+    "git_blob_sha1": "6901c800e024c859800afa7ab1e4fcda4e9d2658",
+    "size": 20233
+   }
+  },
+  "nehemiah": {
+   "txt": {
+    "path": "nehemiah/Nehemiah.txt",
+    "git_blob_sha1": "2df2739810b755dcda1fcb3990ba62b691702a32",
+    "size": 51015
+   },
+   "verses_json": {
+    "path": "nehemiah/verses.json",
+    "git_blob_sha1": "2293e026368c9466269afa1e0ecfcadf751dd88a",
+    "size": 153380
+   }
+  },
+  "numbers": {
+   "txt": {
+    "path": "numbers/Numbers.txt",
+    "git_blob_sha1": "e4e6124f3b9b60622b1d0e1bd1db0a0c44d96c26",
+    "size": 177744
+   },
+   "verses_json": {
+    "path": "numbers/verses.json",
+    "git_blob_sha1": "f52d97f715891170060a770c8e2bd55267a3d5ca",
+    "size": 294372
+   }
+  },
+  "obadiah": {
+   "txt": {
+    "path": "obadiah/Obadiah.txt",
+    "git_blob_sha1": "314578729d9793869ad9baa510769c617056ee10",
+    "size": 3937
+   },
+   "verses_json": {
+    "path": "obadiah/verses.json",
+    "git_blob_sha1": "cce5abd4ebba2e72e79e4fcdc060236679e2a1ab",
+    "size": 10143
+   }
+  },
+  "philemon": {
+   "txt": {
+    "path": "philemon/Philemon.txt",
+    "git_blob_sha1": "0b4a913902a46983442d31a3a339ff115761d66f",
+    "size": 3044
+   },
+   "verses_json": {
+    "path": "philemon/verses.json",
+    "git_blob_sha1": "db99a0fd902579ffa80ac21f59faa6e18cfb4142",
+    "size": 8800
+   }
+  },
+  "philippians": {
+   "txt": {
+    "path": "philippians/Philippians.txt",
+    "git_blob_sha1": "f69af36a3d628e02d508545c1540f243a5ce225d",
+    "size": 12648
+   },
+   "verses_json": {
+    "path": "philippians/verses.json",
+    "git_blob_sha1": "857ac6ac373fe776be75108013ca105fc5bd7d7f",
+    "size": 39032
+   }
+  },
+  "proverbs": {
+   "txt": {
+    "path": "proverbs/Proverbs.txt",
+    "git_blob_sha1": "5bdec9b703d97f53c9632c8925430a3524291cca",
+    "size": 92566
+   },
+   "verses_json": {
+    "path": "proverbs/verses.json",
+    "git_blob_sha1": "c5f312fbf47c53c3fc5f40ecdf0dec036545587b",
+    "size": 311280
+   }
+  },
+  "psalms": {
+   "txt": {
+    "path": "psalms/Psalms.txt",
+    "git_blob_sha1": "169c389214f9d5e99af3062df9aacedcafb95cd6",
+    "size": 239771
+   },
+   "verses_json": {
+    "path": "psalms/verses.json",
+    "git_blob_sha1": "53514604a8c6d146b8295fa4a38c6943ef1d8c9e",
+    "size": 828640
+   }
+  },
+  "revelation": {
+   "txt": {
+    "path": "revelation/Revelation.txt",
+    "git_blob_sha1": "b84d281462a8f4366702c30d66bcab4df2444f30",
+    "size": 62603
+   },
+   "verses_json": {
+    "path": "revelation/verses.json",
+    "git_blob_sha1": "a5dc9f61a804e2b362b06e7bb0edf7d1270f93e2",
+    "size": 182848
+   }
+  },
+  "romans": {
+   "txt": {
+    "path": "romans/Romans.txt",
+    "git_blob_sha1": "4f8bbe8dee50acb701212d8c12ebabf2c0f58dd9",
+    "size": 51854
+   },
+   "verses_json": {
+    "path": "romans/verses.json",
+    "git_blob_sha1": "937d9b862e4086833417be49925bc7a38b3febf9",
+    "size": 160925
+   }
+  },
+  "ruth": {
+   "txt": {
+    "path": "ruth/Ruth.txt",
+    "git_blob_sha1": "b7bce65298d42e704440f61277eaad85a565411c",
+    "size": 13577
+   },
+   "verses_json": {
+    "path": "ruth/verses.json",
+    "git_blob_sha1": "25d7b5626a802494e87f0b5413aecb82b2428e18",
+    "size": 22681
+   }
+  },
+  "sirach": {
+   "txt": {
+    "path": "sirach/Sirach.txt",
+    "git_blob_sha1": "766d5f62cf668eb126c7f6dbde56aac9c1290087",
+    "size": 149196
+   },
+   "verses_json": {
+    "path": "sirach/verses.json",
+    "git_blob_sha1": "645c35de50dd8eec05e9c156c1656b88842dd7eb",
+    "size": 480528
+   }
+  },
+  "song-of-songs": {
+   "txt": {
+    "path": "song-of-songs/Song-of-Songs.txt",
+    "git_blob_sha1": "3234a22b86f383d3bfaf42fcdd29de67bc2c5e55",
+    "size": 14684
+   },
+   "verses_json": {
+    "path": "song-of-songs/verses.json",
+    "git_blob_sha1": "c25dcabd0c7416a129af37911b972ee3b89ed821",
+    "size": 46151
+   }
+  },
+  "titus": {
+   "txt": {
+    "path": "titus/Titus.txt",
+    "git_blob_sha1": "731a691c6a9c64772fd8a5f6b0dc4b582f2a340e",
+    "size": 6079
+   },
+   "verses_json": {
+    "path": "titus/verses.json",
+    "git_blob_sha1": "6847298b22091ab057d317a33371e068e76980ae",
+    "size": 17920
+   }
+  },
+  "wisdom-of-solomon": {
+   "txt": {
+    "path": "wisdom-of-solomon/Wisdom-of-Solomon.txt",
+    "git_blob_sha1": "e5db9208baf1240fab496a3ec06ca50a06f1d170",
+    "size": 58023
+   },
+   "verses_json": {
+    "path": "wisdom-of-solomon/verses.json",
+    "git_blob_sha1": "468127efad884589c0e3009ffb16ab7d1ad2fe10",
+    "size": 179415
+   }
+  },
+  "zechariah": {
+   "txt": {
+    "path": "zechariah/Zechariah.txt",
+    "git_blob_sha1": "64895e5cb13f225d1a842a2bda3039d949dde991",
+    "size": 31717
+   },
+   "verses_json": {
+    "path": "zechariah/verses.json",
+    "git_blob_sha1": "16228318100b747c05311caeb18f15f5f378c765",
+    "size": 93307
+   }
+  },
+  "zephaniah": {
+   "txt": {
+    "path": "zephaniah/Zephaniah.txt",
+    "git_blob_sha1": "234cdad7b21220dc44af016df69e2183d3bd3376",
+    "size": 8582
+   },
+   "verses_json": {
+    "path": "zephaniah/verses.json",
+    "git_blob_sha1": "0c97c5b11c38e2daddb34710025bd1e1454ca2c6",
+    "size": 24061
+   }
+  }
+ }
+}

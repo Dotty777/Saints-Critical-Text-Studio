@@ -1,0 +1,39 @@
+{
+ "schema": "saints-trilingual-keyed-apparatus/v1",
+ "description": "Hand-keyed apparatus entries of the Larger Cambridge Septuagint (Brooke & McLean). VERIFIED ENTRIES ONLY: each entry was checked by a person against the printed page image. Never OCR, never the CATSS remapping. Apparatus-only: an entry never votes on any critical text.",
+ "editions": {
+  "brooke-mclean": {
+   "edition": "Brooke & McLean, The Old Testament in Greek according to the text of Codex Vaticanus (the Larger Cambridge Septuagint)",
+   "publisher": "Cambridge University Press",
+   "licence": "Public Domain",
+   "note": "Readings and sigla are stored exactly as printed (the upper apparatus prints readings unaccented)."
+  }
+ },
+ "entries": [
+  {
+   "id": "bm-gen-007-004-01",
+   "edition": "brooke-mclean",
+   "short_title": "Brooke-McLean",
+   "volume": "I",
+   "part": "I",
+   "book": "genesis",
+   "year": 1906,
+   "printed_page": 16,
+   "apparatus_band": "upper/orthographic",
+   "native_ref": {"book": "genesis", "chapter": 7, "verse": 4, "numbering": "Studio-Greek"},
+   "lemma": "ἀνάστημα",
+   "reading_as_printed": "αναστεμα",
+   "sigla_as_printed": ["A"],
+   "printed_line": "4 αναστεμα A",
+   "classification": "orthographic",
+   "voting": false,
+   "verified_by": "owner's verification reviewer (relayed via Codex, 4 Dec 2026)",
+   "verified_how": "visual check of the printed page image",
+   "verified_on": "2026-12-04",
+   "source_url": "https://commons.wikimedia.org/w/index.php?page=32&title=File%3AThe_Old_Testeament_In_Greek.djvu",
+   "licence": "Public Domain",
+   "distribution": "open",
+   "notes": "Vol. I part I (Genesis), Cambridge 1906, printed page 16 (scan page 32). Running-text lemma as given by the reviewer; the reading and the siglum are kept exactly as printed. Verified by Codex's reviewer, not by this tool."
+  }
+ ]
+}

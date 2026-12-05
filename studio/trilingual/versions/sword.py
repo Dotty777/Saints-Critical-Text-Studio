@@ -605,14 +605,20 @@ def heading_text(raw: str) -> str:
 def load_record(path, module: Optional[str] = None, expected_sha256: Optional[str] = None, force: bool = False,
                 profile: Optional[dict] = None, apply_profile: bool = True, numbering: Optional[str] = None,
                 licence: Optional[str] = None, tier: Optional[int] = None, record_id: Optional[str] = None,
-                title: Optional[str] = None):
+                title: Optional[str] = None, accept_crosswire_pd_label: Optional[bool] = None):
     """Read a SWORD module into a ``registry.VersionRecord`` (one record per module).
 
     Verse slots become native verses under the slot's reference; overflow blocks become native verses
     under the number the module prints; empty slots are kept in ``empty_refs``.  Books with no text at
     all (e.g. every OT book of the Peshitta, whose OT files are 0 bytes) are not in ``books``, so their
     lookups are ``missing_data``.  ``KNOWN_MODULES`` (registry) supplies the measured profile of known
-    modules (content numbering, curated slot overrides, inline splits); ``profile`` adds/overrides keys."""
+    modules (content numbering, curated slot overrides, inline splits); ``profile`` adds/overrides keys.
+
+    A profile with ``restricted_text`` (Vulgate_HebPs: labelled Public Domain, but the text is the Stuttgart
+    Vulgate, Tier 5 for the project) gives a ``local_only`` record at that tier unless the owner opts in:
+    ``accept_crosswire_pd_label=True``, or (when the argument is None) the profile's environment variable
+    (``CTS_TRILINGUAL_HEBPS_ACCEPT_PD=1``).  Opted in, the module's own label goes through the licence gate
+    as usual; ``record.licence_decision`` records the decision, how it was made and why."""
     from . import registry as R
 
     mod = SwordModule.open(path, module=module, expected_sha256=expected_sha256, force=force)
@@ -631,6 +637,37 @@ def load_record(path, module: Optional[str] = None, expected_sha256: Optional[st
                 notes.append("SWORD Vulg versification taken as Clementine numbering (heuristic; refs the "
                              "Studio Latin lacks are flagged uncertain)")
         lic = licence or conf.license or "unknown"
+        decision: Dict[str, object] = {}
+        forced_dist: Optional[str] = None
+        restricted = prof.get("restricted_text")
+        if restricted:
+            env_name = str(restricted.get("env") or "")
+            env_val = os.environ.get(env_name, "") if env_name else ""
+            if accept_crosswire_pd_label is None:
+                accepted = env_val.strip().lower() in ("1", "true", "yes", "on")
+                how = ("env %s=%s" % (env_name, env_val.strip())) if accepted else (
+                    "default (no opt-in: accept_crosswire_pd_label not given and %s not set)" % (env_name or "no env"))
+            else:
+                accepted = bool(accept_crosswire_pd_label)
+                how = "accept_crosswire_pd_label=%s" % accepted
+            labels = [{"source": "module .conf DistributionLicense", "licence": conf.license or "unknown"},
+                      {"source": "project policy (siglum %s)" % restricted.get("siglum"),
+                       "licence": "Tier %s (restricted)" % restricted.get("tier")}]
+            if accepted:
+                decision = {"decision": restricted.get("accepted", "owner accepted the module's licence label"),
+                            "owner_opt_in": True, "how": how, "why": restricted.get("reason", ""),
+                            "labels_seen": labels, "default_without_opt_in": R.DISTRIBUTION_LOCAL}
+                notes.append("licence: %s (%s); default without the opt-in is local_only: %s"
+                             % (decision["decision"], how, restricted.get("reason", "")))
+            else:
+                decision = {"decision": "local_only (restricted text; no owner opt-in)", "owner_opt_in": False,
+                            "how": how, "why": restricted.get("reason", ""), "labels_seen": labels,
+                            "opt_in": "accept_crosswire_pd_label=True or env %s=1" % env_name}
+                forced_dist = R.DISTRIBUTION_LOCAL
+                if tier is None:
+                    tier = int(restricted.get("tier", 5))
+                notes.append("licence: local_only by default: %s; opt in with %s"
+                             % (restricted.get("reason", ""), decision["opt_in"]))
         rec = R.make_record(
             id=record_id or prof.get("id") or "sword-" + conf.name.lower(),
             title=title or prof.get("title") or conf.description or conf.name,
@@ -638,6 +675,7 @@ def load_record(path, module: Optional[str] = None, expected_sha256: Optional[st
             script=prof.get("script") or "",
             classification=prof.get("classification") or conf.lang or "",
             numbering=num, licence=lic, kind=R.KIND_SWORD, source_path=str(path), tier=tier,
+            distribution=forced_dist, licence_decision=decision,
             source_url=prof.get("source_url") or (CROSSWIRE_RAWZIP_URL % conf.name if conf.name.lower() in KNOWN_ZIP_SHA256 else ""),
             sha256=mod.sha256,
             crosscheck=prof.get("crosscheck"),
@@ -661,6 +699,7 @@ def load_record(path, module: Optional[str] = None, expected_sha256: Optional[st
                 rec.notes.append("%s data files are empty: its books are missing_data" % t.upper())
         splits = {k: int(n) for k, n in (prof.get("inline_splits") or {}).items()}
         slot_counts: Dict[str, int] = {}
+        slot_chapters: Dict[str, set] = {}
         skipped_books: Dict[str, int] = {}
         books: List[str] = []
         pending_split: Dict[Tuple[str, int, int], Tuple[str, str]] = {}
@@ -668,6 +707,7 @@ def load_record(path, module: Optional[str] = None, expected_sha256: Optional[st
             slug = v11n_mod.osis_to_slug(sv.osis)
             if sv.text:
                 slot_counts[sv.osis] = slot_counts.get(sv.osis, 0) + 1
+                slot_chapters.setdefault(sv.osis, set()).add(sv.chapter)
             if slug is None:
                 if sv.text:
                     skipped_books[sv.osis] = skipped_books.get(sv.osis, 0) + 1
@@ -728,6 +768,7 @@ def load_record(path, module: Optional[str] = None, expected_sha256: Optional[st
         rec.empty_refs = {k for k in rec.empty_refs if k[0] in rec.books and k not in rec.verses}
         rec.edition["nonempty_verse_slots"] = slot_counts
         rec.edition["nonempty_verse_slots_total"] = sum(slot_counts.values())
+        rec.edition["nonempty_slot_chapters"] = {b: len(cs) for b, cs in slot_chapters.items()}
         if skipped_books:
             rec.notes.append("books outside the Studio canon skipped: %s" % ", ".join(
                 "%s (%d slots)" % kv for kv in sorted(skipped_books.items())))

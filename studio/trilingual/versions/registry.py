@@ -22,12 +22,22 @@ of the book to Saints.Bible numbering and inverts the result:
 * ``KJV`` OT          -> TVTMS ``kjv_to_hebrew`` -> MT -> ``to_saints('hebrew')`` (partial / several targets
   -> uncertain);
 * ``KJV`` NT          -> the same number in the Studio Greek NT -> ``to_saints('greek')``; where TVTMS says the
-  KJV and Greek numbering differ, TVTMS's Greek refs are added and the verse is ``uncertain_alignment``;
+  KJV and Studio-Greek numbering differ, TVTMS's Greek refs are added and the verse is ``uncertain_alignment``;
   a ref the Studio Greek does not have is ``uncertain_alignment`` too;
 * ``Vulg-Stuttgart``  -> Clementine (Stuttgart Ps 115:10-19 = Clementine 115:1-10, Ps 147:12-20 =
-  147:1-9) -> ``to_saints('latin')``; optional TVTMS Latin -> Hebrew cross-check (disagreement -> uncertain);
+  147:1-9) -> ``to_saints('latin')``; optional TVTMS Studio-Latin -> Studio-Hebrew cross-check (disagreement
+  -> uncertain);
 * ``Clementine`` / ``Studio-Greek`` / ``Saints`` -> the Studio stream of that numbering;
 * anything else       -> identity assumed and labelled ``uncertain_alignment`` (heuristic).
+
+The TVTMS tables used are the vendored ones unless ``use_tvtms(path)`` (or ``VersionRegistry.from_paths(...,
+tvtms_path=...)``) chose another file.
+
+Licence of known SWORD modules: ``Vulgate_HebPs`` is labelled Public Domain by CrossWire / CCEL, but its text
+matches the Stuttgart (Weber-Gryson) Vulgate, which the project treats as Tier 5: it loads ``local_only``
+(tier 5) unless the owner opts in (``accept_crosswire_pd_label=True`` or env
+``CTS_TRILINGUAL_HEBPS_ACCEPT_PD=1``); ``record.licence_decision`` records which, and why.  The CrossWire
+Peshitta NT (BFBS 1905, Public Domain) is open; its OT files are empty, so OT books are ``missing_data``.
 
 Each lookup returns ``{text, status, reason, source_refs, ...}`` with status ``aligned``,
 ``missing_material`` (the record covers the book but has no text here), ``missing_data`` (the record does
@@ -233,6 +243,9 @@ class VersionRecord:
     overrides: Dict[NativeKey, Override] = field(default_factory=dict)
     crosscheck: Optional[str] = None      # e.g. 'tvtms-latin-hebrew'
     notes: List[str] = field(default_factory=list)
+    #: How the licence / distribution was decided: labels seen and the winner (Sefaria), or an owner
+    #: opt-in such as 'owner accepted CrossWire PD label' (Vulgate_HebPs), with the reason.
+    licence_decision: Dict[str, Any] = field(default_factory=dict)
     _cache: Dict[Any, Any] = field(default_factory=dict, repr=False, compare=False)
 
     def _stamp(self) -> Tuple[int, int, int]:
@@ -279,7 +292,34 @@ class VersionRecord:
             "source_url": self.source_url, "sha256": self.sha256, "edition": dict(self.edition),
             "books": list(self.books), "section_names": sorted(self.sections), "notes": list(self.notes),
             "verse_count": self.nonempty_count(), "empty_count": len(self.empty_refs),
+            "licence_decision": dict(self.licence_decision),
         }
+
+    def stored_slots(self) -> Dict[str, Any]:
+        """For a SWORD record: the non-empty verse *slots* stored in the module (total, books, chapters,
+        per book) as read from the index.  These are stored slots, not claims of native verse coverage or
+        omissions (a slot may hold several native verses or none).  Empty dict for other kinds."""
+        per_book = self.edition.get("nonempty_verse_slots")
+        if not isinstance(per_book, dict):
+            return {}
+        chapters = self.edition.get("nonempty_slot_chapters") or {}
+        return {"total": int(sum(per_book.values())), "books": len(per_book),
+                "chapters": int(sum(chapters.values())) if chapters else None,
+                "per_book": dict(per_book), "chapters_per_book": dict(chapters),
+                "note": "stored slots (KJV index), not claims of native verse coverage or omissions"}
+
+    def summary(self) -> Dict[str, Any]:
+        """A short description: id, title, language, numbering, licence, distribution, verse counts and
+        (SWORD) stored-slot counts."""
+        slots = self.stored_slots()
+        return {"id": self.id, "title": self.title, "language": self.language,
+                "classification": self.classification, "numbering": self.numbering, "licence": self.licence,
+                "tier": self.tier, "distribution": self.distribution, "kind": self.kind,
+                "books": len(self.books), "verse_count": self.nonempty_count(), "empty_count": len(self.empty_refs),
+                "stored_slots": slots.get("total") if slots else None,
+                "stored_slot_books": slots.get("books") if slots else None,
+                "stored_slot_chapters": slots.get("chapters") if slots else None,
+                "licence_decision": dict(self.licence_decision), "source_path": self.source_path}
 
     def to_dict(self, include_text: bool = True, include_raw: bool = False) -> Dict[str, Any]:
         d = self.metadata()
@@ -348,6 +388,17 @@ KNOWN_MODULES: Dict[str, Dict[str, Any]] = {
         "language": "la", "script": "Latn", "classification": "lat-iuxta-hebraeos",
         "numbering": NUMBERING_VULG_STUTTGART,
         "crosscheck": "tvtms-latin-hebrew",
+        # Licence: local_only unless the owner opts in (sword.load_record(accept_crosswire_pd_label=True) or
+        # env CTS_TRILINGUAL_HEBPS_ACCEPT_PD=1).
+        "restricted_text": {
+            "tier": 5,
+            "siglum": "Stuttgart-BSV",
+            "env": "CTS_TRILINGUAL_HEBPS_ACCEPT_PD",
+            "reason": ("CrossWire / CCEL label Vulgate_HebPs Public Domain, but its text matches the modern "
+                       "Stuttgart (Weber-Gryson) Vulgate, which the project treats as Tier 5 (restricted; the "
+                       "exporter's KNOWN_TIER5_SIGLA has 'Stuttgart-BSV')"),
+            "accepted": "owner accepted CrossWire PD label",
+        },
         "notes": [
             "Slots follow the KJV index, but the content is numbered like the Stuttgart Vulgate (Gallican "
             "chapter:verse, titles counted as verses): KJV slot Ps 39:7 holds 'aures fodisti mihi' (MT 40:7).",
@@ -419,7 +470,33 @@ def _in_inventory(lang: str, slug: str, c: int, v: int) -> bool:
     return v in _inventory(lang).get(slug, {}).get(c, ())
 
 
+_TVTMS_STATE: Dict[str, Any] = {"tv": None, "source": "vendored"}
+
+
+def use_tvtms(source: Any = None) -> Any:
+    """Choose the TVTMS tables the numbering routes use: None -> the vendored compact file; a path (an
+    original TVTMS ``.txt`` or a compact file) or a loaded ``tvtms.Tvtms``.  Returns the tables.  Cached
+    routes are keyed by this choice, so switching never serves stale routes."""
+    from . import tvtms
+    if source is None:
+        _TVTMS_STATE.update(tv=None, source="vendored")
+        return tvtms.default()
+    if isinstance(source, tvtms.Tvtms):
+        _TVTMS_STATE.update(tv=source, source="object:%x" % id(source))
+        return source
+    tv = tvtms.load_tvtms(source)
+    _TVTMS_STATE.update(tv=tv, source=str(source))
+    return tv
+
+
+def tvtms_source() -> str:
+    """Which TVTMS tables the routes use ('vendored', a path, or an object id)."""
+    return str(_TVTMS_STATE["source"])
+
+
 def _tvtms():
+    if _TVTMS_STATE["tv"] is not None:
+        return _TVTMS_STATE["tv"]
     from . import tvtms
     return tvtms.default()
 
@@ -515,7 +592,7 @@ def _kjv_nt_targets(slug: str, c: int, v: int) -> Tuple[List[Ref], List[str], Li
     else:
         reasons.append(R_NOT_IN_STUDIO_INVENTORY)
     try:
-        corr = _tvtms().convert("KJV", "Greek", slug, c, v)
+        corr = _tvtms().convert("KJV", "Studio-Greek", slug, c, v)
     except (KeyError, ValueError):
         corr = None
     if corr is not None and not corr.identity:
@@ -639,13 +716,13 @@ def _to_saints(lang: Optional[str], slug: str, refs: Sequence[Ref]) -> Tuple[Ref
 
 
 def _latin_hebrew_crosscheck(slug: str, clementine_refs: Sequence[Ref]) -> Optional[Tuple[Ref, ...]]:
-    """Saints refs reached from Clementine refs through TVTMS Latin -> Hebrew -> ``to_saints('hebrew')``;
-    None when TVTMS has nothing to say (book outside its Latin/Hebrew tables)."""
+    """Saints refs reached from Clementine refs through TVTMS Studio-Latin -> Studio-Hebrew ->
+    ``to_saints('hebrew')``; None when TVTMS has nothing to say (book outside its Latin/Hebrew tables)."""
     out: List[Ref] = []
     try:
         tv = _tvtms()
         for (c, v) in clementine_refs:
-            corr = tv.convert("Latin", "Hebrew", slug, c, v)
+            corr = tv.convert("Studio-Latin", "Studio-Hebrew", slug, c, v)
             heb = [(int(cc), int(vv)) for (cc, vv) in corr.pairs if isinstance(cc, int) or str(cc).isdigit()]
             for r in _to_saints("hebrew", slug, heb):
                 if r not in out:
@@ -695,7 +772,7 @@ def saints_index(record: VersionRecord, book_slug: str) -> Tuple[Dict[Ref, List[
             for s_ in route.saints_refs:
                 inverse.setdefault(s_, []).append((ref, route))
         return inverse, forward
-    return record.cached(("saints_index", book_slug, record.numbering, record.crosscheck), build)
+    return record.cached(("saints_index", book_slug, record.numbering, record.crosscheck, tvtms_source()), build)
 
 
 def unmapped_native_verses(record: VersionRecord, book_slug: str) -> List[Dict[str, Any]]:
@@ -812,6 +889,8 @@ class VersionRegistry:
 
     def __init__(self, records: Iterable[VersionRecord] = ()):
         self._records: Dict[str, VersionRecord] = {}
+        self.inputs: Dict[str, Dict[str, Any]] = {}   # filled by from_paths / from_env
+        self.tvtms: Any = None                          # the TVTMS tables chosen by from_paths, if any
         for r in records:
             self.add(r)
 
@@ -854,6 +933,89 @@ class VersionRegistry:
 
     def summary(self, open_only: bool = True) -> List[Dict[str, Any]]:
         return [r.metadata() for r in self.records(open_only)]
+
+    def records_summary(self, open_only: bool = True) -> List[Dict[str, Any]]:
+        """One short line per record (``VersionRecord.summary``: id, title, language, numbering, licence,
+        distribution, verse counts, SWORD stored-slot counts, licence decision).  ``open_only=False``
+        lists local-only records too (for local display, never for public output)."""
+        return [r.summary() for r in self.records(open_only)]
+
+    # -- construction from the known inputs ---------------------------------------------------------
+
+    #: Environment variables read by ``from_env``.
+    ENV = {"hebps_zip": "CTS_TRILINGUAL_HEBPS_ZIP", "peshitta_zip": "CTS_TRILINGUAL_PESHITTA_ZIP",
+           "targum_dir": "CTS_TRILINGUAL_TARGUM_DIR", "tvtms_path": "CTS_TRILINGUAL_TVTMS",
+           "accept_crosswire_pd_label": "CTS_TRILINGUAL_HEBPS_ACCEPT_PD"}
+
+    @classmethod
+    def from_paths(cls, hebps_zip: Optional[Union[str, Path]] = None, peshitta_zip: Optional[Union[str, Path]] = None,
+                   targum_dir: Optional[Union[str, Path]] = None, tvtms_path: Optional[Union[str, Path]] = None,
+                   accept_crosswire_pd_label: Optional[bool] = None, extra: Sequence[Union[str, Path]] = (),
+                   strict: bool = True) -> "VersionRegistry":
+        """A registry of the known versional inputs, each optional: the CrossWire ``Vulgate_HebPs`` and
+        ``Peshitta`` ZIPs (SHA-256 checked), a directory of Sefaria Targum files (one record per file) and
+        any ``extra`` sources (``load_versions``).  ``tvtms_path`` (an original TVTMS ``.txt`` or a compact
+        file) replaces the vendored TVTMS tables for the routes (``use_tvtms``).
+        ``accept_crosswire_pd_label``: True / False is the owner's decision for Vulgate_HebPs; None reads
+        env ``CTS_TRILINGUAL_HEBPS_ACCEPT_PD`` (default: not accepted -> local_only).
+        ``strict``: a given path that cannot be read raises; otherwise it is recorded in ``inputs`` and
+        skipped.  ``inputs`` says, per input, ``loaded`` (with record ids), ``not_given`` or the error."""
+        reg = cls()
+        reg.inputs = {}
+        reg.tvtms = None
+
+        def attempt(name: str, path: Any, load: Callable[[], List[VersionRecord]]) -> None:
+            if path is None or str(path) == "":
+                reg.inputs[name] = {"status": "not_given"}
+                return
+            try:
+                recs = load()
+            except Exception as exc:  # noqa: BLE001 - reported, or re-raised when strict
+                if strict:
+                    raise
+                reg.inputs[name] = {"status": "error", "path": str(path), "error": "%s: %s" % (type(exc).__name__, exc)}
+                return
+            ids = [reg.add(r).id for r in recs]
+            reg.inputs[name] = {"status": "loaded", "path": str(path), "records": ids}
+
+        if tvtms_path:
+            try:
+                reg.tvtms = use_tvtms(tvtms_path)
+                reg.inputs["tvtms_path"] = {"status": "loaded", "path": str(tvtms_path),
+                                            "form": reg.tvtms.meta.get("form")}
+            except Exception as exc:  # noqa: BLE001
+                if strict:
+                    raise
+                reg.inputs["tvtms_path"] = {"status": "error", "path": str(tvtms_path),
+                                            "error": "%s: %s" % (type(exc).__name__, exc)}
+        else:
+            reg.inputs["tvtms_path"] = {"status": "not_given", "using": tvtms_source()}
+
+        from . import sword as _sword
+        attempt("hebps_zip", hebps_zip, lambda: [_sword.load_record(hebps_zip, module="Vulgate_HebPs",
+                                                                    accept_crosswire_pd_label=accept_crosswire_pd_label)])
+        attempt("peshitta_zip", peshitta_zip, lambda: [_sword.load_record(peshitta_zip, module="Peshitta")])
+        attempt("targum_dir", targum_dir, lambda: load_versions(targum_dir, kind=KIND_SEFARIA))
+        for i, x in enumerate(extra or ()):
+            attempt("extra[%d]" % i, x, lambda x=x: load_versions(x))
+        return reg
+
+    @classmethod
+    def from_env(cls, environ: Optional[Dict[str, str]] = None, strict: bool = False) -> "VersionRegistry":
+        """``from_paths`` with the paths from ``CTS_TRILINGUAL_HEBPS_ZIP``, ``CTS_TRILINGUAL_PESHITTA_ZIP``,
+        ``CTS_TRILINGUAL_TARGUM_DIR``, ``CTS_TRILINGUAL_TVTMS`` and the HebPs opt-in from
+        ``CTS_TRILINGUAL_HEBPS_ACCEPT_PD`` ('1' / 'true' / 'yes').  Unset variables are skipped; an
+        unreadable path is recorded in ``inputs`` (raised with ``strict``)."""
+        env = os.environ if environ is None else environ
+        get = lambda k: (env.get(cls.ENV[k]) or "").strip() or None  # noqa: E731
+        accept = _truthy(env.get(cls.ENV["accept_crosswire_pd_label"]))
+        return cls.from_paths(hebps_zip=get("hebps_zip"), peshitta_zip=get("peshitta_zip"),
+                              targum_dir=get("targum_dir"), tvtms_path=get("tvtms_path"),
+                              accept_crosswire_pd_label=accept, strict=strict)
+
+
+def _truthy(val: Optional[str]) -> bool:
+    return str(val or "").strip().lower() in ("1", "true", "yes", "on")
 
 
 def write_records(records: Iterable[VersionRecord], out_dir: Union[str, Path], open_only: bool = True,

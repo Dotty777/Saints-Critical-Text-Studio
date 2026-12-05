@@ -1,0 +1,904 @@
+{
+ "schema": "saints-trilingual-number-words/v1",
+ "description": "Number lemmas of the Saints Concordance pack (keyed by the pack's lemma key: Strong's-style for Hebrew/Greek, 'lat:<lemma>' for Latin) with their value and kind. Facts about words (no edition text). Used by studio.trilingual.compare to extract numbers per language (heuristic).",
+ "multipliers": {
+  "hebrew": {
+   "H3967": "plural_only",
+   "H3969": "plural_only",
+   "H0505": "after_number",
+   "H0506": "after_number",
+   "H7233": "after_number",
+   "H7239": "after_number",
+   "H7240": "after_number"
+  },
+  "greek": {
+   "G5505": "after_number",
+   "G3461": "after_number"
+  },
+  "latin": {
+   "lat:mille": "plural_only"
+  }
+ },
+ "hebrew_dual_times_two": [
+  "H3967",
+  "H0505"
+ ],
+ "values": {
+  "hebrew": {
+   "H0259": [
+    1,
+    "cardinal"
+   ],
+   "H0505": [
+    1000,
+    "cardinal"
+   ],
+   "H0506": [
+    1000,
+    "cardinal"
+   ],
+   "H0702": [
+    4,
+    "cardinal"
+   ],
+   "H0703": [
+    4,
+    "cardinal"
+   ],
+   "H0705": [
+    40,
+    "cardinal"
+   ],
+   "H2298": [
+    1,
+    "cardinal"
+   ],
+   "H2549": [
+    5,
+    "ordinal"
+   ],
+   "H2568": [
+    5,
+    "cardinal"
+   ],
+   "H2572": [
+    50,
+    "cardinal"
+   ],
+   "H3967": [
+    100,
+    "cardinal"
+   ],
+   "H3969": [
+    100,
+    "cardinal"
+   ],
+   "H6224": [
+    10,
+    "ordinal"
+   ],
+   "H6235": [
+    10,
+    "cardinal"
+   ],
+   "H6236": [
+    10,
+    "cardinal"
+   ],
+   "H6240": [
+    10,
+    "cardinal"
+   ],
+   "H6242": [
+    20,
+    "cardinal"
+   ],
+   "H6243": [
+    20,
+    "cardinal"
+   ],
+   "H6249": [
+    1,
+    "cardinal"
+   ],
+   "H6933": [
+    1,
+    "ordinal"
+   ],
+   "H7223": [
+    1,
+    "ordinal"
+   ],
+   "H7233": [
+    10000,
+    "cardinal"
+   ],
+   "H7239": [
+    10000,
+    "cardinal"
+   ],
+   "H7240": [
+    10000,
+    "cardinal"
+   ],
+   "H7243": [
+    4,
+    "ordinal"
+   ],
+   "H7244": [
+    4,
+    "ordinal"
+   ],
+   "H7637": [
+    7,
+    "ordinal"
+   ],
+   "H7651": [
+    7,
+    "cardinal"
+   ],
+   "H7655": [
+    7,
+    "cardinal"
+   ],
+   "H7657": [
+    70,
+    "cardinal"
+   ],
+   "H7969": [
+    3,
+    "cardinal"
+   ],
+   "H7970": [
+    30,
+    "cardinal"
+   ],
+   "H7992": [
+    3,
+    "ordinal"
+   ],
+   "H8066": [
+    8,
+    "ordinal"
+   ],
+   "H8083": [
+    8,
+    "cardinal"
+   ],
+   "H8084": [
+    80,
+    "cardinal"
+   ],
+   "H8145": [
+    2,
+    "ordinal"
+   ],
+   "H8147": [
+    2,
+    "cardinal"
+   ],
+   "H8337": [
+    6,
+    "cardinal"
+   ],
+   "H8345": [
+    6,
+    "ordinal"
+   ],
+   "H8346": [
+    60,
+    "cardinal"
+   ],
+   "H8353": [
+    6,
+    "cardinal"
+   ],
+   "H8361": [
+    60,
+    "cardinal"
+   ],
+   "H8523a": [
+    3,
+    "ordinal"
+   ],
+   "H8523b": [
+    3,
+    "ordinal"
+   ],
+   "H8532": [
+    3,
+    "cardinal"
+   ],
+   "H8533": [
+    30,
+    "cardinal"
+   ],
+   "H8578": [
+    2,
+    "ordinal"
+   ],
+   "H8648": [
+    2,
+    "cardinal"
+   ],
+   "H8671": [
+    9,
+    "ordinal"
+   ],
+   "H8672": [
+    9,
+    "cardinal"
+   ],
+   "H8673": [
+    90,
+    "cardinal"
+   ]
+  },
+  "greek": {
+   "G1176": [
+    10,
+    "cardinal"
+   ],
+   "G1178": [
+    15,
+    "cardinal"
+   ],
+   "G1182": [
+    10,
+    "ordinal"
+   ],
+   "G1208": [
+    2,
+    "ordinal"
+   ],
+   "G1250": [
+    200,
+    "cardinal"
+   ],
+   "G1364": [
+    2,
+    "multiplicative"
+   ],
+   "G1367": [
+    2000,
+    "cardinal"
+   ],
+   "G1417": [
+    2,
+    "cardinal"
+   ],
+   "G1427": [
+    12,
+    "cardinal"
+   ],
+   "G1428": [
+    12,
+    "ordinal"
+   ],
+   "G1440": [
+    70,
+    "cardinal"
+   ],
+   "G1441": [
+    70,
+    "multiplicative"
+   ],
+   "G1442": [
+    7,
+    "ordinal"
+   ],
+   "G1501": [
+    20,
+    "cardinal"
+   ],
+   "G1520": [
+    1,
+    "cardinal"
+   ],
+   "G1540": [
+    100,
+    "cardinal"
+   ],
+   "G1623": [
+    6,
+    "ordinal"
+   ],
+   "G1733": [
+    11,
+    "cardinal"
+   ],
+   "G1766": [
+    9,
+    "ordinal"
+   ],
+   "G1767": [
+    9,
+    "cardinal"
+   ],
+   "G1768": [
+    90,
+    "cardinal"
+   ],
+   "G1803": [
+    6,
+    "cardinal"
+   ],
+   "G1812": [
+    600,
+    "cardinal"
+   ],
+   "G1835": [
+    60,
+    "cardinal"
+   ],
+   "G2033": [
+    7,
+    "cardinal"
+   ],
+   "G2034": [
+    7,
+    "multiplicative"
+   ],
+   "G2035": [
+    7000,
+    "cardinal"
+   ],
+   "G3461": [
+    10000,
+    "cardinal"
+   ],
+   "G3463": [
+    10000,
+    "cardinal"
+   ],
+   "G3589": [
+    80,
+    "cardinal"
+   ],
+   "G3590": [
+    8,
+    "ordinal"
+   ],
+   "G3638": [
+    8,
+    "cardinal"
+   ],
+   "G3991": [
+    5,
+    "ordinal"
+   ],
+   "G3999": [
+    5,
+    "multiplicative"
+   ],
+   "G4000": [
+    5000,
+    "cardinal"
+   ],
+   "G4001": [
+    500,
+    "cardinal"
+   ],
+   "G4002": [
+    5,
+    "cardinal"
+   ],
+   "G4004": [
+    50,
+    "cardinal"
+   ],
+   "G4413": [
+    1,
+    "ordinal"
+   ],
+   "G5062": [
+    40,
+    "cardinal"
+   ],
+   "G5064": [
+    4,
+    "cardinal"
+   ],
+   "G5067": [
+    4,
+    "ordinal"
+   ],
+   "G5070": [
+    4000,
+    "cardinal"
+   ],
+   "G5071": [
+    400,
+    "cardinal"
+   ],
+   "G5140": [
+    3,
+    "cardinal"
+   ],
+   "G5144": [
+    30,
+    "cardinal"
+   ],
+   "G5145": [
+    300,
+    "cardinal"
+   ],
+   "G5151": [
+    3,
+    "multiplicative"
+   ],
+   "G5153": [
+    3000,
+    "cardinal"
+   ],
+   "G5154": [
+    3,
+    "ordinal"
+   ],
+   "G5505": [
+    1000,
+    "cardinal"
+   ],
+   "G5507": [
+    1000,
+    "cardinal"
+   ],
+   "G7055": [
+    29,
+    "cardinal"
+   ],
+   "G7246": [
+    900,
+    "cardinal"
+   ],
+   "G7283": [
+    6,
+    "multiplicative"
+   ],
+   "G7284": [
+    6000,
+    "cardinal"
+   ],
+   "G7485": [
+    700,
+    "cardinal"
+   ],
+   "G8475": [
+    8000,
+    "cardinal"
+   ],
+   "G8476": [
+    800,
+    "cardinal"
+   ],
+   "G9436": [
+    40000,
+    "cardinal"
+   ],
+   "G9731": [
+    1000,
+    "cardinal"
+   ],
+   "G9839": [
+    20,
+    "ordinal"
+   ],
+   "grc:δισμύριοι": [
+    20000,
+    "cardinal"
+   ],
+   "grc:ἐνακισχίλιοι": [
+    9000,
+    "cardinal"
+   ]
+  },
+  "latin": {
+   "lat:bis": [
+    2,
+    "multiplicative"
+   ],
+   "lat:centesimus": [
+    100,
+    "ordinal"
+   ],
+   "lat:centum": [
+    100,
+    "cardinal"
+   ],
+   "lat:decem": [
+    10,
+    "cardinal"
+   ],
+   "lat:decies": [
+    10,
+    "multiplicative"
+   ],
+   "lat:decimus": [
+    10,
+    "ordinal"
+   ],
+   "lat:ducenti": [
+    200,
+    "cardinal"
+   ],
+   "lat:duo": [
+    2,
+    "cardinal"
+   ],
+   "lat:duodecim": [
+    12,
+    "cardinal"
+   ],
+   "lat:duodecimus": [
+    12,
+    "ordinal"
+   ],
+   "lat:mille": [
+    1000,
+    "cardinal"
+   ],
+   "lat:nonaginta": [
+    90,
+    "cardinal"
+   ],
+   "lat:nongenti": [
+    900,
+    "cardinal"
+   ],
+   "lat:nonus": [
+    9,
+    "ordinal"
+   ],
+   "lat:novem": [
+    9,
+    "cardinal"
+   ],
+   "lat:octavus": [
+    8,
+    "ordinal"
+   ],
+   "lat:octingenti": [
+    800,
+    "cardinal"
+   ],
+   "lat:octo": [
+    8,
+    "cardinal"
+   ],
+   "lat:octogesimus": [
+    80,
+    "ordinal"
+   ],
+   "lat:octoginta": [
+    80,
+    "cardinal"
+   ],
+   "lat:primus": [
+    1,
+    "ordinal"
+   ],
+   "lat:quadraginta": [
+    40,
+    "cardinal"
+   ],
+   "lat:quadringenti": [
+    400,
+    "cardinal"
+   ],
+   "lat:quartus": [
+    4,
+    "ordinal"
+   ],
+   "lat:quartusdecimus": [
+    14,
+    "ordinal"
+   ],
+   "lat:quater": [
+    4,
+    "multiplicative"
+   ],
+   "lat:quattuor": [
+    4,
+    "cardinal"
+   ],
+   "lat:quattuordecim": [
+    14,
+    "cardinal"
+   ],
+   "lat:quindecim": [
+    15,
+    "cardinal"
+   ],
+   "lat:quingenti": [
+    500,
+    "cardinal"
+   ],
+   "lat:quinquagesimus": [
+    50,
+    "ordinal"
+   ],
+   "lat:quinquaginta": [
+    50,
+    "cardinal"
+   ],
+   "lat:quinque#1": [
+    5,
+    "cardinal"
+   ],
+   "lat:quintus": [
+    5,
+    "ordinal"
+   ],
+   "lat:quintusdecimus": [
+    15,
+    "ordinal"
+   ],
+   "lat:secundus": [
+    2,
+    "ordinal"
+   ],
+   "lat:sedecim": [
+    16,
+    "cardinal"
+   ],
+   "lat:semel": [
+    1,
+    "multiplicative"
+   ],
+   "lat:septem": [
+    7,
+    "cardinal"
+   ],
+   "lat:septies": [
+    7,
+    "multiplicative"
+   ],
+   "lat:septimus": [
+    7,
+    "ordinal"
+   ],
+   "lat:septingenti": [
+    700,
+    "cardinal"
+   ],
+   "lat:septuagesimus": [
+    70,
+    "ordinal"
+   ],
+   "lat:septuaginta": [
+    70,
+    "cardinal"
+   ],
+   "lat:sescentesimus": [
+    600,
+    "ordinal"
+   ],
+   "lat:sescenti": [
+    600,
+    "cardinal"
+   ],
+   "lat:sex": [
+    6,
+    "cardinal"
+   ],
+   "lat:sexagesimus": [
+    60,
+    "ordinal"
+   ],
+   "lat:sexaginta": [
+    60,
+    "cardinal"
+   ],
+   "lat:sextus": [
+    6,
+    "ordinal"
+   ],
+   "lat:ter": [
+    3,
+    "multiplicative"
+   ],
+   "lat:tertius": [
+    3,
+    "ordinal"
+   ],
+   "lat:tertiusdecimus": [
+    13,
+    "ordinal"
+   ],
+   "lat:trecenti": [
+    300,
+    "cardinal"
+   ],
+   "lat:tredecim": [
+    13,
+    "cardinal"
+   ],
+   "lat:tres": [
+    3,
+    "cardinal"
+   ],
+   "lat:tricesimus": [
+    30,
+    "ordinal"
+   ],
+   "lat:triginta": [
+    30,
+    "cardinal"
+   ],
+   "lat:undecim": [
+    11,
+    "cardinal"
+   ],
+   "lat:undecimus": [
+    11,
+    "ordinal"
+   ],
+   "lat:unus": [
+    1,
+    "cardinal"
+   ],
+   "lat:vicesimus": [
+    20,
+    "ordinal"
+   ],
+   "lat:viginti": [
+    20,
+    "cardinal"
+   ]
+  }
+ },
+ "forms_description": "Fallback surface forms of number words, consulted only for a token the statistical lemmatizer leaves unresolved (irregular or rare forms such as Latin 'tria', Hebrew feminine/construct forms, Greek oblique forms). Matched after the same normalisation as the lemmatizer's last level (Latin j/v folding, Greek accentless, Hebrew consonants; Hebrew also after stripping a leading conjunction vav and one of he/bet/lamed/kaf). Forms listed in 'ambiguous_forms' (e.g. Latin 'tribus' = three or tribe; Hebrew shin-bet-ayin = seven or 'satisfied' or Beersheba) count only when the Saints verse's concordance-pack lemmas for that language include a number of the same value.",
+ "forms": {
+  "latin": {
+   "lat:tres": [
+    "tria",
+    "tribus"
+   ],
+   "lat:sescenti": [
+    "sexcenti",
+    "sexcentae",
+    "sexcenta",
+    "sexcentos",
+    "sexcentas",
+    "sexcentis",
+    "sexcentorum",
+    "sescentae",
+    "sescenta",
+    "sescentos",
+    "sescentas",
+    "sescentis"
+   ],
+   "lat:sescentesimus": [
+    "sexcentesimus",
+    "sexcentesimo",
+    "sexcentesima",
+    "sexcentesimum",
+    "sexcentesimi"
+   ],
+   "lat:vicesimus": [
+    "vigesimus",
+    "vigesimo",
+    "vigesima",
+    "vigesimum",
+    "vigesimi",
+    "vigesimae",
+    "vigesimam"
+   ],
+   "lat:mille": [
+    "milia",
+    "millia",
+    "milium",
+    "millium",
+    "milibus",
+    "millibus"
+   ]
+  },
+  "greek": {
+   "G1520": [
+    "μία",
+    "μιᾶς",
+    "μίαν",
+    "μιᾷ",
+    "ἑνός",
+    "ἑνί",
+    "ἕνα"
+   ],
+   "G5140": [
+    "τρία",
+    "τριῶν",
+    "τρισί",
+    "τρισίν"
+   ],
+   "G5064": [
+    "τέσσαρα",
+    "τεσσάρων",
+    "τέσσαρσι",
+    "τέσσαρσιν",
+    "τέτρασι",
+    "τέτρασιν",
+    "τέσσαρας",
+    "τεσσάρας"
+   ],
+   "G1766": [
+    "ἔνατος",
+    "ἐνάτου",
+    "ἐνάτῳ",
+    "ἐνάτην",
+    "ἐνάτης",
+    "ἔνατον"
+   ],
+   "G2034": [
+    "ἑπτάκι",
+    "ἑπτάκις"
+   ],
+   "G4000": [
+    "πεντακισχίλιοι",
+    "πεντακισχιλίους",
+    "πεντακισχιλίων",
+    "πεντακισχίλιαι"
+   ]
+  },
+  "hebrew": {
+   "H7651": [
+    "שֶׁבַע",
+    "שִׁבְעָה",
+    "שִׁבְעַת"
+   ],
+   "H8147": [
+    "שְׁתַּיִם",
+    "שְׁתֵּי",
+    "שְׁנַיִם"
+   ],
+   "H8337": [
+    "שֵׁשׁ"
+   ],
+   "H0259": [
+    "אַחַת"
+   ],
+   "H7970": [
+    "שְׁלֹשִׁים",
+    "שְׁלוֹשִׁים"
+   ],
+   "H0702": [
+    "אַרְבַּע"
+   ],
+   "H8648": [
+    "תְּרֵין",
+    "תַּרְתֵּין",
+    "תְּרֵי"
+   ],
+   "H6224": [
+    "עֲשִׂירִי",
+    "עֲשִׂירִית"
+   ],
+   "H0505": [
+    "אֶלֶף"
+   ],
+   "H7637": [
+    "שְׁבִיעִי",
+    "שְׁבִיעִית"
+   ],
+   "H6242": [
+    "עֶשְׂרִים"
+   ],
+   "H3967": [
+    "מֵאָה"
+   ],
+   "H2572": [
+    "חֲמִשִּׁים"
+   ]
+  }
+ },
+ "ambiguous_forms": {
+  "latin": [
+   "tribus"
+  ],
+  "greek": [],
+  "hebrew": [
+   "שֶׁבַע",
+   "שֵׁשׁ",
+   "אֶלֶף",
+   "שְׁנַיִם"
+  ]
+ }
+}

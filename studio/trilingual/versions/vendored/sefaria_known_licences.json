@@ -1,0 +1,69 @@
+{
+ "_about": "Known licence labels for Sefaria Targum editions, used by studio.trilingual.versions.sefaria next to each file's own 'license' field and the owner's LICENCE_MANIFEST.json: the most restrictive of the labels seen wins (it can only make a record stricter, never more open). Each entry matches a file by regular expressions on its 'title', 'versionTitle' and/or 'versionSource' (all given must match, case-insensitive); the first matching entry applies. 'flags' are carried into the record's licence_decision (e.g. 'upstream unclear': open, but the upstream status should be re-checked). Project licence decisions of 5 Dec 2026 (build spec, round 2) and the measured Sefaria labels (export of Nov 2026 and archive of March 2026).",
+ "_decided": "project licence decisions, build spec round 2 (5 Dec 2026); entered by build agent 'versions-fix'",
+ "entries": [
+  {
+   "id": "torat-emet-onkelos",
+   "match": {"title": "^Onkelos (Genesis|Exodus|Leviticus|Numbers|Deuteronomy)$", "versionSource": "toratemetfreeware"},
+   "licence": "CC-BY-NC",
+   "reason": "Sefaria relabelled the Torat Emet Onkelos from 'Public Domain' (versionTitle 'Onkelos Genesis' ..., archive of March 2026) to 'CC-BY-NC' (versionTitle 'Torat Emet', export of Nov 2026) for all five books; the current, more restrictive label is kept even when an older file says Public Domain",
+   "flags": []
+  },
+  {
+   "id": "taj-onkelos",
+   "match": {"title": "^Onkelos (Genesis|Exodus|Leviticus|Numbers|Deuteronomy)$", "versionTitle": "Yemenite Taj"},
+   "licence": "CC-BY-SA",
+   "reason": "Targum Onkelos vocalized according to the Yemenite Taj (he.wikisource): CC-BY-SA as labelled by Sefaria",
+   "flags": []
+  },
+  {
+   "id": "targum-jonathan-prophets",
+   "match": {"title": "^Targum Jonathan on (Joshua|Judges|I Samuel|II Samuel|I Kings|II Kings|Isaiah|Jeremiah|Ezekiel|Hosea|Joel|Amos|Obadiah|Jonah|Micah|Nahum|Habakkuk|Zephaniah|Haggai|Zechariah|Malachi)$"},
+   "licence": "Public Domain",
+   "reason": "Targum Jonathan on the Prophets (Mikraot Gedolot): Public Domain",
+   "flags": []
+  },
+  {
+   "id": "writings-targums",
+   "match": {"title": "^Aramaic Targum to (Psalms|Proverbs|Job|Song of Songs|Ruth|Lamentations|Ecclesiastes|Esther)$"},
+   "licence": "Public Domain",
+   "reason": "Targums of the Writings (Mikraot Gedolot; the Yemenite MSS edition of Canticles, 1921): Public Domain",
+   "flags": []
+  },
+  {
+   "id": "pseudo-jonathan",
+   "match": {"title": "^Targum Jonathan on (Genesis|Exodus|Leviticus|Numbers|Deuteronomy)$"},
+   "licence": "Public Domain",
+   "reason": "Targum Pseudo-Jonathan on the Torah: Public Domain per Sefaria; its source is toratemetfreeware.com, whose Onkelos Sefaria has relabelled CC-BY-NC, so the upstream status is unclear",
+   "flags": ["upstream unclear"]
+  },
+  {
+   "id": "chronicles-targum",
+   "match": {"title": "^Targum of (I|II) Chronicles$"},
+   "licence": "CC BY-SA",
+   "reason": "Targum to Chronicles (he.wikisource transcription): treated as CC BY-SA by project decision (Sefaria says Public Domain)",
+   "flags": []
+  },
+  {
+   "id": "targum-jerusalem",
+   "match": {"title": "^Targum Jerusalem"},
+   "licence": "CC BY-SA",
+   "reason": "Targum Jerusalem (Fragment Targum, he.wikisource transcription): treated as CC BY-SA by project decision (Sefaria says Public Domain)",
+   "flags": []
+  },
+  {
+   "id": "targum-sheni",
+   "match": {"title": "^Targum Sheni"},
+   "licence": "unknown",
+   "reason": "Targum Sheni on Esther (Berlin 1898, he.wikisource): no licence established; unknown -> local_only",
+   "flags": []
+  },
+  {
+   "id": "targum-neofiti",
+   "match": {"title": "Neofiti"},
+   "licence": "unknown",
+   "reason": "Targum Neofiti: no licence established; unknown -> local_only",
+   "flags": []
+  }
+ ]
+}

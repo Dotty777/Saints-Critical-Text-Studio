@@ -1,0 +1,1190 @@
+"""Per Saints.Bible verse comparison of the Greek, Hebrew and Latin critical texts.  Informational, never a vote.
+
+For one Saints verse ``compare_verse`` reports, per language, what the committed chapter exports say under the
+explicit verse map (``mapping``), and, per language pair, how the Concordance-pack lemmas relate through the
+statistical bridge (``bridge``).  Nothing here changes, weights or votes on a critical text; nothing is written.
+
+Per language (``langs``)
+    ``status`` / ``reason`` (``aligned`` / ``missing_material`` / ``missing_data`` / ``uncertain_alignment``,
+    from ``mapping.row_texts``), the source-native refs (0 / 1 / many, each with its export status, text and,
+    for a shared source verse, its full Saints target list and whether this verse is the primary target), the
+    text shown, the licence / distribution of that text, and the pack lemmas filed under the verse.  The pack
+    files a shared source verse's words under its FIRST Saints target only (``pack_filing``).
+
+Per pair (``pairs``: ``heb-grc``, ``lat-grc``, ``lat-heb``)
+    * lexical coverage, both directions: of the a-lemmas that have any bridge partner in b ("bridgeable"), the
+      fraction whose partner is present in b's lemma set; the pair value is the smaller direction.  Below the
+      pair's threshold (with at least ``min_bridgeable`` bridgeable lemmas on both sides) the verse gets an
+      ``uncertain_alignment`` signal ``low_lexical_coverage``.  Thresholds = the 5th percentile of the pair
+      value over every Saints verse aligned in both languages with enough bridgeable lemmas
+      (``measure_coverage_thresholds``; the measured values and inputs are in ``DEFAULT_THRESHOLDS``);
+    * unmatched content lemmas both ways with their pack gloss (pluses / minuses), and unbridgeable lemmas;
+    * numbers: values per language from number lemmas (``vendored/number_words.json``; irregular forms the
+      lemmatizer leaves unresolved from the table's ``forms``), adjacent number words composed (hundreds /
+      thousands multiplied only in plural or after-number forms; no connector before a larger number, or two
+      numbers of the same decade class, start a new value), Latin roman numerals; a number word whose value
+      no pack lemma of the verse has is dropped (``extract_numbers``); the multisets and sums compared;
+    * proper names: the pack's proper nouns matched across languages by transliteration similarity
+      (``name_similarity``; Latin lemmas stand for their own transliteration), with the score;
+    * length ratio (word tokens a / b) against the median ratio of the book.
+
+Per verse
+    * ``latin_follows``: where Greek and Hebrew diverge (a Greek lemma with Hebrew partners none of which is
+      present = Greek plus; the reverse = Hebrew plus), whether the Latin has the bridged equivalent ->
+      ``greek`` | ``hebrew`` | ``both`` | ``neither`` per item and a verse summary (rules at ``_latin_follows``);
+    * ``apparatus``: the Greek export's apparatus units (Old Testament books by default): each reading's tokens
+      lemmatised (``lemmatize``) and the Hebrew / Latin support (bridged partners present) of its lemmas and of
+      the lemmas only it has, with the fixed caveat ``APPARATUS_CAVEAT``.  Apparatus-only witnesses (e.g. the
+      Old Greek of Daniel) are flagged; their readings are apparatus entries, never a witness text;
+    * ``keyed_apparatus``: verified Brooke-McLean entries (``keyed_apparatus``);
+    * ``versions``: versional witnesses from a ``versions.registry.VersionRegistry`` (Targums for the Hebrew Old
+      Testament, Jerome's Psalter iuxta Hebraeos for Psalms, the Peshitta for the New Testament), each with its
+      status and source refs; without a registry they are ``missing_data`` / ``version_not_loaded``.
+
+Licence gate: ``open_only=True`` (default) reads the exports through the open gate (``ExportsReader``), drops any
+apparatus siglum that is not an open witness of the chapter, uses only open version records
+(``registry.records(open_only=True)``) and only ``open`` keyed entries.  Local-only material leaves no text,
+siglum or count behind.
+
+Heuristic outputs carry ``label: 'heuristic'`` and their thresholds; statistical ones ``label: 'statistical'``.
+"""
+
+from __future__ import annotations
+
+import difflib
+import json
+import re
+import statistics
+import time
+import unicodedata
+from functools import lru_cache
+from pathlib import Path
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple, Union
+
+from . import mapping
+from .bridge import PAIRS, Bridge, pair_name
+from .exports import DISTRIBUTION_LOCAL, DISTRIBUTION_OPEN, PSEUDO_SIGLA, ExportsReader
+from .lemmatize import Lemmatizer, hebrew_consonants, hebrew_pointed, latin_norm, tokenize, greek_bare
+from .pack import ConcordancePack
+from .refs import (
+    LANGS,
+    PRESENT,
+    STATUS_ALIGNED,
+    STATUS_MISSING_DATA,
+    STATUS_MISSING_MATERIAL,
+    STATUS_UNCERTAIN,
+    book as book_info,
+    cv,
+    encode_anchor,
+    format_source_ref,
+    is_canon_book,
+    norm_lang,
+    saints_verses,
+)
+
+LABEL = "informational comparison (never a vote)"
+HEURISTIC = "heuristic"
+STATISTICAL = "statistical"
+
+APPARATUS_CAVEAT = ("Agreement with the MT can reflect later (e.g. Hexaplaric) correction toward the Hebrew; "
+                    "this is never a vote.")
+
+#: Licences of the committed critical texts (README.md, "Reconstructed Critical Texts"): Greek OT GPL-3.0;
+#: Greek NT, Hebrew and Latin CC BY-SA 4.0.  All are open.
+CRITICAL_TEXT_LICENCES: Dict[Tuple[str, str], str] = {
+    ("greek", "OT"): "GPL-3.0", ("greek", "NT"): "CC BY-SA 4.0",
+    ("hebrew", "OT"): "CC BY-SA 4.0", ("hebrew", "NT"): "CC BY-SA 4.0",
+    ("latin", "OT"): "CC BY-SA 4.0", ("latin", "NT"): "CC BY-SA 4.0",
+}
+
+#: Default thresholds.  ``low_lexical_coverage`` values are the 5th percentile of the pair coverage measured by
+#: ``measure_coverage_thresholds`` (see ``measured_on``); the others are fixed heuristics.
+DEFAULT_THRESHOLDS: Dict[str, Any] = {
+    # The 5th percentile of the pair coverage (min of both directions; partners = kept bridge links within half
+    # the best Dice, or the competitive link) over every Saints verse aligned in both languages with >= 3
+    # bridgeable pack lemmas on each side: measure_coverage_thresholds() over all books.  Distribution
+    # (1/5/10/25/50th percentiles): heb-grc 0.125/0.3/0.4167/0.5714/0.7 (n 22,383); lat-grc
+    # 0.125/0.2857/0.375/0.5/0.6471 (n 33,254); lat-heb 0.1429/0.3333/0.4286/0.5714/0.7143 (n 22,381).
+    "low_lexical_coverage": {
+        "heb-grc": 0.3, "lat-grc": 0.2857, "lat-heb": 0.3333,
+        "min_bridgeable": 3,
+        "percentile": 5,
+        "measured_on": ("committed Saints-Concordance-Pack (manifest sha256 0501fcf759e6e269...) and the bridge "
+                        "built from it (algorithm v1, default parameters); repository commit fcf1044, 2026-12-05"),
+    },
+    "length_ratio": {"low": 0.6, "high": 1.67},
+    "name_similarity": 0.6,
+}
+
+_NUMBERS_PATH = Path(__file__).resolve().parent / "vendored" / "number_words.json"
+_CONNECTORS = {"greek": {"\u03ba\u03b1\u03b9"}, "latin": {"et", "ac", "atque"}, "hebrew": set()}
+_ROMAN_RE = re.compile(r"^[MDCLXVI]+$")
+_ROMAN_VALUES = {"I": 1, "V": 5, "X": 10, "L": 50, "C": 100, "D": 500, "M": 1000}
+_TEEN_TEN_KEYS = frozenset({"H6240"})     # Hebrew 'ten' of the teens (asar / esreh)
+_HEB_DUAL = "\u05b7\u05d9\u05b4\u05de"     # -ayim (patah, yod, hiriq, mem) in the pointed key
+
+
+# ---------------------------------------------------------------------------------------------------
+# Context
+# ---------------------------------------------------------------------------------------------------
+
+class CompareContext:
+    """Everything a comparison reads.  Build one with ``CompareContext.default()`` or pass the parts.
+
+    ``registry``: an optional ``versions.registry.VersionRegistry``; ``keyed``: keyed apparatus entries (None =
+    the vendored Brooke-McLean file); ``opinions``: a second mapping opinion for ``mapping.saints_row``.
+    """
+
+    def __init__(self, reader: ExportsReader, pack: ConcordancePack, bridge: Bridge,
+                 lemmatizer: Optional[Lemmatizer] = None, registry: Any = None,
+                 keyed: Optional[Sequence[Mapping[str, Any]]] = None, open_only: bool = True,
+                 thresholds: Optional[Mapping[str, Any]] = None, opinions: Optional[Mapping[str, Any]] = None,
+                 include_nt_apparatus: bool = False) -> None:
+        self.open_only = bool(open_only)
+        if self.open_only and not getattr(reader, "open_only", True):
+            reader = ExportsReader(reader.root, open_only=True)      # the gate is never weaker than the context
+        self.reader = reader
+        self.pack = pack
+        self.bridge = bridge
+        self.lemmatizer = lemmatizer
+        self.registry = registry
+        self.keyed = keyed
+        self.opinions = opinions
+        self.include_nt_apparatus = bool(include_nt_apparatus)
+        th = json.loads(json.dumps(DEFAULT_THRESHOLDS))
+        for k, v in (thresholds or {}).items():
+            if isinstance(v, Mapping) and isinstance(th.get(k), dict):
+                th[k].update(v)
+            else:
+                th[k] = v
+        self.thresholds = th
+        self._medians: Dict[Tuple[str, str], Optional[float]] = {}
+        self._numbers = _number_table()
+
+    @classmethod
+    def default(cls, exports_root: Any = None, pack_dir: Any = None, bridge_cache: Any = None,
+                lemmatizer_cache: Any = None, registry: Any = None, keyed_path: Any = None, open_only: bool = True,
+                **kw: Any) -> "CompareContext":
+        """Everything from committed data: the chapter exports (``exports_root`` / env / repo), the pack
+        (``pack_dir`` / env / repo), the bridge and the lemmatizer (built, or loaded from the optional cache
+        paths), the vendored keyed apparatus (or ``keyed_path``)."""
+        from .keyed_apparatus import load_entries
+        reader = ExportsReader(exports_root, open_only=open_only)
+        pk = ConcordancePack(pack_dir)
+        br = Bridge.build_or_load(pk, bridge_cache)
+        lem = Lemmatizer.build_or_load(reader, pk, lemmatizer_cache)
+        keyed = load_entries(keyed_path) if keyed_path is not None else None
+        return cls(reader, pk, br, lem, registry=registry, keyed=keyed, open_only=open_only, **kw)
+
+    def describe(self) -> Dict[str, Any]:
+        return {"open_only": self.open_only, "exports_root": str(self.reader.root), "pack_dir": str(self.pack.pack_dir),
+                "bridge": {"params": self.bridge.params, "source": self.bridge.source},
+                "lemmatizer": None if self.lemmatizer is None else {"params": self.lemmatizer.params},
+                "registry_records": None if self.registry is None else len(self.registry.records(self.open_only)),
+                "thresholds": self.thresholds}
+
+
+def _number_form_key(lang: str, token: str) -> str:
+    if lang == "greek":
+        return greek_bare(token)
+    if lang == "latin":
+        return latin_norm(token)
+    return hebrew_consonants(token)
+
+
+@lru_cache(maxsize=4)
+def _number_table(path: Optional[Path] = None) -> Dict[str, Any]:
+    """The vendored number-word table plus a normalised index of its fallback forms
+    (``_form_index[lang][normalised form] = pack key``; ``_ambiguous[lang]`` = normalised ambiguous forms)."""
+    table = json.loads(Path(path or _NUMBERS_PATH).read_text(encoding="utf-8"))
+    index: Dict[str, Dict[str, str]] = {}
+    for lang, by_key in (table.get("forms") or {}).items():
+        for key, forms in by_key.items():
+            for f in forms:
+                index.setdefault(lang, {})[_number_form_key(lang, f)] = key
+    table["_form_index"] = index
+    table["_ambiguous"] = {lang: {_number_form_key(lang, f) for f in forms}
+                           for lang, forms in (table.get("ambiguous_forms") or {}).items()}
+    return table
+
+
+def _number_form(ctx: "CompareContext", lang: str, token: str) -> Tuple[Optional[str], bool]:
+    """(pack key, ambiguous) of a fallback number form, trying the token as is and (Hebrew) without a leading
+    conjunction vav and one of he/bet/lamed/kaf."""
+    index = ctx._numbers["_form_index"].get(lang, {})
+    if not index:
+        return None, False
+    amb = ctx._numbers["_ambiguous"].get(lang, set())
+    k = _number_form_key(lang, token)
+    cands = [k]
+    if lang == "hebrew":
+        base = k[1:] if k.startswith("\u05d5") and len(k) > 2 else k
+        cands += [base] + ([base[1:]] if base[:1] in ("\u05d4", "\u05d1", "\u05dc", "\u05db") and len(base) > 2 else [])
+    for c in cands:
+        if c in index:
+            return index[c], c in amb
+    return None, False
+
+
+# ---------------------------------------------------------------------------------------------------
+# Result records
+# ---------------------------------------------------------------------------------------------------
+
+class _Record:
+    """A JSON-ready result: ``data`` holds plain dicts / lists in a stable key order."""
+
+    def __init__(self, data: Dict[str, Any]) -> None:
+        self.data = data
+
+    def __getitem__(self, key: str) -> Any:
+        return self.data[key]
+
+    def get(self, key: str, default: Any = None) -> Any:
+        return self.data.get(key, default)
+
+    def to_dict(self) -> Dict[str, Any]:
+        return json.loads(json.dumps(self.data, ensure_ascii=False))
+
+    def to_json(self, **kw: Any) -> str:
+        return json.dumps(self.data, ensure_ascii=False, **kw)
+
+
+class VerseComparison(_Record):
+    """One Saints verse (``kind`` 'saints_verse') or a source-only row (``kind`` 'source_only')."""
+
+    @property
+    def kind(self) -> str:
+        return self.data["kind"]
+
+
+class ChapterComparison(_Record):
+    @property
+    def rows(self) -> List[VerseComparison]:
+        return self.data["_rows"]
+
+    def to_dict(self) -> Dict[str, Any]:
+        d = {k: v for k, v in self.data.items() if k != "_rows"}
+        d["rows"] = [r.to_dict() for r in self.rows]
+        return json.loads(json.dumps(d, ensure_ascii=False))
+
+
+class BookComparison(_Record):
+    @property
+    def chapters(self) -> List[ChapterComparison]:
+        return self.data["_chapters"]
+
+    def to_dict(self) -> Dict[str, Any]:
+        d = {k: v for k, v in self.data.items() if k != "_chapters"}
+        d["chapters"] = [c.to_dict() for c in self.chapters]
+        return json.loads(json.dumps(d, ensure_ascii=False))
+
+
+# ---------------------------------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------------------------------
+
+def _testament(slug: str) -> str:
+    try:
+        return book_info(slug).testament
+    except KeyError:
+        return "OT"
+
+
+def _lemma_info(ctx: CompareContext, lang: str, lid: int) -> Dict[str, Any]:
+    lem = ctx.pack.lang(lang).lemma(int(lid))
+    if lem is None:
+        return {"id": int(lid), "lemma": "", "gloss": "", "pos": ""}
+    return {"id": lem.id, "lemma": lem.lemma, "gloss": lem.gloss, "pos": lem.pos}
+
+
+def _pack_set(ctx: CompareContext, lang: str, slug: str, c: int, v: int) -> Tuple[Set[int], str]:
+    lp = ctx.pack.lang(lang)
+    if lp.postings_status != PRESENT:
+        return set(), "pack_" + lp.postings_reason
+    return set(lp.verse_lemmas(slug, c, v)), "ok"
+
+
+def _token_count(lang: str, text: str) -> int:
+    return len(tokenize(lang, text))
+
+
+def _allowed_sigla(ctx: CompareContext, lang: str, slug: str, chapter: int) -> Tuple[Set[str], Set[str], Dict[str, str]]:
+    """(open sigla, apparatus-only sigla, siglum -> distribution) of a chapter, as the reader gives them."""
+    ch = ctx.reader.chapter(lang, slug, chapter)
+    allowed: Set[str] = set()
+    app: Set[str] = set()
+    dist: Dict[str, str] = {}
+    for w in ch.admitted_witnesses + ch.apparatus_witnesses:
+        dist[w.siglum] = w.distribution
+        if w.distribution == DISTRIBUTION_OPEN:
+            allowed.add(w.siglum)
+        if w.role == "apparatus":
+            app.add(w.siglum)
+    return allowed, app, dist
+
+
+def _gate_sigla(ctx: CompareContext, sigla: Iterable[str], allowed: Set[str]) -> List[str]:
+    from ..exporter import KNOWN_TIER5_SIGLA
+    out = []
+    for s in sigla:
+        s = str(s)
+        if ctx.open_only and s not in PSEUDO_SIGLA and (s in KNOWN_TIER5_SIGLA or s not in allowed):
+            continue
+        out.append(s)
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------
+# Languages
+# ---------------------------------------------------------------------------------------------------
+
+def _lang_view(ctx: CompareContext, slug: str, chapter: int, verse: int, lt: Any, lemmas: Set[int],
+               pack_reason: str) -> Dict[str, Any]:
+    m = lt.mapping
+    look = {(l.chapter, l.verse): l for l in lt.lookups}
+    refs: List[Dict[str, Any]] = []
+    for r in m.refs:
+        l = look.get(r)
+        targets = m.shared.get(r)
+        refs.append({
+            "ref": list(r), "label": format_source_ref(lt.lang, slug, r),
+            "status": l.status if l is not None else m.status, "reason": l.reason if l is not None else m.reason,
+            "text": l.text if l is not None else "",
+            "bracketed": bool(l.record.bracketed) if (l is not None and l.record is not None) else False,
+            "source": l.path if l is not None else None,
+            "shared": targets is not None,
+            "saints_targets": [list(t) for t in targets] if targets is not None else None,
+            "primary": (targets[0] == (chapter, verse)) if targets is not None else True,
+        })
+    texts = [t for _r, t in lt.texts]
+    non_primary = [x["label"] for x in refs if x["shared"] and not x["primary"]]
+    # How the pack files this verse's lemmas: 'complete'; 'secondary_target' when a shared source verse is
+    # filed under another Saints verse (its primary target), so this verse's set lacks (some of) its words;
+    # 'none' (no lemma filed) or 'pack_<reason>' (no pack data for the language).
+    if pack_reason != "ok":
+        filing = pack_reason
+    elif non_primary:
+        filing = "secondary_target"
+    elif not lemmas:
+        filing = "none"
+    else:
+        filing = "complete"
+    licence = CRITICAL_TEXT_LICENCES.get((lt.lang, _testament(slug)), "")
+    return {
+        "lang": lt.lang,
+        "status": lt.status, "reason": lt.reason,
+        "mapping_status": m.status, "mapping_reason": m.reason,
+        "cardinality": m.cardinality,
+        "refs": refs,
+        "text": " ".join(texts),
+        "notes": list(m.notes),
+        "licence": licence if texts else None,
+        "distribution": DISTRIBUTION_OPEN if texts else None,
+        "source": "committed chapter export (critical text)" if texts else None,
+        "pack_lemmas": [_lemma_info(ctx, lt.lang, i) for i in sorted(lemmas)],
+        "pack_filing": filing,
+        "pack_licence": ctx.pack.lang(lt.lang).licence or None,
+    }
+
+
+def _missing_lang_view(lang: str, reason: str) -> Dict[str, Any]:
+    return {"lang": lang, "status": STATUS_MISSING_DATA, "reason": reason, "mapping_status": STATUS_MISSING_DATA,
+            "mapping_reason": reason, "cardinality": "0", "refs": [], "text": "", "notes": [], "licence": None,
+            "distribution": None, "source": None, "pack_lemmas": [], "pack_filing": "none", "pack_licence": None}
+
+
+# ---------------------------------------------------------------------------------------------------
+# Pairs: coverage, numbers, names, length
+# ---------------------------------------------------------------------------------------------------
+
+def _coverage(ctx: CompareContext, a: str, b: str, sa: Set[int], sb: Set[int]) -> Dict[str, Any]:
+    out: Dict[str, Any] = {}
+    unmatched: Dict[str, List[Dict[str, Any]]] = {}
+    unbridgeable: Dict[str, List[Dict[str, Any]]] = {}
+    for x_lang, y_lang, xs, ys, key in ((a, b, sa, sb, "a_to_b"), (b, a, sb, sa, "b_to_a")):
+        bridgeable = matched = 0
+        um: List[Dict[str, Any]] = []
+        ub: List[Dict[str, Any]] = []
+        for x in sorted(xs):
+            parts = ctx.bridge.partners(x_lang, x, y_lang)
+            if not parts:
+                ub.append(_lemma_info(ctx, x_lang, x))
+                continue
+            bridgeable += 1
+            if parts & ys:
+                matched += 1
+            else:
+                info = _lemma_info(ctx, x_lang, x)
+                info["partners"] = [_lemma_info(ctx, y_lang, p)["lemma"] for p in sorted(parts)][:5]
+                um.append(info)
+        out[key] = {"value": round(matched / bridgeable, 4) if bridgeable else None, "matched": matched,
+                    "bridgeable": bridgeable, "lemmas": len(xs)}
+        side = "a" if key == "a_to_b" else "b"
+        unmatched[side] = um
+        unbridgeable[side] = ub
+    vals = [out[k]["value"] for k in ("a_to_b", "b_to_a") if out[k]["value"] is not None]
+    out["value"] = min(vals) if vals else None
+    out["label"] = STATISTICAL
+    return {"coverage": out, "unmatched": unmatched, "unbridgeable": unbridgeable}
+
+
+def _roman_value(tok: str) -> Optional[int]:
+    if not _ROMAN_RE.match(tok) or (len(tok) == 1 and tok in ("I", "V")):
+        return None
+    total = 0
+    prev = 0
+    for ch in reversed(tok):
+        v = _ROMAN_VALUES[ch]
+        if v < prev:
+            total -= v
+        else:
+            total += v
+            prev = v
+    return total if _to_roman(total) == tok else None
+
+
+def _to_roman(n: int) -> str:
+    vals = [(1000, "M"), (900, "CM"), (500, "D"), (400, "CD"), (100, "C"), (90, "XC"), (50, "L"), (40, "XL"),
+            (10, "X"), (9, "IX"), (5, "V"), (4, "IV"), (1, "I")]
+    out = []
+    for v, s in vals:
+        while n >= v:
+            out.append(s)
+            n -= v
+    return "".join(out)
+
+
+def _magnitude(value: int) -> int:
+    """0 for 1-9, 1 for 10-99, 2 for 100-999, ... (the decade class a number word fills in a compound)."""
+    return len(str(abs(int(value)))) - 1 if value else 0
+
+
+def _is_plural_multiplier(lang: str, key: str, token: str) -> bool:
+    if lang == "hebrew":
+        cons = hebrew_consonants(token)
+        return cons.endswith("\u05d5\u05ea")                # מאות
+    if lang == "latin":
+        t = latin_norm(token)
+        return t.startswith(("milia", "millia", "milib", "millib", "milium", "millium"))
+    return False
+
+
+def extract_numbers(ctx: CompareContext, lang: str, text: str,
+                    confirm_lemmas: Optional[Iterable[int]] = None) -> Dict[str, Any]:
+    """Number values of a text (heuristic).  Adjacent cardinal number words (connectors allowed between them)
+    are composed into one value; ordinals and multiplicatives stay separate items.  A larger number that
+    follows a smaller one without a connector (Greek kai, Latin et/ac/atque, Hebrew prefixed vav) and is not
+    a multiplier or the Hebrew teen 'ten' (H6240) starts a new value, and so does a number of the same decade
+    class as the one before it (two units never add up).
+
+    A token the lemmatizer leaves unresolved is looked up in the table's fallback ``forms``; an ambiguous form
+    (``ambiguous_forms``) counts only when ``confirm_lemmas`` (the verse's pack lemma ids for ``lang``) include a
+    number word of the same value.  ``fallback_tokens`` lists the tokens taken from the form table.  When
+    ``confirm_lemmas`` is a non-empty set, a number word the lemmatizer resolved whose value no pack lemma of
+    the verse has is not counted (``unconfirmed_tokens``; measured on the training verses of the committed
+    exports + pack, 5 Dec 2026: 23 of 7,318 Latin, 17 of 7,516 Greek and 55 of 6,634 Hebrew resolved number
+    tokens, mostly homographs such as Hebrew shnei 'years of' / 'two of' and shesh 'linen' / 'six')."""
+    lang = norm_lang(lang)
+    table = ctx._numbers["values"].get(lang, {})
+    lp_ = ctx.pack.lang(lang)
+    confirm_values: Set[int] = set()
+    confirm_set = set(confirm_lemmas or ())
+    unconfirmed_tokens: List[str] = []
+    for lid in confirm_set:
+        lm = lp_.lemma(lid)
+        if lm is not None and lm.key in table:
+            confirm_values.add(int(table[lm.key][0]))
+    fallback_tokens: List[str] = []
+    mults = ctx._numbers["multipliers"].get(lang, {})
+    dual = set(ctx._numbers.get("hebrew_dual_times_two", []))
+    lp = ctx.pack.lang(lang)
+    items: List[Dict[str, Any]] = []
+    run: List[Tuple[str, int, str]] = []            # (token, value, mode)
+    pending_connector: List[str] = []
+    unresolved = 0
+
+    def flush() -> None:
+        if not run:
+            return
+        total = current = 0
+        for tok, val, mode in run:
+            if mode and current > 0 and (mode == "after_number" or mode == "plural"):
+                current *= val
+                if val >= 1000:
+                    total += current
+                    current = 0
+            elif mode and current == 0 and val >= 1000:
+                total += val
+            else:
+                current += val
+        items.append({"value": total + current, "kind": "cardinal", "tokens": [t for t, _v, _m in run]})
+        run.clear()
+
+    for tok in tokenize(lang, text):
+        if lang == "latin":
+            rv = _roman_value(tok)
+            if rv is not None:
+                pending_connector.clear()
+                run.append((tok, rv, ""))
+                continue
+        lid = ctx.lemmatizer.resolve(lang, tok) if ctx.lemmatizer is not None else None
+        lem = lp.lemma(lid) if lid is not None else None
+        key = lem.key if lem is not None else None
+        hit = table.get(key) if key is not None else None
+        if lid is None:
+            fkey, ambiguous = _number_form(ctx, lang, tok)
+            if fkey is not None and fkey in table and (not ambiguous or int(table[fkey][0]) in confirm_values):
+                key, hit = fkey, table[fkey]
+                fallback_tokens.append(tok)
+        elif hit is not None and confirm_set and int(hit[0]) not in confirm_values:
+            unconfirmed_tokens.append(tok)      # e.g. Hebrew shnei 'years of' read as 'two of' by the lemmatizer
+            hit = None
+        if hit is None:
+            bare = greek_bare(tok) if lang == "greek" else latin_norm(tok) if lang == "latin" else hebrew_consonants(tok)
+            if run and bare in _CONNECTORS.get(lang, set()):
+                pending_connector.append(tok)
+                continue
+            flush()
+            pending_connector.clear()
+            continue
+        value, kind = int(hit[0]), hit[1]
+        if kind != "cardinal":
+            flush()
+            pending_connector.clear()
+            items.append({"value": value, "kind": kind, "tokens": [tok]})
+            continue
+        mode = ""
+        m = mults.get(key)
+        if m == "after_number":
+            mode = "after_number"
+        elif m == "plural_only" and _is_plural_multiplier(lang, key, tok):
+            mode = "plural"
+        if lang == "hebrew" and key in dual and hebrew_pointed(tok).replace("\u05bc", "").endswith(_HEB_DUAL):
+            value *= 2
+            mode = ""
+        joined = bool(pending_connector) or (lang == "hebrew" and hebrew_consonants(tok).startswith("\u05d5"))
+        if run and not mode and not run[-1][2]:
+            prev = run[-1][1]
+            if _magnitude(value) == _magnitude(prev):
+                flush()             # two units (or two tens...) never add up: 'seven years-of' is not 9
+            elif value > prev and not joined and key not in _TEEN_TEN_KEYS:
+                flush()             # 'one (bowl), thirty and a hundred (its weight)': a larger number that
+                                    # follows without a connector starts a new number (Hebrew teens
+                                    # 'two ten' = 12 use the teen form H6240, never H6235 'ten')
+        pending_connector.clear()
+        run.append((tok, value, mode))
+    flush()
+    values = sorted(x["value"] for x in items)
+    return {"items": items, "values": values, "sum": sum(values), "fallback_tokens": fallback_tokens,
+            "unconfirmed_tokens": unconfirmed_tokens, "label": HEURISTIC}
+
+
+def _compare_numbers(na: Mapping[str, Any], nb: Mapping[str, Any]) -> Dict[str, Any]:
+    from collections import Counter
+    ca, cb = Counter(na["values"]), Counter(nb["values"])
+    only_a = sorted((ca - cb).elements())
+    only_b = sorted((cb - ca).elements())
+    if not ca and not cb:
+        verdict = "none"
+    elif not only_a and not only_b:
+        verdict = "match"
+    elif na["sum"] == nb["sum"]:
+        verdict = "sum_match"
+    else:
+        verdict = "differ"
+    return {"verdict": verdict, "only_a": only_a, "only_b": only_b, "label": HEURISTIC}
+
+
+_NAME_SUBS = (("ph", "p"), ("th", "t"), ("ch", "k"), ("kh", "k"), ("sh", "s"), ("ts", "s"), ("tz", "s"),
+              ("x", "ks"), ("c", "k"), ("q", "k"), ("j", "i"), ("y", "i"), ("w", "u"), ("v", "b"), ("f", "p"),
+              ("z", "s"))
+
+
+def name_key(translit: str) -> Tuple[str, str]:
+    """(full key, consonant skeleton) of a transliterated name."""
+    s = "".join(ch for ch in unicodedata.normalize("NFD", translit or "") if not unicodedata.combining(ch)).lower()
+    s = re.sub(r"[^a-z]", "", s)
+    for x, y in _NAME_SUBS:
+        s = s.replace(x, y)
+    s = s.replace("h", "")
+    s = re.sub(r"(.)\1+", r"\1", s)
+    skel = re.sub(r"[aeiou]", "", s)
+    return s, skel
+
+
+def name_similarity(t1: str, t2: str) -> float:
+    """Mean of the difflib ratios of the full keys and of the consonant skeletons (0..1)."""
+    f1, s1 = name_key(t1)
+    f2, s2 = name_key(t2)
+    if not f1 or not f2:
+        return 0.0
+    r_full = difflib.SequenceMatcher(None, f1, f2, autojunk=False).ratio()
+    r_skel = difflib.SequenceMatcher(None, s1, s2, autojunk=False).ratio() if (s1 and s2) else r_full
+    return round((r_full + r_skel) / 2.0, 4)
+
+
+def _translit(ctx: CompareContext, lang: str, lid: int) -> str:
+    lem = ctx.pack.lang(lang).lemma(lid)
+    if lem is None:
+        return ""
+    if lem.translit:
+        return lem.translit
+    return latin_norm(lem.lemma) if lang == "latin" else lem.lemma
+
+
+def _names(ctx: CompareContext, a: str, b: str, sa: Set[int], sb: Set[int]) -> Dict[str, Any]:
+    thr = float(ctx.thresholds["name_similarity"])
+    pa, pb = ctx.pack.lang(a), ctx.pack.lang(b)
+    na = [i for i in sorted(sa) if pa.lemma(i) is not None and pa.lemma(i).pos == "PROPN"]
+    nb = [i for i in sorted(sb) if pb.lemma(i) is not None and pb.lemma(i).pos == "PROPN"]
+    scored = []
+    for x in na:
+        for y in nb:
+            s = name_similarity(_translit(ctx, a, x), _translit(ctx, b, y))
+            if s >= thr:
+                scored.append((-s, x, y, s))
+    scored.sort()
+    used_a: Set[int] = set()
+    used_b: Set[int] = set()
+    matches = []
+    for _neg, x, y, s in scored:
+        if x in used_a or y in used_b:
+            continue
+        used_a.add(x)
+        used_b.add(y)
+        matches.append({"a_id": x, "a_lemma": pa.lemma(x).lemma, "a_translit": _translit(ctx, a, x),
+                        "b_id": y, "b_lemma": pb.lemma(y).lemma, "b_translit": _translit(ctx, b, y), "score": s,
+                        "bridged": y in ctx.bridge.partners(a, x, b)})
+
+    def rest(lang: str, ids: List[int], used: Set[int], other: str, other_set: Set[int]) -> List[Dict[str, Any]]:
+        out = []
+        for i in ids:
+            if i in used:
+                continue
+            info = _lemma_info(ctx, lang, i)
+            info["translit"] = _translit(ctx, lang, i)
+            info["bridge_partner_present"] = [_lemma_info(ctx, other, p)["lemma"]
+                                              for p in ctx.bridge.partners_present(lang, i, other, other_set)]
+            out.append(info)
+        return out
+
+    return {"matches": matches, "unmatched_a": rest(a, na, used_a, b, sb), "unmatched_b": rest(b, nb, used_b, a, sa),
+            "threshold": thr, "label": HEURISTIC}
+
+
+def book_median_ratio(ctx: CompareContext, slug: str, a: str, b: str) -> Optional[float]:
+    """Median of (word tokens a / word tokens b) over the book's Saints verses where both texts are present
+    and both languages are aligned (cached per context)."""
+    key = (slug, pair_name(a, b))
+    if key in ctx._medians:
+        return ctx._medians[key]
+    ratios: List[float] = []
+    for row in mapping.book_rows(slug, opinions=ctx.opinions):
+        if row.langs[a].status != STATUS_ALIGNED or row.langs[b].status != STATUS_ALIGNED:
+            continue
+        txt = mapping.row_texts(row, ctx.reader)
+        if txt[a].status != STATUS_ALIGNED or txt[b].status != STATUS_ALIGNED:
+            continue
+        na = _token_count(a, " ".join(t for _r, t in txt[a].texts))
+        nb = _token_count(b, " ".join(t for _r, t in txt[b].texts))
+        if na and nb:
+            ratios.append(na / nb)
+    med = round(statistics.median(ratios), 4) if ratios else None
+    ctx._medians[key] = med
+    return med
+
+
+def _length(ctx: CompareContext, slug: str, a: str, b: str, ta: str, tb: str) -> Dict[str, Any]:
+    na, nb = _token_count(a, ta), _token_count(b, tb)
+    ratio = round(na / nb, 4) if (na and nb) else None
+    med = book_median_ratio(ctx, slug, a, b) if ratio is not None else None
+    rel = round(ratio / med, 4) if (ratio is not None and med) else None
+    th = ctx.thresholds["length_ratio"]
+    outlier = rel is not None and (rel < float(th["low"]) or rel > float(th["high"]))
+    return {"a_tokens": na, "b_tokens": nb, "ratio": ratio, "book_median": med, "relative": rel,
+            "outlier": outlier, "thresholds": dict(th), "unit": "word tokens", "label": HEURISTIC}
+
+
+def _pair_status(va: Mapping[str, Any], vb: Mapping[str, Any]) -> Tuple[str, str]:
+    for st in (STATUS_MISSING_DATA, STATUS_MISSING_MATERIAL):
+        bad = [v for v in (va, vb) if v["status"] == st]
+        if bad:
+            return st, "; ".join("%s: %s" % (v["lang"], v["reason"]) for v in bad)
+    unc = [v for v in (va, vb) if v["status"] == STATUS_UNCERTAIN]
+    if unc:
+        return STATUS_UNCERTAIN, "; ".join("%s: %s" % (v["lang"], v["reason"]) for v in unc)
+    return STATUS_ALIGNED, "both_aligned"
+
+
+def _pair(ctx: CompareContext, slug: str, a: str, b: str, views: Mapping[str, Dict[str, Any]],
+          sets: Mapping[str, Set[int]], numbers: Mapping[str, Dict[str, Any]]) -> Dict[str, Any]:
+    va, vb = views[a], views[b]
+    status, reason = _pair_status(va, vb)
+    name = pair_name(a, b)
+    out: Dict[str, Any] = {"pair": name, "a": a, "b": b, "status": status, "reason": reason, "signals": []}
+    have_text = bool(va["text"]) and bool(vb["text"])
+    if not have_text:
+        out.update({"coverage": None, "unmatched": None, "unbridgeable": None, "numbers": None, "names": None,
+                    "length": None})
+        return out
+    cov = _coverage(ctx, a, b, sets[a], sets[b])
+    out.update(cov)
+    th = ctx.thresholds["low_lexical_coverage"]
+    c = cov["coverage"]
+    limit = th.get(name)
+    enough = (c["a_to_b"]["bridgeable"] >= int(th["min_bridgeable"]) and c["b_to_a"]["bridgeable"] >= int(th["min_bridgeable"]))
+    if c["value"] is not None and limit is not None and enough and c["value"] < float(limit):
+        out["signals"].append({"signal": "low_lexical_coverage", "status": STATUS_UNCERTAIN, "value": c["value"],
+                               "threshold": float(limit), "min_bridgeable": int(th["min_bridgeable"]),
+                               "label": HEURISTIC})
+        if out["status"] == STATUS_ALIGNED:
+            out["status"], out["reason"] = STATUS_UNCERTAIN, "low_lexical_coverage"
+    out["numbers"] = _compare_numbers(numbers[a], numbers[b])
+    if out["numbers"]["verdict"] in ("differ", "sum_match"):
+        out["signals"].append({"signal": "numbers_" + out["numbers"]["verdict"], "status": "info",
+                               "label": HEURISTIC})
+    out["names"] = _names(ctx, a, b, sets[a], sets[b])
+    out["length"] = _length(ctx, slug, a, b, va["text"], vb["text"])
+    if out["length"]["outlier"]:
+        out["signals"].append({"signal": "length_ratio_outlier", "status": "info",
+                               "value": out["length"]["relative"], "thresholds": out["length"]["thresholds"],
+                               "label": HEURISTIC})
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------
+# Which side the Latin follows
+# ---------------------------------------------------------------------------------------------------
+
+def _latin_follows(ctx: CompareContext, views: Mapping[str, Dict[str, Any]], sets: Mapping[str, Set[int]],
+                   pairs: Mapping[str, Dict[str, Any]]) -> Dict[str, Any]:
+    """Rules (heuristic).  Greek plus g: a Greek lemma with Hebrew partners none of which is in the verse's
+    Hebrew set; Hebrew plus h: the reverse.  For an item x of side S (other side O) with Latin partners of x
+    present ``Lx``:
+
+    * ``Lx`` non-empty: ``both`` when every lemma of ``Lx`` also has a partner present on side O (the Latin word
+      is explained either way), else ``S``;
+    * ``Lx`` empty: ``neither`` when O has pluses too and the Latin has the equivalent of none of them (a
+      substitution where the Latin goes its own way, or bridge gaps), else ``O`` (the Latin lacks it like O);
+    * an item without any Latin partner in the bridge is ``undetermined`` (excluded from the summary).
+
+    Summary: ``no_divergence``; ``greek`` / ``hebrew`` when the items point one way (``both`` items allowed);
+    ``both`` / ``neither`` when all items say so; ``mixed`` otherwise; ``undetermined`` when no item could be
+    judged.
+    """
+    base = {"label": HEURISTIC, "items": [], "summary": None}
+    g, h, l = views["greek"], views["hebrew"], views["latin"]
+    for v in (g, h, l):
+        if v["status"] in (STATUS_MISSING_DATA, STATUS_MISSING_MATERIAL) or not v["text"]:
+            base.update({"status": "not_applicable", "reason": "%s: %s" % (v["lang"], v["reason"])})
+            return base
+    pg = pairs["heb-grc"]
+    if not pg.get("unmatched"):
+        base.update({"status": "not_applicable", "reason": "no lexical comparison"})
+        return base
+    hebrew_plus = [x["id"] for x in pg["unmatched"]["a"]]
+    greek_plus = [x["id"] for x in pg["unmatched"]["b"]]
+    S = {"greek": sets["greek"], "hebrew": sets["hebrew"], "latin": sets["latin"]}
+
+    def latin_has(lang: str, x: int) -> Tuple[bool, List[int]]:
+        parts = ctx.bridge.partners(lang, x, "latin")
+        return bool(parts), sorted(parts & S["latin"])
+
+    plus = {"greek": greek_plus, "hebrew": hebrew_plus}
+    has_other_latin = {side: any(latin_has(side, y)[1] for y in plus[side]) for side in plus}
+    items = []
+    for side, other in (("greek", "hebrew"), ("hebrew", "greek")):
+        for x in plus[side]:
+            bridgeable, lx = latin_has(side, x)
+            info = _lemma_info(ctx, side, x)
+            info["side"] = side + "_plus"
+            info["latin_partners_present"] = [_lemma_info(ctx, "latin", i)["lemma"] for i in lx]
+            if not bridgeable:
+                verdict = "undetermined"
+            elif lx:
+                explained = all(ctx.bridge.partners("latin", i, other) & S[other] for i in lx)
+                verdict = "both" if explained else side
+            elif plus[other] and not has_other_latin[other]:
+                verdict = "neither"
+            else:
+                verdict = other
+            info["verdict"] = verdict
+            items.append(info)
+    counts: Dict[str, int] = {}
+    for it in items:
+        counts[it["verdict"]] = counts.get(it["verdict"], 0) + 1
+    judged = {k for k in counts if k != "undetermined"}
+    if not items:
+        summ = "no_divergence"
+    elif not judged:
+        summ = "undetermined"
+    elif judged == {"both"}:
+        summ = "both"
+    elif judged == {"neither"}:
+        summ = "neither"
+    elif judged <= {"greek", "both"}:
+        summ = "greek"
+    elif judged <= {"hebrew", "both"}:
+        summ = "hebrew"
+    else:
+        summ = "mixed"
+    base.update({"status": "computed", "reason": "ok", "items": items,
+                 "summary": {"verdict": summ, "counts": dict(sorted(counts.items()))}})
+    return base
+
+
+# ---------------------------------------------------------------------------------------------------
+# Greek apparatus units with Hebrew / Latin support
+# ---------------------------------------------------------------------------------------------------
+
+def _support(ctx: CompareContext, lemmas: Sequence[int], target: str, tset: Set[int], available: bool) -> Dict[str, Any]:
+    if not available:
+        return {"status": "not_available", "supported": [], "unsupported": [], "unbridgeable": [], "score": None}
+    sup, unsup, unb = [], [], []
+    for x in lemmas:
+        parts = ctx.bridge.partners("greek", x, target)
+        name = _lemma_info(ctx, "greek", x)["lemma"]
+        if not parts:
+            unb.append(name)
+        elif parts & tset:
+            sup.append({"lemma": name, "partners": [_lemma_info(ctx, target, p)["lemma"] for p in sorted(parts & tset)]})
+        else:
+            unsup.append(name)
+    n = len(sup) + len(unsup)
+    return {"status": "computed", "supported": sup, "unsupported": unsup, "unbridgeable": unb,
+            "score": round(len(sup) / n, 4) if n else None}
+
+
+def _apparatus(ctx: CompareContext, slug: str, views: Mapping[str, Dict[str, Any]], lt_greek: Any,
+               sets: Mapping[str, Set[int]]) -> Dict[str, Any]:
+    out: Dict[str, Any] = {"status": "computed", "reason": "ok", "units": [], "caveat": APPARATUS_CAVEAT,
+                           "label": "informational; never a vote; support is " + STATISTICAL}
+    if _testament(slug) != "OT" and not ctx.include_nt_apparatus:
+        out.update({"status": "not_applicable", "reason": "Greek OT apparatus only (include_nt_apparatus=False)"})
+        return out
+    if ctx.lemmatizer is None:
+        out.update({"status": STATUS_MISSING_DATA, "reason": "no_lemmatizer"})
+        return out
+    heb_ok = views["hebrew"]["status"] not in (STATUS_MISSING_DATA, STATUS_MISSING_MATERIAL) and bool(sets["hebrew"])
+    lat_ok = views["latin"]["status"] not in (STATUS_MISSING_DATA, STATUS_MISSING_MATERIAL) and bool(sets["latin"])
+    for look in lt_greek.lookups:
+        if look.status != PRESENT or look.record is None or not look.record.apparatus:
+            continue
+        allowed, app_only, dist = _allowed_sigla(ctx, "greek", slug, look.chapter)
+        for unit in look.record.apparatus:
+            readings = []
+            raw = [("lemma", unit.get("lemma") or "", unit.get("lemma_witnesses") or ())]
+            raw += [("variant", v.get("reading") or "", v.get("witnesses") or ()) for v in (unit.get("variants") or ())]
+            for role, text, wits in raw:
+                wl = _gate_sigla(ctx, wits, allowed)
+                if ctx.open_only and role == "variant" and not wl:
+                    continue                      # a reading only local-only witnesses carry: not shown at all
+                omission = text.strip() in ("om.", "om", "")
+                toks = [] if omission else tokenize("greek", text)
+                res = [(t, ctx.lemmatizer.resolve("greek", t)) for t in toks]
+                lem_ids = sorted({i for _t, i in res if i is not None})
+                readings.append({
+                    "role": role, "reading": text, "omission": omission, "witnesses": wl,
+                    "apparatus_only": bool(wl) and all(w in app_only for w in wl if w not in PSEUDO_SIGLA),
+                    "witness_distribution": {w: dist.get(w, DISTRIBUTION_OPEN if w in PSEUDO_SIGLA else DISTRIBUTION_LOCAL)
+                                             for w in wl},
+                    "lemmas": [_lemma_info(ctx, "greek", i)["lemma"] for i in lem_ids],
+                    "unresolved_tokens": [t for t, i in res if i is None],
+                    "_ids": lem_ids,
+                })
+            if len(readings) < 2:
+                continue
+            ids_of = [list(r.pop("_ids")) for r in readings]
+            for k, r in enumerate(readings):
+                others = set().union(*[set(ids_of[j]) for j in range(len(readings)) if j != k])
+                distinct = [i for i in ids_of[k] if i not in others]
+                r["distinct_lemmas"] = [_lemma_info(ctx, "greek", i)["lemma"] for i in distinct]
+                r["hebrew_support"] = _support(ctx, ids_of[k], "hebrew", sets["hebrew"], heb_ok)
+                r["latin_support"] = _support(ctx, ids_of[k], "latin", sets["latin"], lat_ok)
+                r["distinct_hebrew_support"] = _support(ctx, distinct, "hebrew", sets["hebrew"], heb_ok)
+                r["distinct_latin_support"] = _support(ctx, distinct, "latin", sets["latin"], lat_ok)
+            out["units"].append({
+                "source_ref": [look.chapter, look.verse],
+                "slot_index": unit.get("slot_index"), "word_index": unit.get("word_index"),
+                "kind": unit.get("kind"), "variant_type": unit.get("variant_type") or "",
+                "same_lemmas": all(not r["distinct_lemmas"] for r in readings),
+                "readings": readings,
+            })
+    if not out["units"]:
+        out["reason"] = "no_apparatus_units"
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------
+# Versional witnesses
+# ---------------------------------------------------------------------------------------------------
+
+def _family(record: Any) -> str:
+    cls = (getattr(record, "classification", "") or "").lower()
+    title = (getattr(record, "title", "") or "").lower()
+    rid = (getattr(record, "id", "") or "").lower()
+    if cls == "arc" or "targum" in title:
+        return "targum"
+    if cls.startswith("lat-iuxta") or "hebps" in rid or "iuxta hebraeos" in title:
+        return "vulgate_hebps"
+    if cls.startswith(("syc", "syr")) or "peshitta" in title:
+        return "peshitta"
+    return "other"
+
+
+def expected_families(slug: str) -> List[str]:
+    """Versional witness families the comparison looks for in a book."""
+    b = book_info(slug)
+    out = []
+    if b.testament == "OT" and b.hebrew:
+        out.append("targum")
+    if b.slug == "psalms":
+        out.append("vulgate_hebps")
+    if b.testament == "NT":
+        out.append("peshitta")
+    return out
+
+
+def _versions(ctx: CompareContext, slug: str, c: int, v: int) -> List[Dict[str, Any]]:
+    from .versions.registry import R_BOOK_NOT_COVERED, R_NOT_LOADED, lookup_saints
+    out: List[Dict[str, Any]] = []
+    expected = expected_families(slug)
+    records = [] if ctx.registry is None else ctx.registry.records(open_only=ctx.open_only)
+    covered: Set[str] = set()
+    present_families: Set[str] = set()
+    for rec in records:
+        fam = _family(rec)
+        present_families.add(fam)
+        if not rec.covers_book(slug):
+            continue
+        covered.add(fam)
+        res = lookup_saints(rec, slug, c, v)
+        out.append({"family": fam, "version_id": rec.id, "title": rec.title, "status": res["status"],
+                    "reason": res["reason"], "text": res["text"], "source_refs": list(res["source_refs"]),
+                    "native_refs": list(res["native_refs"]), "shared": dict(res["shared"]),
+                    "numbering": rec.numbering, "licence": rec.licence, "tier": rec.tier,
+                    "distribution": rec.distribution, "language": rec.language,
+                    "classification": rec.classification, "voting": False})
+    for fam in expected:
+        if fam in covered:
+            continue
+        reason = R_BOOK_NOT_COVERED if fam in present_families else R_NOT_LOADED
+        out.append({"family": fam, "version_id": None, "title": None, "status": STATUS_MISSING_DATA, "reason": reason,
+                    "text": "", "source_refs": [], "native_refs": [], "shared": {}, "numbering": None,
+                    "licence": None, "tier": None, "distribution": None, "language": None, "classification": None,
+                    "voting": False})
+    return out
+
+
+# ---------------------------------------------------------------------------------------------------
+# Public API
+# ---------------------------------------------------------------------------------------------------
+
+def _not_in_studio(slug: str, c: int, v: int) -> VerseComparison:
+    langs = {l: _missing_lang_view(l, mapping.REASON_BOOK_NOT_IN_STUDIO) for l in LANGS}
+    pairs = {pair_name(a, b): {"pair": pair_name(a, b), "a": a, "b": b, "status": STATUS_MISSING_DATA,
+                               "reason": mapping.REASON_BOOK_NOT_IN_STUDIO, "signals": [], "coverage": None,
+                               "unmatched": None, "unbridgeable": None, "numbers": None, "names": None,
+                               "length": None} for a, b in PAIRS}
+    return VerseComparison({
+        "kind": "saints_verse", "book": slug, "chapter": int(c), "verse": int(v), "anchor": None,
+        "label": LABEL, "in_studio": False, "langs": langs, "pairs": pairs, "numbers": {},
+        "latin_follows": {"status": "not_applicable", "reason": mapping.REASON_BOOK_NOT_IN_STUDIO, "items": [],
+                          "summary": None, "label": HEURISTIC},
+        "apparatus": {"status": STATUS_MISSING_DATA, "reason": mapping.REASON_BOOK_NOT_IN_STUDIO, "units": [],
+                      "caveat": APPARATUS_CAVEAT, "label": "informational; never a vote"},
+        "keyed_apparatus": [], "versions": [], "signals": [],
+    })
+
+
+def _compare_row(ctx: CompareContext, row: mapping.SaintsRow) -> VerseComparison:
+    slug, c, v = row.book, row.chapter, row.verse
+    texts = mapping.row_texts(row, ctx.reader)
+    sets: Dict[str, Set[int]] = {}
+    views: Dict[str, Dict[str, Any]] = {}
+    for lang in LANGS:
+        s, why = _pack_set(ctx, lang, slug, c, v)
+        sets[lang] = s
+        views[lang] = _lang_view(ctx, slug, c, v, texts[lang], s, why)
+    numbers = {lang: (extract_numbers(ctx, lang, views[lang]["text"], sets[lang]) if views[lang]["text"] else
+                      {"items": [], "values": [], "sum": 0, "fallback_tokens": [], "unconfirmed_tokens": [],
+                       "label": HEURISTIC})
+               for lang in LANGS}
+    pairs = {pair_name(a, b): _pair(ctx, slug, a, b, views, sets, numbers) for a, b in PAIRS}
+    signals = []
+    for name, p in pairs.items():
+        for s in p["signals"]:
+            sig = dict(s)
+            sig["pair"] = name
+            signals.append(sig)
+    keyed = [e for e in _keyed(ctx, slug, c, v) if (not ctx.open_only or e.get("distribution") == DISTRIBUTION_OPEN)]
+    return VerseComparison({
+        "kind": "saints_verse", "book": slug, "chapter": c, "verse": v, "anchor": row.anchor,
+        "label": LABEL, "in_studio": True,
+        "langs": views, "pairs": pairs, "numbers": numbers,
+        "latin_follows": _latin_follows(ctx, views, sets, pairs),
+        "apparatus": _apparatus(ctx, slug, views, texts["greek"], sets),
+        "keyed_apparatus": keyed,
+        "versions": _versions(ctx, slug, c, v),
+        "signals": signals,
+    })
+
+
+def _keyed(ctx: CompareContext, slug: str, c: int, v: int) -> List[Dict[str, Any]]:
+    """Keyed apparatus entries of the verse.  Entries handed to the context are validated like the vendored
+    file (an entry that votes, or comes from OCR / CATSS, is never shown)."""
+    from .keyed_apparatus import entries_for_saints, validate_entry
+    entries = None if ctx.keyed is None else [e for e in ctx.keyed if not validate_entry(e)]
+    try:
+        return entries_for_saints(slug, c, v, entries=entries)
+    except (OSError, ValueError, KeyError):
+        return []
+
+
+def compare_verse(ctx: CompareContext, book: str, chapter: int, verse: int) -> VerseComparison:
+    """The comparison of one Saints.Bible verse.  A book outside the Studio's 70 books (e.g. Tobit) gives a
+    record with every language ``missing_data`` / ``book_not_in_studio``; a verse the site does not have raises
+    ``KeyError`` (as ``mapping.saints_row``)."""
+    if not is_canon_book(book):
+        return _not_in_studio(str(book).strip().lower(), chapter, verse)
+    row = mapping.saints_row(book, int(chapter), int(verse), opinions=ctx.opinions)
+    return _compare_row(ctx, row)
+
+
+def _source_only_row(ctx: CompareContext, u: mapping.UnmappedSourceVerse) -> VerseComparison:
+    look = ctx.reader.verse(u.lang, u.book, u.ref[0], u.ref[1])
+    text = look.text if look.status == PRESENT else ""
+    return VerseComparison({
+        "kind": "source_only", "book": u.book, "lang": u.lang, "source_ref": list(u.ref),
+        "label_ref": format_source_ref(u.lang, u.book, u.ref),
+        "after_saints": list(u.after_saints), "after_source": list(u.after_source) if u.after_source else None,
+        "source_kind": u.kind, "extra_site_anchor": list(u.extra_site_anchor) if u.extra_site_anchor else None,
+        "status": u.status, "reason": u.reason,
+        "export_status": look.status, "export_reason": look.reason, "text": text,
+        "licence": CRITICAL_TEXT_LICENCES.get((u.lang, _testament(u.book))) if text else None,
+        "distribution": DISTRIBUTION_OPEN if text else None, "label": LABEL,
+    })
+
+
+def _unmapped_by_chapter(ctx: CompareContext, slug: str) -> Dict[int, List[mapping.UnmappedSourceVerse]]:
+    first = min((c for c, _v in saints_verses(slug)), default=1)
+    out: Dict[int, List[mapping.UnmappedSourceVerse]] = {}
+    for lang in LANGS:
+        for u in mapping.unmapped_source_verses(lang, slug):
+            ch = u.after_saints[0] if u.after_saints != (0, 0) else first
+            out.setdefault(ch, []).append(u)
+    return out
+
+
+def compare_chapter(ctx: CompareContext, book: str, chapter: int,
+                    _unmapped: Optional[Dict[int, List[mapping.UnmappedSourceVerse]]] = None) -> ChapterComparison:
+    """Rows of one Saints chapter in Saints order; source-only verses (``mapping.unmapped_source_verses``) are
+    inserted after the Saints verse they follow (``after_saints``), in language order then source order."""
+    if not is_canon_book(book):
+        return ChapterComparison({"book": str(book), "chapter": int(chapter), "label": LABEL, "in_studio": False,
+                                  "status": STATUS_MISSING_DATA, "reason": mapping.REASON_BOOK_NOT_IN_STUDIO,
+                                  "_rows": []})
+    slug = book_info(book).slug
+    chapter = int(chapter)
+    unmapped = _unmapped if _unmapped is not None else _unmapped_by_chapter(ctx, slug)
+    extra = sorted(unmapped.get(chapter, []), key=lambda u: (u.after_saints, LANGS.index(u.lang), u.ref))
+    rows: List[VerseComparison] = []
+    after: Dict[Tuple[int, int], List[mapping.UnmappedSourceVerse]] = {}
+    for u in extra:
+        after.setdefault(tuple(u.after_saints), []).append(u)
+    for u in after.pop((0, 0), []):           # before the first verse of the book
+        rows.append(_source_only_row(ctx, u))
+    for row in mapping.chapter_rows(slug, chapter, opinions=ctx.opinions):
+        rows.append(_compare_row(ctx, row))
+        for u in after.pop((row.chapter, row.verse), []):
+            rows.append(_source_only_row(ctx, u))
+    for key in sorted(after):                 # after a Saints verse the chapter listing lacks (defensive)
+        for u in after[key]:
+            rows.append(_source_only_row(ctx, u))
+    counts = _status_counts(rows)
+    return ChapterComparison({"book": slug, "chapter": chapter, "label": LABEL, "in_studio": True,
+                              "rows_saints": sum(1 for r in rows if r.kind == "saints_verse"),
+                              "rows_source_only": sum(1 for r in rows if r.kind == "source_only"),
+                              "status_counts": counts, "_rows": rows})
+
+
+def _status_counts(rows: Sequence[VerseComparison]) -> Dict[str, Dict[str, int]]:
+    out: Dict[str, Dict[str, int]] = {l: {} for l in LANGS}
+    for r in rows:
+        if r.kind != "saints_verse":
+            continue
+        for l, v in r.data["langs"].items():
+            out[l][v["status"]] = out[l].get(v["status"], 0) + 1
+    return {l: dict(sorted(c.items())) for l, c in out.items()}
+
+
+def compare_book(ctx: CompareContext, book: str, chapters: Optional[Iterable[int]] = None) -> BookComparison:
+    """All chapters of a book (or the given Saints chapters), in order."""
+    if not is_canon_book(book):
+        return BookComparison({"book": str(book), "label": LABEL, "in_studio": False, "status": STATUS_MISSING_DATA,
+                               "reason": mapping.REASON_BOOK_NOT_IN_STUDIO, "_chapters": []})
+    slug = book_info(book).slug
+    t0 = time.perf_counter()
+    unmapped = _unmapped_by_chapter(ctx, slug)
+    chs = sorted({c for c, _v in saints_verses(slug)}) if chapters is None else [int(c) for c in chapters]
+    out = [compare_chapter(ctx, slug, c, _unmapped=unmapped) for c in chs]
+    totals: Dict[str, Dict[str, int]] = {l: {} for l in LANGS}
+    for chc in out:
+        for l, cnt in chc.data["status_counts"].items():
+            for k, n in cnt.items():
+                totals[l][k] = totals[l].get(k, 0) + n
+    return BookComparison({"book": slug, "label": LABEL, "in_studio": True, "chapters_compared": len(out),
+                           "status_counts": {l: dict(sorted(c.items())) for l, c in totals.items()},
+                           "seconds": round(time.perf_counter() - t0, 2), "_chapters": out})
+
+
+def iter_verse_comparisons(ctx: CompareContext, books: Optional[Iterable[str]] = None):
+    """Yield the comparison of every Saints verse of the given books (default: all 70), without source-only
+    rows (use ``compare_book`` for those)."""
+    from .refs import books as all_books
+    slugs = [book_info(b).slug for b in books] if books is not None else [b.slug for b in all_books()]
+    for slug in slugs:
+        for row in mapping.book_rows(slug, opinions=ctx.opinions):
+            yield _compare_row(ctx, row)
+
+
+def measure_coverage_thresholds(ctx: CompareContext, books: Optional[Iterable[str]] = None, percentile: float = 5.0,
+                                min_bridgeable: Optional[int] = None) -> Dict[str, Any]:
+    """The empirical distribution of the pair coverage over Saints verses aligned in both languages with at
+    least ``min_bridgeable`` bridgeable lemmas on both sides, and its ``percentile`` per pair."""
+    from .refs import books as all_books
+    mb = int(min_bridgeable if min_bridgeable is not None else ctx.thresholds["low_lexical_coverage"]["min_bridgeable"])
+    slugs = [book_info(b).slug for b in books] if books is not None else [b.slug for b in all_books()]
+    values: Dict[str, List[float]] = {pair_name(a, b): [] for a, b in PAIRS}
+    for slug in slugs:
+        for row in mapping.book_rows(slug, opinions=ctx.opinions):
+            sets = {l: set(ctx.pack.lang(l).anchor_lemmas(row.anchor)) if ctx.pack.lang(l).postings_status == PRESENT
+                    else set() for l in LANGS}
+            for a, b in PAIRS:
+                if row.langs[a].status != STATUS_ALIGNED or row.langs[b].status != STATUS_ALIGNED:
+                    continue
+                if not sets[a] or not sets[b]:
+                    continue
+                cov = _coverage(ctx, a, b, sets[a], sets[b])["coverage"]
+                if cov["a_to_b"]["bridgeable"] < mb or cov["b_to_a"]["bridgeable"] < mb or cov["value"] is None:
+                    continue
+                values[pair_name(a, b)].append(cov["value"])
+    out: Dict[str, Any] = {"percentile": percentile, "min_bridgeable": mb, "pairs": {}}
+    for name, vals in values.items():
+        vals.sort()
+        if not vals:
+            out["pairs"][name] = {"n": 0}
+            continue
+        k = max(0, min(len(vals) - 1, int(round((percentile / 100.0) * (len(vals) - 1)))))
+        qs = {str(p): vals[max(0, min(len(vals) - 1, int(round(p / 100.0 * (len(vals) - 1)))))] for p in (1, 5, 10, 25, 50)}
+        out["pairs"][name] = {"n": len(vals), "threshold": vals[k], "quantiles": qs,
+                              "mean": round(sum(vals) / len(vals), 4)}
+    return out
+
+
+__all__ = [
+    "LABEL", "HEURISTIC", "STATISTICAL", "APPARATUS_CAVEAT", "CRITICAL_TEXT_LICENCES", "DEFAULT_THRESHOLDS",
+    "CompareContext", "VerseComparison", "ChapterComparison", "BookComparison", "extract_numbers", "name_key",
+    "name_similarity", "book_median_ratio", "expected_families", "compare_verse", "compare_chapter",
+    "compare_book", "iter_verse_comparisons", "measure_coverage_thresholds",
+]

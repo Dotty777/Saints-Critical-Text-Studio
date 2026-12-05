@@ -2,26 +2,28 @@
 
 TVTMS is data by Tyndale House Cambridge / STEPBible.org, licensed CC BY 4.0
 (https://github.com/STEPBible/STEPBible-Data, folder ``Versification``; attribution: "Data created by
-www.STEPBible.org based on work at Tyndale House Cambridge (CC BY 4.0)").
+www.STEPBible.org based on work at Tyndale House Cambridge (CC BY 4.0)").  The file asks that copies
+of it are not posted elsewhere: only a small derived subset is vendored (see *Compact form*).
 
 What is read
 ------------
 The file's *expanded* section (``#DataStart(Expanded)`` .. ``#DataEnd(Expanded)``) lists, verse by
 verse, how a verse numbered in one tradition (``SourceType``: 'Eng-KJV', 'Hebrew', 'Latin', 'Greek',
-and many edition-specific variants) maps onto the *standard* reference (``StandardRef``, KJV-based: the
-'Eng-KJV' rows are the identity except for the KJVA Esther additions), with the ``Action`` that converts
-it ('Keep verse', 'Renumber verse', 'Renumber title', 'Concatenation', 'MergedPrev verse',
-'DividedPrev verse', 'IfEmpty verse', ...).  Verses absent from every row are numbered alike in all
-traditions.  Only the four traditions named above are kept; the edition-specific variants
-('GrkTitleSeparate', 'Bulgarian', 'Greek2', ...) and the row tests are dropped.
+and many edition-specific variants) maps onto the *standard* reference (``StandardRef``, KJV-based),
+with the ``Action`` that converts it ('Keep verse', 'Renumber verse', 'Renumber title', 'Concatenation',
+'MergedPrev verse', 'DividedPrev verse', 'IfEmpty verse', ...).  Verses absent from every row are
+numbered alike in all traditions.  The four traditions and the ``Greek2`` column (Swete/Brenton-style
+Greek numbering, needed for the Studio Greek stream, see *Streams*) are kept, with each row's *Tests*
+(the conditions under which a Bible follows that row); the other edition-specific variants
+('GrkTitleSeparate', 'Bulgarian', 'AllBibles' notes, ...) are dropped.
 
 Two traditions are related through the standard: ``convert('Hebrew', 'Greek', 'psalms', 40, 7)`` takes
 Hebrew Ps 40:7 to standard Ps 40:6 and finds the Greek verse(s) whose standard is 40:6 (Greek 39:7).
 The answer is a ``Correspondence`` with every target (0 / 1 / many), subverse markers ('!a' parts,
 titles as verse 0) and the TVTMS actions used, so that callers can flag ``uncertain_alignment``
-instead of assuming 1:1.  It is TVTMS's *opinion* about the traditional editions (MT, Vulgate, LXX as
-STEPBible models them); the Studio's own streams (Swete numbering, Clementine Vulgate) can differ, and
-that difference is exactly what a second-source check is for.
+instead of assuming 1:1.  It is TVTMS's *opinion* about the traditional editions; the Studio's own
+streams can differ, and that difference is exactly what a second-source check is for
+(``crosscheck_versification``).
 
 Rules used to read the rows (for one tradition T):
 
@@ -30,17 +32,63 @@ Rules used to read the rows (for one tradition T):
 * ``from_standard(T, std)``: the sources of the T rows whose standard is ``std`` (any subverse).  Only
   when no T row has that standard: ``std`` itself if T has the book and no row whose *source* is ``std``
   (the number is not used for other text); for a psalm title (verse 0) in a tradition that numbers no
-  title there, verse 1 marked ``'title'`` (the title is printed inside verse 1).
+  title there, the T verse holding standard verse 1 of that psalm, marked ``'title'`` (the title is
+  printed inside it: KJV Ps 11 title -> Greek 10:1).
+* ``IfEmpty verse`` rows are *not* mappings.  TVTMS uses them for a verse number that some Bibles leave
+  empty, and the row's 'Ancient Versions' column says which tradition lacks the text (``Greek= --``).
+  For the tradition that lacks it the row means *missing material*: it is never a target, and a source
+  verse that has only such rows maps to nothing (``Correspondence.absent_in_source``).  For a tradition
+  that has the text (MT Jer 33:14, whose Greek is absent) the row is read as 'Keep verse'.  Example:
+  Greek (LXX order) Jer 33:14 has a 'Renumber verse' row (= standard / MT 26:14) and an 'IfEmpty' row
+  at standard 33:14: the answer is MT 26:14 only, and MT Jer 33:14 -> Greek is empty (missing material).
 * Alternative rows for one source in one tradition (TVTMS lists e.g. two Latin numberings of Song 1:1
   under different tests) are all returned; ``Correspondence.alternatives`` is then True.
 
+Errata
+------
+``ERRATA`` lists expanded rows that contradict the file's own condensed tables and the Studio's verified
+versification (``studio.lexica.versification``); each entry names the row as printed, the corrected
+standard ref, the reason, the evidence and who verified it.  They are applied when the tables are
+built (the vendored compact file keeps the rows exactly as printed) and reported in
+``Tvtms.errata_report``; an erratum whose row is not found (a corrected upstream file) is reported as
+not applied, never forced.
+
+Streams
+-------
+A *stream* is the numbering of one Studio text expressed as a choice of TVTMS column per book, chapter
+or verse (``STREAMS``).  ``Studio-Greek`` (Swete / Codex B numbering) is the 'Greek' column, with
+explicit choices for Malachi (three chapters, Swete's 3:22-24 = KJV 4:5, 4:6, 4:4: the 'Greek2'
+column), Daniel 4 (Theodotion, numbered like the KJV: 4:1-3 = MT 3:31-33; TVTMS's 'Greek' column is the
+Old Greek, whose chapter 4 has 34 verses) and the Psalms ('Greek').  ``Studio-Hebrew`` is the 'Hebrew'
+column, ``Studio-Latin`` the 'Latin' column.  Elsewhere TVTMS's own method decides: its row tests
+('Exo.7:29=Last', 'Jer.33:14=Exist' ...) are run on the Studio verse inventory of the stream
+(``studio.lexica.versification.inventory``; only verse existence and chapter ends are decidable,
+verse-length comparisons are not) and a chapter or verse whose base rows do not fit while another
+column's rows do is read in that column (Swete keeps the Hebrew chapter division in Exod 7-8, Lev 5-6,
+Num 16-17, Deut 12-13 ..., where TVTMS's 'Greek' column follows the English one; Swete's Exod 25 leaves
+25:6 empty like 'Greek2').  ``Tvtms.stream_report()`` lists every such choice.  Use a stream name
+wherever a tradition is expected: ``convert('Studio-Greek', 'Hebrew', 'daniel', 4, 1)`` gives MT 3:31
+only.
+
 Compact form
 ------------
-The full file is ~5.8 MB and is not vendored.  ``build_compact`` keeps only the rows of the four
-traditions and the three columns used (source, standard, action); ``vendored/tvtms_compact.json.gz``
-holds that derivation, with attribution, the source commit and SHA-256, and a note of the changes made
-(CC BY 4.0 asks for one).  ``load_tvtms(path)`` reads
-the vendored file by default, or a compact file, or the original TVTMS ``.txt`` (opt-in local input).
+The full file is ~5.8 MB and is not vendored.  ``build_compact`` keeps only the rows of the kept
+traditions and the columns used (source, standard, action, tests) plus, for 'IfEmpty' rows, the
+traditions the 'Ancient Versions' column marks absent; ``vendored/tvtms_compact.json.gz`` (format 2,
+18,854 rows, 94 KB) holds that
+derivation (``write_compact`` regenerates it from an original file), with attribution, the source
+commit and SHA-256, and a note of the changes made (CC BY 4.0 asks for one).  ``load_tvtms(path)``
+reads the vendored file by default, or a compact file, or the original TVTMS ``.txt`` (opt-in local
+input).
+
+Measured on the original file (commit 5de0a47f, sha256 c42cdfec...c5e8d5c78, ``file_statistics``):
+22,874 expanded data rows (rows with a SourceRef); 428 condensed blocks (429 lines starting with '$',
+the first being the column-header line '$Section (in Eng refs)'); SourceType tokens Eng-KJV 7,141,
+Hebrew 5,031, Latin 8,240 (8,276 counting the 36 rows typed 'Latin='), Greek 7,729, Greek2 895;
+18,854 rows name at least one kept tradition.  The build notes' figures differ and are not forced: 22,875
+rows counts the comment line '# ALL BIBLES:' (no SourceRef) as a row; '429 blocks' counts the '$Section'
+header line; Greek 7,576 / Latin 7,854 / Hebrew 5,023 match no counting tried (whole SourceType, first
+token, rows other than 'Keep verse', rows other than 'IfEmpty verse': 7,628 / 8,159 / 4,988 for the last).
 """
 
 from __future__ import annotations
@@ -50,11 +98,11 @@ import gzip
 import hashlib
 import json
 import re
-from collections import defaultdict
-from dataclasses import dataclass
+from collections import Counter, defaultdict
+from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
-from typing import Dict, Iterable, List, Optional, Sequence, Tuple, Union
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
 from . import sword_versification as v11n_mod
 
@@ -64,15 +112,21 @@ ATTRIBUTION = ("TVTMS versification data created by www.STEPBible.org based on w
                "Cambridge (CC BY 4.0), https://github.com/STEPBible/STEPBible-Data (STEPBible.github.io/"
                "STEPBible-Data)")
 
-#: The traditions kept, with the one-letter codes of the compact file.
+#: The four main traditions (the TVTMS columns 'English KJV', 'Hebrew', 'Latin', 'Greek').
 TRADITIONS: Tuple[str, ...] = ("Eng-KJV", "Hebrew", "Latin", "Greek")
-_CODE = {"Eng-KJV": "K", "Hebrew": "H", "Latin": "L", "Greek": "G"}
+#: Traditions kept from the file: the four plus 'Greek2' (Swete/Brenton-style Greek numbering).
+KEPT_TRADITIONS: Tuple[str, ...] = TRADITIONS + ("Greek2",)
+_CODE = {"Eng-KJV": "K", "Hebrew": "H", "Latin": "L", "Greek": "G", "Greek2": "2"}
 _UNCODE = {v: k for k, v in _CODE.items()}
 _TRAD_ALIASES = {
     "eng-kjv": "Eng-KJV", "kjv": "Eng-KJV", "english": "Eng-KJV", "eng": "Eng-KJV",
     "hebrew": "Hebrew", "mt": "Hebrew", "heb": "Hebrew",
     "latin": "Latin", "vulg": "Latin", "vulgate": "Latin", "lat": "Latin",
     "greek": "Greek", "lxx": "Greek", "grc": "Greek",
+    "greek2": "Greek2",
+    "studio-greek": "Studio-Greek", "studio_greek": "Studio-Greek", "swete": "Studio-Greek",
+    "studio-hebrew": "Studio-Hebrew", "studio_hebrew": "Studio-Hebrew",
+    "studio-latin": "Studio-Latin", "studio_latin": "Studio-Latin", "clementine": "Studio-Latin",
 }
 
 #: TVTMS book codes (SIL/Paratext style) -> Studio slugs; ``None`` for books outside the Studio canon.
@@ -107,14 +161,17 @@ ACTION_CODES = {
     "DividedNext verse": "E", "IfEmpty verse": "I", "CopiedFrom verse": "Y", "MovedFrom verse": "V",
 }
 _ACTION_NAMES = {v: k for k, v in ACTION_CODES.items()}
+IFEMPTY = "IfEmpty verse"
 
 
 def norm_tradition(name: str) -> str:
-    """'Eng-KJV', 'Hebrew', 'Latin' or 'Greek' for an accepted alias ('KJV', 'MT', 'Vulg', 'LXX' ...)."""
+    """'Eng-KJV', 'Hebrew', 'Latin', 'Greek', 'Greek2' or a stream name ('Studio-Greek' ...) for an
+    accepted alias ('KJV', 'MT', 'Vulg', 'LXX', 'swete' ...)."""
     key = str(name).strip().lower()
     if key in _TRAD_ALIASES:
         return _TRAD_ALIASES[key]
-    raise ValueError("unknown TVTMS tradition %r (expected one of %s)" % (name, ", ".join(TRADITIONS)))
+    raise ValueError("unknown TVTMS tradition %r (expected one of %s or a stream: %s)"
+                     % (name, ", ".join(KEPT_TRADITIONS), ", ".join(STREAMS)))
 
 
 def book_code(book: str) -> str:
@@ -225,15 +282,142 @@ def format_ref(ref: TRef) -> str:
 
 
 # ---------------------------------------------------------------------------------------------------
-# Rows and tables
+# Rows, errata, streams
 # ---------------------------------------------------------------------------------------------------
 
 @dataclass(frozen=True)
 class Row:
+    """One expanded row for the kept traditions.  ``absent``: the traditions whose text the row's
+    'Ancient Versions' column marks absent ('--'); recorded for 'IfEmpty verse' rows only.  ``tests``:
+    the conditions under which a Bible follows this row (TVTMS's own way of telling which tradition a
+    given Bible follows in a passage; see ``evaluate_tests``)."""
+
     traditions: Tuple[str, ...]
     source: str          # SourceRef cell as written
     standard: str        # StandardRef cell as written
     action: str
+    absent: Tuple[str, ...] = ()
+    tests: str = ""      # the row's 'Tests' cell as written ('Exo.8:1=Exist & Exo.7:25=Last')
+
+
+@dataclass(frozen=True)
+class Erratum:
+    """A correction of one expanded row (``standard=''`` drops the row for that tradition)."""
+
+    id: str
+    tradition: str
+    source: str
+    standard_was: str
+    standard: str
+    reason: str
+    evidence: str
+    verified_by: str
+    action: str = ""            # corrected action ('' keeps the printed one)
+
+    def to_dict(self) -> Dict[str, str]:
+        return {"id": self.id, "tradition": self.tradition, "source": self.source,
+                "standard_was": self.standard_was, "standard": self.standard, "action": self.action,
+                "reason": self.reason, "evidence": self.evidence, "verified_by": self.verified_by}
+
+
+_VERIFIED_BY = ("build agent 'versions-fix' (5 Dec 2026), checked against studio.lexica.versification "
+                "and the TVTMS condensed table; not yet reviewed by the owner")
+
+#: Expanded rows of the TVTMS file (commit 5de0a47f) that contradict the file's own condensed table.
+ERRATA: Tuple[Erratum, ...] = (
+    Erratum("mal-greek2-3:22", "Greek2", "Mal.3:22", "Mal.4:6", "Mal.4:5",
+            "Greek2 (3-chapter Greek) Mal 3:22 is the Elijah verse, KJV 4:5; the three expanded Greek2 rows "
+            "Mal 3:22-24 are rotated by one",
+            "TVTMS condensed block $Mal.4:1-4:6, Greek2 column: KJV 4:4 = 3:24, 4:5 = 3:22, 4:6 = 3:23; "
+            "studio.lexica.versification: MT 3:23 -> Studio Greek (Swete) 3:22", _VERIFIED_BY),
+    Erratum("mal-greek2-3:23", "Greek2", "Mal.3:23", "Mal.4:4", "Mal.4:6",
+            "Greek2 Mal 3:23 ('he shall turn the heart') is KJV 4:6 (rotated expanded rows)",
+            "TVTMS condensed block $Mal.4:1-4:6, Greek2 column; studio.lexica.versification: MT 3:24 -> "
+            "Studio Greek 3:23", _VERIFIED_BY),
+    Erratum("mal-greek2-3:24", "Greek2", "Mal.3:24", "Mal.4:5", "Mal.4:4",
+            "Greek2 Mal 3:24 ('remember the law of Moses') is KJV 4:4 (rotated expanded rows)",
+            "TVTMS condensed block $Mal.4:1-4:6, Greek2 column; studio.lexica.versification: MT 3:22 -> "
+            "Studio Greek 3:24", _VERIFIED_BY),
+    Erratum("dan-greek2-4:33!0", "Greek2", "Dan.4:33!0", "Dan.4:30!0", "Dan.4:33!0",
+            "Greek2 (37-verse) Dan 4:33 is KJV 4:33; the expanded rows give the Old Greek's 4:30",
+            "TVTMS condensed block $Dan.4:4-37: KJV 4:33 = Greek2 4:33.0-3 (and the 'Greek' rows map "
+            "Greek 4:30!0-c to standard 4:33!0-c)", _VERIFIED_BY),
+    Erratum("dan-greek2-4:33!a", "Greek2", "Dan.4:33!a", "Dan.4:30!a", "Dan.4:33!a",
+            "as dan-greek2-4:33!0 (subverse a)", "TVTMS condensed block $Dan.4:4-37", _VERIFIED_BY),
+    Erratum("dan-greek2-4:33!b", "Greek2", "Dan.4:33!b", "Dan.4:30!b", "Dan.4:33!b",
+            "as dan-greek2-4:33!0 (subverse b)", "TVTMS condensed block $Dan.4:4-37", _VERIFIED_BY),
+    Erratum("dan-greek2-4:33!c", "Greek2", "Dan.4:33!c", "Dan.4:30!c", "Dan.4:33!c",
+            "as dan-greek2-4:33!0 (subverse c)", "TVTMS condensed block $Dan.4:4-37", _VERIFIED_BY),
+)
+
+
+@dataclass(frozen=True)
+class Stream:
+    """The numbering of one Studio text as a choice of TVTMS column per book / chapter / verse.
+
+    ``columns``: explicit choices ``(book code, chapter or None for the whole book, column, reason)``,
+    used as they stand.  Elsewhere the ``base`` column is used, unless ``inventory`` names a Studio
+    verse inventory ('greek' | 'hebrew' | 'latin'): then TVTMS's own row tests are run against that
+    inventory (``evaluate_tests``) and, for a verse whose base rows fail their tests (or that the base
+    column has no row for although the Studio text has the verse), the first column of ``prefer`` whose
+    rows pass is used instead.  Base rows that fail while another base row for the same verse passes
+    (edition variants) are dropped."""
+
+    name: str
+    base: str
+    columns: Tuple[Tuple[str, Optional[int], str, str], ...] = ()
+    description: str = ""
+    inventory: Optional[str] = None
+    prefer: Tuple[str, ...] = ()
+
+    def forced_column(self, code: str, chapter: Union[int, str, None]) -> Optional[str]:
+        """The explicit column for a book / chapter, or None."""
+        for c_code, c_ch, col, _why in self.columns:
+            if c_code == code and (c_ch is None or c_ch == chapter):
+                return col
+        return None
+
+    def column_for(self, code: str, chapter: Union[int, str, None]) -> str:
+        """The explicit column for a book / chapter, else the base column (tests not considered)."""
+        return self.forced_column(code, chapter) or self.base
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"name": self.name, "base": self.base, "description": self.description,
+                "inventory": self.inventory, "prefer": list(self.prefer),
+                "columns": [{"book": b, "chapter": c, "column": col, "reason": why}
+                            for b, c, col, why in self.columns]}
+
+
+STREAMS: Dict[str, Stream] = {
+    "Studio-Greek": Stream(
+        "Studio-Greek", "Greek",
+        (("Mal", None, "Greek2",
+          "Swete prints Malachi in 3 chapters: 3:19-24 = KJV 4:1-6 with 3:22-24 = KJV 4:5, 4:6, 4:4 "
+          "(studio.lexica.versification: MT 3:22/23/24 -> Studio Greek 3:24/22/23), the Greek2 column"),
+         ("Dan", 4, "Eng-KJV",
+          "Studio Greek Daniel is Theodotion, chapter 4 numbered like the KJV (37 verses; 4:1-3 = MT "
+          "3:31-33, 4:4-37 = MT 4:1-34); TVTMS's 'Greek' column is the Old Greek (34 verses), whose "
+          "'IfEmpty' rows at 4:1-3 would add a wrong target"),
+         ("Psa", None, "Greek",
+          "Swete numbers the Psalms in the LXX tradition (Ps 9-10 one psalm, titles as verse 1 where "
+          "the LXX has one): the 'Greek' column, without test-based switching")),
+        "Studio Greek (Swete / Codex B numbering): TVTMS 'Greek' column (LXX numbering; Psalms with the "
+        "title as verse 1) except where noted, and except where TVTMS's own tests, run on the Studio Greek "
+        "verse inventory, show that Swete follows another column (Swete keeps the Hebrew chapter division "
+        "in e.g. Exod 7-8, Lev 5-6, Num 16-17, Deut 12-13, where TVTMS's 'Greek' column has the English one)",
+        inventory="greek", prefer=("Greek2", "Hebrew", "Eng-KJV", "Latin")),
+    "Studio-Hebrew": Stream("Studio-Hebrew", "Hebrew", (),
+                            "Studio Hebrew (MT numbering): TVTMS 'Hebrew' column, checked by TVTMS's tests on "
+                            "the Studio Hebrew verse inventory",
+                            inventory="hebrew", prefer=("Eng-KJV", "Greek", "Latin")),
+    "Studio-Latin": Stream("Studio-Latin", "Latin", (),
+                           "Studio Latin (Sixto-Clementine numbering): TVTMS 'Latin' column (Vulgate numbering), "
+                           "checked by TVTMS's tests on the Studio Latin verse inventory",
+                           inventory="latin", prefer=("Eng-KJV", "Greek", "Hebrew")),
+}
+
+#: The stream of each Studio language.
+STUDIO_STREAM = {"greek": "Studio-Greek", "hebrew": "Studio-Hebrew", "latin": "Studio-Latin"}
 
 
 @dataclass(frozen=True)
@@ -241,11 +425,14 @@ class Correspondence:
     """TVTMS's answer for one source verse.
 
     ``refs``: target refs (TRef, book as TVTMS code) in TVTMS order; ``pairs``: their (chapter, verse)
-    with duplicates and subverse markers folded; ``partial``: some target or the route is only part of
-    a verse (subverse, merged/divided action, title); ``identity``: no TVTMS row was involved (the verse is
-    numbered alike); ``alternatives``: TVTMS lists more than one row for a step (edition variants);
-    ``maybe_empty``: the target exists only as an 'IfEmpty verse' (TVTMS: some editions leave it empty,
-    e.g. Greek Jer 33:14-26); ``via``: the standard refs the conversion went through.  A title is
+    in the source's book, duplicates and subverse markers folded (``other_book_refs`` keeps targets in
+    another TVTMS book, e.g. the KJVA 'S3Y' for the Greek Song of the Three); ``partial``: some target
+    or the route is only part of a verse (subverse, merged/divided action, title); ``identity``: no
+    TVTMS row was involved (the verse is numbered alike); ``alternatives``: TVTMS lists more than one
+    row for a step (edition variants); ``maybe_empty``: an 'IfEmpty verse' row was met on the target
+    side; ``absent_in_target``: TVTMS says the target tradition lacks this text (missing material: no
+    target is given, e.g. MT Jer 33:14 -> Greek); ``absent_in_source``: the source tradition itself
+    lacks text at this number; ``via``: the standard refs the conversion went through.  A title is
     verse 0; a title that a tradition prints inside verse 1 comes back as ``(c, 1, 'title')``."""
 
     source: TRef
@@ -258,14 +445,25 @@ class Correspondence:
     partial: bool
     alternatives: bool
     maybe_empty: bool = False
+    absent_in_target: bool = False
+    absent_in_source: bool = False
 
     @property
     def pairs(self) -> List[Tuple[int, int]]:
         out: List[Tuple[int, int]] = []
-        for _b, c, v, _s in self.refs:
-            if isinstance(c, int) and (c, v) not in out:
+        for b, c, v, _s in self.refs:
+            if b == self.source[0] and isinstance(c, int) and (c, v) not in out:
                 out.append((c, v))
         return out
+
+    @property
+    def other_book_refs(self) -> List[TRef]:
+        return [r for r in self.refs if r[0] != self.source[0]]
+
+    @property
+    def missing(self) -> bool:
+        """True when TVTMS says there is no counterpart text (missing material), not merely no row."""
+        return not self.refs and (self.absent_in_target or self.absent_in_source)
 
     @property
     def cardinality(self) -> int:
@@ -283,9 +481,11 @@ class Correspondence:
             how = "TVTMS " + "/".join(self.actions)
         else:
             how = "no TVTMS row and the verse is outside the %s tradition's books" % self.dst_tradition
-        return "%s %s -> %s %s [%s%s%s]" % (self.src_tradition, format_ref(self.source), self.dst_tradition,
-                                            tgt, how, ", partial" if self.partial else "",
-                                            ", maybe empty" if self.maybe_empty else "")
+        flags = "".join([", partial" if self.partial else "", ", maybe empty" if self.maybe_empty else "",
+                         ", absent in %s" % self.dst_tradition if self.absent_in_target else "",
+                         ", absent in %s" % self.src_tradition if self.absent_in_source else ""])
+        return "%s %s -> %s %s [%s%s]" % (self.src_tradition, format_ref(self.source), self.dst_tradition,
+                                          tgt, how, flags)
 
 
 _PROTO = ("Gen Exo Lev Num Deu Jos Jdg Rut 1Sa 2Sa 1Ki 2Ki 1Ch 2Ch Ezr Neh Est Job Psa Pro Ecc Sng Isa Jer "
@@ -295,117 +495,388 @@ _NT = ("Mat Mrk Luk Jhn Act Rom 1Co 2Co Gal Eph Php Col 1Th 2Th 1Ti 2Ti Tit Phm 
 #: Books in which a verse without any TVTMS row may be taken as numbered like the standard.  The KJVA-style
 #: standard books S3Y, Sus, Bel, Esg, Ade ... are *not* books of the Hebrew, Latin or Greek editions
 #: (their text is Dan 3, Dan 13-14, Esther 10-16 there), so they never map by identity.
+_GREEK_BOOKS = frozenset(_PROTO + _NT + "Tob Jdt Wis Sir Bar LJe 1Ma 2Ma 3Ma 4Ma 1Es".split())
 _TRADITION_BOOKS = {
     "Eng-KJV": frozenset(TVTMS_BOOKS),
     "Hebrew": frozenset(_PROTO),
     "Latin": frozenset(_PROTO + _NT + "Tob Jdt Wis Sir Bar 1Ma 2Ma".split()),
-    "Greek": frozenset(_PROTO + _NT + "Tob Jdt Wis Sir Bar LJe 1Ma 2Ma 3Ma 4Ma 1Es".split()),
+    "Greek": _GREEK_BOOKS,
+    "Greek2": _GREEK_BOOKS,
 }
+for _s in STREAMS.values():
+    _TRADITION_BOOKS[_s.name] = _TRADITION_BOOKS[_s.base]
 
 _PARTIAL_ACTIONS = {"Concatenation", "MergedPrev verse", "MergedNext verse", "DividedPrev verse",
                     "DividedNext verse", "Renumber title", "Psalm title"}
 
+# One table entry: (source TRef, standard TRefs, action, absent: the tradition lacks this text, tests).
+_Entry = Tuple[TRef, Tuple[TRef, ...], str, bool, str]
+
+
+# -- TVTMS row tests --------------------------------------------------------------------------------
+
+_CLAUSE_RE = re.compile(r"^([1-4]?[A-Za-z][A-Za-z0-9]*)\.(\d+):(\d+)=(Exist|NotExist|Last)$", re.I)
+
+
+@lru_cache(maxsize=None)
+def _clauses(tests: str) -> Tuple[Tuple[str, Optional[str], int, int, str], ...]:
+    """(clause, book code or None, chapter, verse, kind) for each '&'-separated clause; ``kind`` is
+    'exist' | 'notexist' | 'last', or '' for a clause that a verse inventory cannot decide (verse-length
+    comparisons 'A<B', 'A*2>B', part refs 'Gen.6:1.2', 'TextBeforeV1', letter chapters ...)."""
+    out = []
+    for cl in (c.strip() for c in tests.split("&")):
+        if not cl:
+            continue
+        m = _CLAUSE_RE.match(cl)
+        if not m:
+            out.append((cl, None, 0, 0, ""))
+            continue
+        out.append((cl, _CODE_ALIASES.get(m.group(1).lower()), int(m.group(2)), int(m.group(3)),
+                    m.group(4).lower()))
+    return tuple(out)
+
+
+def evaluate_tests(tests: str, inventory: Mapping[str, Mapping[int, Iterable[int]]],
+                   own: Optional[TRef] = None) -> Optional[bool]:
+    """Run a TVTMS 'Tests' cell against a verse inventory ``{slug: {chapter: verses}}``.
+
+    False: some clause that the inventory can decide fails.  True: every decidable clause passes and at
+    least one of them says more than that the row's own source verse (``own``) exists.  None: nothing
+    decidable beyond that (length comparisons, part refs and books outside the inventory are not
+    decidable from verse numbers)."""
+    strong = False
+    for _cl, code, ch, v, kind in _clauses(tests):
+        if not kind or not code:
+            continue
+        slug = TVTMS_BOOKS.get(code)
+        if not slug or slug not in inventory:
+            continue
+        verses = inventory[slug].get(ch) or ()
+        if kind == "exist":
+            ok = v in verses
+        elif kind == "notexist":
+            ok = v not in verses
+        else:
+            ok = bool(verses) and max(verses) == v
+        if not ok:
+            return False
+        if not (kind == "exist" and own is not None and (code, ch, v) == tuple(own[:3])):
+            strong = True
+    return True if strong else None
+
+
+def _is_absent(entry: _Entry) -> bool:
+    return entry[3]
+
+
+def _entry_verdict(entry: _Entry, inventory: Mapping) -> Optional[bool]:
+    return evaluate_tests(entry[4], inventory, own=entry[0]) if entry[4] else None
+
+
+def _row_check(entry: _Entry, inventory: Mapping) -> Optional[bool]:
+    """Does a Studio text with this verse inventory follow this row?  An 'IfEmpty' row whose tradition
+    lacks the text: True when the inventory lacks the verse too, False when it has it.  Any other row:
+    False when the inventory lacks the row's own source verse, else ``evaluate_tests``."""
+    code, ch, v = entry[0][:3]
+    slug = TVTMS_BOOKS.get(code)
+    if not slug or slug not in inventory or not isinstance(ch, int) or v == 0:
+        return _entry_verdict(entry, inventory)
+    has = v in (inventory[slug].get(ch) or ())
+    if _is_absent(entry):
+        return not has
+    if not has:
+        return False
+    return _entry_verdict(entry, inventory)
+
+
+def _identity_action(action: str) -> bool:
+    a = action.rstrip("*")
+    return a == "Keep verse" or a == IFEMPTY
+
 
 class Tvtms:
-    """The four-tradition tables.  Build with ``load_tvtms``."""
+    """The kept tradition tables plus the stream tables.  Build with ``load_tvtms``."""
 
-    def __init__(self, rows: Iterable[Row], meta: Optional[dict] = None):
+    def __init__(self, rows: Iterable[Row], meta: Optional[dict] = None,
+                 errata: Optional[Sequence[Erratum]] = None, streams: Optional[Mapping[str, Stream]] = None,
+                 inventories: Union[None, bool, Mapping[str, Mapping], Callable[[str], Mapping]] = None):
+        """``inventories``: where a stream's verse inventory comes from: None (default) reads
+        ``studio.lexica.versification.inventory`` when a stream is first used; a mapping
+        ``{lang: {slug: {chapter: verses}}}`` or a callable ``lang -> inventory``; False: no inventory
+        (streams use their base and explicit columns only)."""
         self.meta = dict(meta or {})
         self.rows: List[Row] = list(rows)
-        # per tradition: source base (code, c, v) -> [(source TRef, [standard TRefs], action)]
-        self._by_src: Dict[str, Dict[Tuple, List[Tuple[TRef, List[TRef], str]]]] = {t: defaultdict(list) for t in TRADITIONS}
-        self._by_std: Dict[str, Dict[Tuple, List[Tuple[TRef, TRef, str]]]] = {t: defaultdict(list) for t in TRADITIONS}
+        self.errata: Tuple[Erratum, ...] = tuple(ERRATA if errata is None else errata)
+        self.streams: Dict[str, Stream] = dict(STREAMS if streams is None else streams)
+        self._inventories = inventories
+        self._stream_reports: Dict[str, Dict[str, Any]] = {}
+        rows_used, self.errata_report = _apply_errata(self.rows, self.errata)
+        self._by_src: Dict[str, Dict[Tuple, List[_Entry]]] = {t: defaultdict(list) for t in KEPT_TRADITIONS}
+        self._by_std: Dict[str, Dict[Tuple, List[_Entry]]] = {t: defaultdict(list) for t in KEPT_TRADITIONS}
         self.unparsed: List[Row] = []
-        for row in self.rows:
+        for row in rows_used:
             srcs = parse_refs(row.source)
-            stds = parse_refs(row.standard)
-            if len(srcs) != 1 or not stds:
-                if not srcs or not stds:
-                    self.unparsed.append(row)
-                    continue
+            stds = tuple(parse_refs(row.standard))
+            if not srcs or not stds:
+                self.unparsed.append(row)
+                continue
             for src in srcs:
                 for t in row.traditions:
-                    self._by_src[t][src[:3]].append((src, stds, row.action))
+                    if t not in self._by_src:
+                        continue
+                    entry: _Entry = (src, stds, row.action,
+                                     row.action.rstrip("*") == IFEMPTY and t in row.absent, row.tests)
+                    self._by_src[t][src[:3]].append(entry)
                     for std in stds:
-                        self._by_std[t][std[:3]].append((src, std, row.action))
+                        self._by_std[t][std[:3]].append(entry)
+        for s in self.streams.values():
+            _TRADITION_BOOKS.setdefault(s.name, _TRADITION_BOOKS[s.base])
+
+    # -- streams ------------------------------------------------------------------------------------
+
+    def _inventory(self, lang: Optional[str]) -> Optional[Mapping]:
+        if not lang or self._inventories is False:
+            return None
+        src = self._inventories
+        try:
+            if src is None:
+                return _studio_inventory(lang)
+            if callable(src):
+                return src(lang)
+            return src.get(lang)
+        except Exception:  # an inventory that cannot be read: base and explicit columns only
+            return None
+
+    def _table(self, t: str, which: str) -> Dict[Tuple, List[_Entry]]:
+        if t not in self._by_src and t in self.streams:
+            self._build_stream(self.streams[t])
+        return (self._by_src if which == "src" else self._by_std)[t]
+
+    def _build_stream(self, stream: Stream) -> None:
+        inv = self._inventory(stream.inventory)
+        by_src: Dict[Tuple, List[_Entry]] = defaultdict(list)
+        by_std: Dict[Tuple, List[_Entry]] = defaultdict(list)
+        report: Dict[str, Any] = {"inventory": stream.inventory if inv is not None else None,
+                                  "forced": Counter(), "switched": defaultdict(Counter),
+                                  "base_failed_no_alternative": Counter(), "variants_dropped": Counter()}
+        report["chapter_columns"] = {}
+        report["chapter_switched"] = defaultdict(Counter)
+        alts = tuple(c for c in stream.prefer if c in self._by_src and c != stream.base)
+        keys = set(self._by_src[stream.base])
+        for col in alts + tuple(col for _b, _c, col, _w in stream.columns):
+            keys |= set(self._by_src[col])
+        chapter_col = self._chapter_columns(stream, keys, inv, alts) if inv is not None else {}
+        for (code, ch), col in sorted(chapter_col.items(), key=lambda x: (x[0][0], str(x[0][1]).zfill(4))):
+            report["chapter_columns"]["%s %s" % (code, ch)] = col
+        for key in sorted(keys, key=lambda k: (k[0], str(k[1]).zfill(4), k[2])):
+            code, ch, v = key
+            col = stream.forced_column(code, ch)
+            if col is not None:
+                chosen = list(self._by_src[col].get(key, []))
+                if chosen:
+                    report["forced"][code] += 1
+            elif (code, ch) in chapter_col:
+                col = chapter_col[(code, ch)]
+                entries = self._by_src[col].get(key, [])
+                chosen = [e for e in entries if _row_check(e, inv) is not False] or list(entries)
+                if chosen:
+                    report["chapter_switched"][code][col] += 1
+            else:
+                chosen = self._choose(stream, key, inv, alts, report)
+            for e in chosen:
+                by_src[key].append(e)
+                for std in e[1]:
+                    by_std[std[:3]].append(e)
+        self._by_src[stream.name] = by_src
+        self._by_std[stream.name] = by_std
+        report["switched"] = {b: dict(c) for b, c in sorted(report["switched"].items())}
+        report["chapter_switched"] = {b: dict(c) for b, c in sorted(report["chapter_switched"].items())}
+        for k in ("forced", "base_failed_no_alternative", "variants_dropped"):
+            report[k] = dict(sorted(report[k].items()))
+        report["switched_total"] = sum(sum(c.values()) for c in report["switched"].values())
+        self._stream_reports[stream.name] = report
+
+    def _chapter_columns(self, stream: Stream, keys: Iterable[Tuple], inv: Mapping,
+                         alts: Tuple[str, ...]) -> Dict[Tuple[str, Any], str]:
+        """Chapters in which the base column does not describe the Studio text and one alternative
+        column describes it throughout: some base row that gives text (not an 'IfEmpty' row of a
+        tradition that lacks it) fails ``_row_check`` (the Studio text lacks the verse that row
+        numbers, or a decidable test fails), while no such row of the alternative fails and at least
+        one of its rows positively fits (a decidable test passes, or it says a verse is empty that the
+        Studio text lacks)."""
+        by_ch: Dict[Tuple[str, Any], List[Tuple]] = defaultdict(list)
+        for k in keys:
+            if stream.forced_column(k[0], k[1]) is None:
+                by_ch[(k[0], k[1])].append(k)
+
+        def verdict(col: str, ks: List[Tuple]) -> Tuple[bool, bool]:
+            failed = strong = False
+            for k in ks:
+                for e in self._by_src[col].get(k, []):
+                    c = _row_check(e, inv)
+                    if c is False and not _is_absent(e):
+                        failed = True
+                    elif c is True:
+                        strong = True
+            return failed, strong
+
+        out: Dict[Tuple[str, Any], str] = {}
+        for chap, ks in by_ch.items():
+            failed, _strong = verdict(stream.base, ks)
+            if not failed:
+                continue
+            for alt in alts:
+                if not any(self._by_src[alt].get(k) for k in ks):
+                    continue
+                a_failed, a_strong = verdict(alt, ks)
+                if not a_failed and a_strong:
+                    out[chap] = alt
+                    break
+        return out
+
+    def _choose(self, stream: Stream, key: Tuple, inv: Optional[Mapping], alts: Tuple[str, ...],
+                report: Dict[str, Any]) -> List[_Entry]:
+        base = list(self._by_src[stream.base].get(key, []))
+        if inv is None:
+            return base
+        code, ch, v = key
+        present = [e for e in base if not _is_absent(e)]
+        absent = [e for e in base if _is_absent(e)]
+        good = [e for e in present if _row_check(e, inv) is not False]
+        if good or (base and not present):
+            if len(good) < len(present):
+                report["variants_dropped"][code] += len(present) - len(good)
+            return good + absent
+        if not base:
+            slug = TVTMS_BOOKS.get(code)
+            if not (slug and isinstance(ch, int) and v in (inv.get(slug, {}).get(ch) or ())):
+                return []
+        for alt in alts:
+            entries = self._by_src[alt].get(key, [])
+            checks = [(e, _row_check(e, inv)) for e in entries if not _is_absent(e)]
+            a_good = [e for e, r in checks if r is not False]
+            if a_good and any(r is True for _e, r in checks):
+                report["switched"][code][alt] += 1
+                return a_good + [e for e in entries if _is_absent(e)]
+        if base:
+            report["base_failed_no_alternative"][code] += 1
+        return base
+
+    def stream_report(self, name: Optional[str] = None) -> Dict[str, Any]:
+        """How each stream (or the named one) chose its columns: verses taken from an explicit column
+        (``forced``, by book), switched to another column by the tests (``switched``: book -> column ->
+        verses), base rows kept although their tests failed and nothing else passed, edition-variant
+        base rows dropped because their tests failed."""
+        names = [norm_tradition(name)] if name else list(self.streams)
+        for n in names:
+            self._table(n, "src")
+        return {n: self._stream_reports[n] for n in names}
 
     # -- primitive steps ----------------------------------------------------------------------------
 
-    @staticmethod
-    def _is_identity(src: TRef, stds: Sequence[TRef], action: str) -> bool:
-        return action.rstrip("*") == "Keep verse" and list(stds) == [src]
+    def _src_entries(self, t: str, code: str, ch, verse: int, sub: str) -> List[_Entry]:
+        hits = self._table(t, "src").get((code, ch, int(verse)), [])
+        if sub:
+            hits = [h for h in hits if h[0][3] == sub] or hits
+        return hits
 
     def to_standard(self, tradition: str, book: str, chapter, verse: int,
                     sub: str = "") -> Tuple[List[TRef], List[str], bool]:
         """(standard refs, non-identity actions, alternatives) for a verse numbered in ``tradition``.
         Identity when the tradition has no row for the verse (callers ask only for verses the
-        tradition has: TVTMS cannot say that Hebrew lacks Mal 4:1)."""
+        tradition has: TVTMS cannot say that Hebrew lacks Mal 4:1).  A verse whose only rows say the
+        tradition lacks its text ('IfEmpty', absent) gives no standard ref."""
+        stds, actions, alternatives, _absent = self._to_standard(tradition, book, chapter, verse, sub)
+        return stds, actions, alternatives
+
+    def _to_standard(self, tradition: str, book: str, chapter, verse: int,
+                     sub: str = "") -> Tuple[List[TRef], List[str], bool, bool]:
         t = norm_tradition(tradition)
         code = book_code(book)
         ch = _chapter(str(chapter))
-        hits = self._by_src[t].get((code, ch, int(verse)), [])
-        if sub:
-            hits = [h for h in hits if h[0][3] == sub] or hits
+        hits = self._src_entries(t, code, ch, verse, sub)
         if not hits:
-            return [(code, ch, int(verse), sub)], [], False
+            return [(code, ch, int(verse), sub)], [], False, False
+        present = [h for h in hits if not _is_absent(h)]
+        if not present:
+            return [], [IFEMPTY], False, True
         out: List[TRef] = []
         actions: List[str] = []
-        for src, stds, action in hits:
+        for src, stds, action, _a, _t in present:
             for st in stds:
                 if st not in out:
                     out.append(st)
-            if not self._is_identity(src, stds, action) and action not in actions:
+            if not (_identity_action(action) and list(stds) == [src]) and action not in actions:
                 actions.append(action)
-        alternatives = len(hits) > len({h[0] for h in hits})
-        return out, actions, alternatives
+        alternatives = len(present) > len({h[0] for h in present})
+        return out, actions, alternatives, False
 
     def from_standard(self, tradition: str, std: TRef) -> Tuple[List[TRef], List[str], bool, bool]:
         """(refs of ``tradition``, non-identity actions, alternatives, maybe_empty) holding standard ``std``.
 
-        The rows whose standard is ``std`` (any subverse) answer.  Without such a row: the identity when
-        the tradition does not use that number for other text and has the book; a psalm title (verse 0)
-        lies inside verse 1 in a tradition that does not number titles; otherwise nothing."""
+        The rows whose standard is ``std`` (any subverse) answer; an 'IfEmpty' row whose tradition lacks
+        the text is no answer (``maybe_empty`` is then True and, when it was the only row, the result is
+        empty: missing material).  Without any row: the identity when the tradition does not use that
+        number for other text and has the book; a psalm title (verse 0) lies inside the tradition's
+        verse that holds standard verse 1 of the psalm (marked 'title') in a tradition that does not number
+        titles; otherwise nothing."""
+        out, actions, alternatives, maybe_empty, _absent = self._from_standard(tradition, std)
+        return out, actions, alternatives, maybe_empty
+
+    def _from_standard(self, tradition: str, std: TRef) -> Tuple[List[TRef], List[str], bool, bool, bool]:
         t = norm_tradition(tradition)
         code, ch, v, sub = std
-        hits = self._by_std[t].get((code, ch, v), [])
+        by_src = self._table(t, "src")
+        hits = self._table(t, "std").get((code, ch, v), [])
         if sub:
-            hits = [h for h in hits if h[1][3] in (sub, "")] or hits
+            hits = [h for h in hits if any(s[:3] == std[:3] and s[3] in (sub, "") for s in h[1])] or hits
+        absent = [h for h in hits if _is_absent(h)]
+        present = [h for h in hits if not _is_absent(h)]
         out: List[TRef] = []
         actions: List[str] = []
-        empty_only = bool(hits)
-        for src, st, action in hits:
+        for src, stds, action, _a, _t in present:
             if src not in out:
                 out.append(src)
-            if not (action.rstrip("*") == "Keep verse" and src[:3] == st[:3]) and action not in actions:
+            same = any(s[:3] == src[:3] for s in stds)
+            if not (_identity_action(action) and same) and action not in actions:
                 actions.append(action)
-            if action.rstrip("*") != "IfEmpty verse":
-                empty_only = False
+        maybe_empty = bool(absent) or any(h[2].rstrip("*") == IFEMPTY for h in present)
+        if absent and IFEMPTY not in actions:
+            actions.append(IFEMPTY)
         if not hits and code in _TRADITION_BOOKS[t]:
-            if v == 0 and t != "Eng-KJV":
-                out.append((code, ch, 1, "title"))
+            if v == 0 and not t.startswith("Eng"):
+                # the title lies inside the tradition's verse that holds standard verse 1 of the psalm
+                # (Greek 10:1 for standard Ps 11, not '11:1')
+                first, a1, _alt, _e, _g = self._from_standard(t, (code, ch, 1, ""))
+                for r in first or [(code, ch, 1, "")]:
+                    if (r[0], r[1], r[2], "title") not in out:
+                        out.append((r[0], r[1], r[2], "title"))
+                actions.extend(a for a in a1 if a not in actions)
                 actions.append("title in verse 1")
-            elif (code, ch, v) not in self._by_src[t]:
+            elif (code, ch, v) not in by_src:
                 out.append((code, ch, v, sub))
-        alternatives = any(len(self._by_src[t].get(src[:3], [])) > len({h[0] for h in self._by_src[t].get(src[:3], [])})
+        alternatives = any(len(by_src.get(src[:3], [])) > len({h[0] for h in by_src.get(src[:3], [])})
                            for src in out)
-        return out, actions, alternatives, empty_only
+        return out, actions, alternatives, maybe_empty, bool(absent) and not present
 
     # -- conversions --------------------------------------------------------------------------------
 
     def convert(self, src_tradition: str, dst_tradition: str, book: str, chapter, verse: int,
                 sub: str = "") -> Correspondence:
-        """TVTMS's correspondence from a verse numbered in one tradition to the other tradition."""
+        """TVTMS's correspondence from a verse numbered in one tradition (or stream) to another."""
         st, dt = norm_tradition(src_tradition), norm_tradition(dst_tradition)
         code = book_code(book)
         source: TRef = (code, _chapter(str(chapter)), int(verse), sub)
-        stds, a1, alt = self.to_standard(st, code, chapter, verse, sub)
+        stds, a1, alt, absent_src = self._to_standard(st, code, chapter, verse, sub)
         refs: List[TRef] = []
         actions: List[str] = list(a1)
-        maybe_empty = False
+        maybe_empty = absent_src
+        absent_dst = False
         for std in stds:
-            got, a2, alt2, empty_only = self.from_standard(dt, std)
+            got, a2, alt2, empty, gone = self._from_standard(dt, std)
             alt = alt or alt2
-            maybe_empty = maybe_empty or empty_only
+            maybe_empty = maybe_empty or empty
+            absent_dst = absent_dst or gone
             for r in got:
                 if r not in refs:
                     refs.append(r)
@@ -416,7 +887,7 @@ class Tvtms:
         partial = (any(r[3] for r in refs) or bool(sub) or any(x[3] for x in stds) or len(stds) > 1
                    or any(a.rstrip("*") in _PARTIAL_ACTIONS for a in actions) or source[2] == 0)
         return Correspondence(source, st, dt, tuple(refs), tuple(actions), tuple(stds), identity, partial,
-                              alt, maybe_empty)
+                              alt, maybe_empty, absent_dst and not refs, absent_src)
 
     def kjv_to_hebrew(self, book: str, chapter, verse: int) -> Correspondence:
         """MT verse(s) holding a KJV-numbered verse (Psalm titles: ``verse=0``; Mal 4, Joel 2:28-3:21 ...)."""
@@ -436,6 +907,52 @@ class Tvtms:
         c = self.convert(src_tradition, dst_tradition, book, chapter, verse)
         return not (c.identity or (c.pairs == [(int(chapter), int(verse))] and not c.partial))
 
+    def studio_refs(self, src_lang: str, dst_lang: str, book_slug: str, chapter: int, verse: int,
+                    inventory_filter: bool = True) -> Optional[List[Tuple[int, int]]]:
+        """TVTMS's refs in the Studio stream of ``dst_lang`` for a verse of the Studio stream of
+        ``src_lang`` ('hebrew' | 'latin' | 'greek'); None when TVTMS has no table for the book in either
+        stream.  With ``inventory_filter`` only refs the Studio ``dst_lang`` inventory has are kept."""
+        src_s, dst_s = STUDIO_STREAM[src_lang], STUDIO_STREAM[dst_lang]
+        try:
+            code = book_code(book_slug)
+        except ValueError:
+            return None
+        if code not in _TRADITION_BOOKS[src_s] or code not in _TRADITION_BOOKS[dst_s]:
+            return None
+        corr = self.convert(src_s, dst_s, code, chapter, verse)
+        out = corr.pairs
+        if inventory_filter:
+            inv = _studio_inventory(dst_lang).get(book_slug, {})
+            out = [p for p in out if p[1] in inv.get(p[0], ())]
+        return out
+
+    def stream_summary(self) -> Dict[str, Any]:
+        """The definition of each stream (base, explicit columns, inventory, preferred alternatives)."""
+        return {name: s.to_dict() for name, s in self.streams.items()}
+
+
+def _apply_errata(rows: Sequence[Row], errata: Sequence[Erratum]) -> Tuple[List[Row], List[Dict[str, Any]]]:
+    """Rows with the errata applied, and a report per erratum (applied: True / False)."""
+    out: List[Row] = []
+    report: Dict[str, Dict[str, Any]] = {e.id: dict(e.to_dict(), applied=False, rows=0) for e in errata}
+    for row in rows:
+        hit = [e for e in errata if e.tradition in row.traditions and e.source == row.source
+               and e.standard_was == row.standard]
+        if not hit:
+            out.append(row)
+            continue
+        rest = tuple(t for t in row.traditions if t not in {e.tradition for e in hit})
+        if rest:
+            out.append(Row(rest, row.source, row.standard, row.action, tuple(a for a in row.absent if a in rest),
+                           row.tests))
+        for e in hit:
+            report[e.id]["applied"] = True
+            report[e.id]["rows"] += 1
+            if e.standard:
+                out.append(Row((e.tradition,), row.source, e.standard, e.action or row.action,
+                               tuple(a for a in row.absent if a == e.tradition), row.tests))
+    return out, list(report.values())
+
 
 # ---------------------------------------------------------------------------------------------------
 # Reading the original file and the compact form
@@ -443,64 +960,181 @@ class Tvtms:
 
 def _tokens(source_type: str) -> Tuple[str, ...]:
     toks = {t.strip().rstrip("=").strip() for t in source_type.split("+")}
-    return tuple(t for t in TRADITIONS if t in toks)
+    return tuple(t for t in KEPT_TRADITIONS if t in toks)
 
 
-def parse_tvtms_text(text: str) -> List[Row]:
-    """Rows of the four traditions from the expanded section of an original TVTMS file."""
-    lines = text.lstrip("﻿").split("\n")
-    start = next((i for i, l in enumerate(lines) if l.startswith("#DataStart(Expanded)")), None)
-    end = next((i for i, l in enumerate(lines) if l.startswith("#DataEnd(Expanded)")), None)
+_AV_RE = re.compile(r"(Hebrew|Latin|Greek)\s*=\s*([^•)]*)")
+
+
+def _absent_traditions(av_cell: str, traditions: Sequence[str]) -> Tuple[str, ...]:
+    """Traditions (of ``traditions``) that an 'Ancient Versions' cell marks absent ('Greek= --')."""
+    vals = {m.group(1): m.group(2).strip() for m in _AV_RE.finditer(av_cell or "")}
+    out = []
+    for t in traditions:
+        key = "Greek" if t == "Greek2" else t
+        if key in vals and vals[key].startswith("--"):
+            out.append(t)
+    return tuple(out)
+
+
+def _section(lines: List[str], name: str) -> Tuple[int, int]:
+    start = next((i for i, l in enumerate(lines) if l.startswith("#DataStart(%s)" % name)), None)
+    end = next((i for i, l in enumerate(lines) if l.startswith("#DataEnd(%s)" % name)), None)
     if start is None or end is None or end <= start:
-        raise ValueError("not a TVTMS file: no #DataStart(Expanded) .. #DataEnd(Expanded) section")
-    rows: List[Row] = []
+        raise ValueError("not a TVTMS file: no #DataStart(%s) .. #DataEnd(%s) section" % (name, name))
+    return start, end
+
+
+def _expanded_cells(text: str) -> Iterable[List[str]]:
+    lines = text.lstrip("﻿").split("\n")
+    start, end = _section(lines, "Expanded")
     for line in lines[start + 1:end]:
         cells = [c.strip() for c in line.rstrip("\r").split("\t")]
         if len(cells) < 4 or not cells[1] or cells[0].startswith(("'", "#")) or cells[0] == "SourceType":
             continue
+        yield cells
+
+
+def parse_tvtms_text(text: str) -> List[Row]:
+    """Rows of the kept traditions from the expanded section of an original TVTMS file."""
+    rows: List[Row] = []
+    for cells in _expanded_cells(text):
         trads = _tokens(cells[0])
         if not trads:
             continue
-        rows.append(Row(trads, cells[1], cells[2], cells[3]))
+        absent: Tuple[str, ...] = ()
+        if cells[3].rstrip("*") == IFEMPTY:
+            absent = _absent_traditions(cells[7] if len(cells) > 7 else "", trads)
+        rows.append(Row(trads, cells[1], cells[2], cells[3], absent, cells[8] if len(cells) > 8 else ""))
     return rows
 
 
+def file_statistics(text: str) -> Dict[str, Any]:
+    """Counts of an original TVTMS file: expanded data rows (rows with a SourceRef), condensed blocks
+    ('$' lines other than the '$Section' column-header line), rows per SourceType token (split on '+';
+    'Latin=' counted as Latin) and per action."""
+    lines = text.lstrip("﻿").split("\n")
+    cs, ce = _section(lines, "Condensed")
+    dollar = [l for l in lines[cs + 1:ce] if l.startswith("$")]
+    header = [l for l in dollar if l.startswith("$Section")]
+    rows = list(_expanded_cells(text))
+    tokens: Counter = Counter()
+    tokens_exact: Counter = Counter()
+    for c in rows:
+        for tok in {t.strip() for t in c[0].split("+")}:
+            tokens_exact[tok] += 1
+        for tok in {t.strip().rstrip("=").strip() for t in c[0].split("+")}:
+            tokens[tok] += 1
+    return {
+        "expanded_rows": len(rows),
+        "condensed_dollar_lines": len(dollar),
+        "condensed_blocks": len(dollar) - len(header),
+        "tokens": {t: tokens[t] for t in sorted(tokens)},
+        "tokens_exact": {t: tokens_exact[t] for t in sorted(tokens_exact)},
+        "actions": dict(Counter(c[3] for c in rows)),
+        "kept_rows": sum(1 for c in rows if _tokens(c[0])),
+    }
+
+
+COMPACT_FORMAT = 2
+
+
+def _split_tests(source: str, tests: str) -> Tuple[bool, str]:
+    """(starts with '<source>=Exist', the rest): most rows' tests begin with their own source verse."""
+    head = source + "=Exist"
+    if tests == head:
+        return True, ""
+    if tests.startswith(head + " & "):
+        return True, tests[len(head) + 3:]
+    return False, tests
+
+
 def build_compact(rows: Sequence[Row], meta: dict) -> dict:
-    """Compact, attributable derivation of the four-tradition rows (see module docstring)."""
+    """Compact, attributable derivation of the kept-tradition rows (see module docstring)."""
     kept = []
+    tests: List[str] = []
+    tindex: Dict[str, int] = {}
     for r in rows:
         code = "".join(_CODE[t] for t in r.traditions)
         act = r.action.rstrip("*")
         acode = ACTION_CODES.get(act, act) + ("*" if r.action.endswith("*") else "")
-        kept.append([code, r.source, r.standard, acode])
+        item: List[Any] = [code, r.source, r.standard, acode]
+        absent = "".join(_CODE[t] for t in r.absent)
+        if r.tests:
+            own, rest = _split_tests(r.source, r.tests)
+            if rest not in tindex:
+                tindex[rest] = len(tests)
+                tests.append(rest)
+            item += [absent, tindex[rest] * 2 + (1 if own else 0)]
+        elif absent:
+            item.append(absent)
+        kept.append(item)
     return {
         "_attribution": ATTRIBUTION,
         "_source": meta,
         "_changes": ("Derived by studio.trilingual.versions.tvtms.build_compact from the expanded section of "
                      "the TVTMS file named in _source: only rows whose SourceType names one of the traditions "
-                     "Eng-KJV, Hebrew, Latin, Greek are kept, with only those tradition names (edition-specific "
-                     "variants such as GrkTitleSeparate, Greek2, Bulgarian are dropped); the Tests, NoteMarker, "
-                     "Reversification Note, Versification Note and Ancient Versions columns are dropped; actions "
-                     "are abbreviated (%s). No reference was changed."
+                     "Eng-KJV, Hebrew, Latin, Greek, Greek2 are kept, with only those tradition names (other "
+                     "edition-specific variants such as GrkTitleSeparate, Bulgarian, AllBibles are dropped); the "
+                     "NoteMarker, Reversification Note and Versification Note columns are dropped; the "
+                     "Ancient Versions column is reduced, for 'IfEmpty verse' rows only, to the kept traditions "
+                     "it marks absent ('--'), stored as a fifth field; the Tests column is stored once per "
+                     "distinct text in 'tests' and referenced by a sixth field n (tests[n // 2], preceded by "
+                     "'<SourceRef>=Exist & ' when n is odd); actions are abbreviated (%s). No "
+                     "reference was changed here: the corrections in studio.trilingual.versions.tvtms.ERRATA "
+                     "are applied when the tables are loaded, not stored in this file. Please use the "
+                     "single up-to-date source named in _source rather than this derivation."
                      % ", ".join("%s=%s" % (v, k) for k, v in ACTION_CODES.items())),
+        "format": COMPACT_FORMAT,
         "traditions": {v: k for k, v in _CODE.items()},
+        "tests": tests,
         "rows": kept,
     }
 
 
 def _rows_from_compact(data: dict) -> List[Row]:
     rows = []
-    for code, src, std, acode in data["rows"]:
+    table = data.get("tests") or []
+    for item in data["rows"]:
+        code, src, std, acode = item[:4]
+        absent = tuple(_UNCODE[c] for c in item[4]) if len(item) > 4 else ()
+        tests = ""
+        if len(item) > 5:
+            n = int(item[5])
+            rest = table[n // 2]
+            tests = (src + "=Exist" + (" & " + rest if rest else "")) if n % 2 else rest
         star = acode.endswith("*")
         base = acode.rstrip("*")
         action = _ACTION_NAMES.get(base, base) + ("*" if star else "")
-        rows.append(Row(tuple(_UNCODE[c] for c in code), src, std, action))
+        rows.append(Row(tuple(_UNCODE[c] for c in code), src, std, action, absent, tests))
     return rows
 
 
-def load_tvtms(path: Optional[Union[str, Path]] = None) -> Tvtms:
+def compact_from_original(raw: bytes, commit: str = "", repo_path: str = "") -> dict:
+    """The compact dictionary for the bytes of an original TVTMS file."""
+    rows = parse_tvtms_text(raw.decode("utf-8-sig"))
+    meta = {"repository": "https://github.com/STEPBible/STEPBible-Data", "commit": commit,
+            "path": repo_path, "sha256": hashlib.sha256(raw).hexdigest(), "licence": "CC BY 4.0"}
+    return build_compact(rows, meta)
+
+
+def write_compact(tvtms_txt: Union[str, Path], out: Union[str, Path], commit: str = "",
+                  repo_path: str = "") -> Path:
+    """Regenerate a compact file from an original TVTMS ``.txt`` (writes only ``out``; gzip when the
+    name ends in ``.gz``, with a zero mtime so the bytes depend only on the input)."""
+    raw = Path(tvtms_txt).read_bytes()
+    data = json.dumps(compact_from_original(raw, commit, repo_path), ensure_ascii=False,
+                      separators=(",", ":")).encode("utf-8")
+    o = Path(out)
+    o.write_bytes(gzip.compress(data, compresslevel=9, mtime=0) if o.suffix == ".gz" else data)
+    return o
+
+
+def load_tvtms(path: Optional[Union[str, Path]] = None, errata: Optional[Sequence[Erratum]] = None,
+               inventories: Union[None, bool, Mapping[str, Mapping], Callable[[str], Mapping]] = None) -> Tvtms:
     """TVTMS tables from the vendored compact file (default), a compact ``.json``/``.json.gz`` or an
-    original TVTMS ``.txt`` file (read in place; never copied)."""
+    original TVTMS ``.txt`` file (read in place; never copied).  ``errata=()`` loads the rows as printed;
+    ``inventories`` as for ``Tvtms`` (False: streams without test-based column choice)."""
     p = Path(path) if path is not None else VENDORED_COMPACT
     raw = p.read_bytes()
     if raw[:2] == b"\x1f\x8b":
@@ -508,9 +1142,12 @@ def load_tvtms(path: Optional[Union[str, Path]] = None) -> Tvtms:
     text = raw.decode("utf-8-sig")
     if text.lstrip().startswith("{"):
         data = json.loads(text)
-        return Tvtms(_rows_from_compact(data), meta={**data.get("_source", {}), "path": str(p), "form": "compact"})
+        return Tvtms(_rows_from_compact(data), meta={**data.get("_source", {}), "path": str(p), "form": "compact",
+                                                     "format": data.get("format", 1)},
+                     errata=errata, inventories=inventories)
     rows = parse_tvtms_text(text)
-    return Tvtms(rows, meta={"path": str(p), "sha256": hashlib.sha256(raw).hexdigest(), "form": "original"})
+    return Tvtms(rows, meta={"path": str(p), "sha256": hashlib.sha256(raw).hexdigest(), "form": "original"},
+                 errata=errata, inventories=inventories)
 
 
 @lru_cache(maxsize=1)
@@ -525,26 +1162,178 @@ def kjv_to_hebrew(book: str, chapter, verse: int) -> Correspondence:
 
 
 def opinion(src_tradition: str, dst_tradition: str, book: str, chapter, verse: int) -> Correspondence:
-    """TVTMS's correspondence between two traditions (vendored tables)."""
+    """TVTMS's correspondence between two traditions or streams (vendored tables)."""
     return default().opinion(src_tradition, dst_tradition, book, chapter, verse)
 
 
+# ---------------------------------------------------------------------------------------------------
+# Second-source check against studio.lexica.versification
+# ---------------------------------------------------------------------------------------------------
+
+def _versification():
+    from ...lexica import versification
+    return versification
+
+
+@lru_cache(maxsize=4)
+def _studio_inventory(lang: str) -> Dict[str, Dict[int, frozenset]]:
+    return _versification().inventory(lang)
+
+
+def mapping_opinion(tv: Optional[Tvtms] = None) -> Callable[[str, str, int, int], Optional[List[Tuple[int, int]]]]:
+    """A second mapping opinion for ``studio.trilingual.mapping`` (``opinions={'tvtms': mapping_opinion()}``):
+    ``(lang, book, saints_chapter, saints_verse) -> refs | None``.
+
+    For 'hebrew' / 'latin' the Saints verse is taken to its Studio Greek verse(s) (the Studio's own
+    site alignment, ``from_saints('greek')``) and TVTMS converts those from the Studio-Greek stream to
+    the language's stream; refs the Studio stream lacks are dropped.  None (no opinion) for 'greek', for
+    books TVTMS does not cover in both streams, for a Saints verse without a Studio Greek verse and for
+    a language that lacks the book."""
+    t = tv if tv is not None else default()
+    V = _versification()
+
+    def fn(lang: str, book: str, chapter: int, verse: int) -> Optional[List[Tuple[int, int]]]:
+        if lang not in ("hebrew", "latin"):
+            return None
+        if book not in _studio_inventory(lang):
+            return None
+        greek = V.from_saints("greek", book, chapter, verse)
+        if not greek:
+            return None
+        out: List[Tuple[int, int]] = []
+        for g in greek:
+            got = t.studio_refs("greek", lang, book, g[0], g[1])
+            if got is None:
+                return None
+            for r in got:
+                if r not in out:
+                    out.append(r)
+        return sorted(out)
+    return fn
+
+
+def crosscheck_versification(tv: Optional[Tvtms] = None, langs: Sequence[str] = ("hebrew", "latin"),
+                             books: Optional[Iterable[str]] = None, saints_level: bool = True,
+                             examples: int = 5) -> Dict[str, Any]:
+    """Compare TVTMS with ``studio.lexica.versification`` wherever both apply.
+
+    * ``pairwise[lang][book]``: every verse of the Studio ``lang`` stream mapped to the Studio Greek
+      stream by ``to_studio_greek`` and by TVTMS (``convert(Studio-<lang>, Studio-Greek)``, refs the
+      Studio Greek lacks dropped and counted as ``tvtms_ref_not_in_studio``): counts ``compared``,
+      ``agree``, ``disagree`` (``both`` / ``studio_only`` / ``tvtms_only`` sub-counts) and examples;
+    * ``saints[lang][book]``: every Saints verse, ``from_saints(lang)`` against ``mapping_opinion``: the
+      disagreements ``studio.trilingual.mapping`` turns into ``uncertain_alignment``.
+
+    Measured, not asserted: the numbers depend on the TVTMS file, the errata and the streams."""
+    t = tv if tv is not None else default()
+    V = _versification()
+    wanted = set(books) if books is not None else None
+    report: Dict[str, Any] = {"tvtms": {k: t.meta.get(k) for k in ("form", "commit", "sha256", "path")},
+                              "errata_applied": sum(1 for e in t.errata_report if e["applied"]),
+                              "errata": len(t.errata_report), "streams": t.stream_summary(),
+                              "pairwise": {}, "saints": {}, "totals": {}}
+    greek_inv = _studio_inventory("greek")
+    for lang in langs:
+        inv = _studio_inventory(lang)
+        per: Dict[str, Dict[str, Any]] = {}
+        for slug, chapters in inv.items():
+            if wanted is not None and slug not in wanted:
+                continue
+            if slug not in greek_inv:
+                continue
+            try:
+                code = book_code(slug)
+            except ValueError:
+                continue
+            if code not in _TRADITION_BOOKS[STUDIO_STREAM[lang]]:
+                continue
+            st = {"compared": 0, "agree": 0, "disagree": 0, "both": 0, "studio_only": 0, "tvtms_only": 0,
+                  "tvtms_ref_not_in_studio": 0, "examples": []}
+            for c in sorted(chapters):
+                for v in sorted(chapters[c]):
+                    studio = sorted(set(V.to_studio_greek(lang, slug, c, v)))
+                    raw = t.studio_refs(lang, "greek", slug, c, v, inventory_filter=False)
+                    if raw is None:
+                        continue
+                    got = sorted({p for p in raw if p[1] in greek_inv[slug].get(p[0], ())})
+                    st["tvtms_ref_not_in_studio"] += len(set(raw) - set(got))
+                    st["compared"] += 1
+                    if got == studio:
+                        st["agree"] += 1
+                        continue
+                    st["disagree"] += 1
+                    kind = "both" if (got and studio) else ("studio_only" if studio else "tvtms_only")
+                    st[kind] += 1
+                    if len(st["examples"]) < examples:
+                        st["examples"].append({"ref": "%d:%d" % (c, v), "studio": ["%d:%d" % r for r in studio],
+                                               "tvtms": ["%d:%d" % r for r in got], "kind": kind})
+            if st["compared"]:
+                per[slug] = st
+        report["pairwise"][lang] = per
+        tot = Counter()
+        for st in per.values():
+            for k in ("compared", "agree", "disagree", "both", "studio_only", "tvtms_only", "tvtms_ref_not_in_studio"):
+                tot[k] += st[k]
+        report["totals"]["pairwise_" + lang] = dict(tot)
+    if saints_level:
+        fn = mapping_opinion(t)
+        sinv = V.inventory("saints")
+        for lang in langs:
+            per = {}
+            for slug, chapters in sinv.items():
+                if wanted is not None and slug not in wanted:
+                    continue
+                st = {"compared": 0, "agree": 0, "disagree": 0, "no_opinion": 0, "examples": []}
+                for c in sorted(chapters):
+                    for v in sorted(chapters[c]):
+                        op = fn(lang, slug, c, v)
+                        if op is None:
+                            st["no_opinion"] += 1
+                            continue
+                        studio = sorted(set(V.from_saints(lang, slug, c, v)))
+                        st["compared"] += 1
+                        if sorted(set(op)) == studio:
+                            st["agree"] += 1
+                        else:
+                            st["disagree"] += 1
+                            if len(st["examples"]) < examples:
+                                st["examples"].append({"saints": "%d:%d" % (c, v),
+                                                       "studio": ["%d:%d" % r for r in studio],
+                                                       "tvtms": ["%d:%d" % r for r in op]})
+                if st["compared"]:
+                    per[slug] = st
+            report["saints"][lang] = per
+            tot = Counter()
+            for st in per.values():
+                for k in ("compared", "agree", "disagree", "no_opinion"):
+                    tot[k] += st[k]
+            report["totals"]["saints_" + lang] = dict(tot)
+    return report
+
+
+def disagreement_counts(report: Mapping[str, Any], level: str = "saints") -> Dict[str, Dict[str, int]]:
+    """``{lang: {book: disagreements}}`` (books with at least one) from a ``crosscheck_versification``
+    report."""
+    out: Dict[str, Dict[str, int]] = {}
+    for lang, per in report.get(level, {}).items():
+        out[lang] = {b: st["disagree"] for b, st in per.items() if st["disagree"]}
+    return out
+
+
 def main(argv: Optional[Sequence[str]] = None) -> int:  # pragma: no cover - maintenance command
-    ap = argparse.ArgumentParser(description="Derive the compact four-tradition TVTMS file from an original "
-                                             "TVTMS .txt (writes only to --out).")
+    ap = argparse.ArgumentParser(description="Derive the compact TVTMS file from an original TVTMS .txt "
+                                             "(writes only to --out), or report its statistics.")
     ap.add_argument("tvtms_txt")
-    ap.add_argument("--out", required=True)
+    ap.add_argument("--out", help="compact file to write (.json or .json.gz)")
     ap.add_argument("--commit", default="", help="STEPBible-Data commit the file was taken from")
     ap.add_argument("--repo-path", default="", help="path of the file inside STEPBible-Data")
+    ap.add_argument("--stats", action="store_true", help="print file_statistics as JSON")
     a = ap.parse_args(argv)
-    raw = Path(a.tvtms_txt).read_bytes()
-    rows = parse_tvtms_text(raw.decode("utf-8-sig"))
-    meta = {"repository": "https://github.com/STEPBible/STEPBible-Data", "commit": a.commit,
-            "path": a.repo_path, "sha256": hashlib.sha256(raw).hexdigest(), "licence": "CC BY 4.0"}
-    data = json.dumps(build_compact(rows, meta), ensure_ascii=False, separators=(",", ":")).encode("utf-8")
-    out = Path(a.out)
-    out.write_bytes(gzip.compress(data, mtime=0) if out.suffix == ".gz" else data)
-    print("%d rows -> %s (%d bytes)" % (len(rows), out, out.stat().st_size))
+    if a.stats:
+        print(json.dumps(file_statistics(Path(a.tvtms_txt).read_bytes().decode("utf-8-sig")), indent=1))
+    if a.out:
+        out = write_compact(a.tvtms_txt, a.out, a.commit, a.repo_path)
+        print("%s (%d bytes)" % (out, out.stat().st_size))
     return 0
 
 

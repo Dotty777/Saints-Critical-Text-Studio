@@ -13,9 +13,15 @@ labels the Aramaic Targums ``language: he``: the declared language is kept as de
 ``classification`` says ``arc`` for a Targum (Onkelos, Jonathan, Jerusalem, Sheni, "Aramaic Targum"),
 ``jrb`` for Saadia's Tafsir (Judeo-Arabic); English translations stay ``en``.
 
-Licence: ``LICENCE_MANIFEST.json`` in the directory (read tolerantly: ``{"files": {...}}``, a list of
-entries, or ``{filename: licence}``) wins over the file's own ``license``; when both exist and disagree the
-stricter verdict of the gate applies.  No licence -> ``unknown`` -> ``local_only``.
+Licence: the *most restrictive* of the labels seen wins (``licence_rank``: NonCommercial / NoDerivatives >
+unknown > ShareAlike > Attribution > Public Domain / CC0).  The labels are the file's own ``license``, the
+owner's ``LICENCE_MANIFEST.json`` in the directory (read tolerantly: ``{"files": {...}}``, a list of
+entries, or ``{filename: licence}``), the vendored table of known labels and relabels
+(``vendored/sefaria_known_licences.json``: e.g. Sefaria relabelled the Torat Emet Onkelos from Public
+Domain to CC-BY-NC in Nov 2026; Targum Sheni and Neofiti are 'unknown'; Pseudo-Jonathan is Public Domain
+but flagged 'upstream unclear') and a ``licence`` given by the caller.  Every label seen, its source and
+the winner are kept in ``record.licence_decision``.  No label -> ``unknown`` -> ``local_only``.  Each
+file is one record (one edition); records are never pooled.
 
 Text: footnotes (``<sup class="footnote-marker">`` + ``<i class="footnote">``) are removed, other tags
 dropped with their content kept (Sefaria's ``<small>`` editorial sigla such as ``נ"א`` stay as text),
@@ -32,13 +38,15 @@ import hashlib
 import html
 import json
 import re
+from functools import lru_cache
 from pathlib import Path
-from typing import Any, Dict, Iterable, List, Optional, Tuple, Union
+from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
 from . import registry as R
 from .sword_versification import slug_for_book_name
 
 MANIFEST_NAMES = ("LICENCE_MANIFEST.json", "LICENSE_MANIFEST.json")
+KNOWN_LICENCES_PATH = Path(__file__).resolve().parent / "vendored" / "sefaria_known_licences.json"
 
 # ---------------------------------------------------------------------------------------------------
 # Text
@@ -229,6 +237,75 @@ def read_manifest(directory: Union[str, Path]) -> Tuple[Dict[str, str], List[str
 
 
 # ---------------------------------------------------------------------------------------------------
+# Known labels and the most-restrictive rule
+# ---------------------------------------------------------------------------------------------------
+
+@lru_cache(maxsize=1)
+def known_licences() -> Tuple[Dict[str, Any], ...]:
+    """The vendored table of known Sefaria licence labels / relabels (entries in match order)."""
+    data = json.loads(KNOWN_LICENCES_PATH.read_text(encoding="utf-8"))
+    return tuple(data.get("entries", []))
+
+
+def match_known_licence(meta: Mapping[str, Any],
+                        table: Optional[Sequence[Mapping[str, Any]]] = None) -> Optional[Dict[str, Any]]:
+    """The first table entry whose ``match`` patterns (on 'title', 'versionTitle', 'versionSource' ...) all
+    match the file's metadata (case-insensitive); None when none does."""
+    for e in (known_licences() if table is None else table):
+        m = e.get("match") or {}
+        if m and all(re.search(pat, str(meta.get(k) or ""), re.I) for k, pat in m.items()):
+            return dict(e)
+    return None
+
+
+_NC_ND_RE = re.compile(r"(\bnc\b|non-?commercial|\bnd\b|no-?deriv)", re.I)
+_CLOSED_RE = re.compile(r"(all rights reserved|proprietary|\bcopyrighted\b)", re.I)
+_SA_RE = re.compile(r"(\bsa\b|share-?alike|\bgfdl\b)", re.I)
+_PD_RE = re.compile(r"(public domain|\bpd\b|\bcc0\b|cc-?zero)", re.I)
+
+
+def licence_rank(licence: Optional[str]) -> int:
+    """How restrictive a label is: 5 closed / copyrighted, 4 NonCommercial or NoDerivatives, 3 unknown or
+    not recognisably open, 2 ShareAlike, 1 other open (Attribution), 0 Public Domain / CC0."""
+    s = (licence or "").strip()
+    if not s or s.lower() == "unknown":
+        return 3
+    if _CLOSED_RE.search(s):
+        return 5
+    if _NC_ND_RE.search(s):
+        return 4
+    if R.classify_licence(s) == R.DISTRIBUTION_LOCAL:
+        return 3
+    if _SA_RE.search(s):
+        return 2
+    if _PD_RE.search(s):
+        return 0
+    return 1
+
+
+def decide_licence(labels: Sequence[Mapping[str, Any]]) -> Dict[str, Any]:
+    """``{"rule", "labels_seen", "winner", "licence"}``: the most restrictive of ``labels``
+    (``[{"source", "licence", ...}]``; the first of equally restrictive labels wins); no label ->
+    'unknown'."""
+    seen = []
+    for lab in labels:
+        lic = str(lab.get("licence") or "").strip()
+        if not lic:
+            continue
+        d = dict(lab)
+        d["licence"] = lic
+        d["rank"] = licence_rank(lic)
+        d["verdict"] = R.classify_licence(lic)
+        seen.append(d)
+    if not seen:
+        seen = [{"source": "no licence label found", "licence": "unknown", "rank": 3,
+                 "verdict": R.DISTRIBUTION_LOCAL}]
+    win = max(seen, key=lambda d: d["rank"])  # max keeps the first of equal ranks
+    return {"rule": "most restrictive label wins", "labels_seen": seen,
+            "winner": {"source": win["source"], "licence": win["licence"]}, "licence": win["licence"]}
+
+
+# ---------------------------------------------------------------------------------------------------
 # Loading
 # ---------------------------------------------------------------------------------------------------
 
@@ -302,8 +379,11 @@ def _walk_dict(rec: R.VersionRecord, node: Dict[str, Any], file_book: Optional[s
 
 def load_file(path: Union[str, Path], manifest_licence: Optional[str] = None, licence: Optional[str] = None,
               tier: Optional[int] = None, record_id: Optional[str] = None,
-              numbering: str = R.NUMBERING_SEFARIA) -> R.VersionRecord:
-    """One Sefaria version file -> one record."""
+              numbering: str = R.NUMBERING_SEFARIA,
+              known: Optional[Sequence[Mapping[str, Any]]] = None) -> R.VersionRecord:
+    """One Sefaria version file -> one record.  ``known``: the table of known labels (default: the vendored
+    one; ``()`` for none).  ``licence`` (caller) is one more label: it can make the record stricter, never
+    more open."""
     p = Path(path)
     data_bytes = p.read_bytes()
     j = json.loads(data_bytes.decode("utf-8-sig"))
@@ -314,14 +394,34 @@ def load_file(path: Union[str, Path], manifest_licence: Optional[str] = None, li
     declared = str(j.get("language") or j.get("actualLanguage") or "und")
     work, classification = classify(title, declared)
     file_lic = (str(j.get("license")).strip() if j.get("license") else "")
-    chosen = (licence or manifest_licence or file_lic or "unknown").strip()
+    entry = match_known_licence(j, known)
+    labels: List[Dict[str, Any]] = []
+    if file_lic:
+        labels.append({"source": "file 'license' field", "licence": file_lic})
+    if manifest_licence:
+        labels.append({"source": "LICENCE_MANIFEST.json", "licence": manifest_licence})
+    if entry is not None:
+        labels.append({"source": "known licence table (%s): %s" % (KNOWN_LICENCES_PATH.name, entry.get("id")),
+                       "licence": entry.get("licence"), "reason": entry.get("reason", "")})
+    if licence:
+        labels.append({"source": "caller (licence=)", "licence": licence})
+    decision = decide_licence(labels)
+    flags = list(entry.get("flags") or []) if entry else []
+    decision["flags"] = flags
+    decision["known_entry"] = entry.get("id") if entry else None
+    chosen = decision["licence"]
     stricter = None
     notes: List[str] = []
-    for other in {manifest_licence, file_lic} - {None, ""}:
-        if R.classify_licence(other, tier=tier, path=p) == R.DISTRIBUTION_LOCAL:
+    for lab in decision["labels_seen"]:
+        if R.classify_licence(lab["licence"], tier=tier, path=p) == R.DISTRIBUTION_LOCAL:
             stricter = R.DISTRIBUTION_LOCAL
-    if manifest_licence and file_lic and manifest_licence.strip().lower() != file_lic.lower():
-        notes.append("licence: manifest says %r, the file says %r (stricter verdict applies)" % (manifest_licence, file_lic))
+    distinct = sorted({lab["licence"] for lab in decision["labels_seen"]})
+    if len(distinct) > 1:
+        notes.append("licence: labels disagree (%s); the most restrictive, %r from %s, applies" % (
+            "; ".join("%s: %r" % (lab["source"], lab["licence"]) for lab in decision["labels_seen"]),
+            chosen, decision["winner"]["source"]))
+    if "upstream unclear" in flags:
+        notes.append("licence: upstream unclear (%s)" % (entry.get("reason") if entry else ""))
     merged = vtitle.lower() == "merged" or "versions" in j
     if merged:
         notes.append("Sefaria 'merged' export: a composite of several versions, not one edition")
@@ -333,11 +433,12 @@ def load_file(path: Union[str, Path], manifest_licence: Optional[str] = None, li
         language=declared, script=script, classification=classification, numbering=numbering,
         licence=chosen, kind=R.KIND_SEFARIA, source_path=str(p), tier=tier, distribution=stricter,
         source_url=str(j.get("versionSource") or ""),
-        sha256=hashlib.sha256(data_bytes).hexdigest(), notes=notes,
+        sha256=hashlib.sha256(data_bytes).hexdigest(), notes=notes, licence_decision=decision,
     )
     rec.edition = {k: j[k] for k in _EDITION_KEYS if k in j}
     rec.edition.update({"file": p.name, "work": work, "declared_language": declared,
-                        "manifest_licence": manifest_licence, "file_licence": file_lic or None, "merged": merged})
+                        "manifest_licence": manifest_licence, "file_licence": file_lic or None,
+                        "known_licence_entry": decision["known_entry"], "merged": merged})
     if merged and isinstance(j.get("versions"), list):
         rec.edition["merged_versions"] = j["versions"]
     file_book = book_from_title(title)
@@ -359,7 +460,7 @@ def load_file(path: Union[str, Path], manifest_licence: Optional[str] = None, li
 
 
 def load_dir(directory: Union[str, Path], licence: Optional[str] = None, tier: Optional[int] = None,
-             strict: bool = False) -> List[R.VersionRecord]:
+             strict: bool = False, known: Optional[Sequence[Mapping[str, Any]]] = None) -> List[R.VersionRecord]:
     """Every ``*.json`` version file of a directory (the licence manifest excluded) -> one record each.
     Files that are not version files are skipped (listed in the first record's notes) unless ``strict``."""
     d = Path(directory)
@@ -371,7 +472,8 @@ def load_dir(directory: Union[str, Path], licence: Optional[str] = None, tier: O
         if p.name.lower() in {n.lower() for n in MANIFEST_NAMES}:
             continue
         try:
-            rec = load_file(p, manifest_licence=manifest.get(p.name.lower()), licence=licence, tier=tier)
+            rec = load_file(p, manifest_licence=manifest.get(p.name.lower()), licence=licence, tier=tier,
+                            known=known)
         except (ValueError, OSError) as exc:
             if strict:
                 raise
@@ -383,7 +485,7 @@ def load_dir(directory: Union[str, Path], licence: Optional[str] = None, tier: O
         else:
             seen[rec.id] = 1
         if manifest and p.name.lower() not in manifest:
-            rec.notes.append("not listed in the licence manifest; the file's own licence used")
+            rec.notes.append("not listed in the licence manifest; the other labels decide")
         records.append(rec)
     if records and (problems or skipped):
         records[0].notes.extend(problems + ["skipped: " + s for s in skipped])
@@ -394,7 +496,22 @@ def load_path(path: Union[str, Path], **kw: Any) -> List[R.VersionRecord]:
     """A directory (all files) or one file."""
     p = Path(path)
     if p.is_dir():
-        return load_dir(p, **{k: v for k, v in kw.items() if k in ("licence", "tier", "strict")})
+        return load_dir(p, **{k: v for k, v in kw.items() if k in ("licence", "tier", "strict", "known")})
     manifest, _ = read_manifest(p.parent)
     return [load_file(p, manifest_licence=manifest.get(p.name.lower()),
-                      **{k: v for k, v in kw.items() if k in ("licence", "tier", "record_id", "numbering")})]
+                      **{k: v for k, v in kw.items() if k in ("licence", "tier", "record_id", "numbering", "known")})]
+
+
+def licence_summary(records: Iterable[R.VersionRecord]) -> Dict[str, Any]:
+    """Counts of open / local_only records and, per record, the labels seen and the winner."""
+    recs = list(records)
+    return {
+        "open": sum(1 for r in recs if r.distribution == R.DISTRIBUTION_OPEN),
+        "local_only": sum(1 for r in recs if r.distribution != R.DISTRIBUTION_OPEN),
+        "records": [{"id": r.id, "file": r.edition.get("file"), "licence": r.licence,
+                     "distribution": r.distribution,
+                     "labels_seen": [(d.get("source"), d.get("licence"))
+                                     for d in r.licence_decision.get("labels_seen", [])],
+                     "winner": r.licence_decision.get("winner"), "flags": r.licence_decision.get("flags", [])}
+                    for r in recs],
+    }

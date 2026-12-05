@@ -1,0 +1,973 @@
+"""Tests for the Saints English fidelity check (studio/trilingual/english.py).
+
+The Studio is pointed at a fresh temporary folder (CTS_DATA_DIR / CTS_OUTPUT_ROOT) before ``studio`` is
+imported (AGENTS.md invariant 1).  Groups:
+
+* parser: synthetic ``<Book>.txt`` / ``verses.json`` text covering every label shape the Saints English uses
+  (lettered sub-verses, ``5:preface``, ranges, dual references, compound labels, the Sirach Prologue,
+  Susanna / Bel sections, Diapsalma lines, editorial notes, ⟦ ⟧ spans, stated bases), mapped onto the real
+  ``studio.lexica.versification`` tables (code, no data files);
+* sources: the pinned metadata (``vendored/english_sources.json``) and the fetch helper, with a fake opener
+  (no network);
+* check: ``check_book`` on synthetic chapter exports and a synthetic Greek pack (``trilingual_fixtures``):
+  presence both ways, brackets, numbers, names, apparatus translation impact with DRAFT notes, the rival
+  heuristic, the base-difference tag and the open-licence gate;
+* real data (skipped when absent): ``CTS_TRILINGUAL_ENGLISH_DIR`` (``<Book>.txt`` files) and
+  ``CTS_TRILINGUAL_ENGLISH_JSON_DIR`` (``<slug>/verses.json``), with the committed chapter exports and pack:
+  Psalms 9/10, Daniel, Jeremiah, Hebrews 10:5.
+
+Run:  CTS_TRILINGUAL_ENGLISH_DIR=... python3 -B -m unittest tests.test_trilingual_english -v
+"""
+
+from __future__ import annotations
+
+import io
+import json
+import os
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+from unittest import mock
+
+_SANDBOX = tempfile.mkdtemp(prefix="cts_trilingual_english_tests_")
+os.environ["CTS_DATA_DIR"] = os.path.join(_SANDBOX, "data")
+os.environ["CTS_OUTPUT_ROOT"] = os.path.join(_SANDBOX, "out")
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+if str(Path(__file__).resolve().parent) not in sys.path:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+import trilingual_fixtures as fx  # noqa: E402
+
+from studio.trilingual import english as E  # noqa: E402
+from studio.trilingual import exports, pack, refs  # noqa: E402
+from studio.lexica import versification as vf  # noqa: E402
+
+
+# ---------------------------------------------------------------------------------------------------
+# synthetic English
+# ---------------------------------------------------------------------------------------------------
+
+DANIEL_TXT = """﻿DANIEL — BESPOKE SAINTS ENGLISH TRANSLATION
+15 October 2026
+Old Greek Daniel in Rahlfs–Hanhart 2006 remains the user-authorized provisional base. Focused checks are recorded.
+Plain text Scripture only.
+
+
+DANIEL 4
+
+4:4 In the eighteenth year of his reign he said, “I was at peace.”
+4:17 It was cut down.
+4:17a Before me it was cut down in one day,
+and its destruction came within one hour.
+Editorial note: this note is not Scripture.
+4:18 The king saw it.
+
+DANIEL 5
+
+5:preface King Baltasar held a great reception.
+5:26–28 This is the interpretation.
+6:1 A label whose chapter differs from its heading.
+
+DANIEL — SUSANNA
+
+Susanna 1:6 And judicial cases came to them.
+Susanna 1:7–8 They went in.
+
+DANIEL — BEL AND THE DRAGON
+
+Bel and Dragon 1:1 From the prophecy of Habakkuk.
+"""
+
+JEREMIAH_TXT = """JEREMIAH — BESPOKE SAINTS ENGLISH TRANSLATION
+15 October 2026
+Rahlfs–Hanhart 2006 remains the user-authorized provisional base.
+
+JEREMIAH 25
+
+25:13; 32:13 I will bring upon that land all my words.
+25:14;25:20 What Jeremiah prophesied against the nations.
+
+JEREMIAH 33
+
+33:24 The last verse of the chapter.
+33:25 A verse the Saints numbering does not have.
+"""
+
+ESTHER_TXT = """ESTHER — BESPOKE SAINTS ENGLISH TRANSLATION
+15 October 2026
+Rahlfs–Hanhart 2006 remains the user-authorized provisional base.
+
+ESTHER 5
+
+5:1–1c On the third day she took off the garments.
+5:1d–1f; 5:2 He raised his face.
+"""
+
+SIRACH_TXT = """SIRACH — BESPOKE SAINTS ENGLISH TRANSLATION
+15 October 2026
+Rahlfs–Hanhart 2006 remains the user-authorized provisional base.
+
+SIRACH — TRANSLATOR’S PROLOGUE
+
+Prologue 1 Since many great things have been given to us,
+Prologue 1a but lovers of learning should also benefit those outside.
+
+SIRACH 1
+
+1:1 All wisdom is from the Lord.
+"""
+
+PSALMS_TXT = """PSALMS — BESPOKE SAINTS ENGLISH TRANSLATION
+14 October 2026
+Rahlfs–Hanhart 2006 remains the user-authorized provisional base.
+
+PSALMS 2
+
+2:2 The kings of the earth stood by,
+against the Lord and against His anointed.
+Diapsalma.
+2:3 “Let us tear apart their bonds.”
+
+PSALMS 144
+
+144:13a The Lord is faithful in His words.
+"""
+
+MARK_TXT = """MARK — BESPOKE SAINTS ENGLISH TRANSLATION
+15 October 2026
+NA28 is the user-authorized provisional New Testament base.
+
+MARK 16
+
+16:8 They said nothing to anyone, for they were afraid.
+16:9 ⟦After He had risen early on the first day,
+16:10 she went and told those who had been with Him.⟧
+16:11 And they, when they heard ⟦that He was alive⟧, did not believe.
+"""
+
+NOBASE_TXT = """Bespoke Saints English — Deuteronomy
+Provisional editorial edition · 14 October 2026
+Ordinary address uses you/your.
+Stray header line.
+
+DEUTERONOMY 1
+
+1:1 These are the words which Moses spoke.
+"""
+
+
+def _labels(eb):
+    return [u.label for u in eb.verses]
+
+
+def _unit(eb, label):
+    return next(u for u in eb.verses if u.label == label)
+
+
+class ParserTxtTests(unittest.TestCase):
+    def test_header_title_date_and_stated_base(self):
+        eb = E.parse_txt(DANIEL_TXT, "daniel", source="synthetic")
+        self.assertEqual(eb.book, "daniel")
+        self.assertEqual(eb.title_line, "DANIEL — BESPOKE SAINTS ENGLISH TRANSLATION")   # BOM stripped
+        self.assertEqual(eb.date, "15 October 2026")
+        self.assertEqual(eb.stated_base["id"], E.BASE_OG_DANIEL)
+        self.assertTrue(eb.stated_base["line"].startswith("Old Greek Daniel in Rahlfs–Hanhart 2006"))
+        self.assertEqual(eb.source_format, "txt")
+        self.assertIn("Plain text Scripture only.", eb.header_lines)
+        self.assertEqual(eb.problems, ())
+        self.assertIs(eb.pinned_match, False)   # synthetic bytes do not match the pinned blob
+
+    def test_bases_detected(self):
+        self.assertEqual(E.parse_txt(JEREMIAH_TXT, "jeremiah").stated_base["id"], E.BASE_RAHLFS)
+        self.assertEqual(E.parse_txt(MARK_TXT, "mark").stated_base["id"], E.BASE_NA28)
+        nob = E.parse_txt(NOBASE_TXT, "deuteronomy")
+        self.assertIsNone(nob.stated_base)
+        self.assertEqual(nob.date, "14 October 2026")
+        self.assertIn("Stray header line.", nob.header_lines)
+
+    def test_daniel_labels_verbatim_and_anchors(self):
+        eb = E.parse_txt(DANIEL_TXT, "daniel")
+        self.assertEqual(_labels(eb), ["4:4", "4:17", "4:17a", "4:18", "5:preface", "5:26–28", "6:1",
+                                       "Susanna 1:6", "Susanna 1:7–8", "Bel and Dragon 1:1"])
+        sub = _unit(eb, "4:17a")
+        self.assertEqual(sub.anchors, ((4, 17),))
+        self.assertEqual(sub.mapping.kind, "subverse")
+        self.assertEqual(sub.mapping.subverse, "17a")
+        self.assertEqual(sub.mapping.cardinality, "1")
+        # continuation line appended, editorial note kept apart
+        self.assertEqual(sub.text, "Before me it was cut down in one day, and its destruction came within one hour.")
+        self.assertEqual(sub.continuation_lines, 1)
+        self.assertEqual(eb.editorial_notes, (("4:17a", "this note is not Scripture."),))
+        self.assertNotIn("Editorial", sub.text)
+        pre = _unit(eb, "5:preface")
+        self.assertEqual(pre.anchors, ())
+        self.assertEqual(pre.mapping.reason, "unnumbered_preface")
+        self.assertEqual(pre.mapping.cardinality, "0")
+        rng = _unit(eb, "5:26–28")
+        self.assertEqual(rng.anchors, ((5, 26), (5, 27), (5, 28)))
+        self.assertEqual((rng.mapping.kind, rng.mapping.cardinality), ("range", "many"))
+        for lab in ("Susanna 1:6", "Susanna 1:7–8", "Bel and Dragon 1:1"):
+            u = _unit(eb, lab)
+            self.assertEqual(u.anchors, ())
+            self.assertEqual(u.mapping.reason, "outside_saints_numbering")
+        self.assertEqual(_unit(eb, "Susanna 1:6").section, E.SECTION_SUSANNA)
+        self.assertEqual(_unit(eb, "Bel and Dragon 1:1").section, E.SECTION_BEL)
+        self.assertEqual(eb.headings, ("DANIEL 4", "DANIEL 5", "DANIEL — SUSANNA", "DANIEL — BEL AND THE DRAGON"))
+        self.assertTrue(any("differs from heading chapter 5" in n for n in _unit(eb, "6:1").notes))
+
+    def test_dual_references_and_unnumbered_verse(self):
+        eb = E.parse_txt(JEREMIAH_TXT, "jeremiah")
+        a = _unit(eb, "25:13; 32:13")
+        self.assertEqual(a.anchors, ((25, 13),))
+        self.assertEqual(a.mapping.alt_refs, ("32:13",))
+        b = _unit(eb, "25:14;25:20")
+        self.assertEqual(b.anchors, ((25, 14),))
+        self.assertEqual(b.mapping.alt_refs, ("25:20",))
+        c = _unit(eb, "33:25")
+        self.assertEqual(c.anchors, ())
+        self.assertEqual(c.mapping.reason, "not_in_saints_numbering")
+
+    def test_compound_labels_esther(self):
+        eb = E.parse_txt(ESTHER_TXT, "esther")
+        a = _unit(eb, "5:1–1c")
+        self.assertEqual((a.anchors, a.mapping.kind, a.mapping.subverse), (((5, 1),), "subverse", "1–1c"))
+        b = _unit(eb, "5:1d–1f; 5:2")
+        self.assertEqual(b.anchors, ((5, 1), (5, 2)))
+        self.assertEqual(b.mapping.kind, "compound")
+        self.assertEqual(b.mapping.cardinality, "many")
+
+    def test_sirach_prologue(self):
+        eb = E.parse_txt(SIRACH_TXT, "sirach")
+        self.assertEqual(_labels(eb), ["Prologue 1", "Prologue 1a", "1:1"])
+        for lab in ("Prologue 1", "Prologue 1a"):
+            u = _unit(eb, lab)
+            self.assertEqual(u.anchors, ())
+            self.assertEqual(u.mapping.reason, "unnumbered_prologue")
+        self.assertEqual(_unit(eb, "1:1").anchors, ((1, 1),))
+
+    def test_psalms_diapsalma_and_subverse(self):
+        eb = E.parse_txt(PSALMS_TXT, "psalms")
+        u = _unit(eb, "2:2")
+        self.assertTrue(u.diapsalma)
+        self.assertEqual(u.continuation_lines, 2)
+        self.assertFalse(_unit(eb, "2:3").diapsalma)
+        s = _unit(eb, "144:13a")
+        self.assertEqual((s.anchors, s.mapping.kind), (((144, 13),), "subverse"))
+
+    def test_brackets_across_units(self):
+        eb = E.parse_txt(MARK_TXT, "mark")
+        self.assertEqual([u.bracket for u in eb.verses], ["", "whole", "whole", "partial"])
+
+    def test_text_before_first_label_is_a_problem(self):
+        txt = "MARK — BESPOKE SAINTS ENGLISH TRANSLATION\n\nMARK 1\n\nstray words\n1:1 The beginning.\n"
+        eb = E.parse_txt(txt, "mark")
+        self.assertEqual(_labels(eb), ["1:1"])
+        self.assertEqual(len(eb.problems), 1)
+        self.assertIn("before the first verse label", eb.problems[0])
+
+    def test_label_must_not_swallow_text_after_a_dash(self):
+        eb = E.parse_txt("MARK — BESPOKE\n\nMARK 4\n\n4:17 —and then\n", "mark")
+        self.assertEqual(_labels(eb), ["4:17"])
+        self.assertEqual(eb.verses[0].text, "—and then")
+
+    def test_is_label(self):
+        for lab in ("4:17a", "5:preface", "5:26–28", "25:13; 32:13", "25:14;25:20", "5:1–1c", "5:1d–1f; 5:2",
+                    "Prologue 1a", "Susanna 1:6", "Bel and Dragon 1:1", "Bel and the Dragon 1:22"):
+            self.assertTrue(E.is_label(lab), lab)
+        for bad in ("4:17 —and", "chapter 4", "4-17", ""):
+            self.assertFalse(E.is_label(bad), bad)
+
+    def test_to_dict_without_text_by_default(self):
+        eb = E.parse_txt(DANIEL_TXT, "daniel")
+        blob = json.dumps(eb.to_dict(), ensure_ascii=False)
+        self.assertNotIn("Baltasar", blob)
+        self.assertNotIn("not Scripture", blob)
+        self.assertEqual(eb.to_dict()["editorial_notes_count"], 1)
+        self.assertIn("Baltasar", json.dumps(eb.to_dict(include_text=True), ensure_ascii=False))
+
+    def test_distribution_local_only_unless_owner_declares_open(self):
+        with mock.patch.dict(os.environ, {E.ENV_ENGLISH_OPEN: ""}):
+            self.assertEqual(E.parse_txt(MARK_TXT, "mark").distribution, E.DISTRIBUTION_LOCAL)
+        with mock.patch.dict(os.environ, {E.ENV_ENGLISH_OPEN: "1"}):
+            self.assertEqual(E.parse_txt(MARK_TXT, "mark").distribution, E.DISTRIBUTION_OPEN)
+        self.assertEqual(E.parse_txt(MARK_TXT, "mark", owner_declares_open=True).distribution,
+                         E.DISTRIBUTION_OPEN)
+
+
+class MapLabelTests(unittest.TestCase):
+    def test_cardinalities(self):
+        cases = {
+            ("daniel", "4:17a"): (((4, 17),), "1"),
+            ("daniel", "5:preface"): ((), "0"),
+            ("daniel", "5:26–28"): (((5, 26), (5, 27), (5, 28)), "many"),
+            ("daniel", "7:27–28"): (((7, 27), (7, 28)), "many"),
+            ("jeremiah", "33:25"): ((), "0"),
+            ("psalms", "9:1"): (((9, 1),), "1"),
+            ("hebrews", "10:5"): (((10, 5),), "1"),
+        }
+        for (book, lab), (anchors, card) in cases.items():
+            m = E.map_label(book, lab)
+            self.assertEqual((m.anchors, m.cardinality), (anchors, card), (book, lab))
+            self.assertEqual(m.label, lab)
+
+    def test_saints_gaps_are_not_anchored(self):
+        # Saints Daniel 4 has no 4:1-3; Saints Jeremiah 25 stops at 25:19
+        self.assertFalse(vf.saints_has("daniel", 4, 1))
+        self.assertEqual(E.map_label("daniel", "4:1").anchors, ())
+        self.assertEqual(E.map_label("jeremiah", "25:20").anchors, ())
+
+    def test_label_from_id(self):
+        cases = {"v9-1": "9:1", "v4-37a": "4:37a", "v5-preface": "5:preface", "v5-26-28": "5:26–28",
+                 "v25-13-32-13": "25:13; 32:13", "v25-14-25-20": "25:14; 25:20", "vPrologue-1a": "Prologue 1a"}
+        for vid, lab in cases.items():
+            self.assertEqual(E.label_from_id(vid), lab, vid)
+
+
+class ParserJsonTests(unittest.TestCase):
+    def test_dict_shape(self):
+        obj = {"edition": "Bespoke Saints English Translation", "book": "Daniel", "date": "2026-10-15",
+               "source_status": "Old Greek Daniel in Rahlfs–Hanhart 2006 remains the user-authorized base.",
+               "chapters": [
+                   {"chapter": 4, "title": "Daniel 4", "verses": [
+                       {"reference": "Daniel 4:17a", "id": "v4-17a", "text": "Before me it was cut down."},
+                       {"reference": "Daniel 4:18", "id": "v4-18", "text": "The king saw it.",
+                        "continuation_paragraphs": ["More."]}]},
+                   {"chapter": 5, "verses": [
+                       {"reference": "Daniel 5:preface", "id": "v5-preface", "text": "A reception."},
+                       {"reference": "Daniel 5:26–28", "id": "v5-26-28", "text": "Interpretation."}]},
+                   {"chapter": "Susanna", "section": "Susanna", "verses": [
+                       {"reference": "Susanna 1:6", "id": "vSusanna-1-6", "text": "Cases came."}]}]}
+        eb = E.parse_verses_json(obj, "daniel", source="synthetic.json")
+        self.assertEqual(eb.source_format, "verses_json")
+        self.assertEqual(eb.stated_base["id"], E.BASE_OG_DANIEL)
+        self.assertEqual(eb.date, "2026-10-15")
+        self.assertEqual(_labels(eb), ["4:17a", "4:18", "5:preface", "5:26–28", "Susanna 1:6"])
+        self.assertEqual(_unit(eb, "4:17a").anchors, ((4, 17),))
+        self.assertEqual(_unit(eb, "5:26–28").mapping.cardinality, "many")
+        self.assertEqual(_unit(eb, "Susanna 1:6").anchors, ())
+        self.assertEqual(_unit(eb, "4:18").source_id, "v4-18")
+
+    def test_flat_list_shape(self):
+        obj = [{"chapter": 1, "ref": "1:1", "id": "v1-1", "text": "And the Lord spoke unto Moses.", "line_breaks": 0},
+               {"chapter": 1, "ref": "1:2", "id": "v1-2", "text": "Take the sum."}]
+        eb = E.parse_verses_json(obj, "numbers")
+        self.assertEqual(_labels(eb), ["1:1", "1:2"])
+        self.assertIsNone(eb.stated_base)
+        self.assertEqual(eb.verses[1].anchors, ((1, 2),))
+
+
+class LoadTests(unittest.TestCase):
+    def setUp(self):
+        self.tmp = Path(tempfile.mkdtemp(dir=_SANDBOX))
+
+    def test_layouts_and_env(self):
+        flat = self.tmp / "flat"
+        flat.mkdir()
+        (flat / "Mark.txt").write_text(MARK_TXT, encoding="utf-8")
+        nested = self.tmp / "nested" / "jeremiah"
+        nested.mkdir(parents=True)
+        (nested / "Jeremiah.txt").write_text(JEREMIAH_TXT, encoding="utf-8")
+        js = self.tmp / "json" / "numbers"
+        js.mkdir(parents=True)
+        (js / "verses.json").write_text(json.dumps([{"chapter": 1, "ref": "1:1", "id": "v1-1", "text": "x"}]),
+                                        encoding="utf-8")
+        self.assertEqual(E.load_english(flat, "mark").labels(), ["16:8", "16:9", "16:10", "16:11"])
+        self.assertEqual(E.load_english(self.tmp / "nested", "jeremiah").book, "jeremiah")
+        self.assertEqual(E.load_english(self.tmp / "json", "numbers").source_format, "verses_json")
+        self.assertEqual(E.load_english(flat / "Mark.txt", "mark").source_format, "txt")
+        with mock.patch.dict(os.environ, {E.ENV_ENGLISH_DIR: str(flat)}):
+            self.assertEqual(E.load_english(None, "mark").book, "mark")
+        with self.assertRaises(E.EnglishSourceMissing):
+            E.load_english(flat, "hebrews")
+        with mock.patch.dict(os.environ, {E.ENV_ENGLISH_DIR: ""}):
+            with self.assertRaises(E.EnglishSourceMissing):
+                E.load_english(None, "mark")
+
+    def test_retired_folders_never_read(self):
+        bad = self.tmp / "Modern-English-NT"
+        bad.mkdir()
+        (bad / "Mark.txt").write_text(MARK_TXT, encoding="utf-8")
+        with self.assertRaises((E.EnglishSourceMissing, PermissionError)):
+            E.load_english(bad, "mark")
+
+
+# ---------------------------------------------------------------------------------------------------
+# pinned sources and fetch
+# ---------------------------------------------------------------------------------------------------
+
+class _Resp(io.BytesIO):
+    def __enter__(self):
+        return self
+
+    def __exit__(self, *a):
+        self.close()
+        return False
+
+
+class SourcesTests(unittest.TestCase):
+    def test_vendored_metadata_covers_the_canon(self):
+        meta = json.loads(E.SOURCES_PATH.read_text(encoding="utf-8"))
+        self.assertEqual(meta["repository"], "Dotty777/Greek-Translation")
+        self.assertRegex(meta["commit"], r"^[0-9a-f]{40}$")
+        self.assertRegex(meta["pinned_on"], r"^\d{4}-\d{2}-\d{2}$")
+        self.assertEqual(set(meta["books"]), {b.slug for b in refs.books()})
+        self.assertEqual(len(meta["books"]), 70)
+        for slug, rec in meta["books"].items():
+            for kind in ("txt", "verses_json"):
+                self.assertTrue(rec[kind]["path"].startswith(slug + "/"), (slug, kind))
+                self.assertRegex(rec[kind]["git_blob_sha1"], r"^[0-9a-f]{40}$")
+                self.assertNotIn("Modern-English", rec[kind]["path"])
+        self.assertEqual(meta["distribution_default"], "local_only")
+        self.assertNotIn("text", json.dumps(meta["books"]))    # metadata only
+
+    def test_pinned_url_uses_the_commit(self):
+        meta = E.pinned_sources()
+        url = E.pinned_url("daniel")
+        self.assertEqual(url, "https://raw.githubusercontent.com/Dotty777/Greek-Translation/%s/daniel/Daniel.txt"
+                         % meta["commit"])
+        self.assertTrue(E.pinned_url("psalms", "verses_json").endswith("/psalms/verses.json"))
+
+    def test_git_blob_sha1(self):
+        # `printf 'hello\\n' | git hash-object --stdin`
+        self.assertEqual(E.git_blob_sha1(b"hello\n"), "ce013625030ba8dba906f756967f9e9ca394464a")
+
+
+class FetchTests(unittest.TestCase):
+    PAYLOAD = b"DANIEL \xe2\x80\x94 BESPOKE SAINTS ENGLISH TRANSLATION\n"
+
+    def setUp(self):
+        self.cache = Path(tempfile.mkdtemp(dir=_SANDBOX))
+        self.meta = {"repository": "Dotty777/Greek-Translation", "commit": "a" * 40,
+                     "raw_url_template": "https://raw.githubusercontent.com/Dotty777/Greek-Translation/{commit}/{path}",
+                     "retired_folders": ["Modern-English-NT", "Modern-English-OT", "Modern-English-Pilot"],
+                     "books": {"daniel": {"txt": {"path": "daniel/Daniel.txt",
+                                                  "git_blob_sha1": E.git_blob_sha1(self.PAYLOAD),
+                                                  "size": len(self.PAYLOAD)}}}}
+        self.patch = mock.patch.object(E, "pinned_sources", return_value=self.meta)
+        self.patch.start()
+        self.addCleanup(self.patch.stop)
+        self.calls = []
+
+    def opener(self, payload):
+        def _open(url, timeout=None):
+            self.calls.append(url)
+            return _Resp(payload)
+        return _open
+
+    def test_refuses_without_allow_network(self):
+        with self.assertRaises(PermissionError):
+            E.fetch_english("daniel", self.cache, opener=self.opener(self.PAYLOAD))
+        self.assertEqual(self.calls, [])
+
+    def test_refuses_under_offline_lock(self):
+        settings = self.cache / "settings.json"
+        settings.write_text(json.dumps({"offline_locked": True}), encoding="utf-8")
+        with self.assertRaises(PermissionError):
+            E.fetch_english("daniel", self.cache, allow_network=True, settings_path=settings,
+                            opener=self.opener(self.PAYLOAD))
+        self.assertEqual(self.calls, [])
+
+    def test_fetch_verify_and_reuse(self):
+        settings = self.cache / "unlocked.json"
+        settings.write_text(json.dumps({"offline_locked": False}), encoding="utf-8")
+        out = E.fetch_english("daniel", self.cache, allow_network=True, settings_path=settings,
+                              opener=self.opener(self.PAYLOAD))
+        self.assertEqual(out, (self.cache / "daniel" / "Daniel.txt").resolve())
+        self.assertEqual(out.read_bytes(), self.PAYLOAD)
+        self.assertEqual(self.calls, ["https://raw.githubusercontent.com/Dotty777/Greek-Translation/%s/daniel/Daniel.txt"
+                                      % ("a" * 40)])
+        # cached file with the right blob: no network, even without allow_network
+        again = E.fetch_english("daniel", self.cache, opener=self.opener(b"never read"))
+        self.assertEqual(again, out)
+        self.assertEqual(len(self.calls), 1)
+
+    def test_blob_mismatch_leaves_nothing(self):
+        settings = self.cache / "unlocked.json"
+        settings.write_text(json.dumps({"offline_locked": False}), encoding="utf-8")
+        with self.assertRaises(ValueError):
+            E.fetch_english("daniel", self.cache, allow_network=True, settings_path=settings,
+                            opener=self.opener(b"tampered"))
+        self.assertEqual([p for p in self.cache.rglob("*") if p.is_file() and p.name != "unlocked.json"], [])
+
+    def test_retired_and_escaping_paths_refused(self):
+        settings = self.cache / "unlocked.json"
+        settings.write_text(json.dumps({"offline_locked": False}), encoding="utf-8")
+        self.meta["books"]["daniel"]["txt"]["path"] = "Modern-English-OT/Daniel.txt"
+        with self.assertRaises(PermissionError):
+            E.fetch_english("daniel", self.cache, allow_network=True, settings_path=settings,
+                            opener=self.opener(self.PAYLOAD))
+        self.meta["books"]["daniel"]["txt"]["path"] = "../outside/Daniel.txt"
+        with self.assertRaises(PermissionError):
+            E.fetch_english("daniel", self.cache, allow_network=True, settings_path=settings,
+                            opener=self.opener(self.PAYLOAD))
+        self.assertEqual(self.calls, [])
+
+
+# ---------------------------------------------------------------------------------------------------
+# Greek helpers
+# ---------------------------------------------------------------------------------------------------
+
+class NumberAndNameTests(unittest.TestCase):
+    def vals(self, items):
+        return [(n.value, n.kind) for n in items]
+
+    def test_english_numbers(self):
+        self.assertEqual(self.vals(E.english_numbers("two hundred and thirty men, twenty-seven days")),
+                         [(230, "card"), (27, "card")])
+        self.assertEqual(self.vals(E.english_numbers("the six hundred and first year")), [(601, "ord")])
+        self.assertEqual(self.vals(E.english_numbers("tens of thousands of lambs")), [(10000, "card")])
+        self.assertEqual(self.vals(E.english_numbers("ten thousandfold")), [(10000, "mult")])
+        self.assertEqual(self.vals(E.english_numbers("by hundreds and by fifties")), [(100, "card"), (50, "card")])
+        self.assertEqual(self.vals(E.english_numbers("Four-footed creatures, both of them")),
+                         [(4, "weak"), (2, "weak")])
+        self.assertEqual(E.english_numbers("Hallelujah. One: Alph. Blessed are"), [])   # Ps 118 stanza marker
+        self.assertEqual(E.english_numbers("[5] text"), [])
+
+    def test_greek_numbers(self):
+        self.assertEqual(self.vals(E.greek_numbers("ἐν τῷ ἑνὶ καὶ ἑξακοσιοστῷ ἔτει")), [(601, "ord")])
+        self.assertEqual(self.vals(E.greek_numbers("ἑβδόμῃ καὶ εἰκάδι τοῦ μηνός")), [(27, "ord")])
+        self.assertEqual(self.vals(E.greek_numbers("ἓν τριάκοντα καὶ ἓν ἑξήκοντα καὶ ἓν ἑκατόν")),
+                         [(30, "card"), (60, "card"), (100, "card")])
+        self.assertEqual(self.vals(E.greek_numbers("πέντε χιλιάδες")), [(5000, "card")])
+        self.assertEqual(self.vals(E.greek_numbers("ὡς ἐν μυριάσιν ἀρνῶν")), [(10000, "card")])
+        self.assertEqual(self.vals(E.greek_numbers("Ἔτους ὀκτωκαιδεκάτου")), [(18, "ord")])
+        self.assertEqual(E.greek_numbers("ἔγνω τὴν δύσιν αὐτοῦ"), [])          # setting, not 'two'
+        self.assertEqual(E.greek_numbers("εἰς τὸν οἶκον ἐν ἡμέρᾳ ἐξ αὐτῶν"), [])  # prepositions, not numbers
+        self.assertEqual(self.vals(E.greek_numbers("ψαλτηρίῳ δεκαχόρδῳ")), [(10, "compound")])
+
+    def test_compare_numbers(self):
+        r = E.compare_numbers(E.english_numbers("seventeen shekels"), E.greek_numbers("ἑπτὰ σίκλους καὶ δέκα"))
+        self.assertTrue(r["agree"])
+        r = E.compare_numbers(E.english_numbers("three loaves"), E.greek_numbers("δύο ἄρτους"))
+        self.assertEqual([n["value"] for n in r["english_only"]], [3])
+        self.assertEqual([n["value"] for n in r["greek_only"]], [2])
+        r = E.compare_numbers(E.english_numbers("four-footed beasts"), E.greek_numbers("τετράποδα"))
+        self.assertTrue(r["agree"])
+        r = E.compare_numbers(E.english_numbers("one man"), E.greek_numbers("εἷς ἀνήρ"))
+        self.assertTrue(r["agree"])      # value 1 ignored
+
+    def test_names(self):
+        names = E.english_names("Then Moses said to Aaron, “The Lord is God.” Daniel answered.")
+        self.assertIn(("Moses", False), names)
+        self.assertIn(("Aaron", False), names)
+        self.assertIn(("Daniel", True), names)
+        self.assertNotIn("Lord", [n for n, _i in names])
+        self.assertGreaterEqual(E.name_similarity("Moses", "Mōusēs"), E.NAME_THRESHOLD)
+        self.assertGreaterEqual(E.name_similarity("Nebuchadnezzar", "Nabouchodonosor"), E.NAME_THRESHOLD)
+        self.assertLess(E.name_similarity("Mizpah", "Massēpha"), 1.0)
+
+    def test_classify_and_draft_note(self):
+        self.assertEqual(E.classify_unit("λόγος", "λογος"), "orthographic")
+        self.assertEqual(E.classify_unit("καὶ εἶπεν", "εἶπεν δὲ"), "function_words")
+        self.assertEqual(E.classify_unit("εἶπεν αὐτῷ", "αὐτῷ εἶπεν"), "word_order")
+        self.assertEqual(E.classify_unit("σῶμα", "ὠτία"), "content")
+        note = E.draft_note("σῶμα", "ὠτία", ["X", "Y"], [{"gloss": "body"}], [{"gloss": "ear"}], ["Y"])
+        self.assertEqual(note, "DRAFT: Some Greek witnesses read ὠτία [gloss: ear] (X, Y; apparatus-only: Y) "
+                               "for σῶμα [gloss: body].")
+        self.assertTrue(E.draft_note("σῶμα", "om.", ["X"], [], []).startswith("DRAFT: Some Greek witnesses omit σῶμα"))
+        self.assertTrue(E.draft_note("om.", "μοι", ["X"], [], []).startswith("DRAFT: Some Greek witnesses add μοι"))
+        self.assertEqual(E.reading_for_compare("του θυ̅ (= του θεοῦ)"), "του θεοῦ")
+
+
+# ---------------------------------------------------------------------------------------------------
+# check_book on synthetic exports and pack
+# ---------------------------------------------------------------------------------------------------
+
+NA28_WITNESS = {"siglum": "NA28 (TAGNT)", "title": "synthetic NA28", "tier": 3, "license": "CC BY 4.0",
+                "role": "apparatus only (recorded, not voting)"}
+OG_WITNESS = {"siglum": "OG-Daniel", "title": "synthetic Old Greek Daniel", "tier": 3, "license": "Public Domain",
+              "role": "apparatus only (recorded, not voting)"}
+SWETE, BRENTON = "Swete-Amicarelli", "Sixtine/Brenton"
+
+HEBREWS_TXT_HEAD = """HEBREWS — BESPOKE SAINTS ENGLISH TRANSLATION
+15 October 2026
+NA28 is the user-authorized provisional New Testament base.
+
+HEBREWS 10
+
+"""
+HEBREWS_SPECIAL = {
+    5: "Therefore He says, “A body You prepared for Me.”",
+    6: "and ears You prepared for Me.",
+    7: "Then three loaves were set out.",
+    8: "Moses said this to Aaron.",
+    9: "⟦He said, “Behold, I have come.”⟧",
+    12: "But this priest offered one sacrifice.",
+}
+
+
+class CheckBookSyntheticTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.root = Path(tempfile.mkdtemp(dir=_SANDBOX))
+        cls.exports_root = cls.root / "exports"
+        cls.pack_dir = cls.root / "pack"
+        heb_verses = [v for c, v in refs.saints_verses("hebrews", 10)]
+        rows = {}
+        for v in heb_verses:
+            rows[v] = fx.verse_row(v, "λόγος ἀγαθός.", {SWETE: "λόγος ἀγαθός."})
+        u = fx.apparatus_unit
+        rows[5] = fx.verse_row(5, "σῶμα δὲ κατηρτίσω μοι·", {SWETE: "σῶμα δὲ κατηρτίσω μοι·"},
+                               [u("σῶμα", [SWETE], [("ὠτία", ["NA28 (TAGNT)"])])],
+                               apparatus_witnesses=["NA28 (TAGNT)"])
+        rows[6] = fx.verse_row(6, "σῶμα δὲ κατηρτίσω μοι.", {SWETE: "σῶμα δὲ κατηρτίσω μοι."},
+                               [u("σῶμα", [SWETE], [("ὠτία", [BRENTON, "NA28 (TAGNT)"])])])
+        rows[7] = fx.verse_row(7, "τότε δύο ἄρτοι ἐτέθησαν.", {SWETE: "τότε δύο ἄρτοι ἐτέθησαν."},
+                               [u("δύο", [SWETE], [("τρεῖς", [BRENTON])])])
+        rows[8] = fx.verse_row(8, "Μωϋσῆς εἶπεν ταῦτα.", {SWETE: "Μωϋσῆς εἶπεν ταῦτα."},
+                               [u("εἶπεν", [SWETE], [("ἔγραψεν", [fx.TIER5_SIGLUM])])])
+        rows[12] = fx.verse_row(12, "οὗτος δὲ μίαν προσενέγκας θυσίαν.", {SWETE: "οὗτος δὲ μίαν προσενέγκας θυσίαν."},
+                                [u("θυσίαν", [SWETE], [("om.", [BRENTON])])])
+        del rows[10]
+        payload = fx.chapter_payload("greek", "hebrews", 10, rows,
+                                     admitted=fx.OPEN_WITNESSES["greek"],
+                                     apparatus_witnesses=[NA28_WITNESS, fx.TIER5_WITNESS])
+        fx.write_chapter(cls.exports_root, payload)
+        # Daniel 4 (Theodotion) with an Old Greek apparatus-only reading at 4:4
+        dan_rows = {v: fx.verse_row(v, "λόγος ἀγαθός.", {SWETE: "λόγος ἀγαθός."}) for v in range(1, 38)}
+        dan_rows[4] = fx.verse_row(4, "Ἐγὼ Ναβουχοδονοσορ εὐθηνῶν ἤμην ἐν τῷ οἴκῳ μου.",
+                                   {SWETE: "Ἐγὼ Ναβουχοδονοσορ εὐθηνῶν ἤμην ἐν τῷ οἴκῳ μου."},
+                                   [u("Ἐγὼ", [SWETE], [("Ἔτους ὀκτωκαιδεκάτου τῆς βασιλείας", ["OG-Daniel"])])],
+                                   apparatus_witnesses=["OG-Daniel"])
+        fx.write_chapter(cls.exports_root, fx.chapter_payload("greek", "daniel", 4, dan_rows,
+                                                              admitted=fx.OPEN_WITNESSES["greek"],
+                                                              apparatus_witnesses=[OG_WITNESS]))
+        h = lambda v: refs.encode_anchor("hebrews", 10, v)  # noqa: E731
+        d = lambda v: refs.encode_anchor("daniel", 4, v)  # noqa: E731
+        lemmas = [
+            [1, "grc", "σῶμα", "G4983", 1, "N", "body", "", 1, 2, "sōma"],
+            [2, "grc", "ὠτίον", "G5621", 1, "N", "ear", "", 1, 1, "ōtion"],
+            [3, "grc", "ἄρτος", "G740", 1, "N", "bread; loaf", "", 1, 1, "artos"],
+            [4, "grc", "Μωϋσῆς", "G3475", 1, "PROPN", "Moses", "", 1, 1, "Mōusēs"],
+            [5, "grc", "θυσία", "G2378", 1, "N", "sacrifice", "", 1, 1, "thusia"],
+            [6, "grc", "λόγος", "G3056", 1, "N", "word", "", 1, 50, "logos"],
+            [7, "grc", "ἔτος", "G2094", 1, "N", "year", "", 1, 1, "etos"],
+            [8, "grc", "βασιλεία", "G932", 1, "N", "kingdom; reign", "", 1, 1, "basileia"],
+            [9, "grc", "Ναβουχοδονοσορ", "G9999", 1, "PROPN", "Nebuchadnezzar", "", 1, 1, "Nabouchodonosor"],
+            [10, "grc", "οἶκος", "G3624", 1, "N", "house", "", 1, 1, "oikos"],
+            [11, "grc", "ἱερεύς", "G2409", 1, "N", "priest", "", 1, 1, "hiereus"],
+        ]
+        postings = {1: [h(5), h(6)], 3: [h(7)], 4: [h(8)], 5: [h(12)], 9: [d(4)], 10: [d(4)],
+                    6: [h(v) for v in heb_verses if v not in (5, 6, 7, 8, 10, 12)]}
+        fx.write_pack(cls.pack_dir, {"greek": (lemmas, postings)}, with_lex=False)
+        cls.ctx = E.EnglishCheckContext(exports_root=cls.exports_root, pack_dir=cls.pack_dir)
+        lines = []
+        for v in heb_verses:
+            if v in HEBREWS_SPECIAL:
+                lines.append("10:%d %s" % (v, HEBREWS_SPECIAL[v]))
+            else:
+                lines.append("10:%d A good word." % v)
+            if v == 11:
+                lines.append("10:11a A lettered half-verse.")
+        lines.append("10:%d A verse the Saints numbering does not have." % (max(heb_verses) + 1))
+        cls.heb_txt = HEBREWS_TXT_HEAD + "\n".join(lines) + "\n"
+        cls.heb = E.parse_txt(cls.heb_txt, "hebrews", source="synthetic")
+        cls.rep = E.check_book(cls.ctx, "hebrews", cls.heb, chapters=[10])
+        dlines = ["DANIEL — BESPOKE SAINTS ENGLISH TRANSLATION", "15 October 2026",
+                  "Old Greek Daniel in Rahlfs–Hanhart 2006 remains the user-authorized provisional base.", "",
+                  "DANIEL 4", ""]
+        for c, v in refs.saints_verses("daniel", 4):
+            if v == 4:
+                dlines.append("4:4 In the eighteenth year of his reign Nebuchadnezzar said, “I was at peace in my house.”")
+            else:
+                dlines.append("4:%d A good word." % v)
+        cls.dan = E.parse_txt("\n".join(dlines) + "\n", "daniel")
+        cls.drep = E.check_book(cls.ctx, "daniel", cls.dan, chapters=[4])
+
+    def kinds_at(self, rep, v, c=10):
+        return sorted({f.kind for f in rep.findings_at(c, v)})
+
+    def test_base_difference_tag_on_every_finding(self):
+        bd = self.rep.base_difference
+        self.assertEqual(bd["kind"], "base_difference")
+        self.assertEqual(bd["english_base_id"], E.BASE_NA28)
+        self.assertEqual(bd["critical_text_base_id"], "studio_greek_nt")
+        self.assertIn("NA28", bd["note"])
+        self.assertEqual(bd["english_base_witness_sigla"], ["NA28 (TAGNT)"])
+        self.assertTrue(self.rep.findings)
+        for f in self.rep.findings + self.drep.findings:
+            self.assertIsNotNone(f.base_difference)
+            self.assertIn(f.base_difference["kind"], ("base_difference", "base_unstated"))
+        dbd = self.drep.base_difference
+        self.assertEqual((dbd["english_base_id"], dbd["critical_text_base_id"]),
+                         (E.BASE_OG_DANIEL, "studio_greek_theodotion_daniel"))
+        self.assertIn("Theodotion", dbd["note"])
+
+    def test_presence_both_ways(self):
+        miss = self.rep.findings_of("studio_greek_without_english")
+        self.assertEqual(miss, [])
+        no_gk = self.rep.findings_of("english_without_studio_greek")
+        self.assertEqual([f.saints for f in no_gk], [((10, 10),)])
+        self.assertEqual(no_gk[0].status, "missing_material")
+        extra = self.rep.findings_of("english_unit_without_saints_anchor")
+        self.assertEqual(len(extra), 1)
+        self.assertEqual(extra[0].reason, "not_in_saints_numbering")
+        folded = self.rep.findings_of("english_label_folded")
+        self.assertEqual([(f.saints, f.english_labels) for f in folded], [(((10, 11),), ("10:11a",))])
+        row = self.rep.row(10, 5)
+        self.assertEqual((row.greek_status, row.greek_refs, row.english_labels), ("aligned", ((10, 5),), ("10:5",)))
+
+    def test_greek_without_english(self):
+        heb = E.parse_txt(self.heb_txt.replace("10:4 A good word.\n", ""), "hebrews")
+        rep = E.check_book(self.ctx, "hebrews", heb, chapters=[10])
+        self.assertEqual([f.saints for f in rep.findings_of("studio_greek_without_english")], [((10, 4),)])
+
+    def test_apparatus_translation_impact_and_draft_note(self):
+        fs = [f for f in self.rep.findings_at(10, 5) if f.kind == "apparatus_translation_impact"]
+        self.assertEqual(len(fs), 1)
+        d = fs[0].detail
+        self.assertEqual((d["lemma"], d["reading"], d["witnesses"]), ("σῶμα", "ὠτία", ["NA28 (TAGNT)"]))
+        self.assertEqual(d["apparatus_only_witnesses"], ["NA28 (TAGNT)"])
+        self.assertEqual(d["draft_note"], "DRAFT: Some Greek witnesses read ὠτία [gloss: ear] (NA28 (TAGNT); "
+                                          "apparatus-only: NA28 (TAGNT)) for σῶμα [gloss: body].")
+        # English 'body' follows the adopted σῶμα: no rival flag at 10:5
+        self.assertNotIn("english_may_follow_rival_reading", self.kinds_at(self.rep, 5))
+
+    def test_rival_heuristic(self):
+        fs = [f for f in self.rep.findings_at(10, 6) if f.kind == "english_may_follow_rival_reading"]
+        self.assertEqual(len(fs), 1)
+        f = fs[0]
+        self.assertEqual((f.reason, f.method), ("rival_gloss_in_english", E.HEURISTIC))
+        self.assertEqual(f.detail["rival_gloss_hits"], {"2": ["ear"]})
+        self.assertTrue(f.detail["english_base_witness_reads"])
+        self.assertIn("heuristic", f.detail["rule_text"])
+        # rival omission: θυσία has a gloss the English carries -> no flag
+        self.assertNotIn("english_may_follow_rival_reading", self.kinds_at(self.rep, 12))
+
+    def test_numbers(self):
+        fs = [f for f in self.rep.findings_at(10, 7) if f.kind == "number_mismatch"]
+        self.assertEqual(len(fs), 1)
+        d = fs[0].detail
+        self.assertEqual([n["value"] for n in d["english_only"]], [3])
+        self.assertEqual([n["value"] for n in d["greek_only"]], [2])
+        self.assertEqual([x["value"] for x in d["found_in_apparatus"]], [3])
+        self.assertIn("local", d["implementation"])
+        # Daniel 4:4: 'eighteenth' is the Old Greek's reading (apparatus), not Theodotion's
+        dn = [f for f in self.drep.findings_at(4, 4) if f.kind == "number_mismatch"]
+        self.assertEqual(len(dn), 1)
+        self.assertEqual([n["value"] for n in dn[0].detail["english_only"]], [18])
+        self.assertEqual([(x["value"], x["witnesses"]) for x in dn[0].detail["found_in_apparatus"]],
+                         [(18, ["OG-Daniel"])])
+
+    def test_daniel_rival_follows_english_base_witness(self):
+        fs = [f for f in self.drep.findings_at(4, 4) if f.kind == "english_may_follow_rival_reading"]
+        self.assertEqual(len(fs), 1)
+        self.assertTrue(fs[0].detail["english_base_witness_reads"])
+        self.assertTrue(fs[0].detail["singular_apparatus_witness"])
+        self.assertIn("7", fs[0].detail["rival_gloss_hits"])           # ἔτος 'year'
+
+    def test_names(self):
+        fs = [f for f in self.rep.findings_at(10, 8) if f.kind == "name_unmatched"]
+        self.assertEqual(len(fs), 1)
+        self.assertEqual(fs[0].detail["english_only"], ["Aaron"])
+        self.assertEqual(fs[0].detail["greek_only"], [])
+        self.assertEqual([m["english"] for m in fs[0].detail["matched"]], ["Moses"])
+        self.assertNotIn("name_unmatched", self.kinds_at(self.drep, 4, 4))
+
+    def test_brackets(self):
+        fs = [f for f in self.rep.findings_at(10, 9) if f.kind == "bracketed_text"]
+        self.assertEqual(len(fs), 1)
+
+    def test_open_gate(self):
+        # the variant at 10:8 is read only by a Tier 5 (local-only) witness: absent through the open gate
+        self.assertNotIn("apparatus_translation_impact", self.kinds_at(self.rep, 8))
+        full = E.EnglishCheckContext(exports.ExportsReader(self.exports_root, open_only=False),
+                                     pack.ConcordancePack(self.pack_dir, langs=("greek",)))
+        rep = E.check_book(full, "hebrews", self.heb, chapters=[10])
+        self.assertFalse(rep.open_only)
+        self.assertIn("apparatus_translation_impact", self.kinds_at(rep, 8))
+        self.assertTrue(self.rep.open_only)
+        blob = json.dumps(self.rep.to_dict(), ensure_ascii=False)
+        self.assertNotIn(fx.TIER5_SIGLUM, blob)
+
+    def test_report_without_english_text(self):
+        blob = json.dumps(self.rep.to_dict(), ensure_ascii=False)
+        self.assertNotIn("A good word", blob)
+        self.assertNotIn("Behold, I have come", blob)
+        self.assertEqual(json.loads(blob)["english_distribution"], E.DISTRIBUTION_LOCAL)
+        self.assertIn("A good word", json.dumps(self.rep.to_dict(include_text=True), ensure_ascii=False))
+
+    def test_summary_counts(self):
+        s = E.summary_counts(self.rep)
+        self.assertEqual(s["book"], "hebrews")
+        self.assertEqual(s["saints_verses_checked"], len(refs.saints_verses("hebrews", 10)))
+        self.assertEqual(s["findings_by_kind"]["english_without_studio_greek"], 1)
+        self.assertEqual(sum(s["findings_by_kind"].values()), len(self.rep.findings))
+        self.assertTrue(s["pack_used"])
+        self.assertIn("measured_on", s)
+        self.assertEqual(s["english_stated_base"], E.BASE_LABELS[E.BASE_NA28])
+        json.dumps(s)
+
+    def test_missing_english_and_pure(self):
+        rep = E.check_book(self.ctx, "hebrews", None, chapters=[10])
+        self.assertEqual(rep.english_status, "missing_data")
+        self.assertEqual([f.kind for f in rep.findings], ["english_book_missing"])
+        again = E.check_book(self.ctx, "hebrews", self.heb, chapters=[10])
+        self.assertEqual([f.to_dict() for f in again.findings], [f.to_dict() for f in self.rep.findings])
+
+    def test_context_coercion(self):
+        self.assertIs(E.EnglishCheckContext.coerce(self.ctx), self.ctx)
+        c = E.EnglishCheckContext.coerce({"exports_root": str(self.exports_root), "pack_dir": str(self.pack_dir)})
+        rep = E.check_book(c, "hebrews", self.heb, chapters=[10])
+        self.assertEqual(len(rep.findings), len(self.rep.findings))
+        with self.assertRaises(ValueError):
+            E.check_book(self.ctx, "romans", self.heb)
+
+
+# ---------------------------------------------------------------------------------------------------
+# real data
+# ---------------------------------------------------------------------------------------------------
+
+_EN_DIR = os.environ.get(E.ENV_ENGLISH_DIR, "").strip()
+_EN_JSON_DIR = os.environ.get("CTS_TRILINGUAL_ENGLISH_JSON_DIR", "").strip()
+_REAL_EXPORTS = exports.default_exports_root()
+_HAVE_GREEK = (_REAL_EXPORTS / exports.EXPORT_DIRS["greek"]).is_dir()
+_REAL_PACK = pack.default_pack_dir()
+_HAVE_PACK = (_REAL_PACK / pack.pack_file("greek")).is_file()
+
+
+def _have(book: str, directory: str = _EN_DIR, prefer: str = "txt") -> bool:
+    return bool(directory) and Path(directory).is_dir() and E.find_english_file(directory, book, prefer) is not None
+
+
+@unittest.skipUnless(_EN_DIR and Path(_EN_DIR).is_dir(), "CTS_TRILINGUAL_ENGLISH_DIR not set")
+@unittest.skipUnless(_HAVE_GREEK and _HAVE_PACK, "committed Greek exports / pack not found")
+class RealDataTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.ctx = E.EnglishCheckContext()
+
+    def load(self, book):
+        if not _have(book):
+            self.skipTest("%s not under %s" % (book, _EN_DIR))
+        return E.load_english(_EN_DIR, book)
+
+    def test_psalms_9_10(self):
+        ps = self.load("psalms")
+        self.assertEqual(ps.stated_base["id"], E.BASE_RAHLFS)
+        p9 = [u for u in ps.verses if u.anchors and u.anchors[0][0] == 9]
+        p10 = [u for u in ps.verses if u.anchors and u.anchors[0][0] == 10]
+        self.assertEqual(p9[0].label, "9:1")
+        self.assertTrue(p9[0].text.startswith("For the end"))           # 9:1 is the superscription
+        self.assertEqual([u.label for u in p10], ["10:%d" % v for v in range(1, 8)])   # Ps 10 has 7 verses
+        self.assertTrue(p10[0].text.startswith("For the end. A psalm of David."))
+        self.assertEqual(len(p9), len(refs.saints_verses("psalms", 9)))
+        rep = E.check_book(self.ctx, "psalms", ps, chapters=[9, 10])
+        for kind in ("english_without_studio_greek", "studio_greek_without_english",
+                     "english_unit_without_saints_anchor"):
+            self.assertEqual(rep.findings_of(kind), [], kind)
+        r = rep.row(9, 1)
+        self.assertEqual((r.greek_status, r.greek_refs), ("aligned", ((9, 1),)))
+        self.assertEqual(rep.base_difference["critical_text_base_id"], "studio_greek_ot_swete")
+        self.assertEqual(rep.summary["saints_verses_checked"], len(p9) + len(p10))
+
+    def test_daniel(self):
+        da = self.load("daniel")
+        self.assertEqual(da.stated_base["id"], E.BASE_OG_DANIEL)
+        sub = [u for u in da.verses if u.label == "4:17a"]
+        self.assertEqual(len(sub), 1)
+        self.assertEqual(sub[0].anchors, ((4, 17),))
+        outside = [u for u in da.verses if u.mapping.reason == "outside_saints_numbering"]
+        self.assertTrue(outside and all(u.section in (E.SECTION_SUSANNA, E.SECTION_BEL) for u in outside))
+        rep = E.check_book(self.ctx, "daniel", da, chapters=[4, 5, 6])
+        bd = rep.base_difference
+        self.assertEqual((bd["kind"], bd["english_base_id"], bd["critical_text_base_id"]),
+                         ("base_difference", E.BASE_OG_DANIEL, "studio_greek_theodotion_daniel"))
+        self.assertIn("OG-Daniel", bd["english_base_witness_sigla"])
+        for f in rep.findings:
+            self.assertEqual(f.base_difference["english_base_id"], E.BASE_OG_DANIEL)
+        self.assertIn(((4, 17),), [f.saints for f in rep.findings_of("english_label_folded")])
+        nm = [f for f in rep.findings_at(4, 4) if f.kind == "number_mismatch"]
+        self.assertTrue(nm and 18 in [x["value"] for x in nm[0].detail["found_in_apparatus"]])
+        self.assertIn(((6, 16),), [f.saints for f in rep.findings_of("english_without_studio_greek")])
+        rivals = rep.findings_of("english_may_follow_rival_reading")
+        self.assertTrue(rivals)
+        self.assertGreater(sum(f.detail["english_base_witness_reads"] for f in rivals), len(rivals) // 2)
+        self.assertTrue(any(f.saints == ((5, 26), (5, 27), (5, 28)) for f in
+                            rep.findings_of("english_unit_spans_several_saints_verses")))
+
+    def test_jeremiah(self):
+        je = self.load("jeremiah")
+        dual = {u.label: u for u in je.verses if u.mapping.alt_refs}
+        self.assertEqual(dual["25:13; 32:13"].anchors, ((25, 13),))
+        self.assertEqual(dual["25:14;25:20"].anchors, ((25, 14),))
+        j33 = [u for u in je.verses if u.anchors and u.anchors[0][0] == 33]
+        self.assertEqual(len(j33), len(refs.saints_verses("jeremiah", 33)))
+        self.assertFalse(any(u.label in ("33:25", "33:26") for u in je.verses))   # Jer 33:14-26 MT has no LXX
+        rep = E.check_book(self.ctx, "jeremiah", je, chapters=[25, 32, 33])
+        kept = rep.findings_of("english_second_numbering_kept")
+        self.assertEqual(sorted(f.detail["alt_refs"] for f in kept), [["25:20"], ["32:13"]])
+        self.assertEqual(rep.findings_of("english_unit_without_saints_anchor"), [])
+
+    def test_hebrews_10_5(self):
+        he = self.load("hebrews")
+        self.assertEqual(he.stated_base["id"], E.BASE_NA28)
+        u = [x for x in he.verses if x.label == "10:5"][0]
+        self.assertIn("body", u.text)
+        rep = E.check_book(self.ctx, "hebrews", he, chapters=[10])
+        r = rep.row(10, 5)
+        self.assertEqual((r.greek_status, r.greek_refs), ("aligned", ((10, 5),)))
+        lk = self.ctx.reader.verse("greek", "hebrews", 10, 5)
+        self.assertIn("σῶμα", lk.text)
+        self.assertEqual([f for f in rep.findings_at(10, 5) if f.kind in
+                          ("english_may_follow_rival_reading", "number_mismatch")], [])
+        bd = rep.base_difference
+        self.assertEqual((bd["english_base_id"], bd["critical_text_base_id"]), (E.BASE_NA28, "studio_greek_nt"))
+        g = self.ctx.greek
+        soma = next(l for l in g.lemmas.values() if l.lemma == "σῶμα")
+        self.assertTrue(E.gloss_hits(soma.gloss, E.english_stems(u.text)))
+
+    def test_pinned_and_counts_on_every_sample(self):
+        seen = 0
+        for b in refs.books():
+            if not _have(b.slug):
+                continue
+            eb = E.load_english(_EN_DIR, b.slug)
+            seen += 1
+            self.assertTrue(eb.pinned_match, b.slug)
+            self.assertEqual(eb.problems, (), b.slug)
+            self.assertEqual(eb.distribution, E.DISTRIBUTION_LOCAL if not os.environ.get(E.ENV_ENGLISH_OPEN)
+                             else eb.distribution)
+            rep = E.check_book(self.ctx, b.slug, eb, apparatus=False)
+            s = rep.summary
+            self.assertEqual(s["saints_verses_checked"], len(refs.saints_verses(b.slug)))
+            self.assertEqual(s["saints_verses_with_english"], s["saints_verses_checked"])
+        self.assertGreater(seen, 0)
+
+
+@unittest.skipUnless(_EN_JSON_DIR and Path(_EN_JSON_DIR).is_dir(), "CTS_TRILINGUAL_ENGLISH_JSON_DIR not set")
+class RealJsonTests(unittest.TestCase):
+    def test_verses_json_parses_and_matches_pin(self):
+        seen = 0
+        for b in refs.books():
+            if not _have(b.slug, _EN_JSON_DIR, "json"):
+                continue
+            eb = E.load_english(_EN_JSON_DIR, b.slug, prefer="json")
+            seen += 1
+            self.assertEqual(eb.source_format, "verses_json")
+            self.assertTrue(eb.pinned_match, b.slug)
+            self.assertTrue(eb.verses, b.slug)
+            self.assertEqual(eb.problems, (), b.slug)
+        self.assertGreater(seen, 0)
+
+    @unittest.skipUnless(_EN_DIR and Path(_EN_DIR).is_dir(), "CTS_TRILINGUAL_ENGLISH_DIR not set")
+    def test_txt_and_json_agree(self):
+        compared = 0
+        for slug in ("daniel", "psalms", "jeremiah", "sirach", "mark", "genesis"):
+            if not (_have(slug) and _have(slug, _EN_JSON_DIR, "json")):
+                continue
+            t = E.load_english(_EN_DIR, slug, prefer="txt")
+            j = E.load_english(_EN_JSON_DIR, slug, prefer="json")
+            self.assertEqual([(u.label, u.anchors) for u in t.verses], [(u.label, u.anchors) for u in j.verses], slug)
+            self.assertEqual((t.stated_base or {}).get("id"), (j.stated_base or {}).get("id"), slug)
+            compared += 1
+        if not compared:
+            self.skipTest("no book in both directories")
+
+
+if __name__ == "__main__":
+    unittest.main()

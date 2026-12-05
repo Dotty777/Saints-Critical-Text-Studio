@@ -1,0 +1,2360 @@
+"""Saints English fidelity check against the Studio Greek critical text.  Informational: it never edits,
+weights or votes on anything, and it writes nothing (output only through return values).
+
+The Saints English is the only official English of Saints.Bible (the retired ``Modern-English-*`` folders of
+the same repository are never read or fetched).  Its per-book files live in the public repository
+``Dotty777/Greek-Translation`` as ``<lowercase-slug>/<Book>.txt`` and ``<lowercase-slug>/verses.json``; the
+commit, paths and git blob SHA-1 of every book file are pinned in ``vendored/english_sources.json``.
+
+Sources (``load_english`` / ``find_english_file``)
+    a file path (``.txt`` or ``verses.json``) or a directory in one of the layouts
+    ``<dir>/<slug>/<Book>.txt``, ``<dir>/<Book>.txt``, ``<dir>/<slug>/verses.json`` (also
+    ``<dir>/<slug>-verses.json``); the directory defaults to ``$CTS_TRILINGUAL_ENGLISH_DIR``.
+    ``fetch_english`` downloads one pinned file into a caller-given cache directory, only with
+    ``allow_network=True`` and only when the Studio's offline lock is off, and verifies its git blob SHA-1.
+
+Parsers (``parse_txt`` / ``parse_verses_json``)
+    keep every label verbatim (``4:17a``, ``5:preface``, ``5:26–28``, ``25:13; 32:13``, ``Susanna 1:7–8``,
+    ``Prologue 1a``) and map it onto Saints.Bible verses (the site's numbering is the Saints numbering of
+    ``studio.lexica.versification``) with cardinality 0 / 1 / many (``map_label``):
+
+    * a lettered label (``4:17a``) attaches to its base verse (``4:17``), letter kept;
+    * a range (``5:26–28``) gives every Saints verse it covers: the unit is ``shared`` by them (one English
+      unit, several Saints verses, split point unknown -> ``uncertain_alignment``);
+    * a compound label: its first part is the anchor; a later part adds anchors only when it is the next
+      Saints verse(s) after the first part in the same chapter (Esth ``5:1d–1f; 5:2``); otherwise it is a
+      second numbering kept verbatim in ``alt_refs`` and not anchored (Jer ``25:13; 32:13``,
+      ``25:14;25:20``: the site's combined anchors count for their first verse, as the versification
+      docstring records);
+    * ``preface`` (Dan 5), the Sirach Prologue and the Susanna / Bel sections have no Saints.Bible verse
+      number in ``studio.lexica.versification`` (0 anchors, with the reason).
+
+    The stated English base is read from the header (``.txt``) or ``source_status`` (``verses.json``):
+    Rahlfs–Hanhart 2006 (OT), Old Greek Daniel in Rahlfs–Hanhart 2006, NA28 (NT).
+
+Checks (``check_book``), per Saints verse, against the Studio Greek critical text read through
+``mapping.saints_row`` / ``mapping.row_texts`` and ``exports.ExportsReader`` (open-licence gate on by
+default) and the Concordance pack (``pack.ConcordancePack``):
+
+* presence both ways (``english_without_studio_greek``, ``studio_greek_without_english``,
+  ``english_unit_without_saints_anchor``, ``studio_greek_source_verse_without_saints_anchor``), each with
+  the Greek mapping status / reason / cardinality;
+* bracketed ``⟦ ⟧`` text on either side (``bracketed_text``);
+* numbers (``number_mismatch``, heuristic): English digits / number words / ordinals against Greek number
+  words, composed within a run; implemented here (``compare.py`` was being written concurrently, so its
+  number logic was not in a stable form to share);
+* proper names (``name_unmatched``, heuristic): English capitalised names against the Greek PROPN lemmas
+  the pack files under the verse, by gloss or transliteration similarity (threshold ``NAME_THRESHOLD``);
+* Greek apparatus units with translation impact (``apparatus_translation_impact``): a variant whose
+  content words differ from the adopted text's after orthographic normalisation (accents, breathings,
+  case, itacism, movable nu, elision, assimilation, doubled letters), with a DRAFT English note; two
+  words count as one when the pack resolves them to one lemma or, unresolved, they are spelt alike
+  (``SPELLING_SIMILARITY``); a transcription given with its expansion (``θυ̅ (= θεοῦ)``) is compared
+  expanded; a reading of one apparatus-only witness is marked ``singular_apparatus_witness``.  Greek
+  words are resolved to pack lemmas by a prefix rule (``EnglishCheckContext.resolve``) unless a
+  ``lemma_resolver`` is supplied;
+* ``english_may_follow_rival_reading`` (heuristic, rule in ``RIVAL_RULE``);
+* Psalms ``Diapsalma`` on one side only (``diapsalma_mismatch``).
+
+Every finding of a book whose stated English base differs from the base of the Studio Greek critical text
+carries ``base_difference`` naming both (Rahlfs–Hanhart vs the Swete-based OT text; Old Greek vs
+Theodotion Daniel; NA28 vs the Studio NT text, an eclectic text with SBLGNT as orthographic base and
+versification anchor in which NA28 is an apparatus-only witness).  A base difference is not an error.
+
+Licence: the English repository states no licence, so English text is ``local_only`` by rule 6 unless the
+owner declares it open (``owner_declares_open=True`` or ``$CTS_TRILINGUAL_ENGLISH_OPEN=1``).
+``EnglishBookReport.to_dict()`` carries no English verse text unless ``include_text=True``; Greek sigla
+come only through the open gate of ``ExportsReader`` (``open_only=True``).
+"""
+
+from __future__ import annotations
+
+import difflib
+import hashlib
+import json
+import os
+import re
+import unicodedata
+from collections import Counter, OrderedDict
+from dataclasses import dataclass, field
+from functools import lru_cache
+from pathlib import Path
+from types import MappingProxyType
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple, Union
+
+from . import mapping
+from .exports import ExportsReader, thaw
+from .pack import ConcordancePack
+from .refs import (
+    PRESENT,
+    STATUS_ALIGNED,
+    STATUS_MISSING_DATA,
+    STATUS_MISSING_MATERIAL,
+    STATUS_UNCERTAIN,
+    Ref,
+    book as book_info,
+    cv,
+    encode_anchor,
+    saints_verses,
+)
+
+ENV_ENGLISH_DIR = "CTS_TRILINGUAL_ENGLISH_DIR"
+ENV_ENGLISH_OPEN = "CTS_TRILINGUAL_ENGLISH_OPEN"
+SOURCES_PATH = Path(__file__).resolve().parent / "vendored" / "english_sources.json"
+
+LABEL = "informational fidelity check (never edits or votes)"
+HEURISTIC = "heuristic"
+RULE = "rule"
+
+#: Similarity a Greek name must reach to count as the same name as an English one (heuristic).
+NAME_THRESHOLD = 0.6
+
+RIVAL_RULE = (
+    "heuristic: in a unit with translation impact, the English (lower-cased, suffix-stripped words, a small "
+    "irregular-verb table) contains a pack gloss word of a lemma found only in the rival reading and not "
+    "filed under the verse, that gloss word is not a gloss word of any other lemma the pack files under the "
+    "verse, and no gloss word of an adopted-only lemma filed under the verse occurs in the English (or the "
+    "adopted text is an omission there).  For a rival omission: the adopted-only lemmas filed under the verse "
+    "have gloss words, none occurs in the English, and at least %d%% of the verse's pack lemmas do have a "
+    "gloss word in the English.  A reading of a single apparatus-only witness is not flagged unless that "
+    "witness is the English's stated base (OG-Daniel for an Old Greek Daniel, NA28 for an NA28 NT)."
+)
+RIVAL_OMISSION_MIN_COVERAGE = 0.6
+
+DISTRIBUTION_OPEN = "open"
+DISTRIBUTION_LOCAL = "local_only"
+
+# ---------------------------------------------------------------------------------------------------
+# Bases
+# ---------------------------------------------------------------------------------------------------
+
+BASE_RAHLFS = "rahlfs_hanhart_2006"
+BASE_OG_DANIEL = "old_greek_daniel_rahlfs_hanhart_2006"
+BASE_NA28 = "na28"
+
+BASE_LABELS: Mapping[str, str] = MappingProxyType({
+    BASE_RAHLFS: "Rahlfs–Hanhart 2006 (Septuaginta, editio altera)",
+    BASE_OG_DANIEL: "Old Greek Daniel in Rahlfs–Hanhart 2006",
+    BASE_NA28: "Nestle–Aland 28th edition (NA28)",
+})
+
+_BASE_PATTERNS: Tuple[Tuple[str, "re.Pattern[str]"], ...] = (
+    (BASE_OG_DANIEL, re.compile(r"Old\s+Greek\s+Daniel\s+in\s+Rahlfs\s*[–—-]\s*Hanhart\s+2006", re.I)),
+    (BASE_RAHLFS, re.compile(r"Rahlfs\s*[–—-]\s*Hanhart\s+2006", re.I)),
+    (BASE_NA28, re.compile(r"\bNA\s?28\b|Nestle\s*[–—-]\s*Aland\s*,?\s*28", re.I)),
+)
+
+
+def detect_stated_base(lines: Iterable[str]) -> Optional[Dict[str, str]]:
+    """``{'id', 'label', 'line'}`` of the first base statement found in ``lines`` (header / source_status),
+    ``None`` when the text names none of the known bases."""
+    for line in lines:
+        text = str(line or "")
+        for base_id, rx in _BASE_PATTERNS:
+            if rx.search(text):
+                sentence = _sentence_with(text, rx)
+                return {"id": base_id, "label": BASE_LABELS[base_id], "line": sentence}
+    return None
+
+
+def _sentence_with(text: str, rx: "re.Pattern[str]") -> str:
+    m = rx.search(text)
+    if not m:
+        return text.strip()
+    cuts = [i + 2 for i in (text.rfind(". ", 0, m.start()), text.rfind("; ", 0, m.start())) if i >= 0]
+    start = max(cuts) if cuts else 0
+    end_candidates = [i for i in (text.find(". ", m.end()), text.find("; ", m.end())) if i >= 0]
+    end = min(end_candidates) + 1 if end_candidates else len(text)
+    return text[start:end].strip()
+
+
+# ---------------------------------------------------------------------------------------------------
+# Pinned sources
+# ---------------------------------------------------------------------------------------------------
+
+_SOURCES_CACHE: Dict[str, Any] = {}
+
+
+def pinned_sources(path: Optional[Path] = None) -> Dict[str, Any]:
+    """The pinned metadata (``vendored/english_sources.json``)."""
+    p = Path(path) if path is not None else SOURCES_PATH
+    key = str(p)
+    if key not in _SOURCES_CACHE:
+        with open(p, "r", encoding="utf-8") as fh:
+            _SOURCES_CACHE[key] = json.load(fh)
+    return _SOURCES_CACHE[key]
+
+
+def git_blob_sha1(data: bytes) -> str:
+    """Git's blob id of ``data`` (SHA-1 of ``b'blob <len>\\0' + data``)."""
+    return hashlib.sha1(b"blob %d\0" % len(data) + data).hexdigest()
+
+
+def _is_retired_path(path: Union[str, Path]) -> bool:
+    retired = pinned_sources().get("retired_folders") or ["Modern-English-NT", "Modern-English-OT",
+                                                          "Modern-English-Pilot"]
+    parts = Path(str(path).replace("\\", "/")).parts
+    return any(p in retired or p.lower().startswith("modern-english") for p in parts)
+
+
+def pinned_file(book: str, kind: str = "txt") -> Dict[str, Any]:
+    """The pinned record ``{'path', 'git_blob_sha1', 'size'}`` of a book's ``txt`` or ``verses_json``."""
+    slug = book_info(book).slug
+    kind = {"txt": "txt", "verses_json": "verses_json", "verses.json": "verses_json", "json": "verses_json"}[kind]
+    rec = (pinned_sources().get("books") or {}).get(slug, {}).get(kind)
+    if not rec:
+        raise KeyError("no pinned %s file for %s" % (kind, slug))
+    return dict(rec)
+
+
+def pinned_url(book: str, kind: str = "txt", commit: Optional[str] = None) -> str:
+    """Raw URL of a book file at the pinned commit (or ``commit``)."""
+    meta = pinned_sources()
+    rec = pinned_file(book, kind)
+    return meta["raw_url_template"].format(commit=commit or meta["commit"], path=rec["path"])
+
+
+def fetch_english(book: str, cache_dir: Union[str, Path], *, kind: str = "txt", allow_network: bool = False,
+                  settings_path: Optional[Union[str, Path]] = None, timeout: float = 60.0,
+                  opener: Optional[Callable[..., Any]] = None) -> Path:
+    """Download one pinned Saints English file into ``cache_dir/<slug>/<file>`` (the pinned path) and
+    return its path; nothing is written outside ``cache_dir``.
+
+    * an existing file whose git blob SHA-1 equals the pinned one is reused without any network access;
+    * otherwise refuses unless ``allow_network`` is True (``PermissionError``) and the Studio's offline lock
+      is off (``versions.sword.offline_locked``: ``settings.json`` with ``offline_locked`` true ->
+      ``PermissionError``);
+    * fetches only the raw URL at the pinned commit, writes ``<file>.part`` and renames it only when its
+      blob SHA-1 matches (``ValueError`` otherwise, part file removed).  Never touches a retired
+      ``Modern-English-*`` path.  ``opener`` replaces ``urllib.request.urlopen`` (tests).
+    """
+    rec = pinned_file(book, kind)
+    if _is_retired_path(rec["path"]):
+        raise PermissionError("retired Modern English path refused: %s" % rec["path"])
+    root = Path(cache_dir).resolve()
+    dest = (root / rec["path"]).resolve()
+    if root not in dest.parents:
+        raise PermissionError("pinned path %r would leave the cache dir" % rec["path"])
+    if dest.is_file() and git_blob_sha1(dest.read_bytes()) == rec["git_blob_sha1"]:
+        return dest
+    if not allow_network:
+        raise PermissionError("network access not allowed: pass allow_network=True (--allow-network)")
+    from .versions.sword import offline_locked
+    if offline_locked(settings_path):
+        raise PermissionError("Strict Offline Mode is LOCKED in the Studio settings; unlock it to fetch")
+    url = pinned_url(book, kind)
+    if not url.startswith("https://raw.githubusercontent.com/Dotty777/Greek-Translation/"):
+        raise PermissionError("refusing unexpected URL %s" % url)
+    if opener is None:
+        import urllib.request
+        opener = urllib.request.urlopen
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    part = dest.with_name(dest.name + ".part")
+    with opener(url, timeout=timeout) as resp:  # noqa: S310 (fixed https URL at a pinned commit)
+        data = resp.read()
+    part.write_bytes(data)
+    got = git_blob_sha1(data)
+    if got != rec["git_blob_sha1"]:
+        part.unlink()
+        raise ValueError("%s: git blob SHA-1 %s differs from the pinned %s" % (url, got, rec["git_blob_sha1"]))
+    part.replace(dest)
+    return dest
+
+
+# ---------------------------------------------------------------------------------------------------
+# Labels -> Saints anchors
+# ---------------------------------------------------------------------------------------------------
+
+SECTION_SUSANNA = "susanna"
+SECTION_BEL = "bel"
+SECTION_PROLOGUE = "prologue"
+
+_DASH = "[–—-]"
+_PART_SRC = (r"\d{1,3}:(?:preface|\d{1,3}[a-z]{0,2}(?:" + _DASH + r"(?:\d{1,3}:)?(?:\d{1,3}[a-z]{0,2}|[a-z]{1,2}))?)")
+_SECTION_PREFIX_SRC = r"(?:Susanna|Bel\s+and\s+(?:the\s+)?Dragon)"
+_LABEL_SRC = (r"(?:" + _SECTION_PREFIX_SRC + r"\s+)?" + _PART_SRC + r"(?:\s*;\s*" + _PART_SRC + r")*")
+_PROLOGUE_SRC = r"Prologue\s+\d{1,3}[a-z]{0,2}(?:\s*" + _DASH + r"\s*[a-z0-9]{1,3})?"
+
+_VERSE_LINE_RE = re.compile(r"^(?P<label>" + _LABEL_SRC + r"|" + _PROLOGUE_SRC + r")(?:\s+(?P<text>\S.*))?$")
+_LABEL_RE = re.compile(r"^(?:" + _LABEL_SRC + r"|" + _PROLOGUE_SRC + r")$")
+_PART_RE = re.compile(r"^(?P<c>\d{1,3}):(?:(?P<preface>preface)|(?P<v>\d{1,3})(?P<l>[a-z]{0,2})"
+                      r"(?:" + _DASH + r"(?:(?P<c2>\d{1,3}):)?(?P<v2>\d{1,3})?(?P<l2>[a-z]{0,2}))?)$")
+
+
+@dataclass(frozen=True)
+class LabelMapping:
+    """Where one English label sits in the Saints.Bible numbering."""
+
+    label: str                               # verbatim
+    section: str                             # '' | 'susanna' | 'bel' | 'prologue'
+    anchors: Tuple[Ref, ...]                 # Saints (chapter, verse), in order
+    cardinality: str                         # '0' | '1' | 'many'
+    kind: str                                # 'verse' | 'subverse' | 'range' | 'compound' | 'unanchored'
+    reason: str
+    subverse: str = ""                       # the letter(s) of a lettered label ('a', 'd–f')
+    alt_refs: Tuple[str, ...] = ()           # later parts of a compound label kept verbatim, not anchored
+    unplaced: Tuple[Tuple[str, str], ...] = ()  # (part, reason) of label parts with no Saints verse
+    notes: Tuple[str, ...] = ()
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"label": self.label, "section": self.section, "anchors": [list(a) for a in self.anchors],
+                "cardinality": self.cardinality, "kind": self.kind, "reason": self.reason,
+                "subverse": self.subverse, "alt_refs": list(self.alt_refs),
+                "unplaced": [list(u) for u in self.unplaced], "notes": list(self.notes)}
+
+
+def _card(n: int) -> str:
+    return "0" if n == 0 else ("1" if n == 1 else "many")
+
+
+def _section_of(label: str, section: str = "") -> Tuple[str, str]:
+    """(section, label without the section word)."""
+    s = label.strip()
+    if re.match(r"^Prologue\b", s):
+        return SECTION_PROLOGUE, s
+    m = re.match(r"^Susanna\s+(.*)$", s)
+    if m:
+        return SECTION_SUSANNA, m.group(1)
+    m = re.match(r"^Bel\s+and\s+(?:the\s+)?Dragon\s+(.*)$", s)
+    if m:
+        return SECTION_BEL, m.group(1)
+    return section or "", s
+
+
+def _expand_part(slug: str, part: str) -> Tuple[List[Ref], str, str, str]:
+    """(candidate Saints refs, kind, letters, problem) of one label part such as '4:17a', '5:26–28',
+    '5:1d–1f', '7:27–8:2'.  Candidates are not yet filtered by the Saints inventory."""
+    m = _PART_RE.match(part.strip())
+    if not m:
+        return [], "unparsed", "", "unparsed label part"
+    c = int(m.group("c"))
+    if m.group("preface"):
+        return [], "preface", "", ""
+    v = int(m.group("v"))
+    letter = m.group("l") or ""
+    c2, v2, l2 = m.group("c2"), m.group("v2"), m.group("l2") or ""
+    spec = part.strip().split(":", 1)[1]           # verbatim verse spec: '17a', '1d–1f', '1–1c'
+    if v2 is None and not l2:
+        return [(c, v)], ("subverse" if letter else "verse"), (spec if letter else ""), ""
+    if v2 is None:                                   # '1a–g': a letter range inside one verse
+        return [(c, v)], "subverse", spec, ""
+    end_c = int(c2) if c2 else c
+    end_v = int(v2)
+    if (end_c, end_v) == (c, v):                     # '5:1–1c', '5:1d–1f'
+        lettered = bool(letter or l2)
+        return [(c, v)], ("subverse" if lettered else "verse"), (spec if lettered else ""), ""
+    if (end_c, end_v) < (c, v):
+        return [(c, v)], "verse", letter, "range end before its start"
+    if end_c == c:
+        return [(c, x) for x in range(v, end_v + 1)], "range", "", ""
+    # cross-chapter range: every Saints verse between the two ends (inventory order)
+    out = [r for r in _saints_order(slug)[0] if (c, v) <= r <= (end_c, end_v)]
+    return out, "range", "", ""
+
+
+@lru_cache(maxsize=128)
+def _saints_order(slug: str) -> Tuple[Tuple[Ref, ...], Mapping[Ref, int]]:
+    order = tuple(saints_verses(slug))
+    return order, MappingProxyType({r: i for i, r in enumerate(order)})
+
+
+def map_label(book: str, label: str, section: str = "") -> LabelMapping:
+    """Map an English label (verbatim) onto Saints.Bible verses (see the module docstring)."""
+    from ..lexica import versification as vf
+
+    slug = book_info(book).slug
+    raw = str(label).strip()
+    sec, rest = _section_of(raw, section)
+    if sec == SECTION_PROLOGUE:
+        return LabelMapping(raw, sec, (), "0", "unanchored", "unnumbered_prologue",
+                            notes=("Saints.Bible prints the Prologue without verse numbers; the Studio Greek's "
+                                   "Sir 1:1 holds the Prologue followed by 1:1 and maps to no Saints verse "
+                                   "(studio.lexica.versification docstring)",))
+    if sec in (SECTION_SUSANNA, SECTION_BEL):
+        name = "Susanna" if sec == SECTION_SUSANNA else "Bel and the Dragon"
+        return LabelMapping(raw, sec, (), "0", "unanchored", "outside_saints_numbering",
+                            notes=("%s has no Saints.Bible chapter in studio.lexica.versification (Daniel 1-12); "
+                                   "the site's verses.json files it as a further Daniel chapter" % name,))
+    parts = [p.strip() for p in rest.split(";") if p.strip()]
+    if not parts:
+        return LabelMapping(raw, sec, (), "0", "unanchored", "unparsed_label")
+    _order, position = _saints_order(slug)
+    anchors: List[Ref] = []
+    unplaced: List[Tuple[str, str]] = []
+    alt: List[str] = []
+    notes: List[str] = []
+    kinds: List[str] = []
+    letters = ""
+    for i, part in enumerate(parts):
+        cands, kind, lets, problem = _expand_part(slug, part)
+        if problem:
+            notes.append("%s: %s" % (part, problem))
+        if kind == "preface":
+            unplaced.append((part, "unnumbered_preface"))
+            notes.append("Saints.Bible gives the %s no verse number (studio.lexica.versification)" % part)
+            continue
+        if kind == "unparsed":
+            unplaced.append((part, "unparsed_label"))
+            continue
+        present = [r for r in cands if vf.saints_has(slug, r[0], r[1])]
+        missing = [r for r in cands if r not in present]
+        if i == 0 or not anchors:
+            for r in missing:
+                unplaced.append(("%s (%s)" % (part, cv(r)) if len(cands) > 1 else part, "not_in_saints_numbering"))
+            anchors.extend(r for r in present if r not in anchors)
+            kinds.append(kind)
+            if lets:
+                letters = lets
+            continue
+        # later part of a compound label
+        nxt = position.get(anchors[-1], -2) + 1
+        contiguous = (bool(present) and not missing and present[0][0] == anchors[-1][0]
+                      and position.get(present[0], -1) == nxt)
+        if contiguous:
+            anchors.extend(r for r in present if r not in anchors)
+            kinds.append(kind)
+            notes.append("compound label: '%s' is the next Saints verse in the same chapter and is anchored" % part)
+        else:
+            alt.append(part)
+            why = ("not a Saints.Bible verse" if missing and not present else
+                   "not the next Saints verse in the same chapter")
+            notes.append("compound label: '%s' is kept as a second numbering (%s), not anchored; the site's "
+                         "combined anchor counts for its first verse" % (part, why))
+    n = len(anchors)
+    if n == 0:
+        kind_out = "unanchored"
+        reason = unplaced[0][1] if unplaced else "no_saints_verse"
+    elif len(parts) > 1 and n > 1:
+        kind_out, reason = "compound", "english_unit_spans_several_saints_verses"
+    elif n > 1:
+        kind_out, reason = "range", "english_unit_spans_several_saints_verses"
+    elif "subverse" in kinds:
+        kind_out, reason = "subverse", "lettered_label_folded_into_base_verse"
+    else:
+        kind_out, reason = "verse", "one_to_one"
+    return LabelMapping(raw, sec, tuple(anchors), _card(n), kind_out, reason, letters, tuple(alt), tuple(unplaced),
+                        tuple(notes))
+
+
+def is_label(text: str) -> bool:
+    """True when ``text`` is a label in one of the recognised shapes."""
+    return bool(_LABEL_RE.match(str(text).strip()))
+
+
+# ---------------------------------------------------------------------------------------------------
+# Parsed English
+# ---------------------------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class EnglishVerse:
+    """One English verse unit (one label) in file order."""
+
+    label: str
+    mapping: LabelMapping
+    text: str
+    heading: str                    # the chapter / section heading it sits under, verbatim
+    heading_chapter: Optional[int]
+    line: int                       # 1-based line of the label (txt) or 1-based row (verses.json)
+    source_id: str = ""             # verses.json id
+    continuation_lines: int = 0
+    diapsalma: bool = False
+    bracket: str = ""               # '' | 'whole' | 'partial'
+    notes: Tuple[str, ...] = ()
+
+    @property
+    def anchors(self) -> Tuple[Ref, ...]:
+        return self.mapping.anchors
+
+    @property
+    def section(self) -> str:
+        return self.mapping.section
+
+    def to_dict(self, include_text: bool = False) -> Dict[str, Any]:
+        out = {"label": self.label, "mapping": self.mapping.to_dict(), "heading": self.heading,
+               "heading_chapter": self.heading_chapter, "line": self.line, "source_id": self.source_id,
+               "continuation_lines": self.continuation_lines, "diapsalma": self.diapsalma,
+               "bracket": self.bracket, "notes": list(self.notes)}
+        if include_text:
+            out["text"] = self.text
+        return out
+
+
+@dataclass(frozen=True)
+class EnglishBook:
+    """A parsed Saints English book."""
+
+    book: str
+    source: str
+    source_format: str              # 'txt' | 'verses_json'
+    sha256: str
+    git_blob_sha1: str
+    pinned_match: Optional[bool]    # equal to the pinned blob of this book/format (None: no pinned record)
+    title_line: str
+    header_lines: Tuple[str, ...]
+    stated_base: Optional[Mapping[str, str]]
+    date: str
+    headings: Tuple[str, ...]
+    verses: Tuple[EnglishVerse, ...]
+    editorial_notes: Tuple[Tuple[str, str], ...] = ()   # (label of the unit it follows, note text)
+    problems: Tuple[str, ...] = ()
+    licence: str = "none stated"
+    distribution: str = DISTRIBUTION_LOCAL
+
+    def by_anchor(self) -> Dict[Ref, List[EnglishVerse]]:
+        out: Dict[Ref, List[EnglishVerse]] = {}
+        for u in self.verses:
+            for a in u.anchors:
+                out.setdefault(a, []).append(u)
+        return out
+
+    def labels(self) -> List[str]:
+        return [u.label for u in self.verses]
+
+    def to_dict(self, include_text: bool = False) -> Dict[str, Any]:
+        out = {"book": self.book, "source": self.source, "source_format": self.source_format,
+               "sha256": self.sha256, "git_blob_sha1": self.git_blob_sha1, "pinned_match": self.pinned_match,
+               "title_line": self.title_line, "header_lines": list(self.header_lines),
+               "stated_base": dict(self.stated_base) if self.stated_base else None, "date": self.date,
+               "headings": list(self.headings), "licence": self.licence, "distribution": self.distribution,
+               "verses": [u.to_dict(include_text) for u in self.verses], "problems": list(self.problems),
+               "editorial_notes_count": len(self.editorial_notes)}
+        if include_text:
+            out["editorial_notes"] = [list(n) for n in self.editorial_notes]
+        return out
+
+
+def _distribution(owner_declares_open: Optional[bool]) -> str:
+    if owner_declares_open is None:
+        owner_declares_open = os.environ.get(ENV_ENGLISH_OPEN, "").strip().lower() in ("1", "true", "yes")
+    return DISTRIBUTION_OPEN if owner_declares_open else DISTRIBUTION_LOCAL
+
+
+def _licence_text() -> str:
+    try:
+        return str(pinned_sources().get("licence") or "none stated")
+    except (OSError, ValueError):
+        return "none stated"
+
+
+def _pinned_match(slug: str, kind: str, blob: str) -> Optional[bool]:
+    try:
+        return pinned_file(slug, kind)["git_blob_sha1"] == blob
+    except (KeyError, OSError, ValueError):
+        return None
+
+
+_DATE_RE = re.compile(r"\b(\d{1,2}\s+(?:January|February|March|April|May|June|July|August|September|October|"
+                      r"November|December)\s+\d{4}|\d{4}-\d{2}-\d{2})\b")
+_HEADING_RE = re.compile(r"^(?P<name>[^:\n]+?)\s+(?:[—–-]\s*(?:CHAPTER\s+)?)?(?P<ch>\d{1,3})\s*$", re.I)
+_SECTION_HEADING_RE = re.compile(r"^(?P<name>[^:\n]+?)\s+[—–-]\s+(?P<section>[^\d:\n]+?)\s*$")
+_EDITORIAL_RE = re.compile(r"^Editorial\s+note\s*:\s*(?P<text>.*)$", re.I)
+_DIAPSALMA_RE = re.compile(r"^\s*Diapsalma\.?\s*$", re.I)
+
+
+def _norm_name(s: str) -> str:
+    s = unicodedata.normalize("NFKD", str(s)).replace("’", "'")
+    return re.sub(r"[^a-z0-9]+", " ", s.lower()).strip()
+
+
+def _book_names(slug: str, title_line: str) -> Set[str]:
+    b = book_info(slug)
+    names = {_norm_name(b.slug), _norm_name(b.slug.replace("-", " ")), _norm_name(b.title),
+             _norm_name(b.title.split(" (", 1)[0]), _norm_name(b.usfm)}
+    if "(" in b.title:
+        names.add(_norm_name(b.title.split("(", 1)[1].rstrip(")")))
+    t = title_line or ""
+    for piece in re.split(r"\s+[—–-]\s+", t):
+        if "BESPOKE" not in piece.upper() and "SAINTS ENGLISH" not in piece.upper():
+            names.add(_norm_name(piece))
+    return {n for n in names if n}
+
+
+def _section_from_heading(text: str) -> str:
+    up = text.upper()
+    if "SUSANNA" in up:
+        return SECTION_SUSANNA
+    if "BEL AND" in up:
+        return SECTION_BEL
+    if "PROLOGUE" in up:
+        return SECTION_PROLOGUE
+    return ""
+
+
+def _bracket_states(texts: Sequence[str]) -> List[str]:
+    """'whole' / 'partial' / '' per text, following ⟦ ... ⟧ spans across units."""
+    out: List[str] = []
+    inside = False
+    for t in texts:
+        if not t.strip():
+            out.append("whole" if inside else "")
+            continue
+        chars_in = 0
+        chars_out = 0
+        for ch in t:
+            if ch == "⟦":
+                inside = True
+                continue
+            if ch == "⟧":
+                inside = False
+                continue
+            if ch.isspace():
+                continue
+            if inside:
+                chars_in += 1
+            else:
+                chars_out += 1
+        out.append("whole" if chars_in and not chars_out else ("partial" if chars_in else ""))
+    return out
+
+
+def _finish_units(slug: str, raw_units: List[Dict[str, Any]]) -> Tuple[EnglishVerse, ...]:
+    states = _bracket_states([u["text"] for u in raw_units])
+    out = []
+    for u, st in zip(raw_units, states):
+        m = map_label(slug, u["label"], u.get("section", ""))
+        notes = list(u.get("notes") or ())
+        hc = u.get("heading_chapter")
+        first = m.anchors[0] if m.anchors else None
+        if hc is not None and first is not None and first[0] != hc and not m.section:
+            notes.append("label chapter %d differs from heading chapter %d" % (first[0], hc))
+        out.append(EnglishVerse(
+            label=u["label"], mapping=m, text=u["text"], heading=u.get("heading", ""), heading_chapter=hc,
+            line=int(u.get("line", 0)), source_id=str(u.get("source_id", "")),
+            continuation_lines=int(u.get("continuation_lines", 0)),
+            diapsalma=bool(u.get("diapsalma")) or bool(re.search(r"\bDiapsalma\b", u["text"])),
+            bracket=st, notes=tuple(notes)))
+    return tuple(out)
+
+
+def parse_txt(text: str, book: str, *, source: str = "", owner_declares_open: Optional[bool] = None,
+              data: Optional[bytes] = None) -> EnglishBook:
+    """Parse a Saints English ``<Book>.txt`` (string).  Pure: reads nothing else."""
+    slug = book_info(book).slug
+    raw = data if data is not None else text.encode("utf-8")
+    lines = text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+    lines = [l.lstrip("\ufeff") if i == 0 else l for i, l in enumerate(lines)]
+    title = next((l.strip() for l in lines if l.strip()), "")
+    names = _book_names(slug, title)
+    header: List[str] = []
+    headings: List[str] = []
+    units: List[Dict[str, Any]] = []
+    notes: List[Tuple[str, str]] = []
+    problems: List[str] = []
+    in_header = True
+    heading = ""
+    heading_chapter: Optional[int] = None
+    section = ""
+    seen_title = False
+    for i, line in enumerate(lines, start=1):
+        s = line.strip()
+        if not s:
+            continue
+        if not seen_title:
+            seen_title = True
+            continue  # the title line
+        hm = _HEADING_RE.match(s)
+        if hm and _norm_name(hm.group("name")) in names and ":" not in s:
+            heading, heading_chapter, section = s, int(hm.group("ch")), ""
+            headings.append(s)
+            in_header = False
+            continue
+        sm = _SECTION_HEADING_RE.match(s)
+        if sm and _norm_name(sm.group("name")) in names and _section_from_heading(s):
+            heading, heading_chapter, section = s, None, _section_from_heading(s)
+            headings.append(s)
+            in_header = False
+            continue
+        vm = _VERSE_LINE_RE.match(s)
+        if vm:
+            in_header = False
+            label = re.sub(r"\s+", " ", vm.group("label").strip())
+            units.append({"label": label, "text": (vm.group("text") or "").strip(), "heading": heading,
+                          "heading_chapter": heading_chapter, "section": section, "line": i,
+                          "continuation_lines": 0, "diapsalma": False, "notes": []})
+            continue
+        em = _EDITORIAL_RE.match(s)
+        if em:
+            after = units[-1]["label"] if units else ""
+            notes.append((after, em.group("text").strip()))
+            if units:
+                units[-1]["notes"].append("editorial note follows (kept apart from the text)")
+            continue
+        if in_header:
+            header.append(s)
+            continue
+        if not units:
+            problems.append("line %d: text before the first verse label ignored" % i)
+            continue
+        u = units[-1]
+        u["text"] = (u["text"] + " " + s).strip() if u["text"] else s
+        u["continuation_lines"] += 1
+        if _DIAPSALMA_RE.match(s):
+            u["diapsalma"] = True
+    date_m = next((m for m in (_DATE_RE.search(h) for h in [title] + header) if m), None)
+    sha = hashlib.sha256(raw).hexdigest()
+    blob = git_blob_sha1(raw)
+    return EnglishBook(
+        book=slug, source=source, source_format="txt", sha256=sha, git_blob_sha1=blob,
+        pinned_match=_pinned_match(slug, "txt", blob), title_line=title, header_lines=tuple(header),
+        stated_base=MappingProxyType(dict(detect_stated_base([title] + header) or {})) or None,
+        date=date_m.group(1) if date_m else "", headings=tuple(headings), verses=_finish_units(slug, units),
+        editorial_notes=tuple(notes), problems=tuple(problems), licence=_licence_text(),
+        distribution=_distribution(owner_declares_open))
+
+
+_ID_RE = re.compile(r"^v(?P<c>[^-]+)-(?P<a>[0-9a-z]+)(?:-(?P<b>[0-9a-z]+))?(?:-(?P<c3>\d+)-(?P<v3>[0-9a-z]+))?$")
+
+
+def label_from_id(verse_id: str) -> str:
+    """A label from a verses.json id: 'v9-1' -> '9:1', 'v4-37a' -> '4:37a', 'v5-preface' -> '5:preface',
+    'v5-26-28' -> '5:26–28', 'v25-13-32-13' -> '25:13; 32:13', 'vPrologue-1a' -> 'Prologue 1a'."""
+    m = _ID_RE.match(str(verse_id))
+    if not m:
+        return str(verse_id)
+    c, a, b = m.group("c"), m.group("a"), m.group("b")
+    if c.lower() == "prologue":
+        return "Prologue %s" % a
+    if m.group("c3"):
+        return "%s:%s; %s:%s" % (c, a, m.group("c3"), m.group("v3"))
+    if b and m.group("c3") is None:
+        # 'v25-14-25-20' has four groups and is caught above; three groups is a range
+        return "%s:%s–%s" % (c, a, b)
+    return "%s:%s" % (c, a)
+
+
+def _label_from_reference(reference: str) -> str:
+    ref = str(reference or "").strip()
+    m = re.search(r"((?:Prologue|Susanna|Bel\s+and\s+(?:the\s+)?Dragon)\s+\S.*)$", ref)
+    if m:
+        return m.group(1)
+    m = re.search(r"(\d{1,3}:\S.*)$", ref)
+    return m.group(1) if m else ref
+
+
+def parse_verses_json(obj: Any, book: str, *, source: str = "", data: Optional[bytes] = None,
+                      owner_declares_open: Optional[bool] = None) -> EnglishBook:
+    """Parse a Saints English ``verses.json`` (already-decoded JSON).  Two shapes are read: an object with
+    ``chapters[*].verses[*]`` ({reference, id, text, display_text, continuation_paragraphs}) and a flat list
+    of ``{chapter, ref, id, text}`` rows."""
+    slug = book_info(book).slug
+    rows: List[Tuple[Optional[int], str, Mapping[str, Any]]] = []
+    header: List[str] = []
+    title = ""
+    date = ""
+    problems: List[str] = []
+    headings: List[str] = []
+    if isinstance(obj, dict):
+        title = " — ".join(str(obj.get(k) or "") for k in ("book", "edition") if obj.get(k))
+        date = str(obj.get("date") or "")
+        if obj.get("source_status"):
+            header.append(str(obj["source_status"]))
+        for ch in obj.get("chapters") or []:
+            if not isinstance(ch, dict):
+                problems.append("chapter entry that is not an object ignored")
+                continue
+            head = str(ch.get("title") or "chapter %s" % ch.get("chapter"))
+            headings.append(head)
+            for v in ch.get("verses") or []:
+                rows.append((ch.get("chapter"), head, v))
+    elif isinstance(obj, list):
+        for v in obj:
+            if isinstance(v, dict):
+                rows.append((v.get("chapter"), "chapter %s" % v.get("chapter"), v))
+        headings = list(OrderedDict.fromkeys(h for _c, h, _v in rows))
+    else:
+        raise ValueError("verses.json: expected an object or a list")
+    units: List[Dict[str, Any]] = []
+    for i, (chap, head, v) in enumerate(rows, start=1):
+        if not isinstance(v, dict):
+            problems.append("row %d is not an object" % i)
+            continue
+        label = ""
+        if v.get("reference"):
+            label = _label_from_reference(v["reference"])
+        elif v.get("ref"):
+            label = str(v["ref"]).strip()
+        if not label or not is_label(label):
+            alt = label_from_id(str(v.get("id") or ""))
+            if label and not is_label(label):
+                problems.append("row %d: reference %r not a recognised label; id gives %r" % (i, label, alt))
+            label = alt
+        text = str(v.get("text") if v.get("text") is not None else v.get("display_text") or "").strip()
+        cont = [str(p).strip() for p in (v.get("continuation_paragraphs") or []) if str(p).strip()]
+        if cont:
+            text = " ".join([text] + cont).strip()
+        try:
+            hc = int(chap) if chap is not None else None
+        except (TypeError, ValueError):
+            hc = None
+        units.append({"label": re.sub(r"\s+", " ", label), "text": re.sub(r"\s+", " ", text), "heading": head,
+                      "heading_chapter": hc, "section": _section_from_heading(head), "line": i,
+                      "source_id": str(v.get("id") or ""), "continuation_lines": len(cont),
+                      "diapsalma": bool(re.search(r"\bDiapsalma\b", text)), "notes": []})
+    raw = data if data is not None else json.dumps(obj, ensure_ascii=False).encode("utf-8")
+    blob = git_blob_sha1(raw)
+    return EnglishBook(
+        book=slug, source=source, source_format="verses_json", sha256=hashlib.sha256(raw).hexdigest(),
+        git_blob_sha1=blob, pinned_match=_pinned_match(slug, "verses_json", blob) if data is not None else None,
+        title_line=title, header_lines=tuple(header),
+        stated_base=MappingProxyType(dict(detect_stated_base(header) or {})) or None, date=date,
+        headings=tuple(headings), verses=_finish_units(slug, units), problems=tuple(problems),
+        licence=_licence_text(), distribution=_distribution(owner_declares_open))
+
+
+def default_english_dir() -> Optional[Path]:
+    env = os.environ.get(ENV_ENGLISH_DIR)
+    return Path(env) if env else None
+
+
+def _file_names(slug: str) -> List[str]:
+    b = book_info(slug)
+    names = []
+    try:
+        names.append(Path(pinned_file(slug, "txt")["path"]).name)
+    except (KeyError, OSError, ValueError):
+        pass
+    names.append("-".join(w.capitalize() if not w[0].isdigit() else w for w in slug.split("-")) + ".txt")
+    names.append(b.title.split(" (", 1)[0] + ".txt")
+    names.append(slug + ".txt")
+    return list(OrderedDict.fromkeys(names))
+
+
+def find_english_file(directory: Union[str, Path], book: str, prefer: str = "txt") -> Optional[Path]:
+    """The English file of ``book`` under ``directory`` (layouts in the module docstring) or ``None``.
+
+    ``prefer='txt'`` (default) takes a ``.txt`` (it states the base in its header) before ``verses.json``.
+    Retired ``Modern-English-*`` folders are never searched.
+    """
+    d = Path(directory)
+    if not d.is_dir() or _is_retired_path(d):
+        return None
+    slug = book_info(book).slug
+    names = {n.lower() for n in _file_names(slug)}
+    txt: Optional[Path] = None
+    for folder in (d / slug, d):
+        if not folder.is_dir():
+            continue
+        for f in sorted(folder.iterdir()):
+            if f.is_file() and f.suffix.lower() == ".txt" and f.name.lower() in names:
+                txt = f
+                break
+        if txt:
+            break
+    js = None
+    for cand in (d / slug / "verses.json", d / ("%s-verses.json" % slug)):
+        if cand.is_file():
+            js = cand
+            break
+    order = [txt, js] if prefer == "txt" else [js, txt]
+    return next((p for p in order if p is not None), None)
+
+
+class EnglishSourceMissing(FileNotFoundError):
+    """No Saints English file for the book in the given source."""
+
+
+def load_english(source: Optional[Union[str, Path]], book: str, *, prefer: str = "txt",
+                 owner_declares_open: Optional[bool] = None) -> EnglishBook:
+    """Load the Saints English of ``book`` from a file or a directory (default ``$CTS_TRILINGUAL_ENGLISH_DIR``).
+
+    Raises ``EnglishSourceMissing`` when nothing is found.  Reads only; never fetches.
+    """
+    slug = book_info(book).slug
+    src = Path(source) if source is not None else default_english_dir()
+    if src is None:
+        raise EnglishSourceMissing("no English source given and %s is not set" % ENV_ENGLISH_DIR)
+    if _is_retired_path(src):
+        raise PermissionError("retired Modern English path refused: %s" % src)
+    path = src if src.is_file() else find_english_file(src, slug, prefer=prefer)
+    if path is None or not path.is_file():
+        raise EnglishSourceMissing("no Saints English file for %s under %s" % (slug, src))
+    data = path.read_bytes()
+    if path.suffix.lower() == ".json":
+        eb = parse_verses_json(json.loads(data.decode("utf-8")), slug, source=str(path), data=data,
+                               owner_declares_open=owner_declares_open)
+    else:
+        eb = parse_txt(data.decode("utf-8"), slug, source=str(path), data=data,
+                       owner_declares_open=owner_declares_open)
+    return eb
+
+
+# ---------------------------------------------------------------------------------------------------
+# Greek normalisation, numbers, names
+# ---------------------------------------------------------------------------------------------------
+
+_ROUGH = "\u0314"
+_APOSTROPHES = "’'ʼ᾽᾿\u0313\u02bc"
+_GREEK_TOKEN_RE = re.compile(r"[\u0370-\u03ff\u1f00-\u1fff\u0300-\u036f" + _APOSTROPHES + r"]+")
+
+
+def _strip_marks(s: str, keep_rough: bool = False) -> str:
+    out = []
+    for ch in unicodedata.normalize("NFD", s):
+        if unicodedata.combining(ch):
+            if keep_rough and ch == _ROUGH:
+                out.append("h")
+            continue
+        out.append(ch)
+    return unicodedata.normalize("NFC", "".join(out))
+
+
+def gk_light(token: str, keep_rough: bool = False) -> str:
+    """Lower case, no accents / breathings / iota subscripts / diaeresis, final sigma as σ, no punctuation.
+    With ``keep_rough`` a rough breathing becomes a leading 'h' marker (ἑξ -> 'hεξ')."""
+    t = _strip_marks(str(token), keep_rough=keep_rough).lower().replace("ς", "σ")
+    t = "".join(ch for ch in t if ch.isalpha() or ch in _APOSTROPHES)
+    if keep_rough and "h" in t:
+        t = "h" + t.replace("h", "")
+    return t
+
+
+def greek_tokens(text: str) -> List[str]:
+    """Greek word tokens of a text (punctuation dropped, apostrophes of elision kept)."""
+    return [t for t in _GREEK_TOKEN_RE.findall(_strip_brackets(text)) if any(c.isalpha() for c in t)]
+
+
+def _strip_brackets(text: str) -> str:
+    return re.sub(r"[⟦⟧\[\]]", " ", str(text or ""))
+
+
+_ELIDED = {"δ": "δε", "απ": "απο", "αφ": "απο", "επ": "επι", "εφ": "επι", "κατ": "κατα", "καθ": "κατα",
+           "μετ": "μετα", "μεθ": "μετα", "παρ": "παρα", "υπ": "υπο", "υφ": "υπο", "αλλ": "αλλα", "αντ": "αντι",
+           "ανθ": "αντι", "δι": "δια", "ουδ": "ουδε", "μηδ": "μηδε", "τ": "τε", "γ": "γε", "εστ": "εστι",
+           "εφεστ": "εφεστι", "ουτ": "ουτε", "μητ": "μητε", "ιν": "ινα"}
+
+_ASSIMILATION = (("νγ", "γγ"), ("νκ", "γκ"), ("νχ", "γχ"), ("νξ", "γξ"), ("νμ", "μμ"), ("νπ", "μπ"),
+                 ("νβ", "μβ"), ("νφ", "μφ"), ("νψ", "μψ"), ("νλ", "λλ"), ("νρ", "ρρ"))
+
+
+def gk_ortho(token: str) -> str:
+    """Orthographic key of one Greek word: ``gk_light`` + elision restored, movable nu / final sigma of
+    οὕτως dropped, assimilation, itacism (ει, η, οι, υ, υι -> i; αι, ε -> e; ο, ω -> o; ηυ -> ευ),
+    doubled letters single.  Two words with the same key differ in spelling only."""
+    t = gk_light(token)
+    if t and t[-1] in _APOSTROPHES:
+        stem = t.rstrip(_APOSTROPHES)
+        t = _ELIDED.get(stem, stem)
+    t = "".join(ch for ch in t if ch not in _APOSTROPHES)
+    if t in ("ουκ", "ουχ"):
+        t = "ου"
+    if t in ("ουτωσ", "μεχρισ", "αχρισ"):
+        t = t[:-1]
+    for a, b in _ASSIMILATION:
+        t = t.replace(a, b)
+    t = t.replace("ηυ", "ευ").replace("ου", "U").replace("αυ", "A").replace("ευ", "E")
+    for a in ("ει", "οι", "υι"):
+        t = t.replace(a, "i")
+    t = t.replace("αι", "e")
+    t = t.translate(str.maketrans({"η": "i", "ι": "i", "υ": "i", "ε": "e", "ο": "o", "ω": "o"}))
+    t = t.replace("U", "ου").replace("A", "αυ").replace("E", "ευ")
+    if len(t) > 2 and t.endswith("ν") and t[-2] in "ei":
+        t = t[:-1]
+    t = re.sub(r"(.)\1+", r"\1", t)
+    return t
+
+
+#: Greek function words (light keys) that carry no content lemma in the Concordance pack: articles,
+#: pronouns, conjunctions, particles.  Negations are deliberately NOT here (dropping one inverts a clause).
+GREEK_FUNCTION_WORDS = frozenset("""
+ο η το οι αι τα του τησ των τω τη τοισ ταισ τον την τουσ τασ
+και δε τε γαρ ουν μεν αν εαν ει ωσ οτι ινα αρα γε δη μην περ ηδη
+ωσει ωσπερ καθωσ καθαπερ καθο ωστε επει επειδη οταν οτε
+αυτοσ αυτη αυτο αυτου αυτησ αυτω αυτην αυτον αυτοι αυται αυτα αυτων αυτοισ αυταισ αυτουσ αυτασ
+εγω μου εμου μοι εμοι με εμε ημεισ ημων ημιν ημασ συ σου σοι σε υμεισ υμων υμιν υμασ
+ουτοσ αυτη τουτο τουτου ταυτησ τουτω ταυτη τουτον ταυτην ουτοι αυται ταυτα τουτων τουτοισ ταυταισ τουτουσ ταυτασ
+εκεινοσ εκεινη εκεινο εκεινου εκεινησ εκεινω εκεινη εκεινον εκεινην εκεινοι εκειναι εκεινα εκεινων εκεινοισ εκειναισ εκεινουσ εκεινασ
+οσ ησ ω ον ην ων οισ αισ ουσ ασ α ου
+τισ τι τινοσ τινι τινα τινεσ τινων τισι τισιν
+εαυτου εαυτησ εαυτω εαυτον εαυτην εαυτων εαυτοισ εαυτουσ εαυτασ σεαυτον σεαυτου εμαυτον εμαυτου
+""".split())
+
+_GREEK_NEGATIONS = frozenset({"ου", "ουκ", "ουχ", "μη", "ουδε", "μηδε", "ουτε", "μητε"})
+
+_NUM_INDECL: Dict[str, int] = {
+    "δυο": 2, "δυσι": 2, "δυσιν": 2, "δυειν": 2, "δυοιν": 2,
+    "τρεισ": 3, "τρια": 3, "τριων": 3, "τρισι": 3, "τρισιν": 3,
+    "πεντε": 5, "επτα": 7, "οκτω": 8, "εννεα": 9, "δεκα": 10, "ενδεκα": 11, "δωδεκα": 12, "δεκαδυο": 12,
+    "δεκατρεισ": 13, "δεκατρια": 13, "δεκατεσσαρεσ": 14, "δεκατεσσαρα": 14, "δεκαπεντε": 15,
+    "πεντεκαιδεκα": 15, "δεκαεξ": 16, "εκκαιδεκα": 16, "δεκαεπτα": 17, "επτακαιδεκα": 17, "δεκαοκτω": 18,
+    "οκτωκαιδεκα": 18, "εννεακαιδεκα": 19, "εικοσι": 20, "εικοσιν": 20, "τριακοντα": 30,
+    "τεσσαρακοντα": 40, "τεσσερακοντα": 40, "πεντηκοντα": 50, "εξηκοντα": 60, "εβδομηκοντα": 70,
+    "ογδοηκοντα": 80, "ενενηκοντα": 90, "εκατον": 100,
+    "δισ": 2, "τρισ": 3, "τετρακισ": 4, "πεντακισ": 5, "εξακισ": 6, "επτακισ": 7, "δεκακισ": 10,
+    "εκατονταπλασιονα": 100, "επταπλασιωσ": 7,
+}
+_NUM_ROUGH_ONLY: Dict[str, int] = {"εξ": 6}   # ἕξ (six), not ἐξ (out of)
+_NUM_STEMS_ADJ: Tuple[Tuple[str, int, str], ...] = (
+    ("τεσσαρ", 4, "card"), ("τεσσερ", 4, "card"), ("τετταρ", 4, "card"),
+    ("διακοσι", 200, "card"), ("τριακοσι", 300, "card"), ("τετρακοσι", 400, "card"), ("πεντακοσι", 500, "card"),
+    ("εξακοσι", 600, "card"), ("επτακοσι", 700, "card"), ("οκτακοσι", 800, "card"), ("ενακοσι", 900, "card"),
+    ("εννακοσι", 900, "card"), ("χιλι", 1000, "card"), ("δισχιλι", 2000, "card"), ("τρισχιλι", 3000, "card"),
+    ("τετρακισχιλι", 4000, "card"), ("πεντακισχιλι", 5000, "card"), ("εξακισχιλι", 6000, "card"),
+    ("επτακισχιλι", 7000, "card"), ("οκτακισχιλι", 8000, "card"), ("ενακισχιλι", 9000, "card"),
+    ("εννακισχιλι", 9000, "card"), ("μυρι", 10000, "card"),
+    ("δευτερ", 2, "ord"), ("τριτ", 3, "ord"), ("τεταρτ", 4, "ord"), ("πεμπτ", 5, "ord"), ("εβδομ", 7, "ord"),
+    ("ογδο", 8, "ord"), ("ενατ", 9, "ord"), ("εννατ", 9, "ord"), ("δεκατ", 10, "ord"), ("ενδεκατ", 11, "ord"),
+    ("δωδεκατ", 12, "ord"), ("τρισκαιδεκατ", 13, "ord"), ("τεσσαρεσκαιδεκατ", 14, "ord"),
+    ("πεντεκαιδεκατ", 15, "ord"), ("εκκαιδεκατ", 16, "ord"), ("επτακαιδεκατ", 17, "ord"),
+    ("οκτωκαιδεκατ", 18, "ord"), ("οκτοκαιδεκατ", 18, "ord"), ("εννεακαιδεκατ", 19, "ord"),
+    ("εικοστ", 20, "ord"), ("εικαδ", 20, "ord"), ("διακοσιοστ", 200, "ord"), ("τριακοσιοστ", 300, "ord"),
+    ("τετρακοσιοστ", 400, "ord"), ("πεντακοσιοστ", 500, "ord"), ("εξακοσιοστ", 600, "ord"),
+    ("επτακοσιοστ", 700, "ord"), ("οκτακοσιοστ", 800, "ord"), ("τριακοστ", 30, "ord"), ("τεσσαρακοστ", 40, "ord"), ("πεντηκοστ", 50, "ord"),
+    ("εξηκοστ", 60, "ord"), ("εβδομηκοστ", 70, "ord"), ("ογδοηκοστ", 80, "ord"), ("εκατοστ", 100, "ord"),
+)
+_NUM_ROUGH_STEMS: Tuple[Tuple[str, int, str], ...] = (("εκτ", 6, "ord"),)   # ἕκτος, not ἐκτός
+_NUM_NOUNS: Tuple[Tuple[str, int], ...] = (("χιλιαδ", 1000), ("χιλιασ", 1000), ("μυριαδ", 10000), ("μυριασ", 10000))
+_ADJ_ENDINGS = ("οι", "αι", "α", "αν", "ων", "οισ", "αισ", "ουσ", "ασ", "οσ", "ον", "ου", "ω", "η", "ην", "ησ",
+                "εσ", "ε", "σι", "σιν")
+_NOUN_ENDINGS = ("", "εσ", "ων", "ασ", "α", "οσ", "ι", "ιν", "σι", "σιν")
+#: number compounds (δεκάχορδος ten-stringed, ἑπταπλασίως sevenfold, τετράς fourth day, δίστομος two-edged)
+_NUM_COMPOUND_PREFIXES: Tuple[Tuple[str, int], ...] = (
+    ("δεκαχορδ", 10), ("επταπλασ", 7), ("τετραπλ", 4), ("τετραδ", 4), ("τετραπο", 4), ("τετραγων", 4),
+    ("διστομ", 2), ("διπλασ", 2), ("διπλ", 2), ("τριπλ", 3), ("εκατονταπλασ", 100), ("μυριοπλασ", 10000),
+    ("χιλιοπλασ", 1000), ("πενταπλασ", 5), ("τριετιζ", 3), ("τριμην", 3), ("τριημερ", 3),
+    ("διωροφ", 2), ("τριωροφ", 3), ("εκατονταετ", 100), ("χιλιαρχ", 1000), ("εκατονταρχ", 100),
+    ("πεντηκονταρχ", 50), ("δεκαδαρχ", 10), ("αποδεκατ", 10), ("εικοσαετ", 20), ("τριακονταετ", 30),
+    ("πεντηκονταετ", 50), ("πενταετ", 5), ("δεκαετ", 10), ("εκατονταετ", 100), ("τεσσαρακονταετ", 40),
+)
+#: εἷς / μία / ἕν: value 1 (ignored alone, composes in a run: εἴκοσι καὶ ἑνός = 21); rough breathing needed
+#: where the form is also a preposition (ἕν / ἐν, εἷς / εἰς)
+_NUM_ONE_ROUGH = frozenset({"εισ", "ενοσ", "ενι", "ενα", "εν"})
+_NUM_ONE = frozenset({"μια", "μιασ", "μιαν"})
+
+
+def _accent_on_first_vowel(token: str) -> bool:
+    d = unicodedata.normalize("NFD", token)
+    seen_vowel = False
+    for i, ch in enumerate(d):
+        if unicodedata.combining(ch):
+            continue
+        if ch.lower() in "αεηιουω":
+            seen_vowel = True
+            j = i + 1
+            while j < len(d) and unicodedata.combining(d[j]):
+                if d[j] in "\u0301\u0300\u0342":
+                    return True
+                j += 1
+            return False
+    return False
+
+
+def _greek_number_word(token: str) -> Optional[Tuple[int, str]]:
+    """(value, kind) of a Greek number word; kind 'card' | 'ord' | 'mult' (χιλιάς / μυριάς nouns)."""
+    light = gk_light(token)
+    rough = gk_light(token, keep_rough=True).startswith("h")
+    if light in ("δυσι", "δυσιν") and _accent_on_first_vowel(token):
+        return None             # δύσιν (setting, west), not δυσίν (two)
+    if light in _NUM_INDECL:
+        return _NUM_INDECL[light], "card"
+    if light in _NUM_ONE or (light in _NUM_ONE_ROUGH and rough):
+        return 1, "card"
+    if light.endswith("κισ") and light[:-3] in _NUM_INDECL:          # ἑβδομηκοντάκις: seventy times
+        return _NUM_INDECL[light[:-3]], "card"
+    if light.startswith("εικαδ") and light[5:] in _NOUN_ENDINGS:     # εἰκάς: the twentieth (day)
+        return 20, "ord"
+    for stem, value in _NUM_COMPOUND_PREFIXES:
+        if light.startswith(stem) and len(light) > len(stem):
+            return value, "compound"
+    if light in _NUM_ROUGH_ONLY and rough:
+        return _NUM_ROUGH_ONLY[light], "card"
+    for stem, value in _NUM_NOUNS:
+        if light.startswith(stem) and light[len(stem):] in _NOUN_ENDINGS:
+            return value, "mult"
+    best: Optional[Tuple[int, str, int]] = None
+    for stems, need_rough in ((_NUM_STEMS_ADJ, False), (_NUM_ROUGH_STEMS, True)):
+        for stem, value, kind in stems:
+            if need_rough and not rough:
+                continue
+            if light.startswith(stem) and light[len(stem):] in _ADJ_ENDINGS:
+                if best is None or len(stem) > best[2]:
+                    best = (value, kind, len(stem))
+    return (best[0], best[1]) if best else None
+
+
+@dataclass(frozen=True)
+class NumberItem:
+    value: int
+    kind: str                   # 'card' | 'ord' | 'mult' | 'digit'
+    words: str
+    atoms: Tuple[int, ...]
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"value": self.value, "kind": self.kind, "words": self.words, "atoms": list(self.atoms)}
+
+
+def _order(v: int) -> int:
+    return 0 if v < 10 else (1 if v < 100 else (2 if v < 1000 else (3 if v < 10000 else 4)))
+
+
+def greek_numbers(text: str) -> List[NumberItem]:
+    """Numbers named in a Greek text: number words composed within a run (καί allowed between them);
+    χιλιάς / μυριάς multiply the number before them.  Heuristic."""
+    toks = greek_tokens(text)
+    out: List[NumberItem] = []
+    run: List[Tuple[str, int, str]] = []
+
+    def flush() -> None:
+        if not run:
+            return
+        if len(run) == 2 and run[0][1] == run[1][1] and run[0][2] == run[1][2] != "mult":
+            run[1:] = []        # ἑπτὰ ἑπτά, δύο δύο: distributive ('by sevens'), one number
+        total = 0
+        current = 0
+        for _w, v, k in run:
+            if k == "mult":
+                current = (current or 1) * v
+                total += current
+                current = 0
+            else:
+                current += v
+        total += current
+        kinds = {k for _w, _v, k in run}
+        kind = "ord" if "ord" in kinds else ("compound" if kinds == {"compound"} else "card")
+        out.append(NumberItem(total, kind, " ".join(w for w, _v, _k in run), tuple(v for _w, v, _k in run)))
+        run.clear()
+
+    def is_num(j: int) -> bool:
+        return 0 <= j < len(toks) and _greek_number_word(toks[j]) is not None
+
+    i = 0
+    while i < len(toks):
+        tok = toks[i]
+        hit = _greek_number_word(tok)
+        if hit and hit[0] == 1 and hit[1] == "card":
+            # εἷς / ἕν composes only as 'εἴκοσι καὶ ἑνός' or 'ἓν καὶ εἴκοσι'; 'ἓν τριάκοντα καὶ ἓν ἑξήκοντα'
+            # (one thirty, one sixty) is distributive
+            after_kai = bool(run) and i >= 1 and gk_light(toks[i - 1]) == "και"
+            before_kai = (i + 2 < len(toks) and gk_light(toks[i + 1]) == "και" and is_num(i + 2)
+                          and (_greek_number_word(toks[i + 2]) or (0,))[0] != 1)
+            if (after_kai and not is_num(i + 1)) or (not run and before_kai):
+                run.append((tok, 1, "card"))
+            else:
+                flush()
+            i += 1
+            continue
+        if hit:
+            if hit[1] == "mult" and run and run[-1][2] == "mult":
+                flush()             # χιλιάδες χιλιάδων: two numbers, not a product
+            elif hit[1] != "mult" and run and run[-1][2] != "mult" and any(
+                    _order(v) == _order(hit[0]) for _w, v, k in run if k != "mult"):
+                flush()             # δύο τρεῖς (two or three): an order already used starts a new number
+            run.append((tok, hit[0], hit[1]))
+        elif gk_light(tok) == "και" and run and i + 1 < len(toks) and _greek_number_word(toks[i + 1]):
+            pass
+        else:
+            flush()
+        i += 1
+    flush()
+    return out
+
+
+_EN_UNITS = {"one": 1, "two": 2, "three": 3, "four": 4, "five": 5, "six": 6, "seven": 7, "eight": 8, "nine": 9,
+             "ten": 10, "eleven": 11, "twelve": 12, "thirteen": 13, "fourteen": 14, "fifteen": 15, "sixteen": 16,
+             "seventeen": 17, "eighteen": 18, "nineteen": 19}
+_EN_TENS = {"twenty": 20, "thirty": 30, "forty": 40, "fifty": 50, "sixty": 60, "seventy": 70, "eighty": 80,
+            "ninety": 90}
+_EN_SCALES = {"hundred": 100, "hundreds": 100, "thousand": 1000, "thousands": 1000, "myriad": 10000,
+              "myriads": 10000}
+_EN_ORD = {"first": 1, "second": 2, "third": 3, "fourth": 4, "fifth": 5, "sixth": 6, "seventh": 7, "eighth": 8,
+           "ninth": 9, "tenth": 10, "eleventh": 11, "twelfth": 12, "thirteenth": 13, "fourteenth": 14,
+           "fifteenth": 15, "sixteenth": 16, "seventeenth": 17, "eighteenth": 18, "nineteenth": 19,
+           "twentieth": 20, "thirtieth": 30, "fortieth": 40, "fiftieth": 50, "sixtieth": 60, "seventieth": 70,
+           "eightieth": 80, "ninetieth": 90, "hundredth": 100, "thousandth": 1000}
+_EN_MULT = {"twice": 2, "thrice": 3, "twofold": 2, "threefold": 3, "fourfold": 4, "fivefold": 5,
+            "sixfold": 6, "sevenfold": 7, "tenfold": 10, "thirtyfold": 30, "sixtyfold": 60, "hundredfold": 100}
+#: words that may stand for a number but need not (matched when a number is there, never reported alone)
+_EN_WEAK = {"both": 2, "pair": 2, "pairs": 2, "couple": 2, "double": 2, "twin": 2, "twins": 2,
+            "dozen": 12, "score": 20}
+_EN_WORD_RE = re.compile(r"\d[\d,]*|[A-Za-z]+")
+_EN_MULT_SCALES = {"hundredfold": 100, "thousandfold": 1000}
+#: Psalm 118 (119) stanza markers in the English ('One: Alph.', 'Twenty two: Thau.') -- not text numbers
+_EN_STANZA_RE = re.compile(r"\b(?P<num>[A-Z][a-z]+(?:[ -][a-z]+)?):\s+[A-Z][a-z]{1,8}\.")
+
+
+def english_numbers(text: str) -> List[NumberItem]:
+    """Numbers named in an English text: digits, number words (composed: 'two hundred and thirty',
+    'twenty-seven', 'ten thousand'), ordinals, 'twice'/'sevenfold'.  Verse markers like '[5]' are ignored.
+    Heuristic."""
+    clean = re.sub(r"\[\d+\]", " ", str(text or ""))
+
+    def _stanza(m: "re.Match[str]") -> str:
+        words = re.split(r"[ -]", m.group("num").lower())
+        return " " if all(w in _EN_UNITS or w in _EN_TENS for w in words) else m.group(0)
+    clean = _EN_STANZA_RE.sub(_stanza, clean)
+    toks = [(m.group(0), m.start()) for m in _EN_WORD_RE.finditer(clean)]
+    out: List[NumberItem] = []
+    run: List[Tuple[str, int, str]] = []
+
+    def flush() -> None:
+        if not run:
+            return
+        total = 0
+        current = 0
+        kinds = set()
+        for _w, v, k in run:
+            kinds.add("mult" if k == "mscale" else k)
+            if k in ("scale", "mscale"):
+                if v == 100:
+                    current = (current or 1) * 100
+                else:
+                    total += (current or 1) * v
+                    current = 0
+            else:
+                current += v
+        total += current
+        kind = "ord" if "ord" in kinds else ("mult" if "mult" in kinds else ("digit" if "digit" in kinds else "card"))
+        out.append(NumberItem(total, kind, " ".join(w for w, _v, _k in run), tuple(v for _w, v, _k in run)))
+        run.clear()
+
+    i = 0
+    while i < len(toks):
+        w, _pos = toks[i]
+        lw = w.lower()
+        if w[0].isdigit():
+            flush()
+            try:
+                out.append(NumberItem(int(w.replace(",", "")), "digit", w, (int(w.replace(",", "")),)))
+            except ValueError:
+                pass
+            i += 1
+            continue
+        if (lw in ("tens", "hundreds", "thousands") and i + 2 < len(toks) and toks[i + 1][0].lower() == "of"
+                and toks[i + 2][0].lower() in _EN_SCALES):
+            # 'tens of thousands' = myriads; 'thousands of thousands' (indefinite, by the larger unit)
+            flush()
+            base = {"tens": 10, "hundreds": 100, "thousands": 1000}[lw]
+            val = base * _EN_SCALES[toks[i + 2][0].lower()]
+            out.append(NumberItem(val, "card", " ".join(t for t, _p in toks[i:i + 3]), (val,)))
+            i += 3
+            continue
+        nxt_hyphen = (clean[_pos + len(w): _pos + len(w) + 1] == "-" and i + 1 < len(toks)
+                      and toks[i + 1][0].lower() not in _EN_UNITS and toks[i + 1][0].lower() not in _EN_ORD)
+        if nxt_hyphen and not run and (lw in _EN_UNITS or lw in _EN_TENS):
+            # 'four-footed', 'two-edged', 'ten-stringed': matched when the Greek has it, never reported alone
+            v = _EN_UNITS.get(lw) or _EN_TENS[lw]
+            out.append(NumberItem(v, "weak", w, (v,)))
+            i += 1
+            continue
+        if lw in _EN_UNITS:
+            run.append((w, _EN_UNITS[lw], "card"))
+        elif lw in _EN_TENS:
+            run.append((w, _EN_TENS[lw], "card"))
+        elif lw in _EN_SCALES:
+            run.append((w, _EN_SCALES[lw], "scale"))
+        elif lw in _EN_ORD:
+            run.append((w, _EN_ORD[lw], "ord"))
+            flush()
+        elif lw in _EN_MULT:
+            run.append((w, _EN_MULT[lw], "mult"))
+            flush()
+        elif lw in _EN_MULT_SCALES:
+            run.append((w, _EN_MULT_SCALES[lw], "mscale"))
+            flush()
+        elif lw == "and" and run and i + 1 < len(toks) and (toks[i + 1][0].lower() in _EN_UNITS or
+                                                             toks[i + 1][0].lower() in _EN_TENS or
+                                                             toks[i + 1][0].lower() in _EN_ORD):
+            pass
+        elif lw.endswith("s") and lw[:-1] in _EN_UNITS and lw not in ("ones",):
+            flush()             # 'by sevens', 'in twos'
+            out.append(NumberItem(_EN_UNITS[lw[:-1]], "card", w, (_EN_UNITS[lw[:-1]],)))
+        elif lw.endswith("ies") and lw[:-3] + "y" in _EN_TENS:
+            flush()             # 'by fifties'
+            v = _EN_TENS[lw[:-3] + "y"]
+            out.append(NumberItem(v, "card", w, (v,)))
+        elif lw.endswith("s") and lw[:-1] in _EN_ORD and lw[:-1] not in ("first", "second"):
+            flush()             # 'tenths'
+            v = _EN_ORD[lw[:-1]]
+            out.append(NumberItem(v, "ord", w, (v,)))
+        elif lw in _EN_WEAK:
+            flush()
+            out.append(NumberItem(_EN_WEAK[lw], "weak", w, (_EN_WEAK[lw],)))
+        elif lw in ("a", "an") and i + 1 < len(toks) and toks[i + 1][0].lower() in _EN_SCALES and not run:
+            pass
+        else:
+            flush()
+        i += 1
+    flush()
+    return out
+
+
+#: number kinds never reported on their own (Greek compounds such as τετράπους; English 'both', 'double')
+WEAK_NUMBER_KINDS = frozenset({"compound", "weak"})
+
+
+def _explains(item: NumberItem, others: Sequence[NumberItem]) -> bool:
+    pool: Set[int] = set()
+    values = [o.value for o in others]
+    for o in others:
+        pool.add(o.value)
+        pool.update(o.atoms)
+    if item.value in pool:
+        return True
+    # a number split on the other side ('seventeen' / ἑπτὰ σίκλους καὶ δέκα)
+    if any(values[i] + values[j] == item.value for i in range(len(values)) for j in range(i + 1, len(values))):
+        return True
+    return bool(item.atoms) and all(a in pool for a in item.atoms)
+
+
+def _split_parts(items: Sequence[NumberItem], others: Sequence[NumberItem]) -> Set[int]:
+    """Indexes of items that are two parts of one number on the other side (ἑπτὰ ... καὶ δέκα / 'seventeen')."""
+    targets = {o.value for o in others}
+    out: Set[int] = set()
+    for i in range(len(items)):
+        for j in range(i + 1, len(items)):
+            if items[i].value + items[j].value in targets:
+                out.update((i, j))
+    return out
+
+
+def compare_numbers(english: Sequence[NumberItem], greek: Sequence[NumberItem]) -> Dict[str, Any]:
+    """English-only and Greek-only numbers (value 1 ignored: 'one', 'first', εἷς are pronouns /
+    articles as often as numbers).  A number is explained by the other side when its value, or every one
+    of its parts, occurs there (as a whole number or a part)."""
+    e = [n for n in english if n.value > 1]
+    g = [n for n in greek if n.value > 1]
+    e_split = _split_parts(e, g)
+    g_split = _split_parts(g, e)
+    e_only = [n for i, n in enumerate(e) if n.kind not in WEAK_NUMBER_KINDS and i not in e_split
+              and not _explains(n, g)]
+    g_only = [n for i, n in enumerate(g) if n.kind not in WEAK_NUMBER_KINDS and i not in g_split
+              and not _explains(n, e)]
+    return {"english": [n.to_dict() for n in e], "greek": [n.to_dict() for n in g],
+            "english_only": [n.to_dict() for n in e_only], "greek_only": [n.to_dict() for n in g_only],
+            "agree": not e_only and not g_only}
+
+
+#: Capitalised English words that are not names (pronouns and titles with divine capitals, common
+#: nouns capitalised in place names / titles, interjections).
+ENGLISH_NOT_NAMES = frozenset("""
+I O Oh Lo Thou Thee Thy Thine He Him His Himself Me My Mine Myself You Your Yours We Us Our Ours They Them
+Their She Her It Its Who Whom Whose Which What When Where Why How Who's
+Lord God Gods Most High Almighty Spirit Holy Son Sons Father Word Majesty King Kings Queen Prince Mount
+Mountain Sea River Gate Valley Book Song Law Prophets Ark Tent Testimony Sabbath Passover Christ Messiah
+Savior Saviour Lamb Shepherd Amen Hallelujah Alleluia Diapsalma Selah Behold Look See Now And But For Then
+So Yet Thus The A An In On At By To Of From With As If Not No Yes Therefore Because When While Let May
+Great Living Mighty Creator Redeemer Judge Name Glory Wisdom Presence Kingdom Heaven Heavens Day Days
+Tabernacle Temple Sanctuary House Court Feast Festival Unleavened Bread Atonement Booths Weeks Covenant
+Commandments Scripture Scriptures Gospel Good News Church Synagogue Council Sanhedrin Twelve Seventy
+Highest Ruler Master Teacher Rabbi Sir Lady Mistress Servant Chief Captain Governor Pharaoh Caesar
+Spirit's Lord's God's Christ's Son's Father's Him's Hebrew Greek Latin Aramaic Syriac
+""".split())
+
+_EN_TOKEN_RE = re.compile(r"[A-Za-z][A-Za-z’'\-]*")
+_SENTENCE_START_CHARS = set(".!?“‘\"([⟦—:")
+
+
+def english_names(text: str) -> List[Tuple[str, bool]]:
+    """(name, sentence_initial) of capitalised English words that may be proper names (``ENGLISH_NOT_NAMES``
+    removed, possessive 's stripped)."""
+    t = _strip_brackets(text)
+    out: List[Tuple[str, bool]] = []
+    for m in _EN_TOKEN_RE.finditer(t):
+        w = m.group(0)
+        if not w[0].isupper():
+            continue
+        base = re.sub(r"[’']s$", "", w).strip("’'-")
+        if not base or base in ENGLISH_NOT_NAMES or base.upper() == base and len(base) > 1:
+            continue
+        j = m.start() - 1
+        while j >= 0 and t[j].isspace():
+            j -= 1
+        k = j
+        while k >= 0 and t[k] in "”’\"')]⟧":
+            k -= 1                  # '… is God.” Daniel answered': the quote closes a sentence
+        initial = j < 0 or t[j] in _SENTENCE_START_CHARS or (k < j and (k < 0 or t[k] in ".!?"))
+        out.append((base, initial))
+    return out
+
+
+def english_common_words(eb: "EnglishBook") -> Set[str]:
+    """Lower-case words of an English book (a capitalised 'One', 'Take', 'Light' found here is not a name)."""
+    out: Set[str] = set()
+    for u in eb.verses:
+        out.update(re.findall(r"(?<![A-Za-z])[a-z][a-z’'\-]*", u.text))
+    return {re.sub(r"[’']s$", "", w).strip("’'-") for w in out}
+
+
+_NAME_SUBS = (("ph", "f"), ("th", "t"), ("ch", "k"), ("kh", "k"), ("sh", "s"), ("ts", "s"), ("tz", "s"),
+              ("j", "i"), ("y", "i"), ("c", "k"), ("q", "k"), ("w", "u"), ("v", "b"), ("z", "s"), ("x", "ks"))
+
+
+def name_key(name: str) -> str:
+    """Comparison key of a transliterated or English name."""
+    s = unicodedata.normalize("NFKD", str(name).lower())
+    s = "".join(ch for ch in s if "a" <= ch <= "z")
+    if s.startswith("h") and len(s) > 3:
+        s = s[1:]
+    for a, b in _NAME_SUBS:
+        s = s.replace(a, b)
+    s = re.sub(r"(.)\1+", r"\1", s)
+    return s
+
+
+def name_similarity(a: str, b: str) -> float:
+    """0..1 similarity of two names (full key ratio, or consonant-skeleton ratio when higher)."""
+    ka, kb = name_key(a), name_key(b)
+    if not ka or not kb:
+        return 0.0
+    r1 = difflib.SequenceMatcher(None, ka, kb).ratio()
+    ca, cb = re.sub(r"[aeiou]", "", ka), re.sub(r"[aeiou]", "", kb)
+    r2 = difflib.SequenceMatcher(None, ca, cb).ratio() if ca and cb else 0.0
+    return max(r1, r2 * 0.95)
+
+
+# ---------------------------------------------------------------------------------------------------
+# English words vs pack glosses
+# ---------------------------------------------------------------------------------------------------
+
+_GLOSS_STOP = frozenset("to a an the of be one who which that in on for with by and or from as at it its "
+                        "something someone oneself make do have give get go come put take set very much "
+                        "out up down off over into about all".split())
+
+
+def en_stem(word: str) -> str:
+    w = word.lower().strip("’'")
+    w = re.sub(r"[’']s$", "", w)
+    for suf, rep in (("ies", "y"), ("ied", "y"), ("ing", ""), ("edst", ""), ("est", ""), ("eth", ""),
+                     ("ed", ""), ("es", ""), ("ly", ""), ("s", "")):
+        if w.endswith(suf) and len(w) - len(suf) >= 3:
+            return w[: -len(suf)] + rep
+    return w
+
+
+#: Irregular English verb forms -> base form (so a gloss 'to eat' finds 'ate').  Small, local table.
+_EN_IRREGULAR = {
+    "ate": "eat", "eaten": "eat", "said": "say", "says": "say", "saith": "say", "went": "go", "gone": "go",
+    "came": "come", "saw": "see", "seen": "see", "gave": "give", "given": "give", "took": "take",
+    "taken": "take", "made": "make", "spoke": "speak", "spoken": "speak", "knew": "know", "known": "know",
+    "brought": "bring", "sent": "send", "told": "tell", "found": "find", "heard": "hear", "stood": "stand",
+    "sat": "sit", "fell": "fall", "fallen": "fall", "rose": "rise", "risen": "rise", "drank": "drink",
+    "drunk": "drink", "wrote": "write", "written": "write", "bore": "bear", "born": "bear", "borne": "bear",
+    "began": "begin", "begun": "begin", "left": "leave", "led": "lead", "struck": "strike", "slew": "slay",
+    "slain": "slay", "built": "build", "held": "hold", "kept": "keep", "fought": "fight", "sought": "seek",
+    "taught": "teach", "thought": "think", "fled": "flee", "threw": "throw", "thrown": "throw",
+    "dwelt": "dwell", "lay": "lie", "lain": "lie", "became": "become", "chose": "choose", "chosen": "choose",
+    "forgave": "forgive", "forgiven": "forgive", "hid": "hide", "hidden": "hide", "sold": "sell",
+    "bought": "buy", "caught": "catch", "met": "meet", "paid": "pay", "sang": "sing", "sung": "sing",
+    "swore": "swear", "sworn": "swear", "tore": "tear", "torn": "tear", "wept": "weep", "woke": "wake",
+    "arose": "arise", "arisen": "arise", "men": "man", "women": "woman", "children": "child",
+    "feet": "foot", "teeth": "tooth", "brethren": "brother", "oxen": "ox",
+}
+
+
+def english_stems(text: str) -> Set[str]:
+    out = set()
+    for w in re.findall(r"[A-Za-z]+", str(text or "")):
+        if len(w) < 2:
+            continue
+        out.add(en_stem(w))
+        base = _EN_IRREGULAR.get(w.lower())
+        if base:
+            out.add(en_stem(base))
+    return out
+
+
+#: Pack lemmas whose gloss misses a frequent sense (light key -> extra gloss).  Small, local table.
+EXTRA_GLOSSES = {"ευθυσ": "immediately; at once", "ιδου": "behold; look; see", "λεγω": "say; speak; tell",
+                 "ειπον": "say; speak; tell"}
+
+
+def lemma_gloss(lem: Any) -> str:
+    """A pack lemma's gloss, plus the local EXTRA_GLOSSES entry for its key."""
+    if lem is None:
+        return ""
+    extra = EXTRA_GLOSSES.get(gk_light(getattr(lem, "lemma", "") or ""))
+    gl = str(getattr(lem, "gloss", "") or "")
+    return "%s; %s" % (gl, extra) if extra and gl else (extra or gl)
+
+
+def gloss_words(gloss: str) -> List[str]:
+    words = []
+    for w in re.findall(r"[A-Za-z]+", str(gloss or "").lower()):
+        if len(w) >= 3 and w not in _GLOSS_STOP:
+            words.append(w)
+    return list(OrderedDict.fromkeys(words))
+
+
+def _stem_hit(gloss_word: str, stems: Set[str]) -> bool:
+    g = en_stem(gloss_word)
+    if g in stems:
+        return True
+    if len(g) >= 4:
+        return any(len(s) >= 4 and (s.startswith(g) or g.startswith(s)) for s in stems)
+    return False
+
+
+def gloss_hits(gloss: str, stems: Set[str]) -> List[str]:
+    """Gloss words of ``gloss`` found in the English stems."""
+    return [w for w in gloss_words(gloss) if _stem_hit(w, stems)]
+
+
+# ---------------------------------------------------------------------------------------------------
+# Context
+# ---------------------------------------------------------------------------------------------------
+
+def _irregular_forms() -> Dict[str, str]:
+    """Light-key forms whose stem is not a prefix of the lemma (πάντες -> πᾶς, ἀνδρός -> ἀνήρ)."""
+    third = ("α", "οσ", "ι", "εσ", "ων", "ασ", "ασι", "ασιν", "σι", "σιν")
+    out: Dict[str, str] = {}
+    for f in ("πασ", "πασα", "πασαν", "πασησ", "παση", "πασαι", "πασαισ", "πασασ", "πασων", "πασι", "πασιν",
+              "παν", "παντα", "παντεσ", "παντοσ", "παντι", "παντασ", "παντων", "απασ", "απαντεσ", "απαντα",
+              "απασαν", "απαντασ", "απαντων"):
+        out[f] = "απασ" if f.startswith("απ") else "πασ"
+    for stem, lemma in (("ανδρ", "ανηρ"), ("γυναικ", "γυνη"), ("πατρ", "πατηρ"), ("μητρ", "μητηρ"),
+                        ("θυγατρ", "θυγατηρ"), ("υδατ", "υδωρ"), ("νυκτ", "νυξ"), ("σαρκ", "σαρξ"),
+                        ("χειρ", "χειρ"), ("ποδ", "πουσ"), ("ωτ", "ουσ"), ("γονατ", "γονυ"), ("κυν", "κυων"),
+                        ("αστερ", "αστηρ"), ("ιχθυ", "ιχθυσ"), ("φωτ", "φωσ")):
+        for e in third:
+            out.setdefault(stem + e, lemma)
+    out.update({"γυναιξι": "γυνη", "γυναιξιν": "γυνη", "ανδρασι": "ανηρ", "ανδρασιν": "ανηρ",
+                "πατρασι": "πατηρ", "πατρασιν": "πατηρ", "ποσι": "πουσ", "ποσιν": "πουσ", "νυξι": "νυξ",
+                "σαρξι": "σαρξ", "χερσι": "χειρ", "χερσιν": "χειρ", "ωσι": "ουσ", "ωσιν": "ουσ"})
+    return out
+
+
+_IRREGULAR_FORMS = _irregular_forms()
+
+
+class EnglishCheckContext:
+    """Readers used by ``check_book``: the chapter exports (open gate by default) and the Greek pack."""
+
+    def __init__(self, reader: Optional[ExportsReader] = None, pack: Optional[ConcordancePack] = None, *,
+                 exports_root: Optional[Union[str, Path]] = None, pack_dir: Optional[Union[str, Path]] = None,
+                 open_only: bool = True, lemma_resolver: Optional[Callable[[str], Optional[int]]] = None) -> None:
+        self.reader = reader if reader is not None else ExportsReader(exports_root, open_only=open_only)
+        self.pack = pack if pack is not None else ConcordancePack(pack_dir, langs=("greek",))
+        self.open_only = bool(getattr(self.reader, "open_only", open_only))
+        self.lemma_resolver = lemma_resolver
+        self._index: Optional[Dict[str, List[Tuple[str, int]]]] = None
+
+    @classmethod
+    def coerce(cls, obj: Any) -> "EnglishCheckContext":
+        """A context from ``None``, a context, any object with ``reader`` and ``pack`` attributes (e.g. a
+        ``compare.CompareContext``), a mapping ``{'exports_root', 'pack_dir', 'open_only'}`` or a tuple
+        ``(exports_root, pack_dir)``."""
+        if obj is None:
+            return cls()
+        if isinstance(obj, cls):
+            return obj
+        if hasattr(obj, "reader") and hasattr(obj, "pack"):
+            return cls(obj.reader, obj.pack)
+        if isinstance(obj, Mapping):
+            return cls(exports_root=obj.get("exports_root"), pack_dir=obj.get("pack_dir"),
+                       open_only=bool(obj.get("open_only", True)))
+        if isinstance(obj, (tuple, list)) and len(obj) == 2:
+            return cls(exports_root=obj[0], pack_dir=obj[1])
+        raise TypeError("cannot make an English-check context from %r" % (obj,))
+
+    @property
+    def greek(self):
+        return self.pack.lang("greek")
+
+    def _lemma_index(self) -> Dict[str, List[Tuple[str, int]]]:
+        if self._index is None:
+            idx: Dict[str, List[Tuple[str, int]]] = {}
+            g = self.greek
+            if g.present:
+                for lem in g.lemmas.values():
+                    key = gk_light(lem.lemma)
+                    if len(key) >= 2:
+                        idx.setdefault(key[:2], []).append((key, lem.id))
+            self._index = idx
+        return self._index
+
+    def _by_key(self, key: str, prefer_set: Set[int]) -> Optional[int]:
+        g = self.greek
+        cands = [lid for k, lid in self._lemma_index().get(key[:2], ()) if k == key]
+        if not cands:
+            return None
+        return max(cands, key=lambda lid: (lid in prefer_set, getattr(g.lemmas.get(lid), "verse_count", 0) or 0))
+
+    def resolve(self, token: str, prefer: Iterable[int] = ()) -> Optional[int]:
+        """Pack lemma id of a Greek word (heuristic prefix rule; ``None`` when unresolved).
+
+        A lemma matches when the word and the lemma's light key share a prefix of at least 3 letters that
+        covers all of the lemma's key but its last two letters (or, for a lemma filed under the verse,
+        at least 5 letters), and the word runs on past that prefix by at most 5 letters (and no more than the
+        key's length) for a lemma filed under the verse (``prefer``), at most 3 (and less than the key's
+        length) otherwise -- so εἰσελθών is not εἰς, πάντες not παντελῶς; a small table maps irregular
+        stems (πάντες -> πᾶς, ἀνδρός -> ἀνήρ);
+        lemmas filed under the verse win, then the longest prefix, then the most frequent lemma."""
+        if self.lemma_resolver is not None:
+            return self.lemma_resolver(token)
+        t = gk_light(token).strip(_APOSTROPHES)
+        if len(t) < 3:
+            return None
+        g = self.greek
+        if not g.present:
+            return None
+        prefer_set = set(prefer)
+        irregular = _IRREGULAR_FORMS.get(t)
+        if irregular:
+            hit = self._by_key(irregular, prefer_set)
+            if hit is not None:
+                return hit
+        best: Optional[Tuple[int, int, int, int]] = None
+        for key, lid in self._lemma_index().get(t[:2], ()):
+            cp = 0
+            for a, b in zip(t, key):
+                if a != b:
+                    break
+                cp += 1
+            preferred = lid in prefer_set
+            if cp < 3:
+                continue
+            if preferred:
+                if not (cp >= len(key) - 2 or cp >= 5) or len(t) - cp > min(5, len(key)):
+                    continue
+            elif cp < len(key) - 2 or len(t) - cp > min(3, len(key) - 1):
+                continue
+            lem = g.lemmas.get(lid)
+            score = (1 if lid in prefer_set else 0, cp, -abs(len(key) - len(t)), lem.verse_count if lem else 0)
+            if best is None or score > best[:4]:
+                best = score + (lid,)  # type: ignore[assignment]
+        return best[4] if best else None  # type: ignore[index]
+
+
+# ---------------------------------------------------------------------------------------------------
+# Report records
+# ---------------------------------------------------------------------------------------------------
+
+@dataclass(frozen=True)
+class Finding:
+    kind: str
+    saints: Tuple[Ref, ...]
+    english_labels: Tuple[str, ...]
+    greek_refs: Tuple[Ref, ...]
+    status: str
+    reason: str
+    method: str = RULE                       # 'rule' | 'heuristic'
+    detail: Mapping[str, Any] = field(default_factory=lambda: MappingProxyType({}))
+    base_difference: Optional[Mapping[str, Any]] = None
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"kind": self.kind, "saints": [list(r) for r in self.saints],
+                "english_labels": list(self.english_labels), "greek_refs": [list(r) for r in self.greek_refs],
+                "status": self.status, "reason": self.reason, "method": self.method,
+                "detail": _plain(self.detail),
+                "base_difference": _plain(self.base_difference) if self.base_difference else None}
+
+
+def _plain(obj: Any) -> Any:
+    if isinstance(obj, (MappingProxyType, dict)):
+        return {k: _plain(v) for k, v in obj.items()}
+    if isinstance(obj, (list, tuple)):
+        return [_plain(x) for x in obj]
+    if isinstance(obj, set):
+        return sorted(_plain(x) for x in obj)
+    return obj
+
+
+@dataclass(frozen=True)
+class VerseRow:
+    """One Saints verse: which English units and which Studio Greek verses stand for it."""
+
+    saints: Ref
+    anchor: int
+    english_labels: Tuple[str, ...]
+    english_shared: bool
+    greek_status: str
+    greek_reason: str
+    greek_refs: Tuple[Ref, ...]
+    greek_cardinality: str
+    mapping_status: str
+    mapping_reason: str
+    group: int
+
+    def to_dict(self) -> Dict[str, Any]:
+        return {"saints": list(self.saints), "anchor": self.anchor, "english_labels": list(self.english_labels),
+                "english_shared": self.english_shared, "greek": {
+                    "status": self.greek_status, "reason": self.greek_reason,
+                    "refs": [list(r) for r in self.greek_refs], "cardinality": self.greek_cardinality,
+                    "mapping_status": self.mapping_status, "mapping_reason": self.mapping_reason},
+                "group": self.group}
+
+
+@dataclass(frozen=True)
+class EnglishBookReport:
+    book: str
+    english: Optional[EnglishBook]
+    english_status: str                      # 'present' | 'missing_data'
+    critical_text_base: Mapping[str, Any]
+    base_difference: Optional[Mapping[str, Any]]
+    rows: Tuple[VerseRow, ...]
+    findings: Tuple[Finding, ...]
+    summary: Mapping[str, Any]
+    open_only: bool = True
+
+    def findings_of(self, kind: str) -> List[Finding]:
+        return [f for f in self.findings if f.kind == kind]
+
+    def findings_at(self, chapter: int, verse: int) -> List[Finding]:
+        return [f for f in self.findings if (chapter, verse) in f.saints]
+
+    def row(self, chapter: int, verse: int) -> Optional[VerseRow]:
+        for r in self.rows:
+            if r.saints == (chapter, verse):
+                return r
+        return None
+
+    def to_dict(self, include_text: bool = False) -> Dict[str, Any]:
+        eng = self.english.to_dict(include_text) if self.english is not None else None
+        return {"schema": "saints-trilingual-english-check/v1", "label": LABEL, "book": self.book,
+                "english_status": self.english_status, "english": eng,
+                "english_distribution": self.english.distribution if self.english is not None else None,
+                "critical_text_base": _plain(self.critical_text_base),
+                "base_difference": _plain(self.base_difference) if self.base_difference else None,
+                "open_only": self.open_only, "rows": [r.to_dict() for r in self.rows],
+                "findings": [f.to_dict() for f in self.findings], "summary": _plain(self.summary),
+                "rules": {"rival_reading": RIVAL_RULE % int(RIVAL_OMISSION_MIN_COVERAGE * 100),
+                          "name_threshold": NAME_THRESHOLD}}
+
+
+# ---------------------------------------------------------------------------------------------------
+# Critical-text base
+# ---------------------------------------------------------------------------------------------------
+
+def critical_text_base(ctx: EnglishCheckContext, book: str) -> Dict[str, Any]:
+    """What the Studio Greek critical text of ``book`` is based on, read from its first chapter export
+    (``orthographic_base``, ``versification_anchor``, voting and apparatus-only witnesses) with the fixed
+    description of the stream (Swete-based OT; Theodotion Daniel; eclectic NT)."""
+    b = book_info(book)
+    nt = b.testament.upper().startswith("N") or b.order >= 44
+    files = ctx.reader.chapter_files("greek", b.slug)
+    meta: Dict[str, Any] = {}
+    voting: List[str] = []
+    app: List[str] = []
+    src = None
+    if files:
+        first = min(files)
+        ch = ctx.reader.chapter("greek", b.slug, first)
+        if ch.present:
+            meta = thaw(ch.meta)
+            voting = [w.siglum for w in ch.admitted_witnesses]
+            app = [w.siglum for w in ch.apparatus_witnesses]
+            src = ch.path
+    if nt:
+        base_id = "studio_greek_nt"
+        label = ("Studio Greek critical text (NT): eclectic, voted by %s; orthographic base %s, versification "
+                 "anchor %s; NA28 enters only as an apparatus-only witness (STEPBible TAGNT)"
+                 % (", ".join(voting) or "SRGNT, SBLGNT, BHP, Nestle1904, RP2018, TR, B, א",
+                    meta.get("orthographic_base") or "SBLGNT", meta.get("versification_anchor") or "SBLGNT"))
+    else:
+        base_id = "studio_greek_ot_swete"
+        label = ("Studio Greek critical text (OT): eclectic over the Swete family (Codex B; orthographic base %s) "
+                 "and Sixtine/Brenton (versification anchor %s)"
+                 % (meta.get("orthographic_base") or "Swete-Amicarelli",
+                    meta.get("versification_anchor") or "Sixtine/Brenton"))
+        if b.slug == "daniel":
+            base_id = "studio_greek_theodotion_daniel"
+            label += "; Daniel is Theodotion (the Old Greek is an apparatus-only witness, OG-Daniel)"
+        if b.slug == "judges":
+            label += "; Judges is the B text"
+    return {"id": base_id, "label": label, "orthographic_base": meta.get("orthographic_base"),
+            "versification_anchor": meta.get("versification_anchor"), "voting_witnesses": voting,
+            "apparatus_witnesses": app, "source": src,
+            "note": "read from the committed chapter export" if src else "no chapter export found; fixed description"}
+
+
+def _base_difference(stated: Optional[Mapping[str, str]], ct: Mapping[str, Any], slug: str) -> Dict[str, Any]:
+    if not stated:
+        return {"kind": "base_unstated", "english_base": None, "critical_text_base": ct["label"],
+                "note": "the English file states no base; Saints.Bible translates Rahlfs–Hanhart (versification "
+                        "docstring), which is not asserted for this file"}
+    note = "a difference of base, not a translation error"
+    if stated.get("id") == BASE_OG_DANIEL:
+        note = ("the English translates the Old Greek of Daniel; the Studio Greek Daniel is Theodotion (OG-Daniel "
+                "is an apparatus-only witness there) — " + note)
+    elif stated.get("id") == BASE_NA28:
+        note = "NA28 against the Studio's eclectic NT text (NA28 is apparatus-only there) — " + note
+    else:
+        note = "Rahlfs–Hanhart against the Swete-based (Codex B) Studio text — " + note
+        if slug == "daniel":
+            note += " (the Studio Greek Daniel is Theodotion; which Greek Daniel the English follows is not stated)"
+    sigla = list(ct.get("voting_witnesses") or []) + list(ct.get("apparatus_witnesses") or [])
+    return {"kind": "base_difference", "english_base": stated.get("label"), "english_base_id": stated.get("id"),
+            "english_base_line": stated.get("line"), "critical_text_base": ct["label"],
+            "critical_text_base_id": ct["id"],
+            "english_base_witness_sigla": english_base_witnesses(stated.get("id"), sigla), "note": note}
+
+
+def english_base_witnesses(base_id: Optional[str], sigla: Iterable[str]) -> List[str]:
+    """Sigla among ``sigla`` that stand for the English's stated base (OG Daniel -> 'OG-Daniel'; NA28 ->
+    'NA28 (TAGNT)'; Rahlfs–Hanhart -> a 'Rahlfs' siglum, which the open gate never admits)."""
+    probe = {BASE_OG_DANIEL: r"\bOG\b", BASE_NA28: r"NA28", BASE_RAHLFS: r"Rahlfs"}.get(base_id or "")
+    if not probe:
+        return []
+    return sorted({str(s) for s in sigla if re.search(probe, str(s))})
+
+
+# ---------------------------------------------------------------------------------------------------
+# Apparatus
+# ---------------------------------------------------------------------------------------------------
+
+def _is_om(reading: str) -> bool:
+    r = str(reading or "").strip().lower().rstrip(".")
+    return r in ("", "om", "omit", "omits")
+
+
+def classify_unit(lemma: str, reading: str) -> str:
+    """'orthographic' | 'word_order' | 'function_words' | 'content' for an adopted text vs one variant."""
+    a = [gk_ortho(t) for t in greek_tokens("" if _is_om(lemma) else lemma)]
+    b = [gk_ortho(t) for t in greek_tokens("" if _is_om(reading) else reading)]
+    a = [x for x in a if x]
+    b = [x for x in b if x]
+    if a == b:
+        return "orthographic"
+    if sorted(a) == sorted(b):
+        return "word_order"
+    ca = [x for x in a if gk_light_from_ortho(x) not in GREEK_FUNCTION_WORDS]
+    cb = [x for x in b if gk_light_from_ortho(x) not in GREEK_FUNCTION_WORDS]
+    if sorted(ca) == sorted(cb):
+        return "function_words"
+    return "content"
+
+
+def gk_light_from_ortho(key: str) -> str:
+    """Map an orthographic key back onto the function-word list's alphabet (approximate inverse)."""
+    return _FUNCTION_ORTHO.get(key, key)
+
+
+_FUNCTION_ORTHO = {gk_ortho(w): w for w in GREEK_FUNCTION_WORDS}
+_NEGATION_ORTHO = {gk_ortho(w) for w in _GREEK_NEGATIONS}
+
+
+def _content_tokens(text: str) -> List[Tuple[str, str]]:
+    """(surface, ortho key) of the content words of a reading."""
+    out = []
+    for t in greek_tokens("" if _is_om(text) else text):
+        k = gk_ortho(t)
+        if not k:
+            continue
+        if k in _FUNCTION_ORTHO and k not in _NEGATION_ORTHO:
+            continue
+        out.append((t, k))
+    return out
+
+
+#: ortho keys at least this similar (difflib ratio) count as one word spelt two ways when the pack does
+#: not tell them apart (manuscript spellings: καμηλου / καμελου, ικανοσ / κανοσ).  Heuristic.
+SPELLING_SIMILARITY = 0.8
+
+
+def _same_word(a: str, b: str, lid_a: Optional[int] = None, lid_b: Optional[int] = None) -> bool:
+    if a == b:
+        return True
+    if lid_a is not None and lid_b is not None:
+        return lid_a == lid_b
+    cp = 0
+    for x, y in zip(a, b):
+        if x != y:
+            break
+        cp += 1
+    if cp >= 4 and cp >= min(len(a), len(b)) - 3:
+        return True
+    return (min(len(a), len(b)) >= 4 and
+            difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= SPELLING_SIMILARITY)
+
+
+_EXPANSION_RE = re.compile(r"^(?P<raw>.*?)\s*\(=\s*(?P<exp>[^()]*)\)\s*$", re.S)
+
+
+def reading_for_compare(reading: str) -> str:
+    """A reading as compared: a transcription given with its expansion ('θυ̅ (= θεοῦ)') is compared in
+    the expanded form; the reading itself is reported verbatim."""
+    m = _EXPANSION_RE.match(str(reading or ""))
+    return m.group("exp") if m else str(reading or "")
+
+
+def _diff_content(ctx: EnglishCheckContext, adopted: str, reading: str,
+                  prefer: Iterable[int]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Content words only in the adopted text / only in the reading (same pack lemma or same stem pair off)."""
+    pref = list(prefer)
+    a = [(s, k, ctx.resolve(s, pref)) for s, k in _content_tokens(adopted)]
+    b = [(s, k, ctx.resolve(s, pref)) for s, k in _content_tokens(reading)]
+    used = [False] * len(b)
+    a_only = []
+    for s, k, lid in a:
+        hit = None
+        for j, (s2, k2, lid2) in enumerate(b):
+            if used[j]:
+                continue
+            if _same_word(k, k2, lid, lid2):
+                hit = j
+                break
+        if hit is None:
+            a_only.append((s, k, lid))
+        else:
+            used[hit] = True
+    b_only = [b[j] for j in range(len(b)) if not used[j]]
+    g = ctx.greek
+
+    def info(items):
+        out = []
+        for s, _k, lid in items:
+            lem = g.lemmas.get(lid) if (lid is not None and g.present) else None
+            out.append({"word": s, "lemma_id": lid, "lemma": lem.lemma if lem else None,
+                        "gloss": lemma_gloss(lem) if lem else None, "pos": lem.pos if lem else None})
+        return out
+    return info(a_only), info(b_only)
+
+
+def _gloss_phrase(items: Sequence[Mapping[str, Any]]) -> str:
+    gl = [str(i["gloss"]) for i in items if i.get("gloss")]
+    return (" [gloss: %s]" % "; ".join(OrderedDict.fromkeys(gl))) if gl else ""
+
+
+def draft_note(lemma: str, reading: str, sigla: Sequence[str], a_only: Sequence[Mapping[str, Any]],
+               b_only: Sequence[Mapping[str, Any]], apparatus_only: Sequence[str] = ()) -> str:
+    """DRAFT English apparatus note ('Some Greek witnesses read X (sigla) for Y')."""
+    sig = ", ".join(sigla) or "unnamed witnesses"
+    if apparatus_only:
+        sig += "; apparatus-only: %s" % ", ".join(apparatus_only)
+    lem = str(lemma or "").strip()
+    rd = str(reading or "").strip()
+    if _is_om(rd):
+        return "DRAFT: Some Greek witnesses omit %s%s (%s)." % (lem, _gloss_phrase(a_only), sig)
+    if _is_om(lem):
+        return "DRAFT: Some Greek witnesses add %s%s (%s)." % (rd, _gloss_phrase(b_only), sig)
+    return "DRAFT: Some Greek witnesses read %s%s (%s) for %s%s." % (rd, _gloss_phrase(b_only), sig, lem,
+                                                                     _gloss_phrase(a_only))
+
+
+# ---------------------------------------------------------------------------------------------------
+# check_book
+# ---------------------------------------------------------------------------------------------------
+
+class _UF:
+    def __init__(self) -> None:
+        self.parent: Dict[Ref, Ref] = {}
+
+    def find(self, x: Ref) -> Ref:
+        self.parent.setdefault(x, x)
+        while self.parent[x] != x:
+            self.parent[x] = self.parent[self.parent[x]]
+            x = self.parent[x]
+        return x
+
+    def union(self, a: Ref, b: Ref) -> None:
+        ra, rb = self.find(a), self.find(b)
+        if ra != rb:
+            self.parent[max(ra, rb)] = min(ra, rb)
+
+
+def _ordered_unique(items: Iterable[Any]) -> List[Any]:
+    return list(OrderedDict.fromkeys(items))
+
+
+def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook, str, Path]], *,
+               chapters: Optional[Iterable[int]] = None, apparatus: bool = True) -> EnglishBookReport:
+    """Check the Saints English of ``book`` against the Studio Greek critical text (see module docstring).
+
+    ``ctx_or_paths``: an ``EnglishCheckContext``, anything with ``reader`` / ``pack`` attributes, a mapping
+    ``{'exports_root', 'pack_dir', 'open_only'}``, a tuple ``(exports_root, pack_dir)`` or ``None``
+    (committed exports and pack, open gate on).  ``english``: an ``EnglishBook``, a file / directory path
+    (``load_english``) or ``None`` (English ``missing_data``).  ``chapters`` restricts the Saints chapters
+    checked.  Pure: returns a report, writes nothing.
+    """
+    ctx = EnglishCheckContext.coerce(ctx_or_paths)
+    slug = book_info(book).slug
+    eb: Optional[EnglishBook]
+    if english is None or isinstance(english, EnglishBook):
+        eb = english
+    else:
+        try:
+            eb = load_english(english, slug)
+        except EnglishSourceMissing:
+            eb = None
+    if eb is not None and eb.book != slug:
+        raise ValueError("English book %s given for %s" % (eb.book, slug))
+    chap_filter = set(int(c) for c in chapters) if chapters is not None else None
+    ct = critical_text_base(ctx, slug)
+    bdiff = _base_difference(eb.stated_base if eb else None, ct, slug) if eb is not None else None
+    tag = MappingProxyType(dict(bdiff)) if bdiff else None
+    base_sigla = set((bdiff or {}).get("english_base_witness_sigla") or [])
+    # words the English writes in lower case somewhere are common words, not names, when capitalised
+    common_words = english_common_words(eb) if eb is not None else set()
+    findings: List[Finding] = []
+
+    def add(kind: str, saints: Sequence[Ref], labels: Sequence[str], grefs: Sequence[Ref], status: str,
+            reason: str, method: str = RULE, **detail: Any) -> None:
+        findings.append(Finding(kind, tuple(saints), tuple(labels), tuple(grefs), status, reason, method,
+                                MappingProxyType(detail), tag))
+
+    # --- Saints verses and their Greek -------------------------------------------------------------
+    verses = [r for r in saints_verses(slug) if chap_filter is None or r[0] in chap_filter]
+    by_anchor = eb.by_anchor() if eb is not None else {}
+    units = list(eb.verses) if eb is not None else []
+    unit_index = {id(u): i for i, u in enumerate(units)}
+    greek: Dict[Ref, Any] = {}
+    maps: Dict[Ref, Any] = {}
+    for (c, v) in verses:
+        row = mapping.saints_row(slug, c, v)
+        maps[(c, v)] = row["greek"]
+        greek[(c, v)] = mapping.row_texts(row, ctx.reader)["greek"]
+
+    # --- groups -------------------------------------------------------------------------------------
+    uf = _UF()
+    for r in verses:
+        uf.find(r)
+    vset = set(verses)
+    for u in units:
+        anchors = [a for a in u.anchors if a in vset]
+        for a in anchors[1:]:
+            uf.union(anchors[0], a)
+    ref_owner: Dict[Ref, Ref] = {}
+    for r in verses:
+        for gref in maps[r].refs:
+            if gref in ref_owner:
+                uf.union(ref_owner[gref], r)
+            else:
+                ref_owner[gref] = r
+    groups: "OrderedDict[Ref, List[Ref]]" = OrderedDict()
+    for r in verses:
+        groups.setdefault(uf.find(r), []).append(r)
+    group_id = {r: i for i, (root, members) in enumerate(groups.items()) for r in members}
+
+    rows: List[VerseRow] = []
+    for r in verses:
+        m = maps[r]
+        lt = greek[r]
+        eu = by_anchor.get(r, [])
+        rows.append(VerseRow(r, encode_anchor(slug, r[0], r[1]), tuple(u.label for u in eu),
+                             any(len(u.anchors) > 1 for u in eu), lt.status, lt.reason, tuple(m.refs),
+                             m.cardinality, m.status, m.reason, group_id[r]))
+
+    # --- presence -----------------------------------------------------------------------------------
+    english_status = PRESENT if eb is not None else STATUS_MISSING_DATA
+    if eb is None:
+        add("english_book_missing", verses[:1], (), (), STATUS_MISSING_DATA, "no_english_source",
+            note="no Saints English file was given or found for this book")
+    for r in verses:
+        m = maps[r]
+        lt = greek[r]
+        eu = by_anchor.get(r, [])
+        labels = [u.label for u in eu]
+        gpresent = lt.status not in (STATUS_MISSING_DATA, STATUS_MISSING_MATERIAL)
+        mapping_info = {"mapping_status": m.status, "mapping_reason": m.reason, "cardinality": m.cardinality,
+                        "shared": [{"ref": list(k), "targets": [list(t) for t in ts]} for k, ts in m.shared.items()],
+                        "notes": list(m.notes)}
+        if eu and not gpresent:
+            add("english_without_studio_greek", [r], labels, m.refs, lt.status, lt.reason, **mapping_info)
+        elif eb is not None and not eu and gpresent:
+            add("studio_greek_without_english", [r], (), m.refs, STATUS_MISSING_MATERIAL,
+                "english_has_no_unit_for_this_saints_verse", greek_status=lt.status, **mapping_info)
+        elif eb is not None and not eu and not gpresent:
+            add("saints_verse_without_text", [r], (), m.refs, lt.status, lt.reason,
+                english="no unit", **mapping_info)
+    for u in units:
+        mp = u.mapping
+        if not mp.anchors:
+            if chap_filter is not None and u.heading_chapter is not None and u.heading_chapter not in chap_filter:
+                continue
+            status = STATUS_MISSING_DATA if mp.reason == "outside_saints_numbering" else STATUS_MISSING_MATERIAL
+            hint = {"unnumbered_prologue": "Studio Greek Sir 1:1 holds the Prologue and maps to no Saints verse",
+                    "outside_saints_numbering": "the Studio Greek has no Susanna / Bel and the Dragon",
+                    "unnumbered_preface": "no Theodotion counterpart (the Old Greek's preface to Daniel 5)"}.get(mp.reason, "")
+            add("english_unit_without_saints_anchor", (), [u.label], (), status, mp.reason,
+                section=mp.section, unplaced=[list(x) for x in mp.unplaced], studio_greek=hint,
+                notes=list(mp.notes))
+            continue
+        if chap_filter is not None and not any(a[0] in chap_filter for a in mp.anchors):
+            continue
+        if len(mp.anchors) > 1:
+            add("english_unit_spans_several_saints_verses", mp.anchors, [u.label], (), STATUS_UNCERTAIN,
+                mp.reason, targets=[list(a) for a in mp.anchors], kind_of_label=mp.kind, notes=list(mp.notes))
+        if mp.kind == "subverse":
+            add("english_label_folded", mp.anchors, [u.label], (), STATUS_ALIGNED, mp.reason,
+                subverse=mp.subverse, base_verse=list(mp.anchors[0]))
+        if mp.alt_refs:
+            add("english_second_numbering_kept", mp.anchors, [u.label], (), STATUS_ALIGNED,
+                "compound_label_second_part_not_anchored", alt_refs=list(mp.alt_refs), notes=list(mp.notes))
+        if mp.unplaced and mp.anchors:
+            add("english_label_part_without_saints_verse", mp.anchors, [u.label], (), STATUS_UNCERTAIN,
+                "label_part_not_in_saints_numbering", unplaced=[list(x) for x in mp.unplaced])
+    for uv in mapping.unmapped_source_verses("greek", slug):
+        if chap_filter is not None and uv.ref[0] not in chap_filter:
+            continue
+        add("studio_greek_source_verse_without_saints_anchor", [uv.after_saints] if uv.after_saints != (0, 0) else (),
+            (), [uv.ref], uv.status, uv.reason, source_kind=uv.kind, after_saints=list(uv.after_saints),
+            extra_site_anchor=list(uv.extra_site_anchor) if uv.extra_site_anchor else None)
+
+    # --- content checks per group ---------------------------------------------------------------------
+    stats = Counter()
+    g_pack = ctx.greek
+    pack_ok = g_pack.present and g_pack.postings_status == PRESENT
+    for root, members in groups.items():
+        eus = sorted({id(u): u for r in members for u in by_anchor.get(r, [])}.values(), key=lambda u: unit_index[id(u)])
+        lookups = []
+        seen_refs: Set[Ref] = set()
+        for r in members:
+            for lk in greek[r].lookups:
+                key = (lk.chapter, lk.verse)
+                if lk.status == PRESENT and key not in seen_refs:
+                    seen_refs.add(key)
+                    lookups.append(lk)
+        if not eus or not lookups:
+            continue
+        stats["groups_compared"] += 1
+        labels = [u.label for u in eus]
+        grefs = [(lk.chapter, lk.verse) for lk in lookups]
+        uncertain = (any(greek[r].status == STATUS_UNCERTAIN for r in members) or len(members) > 1
+                     or any(len(u.anchors) > 1 for u in eus))
+        gstatus = STATUS_UNCERTAIN if uncertain else STATUS_ALIGNED
+        e_text = " ".join(u.text for u in eus)
+        g_text = " ".join(lk.text for lk in lookups)
+        records = [lk.record for lk in lookups if lk.record is not None]
+        lemma_ids: Set[int] = set()
+        if pack_ok:
+            for r in members:
+                lemma_ids |= set(g_pack.verse_lemmas(slug, r[0], r[1]))
+        stems = english_stems(e_text)
+        if any(u.diapsalma for u in eus):
+            stems |= {en_stem("pause"), "diapsalma"}      # διάψαλμα, glossed 'a pause'
+
+        # brackets
+        e_br = [u.label for u in eus if u.bracket]
+        g_br = [cv(ref) for ref, rec in zip(grefs, records) if rec.bracketed or rec.has_bracketed_text]
+        if e_br or g_br:
+            reason = "both" if (e_br and g_br) else ("english_only" if e_br else "greek_only")
+            add("bracketed_text", members, labels, grefs, gstatus, reason,
+                english_bracketed=e_br, greek_bracketed=g_br,
+                english_whole=[u.label for u in eus if u.bracket == "whole"],
+                greek_whole=[cv(ref) for ref, rec in zip(grefs, records) if rec.bracketed])
+
+        # diapsalma
+        e_dia = any(u.diapsalma for u in eus)
+        g_dia = any(gk_light(t).startswith("διαψαλμ") for t in greek_tokens(g_text))
+        if e_dia != g_dia:
+            add("diapsalma_mismatch", members, labels, grefs, gstatus,
+                "english_only" if e_dia else "greek_only", english=e_dia, greek=g_dia)
+
+        # numbers
+        en_nums = english_numbers(e_text)
+        gk_nums = greek_numbers(g_text)
+        cmpn = compare_numbers(en_nums, gk_nums)
+        stats["groups_with_numbers"] += 1 if (cmpn["english"] or cmpn["greek"]) else 0
+        if not cmpn["agree"]:
+            in_app = []
+            for item in cmpn["english_only"]:
+                for rec, ref in zip(records, grefs):
+                    for unit in thaw(rec.apparatus):
+                        for var in unit.get("variants") or []:
+                            vals = [n.value for n in greek_numbers(str(var.get("reading") or ""))]
+                            vals += [a for n in greek_numbers(str(var.get("reading") or "")) for a in n.atoms]
+                            if item["value"] in vals:
+                                in_app.append({"value": item["value"], "greek_ref": list(ref),
+                                               "reading": var.get("reading"), "witnesses": list(var.get("witnesses") or [])})
+            add("number_mismatch", members, labels, grefs, gstatus,
+                "english_only" if cmpn["english_only"] and not cmpn["greek_only"] else
+                ("greek_only" if cmpn["greek_only"] and not cmpn["english_only"] else "both_sides"),
+                HEURISTIC, english_only=cmpn["english_only"], greek_only=cmpn["greek_only"],
+                english_numbers=cmpn["english"], greek_numbers=cmpn["greek"], found_in_apparatus=in_app,
+                implementation="local to english.py (compare.py's number logic was not stable when written)")
+
+        # names
+        if pack_ok:
+            gnames = []
+            for lid in sorted(lemma_ids):
+                lem = g_pack.lemmas.get(lid)
+                if lem is not None and lem.pos == "PROPN":
+                    gnames.append(lem)
+            enames = english_names(e_text)
+            matched = []
+            e_unmatched = []
+            g_used: Set[int] = set()
+            for name, initial in _ordered_unique(enames):
+                best = (0.0, None)
+                for lem in gnames:
+                    glosses = [x.strip() for x in re.split(r"[;,/]", lem.gloss or "") if x.strip()]
+                    sc = 1.0 if any(name.lower() == x.lower() for x in glosses) else max(
+                        [name_similarity(name, lem.translit or lem.lemma)] +
+                        [name_similarity(name, x) for x in glosses])
+                    if sc > best[0]:
+                        best = (sc, lem)
+                if best[1] is not None and best[0] >= NAME_THRESHOLD:
+                    matched.append({"english": name, "greek": best[1].lemma, "score": round(best[0], 3)})
+                    g_used.add(best[1].id)
+                elif not initial and name.lower() not in common_words:
+                    e_unmatched.append(name)
+            g_unmatched = []
+            for lem in gnames:
+                if lem.id in g_used:
+                    continue
+                glosses = [x.strip() for x in re.split(r"[;,/]", lem.gloss or "") if x.strip()]
+                sc = max([0.0] + [name_similarity(n, lem.translit or lem.lemma) for n, _i in enames] +
+                         [name_similarity(n, x) for n, _i in enames for x in glosses] +
+                         [1.0 for x in glosses if len(x) >= 3 and
+                          re.search(r"\b%s\b" % re.escape(x), e_text, re.I)])
+                if sc < NAME_THRESHOLD:
+                    g_unmatched.append({"lemma": lem.lemma, "gloss": lem.gloss, "translit": lem.translit})
+            e_unmatched = _ordered_unique(e_unmatched)
+            if e_unmatched or g_unmatched:
+                add("name_unmatched", members, labels, grefs, gstatus,
+                    "both_sides" if (e_unmatched and g_unmatched) else ("english_only" if e_unmatched else "greek_only"),
+                    HEURISTIC, english_only=e_unmatched, greek_only=g_unmatched, matched=matched,
+                    threshold=NAME_THRESHOLD)
+
+        # gloss coverage of the verse (statistic used by the rival-omission rule)
+        verse_gloss_hits = 0
+        verse_glossed = 0
+        gloss_owner: Dict[str, Set[int]] = {}
+        for lid in lemma_ids:
+            lem = g_pack.lemmas.get(lid)
+            if lem is None:
+                continue
+            words = gloss_words(lemma_gloss(lem))
+            for w in words:
+                gloss_owner.setdefault(en_stem(w), set()).add(lid)
+            if words:
+                verse_glossed += 1
+                if gloss_hits(lemma_gloss(lem), stems):
+                    verse_gloss_hits += 1
+        coverage = (verse_gloss_hits / verse_glossed) if verse_glossed else None
+
+        # apparatus
+        if not apparatus:
+            continue
+        for rec, ref in zip(records, grefs):
+            app_only_sigla = set()
+            ch = ctx.reader.chapter("greek", slug, ref[0])
+            if ch.present:
+                app_only_sigla = {w.siglum for w in ch.apparatus_witnesses}
+            for ui, unit in enumerate(thaw(rec.apparatus)):
+                lemma = str(unit.get("lemma") or "")
+                for var in unit.get("variants") or []:
+                    reading = str(var.get("reading") or "")
+                    compared = reading_for_compare(reading)
+                    sigla = [str(s) for s in var.get("witnesses") or []]
+                    stats["apparatus_variants"] += 1
+                    cls = classify_unit(lemma, compared)
+                    stats["apparatus_" + cls] += 1
+                    if cls != "content":
+                        continue
+                    a_only, b_only = _diff_content(ctx, lemma, compared, lemma_ids)
+                    if not a_only and not b_only:
+                        stats["apparatus_same_lemmas"] += 1
+                        continue
+                    stats["apparatus_translation_impact"] += 1
+                    app_only = [s for s in sigla if s in app_only_sigla]
+                    singular = len(sigla) == 1 and sigla[0] in app_only_sigla
+                    if singular:
+                        stats["apparatus_translation_impact_singular"] += 1
+                    note = draft_note(lemma, reading, sigla, a_only, b_only, app_only)
+                    add("apparatus_translation_impact", members, labels, [ref], gstatus, "content_lemma_differs",
+                        RULE, unit_index=ui, lemma=lemma, reading=reading, witnesses=sigla,
+                        lemma_witnesses=[str(s) for s in unit.get("lemma_witnesses") or []],
+                        apparatus_only_witnesses=app_only, variant_type=unit.get("variant_type") or "",
+                        singular_apparatus_witness=singular,
+                        adopted_only=a_only, reading_only=b_only, draft_note=note)
+                    # rival heuristic
+                    # adopted words count only when their lemma is filed under the verse in the pack (a
+                    # prefix guess outside the verse's lemmas is not trusted: γενέσθαι is not γένεσις)
+                    a_hits = {i["lemma_id"]: gloss_hits(i["gloss"], stems) for i in a_only
+                              if i.get("gloss") and gloss_words(i["gloss"]) and i["lemma_id"] in lemma_ids}
+                    b_hits = {}
+                    for i in b_only:
+                        # a rival word whose lemma the adopted verse already has (a word moved, or said
+                        # twice) is no evidence: the English can be rendering the adopted occurrence
+                        if not i.get("gloss") or i["lemma_id"] in lemma_ids:
+                            continue
+                        hits = [w for w in gloss_hits(i["gloss"], stems)
+                                if not (gloss_owner.get(en_stem(w), set()) - {i["lemma_id"]})]
+                        if hits:
+                            b_hits[i["lemma_id"]] = hits
+                    a_any = any(h for h in a_hits.values())
+                    base_wit = bool(base_sigla.intersection(sigla))
+                    rule = None
+                    if b_hits and not a_any and (a_hits or not _content_tokens(lemma)):
+                        rule = "rival_gloss_in_english"
+                    elif (_is_om(reading) and a_hits and not a_any and coverage is not None
+                          and coverage >= RIVAL_OMISSION_MIN_COVERAGE):
+                        rule = "rival_omission"
+                    if rule and singular and not base_wit:
+                        # one manuscript's own reading (apparatus-only) is not a plausible English base
+                        stats["rival_skipped_singular"] += 1
+                        rule = None
+                    if rule:
+                        stats["rival_flags"] += 1
+                        add("english_may_follow_rival_reading", members, labels, [ref], gstatus, rule, HEURISTIC,
+                            unit_index=ui, lemma=lemma, reading=reading, witnesses=sigla,
+                            apparatus_only_witnesses=app_only, singular_apparatus_witness=singular,
+                            english_base_witness_reads=base_wit,
+                            rival_gloss_hits={str(k): v for k, v in b_hits.items()},
+                            adopted_glosses=[i.get("gloss") for i in a_only if i.get("gloss")],
+                            verse_gloss_coverage=None if coverage is None else round(coverage, 3),
+                            rule_text=RIVAL_RULE % int(RIVAL_OMISSION_MIN_COVERAGE * 100), draft_note=note)
+
+    summary = _summary(slug, eb, verses, rows, findings, stats, pack_ok)
+    return EnglishBookReport(slug, eb, english_status, MappingProxyType(ct), tag, tuple(rows), tuple(findings),
+                             MappingProxyType(summary), ctx.open_only)
+
+
+def _summary(slug: str, eb: Optional[EnglishBook], verses: Sequence[Ref], rows: Sequence[VerseRow],
+             findings: Sequence[Finding], stats: Counter, pack_ok: bool) -> Dict[str, Any]:
+    units = list(eb.verses) if eb is not None else []
+    kinds = Counter(u.mapping.kind for u in units)
+    by_kind = Counter(f.kind for f in findings)
+    by_status: Dict[str, Counter] = {}
+    for f in findings:
+        by_status.setdefault(f.kind, Counter())[f.status] += 1
+    return {
+        "book": slug,
+        "english_units": len(units),
+        "english_units_by_label_kind": dict(sorted(kinds.items())),
+        "english_units_unanchored": sum(1 for u in units if not u.anchors),
+        "english_bracketed_units": sum(1 for u in units if u.bracket),
+        "english_diapsalma_units": sum(1 for u in units if u.diapsalma),
+        "english_stated_base": (eb.stated_base or {}).get("label") if eb is not None and eb.stated_base else None,
+        "saints_verses_checked": len(verses),
+        "saints_verses_with_english": sum(1 for r in rows if r.english_labels),
+        "saints_verses_with_studio_greek": sum(1 for r in rows if r.greek_status not in
+                                               (STATUS_MISSING_DATA, STATUS_MISSING_MATERIAL)),
+        "groups_compared": stats.get("groups_compared", 0),
+        "findings_by_kind": dict(sorted(by_kind.items())),
+        "findings_by_kind_and_status": {k: dict(sorted(v.items())) for k, v in sorted(by_status.items())},
+        "apparatus": {k[len("apparatus_"):]: v for k, v in sorted(stats.items()) if k.startswith("apparatus_")},
+        "rival_flags": stats.get("rival_flags", 0),
+        "pack_used": pack_ok,
+        "measured_on": "this call's inputs (English source %s; exports root and pack of the context)"
+                       % (eb.source if eb is not None else "none"),
+    }
+
+
+def summary_counts(report: EnglishBookReport) -> Dict[str, Any]:
+    """The report's summary as plain data."""
+    return _plain(report.summary)
+
+
+def check_dir(ctx_or_paths: Any, source: Optional[Union[str, Path]] = None, books: Optional[Iterable[str]] = None,
+              **kw: Any) -> Dict[str, EnglishBookReport]:
+    """``check_book`` for every book with an English file under ``source`` (default the env dir).  Books
+    without a file are left out (say so in the caller's summary)."""
+    ctx = EnglishCheckContext.coerce(ctx_or_paths)
+    from .refs import books as all_books
+    src = Path(source) if source is not None else default_english_dir()
+    if src is None:
+        raise EnglishSourceMissing("no English source given and %s is not set" % ENV_ENGLISH_DIR)
+    slugs = [book_info(b).slug for b in books] if books is not None else [b.slug for b in all_books()]
+    out: Dict[str, EnglishBookReport] = {}
+    for slug in slugs:
+        path = find_english_file(src, slug)
+        if path is None:
+            continue
+        out[slug] = check_book(ctx, slug, load_english(path, slug), **kw)
+    return out
+
+
+__all__ = [
+    "ENV_ENGLISH_DIR", "ENV_ENGLISH_OPEN", "SOURCES_PATH", "LABEL", "HEURISTIC", "RULE", "NAME_THRESHOLD",
+    "RIVAL_RULE", "BASE_RAHLFS", "BASE_OG_DANIEL", "BASE_NA28", "BASE_LABELS", "SECTION_SUSANNA", "SECTION_BEL",
+    "SECTION_PROLOGUE", "detect_stated_base", "pinned_sources", "pinned_file", "pinned_url", "git_blob_sha1",
+    "fetch_english", "LabelMapping", "map_label", "is_label", "label_from_id", "EnglishVerse", "EnglishBook",
+    "parse_txt", "parse_verses_json", "find_english_file", "load_english", "EnglishSourceMissing",
+    "default_english_dir", "gk_light", "gk_ortho", "greek_tokens", "NumberItem", "greek_numbers",
+    "english_numbers", "compare_numbers", "english_names", "name_key", "name_similarity", "en_stem",
+    "english_stems", "gloss_words", "gloss_hits", "EnglishCheckContext", "Finding", "VerseRow",
+    "EnglishBookReport", "critical_text_base", "classify_unit", "draft_note", "check_book", "summary_counts",
+    "check_dir", "DISTRIBUTION_OPEN", "DISTRIBUTION_LOCAL", "SPELLING_SIMILARITY", "WEAK_NUMBER_KINDS",
+    "EXTRA_GLOSSES", "lemma_gloss", "reading_for_compare", "english_base_witnesses", "english_common_words",
+]

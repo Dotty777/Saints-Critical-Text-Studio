@@ -31,6 +31,7 @@ import unittest
 import zipfile
 import zlib
 from pathlib import Path
+from unittest import mock
 
 _SANDBOX = tempfile.mkdtemp(prefix="cts_trilingual_versions_")
 os.environ["CTS_DATA_DIR"] = os.path.join(_SANDBOX, "data")
@@ -406,10 +407,18 @@ class SefariaSyntheticTests(unittest.TestCase):
 
     def test_licences_manifest_and_fallbacks(self):
         self.assertEqual(self.by_file["onkelos_exod_taj.json"].distribution, "open")
-        self.assertEqual(self.by_file["targum_jerusalem.json"].licence, "Public Domain")
+        # File and manifest say Public Domain; the known-licence table treats Targum Jerusalem as CC BY-SA:
+        # the most restrictive label wins (still open).
+        tj = self.by_file["targum_jerusalem.json"]
+        self.assertEqual(tj.licence, "CC BY-SA")
+        self.assertEqual(tj.distribution, "open")
+        self.assertEqual([d["licence"] for d in tj.licence_decision["labels_seen"]],
+                         ["Public Domain", "Public Domain", "CC BY-SA"])
+        self.assertIn("targum-jerusalem", tj.licence_decision["winner"]["source"])
         te = self.by_file["onkelos_exod_te.json"]        # manifest CC-BY-SA, file CC-BY-NC: stricter wins
         self.assertEqual(te.distribution, "local_only")
-        self.assertTrue(any("manifest says" in n for n in te.notes))
+        self.assertEqual(te.licence, "CC-BY-NC")
+        self.assertTrue(any("labels disagree" in n for n in te.notes))
         self.assertEqual(self.by_file["targum_sheni.json"].licence, "unknown")
         self.assertEqual(self.by_file["targum_sheni.json"].distribution, "local_only")
         self.assertEqual(self.by_file["onkelos_exod_merged.json"].distribution, "local_only")
@@ -650,8 +659,9 @@ class TvtmsTests(unittest.TestCase):
 
     def test_synthetic_file_and_compact_roundtrip(self):
         rows = tvtms.parse_tvtms_text(TVTMS_SNIPPET)
-        self.assertEqual(len(rows), 8)                                   # Greek2 row ignored
-        t = tvtms.Tvtms(rows)
+        self.assertEqual(len(rows), 9)                                   # the Greek2 row is kept
+        self.assertEqual(rows[1].traditions, ("Greek2",))
+        t = tvtms.Tvtms(rows, inventories=False)
         self.assertEqual(t.kjv_to_hebrew("malachi", 4, 1).pairs, [(3, 19)])
         self.assertEqual(t.convert("Hebrew", "Greek", "psalms", 40, 7).pairs, [(39, 7)])
         self.assertEqual(t.kjv_to_hebrew("psalms", 40, 6).pairs, [(40, 7)])
@@ -699,6 +709,385 @@ class TvtmsTests(unittest.TestCase):
         self.assertTrue(tvtms.opinion("Hebrew", "Greek", "jeremiah", 33, 14).maybe_empty)
         self.assertTrue(tvtms.default().kjv_to_hebrew("psalms", 13, 6).partial)
         self.assertLessEqual(len(tvtms.default().unparsed), 1)
+
+    def test_vendored_compact_round2(self):
+        data = json.loads(gzip.decompress(tvtms.VENDORED_COMPACT.read_bytes()))
+        self.assertEqual(data["format"], tvtms.COMPACT_FORMAT)
+        self.assertEqual(data["_source"]["sha256"],
+                         "c42cdfec1ae82d3e0c7e2f6a89d73bbed28ede4cf3fe18d5582626881e8d5c78")
+        self.assertEqual(data["_source"]["licence"], "CC BY 4.0")
+        self.assertIn("Greek2", data["traditions"].values())
+        self.assertTrue(data["tests"])
+        self.assertLess(tvtms.VENDORED_COMPACT.stat().st_size, 150_000)       # a small derived subset
+        t = tvtms.default()
+        self.assertEqual(len(t.rows), 18854)
+        self.assertTrue(all(e["applied"] for e in t.errata_report), t.errata_report)
+        # IfEmpty rows whose tradition lacks the text are missing material, not targets.
+        g = t.convert("Greek", "Hebrew", "jeremiah", 33, 14)
+        self.assertEqual(g.pairs, [(26, 14)])
+        h = t.convert("Hebrew", "Greek", "jeremiah", 33, 14)
+        self.assertEqual(h.pairs, [])
+        self.assertTrue(h.absent_in_target and h.missing)
+        self.assertEqual(t.convert("Hebrew", "Greek", "jeremiah", 26, 14).pairs, [(33, 14)])
+        # Streams: Theodotion Daniel 4, three-chapter Malachi (errata applied), Psalms in the Greek column.
+        self.assertEqual(t.convert("Studio-Greek", "Hebrew", "daniel", 4, 1).pairs, [(3, 31)])
+        self.assertEqual(t.convert("Greek", "Hebrew", "daniel", 4, 1).pairs, [(4, 1)])      # Old Greek
+        self.assertEqual(t.convert("Studio-Greek", "Hebrew", "daniel", 4, 4).pairs, [(4, 1)])
+        for heb, grk in ((22, 24), (23, 22), (24, 23)):
+            self.assertEqual(t.convert("Hebrew", "Studio-Greek", "malachi", 3, heb).pairs, [(3, grk)])
+            self.assertEqual(t.convert("Studio-Greek", "Hebrew", "malachi", 3, grk).pairs, [(3, heb)])
+            self.assertEqual(vf.to_studio_greek("hebrew", "malachi", 3, heb), [(3, grk)])
+        self.assertEqual(t.convert("Latin", "Studio-Greek", "malachi", 4, 5).pairs, [(3, 22)])
+        self.assertEqual(t.convert("Studio-Greek", "Hebrew", "psalms", 9, 22).pairs, [(10, 1)])
+        self.assertEqual(t.stream_summary()["Studio-Greek"]["columns"][2]["book"], "Psa")
+        # Tests-based column choice: Swete keeps the Hebrew chapter division of Exod 7-8.
+        self.assertEqual(t.convert("Studio-Greek", "Hebrew", "exodus", 7, 26).pairs, [(7, 26)])
+        self.assertEqual(t.convert("Studio-Greek", "Hebrew", "exodus", 8, 1).pairs, [(8, 1)])
+        self.assertEqual(t.convert("Greek", "Hebrew", "exodus", 8, 1).pairs, [(7, 26)])
+        self.assertIn("Exo", t.stream_report("Studio-Greek")["Studio-Greek"]["chapter_switched"])
+        # A psalm title lies in the tradition's own verse 1 (KJV Ps 11 title -> Greek 10:1).
+        self.assertEqual(t.convert("Eng-KJV", "Greek", "psalms", 11, 0).refs, (("Psa", 10, 1, "title"),))
+
+
+TVTMS_SNIPPET2 = "\n".join([
+    "TVTMS synthetic test file 2",
+    "#DataStart(Condensed)\t\t\t",
+    "$Section (in Eng refs)\tEnglish KJV\tHebrew\tLatin\tGreek",
+    "$Jer.26:1-24\tEnglish KJV\tHebrew\tLatin\tGreek",
+    "OneToOne\tJer.26:14\tJer.26:14\tJer.26:14\tJer.33:14",
+    "$Exo.8:1-8:32\tEnglish KJV\tHebrew\tLatin\tGreek",
+    "#DataEnd(Condensed)\t\t\t",
+    "#DataStart(Expanded)\t\t\t\t\t\t\t\t",
+    "SourceType\tSourceRef\tStandardRef\tAction\tNoteMarker\tReversification Note\tVersification Note\tAncient Versions\tTests",
+    "Greek\tJer.33:14\tJer.26:14\tRenumber verse*\tNec.\t\t\t(Hebrew=26:14 • Latin=26:14 • Greek=33:14)\tJer.33:14=Exist & Jer.52:34=Last",
+    "Greek\tJer.33:14\tJer.33:14\tIfEmpty verse\tAcd.\t\t\t(Hebrew=33:14 • Latin=33:14 • Greek= --)\tJer.33:14=Exist",
+    "Eng-KJV+Hebrew+Latin\tJer.33:14\tJer.33:14\tIfEmpty verse\tAcd.\t\t\t(Hebrew=33:14 • Latin=33:14 • Greek= --)\tJer.33:14=Exist",
+    "Hebrew\tMal.3:19\tMal.4:1\tRenumber verse\tNec.\t\t\t\t",
+    "Hebrew\tMal.3:22\tMal.4:4\tRenumber verse\tNec.\t\t\t\t",
+    "Hebrew\tMal.3:23\tMal.4:5\tRenumber verse\tNec.\t\t\t\t",
+    "Hebrew\tMal.3:24\tMal.4:6\tRenumber verse\tNec.\t\t\t\t",
+    "Greek2\tMal.3:19\tMal.4:1\tRenumber verse\tNec.\t\t\t\t",
+    "Greek2\tMal.3:22\tMal.4:6\tRenumber verse\tNec.\t\t\t\t",          # as printed (rotated)
+    "Greek2\tMal.3:23\tMal.4:4\tRenumber verse\tNec.\t\t\t\t",
+    "Greek2\tMal.3:24\tMal.4:5\tRenumber verse\tNec.\t\t\t\t",
+    "Hebrew\tDan.3:31\tDan.4:1\tRenumber verse\tNec.\t\t\t\t",
+    "Hebrew\tDan.4:1\tDan.4:4\tRenumber verse\tNec.\t\t\t\t",
+    "Eng-KJV+Latin\tDan.4:1\tDan.4:1\tKeep verse\tAcd.\t\t\t\t",
+    "Eng-KJV+Latin\tDan.4:4\tDan.4:4\tKeep verse\tAcd.\t\t\t\t",
+    "Greek\tDan.4:1\tDan.4:4\tRenumber verse\tNec.\t\t\t(Hebrew=4:1 • Latin=4:4 • Greek=4:1)\tDan.4:34=Last",
+    "Greek\tDan.4:1\tDan.4:1\tIfEmpty verse\tAcd.\t\t\t(Hebrew=3:31 • Latin=4:1 • Greek= --)\t",
+    "Hebrew\tExo.7:26\tExo.8:1\tRenumber verse\tNec.\t\t\t\tExo.7:26=Exist & Exo.7:29=Last",
+    "Eng-KJV+Latin+Greek\tExo.8:1\tExo.8:1\tKeep verse\tAcd.\t\t\t\tExo.8:1=Exist & Exo.7:25=Last",
+    "Hebrew\tExo.8:1\tExo.8:5\tRenumber verse\tNec.\t\t\t\tExo.8:1=Exist & Exo.7:29=Last",
+    "Eng-KJV+Latin+Greek\tExo.8:5\tExo.8:5\tKeep verse\tAcd.\t\t\t\tExo.8:5=Exist & Exo.7:25=Last",
+    "Hebrew\tExo.8:5\tExo.8:9\tRenumber verse\tNec.\t\t\t\tExo.8:5=Exist & Exo.7:29=Last",
+    "Eng-KJV+Latin+Greek\tExo.8:9\tExo.8:9\tKeep verse\tAcd.\t\t\t\tExo.8:9=Exist & Exo.7:25=Last",
+    "Greek\tPsa.9:22\tPsa.10:1\tRenumber verse\tNec.\t\t\t\tPsa.9:22=Exist & Psa.9:39=Last",
+    "AllBibles\tGen.1:1\tGen.1:1\tIfEmpty verse\tAcd.\t\t\t\t",
+    "#DataEnd(Expanded)\t\t\t",
+])
+
+_SWETE_LIKE = {"greek": {"exodus": {7: frozenset(range(1, 30)), 8: frozenset(range(1, 29))},
+                         "psalms": {9: frozenset(range(1, 22))}}}
+_ENGLISH_LIKE = {"greek": {"exodus": {7: frozenset(range(1, 26)), 8: frozenset(range(1, 33))}}}
+
+
+class TvtmsRound2Tests(unittest.TestCase):
+    def setUp(self):
+        self.rows = tvtms.parse_tvtms_text(TVTMS_SNIPPET2)
+
+    def test_parse_keeps_greek2_absent_and_tests(self):
+        self.assertEqual(len(self.rows), 24)                          # the AllBibles row is dropped
+        ifempty = [r for r in self.rows if r.action == tvtms.IFEMPTY]
+        self.assertEqual([r.absent for r in ifempty], [("Greek",), (), ("Greek",)])
+        self.assertEqual(self.rows[0].tests, "Jer.33:14=Exist & Jer.52:34=Last")
+        self.assertEqual(tvtms._absent_traditions("(Hebrew=1:1 • Greek= --)", ("Greek2", "Hebrew")), ("Greek2",))
+        st = tvtms.file_statistics(TVTMS_SNIPPET2)
+        self.assertEqual((st["expanded_rows"], st["condensed_dollar_lines"], st["condensed_blocks"]), (25, 3, 2))
+        self.assertEqual(st["kept_rows"], 24)
+        self.assertEqual(st["tokens"]["Greek2"], 4)
+
+    def test_ifempty_is_missing_material_not_a_target(self):
+        t = tvtms.Tvtms(self.rows, inventories=False)
+        self.assertEqual(t.convert("Greek", "Hebrew", "jeremiah", 33, 14).pairs, [(26, 14)])
+        h = t.convert("Hebrew", "Greek", "jeremiah", 33, 14)
+        self.assertEqual((h.pairs, h.absent_in_target, h.missing, h.maybe_empty), ([], True, True, True))
+        self.assertIn("absent in Greek", h.describe())
+        self.assertEqual(t.convert("Hebrew", "Greek", "jeremiah", 26, 14).pairs, [(33, 14)])
+        self.assertEqual(t.convert("Eng-KJV", "Hebrew", "jeremiah", 33, 14).pairs, [(33, 14)])  # Hebrew has it
+        self.assertEqual(t.convert("Greek", "Hebrew", "daniel", 4, 1).pairs, [(4, 1)])          # not [4:1, 3:31]
+
+    def test_errata_correct_rotated_greek2_malachi(self):
+        t = tvtms.Tvtms(self.rows, inventories=False)
+        applied = {e["id"]: e["applied"] for e in t.errata_report}
+        self.assertTrue(applied["mal-greek2-3:22"] and applied["mal-greek2-3:23"] and applied["mal-greek2-3:24"])
+        self.assertFalse(applied["dan-greek2-4:33!0"])                  # row not in this file: not forced
+        for heb, grk in ((22, 24), (23, 22), (24, 23)):
+            self.assertEqual(t.convert("Hebrew", "Studio-Greek", "malachi", 3, heb).pairs, [(3, grk)])
+            self.assertEqual(t.convert("Hebrew", "Greek2", "malachi", 3, heb).pairs, [(3, grk)])
+        self.assertEqual(t.convert("Hebrew", "Studio-Greek", "malachi", 3, 19).pairs, [(3, 19)])
+        printed = tvtms.Tvtms(self.rows, errata=(), inventories=False)
+        self.assertEqual(printed.convert("Hebrew", "Greek2", "malachi", 3, 22).pairs, [(3, 23)])
+        self.assertEqual(printed.errata_report, [])
+        for e in tvtms.ERRATA:
+            self.assertTrue(e.reason and e.evidence and e.verified_by, e.id)
+
+    def test_daniel_stream_is_theodotion(self):
+        t = tvtms.Tvtms(self.rows, inventories=False)
+        self.assertEqual(t.convert("Studio-Greek", "Hebrew", "daniel", 4, 1).pairs, [(3, 31)])
+        self.assertEqual(t.convert("Studio-Greek", "Hebrew", "daniel", 4, 4).pairs, [(4, 1)])
+        self.assertEqual(t.convert("Hebrew", "Studio-Greek", "daniel", 3, 31).pairs, [(4, 1)])
+        self.assertEqual(tvtms.norm_tradition("swete"), "Studio-Greek")
+        self.assertEqual(tvtms.STREAMS["Studio-Greek"].column_for("Dan", 4), "Eng-KJV")
+        self.assertEqual(tvtms.STREAMS["Studio-Greek"].column_for("Dan", 5), "Greek")
+        self.assertEqual(tvtms.STREAMS["Studio-Greek"].column_for("Mal", 3), "Greek2")
+
+    def test_evaluate_tests(self):
+        inv = _SWETE_LIKE["greek"]
+        self.assertTrue(tvtms.evaluate_tests("Exo.7:26=Exist & Exo.7:29=Last", inv, own=("Exo", 7, 26, "")))
+        self.assertFalse(tvtms.evaluate_tests("Exo.8:1=Exist & Exo.7:25=Last", inv))
+        self.assertIsNone(tvtms.evaluate_tests("Exo.8:1=Exist", inv, own=("Exo", 8, 1, "")))
+        self.assertIsNone(tvtms.evaluate_tests("Exo.25:33<Exo.25:34", inv))           # length: undecidable
+        self.assertIsNone(tvtms.evaluate_tests("Tob.1:1=Exist", inv))                 # book not in inventory
+        self.assertTrue(tvtms.evaluate_tests("Exo.9:1=NotExist", inv))
+        self.assertIsNone(tvtms.evaluate_tests("Gen.6:1.2=Exist & Psa.3:TextBeforeV1=NotExist", inv))
+
+    def test_stream_column_chosen_by_tests_on_the_inventory(self):
+        swete = tvtms.Tvtms(self.rows, inventories=_SWETE_LIKE)
+        self.assertEqual(swete.convert("Studio-Greek", "Hebrew", "exodus", 7, 26).pairs, [(7, 26)])
+        self.assertEqual(swete.convert("Studio-Greek", "Hebrew", "exodus", 8, 1).pairs, [(8, 1)])
+        self.assertEqual(swete.convert("Studio-Greek", "Hebrew", "exodus", 8, 5).pairs, [(8, 5)])
+        self.assertEqual(swete.convert("Hebrew", "Studio-Greek", "exodus", 7, 26).pairs, [(7, 26)])
+        rep = swete.stream_report("Studio-Greek")["Studio-Greek"]
+        self.assertEqual(rep["chapter_columns"], {"Exo 8": "Hebrew"})
+        self.assertEqual(rep["switched"], {"Exo": {"Hebrew": 1}})                   # Exod 7:26
+        # Psalms are forced to the Greek column whatever the inventory says.
+        self.assertEqual(swete.convert("Studio-Greek", "Hebrew", "psalms", 9, 22).pairs, [(10, 1)])
+        self.assertEqual(rep["forced"], {"Dan": 2, "Mal": 4, "Psa": 1})
+        english = tvtms.Tvtms(self.rows, inventories=_ENGLISH_LIKE)
+        self.assertEqual(english.convert("Studio-Greek", "Hebrew", "exodus", 8, 1).pairs, [(7, 26)])
+        self.assertEqual(english.stream_report("Studio-Greek")["Studio-Greek"]["switched_total"], 0)
+        plain = tvtms.Tvtms(self.rows, inventories=False)
+        self.assertEqual(plain.convert("Studio-Greek", "Hebrew", "exodus", 8, 1).pairs, [(7, 26)])
+        self.assertIsNone(plain.stream_report("Studio-Greek")["Studio-Greek"]["inventory"])
+
+    def test_compact_generator_roundtrip(self):
+        d = Path(tempfile.mkdtemp(dir=_SANDBOX))
+        src = d / "TVTMS.txt"
+        src.write_text(TVTMS_SNIPPET2, encoding="utf-8")
+        out1 = tvtms.write_compact(src, d / "a.json.gz", commit="abc", repo_path="Versification/x.txt")
+        out2 = tvtms.write_compact(src, d / "b.json.gz", commit="abc", repo_path="Versification/x.txt")
+        self.assertEqual(out1.read_bytes(), out2.read_bytes())                     # deterministic bytes
+        data = json.loads(gzip.decompress(out1.read_bytes()))
+        self.assertEqual(data["format"], 2)
+        self.assertEqual(data["_source"]["sha256"], hashlib.sha256(src.read_bytes()).hexdigest())
+        self.assertEqual(data["_source"]["commit"], "abc")
+        self.assertIn("Tests column is stored once", data["_changes"])
+        self.assertEqual(tvtms.load_tvtms(out1).rows, self.rows)                   # absent + tests survive
+        self.assertEqual(tvtms.load_tvtms(src).rows, self.rows)
+        plain = tvtms.write_compact(src, d / "c.json")
+        self.assertEqual(json.loads(plain.read_text(encoding="utf-8"))["rows"], data["rows"])
+        # A format-1 compact (four fields, no tests) still loads.
+        old = {"rows": [["H", "Mal.3:19", "Mal.4:1", "R"]], "_source": {}}
+        (d / "old.json").write_text(json.dumps(old), encoding="utf-8")
+        self.assertEqual(tvtms.load_tvtms(d / "old.json", inventories=False).kjv_to_hebrew("malachi", 4, 1).pairs,
+                         [(3, 19)])
+
+    def test_crosscheck_and_mapping_opinion_on_vendored(self):
+        rep = tvtms.crosscheck_versification(books=["malachi", "daniel", "exodus"], examples=2)
+        self.assertEqual(rep["errata_applied"], rep["errata"])
+        pw = tvtms.disagreement_counts(rep, "pairwise")
+        self.assertNotIn("malachi", pw["hebrew"])
+        self.assertNotIn("daniel", pw["hebrew"])
+        self.assertGreater(rep["pairwise"]["hebrew"]["exodus"]["compared"], 1000)
+        self.assertIn("saints_hebrew", rep["totals"])
+        fn = tvtms.mapping_opinion()
+        for c, v in ((3, 22), (3, 23), (3, 24)):
+            self.assertEqual(fn("hebrew", "malachi", c, v), vf.from_saints("hebrew", "malachi", c, v))
+        self.assertIsNone(fn("greek", "malachi", 3, 22))
+        self.assertEqual(fn("hebrew", "psalms", 9, 22), [(10, 1)])
+
+
+# ---------------------------------------------------------------------------------------------------
+# Sefaria licence labels (most restrictive wins), HebPs opt-in, registry construction
+# ---------------------------------------------------------------------------------------------------
+
+def _sefaria_file(d: Path, name: str, **meta) -> Path:
+    data = {"language": "he", "text": [["v1", "v2"]], **meta}
+    (d / name).write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    return d / name
+
+
+class SefariaLicenceRuleTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        d = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "targums"
+        d.mkdir()
+        te = "http://toratemetfreeware.com/"
+        _sefaria_file(d, "onk_te_march.json", title="Onkelos Genesis", versionTitle="Onkelos Genesis",
+                      versionSource=te, license="Public Domain")
+        _sefaria_file(d, "onk_te_nov.json", title="Onkelos Genesis", versionTitle="Torat Emet",
+                      versionSource=te, license="CC-BY-NC")
+        _sefaria_file(d, "onk_taj.json", title="Onkelos Genesis",
+                      versionTitle="Targum Onkelos, vocalized according to the Yemenite Taj",
+                      versionSource="https://he.wikisource.org/x", license="CC-BY-SA")
+        _sefaria_file(d, "tpj.json", title="Targum Jonathan on Genesis", versionTitle="Targum Jonathan on Genesis",
+                      versionSource=te, license="Public Domain")
+        _sefaria_file(d, "tj_isa.json", title="Targum Jonathan on Isaiah", versionTitle="Mikraot Gedolot",
+                      versionSource="https://www.sefaria.org", license="Public Domain")
+        _sefaria_file(d, "tg_ps.json", title="Aramaic Targum to Psalms", versionTitle="Mikraot Gedolot",
+                      license="Public Domain")
+        _sefaria_file(d, "tg_chr.json", title="Targum of I Chronicles", versionTitle="Wikisource",
+                      license="Public Domain")
+        _sefaria_file(d, "sheni.json", title="Targum Sheni on Esther", versionTitle="Berlin, 1898",
+                      license="Public Domain")
+        _sefaria_file(d, "neofiti.json", title="Targum Neofiti Genesis", versionTitle="Neofiti 1",
+                      license="Public Domain")
+        _sefaria_file(d, "manifest_nc.json", title="Targum Jonathan on Joshua", versionTitle="Mikraot Gedolot",
+                      license="Public Domain")
+        (d / "LICENCE_MANIFEST.json").write_text(json.dumps({"manifest_nc.json": "CC BY-NC 4.0",
+                                                             "tj_isa.json": "Public Domain"}), encoding="utf-8")
+        cls.dir = d
+        cls.recs = {r.edition["file"]: r for r in sefaria.load_dir(d)}
+
+    def test_relabels_and_most_restrictive(self):
+        r = self.recs
+        march = r["onk_te_march.json"]                      # old 'Public Domain' label, relabelled CC-BY-NC
+        self.assertEqual((march.licence, march.distribution), ("CC-BY-NC", "local_only"))
+        self.assertEqual(march.licence_decision["known_entry"], "torat-emet-onkelos")
+        self.assertEqual([d["licence"] for d in march.licence_decision["labels_seen"]], ["Public Domain", "CC-BY-NC"])
+        self.assertIn("torat-emet-onkelos", march.licence_decision["winner"]["source"])
+        self.assertEqual(r["onk_te_nov.json"].distribution, "local_only")
+        self.assertEqual((r["onk_taj.json"].licence, r["onk_taj.json"].distribution), ("CC-BY-SA", "open"))
+        tpj = r["tpj.json"]
+        self.assertEqual((tpj.licence, tpj.distribution), ("Public Domain", "open"))
+        self.assertEqual(tpj.licence_decision["flags"], ["upstream unclear"])
+        self.assertTrue(any("upstream unclear" in n for n in tpj.notes))
+        self.assertEqual(r["tj_isa.json"].distribution, "open")
+        self.assertEqual(r["tg_ps.json"].distribution, "open")
+        self.assertEqual((r["tg_chr.json"].licence, r["tg_chr.json"].distribution), ("CC BY-SA", "open"))
+        for f in ("sheni.json", "neofiti.json"):
+            self.assertEqual((r[f].licence, r[f].distribution), ("unknown", "local_only"), f)
+        nc = r["manifest_nc.json"]                            # the owner's manifest is stricter than the file
+        self.assertEqual((nc.licence, nc.distribution), ("CC BY-NC 4.0", "local_only"))
+        self.assertEqual(nc.licence_decision["winner"]["source"], "LICENCE_MANIFEST.json")
+
+    def test_editions_stay_separate_and_summary(self):
+        ids = [x.id for x in self.recs.values() if x.title.startswith("Onkelos Genesis")]
+        self.assertEqual(len(ids), len(set(ids)))
+        self.assertEqual(len(ids), 3)
+        summ = sefaria.licence_summary(self.recs.values())
+        self.assertEqual((summ["open"], summ["local_only"]), (5, 5))
+        self.assertEqual(len(summ["records"]), 10)
+
+    def test_table_can_be_disabled_and_caller_only_tightens(self):
+        p = self.dir / "onk_te_march.json"
+        plain = sefaria.load_file(p, known=())
+        self.assertEqual((plain.licence, plain.distribution), ("Public Domain", "open"))
+        loose = sefaria.load_file(self.dir / "onk_te_nov.json", licence="CC0")
+        self.assertEqual(loose.distribution, "local_only")               # a caller cannot open NC material
+        tight = sefaria.load_file(self.dir / "tj_isa.json", licence="CC BY-NC")
+        self.assertEqual(tight.distribution, "local_only")
+
+    def test_licence_rank_and_decide(self):
+        rank = sefaria.licence_rank
+        self.assertEqual([rank(x) for x in ("Public Domain", "CC0", "CC BY 4.0", "CC-BY-SA", "unknown", "",
+                                            "CC-BY-NC", "CC BY-NC-SA 4.0", "All rights reserved")],
+                         [0, 0, 1, 2, 3, 3, 4, 4, 5])
+        dec = sefaria.decide_licence([{"source": "a", "licence": "CC-BY-SA"}, {"source": "b", "licence": "CC BY-SA"}])
+        self.assertEqual(dec["winner"], {"source": "a", "licence": "CC-BY-SA"})       # first of equals
+        self.assertEqual(sefaria.decide_licence([])["licence"], "unknown")
+        self.assertTrue(sefaria.known_licences())
+        self.assertIsNone(sefaria.match_known_licence({"title": "Genesis"}))
+
+
+def _hebps_dir(root: Path) -> Path:
+    return build_ztext(root, "Vulgate_HebPs", {"ot": ps_fixture_slots()},
+                       conf_extra="DistributionLicense=Public Domain\nVersion=1.1\n")
+
+
+class RegistryRound2Tests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.tmp = Path(tempfile.mkdtemp(dir=_SANDBOX))
+        cls.hebps = _hebps_dir(cls.tmp / "hebps")
+        cls.nt = build_ztext(cls.tmp / "nt", "Peshitta", {"nt": nt_fixture_slots()},
+                             conf_extra="DistributionLicense=Public Domain\nVersification=KJV\n",
+                             empty_testaments=("ot",))
+        cls.targums = build_sefaria_dir(cls.tmp / "targums")
+
+    def test_hebps_local_only_by_default(self):
+        with mock.patch.dict(os.environ, {"CTS_TRILINGUAL_HEBPS_ACCEPT_PD": ""}):
+            rec = sword.load_record(self.hebps)
+        self.assertEqual((rec.distribution, rec.tier, rec.licence), ("local_only", 5, "Public Domain"))
+        self.assertFalse(rec.licence_decision["owner_opt_in"])
+        self.assertIn("Stuttgart", rec.licence_decision["why"])
+        self.assertEqual(R.filter_open([rec]), [])
+        self.assertEqual(rec.numbering, R.NUMBERING_VULG_STUTTGART)
+        self.assertIn("quare Domine", R.lookup_saints(rec, "psalms", 9, 22)["text"])    # still usable locally
+
+    def test_hebps_owner_opt_in(self):
+        rec = sword.load_record(self.hebps, accept_crosswire_pd_label=True)
+        self.assertEqual((rec.distribution, rec.tier), ("open", R.DEFAULT_VERSION_TIER))
+        self.assertEqual(rec.licence_decision["decision"], "owner accepted CrossWire PD label")
+        self.assertEqual(rec.licence_decision["how"], "accept_crosswire_pd_label=True")
+        self.assertTrue(any("owner accepted CrossWire PD label" in n for n in rec.notes))
+        self.assertEqual(rec.metadata()["licence_decision"]["decision"], "owner accepted CrossWire PD label")
+        with mock.patch.dict(os.environ, {"CTS_TRILINGUAL_HEBPS_ACCEPT_PD": "1"}):
+            env_rec = sword.load_record(self.hebps)
+            refused = sword.load_record(self.hebps, accept_crosswire_pd_label=False)   # explicit False wins
+        self.assertEqual(env_rec.distribution, "open")
+        self.assertEqual(env_rec.licence_decision["how"], "env CTS_TRILINGUAL_HEBPS_ACCEPT_PD=1")
+        self.assertEqual(refused.distribution, "local_only")
+        # The opt-in never opens a quarantined path.
+        q = _hebps_dir(self.tmp / "05_Tier5_Quarantined" / "hebps")
+        self.assertEqual(sword.load_record(q, accept_crosswire_pd_label=True).distribution, "local_only")
+
+    def test_from_paths_and_summary(self):
+        with mock.patch.dict(os.environ, {"CTS_TRILINGUAL_HEBPS_ACCEPT_PD": ""}):     # no owner opt-in
+            reg = R.VersionRegistry.from_paths(hebps_zip=self.hebps, peshitta_zip=self.nt, targum_dir=self.targums)
+        self.assertEqual(reg.inputs["hebps_zip"]["records"], ["sword-vulgate-hebps"])
+        self.assertEqual(reg.inputs["peshitta_zip"]["records"], ["sword-peshitta-nt"])
+        self.assertEqual(reg.inputs["tvtms_path"]["status"], "not_given")
+        self.assertEqual(len(reg.inputs["targum_dir"]["records"]), 6)
+        all_ids = {r["id"] for r in reg.records_summary(open_only=False)}
+        open_ids = {r["id"] for r in reg.records_summary()}
+        self.assertIn("sword-vulgate-hebps", all_ids)
+        self.assertNotIn("sword-vulgate-hebps", open_ids)                 # local_only by default
+        self.assertIn("sword-peshitta-nt", open_ids)
+        pesh = next(r for r in reg.records_summary() if r["id"] == "sword-peshitta-nt")
+        for k in ("id", "title", "language", "numbering", "licence", "distribution", "verse_count",
+                  "stored_slots", "stored_slot_books", "stored_slot_chapters"):
+            self.assertIn(k, pesh)
+        self.assertEqual((pesh["stored_slots"], pesh["stored_slot_books"], pesh["licence"]), (4, 3, "Public Domain"))
+        self.assertEqual(R.lookup_saints(reg.get("sword-peshitta-nt"), "genesis", 1, 1)["status"], STATUS_MISSING_DATA)
+        targum = next(r for r in reg.records_summary(open_only=False) if r["id"].startswith("sefaria-"))
+        self.assertIsNone(targum["stored_slots"])
+        opened = R.VersionRegistry.from_paths(hebps_zip=self.hebps, accept_crosswire_pd_label=True)
+        self.assertEqual([r["id"] for r in opened.records_summary()], ["sword-vulgate-hebps"])
+        with self.assertRaises(FileNotFoundError):
+            R.VersionRegistry.from_paths(targum_dir=self.tmp / "absent")
+        soft = R.VersionRegistry.from_paths(targum_dir=self.tmp / "absent", strict=False)
+        self.assertEqual(soft.inputs["targum_dir"]["status"], "error")
+        self.assertEqual(len(soft), 0)
+
+    def test_from_env_and_tvtms_path(self):
+        txt = self.tmp / "TVTMS.txt"
+        txt.write_text(TVTMS_SNIPPET2, encoding="utf-8")
+        env = {"CTS_TRILINGUAL_HEBPS_ZIP": str(self.hebps), "CTS_TRILINGUAL_HEBPS_ACCEPT_PD": "1",
+               "CTS_TRILINGUAL_TVTMS": str(txt)}
+        try:
+            reg = R.VersionRegistry.from_env(env)
+            self.assertEqual(reg.get("sword-vulgate-hebps").distribution, "open")
+            self.assertEqual(reg.inputs["peshitta_zip"]["status"], "not_given")
+            self.assertEqual(reg.inputs["tvtms_path"]["form"], "original")
+            self.assertEqual(R.tvtms_source(), str(txt))
+            self.assertIs(R._tvtms(), reg.tvtms)
+            self.assertEqual(R.VersionRegistry.from_env({}).inputs["hebps_zip"]["status"], "not_given")
+        finally:
+            R.use_tvtms(None)
+        self.assertEqual(R.tvtms_source(), "vendored")
+        self.assertEqual(len(R.VersionRegistry.from_env({})), 0)
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -763,6 +1152,36 @@ class RealHebPsTests(unittest.TestCase):
         self.assertEqual(R.lookup_saints(self.rec, "genesis", 1, 1)["status"], STATUS_MISSING_DATA)
         self.assertEqual(len(self.rec.verses), 2526)            # slot heads + 822 overflow verses
 
+    def test_licence_default_and_opt_in(self):
+        if os.environ.get("CTS_TRILINGUAL_HEBPS_ACCEPT_PD", "").strip() != "1":
+            self.assertEqual(self.rec.distribution, "local_only")
+        with mock.patch.dict(os.environ, {"CTS_TRILINGUAL_HEBPS_ACCEPT_PD": ""}):
+            rec = sword.load_record(self.path)
+        self.assertEqual((rec.distribution, rec.tier, rec.licence), ("local_only", 5, "Public Domain"))
+        self.assertIn("Weber-Gryson", rec.licence_decision["why"])
+        opened = sword.load_record(self.path, accept_crosswire_pd_label=True)
+        self.assertEqual(opened.distribution, "open")
+        self.assertEqual(opened.licence_decision["decision"], "owner accepted CrossWire PD label")
+
+    def test_stuttgart_to_clementine_frame(self):
+        # Every native psalm verse, moved into the Clementine frame (Ps 115 and 147 shifted), equals the
+        # Studio Latin (Clementine) inventory of that psalm; the only gap is Ps 150:6 (empty slot).
+        clem = vf.inventory("latin")["psalms"]
+        diffs = {}
+        for c in range(1, 151):
+            native = {k[2] for k, nv in self.rec.verses.items() if k[0] == "psalms" and k[1] == c and k[2] > 0 and nv.text}
+            mapped = {r for v in native for r in R.stuttgart_to_clementine("psalms", c, v)}
+            want = {(c, v) for v in clem.get(c, ())}
+            if mapped != want:
+                diffs[c] = (sorted(want - mapped), sorted(mapped - want))
+        self.assertEqual(diffs, {150: ([(150, 6)], [])})
+        self.assertEqual(R.stuttgart_to_clementine("psalms", 115, 10), [(115, 1)])
+        self.assertEqual(R.stuttgart_to_clementine("psalms", 147, 12), [(147, 1)])
+        self.assertIn((150, 6), self.rec.native_refs("psalms"))                      # slot exists, empty
+        summ = self.rec.summary()
+        self.assertEqual((summ["stored_slots"], summ["stored_slot_books"], summ["stored_slot_chapters"]), (1704, 1, 150))
+        self.assertEqual(summ["verse_count"], 2526)
+
     def test_all_saints_psalms_have_a_status(self):
         counts = {}
         for c, vs in vf.inventory("saints")["psalms"].items():
@@ -803,6 +1222,17 @@ class RealPeshittaTests(unittest.TestCase):
         unmapped = {u["native_ref"] for u in R.unmapped_native_verses(r, "acts")}
         self.assertIn("8:37", unmapped)                              # Peshitta has it, Saints does not
 
+    def test_open_nt_and_summary(self):
+        self.assertEqual((self.rec.distribution, self.rec.licence), ("open", "Public Domain"))
+        self.assertEqual(R.filter_open([self.rec]), [self.rec])
+        summ = self.rec.summary()
+        self.assertEqual((summ["stored_slots"], summ["stored_slot_books"]), (7956, 27))
+        for b in ("genesis", "psalms", "malachi"):
+            x = R.lookup_saints(self.rec, b, 1, 1)
+            self.assertEqual((x["status"], x["reason"]), (STATUS_MISSING_DATA, R.R_BOOK_NOT_COVERED))
+        reg = R.VersionRegistry.from_paths(peshitta_zip=self.path)
+        self.assertEqual([r["id"] for r in reg.records_summary()], ["sword-peshitta-nt"])
+
     def test_fetch_reuses_a_verified_copy_without_network(self):
         cache = Path(tempfile.mkdtemp(dir=_SANDBOX))
         shutil.copyfile(self.path, cache / "Peshitta.zip")
@@ -826,10 +1256,23 @@ class RealTargumDirTests(unittest.TestCase):
             self.assertEqual(r.language, raw.get("language") or raw.get("actualLanguage") or "und")
             if r.edition.get("work") == "targum" and r.language == "he":
                 self.assertEqual(r.classification, "arc")
+            # The most restrictive label wins: the winner is at least as restrictive as every label seen
+            # (the file's own, the owner's manifest, the known-relabels table).
+            dec = r.licence_decision
+            self.assertEqual(dec["winner"]["licence"], r.licence)
+            self.assertTrue(all(sefaria.licence_rank(r.licence) >= d["rank"] for d in dec["labels_seen"]))
             if r.edition["file"].lower() in manifest:
-                self.assertEqual(r.licence, manifest[r.edition["file"].lower()])
+                self.assertIn(manifest[r.edition["file"].lower()], [d["licence"] for d in dec["labels_seen"]])
             if r.distribution == "open":
                 self.assertEqual(R.classify_licence(r.licence, r.tier, r.source_path), "open")
+            title, src = raw.get("title") or "", raw.get("versionSource") or ""
+            if title.startswith("Onkelos") and "toratemetfreeware" in src:
+                self.assertEqual((r.licence, r.distribution), ("CC-BY-NC", "local_only"))
+            if title.startswith(("Targum Sheni", "Targum Neofiti")):
+                self.assertEqual(r.distribution, "local_only")
+            if title.startswith("Targum Jonathan on") and title.split()[-1] in ("Genesis", "Exodus", "Leviticus",
+                                                                                "Numbers", "Deuteronomy"):
+                self.assertIn("upstream unclear", dec["flags"])
         for r in recs:
             if r.covers_book("exodus") and r.chapter_length("exodus", 20) == 23 and r.verse("exodus", 20, 13):
                 x = R.lookup_saints(r, "exodus", *vf.to_saints("hebrew", "exodus", 20, 13)[0])
@@ -839,6 +1282,38 @@ class RealTargumDirTests(unittest.TestCase):
 
 @unittest.skipUnless(_env_path(ENV_TVTMS), "%s not set" % ENV_TVTMS)
 class RealTvtmsTests(unittest.TestCase):
+    def test_file_statistics(self):
+        # Measured on commit 5de0a47f: 22,874 expanded data rows; 429 '$' lines = 428 blocks + the header
+        # line; tokens differ from the research agent's figures (Greek 7576 / Latin 7854 / Hebrew 5023),
+        # which counted differently (see the tvtms module docstring).
+        st = tvtms.file_statistics(_env_path(ENV_TVTMS).read_bytes().decode("utf-8-sig"))
+        self.assertEqual(st["expanded_rows"], 22874)
+        self.assertEqual((st["condensed_dollar_lines"], st["condensed_blocks"]), (429, 428))
+        self.assertEqual({k: st["tokens"][k] for k in ("Eng-KJV", "Hebrew", "Latin", "Greek", "Greek2")},
+                         {"Eng-KJV": 7141, "Hebrew": 5031, "Latin": 8276, "Greek": 7729, "Greek2": 895})
+        self.assertEqual(st["tokens_exact"]["Latin"], 8240)
+        self.assertEqual(st["kept_rows"], 18854)
+
+    def test_regenerated_compact_equals_vendored(self):
+        out = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "tvtms_compact.json.gz"
+        src = json.loads(gzip.decompress(tvtms.VENDORED_COMPACT.read_bytes()))["_source"]
+        tvtms.write_compact(_env_path(ENV_TVTMS), out, commit=src["commit"], repo_path=src["path"])
+        self.assertEqual(out.read_bytes(), tvtms.VENDORED_COMPACT.read_bytes())       # same bytes, regenerated
+        full = tvtms.load_tvtms(_env_path(ENV_TVTMS))
+        self.assertTrue(all(e["applied"] for e in full.errata_report))
+        self.assertEqual(full.convert("Greek", "Hebrew", "jeremiah", 33, 14).pairs, [(26, 14)])
+        self.assertEqual(full.convert("Studio-Greek", "Hebrew", "daniel", 4, 1).pairs, [(3, 31)])
+
+    def test_crosscheck_against_studio_versification(self):
+        rep = tvtms.crosscheck_versification(tvtms.load_tvtms(_env_path(ENV_TVTMS)))
+        for key in ("pairwise_hebrew", "pairwise_latin", "saints_hebrew", "saints_latin"):
+            tot = rep["totals"][key]
+            self.assertGreater(tot["compared"], 20000, key)
+            self.assertLess(tot["disagree"] / tot["compared"], 0.03, (key, tot))   # measured 1.1% / 1.9% / 0.8% / 1.6%
+        counts = tvtms.disagreement_counts(rep, "saints")
+        self.assertNotIn("malachi", counts["hebrew"])
+        self.assertNotIn("daniel", counts["hebrew"])
+
     def test_compact_equals_original(self):
         full = tvtms.load_tvtms(_env_path(ENV_TVTMS))
         comp = tvtms.default()
@@ -856,6 +1331,10 @@ class RealTvtmsTests(unittest.TestCase):
                         self.assertEqual(full.convert("Eng-KJV", dst, code, c, v), comp.convert("Eng-KJV", dst, code, c, v))
                         n += 1
         self.assertGreater(n, 90000)
+
+
+def tearDownModule():
+    shutil.rmtree(_SANDBOX, ignore_errors=True)
 
 
 if __name__ == "__main__":
