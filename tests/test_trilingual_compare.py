@@ -232,7 +232,7 @@ def synthetic_keyed_entry(**over) -> dict:
         "part": "I", "book": "genesis", "year": 1906, "printed_page": 1, "apparatus_band": "main/manuscripts",
         "native_ref": {"book": "genesis", "chapter": 1, "verse": 5, "numbering": "Studio-Greek"},
         "lemma": "θεός", "reading_as_printed": "κυριος", "sigla_as_printed": ["A", "M"],
-        "classification": "lexical", "voting": False, "verified_by": "a synthetic reviewer",
+        "classification": "lexical", "voting": False, "verified_by": "a synthetic agent",
         "verified_how": "visual check of the printed page image", "verified_on": "2026-12-04",
         "source_url": "https://example.org/page-1", "licence": "Public Domain", "distribution": "open",
     }
@@ -454,6 +454,43 @@ class KeyedApparatusTests(unittest.TestCase):
         for f in ("verified_by", "verified_how", "source_url"):
             self.assertIsNone(K.FORBIDDEN_PROVENANCE_RE.search(e[f]), f)
 
+    def test_vendored_gen_7_4_provenance_is_a_codex_agent_without_human_signoff(self):
+        e, = K.load_entries()
+        self.assertEqual(e["verified_how"],
+                         "visually verified by a Codex agent against the source scan; no human sign-off recorded.")
+        self.assertEqual(e["verified_how"], K.CODEX_VISUAL_PROVENANCE)
+        self.assertEqual(e["verified_by"], "a Codex agent")
+        self.assertIn("human_signoff", e)
+        self.assertIsNone(e["human_signoff"])                                       # none recorded
+        raw = K.DEFAULT_PATH.read_text(encoding="utf-8").lower()
+        for word in ("owner", "reviewer", "checked by a person"):
+            self.assertNotIn(word, raw, word)
+        for f in ("verified_by", "verified_how", "notes"):
+            self.assertIsNone(K.HUMAN_CLAIM_RE.search(e[f]), f)
+        got, = K.entries_for_saints("genesis", 7, 4)
+        self.assertIsNone(got["human_signoff"])
+
+    def test_human_signoff_field(self):
+        self.assertIn("human_signoff", K.OPTIONAL_FIELDS)
+        self.assertNotIn("human_signoff", K.REQUIRED_FIELDS)
+        self.assertEqual(K.validate_entry(synthetic_keyed_entry()), [])                     # absent = none
+        self.assertEqual(K.validate_entry(synthetic_keyed_entry(human_signoff=None)), [])
+        codex = synthetic_keyed_entry(verified_by="a Codex agent", verified_how=K.CODEX_VISUAL_PROVENANCE,
+                                      human_signoff=None)
+        self.assertEqual(K.validate_entry(codex), [])
+        # a claim of a human / owner review needs a recorded sign-off
+        claims = [synthetic_keyed_entry(verified_by="owner's verification reviewer (relayed via Codex)"),
+                  synthetic_keyed_entry(verified_how="visual check of the page, checked by a person"),
+                  synthetic_keyed_entry(notes="Verified by Codex's reviewer"),
+                  synthetic_keyed_entry(verified_how="human review of the printed page, visually")]
+        for e in claims:
+            self.assertTrue(any("human_signoff" in p for p in K.validate_entry(e)), e)
+        signed = dict(claims[0], human_signoff={"by": "A. Person", "on": "2026-12-06", "how": "compared the scan"})
+        self.assertEqual(K.validate_entry(signed), [])
+        for bad in ("yes", {"by": "", "on": "2026-12-06"}, {"by": "A. Person", "on": "6 Dec"},
+                    {"by": "A. Person", "on": "2026-12-06", "extra": 1}):
+            self.assertTrue(K.validate_entry(synthetic_keyed_entry(human_signoff=bad)), bad)
+
     def test_entries_for_saints(self):
         got = K.entries_for_saints("genesis", 7, 4)
         self.assertEqual(len(got), 1)
@@ -614,6 +651,14 @@ class NumberTests(unittest.TestCase):
         v = C._compare_numbers(mk([7]), mk([40]))
         self.assertEqual((v["verdict"], v["only_a"], v["only_b"]), ("differ", [7], [40]))
         self.assertEqual(C._compare_numbers(mk([]), mk([]))["verdict"], "none")
+        # a lone 1 or 2 is the softer verdict (idiomatic 'a certain' / 'both')
+        self.assertEqual(C._compare_numbers(mk([1]), mk([]))["verdict"], "differ_minor")
+        self.assertEqual(C._compare_numbers(mk([7]), mk([2, 7]))["verdict"], "differ_minor")
+        self.assertEqual(C._compare_numbers(mk([]), mk([3]))["verdict"], "differ")
+        self.assertEqual(C._compare_numbers(mk([1, 1]), mk([]))["verdict"], "differ")        # not lone
+        self.assertEqual(C._compare_numbers(mk([1]), mk([2]))["verdict"], "differ")          # two differences
+        self.assertEqual(C._compare_numbers(mk([2]), mk([1, 1]))["verdict"], "sum_match")
+        self.assertEqual(C.MINOR_NUMBER_VALUES, (1, 2))
 
     def test_vendored_table_is_consistent(self):
         t = json.loads(C._NUMBERS_PATH.read_text(encoding="utf-8"))
@@ -732,7 +777,11 @@ class CompareSyntheticTests(unittest.TestCase):
             self.assertEqual(d["pairs"][name]["status"], STATUS_MISSING_MATERIAL)
             self.assertIsNone(d["pairs"][name]["coverage"])
         self.assertEqual(d["pairs"]["lat-grc"]["status"], STATUS_ALIGNED)
-        self.assertEqual(d["latin_follows"]["status"], "not_applicable")
+        lf = d["latin_follows"]
+        self.assertEqual((lf["status"], lf["summary"]["verdict"], lf["items"]), ("undetermined", "undetermined", []))
+        st, = lf["streams"]
+        self.assertEqual((st["lang"], st["cause"], st["lemma_scope"]), ("hebrew", "missing_text", C.SCOPE_UNAVAILABLE))
+        self.assertIn("verse_absent_in_export", lf["reason"])
 
     def test_greek_apparatus_open_only(self):
         d = self.cv(self.ctx, "genesis", 1, 5)
@@ -769,6 +818,10 @@ class CompareSyntheticTests(unittest.TestCase):
         e_vote = synthetic_keyed_entry(id="vote", voting=True)
         e_local = synthetic_keyed_entry(id="local", distribution="local_only")
         ctx = world_ctx(keyed=[e_open, e_vote, e_local])
+        w, = [x for x in ctx.warnings if x["warning"] == C.W_KEYED_REJECTED]
+        self.assertEqual([r["id"] for r in w["rejected"]], ["vote", "local"])
+        self.assertEqual((ctx.keyed_status["status"], ctx.keyed_status["entries"], ctx.keyed_status["rejected"]),
+                         ("available", 1, 2))
         got = C.compare_verse(ctx, "genesis", 1, 5).to_dict()["keyed_apparatus"]
         self.assertEqual([g["id"] for g in got], ["synthetic-gen-001-005"])
         self.assertEqual((got[0]["reading_as_printed"], got[0]["sigla_as_printed"], got[0]["voting"]),
@@ -786,18 +839,41 @@ class CompareSyntheticTests(unittest.TestCase):
                                  rec("tg-nc", "CC BY-NC 4.0", "noncommercial targum words")])
         d = C.compare_verse(world_ctx(registry=reg), "genesis", 1, 1).to_dict()
         fams = [(x["family"], x["version_id"], x["voting"]) for x in d["versions"]]
-        self.assertEqual(fams, [("targum", "tg-open", False)])
+        self.assertEqual(fams, [("targum", "tg-open", False), ("targum", None, False)])
+        self.assertEqual((d["versions"][1]["status"], d["versions"][1]["reason"]),
+                         (STATUS_MISSING_DATA, C.R_EXCLUDED_FROM_OPEN))
         self.assertEqual(d["versions"][0]["text"], "open targum words")
-        self.assertNotIn("noncommercial", json.dumps(d, ensure_ascii=False))
+        self.assertIs(d["versions"][1]["other_editions_shown"], True)
+        blob = json.dumps(d, ensure_ascii=False)
+        self.assertNotIn("noncommercial", blob)
+        self.assertNotIn("tg-nc", blob)                                             # no siglum / id
         full = C.compare_verse(world_ctx(open_only=False, registry=reg), "genesis", 1, 1).to_dict()
         self.assertEqual(sorted(x["version_id"] for x in full["versions"]), ["tg-nc", "tg-open"])
         only_nc = R.VersionRegistry([rec("tg-nc", "CC BY-NC 4.0", "noncommercial targum words")])
         d = C.compare_verse(world_ctx(registry=only_nc), "genesis", 1, 1).to_dict()
-        self.assertEqual([(x["family"], x["status"], x["reason"]) for x in d["versions"]],
-                         [("targum", STATUS_MISSING_DATA, R.R_NOT_LOADED)])
+        row, = d["versions"]
+        self.assertEqual((row["family"], row["status"], row["reason"], row["other_editions_shown"]),
+                         ("targum", STATUS_MISSING_DATA, C.R_EXCLUDED_FROM_OPEN, False))
+        self.assertNotEqual(row["reason"], R.R_NOT_LOADED)
+        self.assertEqual((row["version_id"], row["title"], row["text"], row["source_refs"], row["licence"]),
+                         (None, None, "", [], None))                                  # no text, no siglum, no count
+        self.assertNotIn("noncommercial", json.dumps(d, ensure_ascii=False))
+        full = C.compare_verse(world_ctx(open_only=False, registry=only_nc), "genesis", 1, 1).to_dict()
+        self.assertEqual([(x["version_id"], x["text"]) for x in full["versions"]], [("tg-nc", "noncommercial targum words")])
+        d = C.compare_verse(world_ctx(registry=None), "genesis", 1, 1).to_dict()
+        self.assertEqual([(x["family"], x["reason"]) for x in d["versions"]], [("targum", R.R_NOT_LOADED)])
         d = C.compare_verse(world_ctx(registry=reg), "psalms", 9, 22).to_dict()
         self.assertEqual([(x["family"], x["reason"]) for x in d["versions"]],
                          [("targum", R.R_BOOK_NOT_COVERED), ("vulgate_hebps", R.R_NOT_LOADED)])
+        # the public accessor (quotations uses it) with any object that has registry / open_only
+        from types import SimpleNamespace
+        ns = SimpleNamespace(registry=only_nc, open_only=True)
+        self.assertEqual([(x["family"], x["reason"]) for x in C.version_columns(ns, "genesis", 1, 1)],
+                         [("targum", C.R_EXCLUDED_FROM_OPEN)])
+        self.assertEqual(C.version_columns(ns, "genesis", 1, 1, families=["peshitta"]), [])
+        self.assertEqual(C.version_columns(SimpleNamespace(), "tobit", 1, 1), [])
+        self.assertEqual([(x["family"], x["reason"]) for x in C.version_columns(SimpleNamespace(), "hebrews", 10, 5)],
+                         [("peshitta", R.R_NOT_LOADED)])
 
     def test_families(self):
         self.assertEqual(C.expected_families("genesis"), ["targum"])
@@ -833,6 +909,13 @@ class CompareSyntheticTests(unittest.TestCase):
         self.assertEqual(d["langs"]["greek"]["text"], "σῶμα δὲ κατηρτίσω μοι")
         self.assertEqual(d["apparatus"]["status"], "not_applicable")               # Greek OT apparatus only
         self.assertEqual([(x["family"], x["reason"]) for x in d["versions"]], [("peshitta", R.R_NOT_LOADED)])
+        lf = d["latin_follows"]                                    # the Hebrew pack stream is absent (NT)
+        self.assertEqual((lf["status"], lf["summary"]["verdict"]), ("undetermined", "undetermined"))
+        # (the synthetic pack files no Hebrews lemma, so the Greek and Latin sets are empty as well)
+        self.assertEqual([(s["lang"], s["cause"]) for s in lf["streams"]],
+                         [("greek", "no_lemmas_filed"), ("hebrew", "missing_text"), ("latin", "no_lemmas_filed")])
+        self.assertIn(mapping.REASON_LANGUAGE_LACKS_BOOK, lf["reason"])
+        self.assertEqual(d["langs"]["hebrew"]["lemma_scope"], C.SCOPE_UNAVAILABLE)
         d = C.compare_verse(world_ctx(include_nt_apparatus=True), "hebrews", 10, 5).to_dict()
         self.assertEqual(len(d["apparatus"]["units"]), 1)
 
@@ -843,6 +926,11 @@ class CompareSyntheticTests(unittest.TestCase):
             self.assertEqual((d["langs"][lang]["status"], d["langs"][lang]["reason"]),
                              (STATUS_MISSING_DATA, mapping.REASON_BOOK_NOT_IN_STUDIO))
         self.assertTrue(all(p["status"] == STATUS_MISSING_DATA for p in d["pairs"].values()))
+        lf = d["latin_follows"]                                    # no Hebrew (or any) pack stream: undetermined
+        self.assertEqual((lf["status"], lf["summary"]["verdict"]), ("undetermined", "undetermined"))
+        self.assertEqual([(s["lang"], s["cause"]) for s in lf["streams"]],
+                         [("greek", "missing_text"), ("hebrew", "missing_text"), ("latin", "missing_text")])
+        self.assertIn(mapping.REASON_BOOK_NOT_IN_STUDIO, lf["reason"])
         b = C.compare_book(self.ctx, "tobit").to_dict()
         self.assertEqual((b["status"], b["chapters"]), (STATUS_MISSING_DATA, []))
         self.assertEqual(C.compare_chapter(self.ctx, "tobit", 1).to_dict()["rows"], [])
@@ -879,6 +967,240 @@ class CompareSyntheticTests(unittest.TestCase):
         m = C.measure_coverage_thresholds(self.ctx, ["genesis"])
         self.assertEqual(m["pairs"]["lat-grc"]["threshold"], 1.0)
         self.assertGreater(m["pairs"]["lat-grc"]["n"], 0)
+
+
+# =====================================================================================================
+# undetermined findings: shared source verses, empty and missing pack streams (Codex QA, WIP 2986cf5)
+# =====================================================================================================
+#
+# Genesis 5 in the real versification: Latin 5:31 is shared by Saints 5:31 (first target: the pack files all its
+# words there) and Saints 5:32 (secondary target: no Latin lemma is filed there).  The mini world below reuses
+# the lemma ids of the Genesis 1 world, so the world's bridge and lemmatizer apply.
+#
+#   Saints 5:29  all three sets stand for the verse; Greek adds the idiomatic 'one' (ἕνα = 1)
+#   Saints 5:30  the Latin text is there but no Latin lemma is filed            -> Latin lemma scope 'empty'
+#   Saints 5:31  Latin 5:31 is shared and this is its first target              -> 'superset'
+#   Saints 5:32  Latin 5:31 is shared and this is a secondary target            -> 'partial'
+#                (Greek adds 'light' against the Hebrew; the old code said the Latin follows the Hebrew
+#                because it compared against the empty Latin set, although the Latin text has 'lux')
+
+SHARED_G = {29: "θεὸς γῆ ἕνα", 30: "θεὸς γῆ", 31: "θεὸς γῆ", 32: "οὐρανὸς ποιεῖ φῶς"}
+SHARED_H = {29: "אֱלֹהִים אֶרֶץ", 30: "אֱלֹהִים אֶרֶץ", 31: "אֱלֹהִים אֶרֶץ", 32: "שָׁמַיִם עָשָׂה"}
+SHARED_L = {29: "deus terra", 30: "deus terra", 31: "deus terra caelum facit lux"}
+SHARED_POST = {
+    "greek": {101: [29, 30, 31], 102: [29, 30, 31], 103: [32], 104: [32], 105: [32]},
+    "hebrew": {201: [29, 30, 31], 202: [29, 30, 31], 203: [32], 204: [32]},
+    "latin": {301: [29, 31], 302: [29, 31], 303: [31], 304: [31], 305: [31]},      # nothing at 5:30 / 5:32
+}
+
+
+def write_shared_world(root: Path, langs=("greek", "hebrew", "latin")) -> dict:
+    ex = root / "exports"
+    for lang, verses in (("greek", SHARED_G), ("hebrew", SHARED_H), ("latin", SHARED_L)):
+        fx.write_chapter(ex, fx.chapter_payload(lang, "genesis", 5, dict(verses)))
+    packs = {}
+    for lang, lemmas in (("greek", G_LEMMAS), ("hebrew", H_LEMMAS), ("latin", L_LEMMAS)):
+        if lang not in langs:
+            continue
+        post = SHARED_POST[lang]
+        postings = {lid: sorted(fx.anchor(GEN_ORDER, 5, v) for v in vs) for lid, vs in post.items()}
+        packs[lang] = (_with_counts(lemmas, post), postings)
+    return {"exports": ex, "pack": fx.write_pack(root / "pack", packs)}
+
+
+def shared_ctx(langs=("greek", "hebrew", "latin"), **kw) -> C.CompareContext:
+    w = _World.get()
+    root = Path(tempfile.mkdtemp(prefix="shared_", dir=_SANDBOX))
+    paths = write_shared_world(root, langs)
+    reader = exports.ExportsReader(paths["exports"], open_only=True)
+    return C.CompareContext(reader, pack.ConcordancePack(paths["pack"]), w["bridge"], w["lemmatizer"], **kw)
+
+
+class UndeterminedFindingTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.ctx = shared_ctx()
+        cls.rows = {v: C.compare_verse(cls.ctx, "genesis", 5, v).to_dict() for v in (29, 30, 31, 32)}
+
+    def test_lemma_scopes(self):
+        got = {v: {l: (x["lemma_scope"], x["pack_filing"], x["text_scope"]) for l, x in d["langs"].items()}
+               for v, d in self.rows.items()}
+        self.assertEqual(got[29]["latin"], (C.SCOPE_VERSE, "complete", C.SCOPE_VERSE))
+        self.assertEqual(got[30]["latin"], (C.SCOPE_EMPTY, "none", C.SCOPE_VERSE))
+        self.assertEqual(got[31]["latin"], (C.SCOPE_SUPERSET, "complete", C.SCOPE_SHARED_SPAN))
+        self.assertEqual(got[32]["latin"], (C.SCOPE_PARTIAL, "secondary_target", C.SCOPE_SHARED_SPAN))
+        for v in (29, 30, 31, 32):
+            self.assertEqual(got[v]["greek"][0], C.SCOPE_VERSE)
+            self.assertEqual(got[v]["hebrew"][0], C.SCOPE_VERSE)
+        lat = self.rows[32]["langs"]["latin"]
+        self.assertEqual(lat["text"], SHARED_L[31])                    # the whole shared source verse
+        self.assertIn("secondary target", lat["lemma_scope_reason"])
+        self.assertIn("5:31", lat["lemma_scope_reason"])
+
+    def test_latin_affinity_secondary_target_is_undetermined(self):
+        d = self.rows[32]
+        plus, = d["pairs"]["heb-grc"]["unmatched"]["b"]              # the Greek plus is still found
+        self.assertEqual(plus["lemma"], "φῶς")
+        lf = d["latin_follows"]
+        self.assertEqual((lf["status"], lf["summary"]["verdict"], lf["items"]), ("undetermined", "undetermined", []))
+        st, = lf["streams"]
+        self.assertEqual((st["lang"], st["cause"], st["lemma_scope"], st["pack_filing"]),
+                         ("latin", "secondary_shared_target", C.SCOPE_PARTIAL, "secondary_target"))
+        self.assertIn("secondary target", lf["reason"])
+        self.assertNotIn(lf["summary"]["verdict"], ("hebrew", "neither", "greek", "mixed"))
+
+    def test_latin_affinity_primary_target_and_empty_set_are_undetermined(self):
+        lf = self.rows[31]["latin_follows"]
+        self.assertEqual((lf["status"], [(s["lang"], s["cause"]) for s in lf["streams"]]),
+                         ("undetermined", [("latin", "primary_shared_target")]))
+        lf = self.rows[30]["latin_follows"]
+        self.assertEqual((lf["status"], [(s["lang"], s["cause"]) for s in lf["streams"]]),
+                         ("undetermined", [("latin", "no_lemmas_filed")]))
+        lf = self.rows[29]["latin_follows"]
+        self.assertEqual((lf["status"], lf["streams"]), ("computed", []))
+
+    def test_pairwise_findings_against_unusable_sets_are_undetermined(self):
+        for v in (30, 31, 32):
+            d = self.rows[v]
+            for name in ("lat-grc", "lat-heb"):
+                p = d["pairs"][name]
+                self.assertEqual(p["coverage"]["status"], "undetermined", (v, name))
+                self.assertIsNone(p["coverage"]["value"], (v, name))                # never a 0 coverage
+                self.assertIsNone(p["unmatched"], (v, name))                        # no pluses / minuses
+                self.assertIsNone(p["unbridgeable"], (v, name))
+                self.assertEqual(p["numbers"]["verdict"], "undetermined", (v, name))
+                self.assertEqual((p["names"]["status"], p["names"]["unmatched_a"], p["names"]["unmatched_b"]),
+                                 ("undetermined", [], []))
+                self.assertEqual({u["finding"] for u in p["undetermined"]} >= {"coverage", "unmatched", "names",
+                                                                                 "numbers"}, True)
+                self.assertFalse([s for s in p["signals"] if s["signal"] in ("low_lexical_coverage", "numbers_differ")])
+            hg = d["pairs"]["heb-grc"]
+            self.assertEqual(hg["coverage"]["status"], "computed")
+        # the length ratio needs the text of this verse only: undetermined for the shared Latin verse
+        self.assertEqual(self.rows[30]["pairs"]["lat-grc"]["length"]["status"], "computed")
+        for v in (31, 32):
+            ln = self.rows[v]["pairs"]["lat-grc"]["length"]
+            self.assertEqual((ln["status"], ln["outlier"], ln["ratio"]), ("undetermined", False, None))
+            self.assertIn("shared", ln["reason"])
+        # numbers of a partial set are not 'confirmed' against it (that would drop real number words)
+        self.assertTrue(self.rows[32]["numbers"]["latin"]["confirmation"].startswith("none"))
+        self.assertEqual(self.rows[29]["numbers"]["latin"]["confirmation"], "pack lemmas of the verse")
+
+    def test_numbers_differ_minor(self):
+        d = self.rows[29]
+        self.assertEqual(d["numbers"]["greek"]["values"], [1])                      # ἕνα, from the form table
+        self.assertEqual({k: p["numbers"]["verdict"] for k, p in d["pairs"].items()},
+                         {"heb-grc": "differ_minor", "lat-grc": "differ_minor", "lat-heb": "none"})
+        sig = sorted((s["pair"], s["signal"]) for s in d["signals"] if s["signal"].startswith("numbers"))
+        self.assertEqual(sig, [("heb-grc", "numbers_differ_minor"), ("lat-grc", "numbers_differ_minor")])
+
+    def test_apparatus_support_needs_a_verse_set(self):
+        sup = C._support(self.ctx, [101], "latin", set(), ("undetermined", "latin lemma scope partial"))
+        self.assertEqual((sup["status"], sup["reason"], sup["score"]), ("undetermined", "latin lemma scope partial", None))
+        self.assertEqual(C._support(self.ctx, [101], "latin", set(), False)["status"], "not_available")
+
+    def test_missing_pack_stream(self):
+        ctx = shared_ctx(langs=("greek", "hebrew"))                                  # no Latin pack at all
+        d = C.compare_verse(ctx, "genesis", 5, 29).to_dict()
+        lat = d["langs"]["latin"]
+        self.assertEqual((lat["lemma_scope"], lat["pack_filing"]), (C.SCOPE_UNAVAILABLE, "pack_pack_file_absent"))
+        lf = d["latin_follows"]
+        self.assertEqual([(s["lang"], s["cause"]) for s in lf["streams"]], [("latin", "missing_pack_stream")])
+        self.assertEqual(lf["status"], "undetermined")
+        self.assertEqual(d["pairs"]["lat-grc"]["coverage"]["status"], "undetermined")
+        self.assertEqual(d["pairs"]["heb-grc"]["coverage"]["status"], "computed")
+
+
+class KeyedFileTests(unittest.TestCase):
+    def broken(self, name, content):
+        d = Path(tempfile.mkdtemp(prefix="keyed_broken_", dir=_SANDBOX))
+        p = d / name
+        if content is not None:
+            p.write_text(content, encoding="utf-8")
+        return p
+
+    def assert_unavailable(self, ctx, needle):
+        self.assertEqual(ctx.keyed_status["status"], C.W_KEYED_UNAVAILABLE)
+        self.assertIn(needle, ctx.keyed_status["reason"])
+        w, = [x for x in ctx.warnings if x["warning"] == C.W_KEYED_UNAVAILABLE]
+        self.assertIn(needle, w["reason"])
+        self.assertEqual(ctx.describe()["keyed_apparatus"]["status"], C.W_KEYED_UNAVAILABLE)
+        d = C.compare_verse(ctx, "genesis", 1, 5).to_dict()
+        self.assertEqual(d["keyed_apparatus"], [])
+        self.assertEqual(d["keyed_apparatus_status"]["status"], C.W_KEYED_UNAVAILABLE)
+        self.assertIn(C.W_KEYED_UNAVAILABLE, [x["warning"] for x in d["warnings"]])
+        self.assertNotIn(_SANDBOX, json.dumps(d, ensure_ascii=False))           # no local path in the output
+        t = C.compare_verse(ctx, "tobit", 1, 1).to_dict()
+        self.assertIn(C.W_KEYED_UNAVAILABLE, [x["warning"] for x in t["warnings"]])
+
+    def test_broken_files_are_reported_not_skipped(self):
+        bad_entry = synthetic_keyed_entry(voting=True)
+        cases = {
+            "not json": (self.broken("k.json", "{not json"), "JSONDecodeError"),
+            "wrong schema": (self.broken("k.json", json.dumps({"schema": "x", "entries": []})), "schema"),
+            "invalid entry": (self.broken("k.json", json.dumps({"schema": K.SCHEMA, "entries": [bad_entry]})),
+                              "voting must be false"),
+            "missing": (self.broken("absent.json", None), "FileNotFoundError"),
+        }
+        for name, (path, needle) in cases.items():
+            with self.subTest(name):
+                self.assert_unavailable(world_ctx(keyed_path=path), needle)
+
+    def test_broken_vendored_file(self):
+        path = self.broken("brooke_mclean_verified.json", '{"schema": "saints-trilingual-keyed-apparatus/v1"')
+        with mock.patch.object(K, "DEFAULT_PATH", path):
+            self.assert_unavailable(world_ctx(), "JSONDecodeError")
+
+    def test_vendored_file_available(self):
+        ctx = world_ctx()
+        self.assertEqual((ctx.keyed_status["status"], ctx.keyed_status["entries"], ctx.keyed_status["source"]),
+                         ("available", 1, "vendored/brooke_mclean_verified.json"))
+        self.assertFalse([w for w in ctx.warnings if w["warning"].startswith("keyed")])
+        d = C.compare_verse(ctx, "genesis", 1, 5).to_dict()
+        self.assertEqual((d["keyed_apparatus_status"]["status"], d["warnings"]), ("available", []))
+
+    def test_lookup_failure_is_a_verse_warning(self):
+        ctx = world_ctx(keyed=[synthetic_keyed_entry()])
+        with mock.patch.object(K, "entries_for_saints", side_effect=KeyError("broken table")):
+            d = C.compare_verse(ctx, "genesis", 1, 5).to_dict()
+        self.assertEqual(d["keyed_apparatus"], [])
+        self.assertEqual(d["keyed_apparatus_status"]["cause"], C.W_KEYED_LOOKUP)
+        self.assertIn(C.W_KEYED_LOOKUP, [w["warning"] for w in d["warnings"]])
+
+
+class MappingOpinionTests(unittest.TestCase):
+    def test_tvtms_is_the_default_and_can_be_disabled(self):
+        ctx = world_ctx()
+        self.assertEqual((ctx.opinion_names, ctx.opinion_source), (["tvtms"], "default"))
+        self.assertEqual(ctx.describe()["mapping_opinions"], ["tvtms"])
+        d = C.compare_verse(ctx, "genesis", 1, 15).to_dict()
+        self.assertEqual(d["mapping_opinions"], ["tvtms"])
+        self.assertIn("tvtms", json.dumps(mapping.saints_row("genesis", 1, 15, opinions=ctx.opinions).to_dict()))
+        off = world_ctx(opinions={})
+        self.assertEqual((off.opinion_names, off.opinion_source), ([], "none"))
+        self.assertEqual(C.compare_verse(off, "genesis", 1, 15).to_dict()["mapping_opinions"], [])
+
+    def test_disagreement_is_uncertain_alignment(self):
+        def fake(lang, book, c, v):
+            return [(c, v + 1)] if lang == "hebrew" else None
+        ctx = world_ctx(opinions={"fake": fake})
+        self.assertEqual((ctx.opinion_names, ctx.opinion_source), (["fake"], "given"))
+        d = C.compare_verse(ctx, "genesis", 1, 15).to_dict()
+        h = d["langs"]["hebrew"]
+        self.assertEqual((h["status"], h["reason"]), (STATUS_UNCERTAIN, mapping.REASON_SOURCES_DISAGREE))
+        self.assertTrue(any("fake" in n for n in h["notes"]))
+        self.assertEqual([r["ref"] for r in h["refs"]], [[1, 15]])                  # the Studio's refs stay
+        self.assertEqual(d["langs"]["latin"]["status"], STATUS_ALIGNED)
+
+    def test_unreadable_tvtms_is_a_warning(self):
+        from studio.trilingual.versions import tvtms as T
+        with mock.patch.object(T, "mapping_opinion", side_effect=OSError("tables unreadable")):
+            ctx = world_ctx()
+        self.assertEqual(ctx.opinion_names, [])
+        w, = [x for x in ctx.warnings if x["warning"] == C.W_OPINION_UNAVAILABLE]
+        self.assertIn("tables unreadable", w["reason"])
+        d = C.compare_verse(ctx, "genesis", 1, 15).to_dict()
+        self.assertIn(C.W_OPINION_UNAVAILABLE, [x["warning"] for x in d["warnings"]])
 
 
 # =====================================================================================================
@@ -1018,6 +1340,52 @@ class RealDataTests(unittest.TestCase):
         self.assertEqual(seen[3][0], True)
         self.assertEqual(seen[4], (False, "secondary_target"))
 
+    def test_latin_affinity_num_27_3_4_is_undetermined(self):
+        # Latin (and Greek) Num 27:3 is shared by Saints 27:3 and 27:4; the pack files its words under 27:3
+        d4 = self.cv("numbers", 27, 4)
+        self.assertEqual((d4["langs"]["latin"]["lemma_scope"], d4["langs"]["greek"]["lemma_scope"],
+                          d4["langs"]["hebrew"]["lemma_scope"]), (C.SCOPE_PARTIAL, C.SCOPE_PARTIAL, C.SCOPE_VERSE))
+        lf = d4["latin_follows"]
+        self.assertEqual((lf["status"], lf["summary"]["verdict"], lf["items"]), ("undetermined", "undetermined", []))
+        causes = {s["lang"]: s["cause"] for s in lf["streams"]}
+        self.assertEqual(causes, {"greek": "secondary_shared_target", "latin": "secondary_shared_target"})
+        self.assertIn("latin numbers 27:3", lf["reason"])
+        d3 = self.cv("numbers", 27, 3)
+        lf = d3["latin_follows"]
+        self.assertEqual({s["lang"]: s["cause"] for s in lf["streams"]},
+                         {"greek": "primary_shared_target", "latin": "primary_shared_target"})
+        for d in (d3, d4):
+            for name, p in d["pairs"].items():
+                self.assertEqual(p["coverage"]["status"], "undetermined", name)
+                self.assertIsNone(p["coverage"]["value"], name)
+                self.assertIsNone(p["unmatched"], name)
+                self.assertEqual(p["numbers"]["verdict"], "undetermined", name)
+
+    def test_latin_affinity_gen_5_32_secondary_target(self):
+        # Latin Gen 5:31 is shared by Saints 5:31 and 5:32; before the fix 5:32 said 'neither'
+        d = self.cv("genesis", 5, 32)
+        lf = d["latin_follows"]
+        self.assertEqual((lf["status"], [(s["lang"], s["cause"]) for s in lf["streams"]]),
+                         ("undetermined", [("latin", "secondary_shared_target")]))
+        self.assertEqual(d["pairs"]["heb-grc"]["coverage"]["status"], "computed")
+        self.assertEqual(d["pairs"]["lat-grc"]["coverage"]["status"], "undetermined")
+
+    def test_latin_affinity_without_a_hebrew_stream(self):
+        for book, c, v in (("hebrews", 10, 5), ("matthew", 2, 15), ("tobit", 1, 1)):
+            lf = self.cv(book, c, v)["latin_follows"]
+            self.assertEqual((lf["status"], lf["summary"]["verdict"]), ("undetermined", "undetermined"), book)
+            self.assertIn(("hebrew", "missing_text"), [(s["lang"], s["cause"]) for s in lf["streams"]], book)
+
+    def test_tvtms_opinion_default_and_disabled(self):
+        self.assertEqual(self.ctx.opinion_names, ["tvtms"])
+        d = self.cv("genesis", 31, 48)          # Studio: MT 31:48 + 31:51; TVTMS: 31:48 only
+        h = d["langs"]["hebrew"]
+        self.assertEqual((h["status"], h["reason"]), (STATUS_UNCERTAIN, mapping.REASON_SOURCES_DISAGREE))
+        self.assertEqual([r["ref"] for r in h["refs"]], [[31, 48], [31, 51]])
+        off = C.CompareContext(self.ctx.reader, self.ctx.pack, self.ctx.bridge, self.ctx.lemmatizer, opinions={})
+        h = C.compare_verse(off, "genesis", 31, 48).to_dict()["langs"]["hebrew"]
+        self.assertNotEqual(h["reason"], mapping.REASON_SOURCES_DISAGREE)
+
     def test_hebrews_10_5(self):
         d = self.cv("hebrews", 10, 5)
         self.assertEqual((d["langs"]["hebrew"]["status"], d["langs"]["hebrew"]["reason"]),
@@ -1038,6 +1406,10 @@ class RealDataTests(unittest.TestCase):
         self.assertEqual(e["reading_as_printed"].encode("utf-8"),
                          b"\xce\xb1\xce\xbd\xce\xb1\xcf\x83\xcf\x84\xce\xb5\xce\xbc\xce\xb1")
         self.assertEqual(e["label"], K.LABEL)
+        self.assertEqual(e["verified_how"],
+                         "visually verified by a Codex agent against the source scan; no human sign-off recorded.")
+        self.assertIsNone(e["human_signoff"])
+        self.assertEqual(d["keyed_apparatus_status"]["status"], "available")
         self.assertEqual({l: n["values"] for l, n in d["numbers"].items()},
                          {"greek": [7, 40, 40], "hebrew": [7, 40, 40], "latin": [7, 40, 40]})
         blob = json.dumps(d, ensure_ascii=False)

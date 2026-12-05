@@ -74,6 +74,7 @@ import hashlib
 import json
 import os
 import re
+import time
 import unicodedata
 from collections import Counter, OrderedDict
 from dataclasses import dataclass, field
@@ -121,8 +122,27 @@ RIVAL_RULE = (
 )
 RIVAL_OMISSION_MIN_COVERAGE = 0.6
 
+LEXICAL_RULE = (
+    "heuristic: an English content word (not a function word, not a proper name, at least 3 letters) that no "
+    "pack gloss word of any lemma of the Studio Greek verse matches (pack lemmas filed under the verse and the "
+    "resolved words of its critical text; stem or prefix match), while it equals (same stem) a gloss word of a "
+    "content lemma (not a proper noun) that is absent from the Studio Greek verse and that (a) a reading of the "
+    "Studio Greek apparatus has, or (b) is a bridge partner (statistical heb-grc bridge) of a Hebrew lemma of "
+    "the verse none of whose Greek partners is in the Studio Greek verse (Hebrew aligned 1:1 with the Saints "
+    "verse).  The English may follow another Greek base there (e.g. Rahlfs ὠτία 'ears' where the Studio Greek "
+    "has σῶμα, Ps 39:7)."
+)
+#: ``base_difference_lexical`` is computed only when this is True or the caller asks for it
+#: (``EnglishCheckContext(lexical_check=True)`` / ``check_book(..., lexical_check=True)``).  Off by default:
+#: see the module docstring for the count measured on the 14 sample books.
+LEXICAL_CHECK_DEFAULT = False
+
 DISTRIBUTION_OPEN = "open"
 DISTRIBUTION_LOCAL = "local_only"
+
+#: What replaces an English fragment (a number word, a name, a matched gloss word) in output whose English
+#: source is ``local_only`` while the output is open (``EnglishBookReport.to_dict``).
+WITHHELD = "[withheld: local_only English]"
 
 # ---------------------------------------------------------------------------------------------------
 # Bases
@@ -469,12 +489,14 @@ class EnglishVerse:
     def section(self) -> str:
         return self.mapping.section
 
-    def to_dict(self, include_text: bool = False) -> Dict[str, Any]:
-        out = {"label": self.label, "mapping": self.mapping.to_dict(), "heading": self.heading,
+    def to_dict(self, include_text: bool = False, redact: bool = False) -> Dict[str, Any]:
+        """``redact``: no English words (the heading is left out; ``include_text`` is ignored)."""
+        out = {"label": self.label, "mapping": self.mapping.to_dict(),
+               "heading": None if redact else self.heading,
                "heading_chapter": self.heading_chapter, "line": self.line, "source_id": self.source_id,
                "continuation_lines": self.continuation_lines, "diapsalma": self.diapsalma,
                "bracket": self.bracket, "notes": list(self.notes)}
-        if include_text:
+        if include_text and not redact:
             out["text"] = self.text
         return out
 
@@ -510,17 +532,66 @@ class EnglishBook:
     def labels(self) -> List[str]:
         return [u.label for u in self.verses]
 
-    def to_dict(self, include_text: bool = False) -> Dict[str, Any]:
-        out = {"book": self.book, "source": self.source, "source_format": self.source_format,
+    @property
+    def source_name(self) -> str:
+        """Portable name of the source: the pinned repository path when the file is the pinned one, else the
+        file name (never an absolute path)."""
+        if self.pinned_match:
+            try:
+                return pinned_file(self.book, self.source_format)["path"]
+            except (KeyError, OSError, ValueError):
+                pass
+        return Path(str(self.source).replace("\\", "/")).name if self.source else ""
+
+    def to_dict(self, include_text: bool = False, redact: bool = False, portable: bool = False) -> Dict[str, Any]:
+        """``redact``: no English words of the source (title, header lines, headings, the stated-base sentence,
+        quoted source fragments in ``problems`` and the verse text are left out; the stated base keeps its id
+        and fixed label, the date is given as YYYY-MM-DD).  ``portable`` (implied by ``redact``): ``source`` is
+        ``source_name`` instead of the path given."""
+        portable = portable or redact
+        base = dict(self.stated_base) if self.stated_base else None
+        if base is not None and redact:
+            base.pop("line", None)
+        out = {"book": self.book, "source": self.source_name if portable else self.source,
+               "source_format": self.source_format,
                "sha256": self.sha256, "git_blob_sha1": self.git_blob_sha1, "pinned_match": self.pinned_match,
-               "title_line": self.title_line, "header_lines": list(self.header_lines),
-               "stated_base": dict(self.stated_base) if self.stated_base else None, "date": self.date,
-               "headings": list(self.headings), "licence": self.licence, "distribution": self.distribution,
-               "verses": [u.to_dict(include_text) for u in self.verses], "problems": list(self.problems),
+               "title_line": None if redact else self.title_line,
+               "header_lines": [] if redact else list(self.header_lines),
+               "header_lines_count": len(self.header_lines),
+               "stated_base": base, "date": _iso_date(self.date) if redact else self.date,
+               "headings": [] if redact else list(self.headings), "headings_count": len(self.headings),
+               "licence": self.licence, "distribution": self.distribution,
+               "verses": [u.to_dict(include_text, redact) for u in self.verses],
+               "problems": [_redact_fragments(p) for p in self.problems] if redact else list(self.problems),
                "editorial_notes_count": len(self.editorial_notes)}
-        if include_text:
+        if redact:
+            out["english_fragments"] = "withheld"
+        if include_text and not redact:
             out["editorial_notes"] = [list(n) for n in self.editorial_notes]
         return out
+
+
+_MONTHS = {m: i for i, m in enumerate(("january", "february", "march", "april", "may", "june", "july", "august",
+                                       "september", "october", "november", "december"), start=1)}
+
+
+def _iso_date(date: str) -> Optional[str]:
+    """'15 October 2026' -> '2026-10-15' (an ISO date stays as it is; anything else -> None)."""
+    d = str(date or "").strip()
+    if re.match(r"^\d{4}-\d{2}-\d{2}$", d):
+        return d
+    m = re.match(r"^(\d{1,2})\s+([A-Za-z]+)\s+(\d{4})$", d)
+    if m and m.group(2).lower() in _MONTHS:
+        return "%s-%02d-%02d" % (m.group(3), _MONTHS[m.group(2).lower()], int(m.group(1)))
+    return None
+
+
+_FRAGMENT_RE = re.compile(r"«[^»]*»")
+
+
+def _redact_fragments(text: str) -> str:
+    """A message with every quoted source fragment («...») replaced by «withheld»."""
+    return _FRAGMENT_RE.sub("«withheld»", str(text))
 
 
 def _distribution(owner_declares_open: Optional[bool]) -> str:
@@ -1515,32 +1586,98 @@ def _irregular_forms() -> Dict[str, str]:
 _IRREGULAR_FORMS = _irregular_forms()
 
 
+#: How a Greek word was resolved to a pack lemma (``EnglishCheckContext.resolve_with_method``).
+METHOD_STATISTICAL = "statistical"            # lemmatize.Lemmatizer (learned from the critical text + pack)
+METHOD_PREFIX = "prefix_rule"                 # EnglishCheckContext.resolve_prefix (no lemmatizer available)
+METHOD_PREFIX_FALLBACK = "prefix_rule_fallback"  # the lemmatizer left the word unresolved; prefix rule used
+METHOD_RESOLVER = "lemma_resolver"            # an explicit callable given by the caller
+METHOD_UNRESOLVED = "unresolved"
+
+#: Where the Greek numbers of ``number_mismatch`` come from.
+NUMBERS_COMPARE = "compare.extract_numbers"   # compare.py's public extractor (vendored number_words.json)
+NUMBERS_LOCAL = "english.greek_numbers"       # this module's stem table
+
+
 class EnglishCheckContext:
-    """Readers used by ``check_book``: the chapter exports (open gate by default) and the Greek pack."""
+    """Readers used by ``check_book``: the chapter exports (open gate by default), the Greek pack and the
+    Greek word -> pack lemma resolver.
+
+    Resolver (``resolve`` / ``resolve_with_method``), first that applies:
+
+    1. ``lemma_resolver`` (a callable ``token -> lemma id or None``) when the caller gives one;
+    2. the statistical lemmatizer (``lemmatize.Lemmatizer``, Greek): the ``lemmatizer`` given (e.g. the CLI's
+       or a ``compare.CompareContext``'s), else -- with ``use_lemmatizer=True``, the default -- one built by
+       ``Lemmatizer.build_or_load(reader, pack, lemmatizer_cache, langs=('greek',))`` the first time a word is
+       resolved (about 17 s without a cache on the committed exports; nothing is written unless
+       ``lemmatizer_cache`` names a file).  It resolves augmented and suppletive forms (εἶπον, ἦλθεν) that
+       the prefix rule cannot;
+    3. the local prefix rule (``resolve_prefix``): for every word the lemmatizer leaves unresolved, and for
+       every word when no lemmatizer can be built (no Greek pack with postings, no Greek exports, or
+       ``use_lemmatizer=False``).
+
+    ``lemmatizer_status`` says which applied and why.
+
+    Numbers (``number_source``): ``NUMBERS_COMPARE`` (default) takes the Greek numbers from
+    ``compare.extract_numbers`` (the vendored number-word table through the statistical lemmatizer); it needs
+    the lemmatizer, so without one (or with ``NUMBERS_LOCAL``) this module's ``greek_numbers`` is used.  The
+    English side is always ``english_numbers`` (compare.py has no English extractor).  ``compare_context``:
+    an optional ``compare.CompareContext`` whose lemmatizer and number table are reused.
+
+    ``bridge`` / ``bridge_cache``: the statistical Hebrew-Greek bridge (``bridge.Bridge``) used only by the
+    optional ``base_difference_lexical`` check (``lexical_check``; default ``LEXICAL_CHECK_DEFAULT``); built
+    from the pack the first time it is needed (heb-grc only, about 3 s) unless given or cached.
+    """
 
     def __init__(self, reader: Optional[ExportsReader] = None, pack: Optional[ConcordancePack] = None, *,
                  exports_root: Optional[Union[str, Path]] = None, pack_dir: Optional[Union[str, Path]] = None,
-                 open_only: bool = True, lemma_resolver: Optional[Callable[[str], Optional[int]]] = None) -> None:
+                 open_only: bool = True, lemma_resolver: Optional[Callable[[str], Optional[int]]] = None,
+                 lemmatizer: Any = None, lemmatizer_cache: Optional[Union[str, Path]] = None,
+                 use_lemmatizer: bool = True, number_source: Optional[str] = None, compare_context: Any = None,
+                 bridge: Any = None, bridge_cache: Optional[Union[str, Path]] = None,
+                 lexical_check: Optional[bool] = None) -> None:
         self.reader = reader if reader is not None else ExportsReader(exports_root, open_only=open_only)
         self.pack = pack if pack is not None else ConcordancePack(pack_dir, langs=("greek",))
         self.open_only = bool(getattr(self.reader, "open_only", open_only))
         self.lemma_resolver = lemma_resolver
+        self.lemmatizer_cache = Path(lemmatizer_cache) if lemmatizer_cache is not None else None
+        self.use_lemmatizer = bool(use_lemmatizer)
+        self._lemmatizer = lemmatizer
+        self._lemmatizer_state: Optional[Dict[str, Any]] = None
+        if number_source not in (None, NUMBERS_COMPARE, NUMBERS_LOCAL):
+            raise ValueError("number_source must be %r or %r" % (NUMBERS_COMPARE, NUMBERS_LOCAL))
+        self.number_source = number_source or NUMBERS_COMPARE
+        self._compare_ctx = compare_context
+        self._number_ctx: Any = None
+        self._number_state: Optional[Dict[str, Any]] = None
+        self._bridge = bridge
+        self.bridge_cache = Path(bridge_cache) if bridge_cache is not None else None
+        self._bridge_state: Optional[Dict[str, Any]] = None
+        self.lexical_check = LEXICAL_CHECK_DEFAULT if lexical_check is None else bool(lexical_check)
+        #: 'all' (default): the prefix rule resolves every word the lemmatizer leaves unresolved; 'unseen':
+        #: only words the lemmatizer never saw in training; 'none': no fallback (measurement switch)
+        self.prefix_fallback = "all"
         self._index: Optional[Dict[str, List[Tuple[str, int]]]] = None
+        self._prefix_memo: Dict[Tuple[str, Tuple[int, ...]], Optional[int]] = {}
 
     @classmethod
     def coerce(cls, obj: Any) -> "EnglishCheckContext":
         """A context from ``None``, a context, any object with ``reader`` and ``pack`` attributes (e.g. a
-        ``compare.CompareContext``), a mapping ``{'exports_root', 'pack_dir', 'open_only'}`` or a tuple
+        ``compare.CompareContext``: its lemmatizer, number table and bridge are reused), a mapping
+        ``{'exports_root', 'pack_dir', 'open_only', 'lemmatizer_cache', 'bridge_cache'}`` or a tuple
         ``(exports_root, pack_dir)``."""
         if obj is None:
             return cls()
         if isinstance(obj, cls):
             return obj
         if hasattr(obj, "reader") and hasattr(obj, "pack"):
-            return cls(obj.reader, obj.pack)
+            lem = getattr(obj, "lemmatizer", None)
+            return cls(obj.reader, obj.pack, lemmatizer=lem,
+                       compare_context=obj if hasattr(obj, "_numbers") and lem is not None else None,
+                       bridge=getattr(obj, "bridge", None))
         if isinstance(obj, Mapping):
             return cls(exports_root=obj.get("exports_root"), pack_dir=obj.get("pack_dir"),
-                       open_only=bool(obj.get("open_only", True)))
+                       open_only=bool(obj.get("open_only", True)), lemmatizer_cache=obj.get("lemmatizer_cache"),
+                       bridge_cache=obj.get("bridge_cache"))
         if isinstance(obj, (tuple, list)) and len(obj) == 2:
             return cls(exports_root=obj[0], pack_dir=obj[1])
         raise TypeError("cannot make an English-check context from %r" % (obj,))
@@ -1548,6 +1685,143 @@ class EnglishCheckContext:
     @property
     def greek(self):
         return self.pack.lang("greek")
+
+    # -- statistical lemmatizer ----------------------------------------------------------------------
+    @property
+    def statistical(self) -> Any:
+        """The Greek statistical lemmatizer (``lemmatize.Lemmatizer``) or ``None`` (see the class docstring)."""
+        if self._lemmatizer_state is None:
+            self._lemmatizer_state = self._load_lemmatizer()
+        return self._lemmatizer if self._lemmatizer_state.get("status") in ("given", "built", "loaded") else None
+
+    @property
+    def lemmatizer_status(self) -> Dict[str, Any]:
+        """``{'status': given | built | loaded | disabled | not_used | unavailable, 'reason', ...}``."""
+        _ = self.statistical
+        return dict(self._lemmatizer_state or {})
+
+    def _load_lemmatizer(self) -> Dict[str, Any]:
+        if self.lemma_resolver is not None:
+            return {"status": "not_used", "reason": "an explicit lemma_resolver replaces it"}
+        if self._lemmatizer is not None:
+            langs = list(getattr(self._lemmatizer, "languages", []) or [])
+            if "greek" not in langs:
+                self._lemmatizer = None
+                return {"status": "unavailable", "reason": "the lemmatizer given has no Greek tables"}
+            return {"status": "given", "reason": "lemmatizer given to the context",
+                    "params": dict(getattr(self._lemmatizer, "params", {}) or {})}
+        if not self.use_lemmatizer:
+            return {"status": "disabled", "reason": "use_lemmatizer=False (prefix rule only)"}
+        g = self.greek
+        if not g.present or g.postings_status != PRESENT:
+            return {"status": "unavailable", "reason": "no Greek Concordance pack with postings (prefix rule only)"}
+        lang_dir = getattr(self.reader, "language_dir", None)
+        if lang_dir is None or not Path(lang_dir("greek")).is_dir():
+            return {"status": "unavailable", "reason": "no Greek chapter exports to learn from (prefix rule only)"}
+        try:
+            from .lemmatize import Lemmatizer
+            cache = self.lemmatizer_cache
+            before = cache.stat().st_mtime_ns if cache is not None and cache.is_file() else None
+            t0 = time.perf_counter()
+            self._lemmatizer = Lemmatizer.build_or_load(self.reader, self.pack, cache, langs=("greek",))
+            secs = round(time.perf_counter() - t0, 2)
+        except Exception as exc:                          # noqa: BLE001 - reported, prefix rule used
+            self._lemmatizer = None
+            return {"status": "unavailable", "reason": "lemmatizer could not be built (%s: %s); prefix rule only"
+                    % (type(exc).__name__, exc)}
+        reused = (cache is not None and before is not None and cache.is_file()
+                  and cache.stat().st_mtime_ns == before)
+        return {"status": "loaded" if reused else "built", "cache": cache.name if cache is not None else None,
+                "seconds": secs, "params": dict(self._lemmatizer.params),
+                "reason": "Lemmatizer.build_or_load(langs=('greek',))"}
+
+    # -- numbers ----------------------------------------------------------------------------------------
+    def number_context(self) -> Any:
+        """The ``compare.CompareContext`` whose ``extract_numbers`` gives the Greek numbers, or ``None`` when
+        this module's ``greek_numbers`` is used (``number_status`` says why)."""
+        if self._number_state is None:
+            self._number_state = self._load_number_context()
+        return self._number_ctx
+
+    @property
+    def number_status(self) -> Dict[str, Any]:
+        self.number_context()
+        return dict(self._number_state or {})
+
+    def _load_number_context(self) -> Dict[str, Any]:
+        if self.number_source != NUMBERS_COMPARE:
+            return {"greek": NUMBERS_LOCAL, "reason": "number_source=%s" % self.number_source}
+        cc = self._compare_ctx
+        if cc is not None and getattr(cc, "lemmatizer", None) is not None:
+            self._number_ctx = cc
+            return {"greek": NUMBERS_COMPARE, "reason": "compare context given"}
+        lem = self.statistical
+        if lem is None:
+            return {"greek": NUMBERS_LOCAL, "reason": "compare.extract_numbers needs the statistical lemmatizer (%s)"
+                    % self.lemmatizer_status.get("reason", "")}
+        try:
+            from . import compare
+            self._number_ctx = compare.CompareContext(self.reader, self.pack, None, lemmatizer=lem, keyed=[],
+                                                      opinions={}, open_only=self.open_only)
+        except Exception as exc:                          # noqa: BLE001 - reported, local extractor used
+            self._number_ctx = None
+            return {"greek": NUMBERS_LOCAL, "reason": "compare context could not be built (%s: %s)"
+                    % (type(exc).__name__, exc)}
+        return {"greek": NUMBERS_COMPARE, "reason": "compare.CompareContext over this context's reader, pack and "
+                                                    "lemmatizer"}
+
+    def greek_number_items(self, text: str, confirm_lemmas: Optional[Iterable[int]] = None) -> List["NumberItem"]:
+        """Greek numbers of ``text`` as ``NumberItem`` (heuristic) from ``compare.extract_numbers`` (verse text:
+        ``confirm_lemmas`` = the verse's pack lemmas; apparatus readings: ``None``) or ``greek_numbers``."""
+        cc = self.number_context()
+        if cc is None:
+            return greek_numbers(text)
+        from . import compare
+        res = compare.extract_numbers(cc, "greek", text, confirm_lemmas=confirm_lemmas)
+        out = []
+        for item in res.get("items") or []:
+            toks = [str(t) for t in item.get("tokens") or []]
+            atoms: List[int] = []
+            for t in toks:
+                one = compare.extract_numbers(cc, "greek", t).get("values") or []
+                atoms.extend(int(x) for x in one)
+            kind = {"cardinal": "card", "ordinal": "ord", "multiplicative": "mult"}.get(str(item.get("kind")),
+                                                                                       str(item.get("kind")))
+            out.append(NumberItem(int(item["value"]), kind, " ".join(toks), tuple(atoms) or (int(item["value"]),)))
+        return out
+
+    # -- bridge (lexical check) ----------------------------------------------------------------------------
+    @property
+    def bridge(self) -> Any:
+        """The Hebrew-Greek bridge for ``base_difference_lexical`` (``None`` when it cannot be built)."""
+        if self._bridge_state is None:
+            self._bridge_state = self._load_bridge()
+        return self._bridge
+
+    @property
+    def bridge_status(self) -> Dict[str, Any]:
+        _ = self.bridge
+        return dict(self._bridge_state or {})
+
+    def _load_bridge(self) -> Dict[str, Any]:
+        if self._bridge is not None:
+            return {"status": "given"}
+        hp = self.pack.lang("hebrew")
+        if not (hp.present and hp.postings_status == PRESENT and self.greek.present):
+            return {"status": "unavailable", "reason": "no Hebrew + Greek Concordance pack with postings"}
+        try:
+            from .bridge import Bridge
+            t0 = time.perf_counter()
+            if self.bridge_cache is not None:
+                self._bridge = Bridge.build_or_load(self.pack, self.bridge_cache)
+            else:
+                self._bridge = Bridge.build(self.pack, pairs=(("hebrew", "greek"),))
+            secs = round(time.perf_counter() - t0, 2)
+        except Exception as exc:                          # noqa: BLE001 - reported, Hebrew evidence left out
+            self._bridge = None
+            return {"status": "unavailable", "reason": "%s: %s" % (type(exc).__name__, exc)}
+        return {"status": "built", "seconds": secs,
+                "cache": self.bridge_cache.name if self.bridge_cache is not None else None}
 
     def _lemma_index(self) -> Dict[str, List[Tuple[str, int]]]:
         if self._index is None:
@@ -1569,7 +1843,29 @@ class EnglishCheckContext:
         return max(cands, key=lambda lid: (lid in prefer_set, getattr(g.lemmas.get(lid), "verse_count", 0) or 0))
 
     def resolve(self, token: str, prefer: Iterable[int] = ()) -> Optional[int]:
-        """Pack lemma id of a Greek word (heuristic prefix rule; ``None`` when unresolved).
+        """Pack lemma id of a Greek word, or ``None`` (unresolved stays unresolved): see the class docstring
+        for the order (explicit resolver, statistical lemmatizer, prefix rule)."""
+        return self.resolve_with_method(token, prefer)[0]
+
+    def resolve_with_method(self, token: str, prefer: Iterable[int] = ()) -> Tuple[Optional[int], str]:
+        """``(lemma id or None, method)``; method is one of the ``METHOD_*`` constants."""
+        if self.lemma_resolver is not None:
+            lid = self.lemma_resolver(token)
+            return lid, (METHOD_RESOLVER if lid is not None else METHOD_UNRESOLVED)
+        lem = self.statistical
+        if lem is not None:
+            res = lem.resolve_detail("greek", token)
+            if res.lemma_id is not None and self.greek.lemmas.get(res.lemma_id) is not None:
+                return int(res.lemma_id), METHOD_STATISTICAL
+            if self.prefix_fallback == "none" or (self.prefix_fallback == "unseen" and res.reason != "unseen"):
+                return None, METHOD_UNRESOLVED
+        lid = self.resolve_prefix(token, prefer)
+        if lid is None:
+            return None, METHOD_UNRESOLVED
+        return lid, (METHOD_PREFIX if lem is None else METHOD_PREFIX_FALLBACK)
+
+    def resolve_prefix(self, token: str, prefer: Iterable[int] = ()) -> Optional[int]:
+        """Pack lemma id of a Greek word by the local prefix rule (heuristic; ``None`` when unresolved).
 
         A lemma matches when the word and the lemma's light key share a prefix of at least 3 letters that
         covers all of the lemma's key but its last two letters (or, for a lemma filed under the verse,
@@ -1577,9 +1873,8 @@ class EnglishCheckContext:
         key's length) for a lemma filed under the verse (``prefer``), at most 3 (and less than the key's
         length) otherwise -- so εἰσελθών is not εἰς, πάντες not παντελῶς; a small table maps irregular
         stems (πάντες -> πᾶς, ἀνδρός -> ἀνήρ);
-        lemmas filed under the verse win, then the longest prefix, then the most frequent lemma."""
-        if self.lemma_resolver is not None:
-            return self.lemma_resolver(token)
+        lemmas filed under the verse win, then the longest prefix, then the most frequent lemma.  It cannot
+        resolve augmented or suppletive forms (εἶπον, ἦλθεν): that is what the statistical lemmatizer adds."""
         t = gk_light(token).strip(_APOSTROPHES)
         if len(t) < 3:
             return None

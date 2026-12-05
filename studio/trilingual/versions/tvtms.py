@@ -66,7 +66,16 @@ column, ``Studio-Latin`` the 'Latin' column.  Elsewhere TVTMS's own method decid
 verse-length comparisons are not) and a chapter or verse whose base rows do not fit while another
 column's rows do is read in that column (Swete keeps the Hebrew chapter division in Exod 7-8, Lev 5-6,
 Num 16-17, Deut 12-13 ..., where TVTMS's 'Greek' column follows the English one; Swete's Exod 25 leaves
-25:6 empty like 'Greek2').  ``Tvtms.stream_report()`` lists every such choice.  Use a stream name
+25:6 empty like 'Greek2').  ``Tvtms.stream_report()`` lists every such choice.  The Studio-Latin stream
+reads Psalms 42, 125 and 135 (Vulgate numbering) in the 'Greek' column: TVTMS's 'Latin' column divides
+their last verse (42:5-6, 125:6-7, 135:26-27 = MT 43:5, 126:6, 136:26 as a/b parts), while the
+Clementine export prints it undivided (42:5, 125:6, 135:26, last verse of the chapter), as the 'Greek'
+column numbers it.  Checked on 5 Dec 2026 against the committed exports (Saints-Latin / -Greek /
+-Hebrew-Critical-Text ``21_Psalms_{42,43,125,126,135,136}_Critical_Text.json``): the Latin verse holds
+the whole MT verse (Ps 42:5 'Quare tristis es ... Spera in Deo ... et Deus meus' = MT 43:5); every
+conversion of those chapters equals ``studio.lexica.versification`` (vendored and original TVTMS file
+alike).  Clementine Ps 135:26 also carries a plus ('Confitemini Domino dominorum ...') that MT 136:26
+and the Studio Greek 135:26 lack: content, not numbering (the colon the Stuttgart division numbers 27).  Use a stream name
 wherever a tradition is expected: ``convert('Studio-Greek', 'Hebrew', 'daniel', 4, 1)`` gives MT 3:31
 only.
 
@@ -1181,14 +1190,22 @@ def _studio_inventory(lang: str) -> Dict[str, Dict[int, frozenset]]:
 
 
 def mapping_opinion(tv: Optional[Tvtms] = None) -> Callable[[str, str, int, int], Optional[List[Tuple[int, int]]]]:
-    """A second mapping opinion for ``studio.trilingual.mapping`` (``opinions={'tvtms': mapping_opinion()}``):
-    ``(lang, book, saints_chapter, saints_verse) -> refs | None``.
+    """A second mapping opinion for ``studio.trilingual.mapping`` (``opinions={'tvtms': mapping_opinion()}``;
+    ``studio.trilingual.compare`` uses it by default).  Public API: keep the signature.
 
-    For 'hebrew' / 'latin' the Saints verse is taken to its Studio Greek verse(s) (the Studio's own
-    site alignment, ``from_saints('greek')``) and TVTMS converts those from the Studio-Greek stream to
-    the language's stream; refs the Studio stream lacks are dropped.  None (no opinion) for 'greek', for
-    books TVTMS does not cover in both streams, for a Saints verse without a Studio Greek verse and for
-    a language that lacks the book."""
+    Returns ``fn(lang, book_slug, saints_chapter, saints_verse) -> Optional[List[(chapter, verse)]]``:
+
+    * for 'hebrew' / 'latin': the Saints verse is taken to its Studio Greek verse(s) (the Studio's own
+      site alignment, ``from_saints('greek')``) and TVTMS converts each from the Studio-Greek stream to
+      the language's Studio stream (``Tvtms.studio_refs``); the union, sorted, with refs the Studio
+      inventory of that language lacks dropped.  ``[]`` means TVTMS gives no counterpart there (e.g.
+      missing material, or only refs the Studio text does not have);
+    * ``None`` means *no opinion*: 'greek' (the hub itself), a book TVTMS does not cover in both streams,
+      a book the language lacks, a Saints verse without a Studio Greek verse.
+
+    ``tv``: the TVTMS tables (default: the vendored compact file, ``default()``; pass ``load_tvtms(path)``
+    for an original TVTMS file).  The streams are built on first use and cached on ``tv``.  It is an opinion about traditional numberings (STEPBible, CC BY 4.0), never a correction:
+    callers mark a disagreement with the Studio's mapping ``uncertain_alignment``."""
     t = tv if tv is not None else default()
     V = _versification()
 

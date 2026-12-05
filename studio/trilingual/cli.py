@@ -641,7 +641,11 @@ def do_witnesses(run: Run, books: Optional[Sequence[str]], tally: Optional[M.Wit
                                                                       open_only=run.open_only))
     else:
         tally.add_registry(reg)
-        tally.add_keyed(load_entries())
+        try:
+            tally.add_keyed(load_entries())
+        except (OSError, ValueError) as exc:          # reported, not fatal: the rest of the run stands
+            run.notes.append("witness manifest: keyed apparatus entries not loaded (%s)" % exc)
+            run.log("warning: keyed apparatus entries not loaded (%s)" % exc)
         wm = tally.to_dict("books: %s" % ", ".join(books) if books is not None else
                            "every compared book")
     data = RP.write_witness_manifest(run.writer, wm)

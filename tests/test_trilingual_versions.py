@@ -612,6 +612,25 @@ class SefariaNestedOwnerLayoutTests(unittest.TestCase):
         self.assertEqual(self.rep.problems(), [])
         self.rep.raise_if_incomplete()
 
+    def test_manifest_kept_shapes(self):
+        d = Path(tempfile.mkdtemp(dir=_SANDBOX))
+        shapes = {
+            "kept-list": {"kept": {"a\\b.json": "CC0", "c.json": {"licence": "CC BY-SA"}}, "skipped": ["x.json"]},
+            "status-rows": [{"file": "a.json", "license": "CC0", "status": "kept"},
+                            {"file": "b.json", "license": "CC-BY-NC", "status": "skipped"}],
+        }
+        for want, data in shapes.items():
+            (d / "LICENCE_MANIFEST.json").write_text(json.dumps(data), encoding="utf-8")
+            man = sefaria.read_manifest_rows(d)
+            self.assertEqual((man.shape, man.has_kept_list), (want, True))
+            self.assertEqual([r.kept for r in man.rows], [True, True, False] if want == "kept-list" else [True, False])
+        (d / "LICENCE_MANIFEST.json").write_text(json.dumps({"files": {"kept": [{"rel_path": "a.json",
+                                                                                  "license_label": "CC0"}]}}))
+        man = sefaria.read_manifest_rows(d)
+        self.assertEqual((man.shape, man.rows[0].section, man.rows[0].path, man.rows[0].licence),
+                         ("kept-list", "files.kept", "a.json", "CC0"))
+        self.assertEqual(sefaria.read_manifest(d)[0], {"a.json": "CC0"})
+
     def test_norm_relpath(self):
         n = sefaria.norm_relpath
         self.assertEqual(n(".\\A\\\\b//C.json"), "a/b/c.json")
@@ -1270,8 +1289,12 @@ class TvtmsRound2Tests(unittest.TestCase):
         src.write_text(TVTMS_SNIPPET2, encoding="utf-8")
         out1 = tvtms.write_compact(src, d / "a.json.gz", commit="abc", repo_path="Versification/x.txt")
         out2 = tvtms.write_compact(src, d / "b.json.gz", commit="abc", repo_path="Versification/x.txt")
-        self.assertEqual(out1.read_bytes(), out2.read_bytes())                     # deterministic bytes
-        data = json.loads(gzip.decompress(out1.read_bytes()))
+        # Deterministic content: compare the decompressed JSON and its sha256, never the gzip bytes
+        # (zlib builds differ, e.g. zlib-ng on Windows Python 3.15; Codex QA 5 Dec 2026).
+        raw1, raw2 = gzip.decompress(out1.read_bytes()), gzip.decompress(out2.read_bytes())
+        self.assertEqual(raw1, raw2)
+        self.assertEqual(hashlib.sha256(raw1).hexdigest(), hashlib.sha256(raw2).hexdigest())
+        data = json.loads(raw1)
         self.assertEqual(data["format"], 2)
         self.assertEqual(data["_source"]["sha256"], hashlib.sha256(src.read_bytes()).hexdigest())
         self.assertEqual(data["_source"]["commit"], "abc")
@@ -1285,6 +1308,24 @@ class TvtmsRound2Tests(unittest.TestCase):
         (d / "old.json").write_text(json.dumps(old), encoding="utf-8")
         self.assertEqual(tvtms.load_tvtms(d / "old.json", inventories=False).kjv_to_hebrew("malachi", 4, 1).pairs,
                          [(3, 19)])
+
+    def test_studio_latin_psalms_42_125_135_read_in_greek_column(self):
+        # TVTMS's 'Latin' column divides the last verse of these psalms (42:5-6, 125:6-7, 135:26-27); the
+        # Clementine prints it undivided, like the 'Greek' column: the stream switches whole chapters.
+        tv = tvtms.default()
+        cols = tv.stream_report("Studio-Latin")["Studio-Latin"]["chapter_columns"]
+        self.assertEqual({k: cols[k] for k in ("Psa 42", "Psa 125", "Psa 135")},
+                         {"Psa 42": "Greek", "Psa 125": "Greek", "Psa 135": "Greek"})
+        for (c, v), mt in (((42, 5), (43, 5)), ((125, 6), (126, 6)), ((135, 26), (136, 26)), ((42, 1), (43, 1))):
+            corr = tv.convert("Studio-Latin", "Hebrew", "psalms", c, v)
+            self.assertEqual(corr.pairs, [mt])
+            self.assertFalse(corr.partial, corr.describe())                  # whole verse, not an a/b part
+            saints = vf.to_saints("latin", "psalms", c, v)
+            self.assertEqual([r for s in saints for r in vf.from_saints("hebrew", "psalms", *s)], [mt])
+        latin_col = tv.convert("Latin", "Hebrew", "psalms", 42, 5)
+        self.assertTrue(latin_col.partial)                                   # what the switch avoids
+        for c in (42, 125, 135):
+            self.assertEqual(max(vf.inventory("latin")["psalms"][c]), {42: 5, 125: 6, 135: 26}[c])
 
     def test_crosscheck_and_mapping_opinion_on_vendored(self):
         rep = tvtms.crosscheck_versification(books=["malachi", "daniel", "exodus"], examples=2)
@@ -1753,7 +1794,11 @@ class RealTvtmsTests(unittest.TestCase):
         out = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "tvtms_compact.json.gz"
         src = json.loads(gzip.decompress(tvtms.VENDORED_COMPACT.read_bytes()))["_source"]
         tvtms.write_compact(_env_path(ENV_TVTMS), out, commit=src["commit"], repo_path=src["path"])
-        self.assertEqual(out.read_bytes(), tvtms.VENDORED_COMPACT.read_bytes())       # same bytes, regenerated
+        # Same content, regenerated: the decompressed JSON bytes and their sha256 (not the gzip bytes,
+        # which depend on the zlib build; Codex measured zlib-ng on Windows Python 3.15).
+        got, want = gzip.decompress(out.read_bytes()), gzip.decompress(tvtms.VENDORED_COMPACT.read_bytes())
+        self.assertEqual(hashlib.sha256(got).hexdigest(), hashlib.sha256(want).hexdigest())
+        self.assertEqual(json.loads(got), json.loads(want))
         full = tvtms.load_tvtms(_env_path(ENV_TVTMS))
         self.assertTrue(all(e["applied"] for e in full.errata_report))
         self.assertEqual(full.convert("Greek", "Hebrew", "jeremiah", 33, 14).pairs, [(26, 14)])

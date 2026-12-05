@@ -621,6 +621,45 @@ class ShingleTests(unittest.TestCase):
         self.assertEqual(idx2.postings, self.index.postings)
 
 
+class HebPsColumnTests(unittest.TestCase):
+    """Jerome's Psalter iuxta Hebraeos columns go through ``compare.version_columns`` (the public accessor):
+    a local-only record in open output is ``excluded_from_open_output``, never ``version_not_loaded``."""
+
+    @staticmethod
+    def registry(licence):
+        from studio.trilingual.versions import registry as R
+        nv = R.NativeVerse("psalms", 40, 7, "aures autem perfodisti mihi", "aures autem perfodisti mihi", "slot")
+        rec = R.make_record(id="Vulgate_HebPs", title="Psalterium iuxta Hebraeos (synthetic)", language="la",
+                            script="Latn", numbering="MT", licence=licence, kind="tsv",
+                            classification="lat-iuxta-hebraeos", verses={("psalms", 40, 7): nv}, books=("psalms",))
+        return R.VersionRegistry([rec])
+
+    def cols(self, registry, open_only=True):
+        return Q._hebps_columns(SimpleNamespace(registry=registry, open_only=open_only), "psalms", [(39, 7)])
+
+    def test_not_loaded(self):
+        got, = self.cols(None)
+        self.assertEqual((got["family"], got["status"], got["reason"], got["saints"]),
+                         ("vulgate_hebps", STATUS_MISSING_DATA, "version_not_loaded", [39, 7]))
+
+    def test_local_only_record_is_excluded_not_missing(self):
+        from studio.trilingual import compare as C
+        reg = self.registry("CC BY-NC 4.0")
+        got, = self.cols(reg)
+        self.assertEqual((got["family"], got["status"], got["reason"]),
+                         ("vulgate_hebps", STATUS_MISSING_DATA, C.R_EXCLUDED_FROM_OPEN))
+        self.assertEqual((got["text"], got["version_id"], got["title"]), ("", None, None))
+        self.assertNotIn("perfodisti", json.dumps(got, ensure_ascii=False))
+        local, = self.cols(reg, open_only=False)
+        self.assertEqual((local["version_id"], local["text"]), ("Vulgate_HebPs", "aures autem perfodisti mihi"))
+
+    def test_open_record_is_shown(self):
+        got, = self.cols(self.registry("Public Domain"))
+        self.assertEqual((got["version_id"], got["text"], got["distribution"], got["voting"]),
+                         ("Vulgate_HebPs", "aures autem perfodisti mihi", "open", False))
+        self.assertEqual(Q._hebps_columns(SimpleNamespace(registry=None, open_only=True), "isaiah", [(1, 1)]), [])
+
+
 class QuotationIndexSyntheticTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):

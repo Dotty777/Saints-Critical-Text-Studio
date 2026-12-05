@@ -513,11 +513,11 @@ def read_manifest_rows(directory: Union[str, Path], manifest_path: Optional[Unio
                     add_list(v, name, kept)
                 else:
                     add_dict(v, name, kept)
-        if not man.has_kept_list and any(r.kept is True for r in rows):
-            man.shape, man.has_kept_list = "status-rows", True
     else:
         man.shape = "unreadable"
         man.problems.append("%s holds a JSON %s, not rows; per-file licences used" % (p.name, type(data).__name__))
+    if not man.has_kept_list and any(r.kept is True for r in rows):
+        man.shape, man.has_kept_list = "status-rows", True
     for r in rows:
         if not r.paths:
             man.problems.append("manifest %s has no file path" % r.describe())
@@ -1176,10 +1176,16 @@ def load_report(directory: Union[str, Path], licence: Optional[str] = None, tier
     rep.unmatched_rows = [dict(r.to_dict(), reason="no version file matched")
                           for r in man.rows if r.index not in matched_rows]
     if rep.records:
-        extra = list(man.problems)
-        extra += ["skipped: %s (%s)" % (s["path"], s["reason"]) for s in rep.skipped
-                  if s["reason"] != "the licence manifest"]
-        extra += ["failed to load: %s (%s)" % (e["path"], e["reason"]) for e in rep.load_errors]
+        # Non-version JSON skipped are named; manifest problems and failed version files only counted (they
+        # may name a local-only file, and this note can travel with an open record): see the LoadReport.
+        extra = ["skipped: %s (%s)" % (s["path"], s["reason"]) for s in rep.skipped
+                 if s["reason"] != "the licence manifest"]
+        if man.problems:
+            extra.append("licence manifest: %d problem(s) (sefaria.load_report(...).manifest.problems)"
+                         % len(man.problems))
+        if rep.load_errors:
+            extra.append("%d version file(s) failed to load (sefaria.load_report(...).load_errors)"
+                         % len(rep.load_errors))
         rep.records[0].notes.extend(extra)
     return rep
 

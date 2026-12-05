@@ -128,6 +128,9 @@ DEFAULT_THRESHOLDS: Dict[str, Any] = {
     # bridgeable pack lemmas on each side: measure_coverage_thresholds() over all books.  Distribution
     # (1/5/10/25/50th percentiles): heb-grc 0.125/0.3/0.4167/0.5714/0.7 (n 22,383); lat-grc
     # 0.125/0.2857/0.375/0.5/0.6471 (n 33,254); lat-heb 0.1429/0.3333/0.4286/0.5714/0.7143 (n 22,381).
+    # Re-measured 5 Dec 2026 after shared source verses were excluded from the population (same pack, bridge
+    # cache built from it): opinions={} -> n 22,383 / 33,253 / 22,381; default TVTMS opinion -> n 22,244 /
+    # 32,847 / 22,202; the 1/5/10/25/50th percentiles of every pair are unchanged in both.
     "low_lexical_coverage": {
         "heb-grc": 0.3, "lat-grc": 0.2857, "lat-heb": 0.3333,
         "min_bridgeable": 3,
