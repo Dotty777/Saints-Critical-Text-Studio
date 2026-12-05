@@ -342,6 +342,22 @@ _JSON_ESCAPE = re.compile(r"\\(?:u([0-9a-fA-F]{4})|([\"\\/bfnrt]))")
 _JSON_SIMPLE_ESCAPES = {'"': '"', "\\": "\\", "/": "/", "b": "\b", "f": "\f", "n": "\n", "r": "\r", "t": "\t"}
 
 
+def _is_absolute_spelling(s: str) -> bool:
+    """True for an absolute path in this OS's or Windows spelling (drive, UNC, rooted)."""
+    import ntpath
+    return os.path.isabs(s) or ntpath.isabs(s)
+
+
+def _trailing_separator(form: str, decoded: bool) -> int:
+    """Length of the separator a labelled spelling ends with (``E:\\`` raw: 1; ``E:\\\\`` JSON: 2; '/': 1), else 0."""
+    if form.endswith("/"):
+        return 1
+    n = len(form) - len(form.rstrip("\\"))
+    if not n:
+        return 0
+    return 2 if decoded and n % 2 == 0 else (0 if decoded else 1)
+
+
 def _label_token(text: str, i: int, json_text: bool) -> Optional[Tuple[str, int]]:
     """(character, end) of the token at ``i``, or None at the end of ``text``.  In JSON text an escape is
     one token holding the character it stands for (``\\n`` -> newline, ``\\\\`` -> backslash)."""
@@ -585,7 +601,9 @@ class ReportWriter:
 
     # -- labels -----------------------------------------------------------------------------------
     def add_label(self, path: Any, label: str) -> None:
-        """Replace the absolute ``path`` by ``<label>`` in every file written (and in ``scrub``)."""
+        """Replace the absolute ``path`` by ``<label>`` in every file written (and in ``scrub``).  Only
+        absolute spellings are kept (as given, ``abspath``, resolved, forward slashes): a relative input such
+        as ``--cache-dir cache`` must not turn every bare word ``cache`` into a label."""
         if path is None or str(path) == "":
             return
         p = Path(path)
@@ -596,40 +614,55 @@ class ReportWriter:
             pass
         spellings |= {x.replace("\\", "/") for x in list(spellings)}
         for s in spellings:
-            if len(s) > 1 and (s, "<%s>" % label) not in self._labels:
+            if len(s) > 1 and _is_absolute_spelling(s) and (s, "<%s>" % label) not in self._labels:
                 self._labels.append((s, "<%s>" % label))
         self._labels.sort(key=lambda x: (-len(x[0]), x[0]))
         self._label_re = None
 
-    def _compiled(self):
-        """The search pattern of every labelled spelling (raw, JSON-escaped with and without ``ensure_ascii``)
-        and ``_label_forms``: (form, label, json_text, windows) longest first.  ``json_text`` forms are
-        matched with JSON escapes decoded after them; ``windows`` forms (a backslash in the label's path)
-        also take the rest of the path, whose separators become '/'."""
+    def _compiled(self, json_text: bool = False) -> Tuple[List[Tuple[str, str, bool, bool, int]], Any]:
+        """(forms, pattern) for raw text (``json_text=False``) or for JSON text.  A form is (spelling, label,
+        decode, windows, sep): ``decode`` -- JSON escapes are decoded after it; ``windows`` -- the label's path
+        has a backslash, so the rest of the path is taken too and its separators become '/'; ``sep`` -- the
+        length of a separator the spelling ends with (a drive or share root such as ``E:\\``), 0 if none.
+        Raw text: every raw spelling, read raw, plus the JSON-escaped spellings that differ from it (JSON
+        embedded in Markdown), read decoded.  JSON text: only the JSON-escaped spellings (``ensure_ascii`` False
+        and True), read decoded -- a raw Windows spelling cannot occur in valid JSON text."""
         if getattr(self, "_label_re", None) is None:
-            forms: Dict[str, Tuple[str, bool, bool]] = {}
+            raw: Dict[str, Tuple[str, bool, bool]] = {}
+            esc: Dict[str, Tuple[str, bool, bool]] = {}
             for prefix, label in self._labels:
                 windows = "\\" in prefix
-                spellings = [(prefix, not windows)]
+                if len(prefix) > 1:
+                    raw.setdefault(prefix, (label, False, windows))
                 for ascii_only in (False, True):
-                    spellings.append((json.dumps(prefix, ensure_ascii=ascii_only)[1:-1], True))
-                for form, json_text in spellings:
-                    if len(form) > 1 and form not in forms:
-                        forms[form] = (label, json_text, windows)
-            self._label_forms = sorted(((f,) + v for f, v in forms.items()), key=lambda x: (-len(x[0]), x[0]))
-            self._label_re = (re.compile("|".join(re.escape(x[0]) for x in self._label_forms))
-                              if self._label_forms else False)
-        return self._label_re
+                    form = json.dumps(prefix, ensure_ascii=ascii_only)[1:-1]
+                    if len(form) > 1:
+                        esc.setdefault(form, (label, True, windows))
+                        if form != prefix:
+                            raw.setdefault(form, (label, True, windows))
 
-    def scrub_text(self, text: str) -> str:
-        """``text`` with every labelled absolute path replaced by its label, in raw text and in JSON text
-        alike.  A labelled spelling counts only when the character after it ends a path component
-        (separator, quote, space, bracket, ...); in JSON-escaped spellings that character is read with its
-        JSON escape decoded, so ``\\n`` after a root is a newline, never a separator.  After a Windows
+            def table(forms: Mapping[str, Tuple[str, bool, bool]]):
+                # raw spellings first (longest first), then the JSON-escaped fallbacks: at one position of raw text
+                # a raw spelling wins over a JSON spelling that happens to match doubled backslashes there
+                items = sorted(((f, lab, dec, win, _trailing_separator(f, dec)) for f, (lab, dec, win) in forms.items()),
+                               key=lambda x: (x[2], -len(x[0]), x[0]))   # JSON table: all decoded
+                return items, (re.compile("|".join(re.escape(x[0]) for x in items)) if items else None)
+            self._label_re = {False: table(raw), True: table(esc)}
+        return self._label_re[bool(json_text)]
+
+    def scrub_text(self, text: str, json_text: bool = False) -> str:
+        """``text`` with every labelled absolute path replaced by its label.  ``json_text=True`` for serialised
+        JSON (the JSON-text passes of ``write_json`` / ``write_manifest``), False (default) for raw text:
+        Markdown, string values, messages.
+
+        A labelled spelling counts only when the character after it ends a path component (separator, quote,
+        space, bracket, ...) or the spelling itself ends with a separator (a drive or share root).  In JSON
+        text that next character is read with its JSON escape decoded, so ``\\n`` after a root is a newline,
+        never a separator; in raw text a backslash after a root is always a separator.  After a Windows
         spelling the rest of the path follows: each separator (one or two backslashes -- in JSON text the
-        escape ``\\\\``) becomes '/', and the components keep their spelling, JSON escapes included.  So
-        ``json.loads(scrub_text(json.dumps(x))) == scrub(x)``."""
-        rx = self._compiled()
+        escape ``\\\\``) becomes '/', the components keep their spelling (JSON escapes included).  So
+        ``json.loads(scrub_text(json.dumps(x), json_text=True)) == scrub(x)``."""
+        forms, rx = self._compiled(json_text)
         if not rx:
             return text
         out: List[str] = []
@@ -639,17 +672,20 @@ class ReportWriter:
             if m is None:
                 break
             start, hit = m.start(), None
-            for form, label, json_text, windows in self._label_forms:
-                if text.startswith(form, start) and _label_boundary(text, start + len(form), json_text):
-                    hit = (form, label, json_text, windows)
+            for form, label, decode, windows, sep in forms:
+                if not text.startswith(form, start):
+                    continue
+                if sep or _label_boundary(text, start + len(form), decode):
+                    hit = (form, label, decode, windows, sep)
                     break
             if hit is None:
                 pos = start + 1
                 continue
-            form, label, json_text, windows = hit
-            end, rest = start + len(form), ""
+            form, label, decode, windows, sep = hit
+            end, rest = start + len(form) - sep, ""      # a root's own separator starts the rest of the path
             if windows:
-                end, rest = _label_tail(text, end, json_text)
+                tail_end, rest = _label_tail(text, end, decode)
+                end = tail_end if rest else end + sep        # nothing under the root: the separator goes too
             out.append(text[last:start])
             out.append(label + rest)
             last = pos = end
@@ -658,7 +694,7 @@ class ReportWriter:
 
     def scrub(self, obj: Any) -> Any:
         """A JSON-ready value with labelled absolute paths replaced (``scrub_text`` on every string value of
-        dicts, lists and plain tuples).  Keys are left to the JSON-text pass of ``write_json``."""
+        dicts, lists and plain tuples; raw text).  Keys are left to the JSON-text pass of ``write_json``."""
         if not self._labels:
             return obj
         if isinstance(obj, str):
@@ -710,7 +746,7 @@ class ReportWriter:
             obj = self.scrub(obj)          # every string value before serialising: nothing to mistake for JSON
         data = dumps_json(obj, compact=compact)
         if self._labels:                   # then the JSON text (keys; JSON-escape aware, see ``scrub_text``)
-            data = self.scrub_text(data.decode("utf-8")).encode("utf-8")
+            data = self.scrub_text(data.decode("utf-8"), json_text=True).encode("utf-8")
         return self.write_bytes(rel, gzip_bytes(data) if gz else data, kind)
 
     def register_external(self, path: Union[str, Path], kind: str) -> None:
@@ -2393,7 +2429,7 @@ def write_manifest(writer: ReportWriter, manifest: Mapping[str, Any]) -> Path:
         return v
 
     writer._ensure_begun()
-    text = writer.scrub_text(dumps_json(clean(dict(manifest))).decode("utf-8"))
+    text = writer.scrub_text(dumps_json(clean(dict(manifest))).decode("utf-8"), json_text=True)
     json.loads(text)                      # still JSON
     p = writer.path(MANIFEST_NAME)
     if p.exists() and MANIFEST_NAME not in writer.previous:

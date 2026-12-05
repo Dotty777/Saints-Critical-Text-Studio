@@ -340,7 +340,9 @@ class TestRenderers(unittest.TestCase):
         escape of a backslash (``\\\\``) separates path components; any other escape ends the path."""
         w = RP.ReportWriter(_out("scrub-json"), True, claims=[])
         win, uni = "C:\\Users\\someone\\exports", "C:\\Users\\someone\\Écritures"
-        w._labels += [(win, "<exports-root>"), (uni, "<english-dir>"), ("/srv/xroot", "<posix>")]
+        w._labels += [(win, "<exports-root>"), (win.replace("\\", "/"), "<exports-root>"), (uni, "<english-dir>"),
+                      ("E:\\", "<drive-root>"), ("E:/", "<drive-root>"), ("\\\\nas\\share\\", "<share-root>"),
+                      ("/srv/xroot", "<posix>")]
         w._label_re = None
         cases = [
             (win + "\nnext", "<exports-root>\nnext"),                       # root, then a newline
@@ -353,26 +355,45 @@ class TestRenderers(unittest.TestCase):
             (win + "\\\n", "<exports-root>\\\n"),                          # trailing separator, then a newline
             (uni + "\\Psalms.txt", "<english-dir>/Psalms.txt"),            # non-ASCII root, either escaping
             ("/srv/xroot\n/srv/xroot/a", "<posix>\n<posix>/a"),
+            ("/srv/xroot\\books", "<posix>\\books"),                        # a literal backslash ends the path
+            ("C:/Users/someone/exports\\books\\x.txt", "<exports-root>\\books\\x.txt"),  # forward-slash spelling
+            ("E:\\books\\x.txt\nnext", "<drive-root>/books/x.txt\nnext"),          # a drive root ends in a separator
+            ("E:\\\nnext", "<drive-root>\nnext"),
+            ("E:/books/x.txt", "<drive-root>/books/x.txt"),
+            ("NOTE: E: drive", "NOTE: E: drive"),
+            ("\\\\nas\\share\\dir\\a.txt\tnext", "<share-root>/dir/a.txt\tnext"),
         ]
         for raw, want in cases:
             with self.subTest(raw=raw):
                 self.assertEqual(w.scrub(raw), want)
                 self.assertEqual(w.scrub([raw, {"k": (raw,)}]), [want, {"k": (want,)}])
+                self.assertEqual(w.scrub_text("- source: %s\n" % raw), "- source: %s\n" % want)   # Markdown line
+                # JSON text is scrubbed with json_text=True (every writer does); the default raw mode also reads it
+                # right except after a root spelled with its own separator (raw 'E:\\' is a prefix of JSON 'E:\\\\')
+                modes = (True,) if raw.startswith(("E:", "\\\\")) else (True, False)
                 for ascii_only in (True, False):
-                    text = w.scrub_text(json.dumps({"d": raw}, ensure_ascii=ascii_only))
-                    self.assertEqual(json.loads(text)["d"], want)
+                    for json_text in modes:
+                        text = w.scrub_text(json.dumps({"d": raw}, ensure_ascii=ascii_only), json_text=json_text)
+                        self.assertEqual(json.loads(text)["d"], want)
         # raw (non-JSON) text: one backslash is a separator; a real newline ends the path
         self.assertEqual(w.scrub_text(win + "\\nnext and " + win + "\nnext"),
                          "<exports-root>/nnext and <exports-root>\nnext")
         # serialising after scrubbing equals scrubbing the serialised text (seeded random strings)
         rnd = __import__("random").Random(20261205)
-        alphabet = ["\\", "\\\\", "\n", "\t", '"', "'", "n", "u", "t", "é", "a", " ", "/", ":", "<", "\u2028",
-                    "\xa0", win, uni, "/srv/xroot"]
-        for _ in range(3000):
+        alphabet = ["\\", "\\\\", "\n", "\t", '"', "'", "n", "u", "t", "b", "00e9", "é", "a", " ", "/", ":", "<",
+                    "\u2028", "\xa0", win, win.replace("\\", "/"), uni, "E:\\", "E:/", "\\\\nas\\share\\", "/srv/xroot"]
+        for _ in range(4000):
             raw = "".join(rnd.choice(alphabet) for _ in range(rnd.randint(0, 10)))
             for ascii_only in (True, False):
-                self.assertEqual(json.loads(w.scrub_text(json.dumps([raw], ensure_ascii=ascii_only)))[0],
-                                 w.scrub(raw), raw)
+                text = w.scrub_text(json.dumps([raw], ensure_ascii=ascii_only), json_text=True)
+                self.assertEqual(json.loads(text)[0], w.scrub(raw), raw)
+        # a relative input is never a label: only absolute spellings are kept
+        w2 = RP.ReportWriter(_out("scrub-relative"), True, claims=[])
+        w2.add_label(Path("cache"), "cache-dir")
+        self.assertTrue(w2._labels)
+        self.assertFalse([s for s, _ in w2._labels if not (os.path.isabs(s) or re.match(r"^[A-Za-z]:[\\/]", s))])
+        self.assertEqual(w2.scrub_text('{"cache": "cache"}', json_text=True), '{"cache": "cache"}')
+        self.assertEqual(w2.scrub(str(Path("cache").resolve() / "bridge.json.gz")), "<cache-dir>/bridge.json.gz")
         # the writers: JSON, gzip JSON and the manifest keep every escape and stay valid JSON
         value = {"d": win + "\nnext", "c": win + "\\nnext", "q": 'x "%s\\a" y' % win,
                  "o": "C:\\elsewhere\\b.txt\nnext", win + "\\key": 1}
