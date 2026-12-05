@@ -39,6 +39,13 @@ matches the Stuttgart (Weber-Gryson) Vulgate, which the project treats as Tier 5
 ``CTS_TRILINGUAL_HEBPS_ACCEPT_PD=1``); ``record.licence_decision`` records which, and why.  The CrossWire
 Peshitta NT (BFBS 1905, Public Domain) is open; its OT files are empty, so OT books are ``missing_data``.
 
+Export: ``write_records(records, out_dir, open_only=True)`` writes one JSON per record, ``versions-index.json``
+and a product marker ``.trilingual-versions-export.json`` (mode ``open`` | ``local_only``, files and sha256).
+Open and local-only exports never share a directory: an open export refuses a directory marked local-only
+or holding any product JSON whose metadata says local-only (markerless legacy products included), a
+local-only export refuses one marked open, and a repeated export removes only the stale files its own
+previous marker listed (``ExportIsolationError`` names the offending files; nothing is written on refusal).
+
 Each lookup returns ``{text, status, reason, source_refs, ...}`` with status ``aligned``,
 ``missing_material`` (the record covers the book but has no text here), ``missing_data`` (the record does
 not cover the book / is not loaded) or ``uncertain_alignment``.  A native verse that maps onto several
@@ -959,7 +966,10 @@ class VersionRegistry:
         ``accept_crosswire_pd_label``: True / False is the owner's decision for Vulgate_HebPs; None reads
         env ``CTS_TRILINGUAL_HEBPS_ACCEPT_PD`` (default: not accepted -> local_only).
         ``strict``: a given path that cannot be read raises; otherwise it is recorded in ``inputs`` and
-        skipped.  ``inputs`` says, per input, ``loaded`` (with record ids), ``not_given`` or the error."""
+        skipped.  ``inputs`` says, per input, ``loaded`` (with record ids), ``not_given`` or the error.
+        A Targum *directory* is read recursively (``sefaria.load_report``): ``inputs['targum_dir']`` also
+        holds ``load_report`` (the ``sefaria.LoadReport``: skipped JSON, manifest matches, unmatched rows and
+        files; it names local-only files, so it is for local display only) and ``coverage_complete``."""
         reg = cls()
         reg.inputs = {}
         reg.tvtms = None
@@ -995,7 +1005,22 @@ class VersionRegistry:
         attempt("hebps_zip", hebps_zip, lambda: [_sword.load_record(hebps_zip, module="Vulgate_HebPs",
                                                                     accept_crosswire_pd_label=accept_crosswire_pd_label)])
         attempt("peshitta_zip", peshitta_zip, lambda: [_sword.load_record(peshitta_zip, module="Peshitta")])
-        attempt("targum_dir", targum_dir, lambda: load_versions(targum_dir, kind=KIND_SEFARIA))
+        targum_report: List[Any] = []
+
+        def load_targums() -> List[VersionRecord]:
+            from . import sefaria as _sefaria
+            d = Path(targum_dir)
+            if d.is_dir():
+                rep = _sefaria.load_report(d)
+                targum_report.append(rep)
+                return rep.records
+            return load_versions(targum_dir, kind=KIND_SEFARIA)
+
+        attempt("targum_dir", targum_dir, load_targums)
+        if targum_report and reg.inputs.get("targum_dir", {}).get("status") == "loaded":
+            # The full report (names local-only files too: for local display, never for open output as is).
+            reg.inputs["targum_dir"]["load_report"] = targum_report[0]
+            reg.inputs["targum_dir"]["coverage_complete"] = targum_report[0].complete
         for i, x in enumerate(extra or ()):
             attempt("extra[%d]" % i, x, lambda x=x: load_versions(x))
         return reg
@@ -1256,6 +1281,10 @@ def detect_kind(path: Union[str, Path]) -> str:
             return KIND_TEXTFABRIC
         if any(n.endswith(".json") for n in names):
             return KIND_SEFARIA
+        # Sefaria exports keep their version files in nested folders (none at the root).
+        for _dirpath, _dirs, files in os.walk(p):
+            if any(f.lower().endswith(".json") for f in files):
+                return KIND_SEFARIA
         raise ValueError("cannot tell what kind of version directory %s is" % p)
     raise FileNotFoundError(str(p))
 

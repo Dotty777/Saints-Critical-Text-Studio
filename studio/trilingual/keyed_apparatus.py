@@ -3,8 +3,10 @@
 Why hand-keyed
     The scans of Brooke & McLean's *The Old Testament in Greek* (Cambridge 1906-1940, public domain) carry no
     usable Greek OCR, and the Penn CATSS remapping has redistribution restrictions: neither may feed a public
-    apparatus import (QA lead of 4 Dec 2026).  So the only source is a person reading the printed page image;
-    every entry records who verified it, how, and where the page can be seen.
+    apparatus import (QA lead of 4 Dec 2026).  So the only source is a visual reading of the printed page
+    image (the source scan); every entry records who verified it, how, whether a person has signed it off
+    (``human_signoff``) and where the page can be seen.  The Genesis 7:4 pilot entry was visually verified by
+    a Codex agent against the source scan; no human sign-off is recorded for it.
 
 Data file
     ``vendored/brooke_mclean_verified.json`` (schema ``saints-trilingual-keyed-apparatus/v1``): an ``entries``
@@ -23,7 +25,15 @@ Entry fields (all required unless marked optional)
     not mention OCR or CATSS), ``verified_on`` (YYYY-MM-DD), ``source_url`` (https; not a CATSS host),
     ``licence`` (``Public Domain``), ``distribution`` (``open``).  Optional: ``id``, ``printed_line``,
     ``notes``, ``provenance`` (checked like ``verified_how`` when present), ``edition_title`` (filled from the
-    file's ``editions`` table by the loader when absent).
+    file's ``editions`` table by the loader when absent), ``human_signoff``.
+
+Human sign-off
+    ``human_signoff`` is ``null`` (or absent: the same) when no person has signed the entry off, else an
+    object ``{by, on (YYYY-MM-DD)[, how]}`` naming who did and when.  Entries without a human sign-off are
+    valid; but then ``verified_by``, ``verified_how``, ``provenance`` and ``notes`` may not claim a human,
+    owner or reviewer check (``HUMAN_CLAIM_RE``): the provenance must say what actually happened, e.g.
+    "visually verified by a Codex agent against the source scan; no human sign-off recorded."
+    ``entries_for_saints`` adds ``human_signoff`` (``None`` when absent) to every entry it returns.
 
 Mapping
     ``native_ref`` numbering ``Studio-Greek`` is the Studio Greek (Swete) numbering; it is mapped to Saints.Bible
@@ -57,12 +67,20 @@ REQUIRED_FIELDS: Tuple[str, ...] = (
     "lemma", "reading_as_printed", "sigla_as_printed", "classification", "voting", "verified_by", "verified_how",
     "verified_on", "source_url", "licence", "distribution",
 )
-OPTIONAL_FIELDS: Tuple[str, ...] = ("id", "printed_line", "notes", "provenance", "edition_title")
+OPTIONAL_FIELDS: Tuple[str, ...] = ("id", "printed_line", "notes", "provenance", "edition_title", "human_signoff")
 
 #: Provenance that disqualifies an entry: OCR output or the CATSS remapping (redistribution restricted).
 FORBIDDEN_PROVENANCE_RE = re.compile(
     r"\bocr\b|optical[\s-]+character|\bcatss\b|\bccat\b|ccat\.sas\.upenn\.edu|\bmachine[\s-]+read", re.IGNORECASE)
 _VISUAL_RE = re.compile(r"\bvisual(?:ly)?\b|\bby eye\b|\bread (?:from|off) the (?:printed )?page\b", re.IGNORECASE)
+#: Wording that claims a human / owner / reviewer check.  Allowed only with a recorded ``human_signoff``.
+HUMAN_CLAIM_RE = re.compile(
+    r"\bowner(?:'s)?\b|\breviewer|\b(?:human|manual|person(?:al)?)\s+(?:review|check|verification|reading)\b"
+    r"|\b(?:checked|verified|reviewed|read|signed[\s-]off|approved)\s+by\s+(?:a\s+|the\s+)?"
+    r"(?:person|human|owner|people|scholar|editor)\b|\bby a person\b",
+    re.IGNORECASE)
+#: The provenance of an entry visually verified by a Codex agent without a human sign-off.
+CODEX_VISUAL_PROVENANCE = "visually verified by a Codex agent against the source scan; no human sign-off recorded."
 _DATE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
 _CONTROL_RE = re.compile(r"[\x00-\x1f\x7f]")
 
@@ -151,6 +169,32 @@ def validate_entry(entry: Any) -> List[str]:
                 ok = False
         if not ok:
             problems.append("verified_on must be a date YYYY-MM-DD (got %r)" % (on,))
+    signoff = entry.get("human_signoff")
+    if signoff is not None:
+        if not isinstance(signoff, Mapping):
+            problems.append("human_signoff must be null (none recorded) or an object {by, on[, how]} (got %r)" % (signoff,))
+        else:
+            extra = sorted(set(signoff) - {"by", "on", "how"})
+            if extra:
+                problems.append("human_signoff has unknown fields %s" % ", ".join(repr(u) for u in extra))
+            if not _nonempty_str(signoff.get("by")):
+                problems.append("human_signoff.by must name who signed the entry off")
+            son = signoff.get("on")
+            ok = isinstance(son, str) and bool(_DATE_RE.match(son))
+            if ok:
+                try:
+                    date.fromisoformat(son)
+                except ValueError:
+                    ok = False
+            if not ok:
+                problems.append("human_signoff.on must be a date YYYY-MM-DD (got %r)" % (son,))
+            if "how" in signoff and not _nonempty_str(signoff.get("how")):
+                problems.append("human_signoff.how must be a non-empty string when present")
+    else:
+        for f in ("verified_by", "verified_how", "provenance", "notes"):
+            v = entry.get(f)
+            if isinstance(v, str) and HUMAN_CLAIM_RE.search(v):
+                problems.append("%s claims a human / owner / reviewer check but no human_signoff is recorded" % f)
     url = entry.get("source_url")
     if "source_url" in entry and not (isinstance(url, str) and url.startswith("https://") and " " not in url):
         problems.append("source_url must be an https URL (got %r)" % (url,))
@@ -231,8 +275,8 @@ def saints_targets(entry: Mapping[str, Any]) -> List[Tuple[int, int]]:
 
 def entries_for_saints(book: str, chapter: int, verse: int, path: Optional[Union[str, Path]] = None,
                        entries: Optional[Sequence[Mapping[str, Any]]] = None) -> List[Dict[str, Any]]:
-    """Keyed entries attached to one Saints.Bible verse (copies, with ``saints_targets``, ``primary`` and the
-    non-voting ``label``)."""
+    """Keyed entries attached to one Saints.Bible verse (copies, with ``saints_targets``, ``primary``, the
+    non-voting ``label`` and ``human_signoff``, None when no human sign-off is recorded)."""
     from .refs import book as book_info
     slug = book_info(book).slug if is_canon_book(book) else str(book)
     want = (int(chapter), int(verse))
@@ -244,6 +288,7 @@ def entries_for_saints(book: str, chapter: int, verse: int, path: Optional[Union
         if want not in targets:
             continue
         item = copy.deepcopy(dict(e))
+        item.setdefault("human_signoff", None)
         item["saints_targets"] = [list(t) for t in targets]
         item["primary"] = targets[0] == want
         item["label"] = LABEL
@@ -252,5 +297,5 @@ def entries_for_saints(book: str, chapter: int, verse: int, path: Optional[Union
 
 
 __all__ = ["SCHEMA", "DEFAULT_PATH", "LABEL", "APPARATUS_BANDS", "CLASSIFICATIONS", "NUMBERINGS", "REQUIRED_FIELDS",
-           "OPTIONAL_FIELDS", "FORBIDDEN_PROVENANCE_RE", "validate_entry", "load_report", "load_entries",
-           "saints_targets", "entries_for_saints"]
+           "OPTIONAL_FIELDS", "FORBIDDEN_PROVENANCE_RE", "HUMAN_CLAIM_RE", "CODEX_VISUAL_PROVENANCE", "validate_entry",
+           "load_report", "load_entries", "saints_targets", "entries_for_saints"]

@@ -1782,15 +1782,17 @@ def _latin_columns(ctx: Any, book: str, refs: Sequence[Tuple[int, int]]) -> List
 
 
 def _hebps_columns(ctx: Any, book: str, refs: Sequence[Tuple[int, int]]) -> List[Dict[str, Any]]:
-    """Jerome's Psalter iuxta Hebraeos for Psalms (an open registry record), else a missing_data placeholder."""
+    """Jerome's Psalter iuxta Hebraeos for Psalms (a registry record shown under the context's licence gate),
+    else a missing_data row (``compare.version_columns``: version_not_loaded, version_does_not_cover_book or,
+    in open output, excluded_from_open_output for a local-only record)."""
     if book != "psalms":
         return []
-    from . import compare as _compare
+    from .compare import version_columns
     out: List[Dict[str, Any]] = []
     for c, v in refs:
         m = map_ref(book, c, v)
         for s in m.get("saints", []):
-            got = [x for x in _compare._versions(ctx, "psalms", s["ref"][0], s["ref"][1]) if x["family"] == "vulgate_hebps"]
+            got = version_columns(ctx, "psalms", s["ref"][0], s["ref"][1], families=["vulgate_hebps"])
             for x in got:
                 y = dict(x)
                 y["saints"] = s["ref"]

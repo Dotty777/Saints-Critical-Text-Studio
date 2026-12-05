@@ -13,10 +13,26 @@ labels the Aramaic Targums ``language: he``: the declared language is kept as de
 ``classification`` says ``arc`` for a Targum (Onkelos, Jonathan, Jerusalem, Sheni, "Aramaic Targum"),
 ``jrb`` for Saadia's Tafsir (Judeo-Arabic); English translations stay ``en``.
 
+Directories (``load_dir`` / ``load_report``) are read *recursively*: Sefaria exports keep each version in
+nested folders (``Onkelos/Torah/Onkelos Genesis/Hebrew/Torat Emet.json``; many files share a name).  Every
+``*.json`` is parsed once and recognised by content (``version_file_problem``: an object with
+``versionTitle`` and ``text`` plus ``title`` / ``language``); the licence manifest, index / schema files,
+``books.json`` and other JSON are skipped, each listed with its reason.  The owner's ``LICENCE_MANIFEST.json``
+at the root is read by ``read_manifest_rows`` (a ``kept`` list and lists of rows left out; rows carrying a
+kept / excluded status; ``{"files": [...]}`` / ``{"files": {...}}``; a list of rows; ``{file: licence}``),
+with the path taken from ``PATH_KEYS`` (``relative_path``, ``path``, ``file``, ``filename``, ``dest`` ...)
+and the licence from ``LICENCE_KEYS`` (``licence``, ``license``, ``licence_label`` ...).  Rows are matched
+to files by *normalised relative path* (``norm_relpath``: backslashes, NFC, case, './', doubled slashes),
+then by a whole-segment path tail, sha256, a unique file name, a unique title + versionTitle
+(``match_manifest``); every record keeps ``edition['provenance']`` (relative path as found, the matched
+row's index, section and raw fields, how it matched).  ``LoadReport.coverage()`` states the intended
+coverage: with a kept list every kept row must match a loaded record and every record a kept row;
+without one every version file found must load.  A file the manifest lists as left out, or that is
+missing from a kept list, is ``local_only``.
+
 Licence: the *most restrictive* of the labels seen wins (``licence_rank``: NonCommercial / NoDerivatives >
 unknown > ShareAlike > Attribution > Public Domain / CC0).  The labels are the file's own ``license``, the
-owner's ``LICENCE_MANIFEST.json`` in the directory (read tolerantly: ``{"files": {...}}``, a list of
-entries, or ``{filename: licence}``), the vendored table of known labels and relabels
+licence field(s) of its row in the owner's ``LICENCE_MANIFEST.json``, the vendored table of known labels and relabels
 (``vendored/sefaria_known_licences.json``: e.g. Sefaria relabelled the Torat Emet Onkelos from Public
 Domain to CC-BY-NC in Nov 2026; Targum Sheni and Neofiti are 'unknown'; Pseudo-Jonathan is Public Domain
 but flagged 'upstream unclear') and a ``licence`` given by the caller.  Every label seen, its source and
@@ -933,6 +949,13 @@ def match_manifest(files: Sequence[Tuple[str, str, Optional[str], Optional[str],
     return matched, [a for ri, a in sorted(ambiguous.items()) if ri not in row_done]
 
 
+def _shown_path(value: Optional[str], rel: str) -> Optional[str]:
+    """A manifest path value as it may be shown or stored: an absolute local path becomes '…/' + ``rel``."""
+    if value and _looks_absolute(value):
+        return "…/" + rel
+    return value
+
+
 def _relativised_row(row: ManifestRow, rel: str) -> Tuple[Any, List[str]]:
     """The row's raw fields for the record's provenance; an absolute local path (drive letter, '/', '~')
     is replaced by '…/' + the matched relative path so that no user folder is carried into outputs."""
@@ -1101,7 +1124,7 @@ def load_report(directory: Union[str, Path], licence: Optional[str] = None, tier
         if row is not None:
             raw, changed = _relativised_row(row, f.rel)
             prov.update({"manifest_row": row.index, "manifest_section": row.section, "manifest_kept": row.kept,
-                         "manifest_row_fields": raw, "matched_by": how, "manifest_path_value": matched[fi][2]})
+                         "manifest_row_fields": raw, "matched_by": how, "manifest_path_value": _shown_path(matched[fi][2], f.rel)})
             if changed:
                 prov["manifest_fields_relativised"] = changed
             if row.sha256:
@@ -1138,9 +1161,10 @@ def load_report(directory: Union[str, Path], licence: Optional[str] = None, tier
             matched_rows.add(row.index)
             rep.matches.append({"record_id": rec.id, "relative_path": f.rel, "row_index": row.index,
                                 "section": row.section, "kept": row.kept, "matched_by": how,
-                                "manifest_path_value": matched[fi][2]})
+                                "manifest_path_value": _shown_path(matched[fi][2], f.rel)})
             if how not in (_MATCH_EXACT,):
-                rec.notes.append("licence manifest row %d matched by %s (%r)" % (row.index, how, matched[fi][2]))
+                rec.notes.append("licence manifest row %d matched by %s (%r)" % (row.index, how,
+                                                                                _shown_path(matched[fi][2], f.rel)))
         else:
             rep.unmatched_files.append(f.rel)
             if man.found:
@@ -1188,38 +1212,47 @@ def load_file(path: Union[str, Path], manifest_licence: Optional[str] = None, li
                                          "manifest_row": None, "matched_by": None})
 
 
-def _manifest_above(p: Path, levels: int = 8) -> Optional[Path]:
+def _manifests_above(p: Path, levels: int = 8) -> List[Path]:
+    """Licence manifests in the file's folder and up to ``levels - 1`` folders above, nearest first."""
+    out: List[Path] = []
     d = p.parent
     for _ in range(levels):
         m = find_manifest(d)
         if m is not None:
-            return m
+            out.append(m)
         if d.parent == d:
             break
         d = d.parent
-    return None
+    return out
 
 
 def load_path(path: Union[str, Path], **kw: Any) -> List[R.VersionRecord]:
-    """A directory (all version files, recursively) or one file.  For one file the licence manifest is
-    looked for in its folder and up to seven folders above, and matched by the file's path relative to
-    the manifest's folder (``match_manifest``)."""
+    """A directory (all version files, recursively) or one file.  For one file the licence manifests in its
+    folder and up to seven folders above are tried, nearest first; the first whose rows match the file
+    (``match_manifest``, by the file's path relative to that manifest's folder) applies, else the nearest."""
     p = Path(path)
     if p.is_dir():
         return load_dir(p, **{k: v for k, v in kw.items() if k in ("licence", "tier", "strict", "known", "recursive")})
-    mpath = _manifest_above(p)
-    if mpath is None:
+    found = _manifests_above(p)
+    if not found:
         return [load_file(p, **{k: v for k, v in kw.items()
                                 if k in ("licence", "tier", "record_id", "numbering", "known")})]
-    root = mpath.parent
-    man = read_manifest_rows(root, mpath)
     data_bytes = p.read_bytes()
     j = json.loads(data_bytes.decode("utf-8-sig"))
-    rel = _relative(p, root)
     sha = hashlib.sha256(data_bytes).hexdigest()
     title = str(j.get("title") or "") if isinstance(j, dict) else ""
     vtitle = str(j.get("versionTitle") or "") if isinstance(j, dict) else ""
-    matched, _amb = match_manifest([(norm_relpath(rel), rel, sha, title, vtitle)], man.rows)
+    chosen = None
+    for mpath in found:
+        man = read_manifest_rows(mpath.parent, mpath)
+        rel = _relative(p, mpath.parent)
+        matched, _amb = match_manifest([(norm_relpath(rel), rel, sha, title, vtitle)], man.rows)
+        if chosen is None or 0 in matched:
+            chosen = (mpath, man, rel, matched)
+        if 0 in matched:
+            break
+    mpath, man, rel, matched = chosen
+    root = mpath.parent
     prov: Dict[str, Any] = {"directory": root.name, "relative_path": rel, "sha256": sha, "manifest": mpath.name,
                             "manifest_sha256": man.sha256, "manifest_shape": man.shape}
     row = man.rows[matched[0][0]] if 0 in matched else None
@@ -1228,7 +1261,7 @@ def load_path(path: Union[str, Path], **kw: Any) -> List[R.VersionRecord]:
     if row is not None:
         raw, changed = _relativised_row(row, rel)
         prov.update({"manifest_row": row.index, "manifest_section": row.section, "manifest_kept": row.kept,
-                     "manifest_row_fields": raw, "matched_by": matched[0][1], "manifest_path_value": matched[0][2]})
+                     "manifest_row_fields": raw, "matched_by": matched[0][1], "manifest_path_value": _shown_path(matched[0][2], rel)})
         if changed:
             prov["manifest_fields_relativised"] = changed
         labels = [{"source": "LICENCE_MANIFEST.json (row %d, field %r)" % (row.index, fld), "licence": lab}

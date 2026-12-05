@@ -1,6 +1,6 @@
 {
  "schema": "saints-trilingual-keyed-apparatus/v1",
- "description": "Hand-keyed apparatus entries of the Larger Cambridge Septuagint (Brooke & McLean). VERIFIED ENTRIES ONLY: each entry was checked by a person against the printed page image. Never OCR, never the CATSS remapping. Apparatus-only: an entry never votes on any critical text.",
+ "description": "Hand-keyed apparatus entries of the Larger Cambridge Septuagint (Brooke & McLean). VERIFIED ENTRIES ONLY: each entry was visually checked against the printed page image (the source scan); verified_by / verified_how say who checked it and how, and human_signoff records a person's sign-off (null = none recorded). Never OCR, never the CATSS remapping. Apparatus-only: an entry never votes on any critical text.",
  "editions": {
   "brooke-mclean": {
    "edition": "Brooke & McLean, The Old Testament in Greek according to the text of Codex Vaticanus (the Larger Cambridge Septuagint)",
@@ -27,13 +27,14 @@
    "printed_line": "4 αναστεμα A",
    "classification": "orthographic",
    "voting": false,
-   "verified_by": "owner's verification reviewer (relayed via Codex, 4 Dec 2026)",
-   "verified_how": "visual check of the printed page image",
+   "verified_by": "a Codex agent",
+   "verified_how": "visually verified by a Codex agent against the source scan; no human sign-off recorded.",
+   "human_signoff": null,
    "verified_on": "2026-12-04",
    "source_url": "https://commons.wikimedia.org/w/index.php?page=32&title=File%3AThe_Old_Testeament_In_Greek.djvu",
    "licence": "Public Domain",
    "distribution": "open",
-   "notes": "Vol. I part I (Genesis), Cambridge 1906, printed page 16 (scan page 32). Running-text lemma as given by the reviewer; the reading and the siglum are kept exactly as printed. Verified by Codex's reviewer, not by this tool."
+   "notes": "Vol. I part I (Genesis), Cambridge 1906, printed page 16 (scan page 32). Running-text lemma as reported by the Codex agent; the reading and the siglum are kept exactly as printed. Visually verified by a Codex agent against the source scan (relayed 4 Dec 2026), not by this tool; no human sign-off recorded."
   }
  ]
 }

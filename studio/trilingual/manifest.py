@@ -333,7 +333,6 @@ def _record_files(rec: Any) -> List[Path]:
 def registry_inputs(registry: Any, open_only: bool = True) -> List[Dict[str, Any]]:
     """Versional inputs of a ``VersionRegistry`` (``registry.inputs``) and the TVTMS tables, with the open
     records each produced.  In open mode a local-only record is not named or counted."""
-    from .versions import registry as R
     out: List[Dict[str, Any]] = []
     if registry is None:
         return out
@@ -375,6 +374,8 @@ def registry_inputs(registry: Any, open_only: bool = True) -> List[Dict[str, Any
                             "distribution": r.distribution, "sha256": r.sha256,
                             "source": display_path(r.source_path, label, path) if r.source_path else None,
                             "licence_decision": dict(r.licence_decision) or None})
+        rec["licence"] = "per record (see %s)" % ("open_records" if open_only else "records")
+        rec["distribution"] = "per record"
         rec["open_records" if open_only else "records"] = records
         if not open_only:
             rec["open_record_ids"] = sorted(x["id"] for x in records if x["id"] in open_ids)
