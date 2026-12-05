@@ -21,6 +21,7 @@ if ROOT not in sys.path:
 from studio.catalog import (  # noqa: E402
     APPARATUS_ONLY,
     BOOKS_BY_SLUG,
+    LATIN_RESEARCH_ROOT,
     VERSIFICATION_ANCHORS,
     chapters_for_language,
 )
@@ -41,6 +42,10 @@ class TestStage1LatinD1D2(unittest.TestCase):
         cls.engine.config.provider_id = "textual_analysis"
 
     def _ch(self, lang: str, book: str, chapter: int):
+        # The Latin research corpora (latin-base: the voting Clementine USFX) are git-ignored; skip cleanly
+        # without them, as tests/test_studio.py's HAVE_CORPORA does.  Nothing changes when they are present.
+        if not (LATIN_RESEARCH_ROOT / "latin-base").exists():
+            self.skipTest("Latin research corpus not present: %s" % (LATIN_RESEARCH_ROOT / "latin-base"))
         res = self.engine.collate_and_adjudicate(lang, book, chapter)
         return res, {v["verse"]: v for v in res["verses"]}
 

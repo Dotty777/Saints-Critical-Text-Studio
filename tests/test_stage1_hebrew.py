@@ -37,8 +37,18 @@ def _wit_dict(wid: str) -> dict:
     return dict(_WIT_BY_ID[wid])
 
 
+def _skip_unless_corpus(test: unittest.TestCase, *wids: str) -> None:
+    """Skip cleanly when a witness file the test reads is absent (the research corpora are git-ignored).
+    Uses the parser's own path resolution, so nothing changes when the corpus is present."""
+    missing = [w for w in wids
+               if not parsers.resolve_corpus_path(Path(str(_WIT_BY_ID[w]["file_path"]))).exists()]
+    if missing:
+        test.skipTest("research corpus not present: %s" % ", ".join(missing))
+
+
 class TestStage1HebrewParsers(unittest.TestCase):
     def test_mam_job_7_5_nested_small_in_ketiv(self) -> None:
+        _skip_unless_corpus(self, "heb-mam-aleppo")
         mam = parsers.load_book_from_witness(_wit_dict("heb-mam-aleppo"), BOOK_BY_SLUG["job"])
         v = mam[7][5]
         self.assertIn("(וגיש) וְג֣וּשׁ", v)
@@ -51,6 +61,7 @@ class TestStage1HebrewParsers(unittest.TestCase):
             self.assertEqual([t.surface for t in tags if t.lemma_key is None], [])
 
     def test_mam_ketiv_wela_qere_no_double_parens_and_2kgs_5_18(self) -> None:
+        _skip_unless_corpus(self, "heb-mam-aleppo")
         targets = [
             ("2-samuel", 13, 33, "(אם)"),
             ("2-samuel", 15, 21, "(אם)"),
@@ -170,6 +181,7 @@ class TestStage1HebrewParsers(unittest.TestCase):
 
 class TestStage1HebrewApparatusWitnesses(unittest.TestCase):
     def _run_hebrew_verse(self, slug: str, ch: int, vnum: int):
+        _skip_unless_corpus(self, "heb-mam-aleppo", "heb-wlc-tsv")
         mam_w = _wit_dict("heb-mam-aleppo")
         wlc_w = _wit_dict("heb-wlc-tsv")
         app_ids = ["heb-bhsa-bhs", "heb-benchayyim-1525", "heb-letteris-1852"]
@@ -296,6 +308,7 @@ class TestStage1HebrewLexicaCorrections(unittest.TestCase):
     def test_five_heb_arc_cross_tags_corrected(self) -> None:
         if not heb_lex.corpora_available():
             self.skipTest("OSHB corpora not present")
+        _skip_unless_corpus(self, "heb-mam-aleppo")
         lex = heb_lex.load_lexicon()
         mam_w = _wit_dict("heb-mam-aleppo")
         checks = [

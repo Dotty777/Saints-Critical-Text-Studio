@@ -118,9 +118,15 @@ RIVAL_RULE = (
     "adopted text is an omission there).  For a rival omission: the adopted-only lemmas filed under the verse "
     "have gloss words, none occurs in the English, and at least %d%% of the verse's pack lemmas do have a "
     "gloss word in the English.  A reading of a single apparatus-only witness is not flagged unless that "
-    "witness is the English's stated base (OG-Daniel for an Old Greek Daniel, NA28 for an NA28 NT)."
+    "witness is the English's stated base (OG-Daniel for an Old Greek Daniel, NA28 for an NA28 NT).  "
+    "Prepositions, particles, conjunctions, pronouns, interjections, number words and the copula (εἰμί) are "
+    "no evidence on either side."
 )
 RIVAL_OMISSION_MIN_COVERAGE = 0.6
+#: Pack lemmas that are no evidence for the rival heuristic: parts of speech an English rendering adds, drops
+#: and varies freely, and the copula εἰμί (G1510).  Number words are left to ``number_mismatch``.
+RIVAL_IGNORED_POS = frozenset({"PREP", "PART", "CONJ", "PRON", "ART", "DET", "INTERJ"})
+RIVAL_IGNORED_KEYS = frozenset({"G1510"})
 
 LEXICAL_RULE = (
     "heuristic: an English content word (not a function word, not a proper name, at least 3 letters) that no "
@@ -1525,7 +1531,8 @@ def english_stems(text: str) -> Set[str]:
 
 #: Pack lemmas whose gloss misses a frequent sense (light key -> extra gloss).  Small, local table.
 EXTRA_GLOSSES = {"ευθυσ": "immediately; at once", "ιδου": "behold; look; see", "λεγω": "say; speak; tell",
-                 "ειπον": "say; speak; tell"}
+                 "ειπον": "say; speak; tell", "γη": "land; ground", "ευλογητοσ": "blessed", "πρωι": "morning",
+                 "πορευω": "go; walk; proceed", "αρχω": "begin; rule", "φερω": "bring; carry"}
 
 
 def lemma_gloss(lem: Any) -> str:
@@ -1593,9 +1600,18 @@ METHOD_PREFIX_FALLBACK = "prefix_rule_fallback"  # the lemmatizer left the word 
 METHOD_RESOLVER = "lemma_resolver"            # an explicit callable given by the caller
 METHOD_UNRESOLVED = "unresolved"
 
+#: When the statistical lemmatizer leaves a word unresolved, the prefix rule is tried for: 'unseen' (default)
+#: words the lemmatizer never saw in training (variant spellings); 'all' also words it saw and left unresolved
+#: on purpose (no lemma, or ambiguous: measured on the apparatus of the 14 sample books, the prefix rule then
+#: resolved 1,161 such tokens, mostly wrongly: οὐκ -> Ουκαν 178 times, ἀλλά -> ἀλλαχῆ, ὅπως -> ὀπώρα); 'none'.
+PREFIX_FALLBACKS = ("unseen", "all", "none")
+
 #: Where the Greek numbers of ``number_mismatch`` come from.
 NUMBERS_COMPARE = "compare.extract_numbers"   # compare.py's public extractor (vendored number_words.json)
 NUMBERS_LOCAL = "english.greek_numbers"       # this module's stem table
+NUMBERS_BOTH = "english.greek_numbers+compare.extract_numbers"   # local items plus compare's other values
+#: Default: this module's table.  compare.extract_numbers was measured worse for this check (module docstring).
+NUMBERS_DEFAULT = NUMBERS_LOCAL
 
 
 class EnglishCheckContext:
@@ -1634,7 +1650,7 @@ class EnglishCheckContext:
                  lemmatizer: Any = None, lemmatizer_cache: Optional[Union[str, Path]] = None,
                  use_lemmatizer: bool = True, number_source: Optional[str] = None, compare_context: Any = None,
                  bridge: Any = None, bridge_cache: Optional[Union[str, Path]] = None,
-                 lexical_check: Optional[bool] = None) -> None:
+                 lexical_check: Optional[bool] = None, prefix_fallback: str = "unseen") -> None:
         self.reader = reader if reader is not None else ExportsReader(exports_root, open_only=open_only)
         self.pack = pack if pack is not None else ConcordancePack(pack_dir, langs=("greek",))
         self.open_only = bool(getattr(self.reader, "open_only", open_only))
@@ -1643,9 +1659,9 @@ class EnglishCheckContext:
         self.use_lemmatizer = bool(use_lemmatizer)
         self._lemmatizer = lemmatizer
         self._lemmatizer_state: Optional[Dict[str, Any]] = None
-        if number_source not in (None, NUMBERS_COMPARE, NUMBERS_LOCAL):
-            raise ValueError("number_source must be %r or %r" % (NUMBERS_COMPARE, NUMBERS_LOCAL))
-        self.number_source = number_source or NUMBERS_COMPARE
+        if number_source not in (None, NUMBERS_COMPARE, NUMBERS_LOCAL, NUMBERS_BOTH):
+            raise ValueError("number_source must be one of %r, %r, %r" % (NUMBERS_BOTH, NUMBERS_COMPARE, NUMBERS_LOCAL))
+        self.number_source = number_source or NUMBERS_DEFAULT
         self._compare_ctx = compare_context
         self._number_ctx: Any = None
         self._number_state: Optional[Dict[str, Any]] = None
@@ -1653,9 +1669,9 @@ class EnglishCheckContext:
         self.bridge_cache = Path(bridge_cache) if bridge_cache is not None else None
         self._bridge_state: Optional[Dict[str, Any]] = None
         self.lexical_check = LEXICAL_CHECK_DEFAULT if lexical_check is None else bool(lexical_check)
-        #: 'all' (default): the prefix rule resolves every word the lemmatizer leaves unresolved; 'unseen':
-        #: only words the lemmatizer never saw in training; 'none': no fallback (measurement switch)
-        self.prefix_fallback = "all"
+        if prefix_fallback not in PREFIX_FALLBACKS:
+            raise ValueError("prefix_fallback must be one of %r" % (PREFIX_FALLBACKS,))
+        self.prefix_fallback = prefix_fallback
         self._index: Optional[Dict[str, List[Tuple[str, int]]]] = None
         self._prefix_memo: Dict[Tuple[str, Tuple[int, ...]], Optional[int]] = {}
 
@@ -1749,12 +1765,14 @@ class EnglishCheckContext:
         return dict(self._number_state or {})
 
     def _load_number_context(self) -> Dict[str, Any]:
-        if self.number_source != NUMBERS_COMPARE:
-            return {"greek": NUMBERS_LOCAL, "reason": "number_source=%s" % self.number_source}
+        if self.number_source == NUMBERS_LOCAL:
+            return {"greek": NUMBERS_LOCAL, "reason": "number_source=%s%s" % (
+                self.number_source, " (default: compare.extract_numbers measured noisier for this check)"
+                if self.number_source == NUMBERS_DEFAULT else "")}
         cc = self._compare_ctx
         if cc is not None and getattr(cc, "lemmatizer", None) is not None:
             self._number_ctx = cc
-            return {"greek": NUMBERS_COMPARE, "reason": "compare context given"}
+            return {"greek": self.number_source, "reason": "compare context given"}
         lem = self.statistical
         if lem is None:
             return {"greek": NUMBERS_LOCAL, "reason": "compare.extract_numbers needs the statistical lemmatizer (%s)"
@@ -1767,15 +1785,14 @@ class EnglishCheckContext:
             self._number_ctx = None
             return {"greek": NUMBERS_LOCAL, "reason": "compare context could not be built (%s: %s)"
                     % (type(exc).__name__, exc)}
-        return {"greek": NUMBERS_COMPARE, "reason": "compare.CompareContext over this context's reader, pack and "
-                                                    "lemmatizer"}
+        return {"greek": self.number_source, "reason": "compare.CompareContext over this context's reader, pack "
+                                                       "and lemmatizer (vendored number_words.json)"}
 
-    def greek_number_items(self, text: str, confirm_lemmas: Optional[Iterable[int]] = None) -> List["NumberItem"]:
-        """Greek numbers of ``text`` as ``NumberItem`` (heuristic) from ``compare.extract_numbers`` (verse text:
-        ``confirm_lemmas`` = the verse's pack lemmas; apparatus readings: ``None``) or ``greek_numbers``."""
+    def compare_number_items(self, text: str, confirm_lemmas: Optional[Iterable[int]] = None) -> List["NumberItem"]:
+        """``compare.extract_numbers`` of a Greek text as ``NumberItem`` (``[]`` without a compare context)."""
         cc = self.number_context()
         if cc is None:
-            return greek_numbers(text)
+            return []
         from . import compare
         res = compare.extract_numbers(cc, "greek", text, confirm_lemmas=confirm_lemmas)
         out = []
@@ -1789,6 +1806,22 @@ class EnglishCheckContext:
                                                                                        str(item.get("kind")))
             out.append(NumberItem(int(item["value"]), kind, " ".join(toks), tuple(atoms) or (int(item["value"]),)))
         return out
+
+    def greek_number_items(self, text: str, confirm_lemmas: Optional[Iterable[int]] = None) -> List["NumberItem"]:
+        """Greek numbers of ``text`` (heuristic) by ``number_status()['greek']``: ``NUMBERS_BOTH`` = this module's
+        ``greek_numbers`` plus every ``compare.extract_numbers`` item whose value and parts it does not have;
+        ``NUMBERS_COMPARE`` = compare's items only; ``NUMBERS_LOCAL`` = ``greek_numbers`` only.  ``confirm_lemmas``
+        (the verse's pack lemmas; ``None`` for an apparatus reading) goes to ``compare.extract_numbers``."""
+        cc = self.number_context()
+        if cc is None:
+            return greek_numbers(text)
+        if self.number_source == NUMBERS_COMPARE:
+            return self.compare_number_items(text, confirm_lemmas)
+        local = greek_numbers(text)
+        known = {n.value for n in local} | {a for n in local for a in n.atoms}
+        extra = [n for n in self.compare_number_items(text, confirm_lemmas)
+                 if n.value not in known and not all(a in known for a in n.atoms)]
+        return local + extra
 
     # -- bridge (lexical check) ----------------------------------------------------------------------------
     @property
@@ -2252,12 +2285,33 @@ def reading_for_compare(reading: str) -> str:
     return m.group("exp") if m else str(reading or "")
 
 
-def _diff_content(ctx: EnglishCheckContext, adopted: str, reading: str,
-                  prefer: Iterable[int]) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
-    """Content words only in the adopted text / only in the reading (same pack lemma or same stem pair off)."""
+def _rival_evidence(g_pack: Any, lemma_id: Optional[int]) -> bool:
+    """True when a pack lemma may count as evidence in the rival heuristic (``RIVAL_IGNORED_POS`` /
+    ``RIVAL_IGNORED_KEYS``)."""
+    lem = g_pack.lemmas.get(lemma_id) if lemma_id is not None and g_pack.present else None
+    if lem is None:
+        return True
+    if (lem.pos or "") in RIVAL_IGNORED_POS or lem.key in RIVAL_IGNORED_KEYS:
+        return False
+    return lem.pos != "NUM" and _greek_number_word(lem.lemma) is None     # numbers: number_mismatch
+
+
+def _diff_content(ctx: EnglishCheckContext, adopted: str, reading: str, prefer: Iterable[int],
+                  methods: Optional[Counter] = None) -> Tuple[List[Dict[str, Any]], List[Dict[str, Any]]]:
+    """Content words only in the adopted text / only in the reading (same pack lemma or same stem pair off).
+    ``methods`` (optional) counts how each word was resolved (``adopted:<method>`` / ``reading:<method>``)."""
     pref = list(prefer)
-    a = [(s, k, ctx.resolve(s, pref)) for s, k in _content_tokens(adopted)]
-    b = [(s, k, ctx.resolve(s, pref)) for s, k in _content_tokens(reading)]
+
+    def res(side: str, text: str) -> List[Tuple[str, str, Optional[int]]]:
+        out = []
+        for s, k in _content_tokens(text):
+            lid, how = ctx.resolve_with_method(s, pref)
+            if methods is not None:
+                methods["%s:%s" % (side, how)] += 1
+            out.append((s, k, lid))
+        return out
+    a = res("adopted", adopted)
+    b = res("reading", reading)
     used = [False] * len(b)
     a_only = []
     for s, k, lid in a:
@@ -2310,6 +2364,135 @@ def draft_note(lemma: str, reading: str, sigla: Sequence[str], a_only: Sequence[
 # check_book
 # ---------------------------------------------------------------------------------------------------
 
+#: English words never taken as content words by the lexical check (function words, archaic pronouns and
+#: auxiliaries of the Saints English, words a translation adds freely).
+ENGLISH_FUNCTION_WORDS = frozenset("""
+a an the and or but nor for so yet of in on at by to from with into onto upon over under through about after
+before against among around between beyond during except toward towards within without unto lest till until
+i me my mine myself we us our ours ourselves you your yours yourself yourselves thou thee thy thine thyself ye
+he him his himself she her hers herself it its itself they them their theirs themselves one ones
+who whom whose which what whatever whoever that this these those there here then than when whenever where
+wherever while whither whence why how
+is am are was were be been being art wast wert have has had hast hath having do does did dost doth didst done
+doing shall shalt will wilt would should may might can could must ought not no nay yes yea all any some every
+each none own such very also even just only again more most much many few other another both either neither
+let behold lo oh now therefore thus indeed surely truly even also
+""".split())
+
+
+def _english_content_words(text: str, common_words: Set[str]) -> List[str]:
+    """Lower-case content words of an English text, in order, once each (function words, words under 3
+    letters and capitalised words never written in lower case in the book -- proper names -- left out)."""
+    out: List[str] = []
+    for m in re.finditer(r"[A-Za-z][A-Za-z’']*", _strip_brackets(text)):
+        w = re.sub(r"[’']s$", "", m.group(0)).strip("’'")
+        lw = w.lower()
+        if len(lw) < 3 or lw in ENGLISH_FUNCTION_WORDS or lw in _GLOSS_STOP:
+            continue
+        if w[0].isupper() and lw not in common_words:
+            continue
+        out.append(lw)
+    return _ordered_unique(out)
+
+
+def _word_stems(word: str) -> Set[str]:
+    out = {en_stem(word)}
+    base = _EN_IRREGULAR.get(word.lower())
+    if base:
+        out.add(en_stem(base))
+    return out
+
+
+_FUNCTION_POS = frozenset({"PREP", "CONJ", "PART", "PRON", "ART", "DET", "PROPN", "INTERJ", "NUM"})
+
+
+def lexical_base_items(ctx: EnglishCheckContext, slug: str, members: Sequence[Ref], e_text: str, g_text: str,
+                       verse_lemmas: Iterable[int], records: Sequence[Any], grefs: Sequence[Ref],
+                       common_words: Set[str] = frozenset(), use_apparatus: bool = True) -> Dict[str, Any]:
+    """English content words that no gloss of the Studio Greek verse covers but a gloss of an alternative
+    lemma does (rule ``LEXICAL_RULE``).  Returns ``{'items', 'hebrew_status', 'hebrew_refs',
+    'apparatus_used'}``; each item ``{'english_word', 'matches': [{'lemma_id', 'lemma', 'gloss', 'gloss_word',
+    'evidence': [...]}]}``.  Heuristic; the English words are local-only data (``redact_detail``)."""
+    g = ctx.greek
+    prefer = sorted(set(verse_lemmas))
+    greek_set: Set[int] = set(prefer)
+    for tok in greek_tokens(g_text):
+        lid = ctx.resolve(tok, prefer)
+        if lid is not None:
+            greek_set.add(lid)
+    covered_glosses: List[str] = []
+    for lid in greek_set:
+        lem = g.lemmas.get(lid)
+        if lem is not None:
+            covered_glosses.extend(gloss_words(lemma_gloss(lem)))
+    candidates: Dict[int, List[Dict[str, Any]]] = {}
+
+    def candidate(lid: Optional[int], evidence: Dict[str, Any]) -> None:
+        if lid is None or lid in greek_set:
+            return
+        lem = g.lemmas.get(lid)
+        if lem is None or (lem.pos or "") in _FUNCTION_POS or not lem.content:
+            return
+        candidates.setdefault(lid, []).append(evidence)
+
+    apparatus_used = False
+    if use_apparatus:
+        for rec, ref in zip(records, grefs):
+            for ui, unit in enumerate(thaw(rec.apparatus)):
+                for var in unit.get("variants") or []:
+                    reading = str(var.get("reading") or "")
+                    apparatus_used = True
+                    for s, _k in _content_tokens(reading_for_compare(reading)):
+                        candidate(ctx.resolve(s, prefer), {"source": "studio_greek_apparatus", "greek_ref": list(ref),
+                                                           "unit_index": ui, "reading": reading,
+                                                           "witnesses": [str(x) for x in var.get("witnesses") or []]})
+    hebrew_status = "not_applicable"
+    hebrew_refs: List[List[int]] = []
+    if len(members) != 1:
+        hebrew_status = "not_used: the English unit or the Greek covers several Saints verses"
+    else:
+        c, v = members[0]
+        hrow = mapping.saints_row(slug, c, v)["hebrew"]
+        hp = ctx.pack.lang("hebrew")
+        if hrow.status != STATUS_ALIGNED or hrow.cardinality != "1" or hrow.shared:
+            hebrew_status = "not_used: Hebrew %s (%s), cardinality %s" % (hrow.status, hrow.reason, hrow.cardinality)
+        elif not (hp.present and hp.postings_status == PRESENT):
+            hebrew_status = "not_used: no Hebrew Concordance pack"
+        elif ctx.bridge is None:
+            hebrew_status = "not_used: no heb-grc bridge (%s)" % ctx.bridge_status.get("reason", "")
+        else:
+            hebrew_status = "used"
+            hebrew_refs = [list(r) for r in hrow.refs]
+            br = ctx.bridge
+            for h in sorted(hp.verse_lemmas(slug, c, v)):
+                hl = hp.lemmas.get(h)
+                if hl is None or (hl.pos or "") in _FUNCTION_POS:
+                    continue
+                partners = br.partners("hebrew", h, "greek")
+                if not partners or partners & greek_set:
+                    continue            # the Greek renders this Hebrew word (or the bridge knows no partner)
+                for p in sorted(partners):
+                    candidate(p, {"source": "hebrew_via_bridge", "hebrew_lemma_id": h, "hebrew_lemma": hl.lemma,
+                                  "hebrew_gloss": hl.gloss, "hebrew_refs": hebrew_refs})
+    items: List[Dict[str, Any]] = []
+    if candidates:
+        for w in _english_content_words(e_text, set(common_words)):
+            stems = _word_stems(w)
+            if any(_stem_hit(gw, stems) for gw in covered_glosses):
+                continue
+            matches = []
+            for lid in sorted(candidates):
+                lem = g.lemmas.get(lid)
+                hit = next((gw for gw in gloss_words(lemma_gloss(lem)) if en_stem(gw) in stems), None)
+                if hit is not None:
+                    matches.append({"lemma_id": lid, "lemma": lem.lemma, "gloss": lem.gloss, "gloss_word": hit,
+                                    "evidence": candidates[lid]})
+            if matches:
+                items.append({"english_word": w, "matches": matches})
+    return {"items": items, "hebrew_status": hebrew_status, "hebrew_refs": hebrew_refs,
+            "apparatus_used": apparatus_used}
+
+
 class _UF:
     def __init__(self) -> None:
         self.parent: Dict[Ref, Ref] = {}
@@ -2332,16 +2515,20 @@ def _ordered_unique(items: Iterable[Any]) -> List[Any]:
 
 
 def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook, str, Path]], *,
-               chapters: Optional[Iterable[int]] = None, apparatus: bool = True) -> EnglishBookReport:
+               chapters: Optional[Iterable[int]] = None, apparatus: bool = True,
+               lexical_check: Optional[bool] = None) -> EnglishBookReport:
     """Check the Saints English of ``book`` against the Studio Greek critical text (see module docstring).
 
     ``ctx_or_paths``: an ``EnglishCheckContext``, anything with ``reader`` / ``pack`` attributes, a mapping
     ``{'exports_root', 'pack_dir', 'open_only'}``, a tuple ``(exports_root, pack_dir)`` or ``None``
     (committed exports and pack, open gate on).  ``english``: an ``EnglishBook``, a file / directory path
     (``load_english``) or ``None`` (English ``missing_data``).  ``chapters`` restricts the Saints chapters
-    checked.  Pure: returns a report, writes nothing.
+    checked.  ``lexical_check``: compute ``base_difference_lexical`` (default: the context's
+    ``lexical_check``, i.e. ``LEXICAL_CHECK_DEFAULT``).  Pure: returns a report, writes nothing (a lemmatizer
+    or bridge cache is written only when the context was given a cache path).
     """
     ctx = EnglishCheckContext.coerce(ctx_or_paths)
+    do_lexical = ctx.lexical_check if lexical_check is None else bool(lexical_check)
     slug = book_info(book).slug
     eb: Optional[EnglishBook]
     if english is None or isinstance(english, EnglishBook):
@@ -2467,8 +2654,13 @@ def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook
 
     # --- content checks per group ---------------------------------------------------------------------
     stats = Counter()
+    methods: Counter = Counter()
     g_pack = ctx.greek
     pack_ok = g_pack.present and g_pack.postings_status == PRESENT
+    number_state = ctx.number_status
+    number_impl = ("Greek: %s (%s); English: english_numbers (local: compare.py has no English extractor)"
+                   % (number_state.get("greek"), number_state.get("reason")))
+    lexical_items = 0
     for root, members in groups.items():
         eus = sorted({id(u): u for r in members for u in by_anchor.get(r, [])}.values(), key=lambda u: unit_index[id(u)])
         lookups = []
@@ -2515,9 +2707,9 @@ def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook
             add("diapsalma_mismatch", members, labels, grefs, gstatus,
                 "english_only" if e_dia else "greek_only", english=e_dia, greek=g_dia)
 
-        # numbers
+        # numbers (Greek: compare.extract_numbers through the lemmatizer, or the local stem table)
         en_nums = english_numbers(e_text)
-        gk_nums = greek_numbers(g_text)
+        gk_nums = ctx.greek_number_items(g_text, sorted(lemma_ids) if lemma_ids else None)
         cmpn = compare_numbers(en_nums, gk_nums)
         stats["groups_with_numbers"] += 1 if (cmpn["english"] or cmpn["greek"]) else 0
         if not cmpn["agree"]:
@@ -2526,8 +2718,8 @@ def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook
                 for rec, ref in zip(records, grefs):
                     for unit in thaw(rec.apparatus):
                         for var in unit.get("variants") or []:
-                            vals = [n.value for n in greek_numbers(str(var.get("reading") or ""))]
-                            vals += [a for n in greek_numbers(str(var.get("reading") or "")) for a in n.atoms]
+                            rd_nums = ctx.greek_number_items(reading_for_compare(str(var.get("reading") or "")))
+                            vals = [n.value for n in rd_nums] + [a for n in rd_nums for a in n.atoms]
                             if item["value"] in vals:
                                 in_app.append({"value": item["value"], "greek_ref": list(ref),
                                                "reading": var.get("reading"), "witnesses": list(var.get("witnesses") or [])})
@@ -2536,7 +2728,7 @@ def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook
                 ("greek_only" if cmpn["greek_only"] and not cmpn["english_only"] else "both_sides"),
                 HEURISTIC, english_only=cmpn["english_only"], greek_only=cmpn["greek_only"],
                 english_numbers=cmpn["english"], greek_numbers=cmpn["greek"], found_in_apparatus=in_app,
-                implementation="local to english.py (compare.py's number logic was not stable when written)")
+                implementation=number_impl)
 
         # names
         if pack_ok:
@@ -2598,6 +2790,21 @@ def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook
                     verse_gloss_hits += 1
         coverage = (verse_gloss_hits / verse_glossed) if verse_glossed else None
 
+        # English word that only an alternative lemma (apparatus reading / Hebrew via bridge) glosses
+        if do_lexical and pack_ok:
+            lex = lexical_base_items(ctx, slug, members, e_text, g_text, lemma_ids, records, grefs,
+                                     common_words, use_apparatus=apparatus)
+            stats["lexical_groups_checked"] += 1
+            if lex["hebrew_status"] == "used":
+                stats["lexical_groups_with_hebrew"] += 1
+            if lex["items"]:
+                lexical_items += len(lex["items"])
+                stats["lexical_flags"] += 1
+                add("base_difference_lexical", members, labels, grefs, gstatus,
+                    "english_word_glossed_only_by_an_alternative_lemma", HEURISTIC, items=lex["items"],
+                    hebrew_status=lex["hebrew_status"], hebrew_refs=lex["hebrew_refs"],
+                    apparatus_used=lex["apparatus_used"], rule_text=LEXICAL_RULE)
+
         # apparatus
         if not apparatus:
             continue
@@ -2617,7 +2824,7 @@ def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook
                     stats["apparatus_" + cls] += 1
                     if cls != "content":
                         continue
-                    a_only, b_only = _diff_content(ctx, lemma, compared, lemma_ids)
+                    a_only, b_only = _diff_content(ctx, lemma, compared, lemma_ids, methods)
                     if not a_only and not b_only:
                         stats["apparatus_same_lemmas"] += 1
                         continue
@@ -2636,13 +2843,17 @@ def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook
                     # rival heuristic
                     # adopted words count only when their lemma is filed under the verse in the pack (a
                     # prefix guess outside the verse's lemmas is not trusted: γενέσθαι is not γένεσις)
+                    # prepositions, particles and the copula εἰμί are no evidence either way: English adds,
+                    # drops and varies them freely (measured: with the statistical lemmatizer resolving them
+                    # they gave 60 of 263 new flags on the 14 sample books, nearly all spurious)
                     a_hits = {i["lemma_id"]: gloss_hits(i["gloss"], stems) for i in a_only
-                              if i.get("gloss") and gloss_words(i["gloss"]) and i["lemma_id"] in lemma_ids}
+                              if i.get("gloss") and gloss_words(i["gloss"]) and i["lemma_id"] in lemma_ids
+                              and _rival_evidence(g_pack, i["lemma_id"])}
                     b_hits = {}
                     for i in b_only:
                         # a rival word whose lemma the adopted verse already has (a word moved, or said
                         # twice) is no evidence: the English can be rendering the adopted occurrence
-                        if not i.get("gloss") or i["lemma_id"] in lemma_ids:
+                        if not i.get("gloss") or i["lemma_id"] in lemma_ids or not _rival_evidence(g_pack, i["lemma_id"]):
                             continue
                         hits = [w for w in gloss_hits(i["gloss"], stems)
                                 if not (gloss_owner.get(en_stem(w), set()) - {i["lemma_id"]})]
@@ -2672,6 +2883,22 @@ def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook
                             rule_text=RIVAL_RULE % int(RIVAL_OMISSION_MIN_COVERAGE * 100), draft_note=note)
 
     summary = _summary(slug, eb, verses, rows, findings, stats, pack_ok)
+    summary["resolver"] = {
+        "lemmatizer": {k: v for k, v in ctx.lemmatizer_status.items() if k != "seconds"},
+        "prefix_fallback": ctx.prefix_fallback if ctx.statistical is not None else None,
+        "words_by_method": dict(sorted(methods.items())),
+        "note": "content words of the adopted text and of each content variant, counted once per variant "
+                "compared (resolve_with_method)"}
+    summary["numbers"] = {"greek": number_state.get("greek"), "reason": number_state.get("reason"),
+                          "english": "english_numbers", "label": HEURISTIC}
+    summary["lexical_check"] = {"enabled": bool(do_lexical and pack_ok), "requested": bool(do_lexical),
+                                "default": LEXICAL_CHECK_DEFAULT, "flags": stats.get("lexical_flags", 0),
+                                "english_words": lexical_items,
+                                "groups_checked": stats.get("lexical_groups_checked", 0),
+                                "groups_with_hebrew": stats.get("lexical_groups_with_hebrew", 0),
+                                "bridge": ({k: v for k, v in ctx.bridge_status.items() if k != "seconds"}
+                                           if do_lexical and pack_ok else None),
+                                "label": HEURISTIC}
     return EnglishBookReport(slug, eb, english_status, MappingProxyType(ct), tag, tuple(rows), tuple(findings),
                              MappingProxyType(summary), ctx.open_only)
 
@@ -2702,8 +2929,8 @@ def _summary(slug: str, eb: Optional[EnglishBook], verses: Sequence[Ref], rows: 
         "apparatus": {k[len("apparatus_"):]: v for k, v in sorted(stats.items()) if k.startswith("apparatus_")},
         "rival_flags": stats.get("rival_flags", 0),
         "pack_used": pack_ok,
-        "measured_on": "this call's inputs (English source %s; exports root and pack of the context)"
-                       % (eb.source if eb is not None else "none"),
+        "measured_on": "this call's inputs (English source %s, sha256 %s; exports root and pack of the context)"
+                       % ((eb.source_name, eb.sha256) if eb is not None else ("none", "-")),
     }
 
 
