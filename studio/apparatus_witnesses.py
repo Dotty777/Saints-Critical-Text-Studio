@@ -14,7 +14,6 @@ and INTF NTVMR XMLs). They are collated against the adopted text, never voted wi
 The adopted text, its confidence and the voting witnesses' units are never changed.
 """
 
-import difflib
 import re
 import unicodedata
 from typing import Any, Dict, List, Optional, Tuple
@@ -29,6 +28,7 @@ from .collator import (
     is_nomen_sacrum,
     split_words,
     strip_punct,
+    witness_alignment,
 )
 from .parsers import DOUBTFUL_CLOSE, DOUBTFUL_OPEN, GAP_WORD, LACUNA_MARK, VERSE_ABSENT
 
@@ -441,7 +441,8 @@ def record_apparatus_witnesses(cv: Any, adj: Any, language: str) -> None:
         w_keys = app_keys_by_sig[sig]
         c_align = [_align_key(k, lang) for k in c_keys]
         w_align = [_align_key(k, lang) for k in w_keys]
-        ops = difflib.SequenceMatcher(a=c_align, b=w_align, autojunk=False).get_opcodes()
+        ops = witness_alignment(c_align, w_align, lang, getattr(cv, "book_slug", ""),
+                                getattr(cv, "chapter", 0), getattr(cv, "verse", 0))
         aligned[sig] = (w_toks, ops, _pos_map(len(c_toks), ops))
         # Lost text ("…") is not evidence of omission: at the start or end of the verse it silences that
         # edge, inside the verse every omission (as in the collator's handling of fragmentary witnesses).

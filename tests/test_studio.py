@@ -331,6 +331,40 @@ class TestDocumentedSourceRepairs(unittest.TestCase):
 
 
 class TestCollatorRules(unittest.TestCase):
+    def test_matthew_22_37_witnesses_with_an_extra_strength_clause(self) -> None:
+        from studio.apparatus_witnesses import record_apparatus_witnesses
+        from studio.brains.base import VerseAdjudication
+
+        soul = "ἐν ὅλῃ τῇ ψυχῇ σου"
+        mind = " καὶ ἐν ὅλῃ τῇ διανοίᾳ σου"
+        strength = " και εν ολη τη ισχυι σου"
+        text = soul + mind
+        cv = align_witnesses_for_verse(37, {"base": text}, {"base": 1}, "greek",
+                                       book_slug="matthew", chapter=22)
+        cv.apparatus_texts = {
+            "Θ": "εν ολη ψυχη σου" + strength + mind,
+            "13": soul + strength + mind,
+            "33": "εν ολη τη ισχυι σου" + mind,
+        }
+        adj = VerseAdjudication(37, text, 1, "fixture")
+        record_apparatus_witnesses(cv, adj, "greek")
+        readings = {(unit.lemma, var["reading"]): set(var["witnesses"])
+                    for unit in adj.apparatus for var in unit.variants}
+        self.assertEqual(readings[("ψυχῇ", "ισχυι")], {"33"})
+        self.assertEqual(readings[("om.", strength.strip())], {"Θ", "13"})
+        self.assertEqual(readings[("τῇ", "om.")], {"Θ"})
+
+    def test_matthew_22_39_vaticanus_aligns_the_verb_in_both_directions(self) -> None:
+        text = "Δευτέρα δὲ ὁμοία αὐτῇ Ἀγαπήσεις τὸν πλησίον σου ὡς σεαυτόν"
+        b = "δευτερα ομοιωσ αγαπησισ τον πλησιον σου ωσ σεαυτον"
+        for pivot in ("edition", "B"):
+            with self.subTest(pivot=pivot):
+                cv = align_witnesses_for_verse(39, {"edition": text, "B": b}, {"edition": 1, "B": 0.98},
+                                               "greek", book_slug="matthew", chapter=22, pivot_preference=[pivot])
+                verb = next(slot for slot in cv.slots if "αγαπησισ" in slot.raw_forms)
+                self.assertEqual(verb.raw_forms, {"αγαπησισ": ["B"], "Ἀγαπήσεις": ["edition"]})
+                self.assertEqual(verb.kind, "orthographic_noise")
+
     def test_numeral_equivalence_requires_equal_values_and_wording(self) -> None:
         for forms in (["χ΄", "τετρακόσιοι"], ["ν΄", "πεντηκονταεπτά"], ["η΄", "ὀκτωκαίδεκα"],
                       ["ιβ᾽", "οβ΄", "δώδεκα"], ["γʹ", "ἢ"], ["βʹ", "καί"],

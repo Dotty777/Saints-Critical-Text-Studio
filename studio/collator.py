@@ -1239,6 +1239,49 @@ def _mark_hebrew_ketiv_qere_slots(built: List[Tuple[VariationSlot, Dict[str, Tup
         i += 1
 
 
+def witness_alignment(base: List[str], witness: List[str], language: str,
+                      book: str, chapter: int, verse: int):
+    """Return word alignment operations. Reviewed spans constrain pairing, never the words or votes."""
+    if language == "greek" and book == "matthew" and chapter == 22 and verse in (37, 39):
+        # Either reading may be the pivot. Align the remainder by the ordinary matcher.
+        for left, right, reverse in ((base, witness, False), (witness, base, True)):
+            if verse == 37:
+                mind = ["και", "εν", "ολη", "τη", "διανοια", "σου"]
+                strength = ["και", "εν", "ολη", "τη", "ισχυι", "σου"]
+                soul_end = ["ψυχη", "σου"]
+                if left[-8:] != soul_end + mind or right[-14:] != soul_end + strength + mind:
+                    continue
+                # Θ and 13 add a complete clause after soul. Match the earlier
+                # articles separately so Θ can still omit the article before soul.
+                i, j = len(left) - len(mind), len(right) - len(mind) - len(strength)
+                ops = difflib.SequenceMatcher(a=left[:i], b=right[:j], autojunk=False).get_opcodes()
+                ops += [("insert", i, i, j, j + len(strength)),
+                        ("equal", i, len(left), j + len(strength), len(right))]
+            else:
+                # B reads "likewise, you shall love". The variant adverb aligns
+                # with the two-word predicate; the spelling of love belongs to the verb.
+                has_de = left[1:2] == ["δε"]
+                adj = 1 + int(has_de)
+                if (left[:1] != ["δευτερα"] or left[adj:adj+2] != ["ομοια", "αυτη"]
+                        or left[adj+2:adj+3] not in (["αγαπησεισ"], ["αγαπησισ"])
+                        or right[:3] != ["δευτερα", "ομοιωσ", "αγαπησισ"]):
+                    continue
+                ops = [("equal", 0, 1, 0, 1)]
+                if has_de:
+                    ops.append(("delete", 1, 2, 1, 1))
+                ops.append(("replace", adj, adj + 2, 1, 2))
+                verb_tag = "equal" if left[adj + 2] == right[2] else "replace"
+                ops.append((verb_tag, adj + 2, adj + 3, 2, 3))
+                tail = difflib.SequenceMatcher(a=left[adj + 3:], b=right[3:], autojunk=False)
+                ops.extend((tag, i + adj + 3, end + adj + 3, j + 3, stop + 3)
+                           for tag, i, end, j, stop in tail.get_opcodes())
+            if reverse:
+                inverse = {"insert": "delete", "delete": "insert"}
+                return [(inverse.get(tag, tag), j, stop, i, end) for tag, i, end, j, stop in ops]
+            return ops
+    return difflib.SequenceMatcher(a=base, b=witness, autojunk=False).get_opcodes()
+
+
 def align_witnesses_for_verse(
     verse_num: int,
     witness_texts: Dict[str, str],
@@ -1297,8 +1340,8 @@ def align_witnesses_for_verse(
 
     for sig in others:
         w_tokens, w_keys = tokens_by_sig[sig], keys_by_sig[sig]
-        matcher = difflib.SequenceMatcher(a=pivot_keys, b=w_keys, autojunk=False)
-        for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        ops = witness_alignment(pivot_keys, w_keys, language, book_slug, chapter, verse_num)
+        for tag, i1, i2, j1, j2 in ops:
             if tag == "equal":
                 for off in range(i2 - i1):
                     pos_map[i1 + off][sig] = (w_tokens[j1 + off], w_keys[j1 + off])
