@@ -1241,7 +1241,10 @@ def _mark_hebrew_ketiv_qere_slots(built: List[Tuple[VariationSlot, Dict[str, Tup
 
 def witness_alignment(base: List[str], witness: List[str], language: str,
                       book: str, chapter: int, verse: int):
-    """Return word alignment operations. Reviewed spans constrain pairing, never the words or votes."""
+    """Pair transcribed words before the engine classifies readings and counts their support.
+
+    Reviewed spans can change which reading a manuscript supports, including an omission.
+    """
     if language == "greek" and book == "matthew" and chapter == 22 and verse in (37, 39):
         # Either reading may be the pivot. Align the remainder by the ordinary matcher.
         for left, right, reverse in ((base, witness, False), (witness, base, True)):
@@ -1262,8 +1265,8 @@ def witness_alignment(base: List[str], witness: List[str], language: str,
                 # with the two-word predicate; the spelling of love belongs to the verb.
                 has_de = left[1:2] == ["δε"]
                 adj = 1 + int(has_de)
-                if (left[:1] != ["δευτερα"] or left[adj:adj+2] != ["ομοια", "αυτη"]
-                        or left[adj+2:adj+3] not in (["αγαπησεισ"], ["αγαπησισ"])
+                if (left[:1] != ["δευτερα"] or left[adj:adj + 2] != ["ομοια", "αυτη"]
+                        or left[adj + 2:adj + 3] not in (["αγαπησεισ"], ["αγαπησισ"])
                         or right[:3] != ["δευτερα", "ομοιωσ", "αγαπησισ"]):
                     continue
                 ops = [("equal", 0, 1, 0, 1)]
