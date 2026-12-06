@@ -14,7 +14,6 @@ and INTF NTVMR XMLs). They are collated against the adopted text, never voted wi
 The adopted text, its confidence and the voting witnesses' units are never changed.
 """
 
-import difflib
 import re
 import unicodedata
 from typing import Any, Dict, List, Optional, Tuple
@@ -29,6 +28,7 @@ from .collator import (
     is_nomen_sacrum,
     split_words,
     strip_punct,
+    witness_alignment,
 )
 from .parsers import DOUBTFUL_CLOSE, DOUBTFUL_OPEN, GAP_WORD, LACUNA_MARK, VERSE_ABSENT
 
@@ -342,6 +342,13 @@ def _same(a: str, b: str, language: str, ns_map: Optional[Dict[str, str]] = None
 
 
 def record_apparatus_witnesses(cv: Any, adj: Any, language: str) -> None:
+    _attach_apparatus_readings(cv, adj, language)
+    if getattr(cv, "alignment_note", ""):
+        adj.analysis.append({"canon": "reviewed manuscript alignment", "note": cv.alignment_note,
+                             "favours": "neither", "reading": "", "key": "", "strength": "info"})
+
+
+def _attach_apparatus_readings(cv: Any, adj: Any, language: str) -> None:
     texts: Dict[str, str] = getattr(cv, "apparatus_texts", {}) or {}
     if not texts:
         return
@@ -441,7 +448,19 @@ def record_apparatus_witnesses(cv: Any, adj: Any, language: str) -> None:
         w_keys = app_keys_by_sig[sig]
         c_align = [_align_key(k, lang) for k in c_keys]
         w_align = [_align_key(k, lang) for k in w_keys]
-        ops = difflib.SequenceMatcher(a=c_align, b=w_align, autojunk=False).get_opcodes()
+        ops = witness_alignment(c_align, w_align, lang, cv)
+        if (lang == "greek" and getattr(cv, "book_slug", "") == "matthew"
+                and (cv.chapter, cv.verse) == (22, 37)):
+            # In 33 the preceding word is damaged, but τη before καρδια is legible.
+            # Keep the gap at its own word and expose the article as an insertion.
+            repaired = []
+            for tag, i, end, j, stop in ops:
+                if (tag == "replace" and c_align[i:end + 1] == ["ολη", "καρδια"]
+                        and w_align[j:stop + 1] == [_GAP_KEY, "τη", "καρδια"]):
+                    repaired.extend([("replace", i, end, j, j + 1), ("insert", end, end, j + 1, stop)])
+                else:
+                    repaired.append((tag, i, end, j, stop))
+            ops = repaired
         aligned[sig] = (w_toks, ops, _pos_map(len(c_toks), ops))
         # Lost text ("…") is not evidence of omission: at the start or end of the verse it silences that
         # edge, inside the verse every omission (as in the collator's handling of fragmentary witnesses).
@@ -557,6 +576,21 @@ def record_apparatus_witnesses(cv: Any, adj: Any, language: str) -> None:
                             if NOTE not in item.note:
                                 item.note = (item.note + " " if item.note else "") + f"[{NOTE}]"
                             continue
+            if (lang == "greek" and getattr(cv, "book_slug", "") == "matthew"
+                    and (cv.chapter, cv.verse) == (22, 39) and item.lemma_key == "ομοια αυτη"
+                    and unicodedata.normalize("NFC", strip_punct(lemma.split()[-1])) == "αὐτῇ"
+                    and [canonical_compare_key(t, lang) for t in seg.split()] == ["ομοια", "αυτη"]
+                    and unicodedata.normalize("NFC", strip_punct(seg.split()[-1])) == "αὕτη"):
+                # The rough breathing and acute distinguish the demonstrative.
+                # The ordinary accent-insensitive comparison would assign it to αὐτῇ.
+                target = next((v for v in item.variants
+                               if str(v["reading"]).split()[-1:] == ["αὕτη"]), None)
+                if target is None:
+                    target = {"reading": " ".join(strip_punct(t) for t in seg.split()),
+                              "witnesses": [], "weight_sum": 0.0}
+                    item.variants.append(target)
+                target["witnesses"].append(sig)
+                continue
             if _same(seg, lemma, lang, ns_map, lex):
                 item.lemma_witnesses.append(sig)
                 continue

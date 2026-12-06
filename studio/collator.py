@@ -87,6 +87,7 @@ class CollatedVerse:
     book_slug: str = ""
     chapter: int = 0
     open_apparatus_sigla: Set[str] = field(default_factory=set)
+    alignment_note: str = ""
 
 
 def strip_punct(token: str) -> str:
@@ -1239,6 +1240,78 @@ def _mark_hebrew_ketiv_qere_slots(built: List[Tuple[VariationSlot, Dict[str, Tup
         i += 1
 
 
+_INTF_TRANSCRIPT = "https://ntvmr.uni-muenster.de/community/vmr/api/transcript/get/"
+_MATTHEW_ALIGNMENT_NOTES = {
+    37: ("The repeated clauses were aligned by noun. Θ and 13 retain soul and add strength before mind. "
+         "Manuscript 33 substitutes strength for soul and retains the article before heart after a damaged word. "
+         "INTF transcriptions "
+         f"{_INTF_TRANSCRIPT}?docID=20038&indexContent=Matt.22.37&format=teiraw "
+         f"{_INTF_TRANSCRIPT}?docID=30013&indexContent=Matt.22.37&format=teiraw "
+         f"{_INTF_TRANSCRIPT}?docID=30033&indexContent=Matt.22.37&format=teiraw"),
+    39: ("In Vaticanus, ὁμοίως corresponds to ὁμοία αὐτῇ and δὲ is absent. "
+         "The Studio uses the CNTR transcription of Vaticanus. "
+         "INTF independently records αγαπησις in the first hand and αγαπησεις in the correction. "
+         f"INTF transcription {_INTF_TRANSCRIPT}?docID=20003&indexContent=Matt.22.39&format=teiraw "
+         "In the adjoining phrase, an explicitly accented αὕτη is displayed separately. Unaccented αυτη "
+         "does not distinguish the two forms. "
+         "The presence of δὲ is disputed. The first hands of Sinaiticus and Vaticanus omit it. "
+         "A corrector adds it in Sinaiticus, and Bezae, Washingtonianus and Dublinensis include it. "
+         "NA28 prints δὲ and the Tyndale House Greek New Testament omits it. "
+         f"{_INTF_TRANSCRIPT}?docID=20001&indexContent=Matt.22.39&format=teiraw "
+         f"{_INTF_TRANSCRIPT}?docID=20035&indexContent=Matt.22.39&format=teiraw"),
+}
+
+
+def witness_alignment(base: List[str], witness: List[str], language: str,
+                      cv: CollatedVerse) -> List[Tuple[str, int, int, int, int]]:
+    """Pair transcribed words before the engine classifies readings and counts their support.
+
+    Reviewed spans can change which reading a manuscript supports, including an omission.
+    """
+    verse = getattr(cv, "verse", 0)
+    if (language == "greek" and getattr(cv, "book_slug", "") == "matthew"
+            and cv.chapter == 22 and verse in _MATTHEW_ALIGNMENT_NOTES):
+        # Either reading may be the pivot. Align the remainder by the ordinary matcher.
+        for left, right, reverse in ((base, witness, False), (witness, base, True)):
+            if verse == 37:
+                mind = ["και", "εν", "ολη", "τη", "διανοια", "σου"]
+                strength = ["και", "εν", "ολη", "τη", "ισχυι", "σου"]
+                soul_end = ["ψυχη", "σου"]
+                if left[-8:] != soul_end + mind or right[-14:] != soul_end + strength + mind:
+                    continue
+                # Θ and 13 add a complete clause after soul. Match the earlier
+                # articles separately so Θ can still omit the article before soul.
+                i, j = len(left) - len(mind), len(right) - len(mind) - len(strength)
+                ops = difflib.SequenceMatcher(a=left[:i], b=right[:j], autojunk=False).get_opcodes()
+                ops += [("insert", i, i, j, j + len(strength)),
+                        ("equal", i, len(left), j + len(strength), len(right))]
+            else:
+                # B reads "likewise, you shall love". The variant adverb aligns
+                # with the two-word predicate; the spelling of love belongs to the verb.
+                has_de = left[1:2] == ["δε"]
+                adj = 1 + int(has_de)
+                if (left[:1] != ["δευτερα"] or left[adj:adj + 2] != ["ομοια", "αυτη"]
+                        or left[adj + 2:adj + 3] not in (["αγαπησεισ"], ["αγαπησισ"])
+                        or right[:2] != ["δευτερα", "ομοιωσ"]
+                        or right[2:3] not in (["αγαπησεισ"], ["αγαπησισ"])):
+                    continue
+                ops = [("equal", 0, 1, 0, 1)]
+                if has_de:
+                    ops.append(("delete", 1, 2, 1, 1))
+                ops.append(("replace", adj, adj + 2, 1, 2))
+                verb_tag = "equal" if left[adj + 2] == right[2] else "replace"
+                ops.append((verb_tag, adj + 2, adj + 3, 2, 3))
+                tail = difflib.SequenceMatcher(a=left[adj + 3:], b=right[3:], autojunk=False)
+                ops.extend((tag, i + adj + 3, end + adj + 3, j + 3, stop + 3)
+                           for tag, i, end, j, stop in tail.get_opcodes())
+            cv.alignment_note = _MATTHEW_ALIGNMENT_NOTES[verse]
+            if reverse:
+                inverse = {"insert": "delete", "delete": "insert"}
+                return [(inverse.get(tag, tag), j, stop, i, end) for tag, i, end, j, stop in ops]
+            return ops
+    return difflib.SequenceMatcher(a=base, b=witness, autojunk=False).get_opcodes()
+
+
 def align_witnesses_for_verse(
     verse_num: int,
     witness_texts: Dict[str, str],
@@ -1297,8 +1370,8 @@ def align_witnesses_for_verse(
 
     for sig in others:
         w_tokens, w_keys = tokens_by_sig[sig], keys_by_sig[sig]
-        matcher = difflib.SequenceMatcher(a=pivot_keys, b=w_keys, autojunk=False)
-        for tag, i1, i2, j1, j2 in matcher.get_opcodes():
+        ops = witness_alignment(pivot_keys, w_keys, language, cv)
+        for tag, i1, i2, j1, j2 in ops:
             if tag == "equal":
                 for off in range(i2 - i1):
                     pos_map[i1 + off][sig] = (w_tokens[j1 + off], w_keys[j1 + off])
