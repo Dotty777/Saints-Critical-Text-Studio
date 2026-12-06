@@ -54,6 +54,18 @@ published.
   push gate is "push the exact SHA when every stream passes review".
 - **No real user names** in test paths. Use `someone`.
 
+## Paused, 6 December 2026, about 16:00 UTC
+
+At the owner's request, the cloud session stopped all its work so this session can take over. Work stopped
+unfinished, whose partial results are **not** available:
+- rights round 10: the repair had not produced a patch;
+- stats-cache round 10: the regress review had not reported;
+- cli-versions round 8: neither review had reported;
+- the English tab: its mapping and licence reviews had not reported, and no code was written.
+
+Everything that had finished is in this folder. GitHub's own test runs on the pushed commits finish on their own and
+can be read on the repository's Actions page.
+
 ## 3. Round C: the six repair streams
 
 A stream **passes** when two independent reviews of its latest patch both report the following:
@@ -69,7 +81,7 @@ All code paths below are under `studio/trilingual/`, apart from the tests.
 | stats-lexical | `compare.py`, `lemmatize.py`, `tests/test_trilingual_compare.py`, `tests/test_trilingual_stats_lexical.py` | round 5 | **Final** for its own files. One major finding lies outside them: a failed lemmatizer cache save is recorded as a reuse. The cross-stream edits D `proposal_cli_cached_build.diff` and `proposal_english_cache_status.diff` fix it and **must land with it**. |
 | stats-cache | `bridge.py`, `english.py`, `tests/test_trilingual_english.py`, `tests/test_trilingual_stats_cache.py` | round 10 | Attack review: 2 major, 3 minor (the export's υσ̅ is glossed "sow"; short or damaged forms fall through to look-alike lemmas such as διατί → διάγω). Regress review not in yet. |
 | cli-versions | `cli.py`, `manifest.py`, `versions/registry.py`, `versions/sword.py`, `tests/test_trilingual_cli_versions.py` | round 8 | Under review. No review result yet: its empty findings file is **not** a pass. |
-| output-safety | `quotations.py`, `report.py`, `tests/test_trilingual_output_safety.py` | round 9 | Attack review: 9 findings, 4 blocker or major. Regress review not in yet. |
+| output-safety | `quotations.py`, `report.py`, `tests/test_trilingual_output_safety.py` | round 9 | Both reviews in: owner checks pass; 4 blockers, 7 minor and 2 cosmetic. The blockers are all archive shapes that can hide a module from the check: a tar member of a type Python's reader does not know, a tar whose first name starts like a ZIP, a ZIP member whose headers misstate its data, and a ZIP folder entry that holds data. Like rights, this stream keeps finding new edge cases each round. |
 | rights | `exports.py`, `pack.py`, `versions/sefaria.py`, `tests/test_trilingual_rights.py` | round 9 | 15 findings, 5 blocker or major: licence text in new shapes still slips through. Round 10 was running in the cloud session. **This stream is not converging.** See its task file for the convergence rules. Remaining cases may need to be documented as known limits under owner decision 13. |
 
 Three files in `streams/` for each stream:
