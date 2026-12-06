@@ -1,0 +1,41 @@
+# Greek names, titles and named subjects
+
+## Changes for peer review
+
+| Native Saints reference | Check against the adopted Greek | Candidate edit |
+| --- | --- | --- |
+| Acts 25:21, 25 | Festus reports Paul's appeal to τοῦ Σεβαστοῦ / τὸν Σεβαστόν. Both verses use the official title of the reigning emperor. “Augustus” is its Latin equivalent, but English readers can take the bare name for Octavian. The existing note at 25:21 correctly identifies Nero. In 25:11 Paul calls the same ruler Caesar. | Use “for the emperor's decision” in v. 21 and “appealed to the emperor” in v. 25. Keep the existing note explaining the title. The adjectival unit designation in Acts 27:1, “Augustan Cohort”, needs no corresponding change. [Josephus, *Antiquities* 20.182, on Nero's appointment of Festus](https://lexundria.com/j_aj/20.182/wst) |
+| Acts 17:12 | The nationality adjective Ἑλληνίδων modifies γυναικῶν. The prominence modifier follows that group, then καὶ ἀνδρῶν introduces men. The draft's “of the prominent Greek women and men” readily extends both adjectives to everyone. | “Many of them therefore believed, as did a considerable number of prominent Greek women and of men.” This keeps the number with the coordinated groups and leaves the men's nationality and standing unspecified. |
+| John 13:3–4 | The current v. 3 introduces “Jesus, knowing …”. The adopted v. 3 opens with εἰδώς and gives no explicit name. Jesus is already the subject of v. 1. A competing Greek reading in the publicly distributable Byzantine and TR traditions expresses the name. His identity in the narrative is clear in both readings. | For a source-transparent presentation, mark “Jesus” as supplied in English or explain the supplied subject in a note. An alternative across vv. 3–4 is “Knowing …, he rose from supper.” A supplied clarification alone cannot establish that a translator used a different Greek edition. |
+| 2 Kings 9:16–17 | “King of Israel” names Joram's kingdom. The adopted Greek also uses Israel for the place he visits and for the watchman's tower. The open Sixtine/Brenton reading in v. 17 names Jezreel instead. The v. 16 note discusses wounds but leaves the location unexplained, and v. 17 has no note. | Retain the adopted place name in this translation. Add a note on the tower: “This Greek text reads Israel here. The Sixtine/Brenton Greek reads Jezreel.” Treat any change to the underlying place name as a source-editor decision. |
+| Genesis 36:31; 1 Samuel 10:8; 2 Samuel 21:19 | Current English accurately renders Jerusalem, Gilead, and Godoliah the Hittite respectively. The existing notes contrast these with the Hebrew. A check of the open Sixtine/Brenton text shows that the alternative names Israel, Gilgal, and Goliath the Gittite are also Greek readings. | Extend the notes to identify the Greek alternatives where the current note could imply an undifferentiated “Greek versus Hebrew” split. Preserve the main text. |
+
+In John 14:16, 26 and 15:26; 16:7, the “Comforter” and “Advocate” flags also merit a consistency decision. Both renderings express a sense of παράκλητος, and the note at 14:16 explains the alternatives. The speaker refers to the same promised Spirit. One English designation throughout these four verses, or a cross-reference at the first change, would make that continuity plain.
+
+## Name flags checked against the source
+
+The working English and adopted Greek were checked in the chapter files at `486dbb8d98c5f34605dde0dee64b719dd806009e`. Use `Saints-Greek-Critical-Text/<division>/<book>/*_Critical_Text.tsv` for the voting text and the matching Greek-English JSON for the draft and translator's note. The examples below also illustrate why an absent machine match cannot establish an absent person.
+
+| Reference | What triggered the review | Finding |
+| --- | --- | --- |
+| Genesis 10:19 | Canaanites and automated name pairings | Χαναναίων gives Canaanites. Δασά supplies the final place Dasa. The algorithm also compares Dasa with Gaza, but the distinct names are present in their proper order. |
+| Numbers 21:21; Deuteronomy 29:12 | Moses, Sihon and patriarchs | The fidelity report compares the first English row with Greek 21:20 and the second with Greek 29:13. At the actual native coordinates, the English correctly translates the request to pass through the land and the covenant undertaking. |
+| Leviticus 8:27; 21:10, 12 | Aaron or Christ | The first native Greek verse names Moses twice. Both occurrences appear in English. In chapter 21 the forms of χριστός describe oil for anointing. The English rendering is appropriate to the priestly ritual. |
+| 1 Samuel 31:10; 2 Kings 22:3 | Bethem and Eliu | Βαιθέμ and Ἐλίου appear in the respective voting rows. The mismatch with the name index supplies no basis to change either name. |
+| 2 Kings 9:16, 17, 21; 13:1 | Jehu, Ahaziah, an apparent Greek-only name | The named rulers are present, including Jehu for Εἰού. Verse 17's Κονιορτόν is dust in the watchman's direct speech. The capital letter does not turn dust into an additional person. |
+| 1 Chronicles 2:21–22; 26:24; 27:7 | Apparent substitution or addition of personal names | The adopted Greek identifies Seruch, Joel, and Obadiah in these passages. The draft agrees. In 26:24 Joel is the one placed over the treasuries. |
+| 1 Maccabees 5:35; Jeremiah 31:34 | Conflicting place names | Μααφά and Αἰτάμ support the current Maapha and Aitam respectively. |
+| 2 Maccabees 15:36 | “Syrian” flagged in a verse also naming Mordecai | The adopted κυριακῇ explains the current “Lord's language”. The alternative Συριακῇ is independently attested in the open Sixtine/Brenton text. The existing note already explains the difference. |
+| Hosea 1:4; Sirach 36:10 | Jehu/Judah and Jacob/Adam | Hosea's adopted reading is explicitly the house of Judah, and the verse note addresses it. Sirach's native 36:10 names Adam and describes his creation from earth. The report compared its English with three Greek coordinates. |
+| Mark 7:26; Acts 28:11 | Greek woman and the Dioscuri | The woman is explicitly Greek in the English of Mark. Acts renders the twin deities by “Twin Brothers”, with Castor and Pollux identified in the note. |
+| Matthew 27:46; Mark 3:17; Luke 23:33; John 19:13 | Greek name-looking tokens, nicknames or translated place names | The draft preserves Eloi, explains Boanerges, names the Skull, and renders both the pavement designation and Gabbatha. |
+| Acts 7:45; Hebrews 4:8 | One Greek form can designate different persons | Ἰησοῦ / Ἰησοῦς names Joshua in the conquest narratives invoked here. Both passages correctly identify him. |
+| Matthew 22:37; 1 Samuel 3:15; Nehemiah 6:12 | A competing reading was flagged around an apparent subject or object | Matthew's adopted opening has the pronoun and verb represented by “He said”. In Samuel the Greek indirect object Eli appears in English. Both Tobiah and Sanballat, subjects of the hiring, appear in Nehemiah. |
+
+## Scope and counts
+
+All 70 Greek-English book reports were inventoried. The scanner emitted 1,431 name flags in 63 books. There were 1,098 English-only, 86 Greek-only and 247 both-sided flags. Comparing printed source and English coordinates gives 1,382 identical single-coordinate pairs, 36 different single-coordinate pairs and 13 multi-coordinate units. Even an identical numeric coordinate can contain a different adopted name from the one used by the concordance.
+
+The passage tables report contextual source checks, including a selection of rival-reading alerts. The other flags remain leads for editorial inspection. The identified naming problem in Acts 25 concerns interpretation of an imperial title in continuous English. Among the apparent dropped Old Testament names checked here, the native source comparison did not establish an omitted person.
+
+Short Greek citations come from the Saints voting text. The Greek OT is distributed under GPL-3.0 and the Greek NT under CC BY-SA 4.0. The Sixtine/Brenton comparisons are from the public-domain Greek tradition identified in the Studio notices. [Studio source attributions](../../../../THIRD_PARTY_NOTICES.md) · [GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.html) · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
