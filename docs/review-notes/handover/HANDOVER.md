@@ -17,6 +17,18 @@ Branch `claude/great-maxwell-kzbpt9`, oldest first:
 | `a1cb295` | `Saints-English-Critical-Text/` (section 5) and the review panel records. |
 | this commit | This handover. |
 
+**GitHub CI on `60e3710`, Python 3.12:** 1531 tests ran; 19 failed; 370 were skipped.
+- 22 of the skip lines say "local mode": PR #1 changed the Matthew 22 export, so the snapshot-pinned tests skip until
+  the snapshot is re-pinned.
+- The failures are all in three test files:
+  - `test_trilingual_cli_versions`: the killed-run recovery and folder-settling tests, 16 failures counting subtests;
+  - `test_trilingual_rights`: `PackGateLibraryTests.test_caches_trained_locally_are_not_reused_open`;
+  - `test_trilingual_versions`: `SwordSyntheticTests.test_fetch_is_gated` and
+    `StaleExportTests.test_one_changed_newline_after_a_downgrade_fails`.
+- These are where the integration brief's cross-stream edits apply: B (the versions tests), E and F (the `report.py`
+  atomic writes and the CLI wiring) and J (the rights cache test). That match is likely but **not confirmed**: check
+  each failure after applying the edits.
+
 `main` is still `8cba0d5` (25 November 2026) and was not touched. Nothing has been promoted, merged into main or
 published.
 
