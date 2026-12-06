@@ -1,0 +1,214 @@
+{
+ "claims": [
+  {
+   "id": "R0",
+   "claim": "Reviewer: independently confirmed the TXT and JSON of the pinned English for Matthew 11:10.",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "/tmp/claude-0/s/053848108704/scratchpad/work/roundc/codex-ed/pinned/matthew/Matthew.txt line 363: \"11:10 This is the one about whom it is written: ‘Behold, I send My messenger before Thy face, who will prepare Thy way before Thee.’\"",
+    "pinned/matthew/verses.json id v11-10: text and display_text are both identical to the TXT line.",
+    "pinned/matthew/changes.json Matthew 11:10: before 'before Your face ... before You', after 'before Thy face ... before Thee'. review_status is 'Provisional editorial revision; independent specialist and human read-aloud reviews pending.'"
+   ],
+   "qualification": "Checked only against the scratch copies the main session provided. I did not check that these copies match the English repository at commit 9bd952d."
+  },
+  {
+   "id": "R1",
+   "claim": "Reviewer: all 30 Greek witnesses have ἐγώ at Matthew 11:10 (PR body: 'All 30 stored Greek witnesses have ἐγώ').",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "Saints-Greek-Critical-Text/05_Salvation/44_Matthew/44_Matthew_11_Critical_Text.json at 2bebbc3 is byte-identical at af43c10 and fa9e858 (git diff --quiet). Verse 10 witness_readings has 30 keys.",
+    "After tokenising (NFD, accents stripped, ς→σ), each of the 30 strings contains εγω exactly once (script r1.py in the scratch dir).",
+    "The 30 are 8 voting (admitted) and 22 apparatus-only witnesses: 16 printed editions (SRGNT, SBLGNT, BHP, Nestle1904, RP2018, TR KJTR, NA28, THGNT, WH1881, Tisch8, TCGNT, PT1904, TR-Scrivener, TR-Boyd, TR-Stephanus, TR-Elzevir) and 14 manuscripts (B, א, C, W, L, D, Θ, 33, 565, 1, 13, 700, 892, 1424).",
+    "No lacunae: absent_witnesses [] and witness_refs {}. Every string is a full verse of 21–23 tokens with no ellipsis or bracket markers. The same 30 sigla appear in all 30 verses of ch. 11, so no fragmentary witness covers 11:10 (0171 occurs in ch. 10; A (02) only from ch. 26).",
+    "ἐγώ is unanimous, so it is not an apparatus unit. It appears only as the B/א accent normalisation at disregarded slot 7. Scribal slips in the clause that leave ἐγώ intact: D ανγελον, 565 προ προ προσωπου, 700 αποστελλωι."
+   ],
+   "qualification": "'30 Greek witnesses' means 30 stored texts, not 30 independent manuscripts. Six are Textus Receptus forms, including the composite TR-Boyd. Only 14 are manuscripts. The PR body's wording, 'stored', is the accurate one."
+  },
+  {
+   "id": "R2",
+   "claim": "Reviewer: Latin enim / ante faciem tuam / ante te at Matthew 11:10.",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "Latin Matthew 11 JSON at 2bebbc3, v10 critical_text: 'Hic est enim de quo scriptum est: Ecce ego mitto angelum meum ante faciem tuam, qui præparabit viam tuam ante te.' (confidence 0.99). enim is adopted as the third word.",
+    "The adopted text rests on one voting witness, Clem1598-USFX (weight 0.88). The rationale reads 'Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses...)'. The other 5 witnesses (Clem-Saints, Hetzenauer, Amiatinus, Conte, Sistina) are apparatus-only.",
+    "All 6 Latin strings contain enim, 'ante faciem tuam' and 'ante te'.",
+    "Amiatinus reads 'Hic enim est' (word order). The apparatus records this as two non-voting units, om./enim at word 1 and enim/om. at word 2, not as one transposition."
+   ],
+   "qualification": "The order variant is Amiatinus only. The reviewer's external die-bibel.de VUL link was not fetched: cannot_check."
+  },
+  {
+   "id": "R3",
+   "claim": "Reviewer: Matthew's first quotation clause is Greek Exodus 23:20's verbatim opening after καί (PR body: 'follows Greek Exodus 23:20 closely').",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "Greek Exodus 23 JSON at 2bebbc3, v20: 'Καὶ ἰδοὺ ἐγὼ ἀποστέλλω τὸν ἄγγελόν μου πρὸ προσώπου σου ἵνα φυλάξῃ σε ἐν τῇ ὁδῷ, ...' (0.99, substantively unanimous).",
+    "Normalised token comparison (r3.py) of Exodus after καί with Matthew's adopted clause: ιδου εγω αποστελλω τον αγγελον μου προ προσωπου σου. All 9 tokens are identical: simple ἀποστέλλω (not ἐξαποστέλλω), article τόν, μου, σου.",
+    "All 5 Greek Exodus strings carry ἐγὼ ἀποστέλλω ... πρὸ προσώπου σου. Two digital copies (1st1K-LXX, Swete B/A/א) misspell ἄλλελόν, which Studio treats as an encoding difference. 27 of 30 Matthew strings match token for token; D, 565 and 700 differ only by the slips listed under R1.",
+    "The texts diverge after σου: Exodus continues ἵνα φυλάξῃ σε ἐν τῇ ὁδῷ, Matthew ὃς κατασκευάσει τὴν ὁδόν σου ἔμπροσθέν σου.",
+    "The adopted Mark 1:2 and Luke 7:27 clauses lack ἐγώ (8 of 9 tokens). Greek Malachi 3:1 adopted: 'Ἰδοὺ ἐξαποστέλλω τὸν ἄγγελόν μου, καὶ ἐπιβλέψεται ὁδὸν πρὸ προσώπου μου' (0.529). It has the compound verb, no ἐγώ (only the apparatus-only LXX-Orthodox adds ἐγὼ) and no πρὸ προσώπου σου."
+   ],
+   "qualification": "The verbatim match holds for the Greek only. Hebrew Exodus has מַלְאָךְ ('an angel', no 'my'), so Matthew's μου agrees with Greek Exodus (and Malachi) but not Hebrew Exodus. In Latin, Matthew's 'Ecce ego mitto angelum meum' matches Latin Malachi ('Ecce ego mitto angelum meum') rather than Latin Exodus ('Ecce ego mittam angelum meum, qui præcedat te'). The Studio quotation table records no Exodus 23:20 link (see M1)."
+  },
+  {
+   "id": "R4",
+   "claim": "Reviewer: Hebrew Malachi 3:1 has 'before me' where Matthew has 'before you'.",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "Hebrew Malachi 3 JSON at 2bebbc3, v1: 'הִנְנִי שֹׁלֵחַ מַלְאָכִי וּפִנָּה־דֶרֶךְ לְפָנָי ...'. לְפָנָי ('before me') appears in all 4 Hebrew strings (MAM, WLC, BenChayyim, Letteris).",
+    "Studio Greek Malachi 3:1 has πρὸ προσώπου μου and Studio Latin Malachi 3:1 has 'ante faciem meam'. All three Studio languages have the first person.",
+    "Matthew has two second-person phrases. Clause 1, πρὸ προσώπου σου, matches Exodus 23:20 in both position and person (Hebrew לְפָנֶיךָ in all 4 strings; Greek πρὸ προσώπου σου). Clause 2, ἔμπροσθέν σου, stands where Malachi's way clause has לְפָנָי.",
+    "There is a second shift: Malachi has דֶרֶךְ / ὁδόν with no possessive, Matthew τὴν ὁδόν σου ('your way'). Exodus's way clause is also second person (לִשְׁמָרְךָ בַּדָּרֶךְ / φυλάξῃ σε ἐν τῇ ὁδῷ)."
+   ],
+   "qualification": "Correct, but the first person is not unique to the Hebrew. Matthew's 'before you' that corresponds to Malachi is ἔμπροσθέν σου, not πρὸ προσώπου σου. The latter agrees with Exodus 23:20 instead."
+  },
+  {
+   "id": "R5",
+   "claim": "Reviewer precision: Mark has no second Greek phrase to translate, so Matthew and Luke present two English renderings of that phrase, and Mark represents a Greek textual difference.",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "Greek Mark 1 JSON at 2bebbc3, v2 adopted: '... ὃς κατασκευάσει τὴν ὁδόν σου·'. Slot 16 adopts om. (weight 5.73, confidence 0.99) over ἔμπροσθέν σου (RP2018 + TR KJTR, 1.32). The pinned English Mark 1:2 ends 'who will prepare Thy way;'.",
+    "16 of 31 stored Mark 1:2 strings include εμπροσθεν σου: the 2 voting editions RP2018 and TR KJTR, 6 non-voting TR/Byzantine editions, and 8 manuscripts (A, 33, 892, Δ, 565, 1, 13, 1424). 15 omit it: B, א, W, L, D, Θ, 700 and 8 critical editions (r3.py).",
+    "The Studio's adopted Latin Mark 1:2 (Clem1598-USFX) includes the phrase: 'Ecce ego mitto angelum meum ante faciem tuam, qui præparabit viam tuam ante te.' Amiatinus (non-voting) omits both 'ego' and 'ante te'.",
+    "Matthew 11:10 and Luke 7:27 adopted Greek both end 'τὴν ὁδόν σου ἔμπροσθέν σου.'. The English renders this as 'before Thee' (Matthew) and 'ahead of Thee' (Luke): two renderings."
+   ],
+   "qualification": "'No second Greek phrase' is true of Mark's adopted Greek, and of the NA28-based English, only. In the stored evidence the phrase is a textual variant within Mark (about half of the stored Greek texts have it) as well as a difference between the adopted Gospel texts. The English at Mark follows the adopted Greek, not the Studio's adopted Latin. The reviewer's correction of the 'three treatments' wording is substantively right."
+  },
+  {
+   "id": "R6a",
+   "claim": "Main session: ἔμπροσθέν σου is translated 'before Thee' in Matthew and 'ahead of Thee' in Luke.",
+   "source": "main_session",
+   "verdict": "confirmed",
+   "evidence": [
+    "Adopted Greek at 2bebbc3: Matthew 11:10 and Luke 7:27 both end 'τὴν ὁδόν σου ἔμπροσθέν σου.'. Luke's only voting unit is om. ἐγώ (5.73 vs 1.32).",
+    "Pinned Matthew.txt 11:10 '... prepare Thy way before Thee.' Pinned Luke.txt line 355, 7:27 '... prepare Thy way ahead of Thee.' The verses.json entries match."
+   ]
+  },
+  {
+   "id": "R6b",
+   "claim": "Main session: 'the same Greek [ἔμπροσθέν σου] gets three treatments' (Mark 1:2 not adopted and absent from English; Matthew 'before Thee'; Luke 'ahead of Thee').",
+   "source": "main_session",
+   "verdict": "refuted",
+   "evidence": [
+    "Mark 1:2's adopted Greek has no ἔμpροσθέν σου (slot 16 om., 0.99), so the English has nothing in Mark to treat. The phrase gets two renderings (Matthew, Luke) and one textual absence (Mark)."
+   ],
+   "qualification": "Only the summary framing is refuted. The main session's own parenthetical said the phrase was 'not adopted' in Mark, so the substance was disclosed."
+  },
+  {
+   "id": "R7",
+   "claim": "Main session: with ἐγώ, Matthew's first clause matches Greek Exodus 23:20 more closely than Mark 1:2 does, since Mark lacks ἐγώ.",
+   "source": "main_session",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "Adopted Mark 1:2: 'Ἰδοὺ ἀποστέλλω τὸν ἄγγελόν μου πρὸ προσώπου σου' (8 of 9 Exodus tokens). Matthew has all 9. Adopted Luke 7:27 also lacks ἐγώ.",
+    "But 20 of 31 stored Mark 1:2 strings have ἐγώ. Voting: א (01) ('εγω αποστελω'), RP2018, TR KJTR. Non-voting: Tisch8, the TR/Byzantine editions, A, W, 33, 892, L, Δ, 1, 700, 13, 1424. Without ἐγώ: B, D, Θ, 565 and SRGNT, SBLGNT, BHP, Nestle1904, NA28, THGNT, WH1881.",
+    "My own sum from the admitted weights (not an engine output): voting weight with ἐγώ 2.28 (0.96+0.72+0.60) vs without 4.65.",
+    "The Studio apparatus has no stand-alone ἐγώ unit at Mark 1:2. ἐγώ is folded into slot 3 'τοῖς προφήταις Ἰδού ἐγὼ' for the Byzantine witnesses and into slot 4 'εγω αποστελω' for א.",
+    "The Studio's adopted Latin Mark 1:2 has 'ego' (Amiatinus omits it). In Matthew, ἐγώ is uncontested (30 of 30)."
+   ],
+   "qualification": "True for Mark's adopted Greek only. Most stored Mark witnesses, including voting א, have ἐγώ. The safe wording is: 'Matthew's ἐγώ is unanimous and adopted; in Mark (and Luke) ἐγώ is a rejected variant.'"
+  },
+  {
+   "id": "M1",
+   "claim": "Main session: the Studio quotation table pairs Matthew 11:10 only with Malachi 3:1 (rows ot-125, nt-020; studio/trilingual/vendored/swete_nt_quotations.json).",
+   "source": "main_session",
+   "verdict": "confirmed",
+   "evidence": [
+    "Vendored file at 2bebbc3 (label 'informational (never a vote)'). The only pairs for matthew 11:10, mark 1:2 and luke 7:27 are rows ot-125 and nt-020, each with 'malachi 3:1' as primary.",
+    "No row in the table cites Exodus 23."
+   ],
+   "qualification": "Whether Swete's printed table also lists Exodus 23:20 cannot be checked (external source)."
+  },
+  {
+   "id": "M2",
+   "claim": "Main session: the initial Matthew 11:10 readings (Greek 0.99 text; slot 1 om. vs γάρ 1.32; the Latin; the English) and the 'Behold' here vs 'Look' in Mark 1:2.",
+   "source": "main_session",
+   "verdict": "confirmed",
+   "evidence": [
+    "The Greek critical_text, confidence 0.99 and slot 1 (om. 5.73 vs γάρ 1.32), and the Latin critical_text, match the 2bebbc3 exports character for character. The English matches pinned Matthew.txt line 363.",
+    "Pinned Mark.txt 1:2 reads 'Look, I send My messenger...'. Matthew and Luke read 'Behold'. The adopted Greek has Ἰδοὺ in all three."
+   ]
+  },
+  {
+   "id": "R8a",
+   "claim": "PR body: Matthew's two expressions of position are preserved in the pinned English as 'before Thy face' and 'before Thee', and Latin also has both.",
+   "source": "pr_body",
+   "verdict": "confirmed",
+   "evidence": [
+    "Pinned Matthew 11:10 has 'before Thy face' (πρὸ προσώπου σου) and 'before Thee' (ἔμπροσθέν σου).",
+    "Studio Latin has 'ante faciem tuam' and 'ante te' in all 6 Latin strings."
+   ]
+  },
+  {
+   "id": "R8b",
+   "claim": "PR body: Hebrew Malachi 3:1 supplies a further parallel about preparing the way.",
+   "source": "pr_body",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "Hebrew Malachi 3:1 reads וּפִנָּה־דֶרֶךְ. The Studio concordance (saints-concordance-heb-lex) glosses פָּנָה H6437 only with its base sense, 'to turn'.",
+    "The same Piel phrase in Studio Hebrew Isaiah 40:3, 'פַּנּוּ דֶּרֶךְ יְהֹוָה', corresponds to Studio Greek 'Ἑτοιμάσατε τὴν ὁδὸν Κυρίου' and Latin 'Parate viam Domini'. This supports the sense 'prepare/clear a way'.",
+    "Studio Greek Malachi 3:1 has 'ἐπιβλέψεται ὁδὸν' ('will look to a way'), not 'prepare'. Studio Latin Malachi 3:1 has 'præparabit viam'.",
+    "The pinned Saints English Malachi 3:1 follows the Greek: 'he will look to a way before My face'. Its record lists 'the looking verb' as pending review.",
+    "Exodus 23:20 also uses 'prepare' (ἡτοίμασα / הֲכִנֹתִי / paravi), but of the place, not the way."
+   ],
+   "qualification": "Correctly attributed to the Hebrew (and the Latin). The 'prepare' parallel does not appear in Studio Greek Malachi or in the Saints English Malachi."
+  },
+  {
+   "id": "R9",
+   "claim": "Reviewer recommendation: retain the English of Matthew 11:10.",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "No Studio datum at 2bebbc3 requires a change. The English omits γάρ, in line with the adopted Greek (om. 5.73 vs 1.32, confidence 0.99). It renders both position phrases. ἐγώ is covered by 'I send'. Mark and Luke English also say 'I send' although their adopted Greek lacks ἐγώ, so the English cannot show Matthew's distinctive ἐγώ. That is not a reason to change.",
+    "γάρ/enim split: γάρ occurs in 18 of 30 stored Greek strings, including 10 of the 14 manuscripts (C, W, L, Θ, 33, 565, 1, 700, 13, 1424). B, א, D and 892 omit it with the critical editions. The apparatus-only manuscripts do not vote. The Studio's adopted Latin 'enim' (all 6 Latin strings) agrees with the rejected Greek reading. The English follows the Greek.",
+    "The pinned Matthew ch. 11 editorial record and source-checks list 'quotation referents' as pending review. Capitalising 'Thy/Thee' commits to the addressee ('the messenger quotation applied to Jesus uses Thy/Thee').",
+    "Pinned Exodus 23:20 renders the identical Greek opening as 'And behold, I send My angel before your face'. Matthew has 'My messenger before Thy face', so the English echo of Exodus is only partial.",
+    "Luke renders the identical ἔμπροσθέν σου as 'ahead of Thee'. That is a Luke-side consistency question."
+   ],
+   "qualification": "Retaining the English is supported provisionally. It does not close the record's own pending 'quotation referents' review, and the γάρ/enim divergence should stay documented."
+  }
+ ],
+ "pr_observations": [
+  {
+   "id": "P1",
+   "severity": "note",
+   "observation": "The task text says PR #1 head is af43c10, but the PR and refs/remotes/review/pr1 have moved to fa9e858 (4 commits). The two newer commits (60e472c, fa9e858, 6 Dec 08:39 and 08:51 -0500) change only the Matthew 22 exports, studio/apparatus_witnesses.py, studio/collator.py and tests/test_studio.py. The Matthew 11:10 findings are unaffected.",
+   "evidence": "git rev-parse refs/remotes/review/pr1 gives fa9e858. Read-only gh api GET pulls/1: head fa9e8589..., commits 4, changed_files 6, draft, open. The Matthew 11 JSON at 2bebbc3 is identical at af43c10 and fa9e858 (git diff --quiet). The diffstat for 2bebbc3..af43c10 and af43c10..fa9e858 lists only the six Matthew 22 and code/test files.",
+   "suggestion": "Re-pin later lenses to fa9e858, or state explicitly that the review covers af43c10, for the Matthew 22 claims."
+  },
+  {
+   "id": "P2",
+   "severity": "minor",
+   "observation": "In the PR body, the Matthew 11:10 section is review text only. No Matthew 11, Mark 1, Luke 7, Exodus 23 or Malachi 3 file changes in the PR. Its wording is accurate ('30 stored Greek witnesses', 'follows ... closely'). The reviewer's chat message drops 'stored' and says 'verbatim', which is also accurate for the 9-token Greek opening.",
+   "evidence": "PR body fetched read-only into /tmp/claude-0/s/053848108704/scratchpad/work/pr1-review/m1110-refute/pr1_body.txt, section '## Matthew 11:10 review with Claude'.",
+   "suggestion": "Keep the PR body's 'stored' wording in any record. Note that 14 of the 30 are manuscripts."
+  },
+  {
+   "id": "P3",
+   "severity": "minor",
+   "observation": "Pre-existing Studio apparatus structure, outside this PR: at Mark 1:2, ἐγώ is not its own variation unit. It is folded into a multi-word slot-3 unit for the Byzantine witnesses and the slot-4 verb unit for א. In Latin Matthew 11:10, Amiatinus's 'Hic enim est' is shown as two separate non-voting units instead of one transposition.",
+   "evidence": "Mark 1:2 Greek apparatus: slot 3 VAR 'τοῖς προφήταις Ἰδού ἐγὼ' (1.32); slot 4 VAR 'εγω αποστελω' (א, 0.96). Latin Matthew 11:10 apparatus: word 1 om./enim (Amiatinus) and word 2 enim/om. (Amiatinus).",
+   "suggestion": "Optional follow-up outside PR #1: consider unit splitting for pronoun additions and transposition display."
+  },
+  {
+   "id": "P4",
+   "severity": "note",
+   "observation": "The Studio's vendored Swete quotation table has no Exodus 23:20 pairing for Matthew 11:10, Mark 1:2 or Luke 7:27. The Exodus link the reviewer and main session rely on is therefore not represented in Studio data.",
+   "evidence": "swete_nt_quotations.json at 2bebbc3: only rows ot-125 and nt-020 (Malachi 3:1) pair these verses. No row cites Exodus 23.",
+   "suggestion": "If the owner wants the composite citation recorded, add it as an editorial note. Whether Swete's printed table lists Exodus 23:20 is cannot_check."
+  }
+ ],
+ "extra_findings": [
+  "DISAGREEMENT (minor, wording only): the reviewer's 'Mark has no second Greek phrase to translate' holds only for Mark's adopted Greek (B, א, W, L, D, Θ, 700 and the critical editions; om. 5.73 vs 1.32 at 0.99). Of the 31 stored Mark 1:2 Greek texts, 16 include ἔμπροσθέν σου: the 2 voting editions RP2018 and TR KJTR, plus A, 33, 892, Δ, 565, 1, 13, 1424 and 6 non-voting TR/Byzantine editions. The Studio's adopted Latin Mark 1:2 also has 'ante te'. Suggested wording: 'Mark's adopted Greek lacks the phrase (a variant within Mark); the English follows that text, so Matthew and Luke give two renderings.' I agree with the substance of the reviewer's correction to 'three treatments'.",
+  "No other disagreement with the reviewer. The claims on ἐγώ (30/30), the Latin, the Greek Exodus 23:20 opening (9 of 9 tokens), Hebrew Malachi 'before me', and retaining the English all hold in the 2bebbc3 exports and pinned English, with the qualifications above.",
+  "Additional context, not a disagreement: the pinned Saints English Malachi 3:1 follows the Greek ('he will look to a way before My face') and lists 'the looking verb and messenger identities' for review. An English reader comparing Matthew 11:10 with Malachi 3:1 will not see the 'prepare the way' parallel. It appears only in the Hebrew and Latin.",
+  "Additional context: Matthew's adopted ἐγώ is unanimous, while in Mark 1:2 (20 of 31) and Luke 7:27 (12 of 28) ἐγώ is a rejected variant. This makes Matthew the only Synoptic form whose adopted text matches Greek Exodus 23:20 in full.",
+  "Not checked (no external fetches): the reviewer's and PR body's INTF NTVMR and die-bibel.de citations (NA28 MAT.11, VUL MAT.11, LXX EXO.23, BHS MAL.3). These are recorded as reported: cannot_check."
+ ],
+ "method_notes": "Read-only throughout. The repo stayed at 2bebbc3 with a clean git status. I used git show to extract the 2bebbc3 exports into /tmp/claude-0/s/053848108704/scratchpad/work/pr1-review/m1110-refute/exp/: Greek and Latin Matthew 11, Mark 1 and Luke 7; Greek, Hebrew and Latin Exodus 23 and Malachi 3; and studio/trilingual/vendored/swete_nt_quotations.json. I also read Isaiah 40 and the Hebrew concordance lexicon through git show, without writing them to disk. Analysis used python3 -B -I scripts on those copies (r1.py, r3.py); no repo modules were imported and no database was opened. Pinned English came from the scratch copies under /tmp/claude-0/s/053848108704/scratchpad/work/roundc/codex-ed/pinned/; I did not verify them against 9bd952d. GitHub: two read-only gh api GETs of pulls/1 (metadata and body). No web fetches. Ref drift: refs/remotes/review/pr1 and the live PR head are fa9e858, not af43c10, but no Matthew 11:10-relevant file differs between 2bebbc3, af43c10 and fa9e858. The weight sums 2.28 vs 4.65 (Mark ἐγώ) are my own arithmetic from the admitted weights, not engine output. The engine's 5.73 for om. units exceeds the raw sum of 5.61; I did not investigate why. Memory: I read the stored notes on reporting style (scope claims, keep uncertainty) and on where the Studio lives (in the notes for dotty777/saints-bible-site). They shaped only the reporting format; no facts here come from memory. Nothing new proposed for memory."
+}

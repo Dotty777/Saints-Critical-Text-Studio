@@ -1,0 +1,276 @@
+{
+ "claims": [
+  {
+   "id": "R1",
+   "source": "reviewer",
+   "claim": "At 22:37, Θ and 13 keep 'soul' and add 'strength'; 33 substitutes 'strength' (reviewer checked this against the INTF verse-level TEI).",
+   "verdict": "confirmed_with_qualification",
+   "qualification": "Confirmed only against the witness strings stored in the export (identical at 2bebbc3 and af43c10). The INTF NTVMR TEI is external and was not fetched, so that part cannot be checked here.",
+   "evidence": [
+    "44_Matthew_22_Critical_Text.json witness_readings 22:37 (same at both commits). Θ (038): '...εν ολη ψυχη σου και εν ολη τη ισχυι σου και εν ολη τη διανοια σου'. 13 (f¹³): '...και εν ολη τη ψυχη σου και εν ολη τη ισχυι σου και εν ολη τη διανοια σου'. 33: '...και εν ολη τη ισχυι σου και εν ολη τη διανοια σου' (no ψυχη).",
+    "PR export 22:37 apparatus: slot -1 'om.' -> 'και εν ολη τη ισχυι σου' [13 (f¹³), Θ (038)]; slot -1 'ψυχῇ' -> 'ισχυι' [33] only."
+   ]
+  },
+  {
+   "id": "R2",
+   "source": "reviewer",
+   "claim": "At 22:39, B has αγαπησις first hand and αγαπησεις as corrected; both readings keep the verb.",
+   "verdict": "confirmed_with_qualification",
+   "qualification": "The stored B (03) string holds only the first-hand spelling 'αγαπησισ', and the verb is present. The corrector's αγαπησεις is not in the stored data, and the Münster/INTF record was not fetched, so the correction cannot be checked here.",
+   "evidence": [
+    "witness_readings 22:39 B (03) at both commits: 'δευτερα ομοιωσ αγαπησισ τον πλησιον σου ωσ σεαυτον'."
+   ]
+  },
+  {
+   "id": "R3",
+   "source": "reviewer",
+   "claim": "For δὲ at 22:39, omission weighs 3.91 and inclusion 3.14; unit confidence is .836.",
+   "verdict": "confirmed_with_qualification",
+   "qualification": "The numbers match the af43c10 export exactly, and the arithmetic fits B's 0.98 moving into the omission side. I did not re-run the brain: it needs studio.db, the lexicon and the corpora for the parallels index. I did re-run only the collation step (align_witnesses_for_verse) on the 8 stored voting texts with the PR code. It puts B under 'om.' in the δὲ unit with either pivot. At 2bebbc3, B sat under 'ομοιωσ' in that unit.",
+   "evidence": [
+    "PR export 22:39 slot 1: lemma 'om.' [B (03), א (01), SRGNT, Nestle1904, THGNT, Tisch8, WH1881], conf 0.836; variant 'δὲ' weight_sum 3.14; rationale 'Adopted om. ... (weight 3.91, confidence 84%)'.",
+    "Base export 22:39 slot 1: lemma 'δὲ' conf 0.403; 'om.' 2.93 [א, SRGNT, Nestle1904 + apparatus]; 'ομοιωσ' [B (03)] 0.98. 2.93 + 0.98 = 3.91. δὲ = SBLGNT .94 + BHP .88 + RP2018 .72 + TR .6 = 3.14.",
+    "scripts/collate_slots.py, pivot SBLGNT. wt-base: slot1 {'ομοιωσ':[B], 'om.':[א,SRGNT,Nestle1904], 'δὲ':[SBLGNT,BHP,RP2018,TR]}. wt (PR): slot1 {'om.':[B,א,SRGNT,Nestle1904], 'δὲ':[SBLGNT,BHP,RP2018,TR]}; verb slot becomes orthographic_noise."
+   ]
+  },
+  {
+   "id": "R4",
+   "source": "reviewer",
+   "claim": "Replaying all stored witnesses and the Studio inspector confirm the δὲ outcome.",
+   "verdict": "confirmed_with_qualification",
+   "qualification": "The outcome is in the export, but the inspector is not an independent check. app.py _populate_verse_inspector only shows the stored verse record, and the desktop app's collate actions call engine.collate_and_adjudicate, the same code path that wrote the export. Whatever the PR rule decides, the inspector will show it.",
+   "evidence": [
+    "app.py:1274 _populate_verse_inspector(vr) renders vr['critical_text'] / apparatus; app.py:1006/1141/1183 call self.engine.collate_and_adjudicate(...)."
+   ]
+  },
+  {
+   "id": "R5",
+   "source": "reviewer",
+   "claim": "This is a proposed Greek editorial change with no English update.",
+   "verdict": "confirmed",
+   "evidence": [
+    "git diff --stat 2bebbc3..af43c10: only Saints-Greek-Critical-Text/.../44_Matthew_22_Critical_Text.{json,md,tsv}, studio/apparatus_witnesses.py, studio/collator.py, tests/test_studio.py. No English or translation files.",
+    "The adopted Greek at 22:39 changes from 'Δευτέρα δὲ ὁμοία αὐτῇ·...' to 'Δευτέρα ὁμοία αὐτῇ·...'. The change comes from a hard-coded alignment rule in the voting collator (see PO1)."
+   ]
+  },
+  {
+   "id": "P1",
+   "source": "pr_body",
+   "claim": "Θ and 13 keep 'soul' and add the full 'strength' clause before 'mind'; Θ omits the article before 'soul'; 33 substitutes 'strength' for 'soul'.",
+   "verdict": "confirmed_with_qualification",
+   "qualification": "Confirmed in the stored strings and in the regenerated af43c10 apparatus. Not checked against the external transcriptions.",
+   "evidence": [
+    "PR export 22:37 slot 18 'τῇ': om. now includes Θ (038), weight_sum still 2.77 (apparatus witnesses add 0). Lemma witnesses fall from 23 to 22.",
+    "PR export: insertion 'και εν ολη τη ισχυι σου' [13, Θ]; 'ψυχῇ' -> 'ισχυι' [33]. At 2bebbc3 it was 'ψυχῇ' -> 'ισχυι' [33, Θ] plus a 13-only insertion 'ισχυι σου και εν ολη τη'. This matches the main session's earlier reading."
+   ]
+  },
+  {
+   "id": "P2",
+   "source": "pr_body",
+   "claim": "Münster records αγαπησις first hand and αγαπησεις as corrected.",
+   "verdict": "cannot_check",
+   "evidence": [
+    "External INTF/NTVMR source. I did not fetch it, as the task rules require."
+   ]
+  },
+  {
+   "id": "P3",
+   "source": "pr_body",
+   "claim": "Studio preserves the first-hand form in the spelling record.",
+   "verdict": "confirmed",
+   "evidence": [
+    "PR export 22:39 disregarded slot_index 3: kept 'Ἀγαπήσεις' over ['αγαπησισ', '‘ἀγαπήσεις'] (B (03), BHP, א (01)), reason 'Koine/Uncial itacistic spelling (ει / ι equivalence)'. At 2bebbc3, B was not in this record; it was counted as 'om.' of the verb.",
+    "The leading quotation mark in '‘ἀγαπήσεις' is not a regression. 17 disregarded forms in the base chapter already carry leading quote marks; the PR has 18."
+   ]
+  },
+  {
+   "id": "P4",
+   "source": "pr_body",
+   "claim": "Replaying the eight voting witnesses and 21 more gives 3.91 for omitting δὲ and 3.14 for keeping it; the engine now omits δὲ.",
+   "verdict": "confirmed_with_qualification",
+   "qualification": "The witness counts and weights match the export. The 21 apparatus witnesses add no weight (weight_sum counts voters only). I did not re-run the brain (see R3).",
+   "evidence": [
+    "22:39 witness_readings has 29 entries: 8 admitted voters plus 21 apparatus witnesses. C (04) has no text here.",
+    "The PR export's critical_text omits δὲ, and verse confidence rises from 0.395 to 0.828."
+   ]
+  },
+  {
+   "id": "P5",
+   "source": "pr_body",
+   "claim": "The raw witness strings match the previous export throughout the chapter, and all 44 other verse records match.",
+   "verdict": "confirmed",
+   "evidence": [
+    "JSON compare of the base and PR exports: 46 verses each; witness_readings identical in all 46; whole verse records differ only in 37 (apparatus) and 39 (critical_text, confidence, apparatus, disregarded, rationale, analysis); the only top-level difference is updated_at.",
+    "The .md diff touches only the header timestamp, 22:37 and 22:39. The .tsv changes one line."
+   ]
+  },
+  {
+   "id": "P6",
+   "source": "pr_body",
+   "claim": "The PR adds two regression tests.",
+   "verdict": "confirmed",
+   "evidence": [
+    "Sparse worktree at af43c10, `python3 -B -m unittest -v` on the two tests: both ok. TestCollatorRules: 15 tests, OK, none skipped.",
+    "Same test names on a 2bebbc3 worktree: AttributeError, because the tests do not exist there.",
+    "The PR test bodies run against the 2bebbc3 studio code (scripts/run_pr_tests_on_code.py): the 22:37 test FAILS ('Θ' unexpectedly under ψυχῇ->ισχυι), and the 22:39 test ERRORS with StopIteration for both pivots. So the tests do pin the fix."
+   ]
+  },
+  {
+   "id": "P7",
+   "source": "pr_body",
+   "claim": "The witness_alignment docstring says: 'Reviewed spans constrain pairing, never the words or votes.'",
+   "verdict": "refuted",
+   "qualification": "The rule leaves words and weights alone, but pairing decides which unit and reading each voting witness's weight counts for. At 22:39 the rule moved B's 0.98 vote from 'ομοιωσ' to 'om.' in the δὲ unit, and that flipped the adopted text. 'Never the words or weights' would be accurate; 'never the votes' is not. Also, no 'reviewed spans' registry exists: the spans are literals inside the function.",
+   "evidence": [
+    "collator.py (af43c10) witness_alignment docstring, lines 1242-1244.",
+    "Base vs PR export 22:39 slot 1 (see R3)."
+   ]
+  },
+  {
+   "id": "P8",
+   "source": "pr_body",
+   "claim": "The apparatus_witnesses.py module docstring ('The adopted text, its confidence and the voting witnesses' units are never changed') still holds now that the module imports the collator's special case.",
+   "verdict": "confirmed_with_qualification",
+   "qualification": "It holds for this PR. record_apparatus_witnesses runs after adjudication (engine.py collate_and_adjudicate, about line 995), and apparatus witnesses carry no weight. At 22:37 the only effect on a voting unit is that Θ moves to the 'om.' side of slot 18 'τῇ'. The docstring's first bullet allows that, and weight_sum (2.77), unit confidence (0.893) and verse confidence (0.519) are unchanged. The text-changing effect at 22:39 comes from the same function's call inside align_witnesses_for_verse, not from apparatus_witnesses.",
+   "evidence": [
+    "Base vs PR export 22:37 slot 18 and verse confidence; PR export 22:37 critical_text unchanged."
+   ]
+  },
+  {
+   "id": "M1",
+   "source": "main_session",
+   "claim": "At 2bebbc3, Matt 22:39 B was misaligned (ομοιωσ on δὲ, αγαπησισ on ὁμοία αὐτῇ, om. on Ἀγαπήσεις); raw totals were om. 3.91 vs δὲ 3.14; the δὲ unit was undecided at 0.403.",
+   "verdict": "confirmed",
+   "evidence": [
+    "Base export 22:39 slots 1, 2 and 3 show exactly that pairing; slot 1 conf 0.403; 2.93 + 0.98 = 3.91 against 3.14.",
+    "A collation replay with the 2bebbc3 code (pivot SBLGNT) reproduces the pairing: plain SequenceMatcher gives replace(1,5,1,3), so pos1 = ομοιωσ, pos2 = αγαπησισ, pos3 and pos4 empty."
+   ]
+  },
+  {
+   "id": "M2",
+   "source": "main_session",
+   "claim": "At 2bebbc3, Matt 22:37 recorded Θ as ψυχῇ->ισχυι together with 33 (a mis-record) and 13 as an insertion.",
+   "verdict": "confirmed",
+   "evidence": [
+    "Base export 22:37: 'ψυχῇ' -> 'ισχυι' [33, Θ (038)]; 'om.' -> 'ισχυι σου και εν ολη τη' [13 (f¹³)]."
+   ]
+  },
+  {
+   "id": "O1",
+   "source": "own",
+   "claim": "In the production export path, the special case receives book_slug, chapter and verse; the getattr fallbacks are not used.",
+   "verdict": "confirmed",
+   "evidence": [
+    "engine.py build_collation (af43c10, around line 808) calls align_witnesses_for_verse(verse_num=v, ..., pivot_preference=[base_sig], book_slug=book.slug, chapter=chapter).",
+    "CollatedVerse is a dataclass with verse, book_slug and chapter fields (collator.py lines 67-89). collate_and_adjudicate passes the same cv objects to record_apparatus_witnesses(cv, adj, lang) (about line 995).",
+    "The export has book_slug 'matthew', chapter 22 and orthographic_base 'SBLGNT'. So the voting pivot is SBLGNT and the forward (non-reversed) branch fires for B at 22:39."
+   ]
+  },
+  {
+   "id": "O2",
+   "source": "own",
+   "claim": "witness_alignment opcodes for the real stored strings are in bounds and contiguous, and their equal spans are identical, in both directions. No off-by-one was found.",
+   "verdict": "confirmed",
+   "evidence": [
+    "scripts/check_ops.py with the PR code, on both exports, using the collator's own keys (voting: canonical_compare_key plus nomina-sacra and numeral resolution) and the apparatus keys (_key -> _align_key).",
+    "Hand-built and confirmed: 22:39 SBLGNT->B: equal(0,1,0,1) delete(1,2,1,1)[δε] replace(2,4,1,2)[ομοια αυτη|ομοιωσ] replace(4,5,2,3)[αγαπησεισ|αγαπησισ] equal(5,10,3,8).",
+    "Reversed B->SBLGNT: equal(0,1,0,1) insert(1,1,1,2)[δε] replace(1,2,2,4) replace(2,3,4,5) equal(3,8,5,10).",
+    "B->SRGNT/Nestle1904 (has_de False): equal(0,1,0,1) replace(1,2,1,3) replace(2,3,3,4) equal(3,8,4,9). B->א: the verb pair is 'equal' (both αγαπησισ).",
+    "22:37 apparatus, crit (25 align keys) -> Θ (31): equal(0,2,0,2) replace(2,3,2,4)[εφη|ιησουσ ιπε] equal(3,16,4,17) delete(16,17,17,17)[τη] equal(17,19,17,19)[ψυχη σου] insert(19,19,19,25)[και εν ολη τη ισχυι σου] equal(19,25,25,31).",
+    "crit -> 13 (32): equal(0,2,0,2) replace(2,3,2,4) equal(3,19,4,20) insert(19,19,20,26) equal(19,25,26,32). The reversed outputs are exact inverses.",
+    "The rule fires only for B in the voting collation of 22:39 and only for Θ and 13 in the apparatus pass of 22:37. It fires for no voting witness at 22:37 and no apparatus witness at 22:39."
+   ]
+  },
+  {
+   "id": "O3",
+   "source": "own",
+   "claim": "CI passes on the PR head af43c10.",
+   "verdict": "confirmed",
+   "evidence": [
+    "gh api .../commits/af43c10/check-runs: 4 runs, all completed/success. Workflow 'tests', run 47655670032 (push) and run 47655697094 (pull_request); jobs unittest (3.12) and unittest (3.13) in each.",
+    "The workflow runs without corpora or data, so corpus tests skip there. The two new tests are fixture-only."
+   ]
+  },
+  {
+   "id": "R6",
+   "source": "reviewer",
+   "claim": "The Matthew 11:10 findings (30 Greek witnesses with ἐγώ; Latin enim / ante faciem tuam / ante te; Exodus 23:20 / Malachi 3:1; retain the English; the Mark precision).",
+   "verdict": "cannot_check",
+   "evidence": [
+    "Outside this lens: PR #1 changes no Matthew 11 file. Left to the export and English lenses."
+   ]
+  }
+ ],
+ "pr_observations": [
+  {
+   "id": "PO1",
+   "severity": "major",
+   "file": "studio/collator.py",
+   "observation": "The fix is a hard-coded rule for one book, chapter and verse, and it sits inside the voting collator. It changes the adopted Greek text (δὲ dropped at Matt 22:39; verse confidence 0.395 -> 0.828), yet nothing in the output says an override was applied. There is no note in the unit, no versification_notes entry, no analysis finding, and no pointer to the evidence (the INTF/NTVMR transcription) in code, docs or AGENTS.md. This breaks with how the repo handles other hand-made corrections: source_repairs.py uses exact-match, logged entries with the evidence kept in docs/, and AGENTS.md invariants 9, 10 and 14 say repairs stay visible and logged. No invariant names alignment overrides explicitly, so this is a convention gap, not a broken rule. Because it changes the adopted text, it is an editorial decision for the owner.",
+   "evidence": "collator.py:1242-1282 (af43c10) holds literal token lists for verses 37 and 39. The PR export's 22:39 rationale, analysis and notes do not mention any constrained alignment; a search of the verse record for 'INTF', 'reviewed', 'constrain' or 'pairing' finds nothing. The text change itself is shown in R3/M1.",
+   "suggestion": "Move the spans into a small data table with the evidence reference. When a span fires, write a note into the affected unit (or versification_notes), for example 'alignment constrained by reviewed span (evidence: …)'. Add an AGENTS.md or docs entry, and flag the 22:39 change as needing owner approval."
+  },
+  {
+   "id": "PO2",
+   "severity": "minor",
+   "file": "studio/collator.py",
+   "observation": "The docstring 'Reviewed spans constrain pairing, never the words or votes' is inaccurate. Pairing decides which reading a voting witness's weight counts for. At 22:39 the rule moved B's 0.98 from 'ομοιωσ' to 'om.' in the δὲ unit, which changed the outcome. 'Reviewed spans' also implies a review registry, and none exists.",
+   "evidence": "Base export slot 1: δὲ 3.14 vs om. 2.93 vs ομοιωσ[B] 0.98, so δὲ was adopted at conf 0.403. PR export: om. 3.91 vs δὲ 3.14, so om. is adopted at conf 0.836.",
+   "suggestion": "Reword to say the rule never changes words or weights, but decides which unit each witness's words vote in."
+  },
+  {
+   "id": "PO3",
+   "severity": "minor",
+   "file": "studio/collator.py",
+   "observation": "The 22:39 rule matches exact spellings, it is asymmetric, and it falls back silently. On the B side it requires right[:3] == ['δευτερα','ομοιωσ','αγαπησισ'], while the edition side accepts both αγαπησεισ and αγαπησισ. If the B transcription is ever re-imported with the corrector's spelling αγαπησεισ, the voting collator (which keys with canonical_compare_key and does not fold ει to ι) quietly drops back to the old misalignment. Nothing warns, and no real-data test would notice. The apparatus pass folds ει to ι through _align_key, so the two paths behave differently.",
+   "evidence": "Probe with the PR code: witness_alignment(SBLGNT keys, 'δευτερα ομοιωσ αγαπησεισ …', 'greek', 'matthew', 22, 39) gives plain SequenceMatcher output, replace('δε ομοια αυτη' | 'ομοιωσ'). The first-hand spelling, and the same text with final ς, both trigger the rule.",
+   "suggestion": "Accept both spellings on the B side too (or compare on _align_key-style folded keys). Log or assert when a listed verse's span does not apply."
+  },
+  {
+   "id": "PO4",
+   "severity": "minor",
+   "file": "tests/test_studio.py",
+   "observation": "The new tests pin the fix but cover it thinly. The 22:39 test checks only the verb slot. It does not check the δὲ unit (B should be under 'om.'), the ομοιωσ ↔ ὁμοία αὐτῇ pairing, an edition text without δε (the has_de=False branch, i.e. SRGNT or Nestle1904 wording), or the equal-verb case (א). Neither test checks the engine wiring: if build_collation stopped passing book_slug or chapter, both tests would still pass, because they call align_witnesses_for_verse with those arguments themselves.",
+   "evidence": "Both tests pass at af43c10 (and the 15-test TestCollatorRules passes). Run against the 2bebbc3 code, the 22:37 test FAILS and the 22:39 test ERRORS with StopIteration for both pivots.",
+   "suggestion": "Add assertions for the δὲ unit's raw_forms, plus subTests for an edition without δε and for an א-shaped text."
+  },
+  {
+   "id": "PO5",
+   "severity": "note",
+   "file": "studio/apparatus_witnesses.py",
+   "observation": "The call uses getattr(cv, 'book_slug', ''), getattr(cv, 'chapter', 0) and getattr(cv, 'verse', 0). These fallbacks would quietly switch the special case off. In production they are not reached: cv is always a CollatedVerse, whose dataclass fields the engine fills.",
+   "evidence": "apparatus_witnesses.py:444-445; collator.py CollatedVerse fields; engine.py align_witnesses_for_verse(..., book_slug=book.slug, chapter=chapter).",
+   "suggestion": "Read cv.book_slug, cv.chapter and cv.verse directly so a wrong object fails loudly."
+  },
+  {
+   "id": "PO6",
+   "severity": "note",
+   "file": "studio/collator.py",
+   "observation": "The 22:37 branch runs SequenceMatcher on the prefixes and then appends its own insert at index i. If the prefix alignment ever ended with an insert at i, align_witnesses_for_verse would get two inserts at the same pivot index, and ins_map[i1][sig] = … would overwrite the first. This cannot happen on the real data: both prefixes end in 'ψυχη σου', which matches as 'equal'. And at 22:37 the rule only fires in the apparatus pass, where each op is handled separately.",
+   "evidence": "check_ops.py output for Θ and 13: the prefix ends with equal(17,19,17,19) or equal(3,19,4,20).",
+   "suggestion": "Optionally assert that the last prefix op is 'equal', or merge adjacent inserts."
+  },
+  {
+   "id": "PO7",
+   "severity": "note",
+   "file": "studio/",
+   "observation": "No other place in the code bypasses the special case for these two verses. The remaining difflib users are: engine.py versification helpers (_prefix_match, _snap_division/_split_merged_verses, _trim_overlong, and _drop_duplicated_tails, which is Greek OT only), which decide verse boundaries, not word pairing; build_trilingual_apparatus.py:_summarize_diff (a Latin display summary); saints_witness_diff.py:inline_word_diff (a separate audit tool); and similarity ratios in trilingual/compare.py, trilingual/english.py, concordance_align.py, lexica/*, and collator.align_versification. The sister-copy and attested-run logic in offline_philological.py works on slots that are already aligned. app.py does not re-align; it shows stored records and calls engine.collate_and_adjudicate. align_witnesses_for_verse is called only from engine.py:808, and record_apparatus_witnesses only from engine.py:995 (plus tests).",
+   "evidence": "git grep SequenceMatcher/get_opcodes/get_matching_blocks at refs/remotes/review/pr1, and git grep align_witnesses_for_verse/record_apparatus_witnesses.",
+   "suggestion": "None needed for Matt 22:37/39."
+  },
+  {
+   "id": "PO8",
+   "severity": "note",
+   "file": "studio/apparatus_witnesses.py",
+   "observation": "Removing 'import difflib' is safe: the module uses difflib nowhere else. pyflakes reports nothing on studio/collator.py or studio/apparatus_witnesses.py at either commit.",
+   "evidence": "grep for difflib in apparatus_witnesses.py at af43c10 finds nothing; pyflakes 3.x output is empty for both worktrees."
+  }
+ ],
+ "extra_findings": [
+  "In production the 22:39 rule takes the forward branch: the pivot is the orthographic base SBLGNT, which has δε. The reversed branch (pivot B) is exercised only by the test and by my probes, and it gives exact inverse opcodes.",
+  "At 22:37 the rule never fires in the voting collation, because no admitted voter (SRGNT, SBLGNT, BHP, Nestle1904, RP2018, TR (KJTR), B, א) has the 'strength' clause. So 22:37 changes only the apparatus (Θ and 13 grouped as one insertion; Θ added to 'om.' of τῇ), and its adopted text and confidence (0.519) are unchanged.",
+  "Collation replay with the PR code (8 stored voting texts, pivot SBLGNT or B): B goes under 'om.' in the δὲ unit, 'ομοιωσ' becomes B's variant in the ὁμοία αὐτῇ unit, and the verb unit becomes orthographic_noise with B and א spelling αγαπησισ. With the 2bebbc3 code and pivot B, the edition words are glued into phrases ('ὁμοία αὐτῇ· Ἀγαπήσεις') against B's αγαπησισ, which confirms the old pairing was wrong in both directions.",
+  "Housekeeping: both sparse worktrees (wt, wt-base) were created as instructed, removed with `git worktree remove --force \"${W:?}/${d:?}\"`, then pruned. /home/user/saints-critical-text-studio is still at 2bebbc3 on claude/great-maxwell-kzbpt9 with a clean status. No __pycache__ was written (python3 -B). The test sandbox went under the scratch TMPDIR and was removed by tearDownModule."
+ ],
+ "method_notes": "Read-only review of `git diff 2bebbc3..refs/remotes/review/pr1 -- studio/ tests/`, plus reading the engine.py, collator.py, apparatus_witnesses.py and app.py call paths at af43c10.\n\n- **Export files:** the chapter export JSON from both commits was copied to /tmp/claude-0/s/053848108704/scratchpad/work/pr1-review/pr-code/m22_base.json and m22_pr.json.\n- **Scripts:** all under /tmp/claude-0/s/053848108704/scratchpad/work/pr1-review/pr-code/scripts/.\n  - check_ops.py: computes keys exactly as the collator and the apparatus pass do, then calls witness_alignment from the PR worktree for every witness, both directions and both pivots, and checks bounds, contiguity, equal-span identity and full coverage.\n  - collate_slots.py: replays only align_witnesses_for_verse on the 8 stored voting texts, with base and PR code.\n  - run_pr_tests_on_code.py: loads the PR test file against the base studio package.\n- **Not done:**\n  - I did not re-run the brain (TextualAnalysisBrain needs studio.db, the lexicon and the corpora for the parallels index). The weights 3.91 / 3.14 and confidence 0.836 are therefore checked against the export and by arithmetic only.\n  - I fetched no external pages; the INTF/Münster statements are recorded as cannot_check.\n  - I made no GitHub calls beyond GETs to check-runs and actions/runs.\n  - I saved no memories.\n- **Tests:** run with python3 -B, with HOME and TMPDIR inside the scratch folder; no data or corpora were provided, and none were needed."
+}

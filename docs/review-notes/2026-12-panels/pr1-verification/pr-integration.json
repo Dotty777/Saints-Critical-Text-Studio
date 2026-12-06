@@ -1,0 +1,294 @@
+{
+ "claims": [
+  {
+   "id": "C0-pr-head-moved",
+   "claim": "The PR head is no longer af43c10 (2 commits). During this review refs/remotes/review/pr1 moved af43c10 -> 60e472c -> fa9e858. GitHub API at about 14:03Z shows PR #1 with head fa9e8589900767576f577e03ce2235053146920c and 4 commits (421522b, af43c10, 60e472c, fa9e858). It is still draft, not merged, mergeable_state clean, base 2bebbc3. The remote feature branch claude/great-maxwell-kzbpt9 is still at 2bebbc3.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "git reflog refs/remotes/review/pr1: af43c10 (storing ref) -> 60e472c (fast-forward) -> fa9e858 (fast-forward)",
+    "gh api repos/Dotty777/Saints-Critical-Text-Studio/pulls/1: head fa9e858, commits 4, draft true, merged false, mergeable_state clean",
+    "gh api .../branches/claude/great-maxwell-kzbpt9: sha 2bebbc3b240b9cb579e49ceea681987124c8866b",
+    "fa9e858 'Trace the reviewed alignments and preserve the adjacent manuscript readings' touches the same 6 files. It changes the Matt 22:37/39 export again (slot 12 article and αὕτη at slot 2) and adds 'analysis' notes that carry INTF URLs",
+    "60e472c changes only a docstring and whitespace in studio/collator.py. The af43c10 and 60e472c exports are the same blob (7a2dfb82, 911351 bytes). fa9e858's export is blob 1504c497, 912953 bytes"
+   ],
+   "qualification": "Unless a claim names a commit, the export-level results below are measured at fa9e858. The path-overlap and apply results hold at af43c10, 60e472c and fa9e858."
+  },
+  {
+   "id": "C1-no-file-overlap",
+   "claim": "No Round C patch or proposal diff touches studio/collator.py, studio/apparatus_witnesses.py, tests/test_studio.py or any Matthew 22 export file.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "Scanned 155 *.patch / *.diff files under work/roundc, excluding wt/: 34 sp-r*.patch, 103 proposal*/other .diff and the rest. Every path parsed from diff --git, ---/+++ and rename/copy lines is studio/trilingual/* or tests/test_trilingual_* (some carry scratch-tree prefixes)",
+    "Latest patches per stream and their files: tvtms sp-r4 (mapping.py, versions/tvtms.py, test_trilingual_tvtms_numbering/versions), stats-lexical sp-r5 (compare.py, lemmatize.py, 2 tests), stats-cache sp-r9 (bridge.py, english.py, 2 tests), cli-versions sp-r7 (cli.py, manifest.py, versions/registry.py, versions/sword.py, 1 test), output-safety sp-r9 (quotations.py, report.py, 1 test), rights sp-r9 (exports.py, pack.py, versions/sefaria.py, 1 test). These six file sets are disjoint",
+    "The only string hits for 'apparatus_witnesses' are keyword arguments (apparatus_witnesses=...) in stats-cache sp-r9 test fixtures",
+    "The trial integration worktree roundc/wt/trial-int has staged changes only in studio/trilingual/* and tests/test_trilingual_*"
+   ],
+   "qualification": "output-safety sp-r9 and rights sp-r9 appeared after the task text was written. They were included."
+  },
+  {
+   "id": "C2-apply-on-pr",
+   "claim": "Each Round C patch applies to the PR tree exactly as it does to 2bebbc3. git apply --cached --check succeeds against temporary indexes of 2bebbc3, af43c10, 60e472c and fa9e858. All 26 repository paths the patches touch have identical blobs (or are absent on both sides) at 2bebbc3 and at each PR head.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "GIT_INDEX_FILE=<scratch>/idx-* git read-tree <ref>; git apply --cached --check <patch>: OK for tvtms sp-r4, stats-cache sp-r9, stats-lexical sp-r5, cli-versions sp-r7, output-safety sp-r8/sp-r9, rights sp-r8/sp-r9, and the older stats-cache sp-r6, cli-versions sp-r5, output-safety sp-r5/sp-r6, rights sp-r6. The same result on all four refs",
+    "git rev-parse <ref>:<path> is equal at 2bebbc3 and at af43c10, 60e472c and fa9e858 for all 26 patch paths",
+    "/home/user/saints-critical-text-studio stayed clean at HEAD 2bebbc3 throughout. No worktree was created and the temporary index files were removed"
+   ],
+   "qualification": "Patches were checked one at a time, not applied in sequence. Because the six latest patches touch disjoint files, applying them in sequence gives the same result. The cross-stream proposal diffs apply on top of the stream patches, so they were not checked one by one against the PR tree. Blob identity of every touched path makes their outcome the same as at 2bebbc3."
+  },
+  {
+   "id": "C3-no-pins",
+   "claim": "Nothing in Round C fixes a value for Matthew 22:37 or 22:39. No Round C patch, no tests/test_trilingual_*.py or trilingual_fixtures.py at 2bebbc3, and no file among integrate.js, brief.md and the owner-check scripts (main-p5/p5.py, cont/owner-*.md) asserts the Matt 22:37/39 Greek text, confidence 0.395/0.519, 'Δευτέρα δὲ', 'δε ομοια', apparatus counts or the quotation records 'matthew 22:37-38' / 'matthew 22:39'.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "grep of the latest patches, integrate.js, brief.md, p5.py and cont/owner-*.md. The only hits are: stats-lexical sp-r5:656 '0.519', which is the Greek hold-out resolution rate of the lemmatizer and unrelated; integrate.js:223, which names 'Matt 22:37-40 <- Deut 6:5 / Lev 19:18' as quotation rows to compare with no values; and a rights sp-r9 hunk header false positive",
+    "git grep at 2bebbc3 over the trilingual tests, studio/trilingual and docs/TRILINGUAL-COMPARISON.md: the 'matthew 22:39' and 'matthew 22:37(-38)' strings occur only in studio/trilingual/vendored/swete_nt_quotations.json (Swete rows ot-038, ot-042, nt-037, nt-038). Those are printed OT/NT reference pairs and do not depend on the exports",
+    "owner-tq/base (english deut/mark/lev, compare deut 6 / mark 12) contains no Matthew 22 output",
+    "extra.md item 9 and integration_notes.md (lines 882-937) record base-state values in prose (v37 0.519, v39 0.395, δὲ unit 0.403, 3.91 vs 3.14 'NOT recomputed'). These are notes, not assertions"
+   ]
+  },
+  {
+   "id": "C4-snapshot-gate",
+   "claim": "After PR #1 merges, the Greek exports no longer equal the vendored public snapshot. Every trilingual exact-count test gated by fx.require_public_snapshot with Greek exports then skips as 'local mode'. GitHub Actions shows this on the PR head: 22 new local-mode skips.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "Public-snapshot digests recomputed from git blobs with the snapshot.py METHOD_VERSION 1 rules. At 2bebbc3 the Greek language digest is 41711cf8 (equal to the vendored value) and the 44_Matthew group digest is 2a6772e1 (equal). At af43c10/60e472c: cb58bb58 / 0f2613f0 (not equal). At fa9e858: cd881b70 / ffdbd695 (not equal)",
+    "In-process snapshot.matches_public: the main checkout returns True. An overlay root (symlinks to the main checkout plus fa9e858's 44_Matthew_22_Critical_Text.json) returns False: 'greek 05_Salvation/44_Matthew: file contents differ from the public snapshot'",
+    "GitHub Actions job logs (read with gh api GET). At 2bebbc3: 'Ran 1052 tests ... OK (skipped=346)' on 3.12 and 3.13, with 0 'local mode' skips. At fa9e858: 'Ran 1055 tests ... OK (skipped=368)', with 22 'local mode' skips. Examples: test_trilingual_cli TestRealData.test_exact_counts_on_the_public_snapshot, compare RealDataTests (bridge sanity, Ps 9:22, Dan 3/4, Heb 10:5, Gen 7:4, Num 1:46, Jer 33), quotations RealDataTests (Heb 10:5, Matt 2:15, John 19:37, Acts 2:25, Acts 7:49, recall), and foundation exact checks",
+    "At 2bebbc3 the gated call sites with Greek exports are cli 1, compare 10, english 6, foundation 5 and quotations 7. The two foundation pack-only calls and stats-cache sp-r9's new call use exports=False and are not affected"
+   ],
+   "qualification": "The 22 skips are what CI measured, where corpus-dependent tests already skip. In the local 'real' environment more gated sites may skip; that number was not measured. Nothing fails; only the exact assertions stop running."
+  },
+  {
+   "id": "C5-english-check",
+   "claim": "The δὲ change itself has no effect on the English check, but merging the PR still changes the English check output for Matthew 22. At 22:39 the three B (03) misalignment artifacts disappear. At 22:37 two findings swap their singular-witness flag. The book-level counts change accordingly.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "english.classify_unit('om.','δὲ') = function_words. At base the δὲ->om. variant was function_words too. The content tokens of 22:39 are identical at base and fa9e858: δευτερα, ομοια, αγαπησεις, πλησιον",
+    "english.check_book(matthew, chapters=[22]) with the 2bebbc3 code, pinned English codex-ed/pinned/matthew/Matthew.txt, no cache, on the main checkout vs the overlay (fa9e858 export). 22:39 apparatus_translation_impact findings go from 3 to 0. The base three were u0 δὲ->ομοιωσ [B], u1 ὁμοία αὐτῇ->αγαπησισ [B] and u2 Ἀγαπήσεις->om. [B]. At fa9e858, ὁμοία αὐτῇ->ομοιωσ resolves to the same lemma (lexical_same); om.->δὲ is function_words; 'ομοια αὕτη' is classified orthographic",
+    "22:37: 8 findings on both sides. u6 ψυχῇ->ισχυι changes witnesses [33, Θ] -> [33] (singular False -> True). u7 changes 'ισχυι σου και εν ολη τη' [13] -> 'και εν ολη τη ισχυι σου' [13, Θ] (singular True -> False)",
+    "Summary deltas for the Matthew 22 run: apparatus.variants 321->320, content 158->156, orthographic 69->70, translation_impact 128->125, lexical_same 18->19, words_by_method adopted:statistical 118->117, reading:prefix_rule_fallback 66->65",
+    "The trial-int worktree code gives the same deltas (prefix_rule 67->66)",
+    "Pinned English 22:39 reads 'A second is like it: ...', with no 'And'"
+   ],
+   "qualification": "Measured with the 2bebbc3 trilingual code and with the trial-int code, whose Round C patch versions were not established. The run covered chapter 22 only, so whole-book counts were not measured. The English check runs on Matthew in none of the Round C gate checks."
+  },
+  {
+   "id": "C6-compare-quotations",
+   "claim": "compare and quotations change only at 22:39. In the compare run with default options (NT apparatus hidden), only the 22:39 row changes, and status counts stay the same. Among the quotation records, 'matthew 22:37-38' is identical, while 'matthew 22:39' changes its Greek text and the n-gram coverage against Lev 19:18.",
+   "source": "own",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "compare.compare_chapter(ctx,'matthew',22), 2bebbc3 code, Bridge and Lemmatizer built in memory, open_only. The only differing row is [22,39]: langs.greek.text and refs[0].text lose δὲ; pairs.lat-grc.length b_tokens 10->9, ratio 1.0->1.1111, relative 1.1111->1.2346. Outlier stays False, pair status stays aligned, and status_counts are equal",
+    "quotations.quotation_index(nt_books=['matthew'], ot_books=['leviticus','deuteronomy']) gives 59 records on both sides. 'matthew 22:37-38' has 0 differing paths. 'matthew 22:39' changes texts.greek[0].text; the candidate leviticus 19:18 (ngram+swete) has detection nt_tokens 10->9 and coverage 0.6->0.6667 (covered 6); analysis greek_tokens.nt_only loses 'δε'; segment.forms changes"
+   ],
+   "qualification": "The OT shingle index was restricted to Leviticus and Deuteronomy, so the absolute coverage numbers in a full 'quotations' run may differ. The direction of the change does not depend on that restriction. With --include-nt-apparatus, the apparatus units at 22:37/39 would also differ in compare rows; that option was not run."
+  },
+  {
+   "id": "C7-caches-manifests",
+   "claim": "After the merge the lemmatizer caches are rebuilt and the bridge cache is reused, and every product records a different Greek-exports digest in its inputs. The lemmatizer cache key includes the export content, so the cache is rebuilt. The rebuilt Greek tables differ only in the δέ entry, and δέ stays unresolved. The bridge cache is keyed on the pack only. The exports/greek rollup (sha256, bytes) recorded in run inputs changes in every product of any run that reads the merged exports.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "lemmatize.fingerprint (2bebbc3) includes per language the count and a rollup of text digests of every *_Critical_Text.json. A Greek-only Lemmatizer trained in memory on the main checkout vs the overlay gives exports.greek digest dc33ae6d... vs a8037242.... In the tables, greek/accented differs in exactly one key: 'δέ' [None, 0.2488->0.2489, 1501, '']. resolve('greek','δὲ') is None on both sides. The stats are equal",
+    "bridge.source_info is the pack fingerprint plus algorithm_version plus pack_rights. The PR does not touch Saints-Concordance-Pack",
+    "manifest.exports_inputs gives one rolled-up record 'exports/greek' (files, bytes, sha256 over 'rel\\tsha256\\tsize'). It appears in manifest.json, summary/english-*.json, summary/compare-*.json, the compare per-chapter *_Trilingual.json.gz and TRILINGUAL-SUMMARY.md (string present in owner-tq/base outputs). It does not appear in the English detail .json.gz",
+    "Export size: 914222 bytes at 2bebbc3, 911351 at af43c10/60e472c, 912953 at fa9e858. The rolled-up bytes therefore drop by 2871 or by 1269"
+   ]
+  },
+  {
+   "id": "C8-measure-py",
+   "claim": "measure.py's text records for 'matthew 22:39' greek would change from [22,39,60] to [22,39,57]. Status, reason and counts are unchanged. This happens only when measure.py reads the merged exports, which is the default root in a full checkout.",
+   "source": "own",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "merge-run/after_3f01b97.json: text_tvtms/text_none 'matthew 22:39' greek = ['aligned','one_to_one',[[22,39,60]],[]]",
+    "len('Δευτέρα δὲ ὁμοία αὐτῇ· Ἀγαπήσεις τὸν πλησίον σου ὡς σεαυτόν.') = 60 and len('Δευτέρα ὁμοία αὐτῇ· ...') = 57. measure.py records list(r)+[len(s)]",
+    "env-sparse.sh sets CTS_TRILINGUAL_EXPORTS_ROOT to the main checkout at 2bebbc3, so the data-a sparse check would not see the change"
+   ],
+   "qualification": "Derived from the string length; measure.py was not run on merged exports."
+  },
+  {
+   "id": "C9-no-code-coupling",
+   "claim": "PR #1's code changes cannot reach the trilingual layer; only its export data can. Neither the trilingual code nor its tests import studio.collator or studio.apparatus_witnesses. The PR adds no import that the trilingual or exporter path loads.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "git grep at 2bebbc3 over studio/trilingual and tests/test_trilingual_*: no import of collator or apparatus_witnesses",
+    "studio/exporter.py imports only .catalog and .db among studio modules",
+    "rights sp-r9 adds CompareRunImportTests, which asserts studio.collator is not imported by an output-writing compare run. The PR does not change exporter.py and adds no module-level imports"
+   ]
+  },
+  {
+   "id": "C10-merge-conflicts",
+   "claim": "Merging PR #1 into the Round C integration should produce no textual conflict. The PR changes 6 paths (the Matthew 22 json/md/tsv, collator.py, apparatus_witnesses.py, test_studio.py). The integration is restricted to studio/trilingual/*, tests/test_trilingual_* and docs/TRILINGUAL-COMPARISON.md, plus files a brief item names, and none of those is a PR path.",
+   "source": "own",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "git diff --name-only 2bebbc3 fa9e858 lists exactly 6 paths",
+    "integrate.js step 6 forbidden-file rule and brief Hard rules",
+    "trial-int staged set (24 files): all trilingual or test_trilingual"
+   ],
+   "qualification": "No integration commit exists yet, since the merge worktree is still at 2bebbc3. No git merge or merge-tree was run, to avoid writing objects. The result rests on disjoint path sets."
+  },
+  {
+   "id": "C11-sparse-checks-blind",
+   "claim": "After a merge, re-running the sparse gate checks (owner, data-a, data-b, reviewers) would test only the trilingual code, which is identical before and after the merge. They read exports from the main checkout at 2bebbc3, not PR #1's export. Only full-checkout runs (the suite check, which uses env.sh) read the merged exports.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "roundc/env-sparse.sh: export CTS_TRILINGUAL_EXPORTS_ROOT=/home/user/saints-critical-text-studio and CTS_TRILINGUAL_PACK_DIR=.../Saints-Concordance-Pack ('read from the main checkout at 2bebbc3, which nobody modifies')",
+    "exports.default_exports_root(): the environment variable if set, else catalog.STUDIO_ROOT (the checkout running the code)",
+    "integrate.js CHECKS: suite runs in mode 'full'; owner, data-a and data-b run in mode 'sparse'; all reviewers and refuters run sparse"
+   ]
+  },
+  {
+   "id": "R1-intf-2237",
+   "claim": "Reviewer: at 22:37 Θ and 13 retain soul and add strength; 33 substitutes strength (INTF verse-level TEI).",
+   "source": "reviewer",
+   "verdict": "cannot_check",
+   "evidence": [
+    "External INTF NTVMR TEI not fetched, per the rules",
+    "The PR export at fa9e858 records exactly this: slot -1 'ψυχῇ'->'ισχυι' [33]; slot -1 'om.'->'και εν ολη τη ισχυι σου' [13 (f¹³), Θ (038)]; Θ also listed under 'om.' of τῇ at slot 18. The stored witness strings quoted in integration_notes.md:889-891 agree"
+   ],
+   "qualification": "Consistency with the stored witness strings is shown. Agreement with the INTF transcription is not verified."
+  },
+  {
+   "id": "R2-intf-2239",
+   "claim": "Reviewer: at 22:39 B first hand reads αγαπησις, the corrector αγαπησεις, both with the verb present.",
+   "source": "reviewer",
+   "verdict": "cannot_check",
+   "evidence": [
+    "External INTF data not fetched",
+    "The stored B (03) string has 'αγαπησισ'. At fa9e858 the export lists αγαπησισ [B] under disregarded slot 3 as 'Koine/Uncial itacistic spelling' of Ἀγαπήσεις, so the verb is no longer reported as omitted"
+   ]
+  },
+  {
+   "id": "R3-weights",
+   "claim": "Reviewer and PR body: the δὲ unit has omission weight 3.91 vs inclusion 3.14 and unit confidence .836, and the engine now omits δὲ.",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "PR export at af43c10/60e472c/fa9e858, verse 39: slot 1 lemma 'om.' [B (03), א (01), SRGNT, Nestle1904, THGNT, Tisch8, WH1881] confidence 0.836. Variant 'δὲ' weight_sum 3.14. Rationale: \"Adopted 'om.' ... (weight 3.91, confidence 84%) over δὲ\". Verse confidence 0.828 (base 0.395). critical_text 'Δευτέρα ὁμοία αὐτῇ· Ἀγαπήσεις τὸν πλησίον σου ὡς σεαυτόν.'"
+   ],
+   "qualification": "Read from the regenerated export only. I did not replay the engine; another lens covers that."
+  },
+  {
+   "id": "R4-no-english-update",
+   "claim": "Reviewer: this is a proposed Greek editorial change, with no English update.",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "Pinned English 22:39 'A second is like it: ‘You shall love your neighbor as yourself.’' has no 'And'",
+    "integration_notes.md:937 recorded that the English does not render δὲ",
+    "The English check gives no δὲ finding on either side (see C5)"
+   ],
+   "qualification": "Scoped to the English-check rules and the pinned text. The translation judgement itself is the owner's."
+  },
+  {
+   "id": "R5-other-records",
+   "claim": "PR body: the raw witness strings match the previous export throughout the chapter, and all 44 other verse records match.",
+   "source": "pr_body",
+   "verdict": "confirmed",
+   "evidence": [
+    "2bebbc3 vs fa9e858 export: 46 verses each; 44 records identical; witness_readings identical for all 46; top-level difference only in updated_at (2026-11-25T00:07:44Z -> 2026-12-06T13:51:13Z). The same holds at 60e472c"
+   ]
+  },
+  {
+   "id": "R6-matt-11-10",
+   "claim": "Reviewer's Matthew 11:10 confirmations and the Mark/Matthew/Luke precision.",
+   "source": "reviewer",
+   "verdict": "cannot_check",
+   "evidence": [
+    "Outside this lens (PR #1 and Round C interaction); not examined here. External sources (die-bibel.de, Hebrew/Greek editions) not fetched"
+   ]
+  },
+  {
+   "id": "M1-base-b03",
+   "claim": "Main session: at 2bebbc3, B (03) at Matt 22:39 was misaligned (ομοιωσ on δὲ, αγαπησισ on ὁμοία αὐτῇ, om. on Ἀγαπήσεις), with raw om. 3.91 vs δὲ 3.14 and the δὲ unit at 0.403. At Matt 22:37 Θ was recorded with 33 as ψυχῇ->ισχυι and 13 as an insertion.",
+   "source": "main_session",
+   "verdict": "confirmed",
+   "evidence": [
+    "2bebbc3 export v39: slot 1 lemma 'δὲ' conf 0.403; 'om.' [א, SRGNT, Nestle1904, THGNT, Tisch8, WH1881] weight 2.93; 'ομοιωσ' [B (03)] 0.98 (2.93+0.98=3.91); rationale 'δὲ ... weight 3.14'. Slot 2 variant 'αγαπησισ' [B]; slot 3 'Ἀγαπήσεις' -> 'om.' [B] 1.1; verse conf 0.395",
+    "2bebbc3 export v37: slot -1 'ψυχῇ'->'ισχυι' [33, Θ (038)] 0.0; slot -1 'om.'->'ισχυι σου και εν ολη τη' [13 (f¹³)] 0.0; verse conf 0.519"
+   ]
+  }
+ ],
+ "pr_observations": [
+  {
+   "id": "O1-snapshot-skips",
+   "severity": "major",
+   "file": "studio/trilingual/vendored/public_snapshot.json",
+   "observation": "Merging PR #1 changes a committed Greek export, so the exports no longer equal the vendored public snapshot (pinned to GitHub main 8cba0d5). On the merged tree, every snapshot-gated exact-count trilingual test silently becomes a 'local mode' skip. This holds on GitHub CI and in any full checkout. As a result, the Round C integration's suite check would lose most of its real-data exact assertions, and its counts would not match the brief's baselines ('ci312 1051 OK (skipped 346)').",
+   "evidence": "GitHub Actions on fa9e858: Ran 1055, OK (skipped=368), 22 'local mode' skips naming 'greek 05_Salvation/44_Matthew: file contents differ from the public snapshot'. At 2bebbc3: Ran 1052, OK (skipped=346), 0 local-mode skips. Recomputed digests: Greek cd881b70 (fa9e858) / cb58bb58 (af43c10, 60e472c) vs pinned 41711cf8.",
+   "suggestion": "If PR #1 is merged before the push, also run the trilingual real suite on the merge commit with CTS_TRILINGUAL_EXPORTS_ROOT pointing at the unchanged 2bebbc3 exports (the main checkout, as env-sparse.sh does), so the exact assertions still run. Report the extra skips on the merged-export run as expected, with this cause. Whether to re-pin public_snapshot.json to a feature-branch commit or leave local mode until the PR reaches main is an owner decision. Do not re-pin as part of Round C."
+  },
+  {
+   "id": "O2-forbidden-check-base",
+   "severity": "major",
+   "file": "/tmp/claude-0/s/053848108704/scratchpad/work/roundc/integrate/integrate.js",
+   "observation": "integrate.js hard-codes BASE=2bebbc3 for the integrator's forbidden-file check, the repair loop's check, and every reviewer's 'git diff ${BASE} ${sha}' (the seams lens checks 'forbidden files untouched'). If the main session merges FETCH_HEAD containing PR #1 and then re-runs this gate unchanged, the diff will show studio/collator.py, studio/apparatus_witnesses.py, tests/test_studio.py and Saints-Greek-Critical-Text/.../44_Matthew_22_*. Those are on the hard-rule list ('Never edit ... the collator ... apparatus_witnesses', 'Never write ... Saints-*-Critical-Text/'), and the gate would raise blocker or major findings for a legitimate merge.",
+   "evidence": "integrate.js: const BASE = '2bebbc3...'; integrator step 6 uses 'git diff --cached --stat ${BASE}'; repairPrompt and reviewPrompt use 'git diff ${BASE} ${sha}'. git diff --name-only 2bebbc3 fa9e858 lists exactly those 6 paths.",
+   "suggestion": "Finish and gate the integration on 2bebbc3 first, then merge FETCH_HEAD as the last step. For any gate re-run after the merge, compute the forbidden-file check as git diff FETCH_HEAD <merge sha>, which should equal the integration's own paths. Check that git diff <integration sha> <merge sha> equals exactly the PR's 6 paths. Set BASE to the new feature-branch head rather than 2bebbc3. The merge commit needs its own message with the attribution trailers."
+  },
+  {
+   "id": "O3-sparse-checks-do-not-see-pr",
+   "severity": "minor",
+   "file": "/tmp/claude-0/s/053848108704/scratchpad/work/roundc/env-sparse.sh",
+   "observation": "extra.md item 9 says 'merge FETCH_HEAD and re-run the gate checks'. Five of the gate's checks (owner, data-a, data-b, reviewers, refuters) read exports from the main checkout at 2bebbc3, so a re-run neither exercises nor detects the PR's export change. The trilingual code is byte-identical between the integration commit and the merge commit, because the PR touches no trilingual file. These re-runs would therefore repeat earlier results.",
+   "evidence": "env-sparse.sh sets CTS_TRILINGUAL_EXPORTS_ROOT=/home/user/saints-critical-text-studio (HEAD 2bebbc3). In integrate.js only the 'suite' check is mode 'full'.",
+   "suggestion": "After a merge, re-run only the full suite (see O1), the forbidden-file check against the new base (O2), and a targeted Matthew check on the merged exports: English Matthew 22, compare Matthew 22 (with and without --include-nt-apparatus) and quotations for Matthew 22:37-39. Compare the results with the expected differences in O6. Do not git pull the main checkout while sparse checks are running, because it is their exports root."
+  },
+  {
+   "id": "O4-docs-staleness",
+   "severity": "minor",
+   "file": "/tmp/claude-0/s/053848108704/scratchpad/work/roundc/integrate/extra.md",
+   "observation": "extra.md item 9 has the integrator list four Matt 22 items as pre-existing at 2bebbc3 in the final report and the docs' owner list: the B (03) alignment with 'voting consequence for the δὲ unit left OPEN', the Θ mis-record, 33 under 'om.' at 37 slot 12, and αὕτη folded at 39 slot 2. PR head fa9e858 addresses all four in the export. 33 now reads τῇ at slot 12, 'ομοια αὕτη' [13, 1424, 565, 892, TCGNT, WH1881] is separate, and δὲ is omitted at 0.836. integration_notes.md also carries base values (v39 0.395, δὲ 0.403).",
+   "evidence": "fa9e858 export: v37 slot 12 variant 'τῇ' now includes 33; v39 slot 2 variants 'ομοιωσ' [B], 'ομοια αὕτη' [6 witnesses], 'ομοια ταυτη' [D]; v39 slot 1 lemma 'om.' 0.836.",
+   "suggestion": "Word the docs owner list against the PR state. If not merged: 'proposed in draft PR #1 (head fa9e858); 2bebbc3 export unchanged'. If merged before the push: 'addressed by PR #1 (merge <sha>)', and drop 'OPEN' and 0.395. Re-check the PR head SHA right before writing, because it moved three times in about 20 minutes."
+  },
+  {
+   "id": "O5-expected-diffs",
+   "severity": "note",
+   "observation": "These output differences are expected after a merge and should be pre-registered, so that an 'unexplained change' rule (integrate.js data-a and data-b) does not flag them. English Matthew: 22:39 findings 3->0 and 22:37 singular flags swapped, plus book-summary deltas. compare Matthew 22:39: text, and lat-grc length b_tokens 10->9, ratio 1.0->1.1111, relative 1.1111->1.2346. Quotations 'matthew 22:39': texts.greek and Lev 19:18 coverage 0.6->0.6667, nt_tokens 10->9, nt_only without δε. 'matthew 22:37-38' is unchanged. measure.py matthew 22:39 greek text length goes 60->57, statuses unchanged. In every run on merged exports, the exports/greek inputs record (sha256, bytes -1269 at fa9e858) differs in manifest.json, summary/*.json, the compare per-chapter json.gz and TRILINGUAL-SUMMARY.md.",
+   "evidence": "In-process runs (2bebbc3 code, python3 -B, nothing written) on the main checkout vs an overlay root holding fa9e858's export: <scratch>/pr-integration/en_base.json, en_pr4.json, cq_base.json, cq_pr4.json. after_3f01b97.json entry [[22,39,60]].",
+   "suggestion": "Attach this list to any post-merge check prompt, attributed to 'PR #1 (head <sha>)' rather than to a Round C stream."
+  },
+  {
+   "id": "O6-cache-rebuild",
+   "severity": "note",
+   "observation": "The first run after a merge rebuilds every lemmatizer cache (CLI caches and the CI/test cache copies), because the fingerprint includes the Greek exports digest. The rebuilt model differs only in the δέ statistic (share 0.2488->0.2489), which stays unresolved, so lemma resolution is unchanged. The bridge cache is reused. Expect one-off cold timings: reused=false and a longer first suite run. Expect no change in results.",
+   "evidence": "lemcmp.py: tables differ in exactly one key 'δέ'; stats equal; fingerprint exports.greek dc33ae6d -> a8037242. bridge.source_info is keyed on the pack only.",
+   "suggestion": "Do not compare cold/warm timings or 'reused' flags across the merge boundary."
+  },
+  {
+   "id": "O7-moving-head",
+   "severity": "minor",
+   "observation": "The task text, extra.md and the PR body describe af43c10 (2 commits). The PR is now at fa9e858 (4 commits), with further export and code changes since 60e472c (37 slot 12, 39 αὕτη, alignment notes in 'analysis' with INTF URLs). Another process keeps fast-forwarding refs/remotes/review/pr1.",
+   "evidence": "reflog af43c10 -> 60e472c -> fa9e858. PR updated_at 2026-12-06T14:02:30Z.",
+   "suggestion": "Record findings against explicit SHAs. Before any merge of FETCH_HEAD, re-run git diff --name-only 2bebbc3 <head> and confirm it is still the same 6 paths."
+  },
+  {
+   "id": "O8-alpha-ute-invisible",
+   "severity": "note",
+   "file": "studio/trilingual/english.py",
+   "observation": "The English check folds the newly separated 'ομοια αὕτη' reading back into the lemma as 'orthographic', because classify_unit compares accent-insensitive gk_ortho keys. The PR's demonstrative-vs-pronoun distinction is therefore invisible in English-check counts. No finding is lost, since both words are function words.",
+   "evidence": "classify_unit('ὁμοία αὐτῇ','ομοια αὕτη') = orthographic (fa9e858 export, 2bebbc3 code); English summary orthographic 69->70.",
+   "suggestion": "No Round C action. Optionally list it next to the existing 'pronoun contrasts invisible to all three tools' owner item."
+  }
+ ],
+ "extra_findings": [
+  "New Round C patches appeared after the task text was written: output-safety sp-r9 (13:41) and rights-r5 sp-r9 (13:43). Both pass git apply --check on 2bebbc3 and on every PR head; stats-cache sp-r10 and cli-versions sp-r8 did not exist yet.",
+  "At fa9e858 (and at 60e472c), the verse 39 'disregarded' slot-3 entry lists the BHP form with a leading typographic quote, '‘ἀγαπήσεις'. At 2bebbc3 it was 'ἀγαπήσεις', and the reason changed from 'Spelling variant pooled before the vote' to 'Koine/Uncial itacistic spelling'. This is cosmetic only, and outside this lens.",
+  "At fa9e858 the trilingual exports reader (exports.py:1044) reads the new 'analysis' entries ('reviewed manuscript alignment' notes with INTF URLs) into verse records, and VerseRecord.to_dict includes them. They did not appear in the compare rows or quotation records in my runs, and I did not trace any other product.",
+  "GitHub Actions on fa9e858 passed on both 3.12 and 3.13 for push and pull_request events (4 jobs).",
+  "The main checkout /home/user/saints-critical-text-studio remained clean at 2bebbc3 throughout. I created no worktree. Scratch outputs are in /tmp/claude-0/s/053848108704/scratchpad/work/pr1-review/pr-integration/: scripts classify.py, run_english.py, run_english2.py, run_cq.py, lemcmp.py, lemcmp2.py, snapdigest.py and snapcheck.py; results en_*.json, cq_*.json and cilogs/*.log; and overlay/, a symlink exports root holding fa9e858's Matthew 22 export."
+ ],
+ "method_notes": "Read-only throughout. No checkout, commit or git config change in /home/user/saints-critical-text-studio, and I created no worktree. The git apply checks used temporary GIT_INDEX_FILE indexes in my scratch dir (read-tree plus apply --cached --check, which writes no objects). The indexes were removed afterwards.\n\nProduct effects were measured in process with python3 -B and PYTHONDONTWRITEBYTECODE=1. I ran the 2bebbc3 trilingual code (the main checkout), and also the trial-int worktree code for the English check. English check, compare, quotations and the lemmatizer were built with no cache paths, so nothing was written. The PR export came from a symlink overlay root under my scratch dir, which reuses every other export from the main checkout.\n\nGitHub was used for GETs only: pull metadata, branch head, check-runs and job logs. No external web pages were fetched. INTF and other external claims are marked cannot_check.\n\nThe PR head moved from af43c10 to fa9e858 during the review. Path overlap and apply checks were repeated at all heads; export-level effects are measured at fa9e858, and the af43c10/60e472c export was also diffed.\n\nNot run: the full test suite, the CLI with output folders, compare --include-nt-apparatus, and a full-OT quotations index.\n\nPossibly worth remembering, from this session's measurements: committing any change to a Greek export flips all public-snapshot-gated trilingual tests to local-mode skips (CI: +22 skips). env-sparse.sh pins the exports root to the main checkout at 2bebbc3. No memory was saved and none was needed for this task."
+}

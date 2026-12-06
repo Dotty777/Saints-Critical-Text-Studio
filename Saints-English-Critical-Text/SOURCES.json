@@ -1,0 +1,2558 @@
+{
+ "schema": "saints-english-critical-text/sources/1",
+ "description": "Provenance of every file in Saints-English-Critical-Text: each file is an unchanged copy of the git blob at the pinned commit of the owner's source repository (git hash-object <dest_path> == git_blob_sha1).",
+ "licence": "none granted: the owner's own text; not covered by the Studio's licence (see NOTICE.md)",
+ "sources": [
+  {
+   "key": "greek-saints-english",
+   "label": "Saints English (the official Saints English, translated from the Greek)",
+   "folder": "Greek-Saints-English",
+   "repository": "Dotty777/Greek-Translation",
+   "commit": "9bd952d74c86baacf14e3753d67842393f0d0e69",
+   "repository_url": "https://github.com/Dotty777/Greek-Translation",
+   "books": 70,
+   "verse_records": 34523,
+   "files": [
+    {
+     "source_path": "1-chronicles/1-Chronicles.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-chronicles/1-Chronicles.txt",
+     "git_blob_sha1": "b50bc89c7c2565ec2c45503788e601d93f094574",
+     "sha256": "7c8e7fc4b05cfeb86e684359b2b2245ff1e061899b007db13fb67415467b8a6f",
+     "size": 103708
+    },
+    {
+     "source_path": "1-chronicles/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-chronicles/verses.json",
+     "git_blob_sha1": "2101f758b42ee75471f73d6e75912dbe9090a35b",
+     "sha256": "2f3b41f3542698e2808137f822d03f704f8fc1dff5d4ced8cee815289c2ef730",
+     "size": 333264
+    },
+    {
+     "source_path": "1-corinthians/1-Corinthians.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-corinthians/1-Corinthians.txt",
+     "git_blob_sha1": "b042ff9f61606003ab73fa5f23ec4c6c4d3e0d1b",
+     "sha256": "b99b2926bdeebce8016339d10ce553772aeec59c4c33801a6c0c35c78cea13f9",
+     "size": 51165
+    },
+    {
+     "source_path": "1-corinthians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-corinthians/verses.json",
+     "git_blob_sha1": "5b11184ef872b9480dc4a1e7b63b078173f85545",
+     "sha256": "0137d56de15cae418bd683e86957dae74075a08822426646364cba9d7e84e66e",
+     "size": 162936
+    },
+    {
+     "source_path": "1-john/1-John.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-john/1-John.txt",
+     "git_blob_sha1": "deaf4e3bdaf2cb05a8bf71ba475f1988a9201214",
+     "sha256": "daeb3e341b53c3a6653d90312681cd493c195c062fe54260a335c4273ba86902",
+     "size": 14016
+    },
+    {
+     "source_path": "1-john/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-john/verses.json",
+     "git_blob_sha1": "d5165122b8928b87c7fc9b31f9e9d1249e6b44c7",
+     "sha256": "dee1f216d5ef58b7c8bbb7cd718e3ac42bde3e3beac8f44eadbb8be338c1e5de",
+     "size": 41656
+    },
+    {
+     "source_path": "1-kings/1-Kings.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-kings/1-Kings.txt",
+     "git_blob_sha1": "a319e8ab61ce331c81850169cdaffba475e01210",
+     "sha256": "f0a771127635eea1eae0a36ebc901f9589e9ce71174cbc4ea8dafec9c453efb9",
+     "size": 125620
+    },
+    {
+     "source_path": "1-kings/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-kings/verses.json",
+     "git_blob_sha1": "00f7db4eede7e186cc8b7986b2249079495b4cc2",
+     "sha256": "4507bb462ae060708641d3eba087a3ca39cb6b8ce0e460e38a8be4bb34f9498d",
+     "size": 357508
+    },
+    {
+     "source_path": "1-maccabees/1-Maccabees.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-maccabees/1-Maccabees.txt",
+     "git_blob_sha1": "f2d4b7111140f6726db49e22fde8eb740334ef06",
+     "sha256": "43c2c1fe1521fbd575bc5eb40ac398b6a8094dd864ca2415af09252c6d23f39a",
+     "size": 117644
+    },
+    {
+     "source_path": "1-maccabees/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-maccabees/verses.json",
+     "git_blob_sha1": "41754e1990877ca2270f272220676773bd179b3c",
+     "sha256": "29c83bbc4b58b9eeeee0675768e1f40a0b0b7a0e01249a146d64ee573b42b8af",
+     "size": 356558
+    },
+    {
+     "source_path": "1-peter/1-Peter.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-peter/1-Peter.txt",
+     "git_blob_sha1": "b9a868f544ce6dec6ca4c7565bc9275e574312e4",
+     "sha256": "0311561d7b051f67136e5fe6ae424c1e4813ce8d3f0eadc5c3f0759e256adffa",
+     "size": 14178
+    },
+    {
+     "source_path": "1-peter/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-peter/verses.json",
+     "git_blob_sha1": "a94a3d7b44548a8da0ac148e194adcdcbe63c01d",
+     "sha256": "be68fe6d6baa5c436ba75b0cb3677325dc057917a11074d168e2dbc65debce5f",
+     "size": 42084
+    },
+    {
+     "source_path": "1-samuel/1-Samuel.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-samuel/1-Samuel.txt",
+     "git_blob_sha1": "82d26283faad616070340f06b6bc03398764ce34",
+     "sha256": "c85e57eaf51c19a7cfb19ed2b2b28ade487a5717105df677d50c5799a9e2a4d2",
+     "size": 121335
+    },
+    {
+     "source_path": "1-samuel/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-samuel/verses.json",
+     "git_blob_sha1": "c7606f25f6b3fcff60b173f36fe520dbb050a540",
+     "sha256": "093f77c98b26561250b7fcc736fc1c0ad239dca806899dfb62fb33b897f99b66",
+     "size": 345764
+    },
+    {
+     "source_path": "1-thessalonians/1-Thessalonians.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-thessalonians/1-Thessalonians.txt",
+     "git_blob_sha1": "2d590c09eed308259b45b0152c245e68393c0d0b",
+     "sha256": "862ca203428df170ffdec1518667d3eef6ff8b09149acc21614db8892097a081",
+     "size": 10618
+    },
+    {
+     "source_path": "1-thessalonians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-thessalonians/verses.json",
+     "git_blob_sha1": "b38e8fb5397287f6648d6fd67faa7348d226bd1b",
+     "sha256": "9e381d119827a5f978b5545047b5c3b4a91c1f362a0406a652ccb7b91734fc71",
+     "size": 33684
+    },
+    {
+     "source_path": "1-timothy/1-Timothy.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-timothy/1-Timothy.txt",
+     "git_blob_sha1": "ccf189c09b1801e66757367747184f78b65183c7",
+     "sha256": "e2a215bfa21a7ae06556b31c027403b956e9658e38aaa03c3defd341a133c6a5",
+     "size": 13501
+    },
+    {
+     "source_path": "1-timothy/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/1-timothy/verses.json",
+     "git_blob_sha1": "02e0778c9eed12dfc0a8ca4552efbd5537e5a20b",
+     "sha256": "9004d125ab3a7174350b77cbee990feb6a90d32c5372a58329a8b7eedb9c9ba4",
+     "size": 42226
+    },
+    {
+     "source_path": "2-chronicles/2-Chronicles.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-chronicles/2-Chronicles.txt",
+     "git_blob_sha1": "d6491b70859c55997a96986189ac4e129f71ef8d",
+     "sha256": "30092d2ac343600452df9f30a0810c462b97ef80963e95d3bfebba7c6ce0c789",
+     "size": 133352
+    },
+    {
+     "source_path": "2-chronicles/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-chronicles/verses.json",
+     "git_blob_sha1": "c1c5ed31124f98b1fba4823ec02afc0aee20f582",
+     "sha256": "fef99a8cf81b94d7a7bbc42fd70c26ac6097b22e0d42e3b83145fdc01b17164c",
+     "size": 381375
+    },
+    {
+     "source_path": "2-corinthians/2-Corinthians.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-corinthians/2-Corinthians.txt",
+     "git_blob_sha1": "2cc830266d317688040f146fc705d5d9b8d38b30",
+     "sha256": "09b70489f251fe7bdcf25930fced51164d8a37a2a4500f4161dc2a7a21184116",
+     "size": 33389
+    },
+    {
+     "source_path": "2-corinthians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-corinthians/verses.json",
+     "git_blob_sha1": "2b83f1dc75d862ddb0a0a9fdbdbd63fc2682c346",
+     "sha256": "df459b5d07b063cee9f65ff9ff3d38c9a8a19e1dd527d21cc8e01f30f49b9b0a",
+     "size": 103008
+    },
+    {
+     "source_path": "2-john/2-John.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-john/2-John.txt",
+     "git_blob_sha1": "5242153a92bd3dfdf77b44818dc6d1f5995d0e5a",
+     "sha256": "f7e15eab34e7325d83a5ff8e6e8d3d9466b0adf7028528419cc1dfe0f3414404",
+     "size": 2248
+    },
+    {
+     "source_path": "2-john/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-john/verses.json",
+     "git_blob_sha1": "e308b9b59c710654550948423929144f2c156896",
+     "sha256": "2f500a9c6ba2c746664d3c8356150c1a2085664da8f78a0f2faca3be1d802b7e",
+     "size": 5684
+    },
+    {
+     "source_path": "2-kings/2-Kings.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-kings/2-Kings.txt",
+     "git_blob_sha1": "e35d72f569b9b7be5db244983d5cb89c52bf5044",
+     "sha256": "24925c2ae3a264d19cf2e6e5001e7f8bd1f33372f5e4a283f562cc3a21b753b0",
+     "size": 116611
+    },
+    {
+     "source_path": "2-kings/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-kings/verses.json",
+     "git_blob_sha1": "2cd20f65a020ea02f6ccdda727d47c2feb2dbb55",
+     "sha256": "b4a8fe8bda1a8decb3addb817883f90d1539ee50f1a91dd44d5d5a20c02344c7",
+     "size": 327986
+    },
+    {
+     "source_path": "2-maccabees/2-Maccabees.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-maccabees/2-Maccabees.txt",
+     "git_blob_sha1": "4c5e9637441a7e78fcaf474a6fea11941d8d6ba8",
+     "sha256": "a855c863534a02f41c7680b3cf5ff49dc8899cd6d317f6dc646ef23d8c591f44",
+     "size": 88343
+    },
+    {
+     "source_path": "2-maccabees/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-maccabees/verses.json",
+     "git_blob_sha1": "7f54b48b4e284348aa8918b1cb14cd4300d227c2",
+     "sha256": "4748eb2422bf0bcdbf16d1292dd94f486c21ff54ae7590fdd2c98590f87fbc1d",
+     "size": 250484
+    },
+    {
+     "source_path": "2-peter/2-Peter.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-peter/2-Peter.txt",
+     "git_blob_sha1": "1becdfbcfff81b8273500843e9065949b838d14c",
+     "sha256": "588c31e996604155fa49938bfd5f2e0401ed903b567bc3af947b906d69253d30",
+     "size": 9488
+    },
+    {
+     "source_path": "2-peter/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-peter/verses.json",
+     "git_blob_sha1": "4f2eb3a0b1cf30ce38641beba7e29ef2747f24e1",
+     "sha256": "1a789e704311262f1d5316d6deccad6f85405f27c027c5aba64769bce2472e01",
+     "size": 26688
+    },
+    {
+     "source_path": "2-samuel/2-Samuel.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-samuel/2-Samuel.txt",
+     "git_blob_sha1": "7350f0fd6fdbaa3852329228254d920df408a8ca",
+     "sha256": "9f86b665d7a38c630f290442bfca679e41c28da2c72cd7616fcb5aae2c2c953d",
+     "size": 106227
+    },
+    {
+     "source_path": "2-samuel/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-samuel/verses.json",
+     "git_blob_sha1": "45c2375e2a91962e0f2b548c746560498b9b39f5",
+     "sha256": "25f6b9b46cbfe4dc3a30a600e85b906faec5a2f7b647a94aba6575298e5d1b9d",
+     "size": 304357
+    },
+    {
+     "source_path": "2-thessalonians/2-Thessalonians.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-thessalonians/2-Thessalonians.txt",
+     "git_blob_sha1": "a0f1740a3862de19f3c362f089994d537e41c792",
+     "sha256": "b87ccd20d009ba456127f99ce9f7a700916a39b127f00854db0065e6249f0b08",
+     "size": 6373
+    },
+    {
+     "source_path": "2-thessalonians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-thessalonians/verses.json",
+     "git_blob_sha1": "288f9670bb220cb4f5261ed43123800cbf81f400",
+     "sha256": "8a72493acb3910b1fb9893f78c007f352792e1c7cbaf0ceff17d3f424a9f10c3",
+     "size": 19090
+    },
+    {
+     "source_path": "2-timothy/2-Timothy.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-timothy/2-Timothy.txt",
+     "git_blob_sha1": "9b9ec4183c05befc422546caea10abe424cbd3b3",
+     "sha256": "9e978c34e98ec1d4c0086100ff6b28c52b2a1d8e22bb9194ccc98e1dd9a3f7e4",
+     "size": 9772
+    },
+    {
+     "source_path": "2-timothy/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/2-timothy/verses.json",
+     "git_blob_sha1": "5610758e3fe600b3819a62671c01cc6ce2458b60",
+     "sha256": "fe8503b48ef11eed599982e862be9fa79a9106c22724a77618bbbfa30ece373f",
+     "size": 30428
+    },
+    {
+     "source_path": "3-john/3-John.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/3-john/3-John.txt",
+     "git_blob_sha1": "9816d683aecf3e3cfad1112e00f47852fe53ab3a",
+     "sha256": "97efb59c1c1b1f1949bf6bd1e45e0fca479db8faf69699debc0308105247f86d",
+     "size": 2306
+    },
+    {
+     "source_path": "3-john/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/3-john/verses.json",
+     "git_blob_sha1": "4f1d47f6a6209d1776fd733aa7ac1074b81231a4",
+     "sha256": "2487bf86a3981fe7708109504143a8b4a7f338e6e99d8d1f6431bda57b6f417b",
+     "size": 6046
+    },
+    {
+     "source_path": "acts/Acts.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/acts/Acts.txt",
+     "git_blob_sha1": "76e5e543e37894664e67f6c042eb782eea9eaaef",
+     "sha256": "e22e964768837886635d6c4069c26474ed91167e64e43fe061feff7231e2c594",
+     "size": 126968
+    },
+    {
+     "source_path": "acts/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/acts/verses.json",
+     "git_blob_sha1": "e42eed0ff911e6ca2f0d5092fd38b496138ca58e",
+     "sha256": "40897b4d84d5da62b034d4f73973d0e505ac1239df20fa29ae6e4fe8115a8fa8",
+     "size": 382488
+    },
+    {
+     "source_path": "amos/Amos.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/amos/Amos.txt",
+     "git_blob_sha1": "161d39fef1cbcde1a58429dcf7b20f811e7a7d04",
+     "sha256": "442fdb7517077e11991256b91c76da69ed4dda0119e2fe3e3202f36ab182dc5b",
+     "size": 21968
+    },
+    {
+     "source_path": "amos/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/amos/verses.json",
+     "git_blob_sha1": "93448e10e7339f7c6765e364f1d20b7cf7aadc88",
+     "sha256": "d06d73541befd466a733f8aa11686a07716d926824df4e565f602819349ee5ef",
+     "size": 63494
+    },
+    {
+     "source_path": "colossians/Colossians.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/colossians/Colossians.txt",
+     "git_blob_sha1": "ed039bb4a6c9db7141edfe352a7e24ccc2e14674",
+     "sha256": "37a9faef7da43957ac715f1b43ab4ddd5b3763d0cbc7dddcfaceeb1b0f94bcc5",
+     "size": 11745
+    },
+    {
+     "source_path": "colossians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/colossians/verses.json",
+     "git_blob_sha1": "5e135d4d842ec8c19239abac374b1cbb547e0844",
+     "sha256": "fa78e6e4fc92d0e1977b029295cc7a01072cb23482c8b340b752396de9beb463",
+     "size": 35980
+    },
+    {
+     "source_path": "daniel/Daniel.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/daniel/Daniel.txt",
+     "git_blob_sha1": "f50c02098d866fa22e46440c03343c2880118f9e",
+     "sha256": "5f2a4efb230fb09da1673edd6a886d81020c89ed32c59bc3631123f6e240d1dc",
+     "size": 80383
+    },
+    {
+     "source_path": "daniel/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/daniel/verses.json",
+     "git_blob_sha1": "a5f238b35d6182e1e913dff88715e3870fbfb229",
+     "sha256": "41fe27c56d5c0a23e4e970d7beb9376fdb8a55c16721aea1a1cc1b6ac23fe3f8",
+     "size": 222528
+    },
+    {
+     "source_path": "deuteronomy/Deuteronomy.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/deuteronomy/Deuteronomy.txt",
+     "git_blob_sha1": "d6c12be377022d4883a92cff1e87993676ab4332",
+     "sha256": "5fb2f262f00fb073f750ce793fca9eb877df1336f0eb6ad97e5ba261934bc855",
+     "size": 158738
+    },
+    {
+     "source_path": "deuteronomy/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/deuteronomy/verses.json",
+     "git_blob_sha1": "eb8309b456e5b6b87e756a4ff457a02237be00fb",
+     "sha256": "a569a71dacce92f9e966f102723956acd742cbbd0ca4a32741c37544ca81bbcd",
+     "size": 243585
+    },
+    {
+     "source_path": "ecclesiastes/Ecclesiastes.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/ecclesiastes/Ecclesiastes.txt",
+     "git_blob_sha1": "32d1bbe2e816d63feee34c909fc5611ce0e1e7d1",
+     "sha256": "8f49da5055a8ada4b81a5b2869cccb83af9563789bfe852c916809ca44ba5f08",
+     "size": 28812
+    },
+    {
+     "source_path": "ecclesiastes/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/ecclesiastes/verses.json",
+     "git_blob_sha1": "48f381cd900cf9fee506ab8b3eeb02bbfdc242b3",
+     "sha256": "ce7e9557345e71da9a5f5e95e31cc78453b9bbe917ff90ac0dee03d7a5ce6fd9",
+     "size": 88938
+    },
+    {
+     "source_path": "ephesians/Ephesians.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/ephesians/Ephesians.txt",
+     "git_blob_sha1": "2e8c0348d776ef7366b4e3d84dcc291558cfe729",
+     "sha256": "06aff7a2cb793d915f19062a557542e5b4753f999dc2620f55840370a5f0fefc",
+     "size": 17481
+    },
+    {
+     "source_path": "ephesians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/ephesians/verses.json",
+     "git_blob_sha1": "5dff863a35c294f5f0377e58fd6553054c5d06b6",
+     "sha256": "75533aeaa572116eb5d3d9277c983b901383fc093add247c49f006145e41229a",
+     "size": 55478
+    },
+    {
+     "source_path": "esther/Esther.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/esther/Esther.txt",
+     "git_blob_sha1": "35cea03503633028bda31f1eebba2617810cc7d7",
+     "sha256": "7d45a9d5a399f0a7d91acc2adc3915a65088bbfd86e4598d69891a56a3cd8045",
+     "size": 39915
+    },
+    {
+     "source_path": "esther/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/esther/verses.json",
+     "git_blob_sha1": "6df661a54d219eb4f3f340cfca93a84ee8a120ed",
+     "sha256": "f56aa793cef88543fce4ea36fba02f7e1cbae0ba250dd261ea27f50213823590",
+     "size": 111012
+    },
+    {
+     "source_path": "exodus/Exodus.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/exodus/Exodus.txt",
+     "git_blob_sha1": "0190e7c1bc743cf623a89494ca78aa1437e2bb7f",
+     "sha256": "4e233767ce4888906cde41c08e7cd1fdf134d1bac914b0aa8464599c72e84da2",
+     "size": 158932
+    },
+    {
+     "source_path": "exodus/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/exodus/verses.json",
+     "git_blob_sha1": "10d700d84ea79ee19c32481f88ebc6c3d046a975",
+     "sha256": "a52942229abc202d2f6ce2cfff22fe0229d56499e0b94cfff5f53d06fb815bb0",
+     "size": 331143
+    },
+    {
+     "source_path": "ezekiel/Ezekiel.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/ezekiel/Ezekiel.txt",
+     "git_blob_sha1": "abcd9007491ed37604bdb7d5d1247b646ba537c4",
+     "sha256": "079ea270161e49152fbede166998cb5786032a4b112c181f978ae3d2f114a4ab",
+     "size": 189632
+    },
+    {
+     "source_path": "ezekiel/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/ezekiel/verses.json",
+     "git_blob_sha1": "b0ef2643ca9eec85f56f1b44e516672ca81e8b3d",
+     "sha256": "31729286e293686282312c3f4fc3209e3795d00948b39f60cf52bfa5595ab35c",
+     "size": 549181
+    },
+    {
+     "source_path": "ezra/Ezra.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/ezra/Ezra.txt",
+     "git_blob_sha1": "95d2c5551cc3540153868e9d5a7ae921efcebcec",
+     "sha256": "dcde12397653b97e90dc2ab5f76383a97c20f74d38ef8c09e680203aecf3fa51",
+     "size": 38875
+    },
+    {
+     "source_path": "ezra/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/ezra/verses.json",
+     "git_blob_sha1": "7556e4111c7d9cf947f31760284b62f5edca9302",
+     "sha256": "296ecf2cc7e86670eae99db1f718edf88ce13b117ac5aec5cb40f08220b53798",
+     "size": 113340
+    },
+    {
+     "source_path": "galatians/Galatians.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/galatians/Galatians.txt",
+     "git_blob_sha1": "04771506aa1a7504dd818ae9698a54398461f3be",
+     "sha256": "de4603066068890abd3674b431f831b9789d15828ac3e4bbacd9cd1d245def1b",
+     "size": 17601
+    },
+    {
+     "source_path": "galatians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/galatians/verses.json",
+     "git_blob_sha1": "1f559ceb0168206d5a0c1994096b5ebfb50897b5",
+     "sha256": "94cc20c0ce9a41fff544b85ccdc183bb7f710f3e0691d6f7d59397ac597c3c65",
+     "size": 54962
+    },
+    {
+     "source_path": "genesis/Genesis.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/genesis/Genesis.txt",
+     "git_blob_sha1": "3d01bb374fc1f8d1e51a657fec547faefc293135",
+     "sha256": "974ddf304d9d9e02fc5f6f0bc381e26bde60fe6857d9f4f4a2b4b85cdd3f079f",
+     "size": 208273
+    },
+    {
+     "source_path": "genesis/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/genesis/verses.json",
+     "git_blob_sha1": "cb03fe4a864c66380de2577e70a74b0c87a62886",
+     "sha256": "cacb8a9104b71044876467c31ab90908c350d4238c033cc56239a831e518182e",
+     "size": 435355
+    },
+    {
+     "source_path": "habakkuk/Habakkuk.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/habakkuk/Habakkuk.txt",
+     "git_blob_sha1": "eb2654578572d041d7be35461917a4acc6f7e21e",
+     "sha256": "c062dc35adab186ab16fdde36292da2cd5d533ca28cebbfa1a2e2405a5f2499d",
+     "size": 8329
+    },
+    {
+     "source_path": "habakkuk/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/habakkuk/verses.json",
+     "git_blob_sha1": "063a4d3ef92c24ad68dc9ab29277e898efb3e22e",
+     "sha256": "e8d3d262b944f0ec474ec3ceec0ba7fbcda4aa07b5fc07f1c24a91ebb8e68f4a",
+     "size": 23878
+    },
+    {
+     "source_path": "haggai/Haggai.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/haggai/Haggai.txt",
+     "git_blob_sha1": "6b9b36e937f008b5b6880df7a745c89e661babfe",
+     "sha256": "be15258a881bad052c08033f60884baeb7a06165e4902f44fe9db140f9752014",
+     "size": 6490
+    },
+    {
+     "source_path": "haggai/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/haggai/verses.json",
+     "git_blob_sha1": "b9623d3c2c80b65db6366f940ccbb200a2c4ba5d",
+     "sha256": "7f6e5d534b9fe88ecc9efa48fa072a87dc1e7432a50fd42dfcb2e4644c0fc4c8",
+     "size": 17598
+    },
+    {
+     "source_path": "hebrews/Hebrews.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/hebrews/Hebrews.txt",
+     "git_blob_sha1": "f56698ba93d081d659ced66790c400b33780faff",
+     "sha256": "30de434e19a7784062e4d9166bb418617732792ab8a6a63c131269602530ba0c",
+     "size": 38829
+    },
+    {
+     "source_path": "hebrews/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/hebrews/verses.json",
+     "git_blob_sha1": "9ad24eed19e8adcd5d206adeff4987038d035a93",
+     "sha256": "d33ceadac7ce94b6cac7da49914000bf44ed7f1bcc57b6d0e619a5247faac3b1",
+     "size": 118186
+    },
+    {
+     "source_path": "hosea/Hosea.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/hosea/Hosea.txt",
+     "git_blob_sha1": "9fea530fce4ad918e0c8e2ccc94ff5c176ba48ad",
+     "sha256": "49a4a11cf01fc6af458b3ac05ec0876ead8e5849ea202db67e36e5ee90197bec",
+     "size": 27924
+    },
+    {
+     "source_path": "hosea/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/hosea/verses.json",
+     "git_blob_sha1": "2001b9acc2907fe3e35437ddf342c38f8e060f59",
+     "sha256": "8a8ee297841073a742f7a82ef310ecdf787c1360af2ec729a5e17c6cad62838b",
+     "size": 83173
+    },
+    {
+     "source_path": "isaiah/Isaiah.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/isaiah/Isaiah.txt",
+     "git_blob_sha1": "6b1e5a0c0d8e5139ea74888a9ad246e169d48689",
+     "sha256": "cbf9007531651e429cf602e2ab760c4c28bd0b946b28eeb08580ee5c734d1a0f",
+     "size": 183464
+    },
+    {
+     "source_path": "isaiah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/isaiah/verses.json",
+     "git_blob_sha1": "cdaf7ebfe417953d5f985f1e7e06d96dd697658c",
+     "sha256": "0f56370779d429683179c14cb067f563c9365c8e3000215b6e92fb2643b9c6ed",
+     "size": 543469
+    },
+    {
+     "source_path": "james/James.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/james/James.txt",
+     "git_blob_sha1": "894e28887b81e53fd6cb7ee364e7a3d3225d1879",
+     "sha256": "089f4ab75244333d03c3502a051c3afba70172f22e951856e9a7ec1fc4d40f9c",
+     "size": 13210
+    },
+    {
+     "source_path": "james/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/james/verses.json",
+     "git_blob_sha1": "cc539b33b0fa3b9f0b2237961c0b3e99e5571e02",
+     "sha256": "129c4faba06f92c1e92f02f60da683971a06c093469f0d7a4fb3fe275a676052",
+     "size": 40306
+    },
+    {
+     "source_path": "jeremiah/Jeremiah.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/jeremiah/Jeremiah.txt",
+     "git_blob_sha1": "dad65934b4ad8c2f297e3aa85e1380dc7103b2bf",
+     "sha256": "7b9c8548be2308aeff1e8860cc1f53cb61e7b49493e408cbbc277da92f089be4",
+     "size": 186384
+    },
+    {
+     "source_path": "jeremiah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/jeremiah/verses.json",
+     "git_blob_sha1": "1b5ee4d35f52a584de692ac387fa5b0965183b68",
+     "sha256": "b44cb9306f3b28060e5d1d1f0a1ac78c1f8cb8e8506389f0bcbfeaf735d29cf5",
+     "size": 548693
+    },
+    {
+     "source_path": "job/Job.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/job/Job.txt",
+     "git_blob_sha1": "f03fdc20aa87cbed61a61dd31e6a7f78b24a5385",
+     "sha256": "1f68e123d9449d926886cf5ce2046fc8fe5020470e395f1f43dcaa752e4191d5",
+     "size": 100979
+    },
+    {
+     "source_path": "job/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/job/verses.json",
+     "git_blob_sha1": "07361990c34eac0a99553b11dd9d4b2482c3b37f",
+     "sha256": "f1bdc648c4b1e5355c4f4518f33c52762ba228635cb0fc726d9e228a30a910e3",
+     "size": 342165
+    },
+    {
+     "source_path": "joel/Joel.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/joel/Joel.txt",
+     "git_blob_sha1": "30b122ed1e3640e14c997a91741094a6b480ec1a",
+     "sha256": "7a09e55a5d35a4e46e307120178b3229ed1b6a271a3ed6dbf56ec3afbcde2b1b",
+     "size": 11099
+    },
+    {
+     "source_path": "joel/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/joel/verses.json",
+     "git_blob_sha1": "a0937b500e0c9ae37557ed4c84cbe39ecd5125be",
+     "sha256": "c5b3cd2a108092457f3ff65382f711078ce24b77c5601effb4041ecf3a66088e",
+     "size": 31533
+    },
+    {
+     "source_path": "john/John.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/john/John.txt",
+     "git_blob_sha1": "2815ca6ccc9e9f9a9287ef94d5153d799721b6c4",
+     "sha256": "95b718372a696272581c65d5ad7b57e42ac373e5d09e4a8fb31e42a80b164dbf",
+     "size": 103218
+    },
+    {
+     "source_path": "john/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/john/verses.json",
+     "git_blob_sha1": "23685e2856ebeab2347c058309fecd009cc11fee",
+     "sha256": "44504ae87e2e2a48a4702d0ff3d4db3a3074a2f7c7421251d6f67cd490665486",
+     "size": 318374
+    },
+    {
+     "source_path": "jonah/Jonah.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/jonah/Jonah.txt",
+     "git_blob_sha1": "0c489a84b17bdbfeb722a7fb87722e8e74fc02cd",
+     "sha256": "2fbb1c603dd36b2d13464ab8daa26fcdcfba74c6d2304f4739bb6eba37df7117",
+     "size": 7069
+    },
+    {
+     "source_path": "jonah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/jonah/verses.json",
+     "git_blob_sha1": "b2f33077a19167cd7c2c8cdb48562b942ce91380",
+     "sha256": "7e7485d556b7aa1b3cc4e181c6e75cba2ef5b6ef39add2c7e6c89323299ea75c",
+     "size": 20495
+    },
+    {
+     "source_path": "joshua/Joshua.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/joshua/Joshua.txt",
+     "git_blob_sha1": "d28611e13d638f5f75fe5affb7061aae9b161e31",
+     "sha256": "ba13dcfe9d29514956ebbbadc4269c7150a1b7bd90f60e2b298978ec638a5915",
+     "size": 91469
+    },
+    {
+     "source_path": "joshua/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/joshua/verses.json",
+     "git_blob_sha1": "20323ec8aab28987867dca2e8102276d626ad33e",
+     "sha256": "eb93d63cea7acf7f4e4b28b1c35436ad11acd02a5be7d25ce5c95d737ea54040",
+     "size": 162833
+    },
+    {
+     "source_path": "jude/Jude.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/jude/Jude.txt",
+     "git_blob_sha1": "59bb449f473d213326bb2974f91d9cde694b86ca",
+     "sha256": "ae2b00a38831aeb02097b2eb8d3aa2355ddfa6ad7aad4d8e98500a41be6c052e",
+     "size": 4296
+    },
+    {
+     "source_path": "jude/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/jude/verses.json",
+     "git_blob_sha1": "5527c8487028c457ae7feb94a41af6504db1e1eb",
+     "sha256": "22ac5b2aca87f16c93f18402ce0dc3147660bbc6edda75139bc412fbd562d89a",
+     "size": 11208
+    },
+    {
+     "source_path": "judges/Judges.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/judges/Judges.txt",
+     "git_blob_sha1": "527b6365370c1c00f09b7a976d794475942761c1",
+     "sha256": "c5ce3afb1be2874596c64f93e26e932aaf551bbf7bfc592a42c66aec6c84501f",
+     "size": 96547
+    },
+    {
+     "source_path": "judges/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/judges/verses.json",
+     "git_blob_sha1": "09fb1589032e5367d2f1f0081d1060fdd601f88f",
+     "sha256": "bc00ee37a3b832eeac7929234102b393ec34ac10158ec548249b0ef187306eec",
+     "size": 162860
+    },
+    {
+     "source_path": "lamentations/Lamentations.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/lamentations/Lamentations.txt",
+     "git_blob_sha1": "04298a53744926e21efb47f51c9bcf39059be853",
+     "sha256": "5ab449918a5020acb2ded3b925f120ac63208d8fc6bccf5fb22708d550765818",
+     "size": 17878
+    },
+    {
+     "source_path": "lamentations/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/lamentations/verses.json",
+     "git_blob_sha1": "05d7755a5e96cf65f30173d3e025cd7af50cdb5c",
+     "sha256": "be3b5973fc064988fad8a510686393314d29e3a92497e0afb7c2f14dbbaea46d",
+     "size": 55992
+    },
+    {
+     "source_path": "leviticus/Leviticus.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/leviticus/Leviticus.txt",
+     "git_blob_sha1": "9cacb8bcab4a78b1e8cb84e2e7740582442260e8",
+     "sha256": "495f6332f25e0a581d80a7e9b74b493429dfefefb8d46a8bf81177bf0eae632c",
+     "size": 133805
+    },
+    {
+     "source_path": "leviticus/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/leviticus/verses.json",
+     "git_blob_sha1": "579aa009229810013259f2f24296f6f9a2c3c8f4",
+     "sha256": "2d722c4a93a5cf0ec08162ec4919e410bdea584058f2cabb38201fd7c068a2ca",
+     "size": 192188
+    },
+    {
+     "source_path": "luke/Luke.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/luke/Luke.txt",
+     "git_blob_sha1": "a03d83b82e12e25886e9f15a7e1282f1dd1242e0",
+     "sha256": "26b98bef9c3712d6db152ad93d3d879c619b2695c59a6c1d4c95f31e9dbf4eff",
+     "size": 133714
+    },
+    {
+     "source_path": "luke/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/luke/verses.json",
+     "git_blob_sha1": "62ddf63ff9345e5ba106bb4675c028a0a2a21d21",
+     "sha256": "a578d3817f5ec65cdee2cc702d6eb967ad4d4c4cf21a5753651d87aedb0a1e50",
+     "size": 412433
+    },
+    {
+     "source_path": "malachi/Malachi.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/malachi/Malachi.txt",
+     "git_blob_sha1": "c09f6b2871148c5e3383800ae93816093c01a661",
+     "sha256": "620dedac855fcd1e835b0c6a924d8c5c3b1a6628c4d3a8f492710f65eb6db20a",
+     "size": 10413
+    },
+    {
+     "source_path": "malachi/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/malachi/verses.json",
+     "git_blob_sha1": "a7fd092b220b6da8c5525e04c56db3a59786782e",
+     "sha256": "d29d04b2a258ab9edd05e722dd723fc5b00c3e73c72484adcfbd701f19c7f464",
+     "size": 27867
+    },
+    {
+     "source_path": "mark/Mark.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/mark/Mark.txt",
+     "git_blob_sha1": "fa0a9b9003aebbc6f97acfbd4765c5c3ff3a8630",
+     "sha256": "de11dc1a038fa38269da03638a0e54e756d9d15774642f5d5bc21a5c12ee0ba9",
+     "size": 77309
+    },
+    {
+     "source_path": "mark/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/mark/verses.json",
+     "git_blob_sha1": "2e0f4c9e09d7c94996a6bd808b9e7d196783de14",
+     "sha256": "8492a33209b198f9dfe788fb7054c1a03e4ef47de5466b671ca783c5fc770591",
+     "size": 239792
+    },
+    {
+     "source_path": "matthew/Matthew.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/matthew/Matthew.txt",
+     "git_blob_sha1": "65bd0e808f22918ddb8e0aefbc90d732e5773180",
+     "sha256": "8fd8b6f922ca9445e803cd5d3c51327446c8ca9cfe1d848dfe0ea2e004613c3e",
+     "size": 123059
+    },
+    {
+     "source_path": "matthew/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/matthew/verses.json",
+     "git_blob_sha1": "c7b11cc0cf5be354821174a623ac0371f01ce59b",
+     "sha256": "814b590abb3a3014ead8bbb67fa87c3bd49f7ff7a2936599246a156e230fdeb1",
+     "size": 385633
+    },
+    {
+     "source_path": "micah/Micah.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/micah/Micah.txt",
+     "git_blob_sha1": "da725b59bd48def8d5b599f39fa492e681ad263b",
+     "sha256": "319362535e07c1e5843dd3c56109ea5b3f1103c3773cebb0f8318a5d8c08db60",
+     "size": 16925
+    },
+    {
+     "source_path": "micah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/micah/verses.json",
+     "git_blob_sha1": "319c7964e056f960bdff58c9abc8e9ddd04d7ed5",
+     "sha256": "7865b16d1dc1c4f8c6092298d6cd7ac22b15c3ddf6d51c29e3044f50f13d4672",
+     "size": 47995
+    },
+    {
+     "source_path": "nahum/Nahum.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/nahum/Nahum.txt",
+     "git_blob_sha1": "85a2260e2101a2d39d18a9f7a3806fc164573359",
+     "sha256": "525a8938f508275dda4f944e374de6e7238ad72ac8eb0c2f6f31329320114323",
+     "size": 7138
+    },
+    {
+     "source_path": "nahum/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/nahum/verses.json",
+     "git_blob_sha1": "6901c800e024c859800afa7ab1e4fcda4e9d2658",
+     "sha256": "94993c64086f0d82213bbf6e86a7068c0c5493aa08e5c2b4f194805ed382a9ae",
+     "size": 20233
+    },
+    {
+     "source_path": "nehemiah/Nehemiah.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/nehemiah/Nehemiah.txt",
+     "git_blob_sha1": "2df2739810b755dcda1fcb3990ba62b691702a32",
+     "sha256": "e3d71c9b2cf4433b2c322cc661f5ed1880c7a0eee8ed1ec450a762ee0cc7f119",
+     "size": 51015
+    },
+    {
+     "source_path": "nehemiah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/nehemiah/verses.json",
+     "git_blob_sha1": "2293e026368c9466269afa1e0ecfcadf751dd88a",
+     "sha256": "90cd08204d8e2f9ec82c69c69a64202bc1f765e59ccb202270881819be776da1",
+     "size": 153380
+    },
+    {
+     "source_path": "numbers/Numbers.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/numbers/Numbers.txt",
+     "git_blob_sha1": "e4e6124f3b9b60622b1d0e1bd1db0a0c44d96c26",
+     "sha256": "07b3ba57c731abe4279effbaf0783283c10c78d9ee7305229c51a20578c160e4",
+     "size": 177744
+    },
+    {
+     "source_path": "numbers/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/numbers/verses.json",
+     "git_blob_sha1": "f52d97f715891170060a770c8e2bd55267a3d5ca",
+     "sha256": "5e1297f0960ee3272843a2eff90f72909365418012f2dcfeb44127a1be6bef1d",
+     "size": 294372
+    },
+    {
+     "source_path": "obadiah/Obadiah.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/obadiah/Obadiah.txt",
+     "git_blob_sha1": "314578729d9793869ad9baa510769c617056ee10",
+     "sha256": "05450cc8ae6ab6acbba71bce764d1c9c0f5ba52db0c5ef7bb9a8909025f3eb3e",
+     "size": 3937
+    },
+    {
+     "source_path": "obadiah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/obadiah/verses.json",
+     "git_blob_sha1": "cce5abd4ebba2e72e79e4fcdc060236679e2a1ab",
+     "sha256": "b9ec760606d72a32074ac60de6ba26b35f5ab85555b61d0ab92535e25e64e79a",
+     "size": 10143
+    },
+    {
+     "source_path": "philemon/Philemon.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/philemon/Philemon.txt",
+     "git_blob_sha1": "0b4a913902a46983442d31a3a339ff115761d66f",
+     "sha256": "a18c6dac53d85f0eef392a8706dbfd9050c8341d8f37964c803a63d7c05fd33d",
+     "size": 3044
+    },
+    {
+     "source_path": "philemon/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/philemon/verses.json",
+     "git_blob_sha1": "db99a0fd902579ffa80ac21f59faa6e18cfb4142",
+     "sha256": "2e63791ffea3ba396167c83a06ccf52c298a83ca60b8d8ba7813adf1df109c75",
+     "size": 8800
+    },
+    {
+     "source_path": "philippians/Philippians.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/philippians/Philippians.txt",
+     "git_blob_sha1": "f69af36a3d628e02d508545c1540f243a5ce225d",
+     "sha256": "363416046991469fee4dcc1a5ee1b3d88cbf2e5c815610aa060c143e5274502d",
+     "size": 12648
+    },
+    {
+     "source_path": "philippians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/philippians/verses.json",
+     "git_blob_sha1": "857ac6ac373fe776be75108013ca105fc5bd7d7f",
+     "sha256": "f7942d11ed8764d08799361d7be7aa6aed30a2c02cc95efe69f5760df106ba4e",
+     "size": 39032
+    },
+    {
+     "source_path": "proverbs/Proverbs.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/proverbs/Proverbs.txt",
+     "git_blob_sha1": "5bdec9b703d97f53c9632c8925430a3524291cca",
+     "sha256": "9f7d573aad3e623d1660c169113e11bd69ac06a72b1800f5f76a39218ac51cc3",
+     "size": 92566
+    },
+    {
+     "source_path": "proverbs/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/proverbs/verses.json",
+     "git_blob_sha1": "c5f312fbf47c53c3fc5f40ecdf0dec036545587b",
+     "sha256": "4a71c007b9a1b1bf8063977f6e09a8167aff458ddb81692dd424c109687f5f9c",
+     "size": 311280
+    },
+    {
+     "source_path": "psalms/Psalms.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/psalms/Psalms.txt",
+     "git_blob_sha1": "169c389214f9d5e99af3062df9aacedcafb95cd6",
+     "sha256": "7c51c885b50563c63b977835d276eb160a73a37883e1899f83e58b1ef21519ec",
+     "size": 239771
+    },
+    {
+     "source_path": "psalms/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/psalms/verses.json",
+     "git_blob_sha1": "53514604a8c6d146b8295fa4a38c6943ef1d8c9e",
+     "sha256": "984622b09d08866d3a432706302208ecec8d04e9204668a95a101215253c3dba",
+     "size": 828640
+    },
+    {
+     "source_path": "revelation/Revelation.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/revelation/Revelation.txt",
+     "git_blob_sha1": "b84d281462a8f4366702c30d66bcab4df2444f30",
+     "sha256": "ba7d3bfa927694bc73cf70d1370f848a01ccb462ee7f51f44b2a018e30666ee2",
+     "size": 62603
+    },
+    {
+     "source_path": "revelation/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/revelation/verses.json",
+     "git_blob_sha1": "a5dc9f61a804e2b362b06e7bb0edf7d1270f93e2",
+     "sha256": "4eb79c98faa02fc64afab0393ca9cf4820a300547020be3a4795d794c59784ff",
+     "size": 182848
+    },
+    {
+     "source_path": "romans/Romans.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/romans/Romans.txt",
+     "git_blob_sha1": "4f8bbe8dee50acb701212d8c12ebabf2c0f58dd9",
+     "sha256": "e21381d325e3d5a596d18c5412a20a49569699bb6fe7157ba1d4183cae67df98",
+     "size": 51854
+    },
+    {
+     "source_path": "romans/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/romans/verses.json",
+     "git_blob_sha1": "937d9b862e4086833417be49925bc7a38b3febf9",
+     "sha256": "553d5d07d91a09928b0c1c9bd4809255f5f48f09b3e5ebea093517012028df90",
+     "size": 160925
+    },
+    {
+     "source_path": "ruth/Ruth.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/ruth/Ruth.txt",
+     "git_blob_sha1": "b7bce65298d42e704440f61277eaad85a565411c",
+     "sha256": "41ca5f83d2f7638a57557bce6befee0c31033baf5ff7f5449731d163c0e09f62",
+     "size": 13577
+    },
+    {
+     "source_path": "ruth/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/ruth/verses.json",
+     "git_blob_sha1": "25d7b5626a802494e87f0b5413aecb82b2428e18",
+     "sha256": "539a006ecb648bcca7542ea3596f1ef2a3ba7acb2e7d094fa1a32b92f6f879d9",
+     "size": 22681
+    },
+    {
+     "source_path": "sirach/Sirach.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/sirach/Sirach.txt",
+     "git_blob_sha1": "766d5f62cf668eb126c7f6dbde56aac9c1290087",
+     "sha256": "5cfdc2cb245f147b380880a3b7d11acb18cf76bd56605e9a30582af1635a6a2b",
+     "size": 149196
+    },
+    {
+     "source_path": "sirach/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/sirach/verses.json",
+     "git_blob_sha1": "645c35de50dd8eec05e9c156c1656b88842dd7eb",
+     "sha256": "8b53aaab1ea06f1660535a0ee5902eabf29fcdf4e4de97cf052525430f0a3efd",
+     "size": 480528
+    },
+    {
+     "source_path": "song-of-songs/Song-of-Songs.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/song-of-songs/Song-of-Songs.txt",
+     "git_blob_sha1": "3234a22b86f383d3bfaf42fcdd29de67bc2c5e55",
+     "sha256": "00665ed7f2ccb446f26566853e4687a20d089bfccb375a02fad1ceb02cbc6e0f",
+     "size": 14684
+    },
+    {
+     "source_path": "song-of-songs/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/song-of-songs/verses.json",
+     "git_blob_sha1": "c25dcabd0c7416a129af37911b972ee3b89ed821",
+     "sha256": "fa7b151c994b63707866718b0d9fef2aa06c92c4840b4f780d153aa093b6ad82",
+     "size": 46151
+    },
+    {
+     "source_path": "titus/Titus.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/titus/Titus.txt",
+     "git_blob_sha1": "731a691c6a9c64772fd8a5f6b0dc4b582f2a340e",
+     "sha256": "aff3ba2ad0069983271029015bfa64f136872df3934018e9c235eefc1f299d30",
+     "size": 6079
+    },
+    {
+     "source_path": "titus/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/titus/verses.json",
+     "git_blob_sha1": "6847298b22091ab057d317a33371e068e76980ae",
+     "sha256": "1e62ec8c966b9b87b8a1816c1d1982f88e2f78ca903ff878e361700443a55cff",
+     "size": 17920
+    },
+    {
+     "source_path": "wisdom-of-solomon/Wisdom-of-Solomon.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/wisdom-of-solomon/Wisdom-of-Solomon.txt",
+     "git_blob_sha1": "e5db9208baf1240fab496a3ec06ca50a06f1d170",
+     "sha256": "1f5e4b6d5d47e7ccab5bb8877efb61e3d2527932913680e063397c24e0bb5983",
+     "size": 58023
+    },
+    {
+     "source_path": "wisdom-of-solomon/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/wisdom-of-solomon/verses.json",
+     "git_blob_sha1": "468127efad884589c0e3009ffb16ab7d1ad2fe10",
+     "sha256": "a1f47345b1bbe02d78701fb6c23f6b03865b0083c507e3ddd2f1118931e09329",
+     "size": 179415
+    },
+    {
+     "source_path": "zechariah/Zechariah.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/zechariah/Zechariah.txt",
+     "git_blob_sha1": "64895e5cb13f225d1a842a2bda3039d949dde991",
+     "sha256": "7ed3aa055beeea18ebc4767ebaa3ef07bd814894756352bd2685b9dd4f3613c4",
+     "size": 31717
+    },
+    {
+     "source_path": "zechariah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/zechariah/verses.json",
+     "git_blob_sha1": "16228318100b747c05311caeb18f15f5f378c765",
+     "sha256": "d57fdae9f1c79aff5b7eefd79e798681bb026d0634bee2f71623f587275d4aa3",
+     "size": 93307
+    },
+    {
+     "source_path": "zephaniah/Zephaniah.txt",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/zephaniah/Zephaniah.txt",
+     "git_blob_sha1": "234cdad7b21220dc44af016df69e2183d3bd3376",
+     "sha256": "49886c97b97f2e4854a0e7bf13764f79549b6124cbddb51ba877c54df0fbec17",
+     "size": 8582
+    },
+    {
+     "source_path": "zephaniah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Greek-Saints-English/zephaniah/verses.json",
+     "git_blob_sha1": "0c97c5b11c38e2daddb34710025bd1e1454ca2c6",
+     "sha256": "9a519ad34d0289e9974d6397d0f461591a1bde16e4e7990ba802896232d873d1",
+     "size": 24061
+    }
+   ]
+  },
+  {
+   "key": "hebrew-english",
+   "label": "Hebrew–English column of the Saints.Bible Parallel Reader (Literal-Smooth, Rabbinic Priority)",
+   "folder": "Hebrew-English",
+   "repository": "Dotty777/Hebrew-Translation",
+   "commit": "4b52c781fa6bf315e3e69e2f75c07ac7e087cbe5",
+   "repository_url": "https://github.com/Dotty777/Hebrew-Translation",
+   "books": 39,
+   "verse_records": 23375,
+   "files": [
+    {
+     "source_path": "1-chronicles/1-Chronicles.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/1-chronicles/1-Chronicles.txt",
+     "git_blob_sha1": "037e498eb385d6b51235f92b89261841be0f34ec",
+     "sha256": "36c568b3ca6766fcb83c7a6bd6e295301c8cada9cebb9c2ddd4b02341564e8e3",
+     "size": 295459
+    },
+    {
+     "source_path": "1-chronicles/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/1-chronicles/verses.json",
+     "git_blob_sha1": "739cdea37ae82c845ca9aa206fdd17d4a430be60",
+     "sha256": "0680281d3a6615a3ca479c29ea717a804fe754bb13e5bf29f00dcf3897a7efe9",
+     "size": 421304
+    },
+    {
+     "source_path": "1-kings/1-Kings.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/1-kings/1-Kings.txt",
+     "git_blob_sha1": "f179d1783d1d193dd22e7abc879e5995049ba4aa",
+     "sha256": "a4bf553c593a96317a478a3a60cda186fa137660d6b03936ab5d89ef3ed0f1ad",
+     "size": 365474
+    },
+    {
+     "source_path": "1-kings/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/1-kings/verses.json",
+     "git_blob_sha1": "e6f5bba581be5b74f0ee4c9a65a1b90d1e4a6ec1",
+     "sha256": "49318cf8d12ee77d90a663c156e0cf91bb0602b9f645ee5497a259896bb3c739",
+     "size": 477237
+    },
+    {
+     "source_path": "1-samuel/1-Samuel.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/1-samuel/1-Samuel.txt",
+     "git_blob_sha1": "77e3466346d9ebbc63e87aabb9112d1f7406b37a",
+     "sha256": "3b065eac15cfe02d5396f3bad279c392d66c32478c749a0b0db77d20bd528d0f",
+     "size": 342040
+    },
+    {
+     "source_path": "1-samuel/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/1-samuel/verses.json",
+     "git_blob_sha1": "41703fdd699371547390407002d3027d040af79c",
+     "sha256": "b3c38dab32d7f63c529cbd4eff910a97502f4169c9fd3beb783cd808583922d2",
+     "size": 431822
+    },
+    {
+     "source_path": "2-chronicles/2-Chronicles.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/2-chronicles/2-Chronicles.txt",
+     "git_blob_sha1": "97c50cc5ed2a953b203de94d383c211bdf853e2e",
+     "sha256": "544dcf7cd00a595c02e36768999003400483c8435123f7c43703333864a7ea6b",
+     "size": 370607
+    },
+    {
+     "source_path": "2-chronicles/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/2-chronicles/verses.json",
+     "git_blob_sha1": "af2dbedb53f5f6181e9221bb1ed8260fe48b248e",
+     "sha256": "bd52577898d83cdde1c172d02f0aad54a37d1f5e297038ae606a3169cd6f8244",
+     "size": 487592
+    },
+    {
+     "source_path": "2-kings/2-Kings.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/2-kings/2-Kings.txt",
+     "git_blob_sha1": "c892b25ee459aeb71e9a10102bf23cb3b651c55e",
+     "sha256": "fd18770aa795af008c3e7bd69427eea1233a4542ecc1c32ee371a0fa89785fb9",
+     "size": 319043
+    },
+    {
+     "source_path": "2-kings/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/2-kings/verses.json",
+     "git_blob_sha1": "17d0a024477b85f86c1fc74151665ddb233cc480",
+     "sha256": "9d42633fa664e0675e09c927a71f09c16cf7f73f43ab5f159d21b7b2b0e89e14",
+     "size": 415783
+    },
+    {
+     "source_path": "2-samuel/2-Samuel.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/2-samuel/2-Samuel.txt",
+     "git_blob_sha1": "311ad97024117e0d394ddf8d39d83f7d089c077a",
+     "sha256": "bfe41313119083eb79de32cbcf289c6e8934b05282e9e3ed68901ab4d7f6964e",
+     "size": 283209
+    },
+    {
+     "source_path": "2-samuel/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/2-samuel/verses.json",
+     "git_blob_sha1": "e7fbc2a73253d736b1d87addf7ba66aa01b4d5c0",
+     "sha256": "b791ad03f4b9e47409b37867f1720e91a0ebed585cbd96e71764a8439e9fc1cd",
+     "size": 376964
+    },
+    {
+     "source_path": "amos/Amos.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/amos/Amos.txt",
+     "git_blob_sha1": "6c75efc79ecc766d2a12ad90fd76638e7d7029ba",
+     "sha256": "a75b3fd3a310709c1244a50578d12186f1719f2a6d4cbbefa7997788c2a62463",
+     "size": 56532
+    },
+    {
+     "source_path": "amos/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/amos/verses.json",
+     "git_blob_sha1": "9471aa919caa09d6937f67bdd1326662a148f9aa",
+     "sha256": "53634c48aee275b70ef114e43b65d6e3a5d0d4dfe40eccbb02ecf34e10d708ec",
+     "size": 76511
+    },
+    {
+     "source_path": "daniel/Daniel.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/daniel/Daniel.txt",
+     "git_blob_sha1": "089e3d2b422fa47b339238d2985c9a877de2314e",
+     "sha256": "98826eea0eff3af853ec79dbe86c50769a2808c3cc38a8a52cd0daebb35dfe39",
+     "size": 168431
+    },
+    {
+     "source_path": "daniel/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/daniel/verses.json",
+     "git_blob_sha1": "da22ebe362a43376837866d1d9ffe95d59611b74",
+     "sha256": "5616ecfbc3b5ebf611fb17af18b6a3bebfb9b785671352b69e834a7757f7666c",
+     "size": 225854
+    },
+    {
+     "source_path": "deuteronomy/Deuteronomy.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/deuteronomy/Deuteronomy.txt",
+     "git_blob_sha1": "ce1210d9677eb90e5c7079a0bc477be1a1236f3f",
+     "sha256": "e3f8a53a019e82cbd2d3028c5de8fda0a892573a0d49d3a249ea76cc0f7b416b",
+     "size": 365879
+    },
+    {
+     "source_path": "deuteronomy/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/deuteronomy/verses.json",
+     "git_blob_sha1": "71b42fd0500a49a216ce5aa941f8df61d14e8111",
+     "sha256": "3dd0897da89aa7d96fee8db6cf47e23fa77b83e0a62f3280fe18d511bca41754",
+     "size": 500103
+    },
+    {
+     "source_path": "ecclesiastes/Ecclesiastes.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/ecclesiastes/Ecclesiastes.txt",
+     "git_blob_sha1": "9ca5942dc4ffb2caf439233c070c5a6cb945375a",
+     "sha256": "3f72906ab84135469c28d2d67efc9530c85826260368aa548cc04d785cb9b166",
+     "size": 75024
+    },
+    {
+     "source_path": "ecclesiastes/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/ecclesiastes/verses.json",
+     "git_blob_sha1": "d478ae41be085713c4da4b9a187edfbb4f7b5fc0",
+     "sha256": "b49d72ea4c6eea2e9e916bd3b2e20ae4f107b930d13a9c3bfecf7c1d63e0aeca",
+     "size": 106618
+    },
+    {
+     "source_path": "esther/Esther.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/esther/Esther.txt",
+     "git_blob_sha1": "bca9ca4e20927c3b5a80d6afad16367d946b4d2a",
+     "sha256": "bfce4e93a846ffa8ba2dabcabb24e18543cc4faf7d32bca3d56d4781a98eb204",
+     "size": 105986
+    },
+    {
+     "source_path": "esther/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/esther/verses.json",
+     "git_blob_sha1": "2478530a05380e6295c4712b843181788530ac85",
+     "sha256": "35033bca429ca3b7a8251a83a2767d958afd0dcc282553e6ff140cf37917a376",
+     "size": 141160
+    },
+    {
+     "source_path": "exodus/Exodus.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/exodus/Exodus.txt",
+     "git_blob_sha1": "bbf7b8e6b177aacedbf5a30c20de1dfdca4ebf89",
+     "sha256": "eea3b5b1b1e7fb44db3f161c4c87436c8c49a177182beddc962e9caac1efe47c",
+     "size": 436908
+    },
+    {
+     "source_path": "exodus/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/exodus/verses.json",
+     "git_blob_sha1": "9ed4ef4c5cbaaffd723003fa7b9dd080b224d1ab",
+     "sha256": "a637c53c58f3381ffb85ed6a07f23a9657fcb9dbd559bfcd6a1750f2e0e4c053",
+     "size": 605660
+    },
+    {
+     "source_path": "ezekiel/Ezekiel.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/ezekiel/Ezekiel.txt",
+     "git_blob_sha1": "c203be9b09999116afd14911e03b55b11f8adc50",
+     "sha256": "e3dceb594e16e3d7b3fb94c446ba58b1365ec7df2806e9b8efbe4e9479c97ef0",
+     "size": 509168
+    },
+    {
+     "source_path": "ezekiel/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/ezekiel/verses.json",
+     "git_blob_sha1": "8e0650d98ab7fd8d1d1017d4f66eac14abceeebe",
+     "sha256": "2cf055bcb3f8ab6a09ab495abe2a3d4c533cd6a93c600ada580c8a916d9bb62b",
+     "size": 678041
+    },
+    {
+     "source_path": "ezra/Ezra.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/ezra/Ezra.txt",
+     "git_blob_sha1": "100337b6e6f9c078561bf5ca47f17ce312418b63",
+     "sha256": "bc480e12205c70b061e3ef44ff76506ad3b603a7176ba4e1d34442cf51dbe14d",
+     "size": 107021
+    },
+    {
+     "source_path": "ezra/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/ezra/verses.json",
+     "git_blob_sha1": "641a7744e1a05103e13d21632ff5cf00f7e1d39d",
+     "sha256": "4388555efcd4d6f94139eae7c634ea66dbc2d6212fd94ba19a9463626683b8fa",
+     "size": 143837
+    },
+    {
+     "source_path": "genesis/Genesis.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/genesis/Genesis.txt",
+     "git_blob_sha1": "30f093978d96a2cd403d60258ed3018701d98584",
+     "sha256": "39f952463e779264a6afe73ce77b511391345b16e85480cfdac4bb770b2095fd",
+     "size": 532633
+    },
+    {
+     "source_path": "genesis/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/genesis/verses.json",
+     "git_blob_sha1": "4e6193dc0aa417041e068a2c16f822e7939e57dc",
+     "sha256": "82f7661866a934d279db9a802fbaef77fa0d172026e5f39d1718e411f2500833",
+     "size": 738287
+    },
+    {
+     "source_path": "habakkuk/Habakkuk.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/habakkuk/Habakkuk.txt",
+     "git_blob_sha1": "6f3f66cd358dbf93841d50c56d9362b387b984c9",
+     "sha256": "5c0f792ac2e1e5a4765b588923aae046ce17a6bad6a456d5e86bb20136c83c33",
+     "size": 18813
+    },
+    {
+     "source_path": "habakkuk/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/habakkuk/verses.json",
+     "git_blob_sha1": "17055965130f437edf20fe7df311ebd52c2420bf",
+     "sha256": "8179afa8d0a70db46328172e92166061fe3ac8c660f710acdde8b84da443dbd0",
+     "size": 26991
+    },
+    {
+     "source_path": "haggai/Haggai.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/haggai/Haggai.txt",
+     "git_blob_sha1": "a829c26d231d90ef434cd85b16d03b118186062c",
+     "sha256": "ccf746fc8cf03c34752197c87b844c2897f9240d4ee2854e40cf6e877171428e",
+     "size": 15622
+    },
+    {
+     "source_path": "haggai/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/haggai/verses.json",
+     "git_blob_sha1": "42db7ed24be385920c8003b790aae722afc813a9",
+     "sha256": "fef0e83d737a430cb52c9045397696224fef9ec0234a1170b37a6926783c6f85",
+     "size": 20878
+    },
+    {
+     "source_path": "hosea/Hosea.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/hosea/Hosea.txt",
+     "git_blob_sha1": "57de29e70a103ca4236541848218eb3f52f62159",
+     "sha256": "032fa59dca3ce03529c4f1e6f6d8548f710c65d9584473b034a9728deea3a81e",
+     "size": 66624
+    },
+    {
+     "source_path": "hosea/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/hosea/verses.json",
+     "git_blob_sha1": "281b128bde16c3a0acefadbf98b130ca29c5290a",
+     "sha256": "e50bba59657dbd3902eba60a7c9ce48b795f2069f0049af09a25b88a94e59508",
+     "size": 93984
+    },
+    {
+     "source_path": "isaiah/Isaiah.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/isaiah/Isaiah.txt",
+     "git_blob_sha1": "ce8642100024ae13ca5123a07ba800c418da424c",
+     "sha256": "44b15071f3fd155394da85cdf3de3cc2df3e08f4ee7ce48fd2ac4c136c254ed0",
+     "size": 463517
+    },
+    {
+     "source_path": "isaiah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/isaiah/verses.json",
+     "git_blob_sha1": "2ae3796d59c69492c0cca5977ad12073e2b0e7f7",
+     "sha256": "b3fed7da1b76b077899479d977a266a98dc02017d1de29a54b88c2ca68f44762",
+     "size": 638323
+    },
+    {
+     "source_path": "jeremiah/Jeremiah.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/jeremiah/Jeremiah.txt",
+     "git_blob_sha1": "c416ef9d237ae4a6977d9160621d9b185effd6b9",
+     "sha256": "fc4a59097b9426fc0bc3ae775f01b3b256c25d571b52472ebadcc912e097c95b",
+     "size": 564196
+    },
+    {
+     "source_path": "jeremiah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/jeremiah/verses.json",
+     "git_blob_sha1": "23d42e1d28b290e59219987d5774bf0cadf9ab30",
+     "sha256": "88d5a8c2fa135608e4ccab7dbc806e167956fdc5aac767d465dbb93b1555a022",
+     "size": 739497
+    },
+    {
+     "source_path": "job/Job.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/job/Job.txt",
+     "git_blob_sha1": "e19f86b47564385d85cc16e25146afc5eafc38cd",
+     "sha256": "ba1c0b898b58ac051f6487e6f6efd36aa695436b01344b4facc5de65b4408335",
+     "size": 242438
+    },
+    {
+     "source_path": "job/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/job/verses.json",
+     "git_blob_sha1": "95df3e6267f0e60c14096910a36a627373a5590f",
+     "sha256": "3821a544af08f74cd1c0ae0153701a45adf4f8b81d06cc5217cfbd5fabe5a7ac",
+     "size": 384138
+    },
+    {
+     "source_path": "joel/Joel.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/joel/Joel.txt",
+     "git_blob_sha1": "69c2640bbbd0cc10c825739f7007f03e408e42d2",
+     "sha256": "67582f470c7c36d33ae32277b3a4463282c8eff4e2b327ad56d2bdf8f584706a",
+     "size": 26291
+    },
+    {
+     "source_path": "joel/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/joel/verses.json",
+     "git_blob_sha1": "f3daf884ccca1647a8e5ac57ff21a2e5a73c0029",
+     "sha256": "1742813edb72da436472d2eb3dca77eb93cea054ac742d7a83e97c547a7f5c70",
+     "size": 36234
+    },
+    {
+     "source_path": "jonah/Jonah.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/jonah/Jonah.txt",
+     "git_blob_sha1": "5a5d757c6bd0cd589e65248656d6e38e1e545991",
+     "sha256": "034969b88de953b6669de9eb47e15d5b74dd72bc4a8f7c5ae2ef6ffb66b7e619",
+     "size": 18169
+    },
+    {
+     "source_path": "jonah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/jonah/verses.json",
+     "git_blob_sha1": "141178bae55e6e9c17471de233a5baa474a42f51",
+     "sha256": "a429478f8d13f3c5e92847ee097ad348578fbd5be64b54548a716a80c3eae511",
+     "size": 25226
+    },
+    {
+     "source_path": "joshua/Joshua.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/joshua/Joshua.txt",
+     "git_blob_sha1": "bb6c99d46dfe5fa36836e991a34e808c7dc88d8b",
+     "sha256": "35e6a71c39a4c8a0f8ca8795cd3dd06c01e792440861673ccbbd9f7764835769",
+     "size": 266563
+    },
+    {
+     "source_path": "joshua/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/joshua/verses.json",
+     "git_blob_sha1": "815650d66dda06adedc39114a2fdca26889f05e8",
+     "sha256": "7fdc2a0ee8aa135e5c96c8a4fe5da84395295dea0c2532fcf2ffdf614a745cde",
+     "size": 351155
+    },
+    {
+     "source_path": "judges/Judges.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/judges/Judges.txt",
+     "git_blob_sha1": "78d3bfd90567210c0206808ee8b2fd15d08a80de",
+     "sha256": "81c5fe538c87885f03195962554a071053904f8219fc51cdb3e697a0cad1c701",
+     "size": 258555
+    },
+    {
+     "source_path": "judges/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/judges/verses.json",
+     "git_blob_sha1": "aa3e4855a6b3effd1a03a08ad7b71e9237676d81",
+     "sha256": "4108663028cf2db0c21521e6000799aa40874c0167bc43e96f00a8284375a346",
+     "size": 340283
+    },
+    {
+     "source_path": "lamentations/Lamentations.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/lamentations/Lamentations.txt",
+     "git_blob_sha1": "9a4d91e6c206465aa9b27d3a9eea9145f216344b",
+     "sha256": "0e391083ec172b4020f98494b4b30dca46556208e5013bea3c8b193c691f3155",
+     "size": 44004
+    },
+    {
+     "source_path": "lamentations/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/lamentations/verses.json",
+     "git_blob_sha1": "b7eb21e7c2ebe7a92e086e4c61eaacbd607ed6e3",
+     "sha256": "c67f5a6a2bb5e6bd7242d3006fb08ddfd6201be334dfaafa58ec8d6825b93bca",
+     "size": 64065
+    },
+    {
+     "source_path": "leviticus/Leviticus.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/leviticus/Leviticus.txt",
+     "git_blob_sha1": "36c93da89f72fa7a51932bc890ba46084d45cc62",
+     "sha256": "7622fd2de345e88730319d51a2adc1bc929d5d3d74984db087a9639a0be77634",
+     "size": 311950
+    },
+    {
+     "source_path": "leviticus/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/leviticus/verses.json",
+     "git_blob_sha1": "9ee1d33b2e31eb2748cdf1daef5bfb6a0cc350f2",
+     "sha256": "f4bf47a0b118d746cb59f687c08fbfb734e2051b623c01b84de473931a4d033d",
+     "size": 428942
+    },
+    {
+     "source_path": "malachi/Malachi.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/malachi/Malachi.txt",
+     "git_blob_sha1": "adc0417e909a1db18106506b8a33b44e0e2b4c4b",
+     "sha256": "5f98f50c887261d5f3cf8064cda3128bc27d40d883ab3753665ba0e028052ec4",
+     "size": 23790
+    },
+    {
+     "source_path": "malachi/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/malachi/verses.json",
+     "git_blob_sha1": "aaaafee94813f385a3d0a976cc955df27cb7d964",
+     "sha256": "d4de7facfa6a8781dfd17873fb01d6147debd7d36d2e84affa4e1bb4eb602c4f",
+     "size": 31620
+    },
+    {
+     "source_path": "micah/Micah.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/micah/Micah.txt",
+     "git_blob_sha1": "a26ccba1f4ad3cf8a241cf710c0106c3fa52afc4",
+     "sha256": "4b2ce0a802e550a6ba09daf23ff8ed89f82960e813805250a28479c5b15ad9c7",
+     "size": 38985
+    },
+    {
+     "source_path": "micah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/micah/verses.json",
+     "git_blob_sha1": "667fd8db7abc44bd9345017a17b5607aab9aaead",
+     "sha256": "4d1eaf79e3bb8d6fd6bb44c5632a7f903842ef8ee323db3d7c0577a6de992452",
+     "size": 53588
+    },
+    {
+     "source_path": "nahum/Nahum.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/nahum/Nahum.txt",
+     "git_blob_sha1": "876beb45710520edfc81ed28c63a2d303030a96e",
+     "sha256": "bac178418bb52636ba9104dce065b207505035473ee8d30529eb5d94ab8fe406",
+     "size": 16343
+    },
+    {
+     "source_path": "nahum/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/nahum/verses.json",
+     "git_blob_sha1": "22069e69ac9d2e5aa7668b95613a0eebc0abd26e",
+     "sha256": "0e7c547119c7cce4795b9c78a5adb41ff867f2677ad2efa5e6e6e23479af9b94",
+     "size": 22852
+    },
+    {
+     "source_path": "nehemiah/Nehemiah.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/nehemiah/Nehemiah.txt",
+     "git_blob_sha1": "4cd09f990225e7cb2ef672663bb5f7426b17e886",
+     "sha256": "ce2299a20db541bd04e1a831f33a6d9aaf03b0e4adb36839d5e01f740cca05c3",
+     "size": 151612
+    },
+    {
+     "source_path": "nehemiah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/nehemiah/verses.json",
+     "git_blob_sha1": "0442414d68178ed2a6f236a0c4f5d86d48fc4021",
+     "sha256": "8db01effa6524dfc19129ec3b356f4beb948cb55ca3e21b8f19d8418b8cad87f",
+     "size": 202087
+    },
+    {
+     "source_path": "numbers/Numbers.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/numbers/Numbers.txt",
+     "git_blob_sha1": "5fe9313b0c4eb2438d7ee538a7ac436830215446",
+     "sha256": "3584458c69c581b8ef19247e6976bd3e056fb900fccf6d5f09693ebedbc6ba56",
+     "size": 437602
+    },
+    {
+     "source_path": "numbers/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/numbers/verses.json",
+     "git_blob_sha1": "6f00db7c021a29e289b522aad380da446e550f87",
+     "sha256": "71686c8009c491e1b12ac74d0d19921c4d1469dd0321c37d1318f256b1030b56",
+     "size": 612378
+    },
+    {
+     "source_path": "obadiah/Obadiah.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/obadiah/Obadiah.txt",
+     "git_blob_sha1": "274f2186fbf6759fc67f056ff2e89022580d51ab",
+     "sha256": "a80aac8f7b7e006a67a049a3175e3feef75728a3afaf1f60a354fc6e1a9f7de9",
+     "size": 8291
+    },
+    {
+     "source_path": "obadiah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/obadiah/verses.json",
+     "git_blob_sha1": "1ded63cadfe9835c1004f425af696f24532164c7",
+     "sha256": "f70111b32c33867d41ef187ded4e06ebdc9f95b46614334023d6fc8df0d215de",
+     "size": 11276
+    },
+    {
+     "source_path": "proverbs/Proverbs.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/proverbs/Proverbs.txt",
+     "git_blob_sha1": "37f4761933ebad6c32a22e608e369620abcf5626",
+     "sha256": "c4a7056683defe40fcadf1c9c997fd9e0343b052873524babef8c61ae55387c8",
+     "size": 211651
+    },
+    {
+     "source_path": "proverbs/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/proverbs/verses.json",
+     "git_blob_sha1": "34ad90670173fcd6ab01dfe98c4cf341704e7a51",
+     "sha256": "333ab4b3082f4019c62335464d97b19904a674b0b44dc360aacdb48dc6abdf9a",
+     "size": 336402
+    },
+    {
+     "source_path": "psalms/Psalms.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/psalms/Psalms.txt",
+     "git_blob_sha1": "224677e9356759fbec703eb5c0127e8e2a326919",
+     "sha256": "b5f4b68b38f7e1981dcdd61f1cabc93bd25474e0e03d41ece90c9ac8a0110971",
+     "size": 585342
+    },
+    {
+     "source_path": "psalms/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/psalms/verses.json",
+     "git_blob_sha1": "cb7753d7c34466d9198076fc841693366b8d94f3",
+     "sha256": "4a1432e3b9e08ca59be964d318a7e09ee9ebadc49130786ffa3a99625f630e6f",
+     "size": 1017461
+    },
+    {
+     "source_path": "ruth/Ruth.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/ruth/Ruth.txt",
+     "git_blob_sha1": "02c1cf7b12ba672268e366b2becb7ac89ca66a06",
+     "sha256": "c5fe63bdd7c69af8d9a3f1ce3c043ffc9dfd290e15ae7ea09b1dfb52953aa6a7",
+     "size": 34433
+    },
+    {
+     "source_path": "ruth/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/ruth/verses.json",
+     "git_blob_sha1": "d1cc9669bd399d3819b1c581371aef21b2e0dd30",
+     "sha256": "e5a44a8993d553f6bd14a616b8ed4ad7e5e9aa1680d9cafeac689952b897c66c",
+     "size": 46012
+    },
+    {
+     "source_path": "song-of-songs/Song-of-Songs.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/song-of-songs/Song-of-Songs.txt",
+     "git_blob_sha1": "452d948d5f219271d43b6702e09d453ad1367f90",
+     "sha256": "d45a0ea2f45e8f9d5c95b97de0e771375b53b1e1b55473ad97114613e1c76bb0",
+     "size": 36594
+    },
+    {
+     "source_path": "song-of-songs/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/song-of-songs/verses.json",
+     "git_blob_sha1": "031b861d132bcd879b4245170006180ea19aac32",
+     "sha256": "4c019a7b58f1cb212bc1db40b8a1650d62d6f56c316da459ec01da608990e8ec",
+     "size": 53761
+    },
+    {
+     "source_path": "zechariah/Zechariah.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/zechariah/Zechariah.txt",
+     "git_blob_sha1": "3f58964231271b5fc917a6177257a75082e14736",
+     "sha256": "d88c89a7f41f4cf2916cf16e94bbd9be1c435a452912cdec028137beaf0f66b7",
+     "size": 81805
+    },
+    {
+     "source_path": "zechariah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/zechariah/verses.json",
+     "git_blob_sha1": "93782f8e16efd669ea2618f42e8652bc0062c6f2",
+     "sha256": "108ad7a6762b03e634e72227a6248e1fb6cb9cd6ac2fc65055f298e12de897c8",
+     "size": 111717
+    },
+    {
+     "source_path": "zephaniah/Zephaniah.txt",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/zephaniah/Zephaniah.txt",
+     "git_blob_sha1": "fbc532b607a934ddf8bcb63e2b08f450f768a855",
+     "sha256": "6736c9f831514ba5f59b70c2d61163a72843e2c15bec60c48061c26ef5ccc78a",
+     "size": 20651
+    },
+    {
+     "source_path": "zephaniah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Hebrew-English/zephaniah/verses.json",
+     "git_blob_sha1": "46d6c31357af9661a988f0e19e8d7ec8c90b2884",
+     "sha256": "efab4e4b4a0338729a4165e88d0e014bb2be8bc5fdaa87fd7782483c1f672c81",
+     "size": 28218
+    }
+   ]
+  },
+  {
+   "key": "latin-english",
+   "label": "Latin–English column of the Saints.Bible Parallel Reader",
+   "folder": "Latin-English",
+   "repository": "Dotty777/Latin-Translation",
+   "commit": "d35cd5d5f7436f655aee1d873ecf086ee65e2e3f",
+   "repository_url": "https://github.com/Dotty777/Latin-Translation",
+   "books": 70,
+   "verse_records": 34575,
+   "files": [
+    {
+     "source_path": "1-chronicles/1-Chronicles.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-chronicles/1-Chronicles.txt",
+     "git_blob_sha1": "1838c82084f236acd02f872c52d67960701cc136",
+     "sha256": "293ae3f32a74100658596465f959f72bd6ef34790f6ac6e451d8379d426b8d79",
+     "size": 216198
+    },
+    {
+     "source_path": "1-chronicles/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-chronicles/verses.json",
+     "git_blob_sha1": "78b4bc0170c05be51fe65eca6c12984b0896b551",
+     "sha256": "bc25ec43dda6843c9b4475657bc9c3b868039de2463c7078699eb06400935f41",
+     "size": 419714
+    },
+    {
+     "source_path": "1-corinthians/1-Corinthians.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-corinthians/1-Corinthians.txt",
+     "git_blob_sha1": "20cbc892f4e67f15d9322e9f5a52887cc32098da",
+     "sha256": "00e849a11ffe784c5656423cd1ced03df99f7c75bc68fa00ba874e34ce83888f",
+     "size": 100659
+    },
+    {
+     "source_path": "1-corinthians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-corinthians/verses.json",
+     "git_blob_sha1": "15f983ef877a09d3b6b15e2dc2101f5ea45b4ae0",
+     "sha256": "92cc44e03b604b53e8ffaeb9b1bf16c411c1c0f0c24d7cd3e27c34b3ab70eece",
+     "size": 193055
+    },
+    {
+     "source_path": "1-john/1-John.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-john/1-John.txt",
+     "git_blob_sha1": "34647c82c438cba76f7c72d8d1acd16e9b86c019",
+     "sha256": "44c5af90bfdc19ea1a263db5419e504c7ce43807d835b5a288237591bf191d4f",
+     "size": 26378
+    },
+    {
+     "source_path": "1-john/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-john/verses.json",
+     "git_blob_sha1": "32a7041a780e475c2fa9ccb524231d35b12bd6e7",
+     "sha256": "43db46c41feba725ab0937dcc3a969bed83ee0f6480f6486928abe94e04c1420",
+     "size": 47523
+    },
+    {
+     "source_path": "1-kings/1-Kings.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-kings/1-Kings.txt",
+     "git_blob_sha1": "be1803c7ef2362aaf675b5c41c589e36b5d68b05",
+     "sha256": "063d1595b9a454d52ac552c3a0ad9817693f127e9997b8485eea85a50dbbdd51",
+     "size": 257433
+    },
+    {
+     "source_path": "1-kings/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-kings/verses.json",
+     "git_blob_sha1": "1dd852d44f88b23d3c40f7b66aa40e77382a4139",
+     "sha256": "f1e209f04265ed01b1a63ce1f2805475b260be7a900a8190be7ee17c0e6d6571",
+     "size": 442930
+    },
+    {
+     "source_path": "1-maccabees/1-Maccabees.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-maccabees/1-Maccabees.txt",
+     "git_blob_sha1": "e4bdd70ffd45a6e48edd67ecd21b40d8a2cb8a37",
+     "sha256": "8cdb3a811e8ba8ad4bda23272d9079034892000f8976bf10ef18acf73343ac6b",
+     "size": 254506
+    },
+    {
+     "source_path": "1-maccabees/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-maccabees/verses.json",
+     "git_blob_sha1": "9307635b94925e70e03448b47824aa586232baae",
+     "sha256": "8c0408c0b094ce2206e73a7a999c1f654a2afab5e611e038437ed376da4304d8",
+     "size": 427528
+    },
+    {
+     "source_path": "1-peter/1-Peter.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-peter/1-Peter.txt",
+     "git_blob_sha1": "a765752f91fbfb557cd47fbd202ab9d5277b4292",
+     "sha256": "eb487ff81d23129d2f936d19368d29ca1f3a4ee134cea2539cc13d2d4be41b35",
+     "size": 27336
+    },
+    {
+     "source_path": "1-peter/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-peter/verses.json",
+     "git_blob_sha1": "d965b02c21f1c56ce563bc26aef5196f76ba8488",
+     "sha256": "43af013779b7665aba24069de8310e4574176801e22e755672dfe7fccdbe341f",
+     "size": 48447
+    },
+    {
+     "source_path": "1-samuel/1-Samuel.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-samuel/1-Samuel.txt",
+     "git_blob_sha1": "2ee411e6da939a7939c7cfc5b3e7a06bc0f12f85",
+     "sha256": "cc9562c759bccd15c53412f15eed1a6142b7b07ea4764a4b1064d093e36cb83b",
+     "size": 245340
+    },
+    {
+     "source_path": "1-samuel/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-samuel/verses.json",
+     "git_blob_sha1": "3b0da22949965a313461475ebc85c04188dfdc1a",
+     "sha256": "c305123c0dc127d1f1c21c6145184f72d30cd0df7c26d93d9cfea82b66f9a738",
+     "size": 406656
+    },
+    {
+     "source_path": "1-thessalonians/1-Thessalonians.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-thessalonians/1-Thessalonians.txt",
+     "git_blob_sha1": "04696da4d556f8f157343136fc9cd0b768d9d3f7",
+     "sha256": "914af7b55b92bcbbeb8e2a925310a71904a0a1a6398b2d8fd171fd6865bfb67c",
+     "size": 20633
+    },
+    {
+     "source_path": "1-thessalonians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-thessalonians/verses.json",
+     "git_blob_sha1": "1cf59d173b9308705e3409fa5991a459c0578d77",
+     "sha256": "953836941745289aa072ba752ded16d242d9fcc18ecf2dca4d7c2d23ff75e753",
+     "size": 60756
+    },
+    {
+     "source_path": "1-timothy/1-Timothy.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-timothy/1-Timothy.txt",
+     "git_blob_sha1": "711faac67cf9f498afdc768b0b1bb79a0f9662dc",
+     "sha256": "76f6a337e9b48301ed351f3da8a548494cb09522f3904042af046177a106e187",
+     "size": 26014
+    },
+    {
+     "source_path": "1-timothy/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/1-timothy/verses.json",
+     "git_blob_sha1": "2f26d4190b99b772c72d1212a8a15c79cd47ae35",
+     "sha256": "49659349d9455af9ada52c294c7742b15fbc50326a9036e07a164a0f18a3be57",
+     "size": 75982
+    },
+    {
+     "source_path": "2-chronicles/2-Chronicles.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-chronicles/2-Chronicles.txt",
+     "git_blob_sha1": "a9e04e0750254ce733c69118f374c1c90aca4c2c",
+     "sha256": "ad927281e99eb8776184e6a18380bebfed0e3ec3474032c7d9d0e674b6ccab44",
+     "size": 264315
+    },
+    {
+     "source_path": "2-chronicles/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-chronicles/verses.json",
+     "git_blob_sha1": "ba6f2e4f49ec56250eb1fb007b4744dc13d89a6c",
+     "sha256": "ccd44f154e37e639ae6372499cefc626d8aae7c756ce5a5b2e26c5dfb8cbdaba",
+     "size": 446057
+    },
+    {
+     "source_path": "2-corinthians/2-Corinthians.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-corinthians/2-Corinthians.txt",
+     "git_blob_sha1": "040d1f3f3d8b212ec1b579e90849c26e81d8d4cf",
+     "sha256": "edf609e38ff34fdf7b4aa33887472aa28e080cccd4cf917fc17d3825c4887714",
+     "size": 65613
+    },
+    {
+     "source_path": "2-corinthians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-corinthians/verses.json",
+     "git_blob_sha1": "df71c1811385451e322d980d9a60feb101488c62",
+     "sha256": "22ab1c1e4902f291903813d681271d0a59881254a8bbf673b948d9314d8ff37a",
+     "size": 120450
+    },
+    {
+     "source_path": "2-john/2-John.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-john/2-John.txt",
+     "git_blob_sha1": "d24c5ff1bd2bd0c26041d6efc2b2ca03b8ee386a",
+     "sha256": "176f1885b71936f2e7404239d4b13543a56e49f89f4df96c99730645381b28c1",
+     "size": 3408
+    },
+    {
+     "source_path": "2-john/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-john/verses.json",
+     "git_blob_sha1": "576a859c74590b4039a23cb45177c6fe785bc7b9",
+     "sha256": "8bfb8e47c70c05799ba296d1f45860a101b58bcabcda50cd9bad1c82d257425f",
+     "size": 5995
+    },
+    {
+     "source_path": "2-kings/2-Kings.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-kings/2-Kings.txt",
+     "git_blob_sha1": "3be9983d06060dfcd51fce3b46e788f090b0e9ff",
+     "sha256": "0096ca1cb4840dbdffb45974213706c85af6007d7f60d8390ae0f8cb6dbb83a4",
+     "size": 233042
+    },
+    {
+     "source_path": "2-kings/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-kings/verses.json",
+     "git_blob_sha1": "7f0068a4236b0387a372df5999dbe36721295573",
+     "sha256": "2e7a20bc60aeace060202870bff1931cf2ae56069a4c32354543c2149ca900b1",
+     "size": 381870
+    },
+    {
+     "source_path": "2-maccabees/2-Maccabees.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-maccabees/2-Maccabees.txt",
+     "git_blob_sha1": "87af38f955171fe48aef1dc4784b0f059e96527a",
+     "sha256": "4dc3f004805ca4be518699519063652ccf35c4dbabf6a0218182b6de2fc75b31",
+     "size": 184937
+    },
+    {
+     "source_path": "2-maccabees/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-maccabees/verses.json",
+     "git_blob_sha1": "0ad96ec03ca198337562d942190ff7abededd05c",
+     "sha256": "b02408d1da65b2823c793cd0f70d5b27d126bdc1b998599787e518defad5400a",
+     "size": 289023
+    },
+    {
+     "source_path": "2-peter/2-Peter.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-peter/2-Peter.txt",
+     "git_blob_sha1": "4a5e16e9397e5591ebc7b05d84907077724dc36b",
+     "sha256": "7cb7aedf8ce39f0bd730beb2f189a2bd3fa786a12722c1d2d17edb8213937045",
+     "size": 17644
+    },
+    {
+     "source_path": "2-peter/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-peter/verses.json",
+     "git_blob_sha1": "aa7186638b781c5f96615c364b06955093779083",
+     "sha256": "ac72502716f523098ddd674b8f7b58b03c20226d6ebdda1a1a0b00bd8e7901f6",
+     "size": 29979
+    },
+    {
+     "source_path": "2-samuel/2-Samuel.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-samuel/2-Samuel.txt",
+     "git_blob_sha1": "ad5f8ab522d3f57392d73e3312574f3abc561cff",
+     "sha256": "bfd20608ee341c5b523cc131e62ebb21a2141a0739efa2f2ee7330476de9cddc",
+     "size": 208685
+    },
+    {
+     "source_path": "2-samuel/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-samuel/verses.json",
+     "git_blob_sha1": "1e455cd004a33508ba3e784a06b6c4c94d472dcc",
+     "sha256": "13197431ed88c95470e8f1a357081e8e68b9f87668c721d417b73d7a90ebcdf0",
+     "size": 354126
+    },
+    {
+     "source_path": "2-thessalonians/2-Thessalonians.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-thessalonians/2-Thessalonians.txt",
+     "git_blob_sha1": "f12eb00af3c22064f18f7fdab39634ef1a842881",
+     "sha256": "60bd2070653f6403f8b853ab7b325ffd9fb99549be6e840e2eb72ab5c0c859e6",
+     "size": 11514
+    },
+    {
+     "source_path": "2-thessalonians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-thessalonians/verses.json",
+     "git_blob_sha1": "fd4f7042bba56cca90a15b8e068e5953f4d7075c",
+     "sha256": "88e5bcf7c740a72c5ac63073d45f79ba89ca45a876378db340b2c08c28862fd0",
+     "size": 21653
+    },
+    {
+     "source_path": "2-timothy/2-Timothy.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-timothy/2-Timothy.txt",
+     "git_blob_sha1": "227dd37f884d31c5b20a17f00708a36658ddf3cf",
+     "sha256": "6d487b1d40f909d3d122af45957ddec066fba870584fb86422fe85ba212dba3a",
+     "size": 18809
+    },
+    {
+     "source_path": "2-timothy/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/2-timothy/verses.json",
+     "git_blob_sha1": "b285d8b188f1546e3ce0960a89890022b20ae6b6",
+     "sha256": "d1e8e1ec204487988b031533d10dfb710f7d74031633e9a998b8b1736793b148",
+     "size": 35752
+    },
+    {
+     "source_path": "3-john/3-John.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/3-john/3-John.txt",
+     "git_blob_sha1": "cc2411d122a038eab06e223f54e303e8a349b7d9",
+     "sha256": "ba4a744da0ad088a219996a9a3667b5119eb534fb5ccbf7fa986518eb204cbf8",
+     "size": 3641
+    },
+    {
+     "source_path": "3-john/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/3-john/verses.json",
+     "git_blob_sha1": "54fde359c0136874440e2c3c1d98f69cf361d396",
+     "sha256": "b5ce730b5c1d3d54da8204b42a92c8cb55a0cbf232d24181b79c58f057c88fb8",
+     "size": 6543
+    },
+    {
+     "source_path": "acts/Acts.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/acts/Acts.txt",
+     "git_blob_sha1": "02f9d5f27472cacd728caa7aec6c1abd8d63f8f3",
+     "sha256": "f839f572050a13a826d5dac4d2d6bd35f4a542d8c43f08d79f3a593e312a959b",
+     "size": 262502
+    },
+    {
+     "source_path": "acts/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/acts/verses.json",
+     "git_blob_sha1": "e9f2f9ee22bbf0878ebc6b32f412bdaa08f72b4a",
+     "sha256": "9e4372d95db2e1ab063191b5a57a37bf6ca959658ba551ea22eb5cd3229d2c79",
+     "size": 457492
+    },
+    {
+     "source_path": "amos/Amos.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/amos/Amos.txt",
+     "git_blob_sha1": "d554106c9bced531c4349a9a75855f3b123313be",
+     "sha256": "01b37a3fa1d16e1446c1f422a6e06e805137070144645d34dc9e9c58c0f2e1fe",
+     "size": 41841
+    },
+    {
+     "source_path": "amos/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/amos/verses.json",
+     "git_blob_sha1": "340370a3c396fe22b6cb186817851869ab91e845",
+     "sha256": "a9c684d5437d3c87eb7821acf5d70b146fd5f3273d5447645a59b3ec3603eb9e",
+     "size": 71607
+    },
+    {
+     "source_path": "colossians/Colossians.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/colossians/Colossians.txt",
+     "git_blob_sha1": "bd3ed19d32f86b1bfdd197ff58e035110fbb3792",
+     "sha256": "febe1db7814f9ef5d7d8358fdf9cf8d50cf62db68d976c014091a66b6e63f0fc",
+     "size": 22709
+    },
+    {
+     "source_path": "colossians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/colossians/verses.json",
+     "git_blob_sha1": "5c7341d13f992fdaeb53dd6766f42b2b106800a3",
+     "sha256": "4da7c21cf37bd151b1658318da249b73aa225b4e0a0cc9d9ed9def13e723a601",
+     "size": 42234
+    },
+    {
+     "source_path": "daniel/Daniel.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/daniel/Daniel.txt",
+     "git_blob_sha1": "51b1a0d5811128432a93381b561b2b03e739da20",
+     "sha256": "0b4e094311906e6fc69a86556e899ce6fea86aacd39838e8b9f013a47d6275f9",
+     "size": 137513
+    },
+    {
+     "source_path": "daniel/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/daniel/verses.json",
+     "git_blob_sha1": "850efa39540212fac4df5a65259e98514a0f0341",
+     "sha256": "be6a135977c590bfa9b694f6379a28ca477573e64a3bc0099d3ac147accc7d96",
+     "size": 231454
+    },
+    {
+     "source_path": "deuteronomy/Deuteronomy.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/deuteronomy/Deuteronomy.txt",
+     "git_blob_sha1": "da3ebad5a7fb8bb1de4e6fe692904685bcd958e4",
+     "sha256": "ba2063da947c63961b990311867b373e55b41743852e079a8e912e0f6e5db628",
+     "size": 267298
+    },
+    {
+     "source_path": "deuteronomy/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/deuteronomy/verses.json",
+     "git_blob_sha1": "50a1feea97a76bc1fdbee70d5a8b8c58b7d4d799",
+     "sha256": "5544c580c18f0f523640d07b44750cdb65d33a8cd53204b5d156a59c69ffa241",
+     "size": 465574
+    },
+    {
+     "source_path": "ecclesiastes/Ecclesiastes.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/ecclesiastes/Ecclesiastes.txt",
+     "git_blob_sha1": "c327df709fb778a72dc3dfd79fc3b24116cc2ff8",
+     "sha256": "a3734f2cd69e39d3d0f9c920c4f90338479b14b5c4c270cea6a451f0e6e91938",
+     "size": 57913
+    },
+    {
+     "source_path": "ecclesiastes/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/ecclesiastes/verses.json",
+     "git_blob_sha1": "7ca7d998f8f7fdca682888f2aa9860d15017eae8",
+     "sha256": "03c1427ba837799a12eff3c12874be2b80b27c5cd384d499b8d739d2553f5f9d",
+     "size": 120531
+    },
+    {
+     "source_path": "ephesians/Ephesians.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/ephesians/Ephesians.txt",
+     "git_blob_sha1": "27ab4d8382c02436f18a3b0d1309b7a6b2d016f9",
+     "sha256": "9c461d2ef8ee79715865f24bb7ee2690c0e88d1f3ddff8829f2b46dd88fe651d",
+     "size": 34215
+    },
+    {
+     "source_path": "ephesians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/ephesians/verses.json",
+     "git_blob_sha1": "43e0947a05b4b8c731e3404f8176ba86ce27039d",
+     "sha256": "94a00675cb24429693c66eb0d0716cd2c5ffa1d9ccb926335edd782a89e36927",
+     "size": 65720
+    },
+    {
+     "source_path": "esther/Esther.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/esther/Esther.txt",
+     "git_blob_sha1": "5bfdce9306087f243e7225df03bdf5894751d851",
+     "sha256": "2a716e92e54e5c0849becf772b52888590490d078908df4ffb0d044b697757c6",
+     "size": 260752
+    },
+    {
+     "source_path": "esther/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/esther/verses.json",
+     "git_blob_sha1": "5e109a25ab7e8b0e2648aaff3a2d5b0318b4b15a",
+     "sha256": "d2e9e64db366f2622c68fb8da8ce26ccd5d9daac4c9dbd7bc46a0aaea24822ef",
+     "size": 313693
+    },
+    {
+     "source_path": "exodus/Exodus.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/exodus/Exodus.txt",
+     "git_blob_sha1": "cbf3d5838b7bbf6ab6fa378aa9ecf7063301856c",
+     "sha256": "477d68b68dab7bb9d3b6cdbab201e630e89862c13534d06a20a5de65c1dd1ff5",
+     "size": 310308
+    },
+    {
+     "source_path": "exodus/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/exodus/verses.json",
+     "git_blob_sha1": "1a3869f802ff12f2df00a860d354ff69bd425879",
+     "sha256": "7873f56e3c68f6c1aecd6e8abab05fd1e080562cba95f3ad1c07e2e51fb217bb",
+     "size": 553164
+    },
+    {
+     "source_path": "ezekiel/Ezekiel.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/ezekiel/Ezekiel.txt",
+     "git_blob_sha1": "83b916bd3c816a8beef6184052beb620eaaafa0d",
+     "sha256": "9090f3e9e0af3356f7dcf20d8894427b191dcaaa2b54429f7e4a5bc1e7d02301",
+     "size": 390726
+    },
+    {
+     "source_path": "ezekiel/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/ezekiel/verses.json",
+     "git_blob_sha1": "8bfb617541d79f6a3fce7f66d556b2248b6e8dd1",
+     "sha256": "0479c03629100d4353bf974870ee4782ba42143f4a2dc0a7666be87a5dbb6a4d",
+     "size": 652478
+    },
+    {
+     "source_path": "ezra/Ezra.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/ezra/Ezra.txt",
+     "git_blob_sha1": "2fb7bb568b9fd7b39ec0c156711807227df17d58",
+     "sha256": "461b6d3a16e64d4924f196682a77018e0e3352ff6d7b4014663111af838cf1e5",
+     "size": 76902
+    },
+    {
+     "source_path": "ezra/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/ezra/verses.json",
+     "git_blob_sha1": "31f2077ff87790e353749918ca47b2bb9ce93a08",
+     "sha256": "d6f80005683468b301a715b66ca22274641fc1467a75dfd4a48ed307ce08eb32",
+     "size": 132618
+    },
+    {
+     "source_path": "galatians/Galatians.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/galatians/Galatians.txt",
+     "git_blob_sha1": "9f3e4536b022828a5ff1bba705ee7ed04ae83823",
+     "sha256": "20da4cda23978e081a21c69b04852991e4d59743ec6e0a3c9046ceb3417c4b37",
+     "size": 33575
+    },
+    {
+     "source_path": "galatians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/galatians/verses.json",
+     "git_blob_sha1": "84416c709fba01ac50e5b845743bd13a4e1dc86b",
+     "sha256": "ec4fd7f2a111a6a9f134b56cd82c09d8a4f380ea62138f939feb5324f181c584",
+     "size": 100102
+    },
+    {
+     "source_path": "genesis/Genesis.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/genesis/Genesis.txt",
+     "git_blob_sha1": "bf67d45e02e17fa3a681a2391b67a4dd5e00f226",
+     "sha256": "835e2d044871edfa5cefa3ba1cb8e22657afd16b9d6e1fc242219c420515e880",
+     "size": 378711
+    },
+    {
+     "source_path": "genesis/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/genesis/verses.json",
+     "git_blob_sha1": "e60a079c31d90bdf32e3944e3b49b1e47379d45c",
+     "sha256": "d5173064ab31b711781641446e607ad7ae6b4de10417e1217f32d81e2a8eaf11",
+     "size": 681300
+    },
+    {
+     "source_path": "habakkuk/Habakkuk.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/habakkuk/Habakkuk.txt",
+     "git_blob_sha1": "08540c071cf6df052f66583af61261b8be821839",
+     "sha256": "09f521448ca55c28409c53eecb8c5eabac657b05eb621c374bb56f5f97386f05",
+     "size": 15836
+    },
+    {
+     "source_path": "habakkuk/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/habakkuk/verses.json",
+     "git_blob_sha1": "75be6b38e312d86562b47b58e5a47486317c9b49",
+     "sha256": "fbb1f92d89d9bf477daaea844f4c3cdee016fe067df4cdba9378e5835f77f337",
+     "size": 27673
+    },
+    {
+     "source_path": "haggai/Haggai.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/haggai/Haggai.txt",
+     "git_blob_sha1": "8a480db9667176e663cc4361caa04ce2bb85c25c",
+     "sha256": "425987aafbe0eb653b32ebbec73eded37dd5dc014cf105c71c9c7c99022bdeb9",
+     "size": 11849
+    },
+    {
+     "source_path": "haggai/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/haggai/verses.json",
+     "git_blob_sha1": "411bfa68d758f1bd8d9469f70df03c28f3358505",
+     "sha256": "edadc2a19911c2c257cc2dc292a3742250b84f124c4023084cf471e489bbbcce",
+     "size": 20498
+    },
+    {
+     "source_path": "hebrews/Hebrews.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/hebrews/Hebrews.txt",
+     "git_blob_sha1": "e5e52bf9622f8219efb61c2c29c7227983d93c93",
+     "sha256": "0c99e464cd3a24da69485d4a052907dc6fc450f388933c92b85ffde68d91f78c",
+     "size": 75373
+    },
+    {
+     "source_path": "hebrews/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/hebrews/verses.json",
+     "git_blob_sha1": "d2c6d9aa4fb9947aa0ba53394d2a7d913ce3fddf",
+     "sha256": "b4d0c3f41219f9731c7afb720ac2b52cc35f32aaacdafbc60e39c310543c4cae",
+     "size": 135801
+    },
+    {
+     "source_path": "hosea/Hosea.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/hosea/Hosea.txt",
+     "git_blob_sha1": "b9f615022b93f99fb67b4d68418b4b3ea4036526",
+     "sha256": "a5eb839320885c716c6a539d750c3f6bb18f80f5b625f633b66b383229af33f4",
+     "size": 53331
+    },
+    {
+     "source_path": "hosea/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/hosea/verses.json",
+     "git_blob_sha1": "ae33f9fd259179a3eb3943ddeb0ee210e1e6414e",
+     "sha256": "0b594b46b3e1a9c256c9c7a6712fc64e0397a6115dc25182a6fe0b2bfb6ed291",
+     "size": 95251
+    },
+    {
+     "source_path": "isaiah/Isaiah.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/isaiah/Isaiah.txt",
+     "git_blob_sha1": "b35d3b2b628224df8018cd8a5cc17c89ce775eb3",
+     "sha256": "962ad7a7b627e1de222f5ff9d369b4babc3b37791d2098d2cb5876d0c4fe01e8",
+     "size": 372553
+    },
+    {
+     "source_path": "isaiah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/isaiah/verses.json",
+     "git_blob_sha1": "556bfdb47c46b03ebf7ae324283ecfcb344dd182",
+     "sha256": "0a4d35d88c5d342fd6e957f786ef7b1e1ad70455b3b6e2ba773b9257bd954b85",
+     "size": 638593
+    },
+    {
+     "source_path": "james/James.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/james/James.txt",
+     "git_blob_sha1": "dbd2e4f2e1b30725d161ad8ea6411299f9f32740",
+     "sha256": "d62fc8a86e256444381667ea3392dafa881fb568e4a50b64568311d2fb9e136e",
+     "size": 25707
+    },
+    {
+     "source_path": "james/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/james/verses.json",
+     "git_blob_sha1": "7642a1f69e53d87ec80945768bad02abdef5887b",
+     "sha256": "960787c8568c857a7b167eb8b02b57b0fb7e4c60bb060ff5c1fbdcbe60d6fc61",
+     "size": 47816
+    },
+    {
+     "source_path": "jeremiah/Jeremiah.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/jeremiah/Jeremiah.txt",
+     "git_blob_sha1": "469d1b6019a8b24b866a71b1dbeadab65c6cf843",
+     "sha256": "1eaafaa0334dd6c16d4e5c446097f2e65e5b20af8f2c7ffe1189c10f4e2fc08f",
+     "size": 410413
+    },
+    {
+     "source_path": "jeremiah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/jeremiah/verses.json",
+     "git_blob_sha1": "8b025dd0ec370633502f8285459500970384bff0",
+     "sha256": "414d197544cd661d2ce268f78360699c5c1b05ef243ead9c927b8547206d2095",
+     "size": 703990
+    },
+    {
+     "source_path": "job/Job.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/job/Job.txt",
+     "git_blob_sha1": "823105bded3bb6b1d87fd920a3f8c0eb2ce1f1ad",
+     "sha256": "8f63de7640679c4ff90554529ddd594b746ffcb11512eff3bd4c4e0cf39b3a28",
+     "size": 201514
+    },
+    {
+     "source_path": "job/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/job/verses.json",
+     "git_blob_sha1": "bde384be4e4d7965325c3428acf6d85280f9e4ab",
+     "sha256": "73ca276b0c5621489d723a27b24bcb327102ef7d7af487dd58a6aef6b2ca3f78",
+     "size": 418616
+    },
+    {
+     "source_path": "joel/Joel.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/joel/Joel.txt",
+     "git_blob_sha1": "f334d24eba0e43c116db12a8ecc29a8b251eef67",
+     "sha256": "d21076765d28e587bac7ebec2c3810e1542cdef61a14f250c78723ec66d9ef0c",
+     "size": 20905
+    },
+    {
+     "source_path": "joel/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/joel/verses.json",
+     "git_blob_sha1": "4f40a069eb298ddbf30e9a8c00a0b756fc377ef9",
+     "sha256": "71b0d7c9cee522b3e172eb704af604c396f16260edf71c20c7eeff6172295eac",
+     "size": 36512
+    },
+    {
+     "source_path": "john/John.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/john/John.txt",
+     "git_blob_sha1": "e3d2104f23c78b1f150b2f288c4dd3ddea9d0507",
+     "sha256": "8c6e1ddf8e0db37dbb1c2536651e93b905f7f73dbf4df746e819d74be86bc3eb",
+     "size": 200558
+    },
+    {
+     "source_path": "john/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/john/verses.json",
+     "git_blob_sha1": "87be148636bd74f34eeeeb931be5e2347e4792bf",
+     "sha256": "39d84c022ce8a39e2b6a56bc81c738dd16af9c62f53070d4b94ebb2acfc44a89",
+     "size": 425299
+    },
+    {
+     "source_path": "jonah/Jonah.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/jonah/Jonah.txt",
+     "git_blob_sha1": "d29cf81d4a37596b44265ddca93306eeade59d3b",
+     "sha256": "28db38b5080e236b608f184319aaa3c50f6ba91f2e11c0320a3230578962fca0",
+     "size": 13364
+    },
+    {
+     "source_path": "jonah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/jonah/verses.json",
+     "git_blob_sha1": "2053214212b9b22a861eff71a5a741ca6b37b38f",
+     "sha256": "072c0d77ecd307ee47a544a76193ddc8ce9b4e6e1eb4a6d279031b0b6fe510af",
+     "size": 23358
+    },
+    {
+     "source_path": "joshua/Joshua.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/joshua/Joshua.txt",
+     "git_blob_sha1": "23da25f1fe45e7ad6c5924c5babe148cc6ba4eb9",
+     "sha256": "745b939410b84f9960dea6bcf88d88c4863bf73f3908642b6ea3d79766ceb2a0",
+     "size": 187366
+    },
+    {
+     "source_path": "joshua/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/joshua/verses.json",
+     "git_blob_sha1": "97c87c6b5a636307309ae71cd2202b0bcc7537ef",
+     "sha256": "1a5755391a0e6360c33a3ea1e1ba87c8f0bad3c64c358bbac6a858ef99eb4b58",
+     "size": 322090
+    },
+    {
+     "source_path": "jude/Jude.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/jude/Jude.txt",
+     "git_blob_sha1": "0749b6a78c38e222933d874f33035d24c36a7bce",
+     "sha256": "086952de268fefca4c9953d3a5021334f4f997ce966772a95f653909e4e463c3",
+     "size": 7524
+    },
+    {
+     "source_path": "jude/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/jude/verses.json",
+     "git_blob_sha1": "9ff2f7874a10b5b8d03c9005cea1579ebe16d655",
+     "sha256": "2217724f1bb2c03b34a41094ee38dae912d7213b8f4b7bf28a98cc2bf96606e2",
+     "size": 12250
+    },
+    {
+     "source_path": "judges/Judges.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/judges/Judges.txt",
+     "git_blob_sha1": "7425003de7db648ee587583497978a2c0dbbf204",
+     "sha256": "9fd943f7cf7733d6adceb5b5fef393d8d15de059917acea2e8b5ce70912a0561",
+     "size": 192284
+    },
+    {
+     "source_path": "judges/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/judges/verses.json",
+     "git_blob_sha1": "4c27c6021f3449d1aff5f80bbebd8376c005923d",
+     "sha256": "bffe353878b5a5bac582eeed35289f5068d128d5115b8e1ca1a23f9908a462ba",
+     "size": 317470
+    },
+    {
+     "source_path": "lamentations/Lamentations.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/lamentations/Lamentations.txt",
+     "git_blob_sha1": "d16bfdbef2b30657d655f38f69e030984f3c8525",
+     "sha256": "7f7c7471f1f8282f4d95f245b83431a1cceebcc74c52a94f0d190e8a82841e59",
+     "size": 36600
+    },
+    {
+     "source_path": "lamentations/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/lamentations/verses.json",
+     "git_blob_sha1": "4c32163fb4f5e2a8f009ec74aa38c5338984590b",
+     "sha256": "920e5f68dda57ae98fdb959f7212a9bd995ee3dbc2b622789490cb690ce57acb",
+     "size": 77698
+    },
+    {
+     "source_path": "leviticus/Leviticus.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/leviticus/Leviticus.txt",
+     "git_blob_sha1": "e08b5d7a761795c7d4a0d455dfc94a254a990c78",
+     "sha256": "95e062a0c07a9d6a980c6d066928128348543ef3a2c99d7b7a7e1a5c5d5791a0",
+     "size": 221469
+    },
+    {
+     "source_path": "leviticus/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/leviticus/verses.json",
+     "git_blob_sha1": "bc9c3f93190a39a23a7166430bbc98e259e481bd",
+     "sha256": "a8a869a8f498f46f8d660d2b54e749b2f8d8ee9d21641b6a1b11a4ca225c57c9",
+     "size": 394275
+    },
+    {
+     "source_path": "luke/Luke.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/luke/Luke.txt",
+     "git_blob_sha1": "8cd77fa575528d89dd9ba63cf7c0c18f9151a08f",
+     "sha256": "33c0400359070e4c851f79359382a3e06fac24fef058645b59b5fde4af6b9bd4",
+     "size": 269959
+    },
+    {
+     "source_path": "luke/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/luke/verses.json",
+     "git_blob_sha1": "3458707aec12c9e306f955cdd2b97915995a8ac3",
+     "sha256": "dee9af451da6c342ace2875f8d585366b619c972d874acbc0be2c40bd8dd7253",
+     "size": 563766
+    },
+    {
+     "source_path": "malachi/Malachi.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/malachi/Malachi.txt",
+     "git_blob_sha1": "dea5764b861201e7f2dd58c056f9f0d70330f4ee",
+     "sha256": "feb51771bc1995ac793e737125b9a7b79660abfc25ceffbb6d4a214ddcc03ec7",
+     "size": 18227
+    },
+    {
+     "source_path": "malachi/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/malachi/verses.json",
+     "git_blob_sha1": "eb2c841eff077ca01e9570d8d643faab41afc956",
+     "sha256": "ea60ecfc4dd6d7e2d8d7e064f8614797fd309a1d5e31cf93a4de141a868ce2de",
+     "size": 29826
+    },
+    {
+     "source_path": "mark/Mark.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/mark/Mark.txt",
+     "git_blob_sha1": "b6f0dd1c2be0ec5bc7c4a41f20286c87b60144f3",
+     "sha256": "f0763597ca467a16afa1eaa2500484cb0a0c6cb6b37392be4f9e6a61b0f79223",
+     "size": 158020
+    },
+    {
+     "source_path": "mark/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/mark/verses.json",
+     "git_blob_sha1": "27d8dba50975503db50c0e4d8dd0d9276dd77dac",
+     "sha256": "b7b7793eea96867dd7d5274d5a227d07cda058f3d891cd38e35984afe88aa31d",
+     "size": 332559
+    },
+    {
+     "source_path": "matthew/Matthew.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/matthew/Matthew.txt",
+     "git_blob_sha1": "fb016dbcbe76bfb3484bda8391f5488fb80a31b8",
+     "sha256": "adbbda68dc6f95d18262b5df11f672321bc49cdca218793a77297c0e63c644e9",
+     "size": 249428
+    },
+    {
+     "source_path": "matthew/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/matthew/verses.json",
+     "git_blob_sha1": "facb74c712c39d29b8407b923b929b3d50db7b23",
+     "sha256": "63800e3b076d8fe85eaa6239f87667d4e8ade89082f219e3509c19d7b1602171",
+     "size": 531387
+    },
+    {
+     "source_path": "micah/Micah.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/micah/Micah.txt",
+     "git_blob_sha1": "11cd2ce38e332caa0b3c2b575950a05e3f9d30c6",
+     "sha256": "e3833a39ddccfd1e474696e1ad506f79cb52f87b4019c139fd032dc6297d1f5b",
+     "size": 31350
+    },
+    {
+     "source_path": "micah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/micah/verses.json",
+     "git_blob_sha1": "8358dc349ab046cc22470af4358b7d60c22ce090",
+     "sha256": "7359356d311a25fa9bd074adb429207423466124d6504efc9fa46b3e060fba02",
+     "size": 53180
+    },
+    {
+     "source_path": "nahum/Nahum.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/nahum/Nahum.txt",
+     "git_blob_sha1": "a677e4555faa343fd96af4c597b86597431749dd",
+     "sha256": "f66c9b21700924357a4243f1ea92bd0f062906439637b34e1ad945c021c601e3",
+     "size": 13827
+    },
+    {
+     "source_path": "nahum/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/nahum/verses.json",
+     "git_blob_sha1": "c3a94dda1b7d5fe7de8ccf1d5103a9bd6d9833a7",
+     "sha256": "e4ccdd73c9dd36144fa5e18fa2aacf6e0996b90dd632466b0f7271d468dc2f02",
+     "size": 23894
+    },
+    {
+     "source_path": "nehemiah/Nehemiah.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/nehemiah/Nehemiah.txt",
+     "git_blob_sha1": "4bba2ed0a9028f50efcf90dd43c1dda455b6374a",
+     "sha256": "eeae9243bf543a21faf6ded89241ebda71fd7411dee1661071efdc4fd6397a9b",
+     "size": 108146
+    },
+    {
+     "source_path": "nehemiah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/nehemiah/verses.json",
+     "git_blob_sha1": "a0b85d77608ac9d71f2bdb0e4c48498828febb40",
+     "sha256": "57b8fd3bfe0573547c790a9f9395403808599788b01d9836b2982c4b1efd885c",
+     "size": 191899
+    },
+    {
+     "source_path": "numbers/Numbers.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/numbers/Numbers.txt",
+     "git_blob_sha1": "da41f46544941b23882ce064348f42ade2de8910",
+     "sha256": "4d3409e03d9151d14f7d156e89b2b843b5b21a5fe301146b509fa357628e1421",
+     "size": 309694
+    },
+    {
+     "source_path": "numbers/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/numbers/verses.json",
+     "git_blob_sha1": "f231c7ad07386c8032cb381ca6c2784613fd9714",
+     "sha256": "b36a9ecfed403f7f28364cddc355e7f2f37ecce55e1a976ee276b47de9b2761e",
+     "size": 559622
+    },
+    {
+     "source_path": "obadiah/Obadiah.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/obadiah/Obadiah.txt",
+     "git_blob_sha1": "e95623d81db1e922221b11437b4583d21504ce91",
+     "sha256": "b484ffa3baaccfce2dc4685fe502d313b136985cce9d90177b961e4a398e0404",
+     "size": 6745
+    },
+    {
+     "source_path": "obadiah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/obadiah/verses.json",
+     "git_blob_sha1": "ba4dcf3503145dcb7636c25e4840923b36bb823a",
+     "sha256": "864f7282d8fe91b01877cd5518764099d4dafb4508f5c98e8a8736f5ca6fc4da",
+     "size": 11130
+    },
+    {
+     "source_path": "philemon/Philemon.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/philemon/Philemon.txt",
+     "git_blob_sha1": "5cce8533ebea12063b3462e042a09c0a84edd0ed",
+     "sha256": "a7354545f074a8ff1c48614c75f64845b9d488a20247a5f4d0558e1ed0bf21b6",
+     "size": 5138
+    },
+    {
+     "source_path": "philemon/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/philemon/verses.json",
+     "git_blob_sha1": "965529738d300d8f290526bde86868f3b80f0b20",
+     "sha256": "2ea0f343cee7c8909b2cc859747b56f5d5193bb813aeb59eba36055d6970c2ea",
+     "size": 10046
+    },
+    {
+     "source_path": "philippians/Philippians.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/philippians/Philippians.txt",
+     "git_blob_sha1": "be4746d6052bde2f8074b557f35c858f23017c01",
+     "sha256": "498f784d4cc144a03204dbf1d603c41dad9411dcb8a2c548c50e107afb4baf48",
+     "size": 24207
+    },
+    {
+     "source_path": "philippians/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/philippians/verses.json",
+     "git_blob_sha1": "6b7f92409b30314f3d0159cbb7e8a2cb83787254",
+     "sha256": "14f60cdc084265ef5e33e863ba6996a94a0b2302f58e9858f96602204f0aa795",
+     "size": 45814
+    },
+    {
+     "source_path": "proverbs/Proverbs.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/proverbs/Proverbs.txt",
+     "git_blob_sha1": "879b06d73a0e0cdaf134e6e8714d8289e5916b39",
+     "sha256": "ed12febdcd05e018aa060414cade99ce0823a4e8baa0a92d3c6011f6a70c7c16",
+     "size": 168420
+    },
+    {
+     "source_path": "proverbs/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/proverbs/verses.json",
+     "git_blob_sha1": "bf68f702a69495316a8bd435ef79aedd6ae61b7e",
+     "sha256": "041935bb7ade3843aef4b03820e6bdadeb15436dd62474b5580dfb6e113f81fe",
+     "size": 416013
+    },
+    {
+     "source_path": "psalms/Psalms.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/psalms/Psalms.txt",
+     "git_blob_sha1": "da814a6491b3450e7901cf62182fd5dfbf54a67e",
+     "sha256": "451a4c288ef6ee16011fcc6fed9da13ab0db4a79ff78fa18c41e9c86dc43119d",
+     "size": 489367
+    },
+    {
+     "source_path": "psalms/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/psalms/verses.json",
+     "git_blob_sha1": "644176cd79ca2af4eb3c7343563d2e289dbf380d",
+     "sha256": "33b1b316475244389992a12dc6b83eca4c063390574c4e188f7d0a7c5d97ead5",
+     "size": 1160233
+    },
+    {
+     "source_path": "revelation/Revelation.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/revelation/Revelation.txt",
+     "git_blob_sha1": "21ba49e7a335556443bcaa041d2e6f573708e44b",
+     "sha256": "d11ca00998514fa2071108774b1f42500897662c261ccfbcdce8552e7138f973",
+     "size": 120473
+    },
+    {
+     "source_path": "revelation/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/revelation/verses.json",
+     "git_blob_sha1": "37180edc8c4b228c2a94a60beb0cad420a5bf230",
+     "sha256": "d63f77d8f1e4cac3d6c73aba0bd0bfa97b4658ab1a3c85626c1d69346627495e",
+     "size": 229818
+    },
+    {
+     "source_path": "romans/Romans.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/romans/Romans.txt",
+     "git_blob_sha1": "636d9bf2a1ab58b7fa219374956314af31dd76ce",
+     "sha256": "c31d12ca9e081191e917dcc5bde6cbb2385bbd4779c222caf9ea14982641f251",
+     "size": 102618
+    },
+    {
+     "source_path": "romans/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/romans/verses.json",
+     "git_blob_sha1": "c4c77330314e0b77c515856a1b8ca01048bbbcf9",
+     "sha256": "b324abe668949a29165edc1398063cc12b91ad0764a7834b1ec74fb1ac300a93",
+     "size": 189289
+    },
+    {
+     "source_path": "ruth/Ruth.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/ruth/Ruth.txt",
+     "git_blob_sha1": "5ecb602e055abbcac7a794a49c2f469be80379fa",
+     "sha256": "e012add9da84ed53dbb73d2d722f712297bae4b76f20fff92933ed7789433f02",
+     "size": 26474
+    },
+    {
+     "source_path": "ruth/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/ruth/verses.json",
+     "git_blob_sha1": "88dd74b063d8c585bc26d9dd9a9506bdcdf46f15",
+     "sha256": "d35ff62668d863851a11c73689909f51ad38201627187c2728c6e4a8cb4734bc",
+     "size": 43485
+    },
+    {
+     "source_path": "sirach/Sirach.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/sirach/Sirach.txt",
+     "git_blob_sha1": "eeb30c583c61823720f47bd315f407fc9e466e2a",
+     "sha256": "b0229e666cbe442456f460714e17661442799606bbfdfe1c0497544fb0fc9a1d",
+     "size": 306105
+    },
+    {
+     "source_path": "sirach/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/sirach/verses.json",
+     "git_blob_sha1": "5bee0568cca6ac6018bc9802a294b59708ce716a",
+     "sha256": "4ac31b3a5706a905ba465d03d0895203eb918a286ff0a8b4e3d07d2b2fb86fa6",
+     "size": 584256
+    },
+    {
+     "source_path": "song-of-songs/Song-of-Songs.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/song-of-songs/Song-of-Songs.txt",
+     "git_blob_sha1": "50a518849d9d4948c87c325b0dc02d7e0d9be8f0",
+     "sha256": "8727bd3f874125a96036416cf314f523c0f3577f1293840c2cfa3c9d5ed61127",
+     "size": 28979
+    },
+    {
+     "source_path": "song-of-songs/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/song-of-songs/verses.json",
+     "git_blob_sha1": "2659fa2fca60bd2ac7c69c8e2c34559f0b2e43b0",
+     "sha256": "1929e8bff3365e7cbd63c32a16f40d90a9c835124bc165473200845258795326",
+     "size": 63321
+    },
+    {
+     "source_path": "titus/Titus.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/titus/Titus.txt",
+     "git_blob_sha1": "c24421ab05d4c386289633fb9b175913cb09d49e",
+     "sha256": "a6032a35d7ca27326f5309c81370df604f16f74ed1956543b65a08f3af103314",
+     "size": 10847
+    },
+    {
+     "source_path": "titus/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/titus/verses.json",
+     "git_blob_sha1": "e04f63034ab0e5ff48c32b9bcef0906b29888abe",
+     "sha256": "cc1bb645c3e5eb2c37f88c31179f612216171884e3bf89922d1f938661c281b2",
+     "size": 21508
+    },
+    {
+     "source_path": "wisdom-of-solomon/Wisdom-of-Solomon.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/wisdom-of-solomon/Wisdom-of-Solomon.txt",
+     "git_blob_sha1": "e677c9112fe24cd99b64ca50dd361c98b707912c",
+     "sha256": "0b235458c381b254d1768fbe2a72197a19f37ac9db2db7950e85c0066884138f",
+     "size": 117208
+    },
+    {
+     "source_path": "wisdom-of-solomon/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/wisdom-of-solomon/verses.json",
+     "git_blob_sha1": "96943a0faa2c83479bfdc0a67bc19aefd559eafb",
+     "sha256": "480ae1a4c34f64b3fe6de7622ad65166f532cd3762eea3234fe5f000b14c8ae0",
+     "size": 233152
+    },
+    {
+     "source_path": "zechariah/Zechariah.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/zechariah/Zechariah.txt",
+     "git_blob_sha1": "0b55b7f890bf82391a4c35bce8e6c7066f886009",
+     "sha256": "df08810dba85d76c9cfdf25a43dc46c0b0dd2d19093c21c85df6770530533473",
+     "size": 63386
+    },
+    {
+     "source_path": "zechariah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/zechariah/verses.json",
+     "git_blob_sha1": "1c3a01ddd409f8d6da5c4b803bf6c331c509eebe",
+     "sha256": "a59eca8937e8dcd9969898c1302936940c77e9be6e9e05f89547cbc456f32e4e",
+     "size": 115818
+    },
+    {
+     "source_path": "zephaniah/Zephaniah.txt",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/zephaniah/Zephaniah.txt",
+     "git_blob_sha1": "b678a7da86326df605f4bcaa1043b1dfc4b3336d",
+     "sha256": "1edbaec7b407fe78904b299b9b20d22971310c6b49fff1b427a56a9074f03364",
+     "size": 16780
+    },
+    {
+     "source_path": "zephaniah/verses.json",
+     "dest_path": "Saints-English-Critical-Text/Latin-English/zephaniah/verses.json",
+     "git_blob_sha1": "d40ddcd1caa8012d2f0ad73a82e3aea3e3ce4cd5",
+     "sha256": "b778e01e61f9d6b1f1fc8f4bda071496e19680edf58409cf4d18437a98948558",
+     "size": 29138
+    }
+   ],
+   "english_origin_counts": {
+    "rendering made for Saints.Bible": 26334,
+    "Douay-Rheims (Challoner), modernised": 4009,
+    "Douay-Rheims (Challoner), verbatim": 2761,
+    "Saints.Bible editorial revision against the Clementine Vulgate (2026-11-09)": 584,
+    "rendering made for Saints.Bible (Comparison Library Latin–Greek edition)": 432,
+    "Saints.Bible editorial revision from the Clementine Vulgate": 309,
+    "no Latin text on the site (verse absent from the Vulgate)": 146
+   }
+  }
+ ]
+}

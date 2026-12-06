@@ -1,0 +1,264 @@
+{
+ "per_claim": [
+  {
+   "id": "RV1",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "Re-checked by git show 2bebbc3. Greek 45_Mark_07 v15 critical_text: \"οὐδέν ἐστιν ἔξωθεν τοῦ ἀνθρώπου εἰσπορευόμενον εἰς αὐτὸν ὃ δύναται κοινῶσαι αὐτόν· ἀλλὰ τὰ ἐκ τοῦ ἀνθρώπου ἐκπορευόμενά ἐστιν τὰ κοινοῦντα τὸν ἄνθρωπον.\" (confidence 0.932). Apparatus slot_index 14 has lemma 'ἐκ τοῦ ἀνθρώπου ἐκπορευόμενά', with lemma_witnesses B (03), א (01), SRGNT, SBLGNT, Nestle1904, BHP, L (019), NA28 (TAGNT), THGNT, Tisch8, WH1881, Δ (037), Θ (038). Its variants: (a) 'ἐκπορευόμενα ἀπ αὐτοῦ ἐκεῖνά' [RP2018 (Byz), TR (KJTR), 1 (f¹), 13 (f¹³), A (02), TCGNT (Byz), the four TR-* editions], weight_sum 1.32; (c) 'εκπορευομενα' [1424, PT1904 (Byz)], 0.0; (b) 'εκ του ανου̅ εκπορευομενα εκεινα (= εκ του ἀνθρώπου εκπορευομενα εκεινα)' [33, 565, 700, 892, D (05), W (032)], 0.0. Latin v15 critical_text: \"...sed quæ de homine procedunt illa sunt quæ communicant hominem.\" English: Mark.txt line 289 equals verses.json v7-15 text and display_text exactly: \"There is nothing outside a person that, by entering him, can defile him. Rather, the things coming out of a person are what defile the person.”\"",
+   "qualification": "The two lenses agree, and each length figure is consistent: lemma and (a) are 4 words / 28 characters each, (b) is 5 words. Qualifications: (1) Only the non-voting reading (b), weight 0.0, is strictly 'longer'. The voting rival (a), weight 1.32 from RP2018 0.72 + TR 0.60, is a same-length substitution: ἀπ αὐτοῦ replaces ἐκ τοῦ ἀνθρώπου, and ἐκεῖνά is added. (2) Interpretation: 'things' does not distinguish whether a demonstrative is present. But 'out of a person' fits ἐκ τοῦ ἀνθρώπου (adopted text and (b)), not ἀπ’ αὐτοῦ (a), so the English verse as a whole is not neutral between the adopted text and (a). (3) The files show only that all six Latin witnesses read 'illa'. They cannot show that this is independent. At 7:20 the Latin also has plural 'illa' where the Greek adopts singular ἐκεῖνο. (4) Glosses are interpretation."
+  },
+  {
+   "id": "RV2",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "Greek v20 critical_text: \"ἔλεγεν δὲ ὅτι Τὸ ἐκ τοῦ ἀνθρώπου ἐκπορευόμενον ἐκεῖνο κοινοῖ τὸν ἄνθρωπον·\" (confidence 0.99). Apparatus slot_index -1 has lemma 'ἐκεῖνο' against variant 'εκεινα' [D (05)], weight_sum 0.0. Other entries are 'ελεγον' (D), 'γαρ' (33), and the 1424 transposition. English: Mark.txt line 293 equals verses.json v7-20 exactly: \"He said, “What comes out of a person is what defiles the person.\" Latin v20: \"Dicebat autem, quoniam quæ de homine exeunt, illa communicant hominem.\"",
+   "qualification": "The lenses agree that 7:20 is a separate unit from 7:15 slot 14 and adopts singular ἐκεῖνο. My re-check adds one detail: the ἐκεῖνο lemma_witnesses also include N (022), a witness neither lens mentioned. Keep the D (05) 'εκεινα' at 7:20 apart from 7:15, because a plain string search for εκεινα hits both verses. Latin 7:20 is plural. Interpretation: the English singular 'What comes ... defiles' matches the Greek, and it has no explicit 'that'."
+  },
+  {
+   "id": "RV3",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "English 7:15 (both formats identical) has 'There' and 'that' only in its first sentence, and no 'those'. A git grep for εκεισε/ἐκεῖσε across the Greek Mark JSON at 2bebbc3 hits only 45_Mark_06_Critical_Text.json (3 matches), none in Mark 7. The 'automatic rival inference' is not in the 2bebbc3 exports or the 2bebbc3 English check: the base run (owner-tq/base) has 82 Mark rival flags and none at 7:15. I located it in the candidate-patch output, at sp-stats-cache-verify-attack-r9/runs/D/r9/eng_mark/.../45_Mark_English_Check.json.gz. Its row: kind english_may_follow_rival_reading, reason rival_gloss_in_english, unit_index 9, reading 'ἐκπορευόμενα ἀπ αὐτοῦ ἐκεῖνά', rival_gloss_hits {\"16429\": [\"there\"]}, adopted_glosses [\"out from\", \"a human\"], verse_gloss_coverage 0.222. Its draft_note glosses the reading '[gloss: away from; there]'.",
+   "qualification": "Both lenses said they could not find the inference's output. Merging in the tool lens (TB) and my re-check: the flag exists only in the r9 candidate patch, not at 2bebbc3. Its sole evidence is lemma 16429 ἐκεῖσε 'there', a mis-resolution of the demonstrative ἐκεῖνά, matched against the existential 'There' of the first clause. That supports the reviewer's 'undetermined' classification and the lenses' surface-match hypothesis. That this is the same inference the reviewer saw is likely (it mentions ἐκεῖσε/'there') but not proven. The recommendation to retain the English is recorded, not decided."
+  },
+  {
+   "id": "RV4",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "Greek v16 has its own entry. critical_text: \"⟦Εἴ τις ἔχει ὦτα ἀκούειν ἀκουέτω.⟧\", confidence 0.19, needs_review True. The .md shows line 92 '**16** ⟦Εἴ τις ἔχει ὦτα ἀκούειν ἀκουέτω.⟧' and line 1719 '**⚑ Needs human review**'. Apparatus: lemma '⟦verse⟧' against 'om. verse' [B (03), BHP, Nestle1904, SBLGNT, SRGNT, א (01), NA28 (TAGNT), PT1904 (Byz), THGNT, Tisch8, WH1881], weight_sum 5.61. Latin v16: 'Si quis habet aures audiendi, audiat.' English: Mark.txt line 289 is 7:15 and line 290 is 7:17. verses.json goes from v7-15 to v7-17. I re-checked verses.json and found the same kind of gap at 9:44, 9:46, 11:26 and 15:28.",
+   "qualification": "The Studio does not omit the verse. It prints it in ⟦ ⟧ ('doubtful, not deleted') at confidence 0.19 with needs_review, and that is the edition status to preserve. 'Only one text stream' counts voting witnesses only: many apparatus-only witnesses carry the verse. For six editions the omission is inferred from the verse numbering ('counted as lacking it'). L (019), Δ (037) and 𝔓45 are recorded on neither side. The English shows the verse's status only by the jump in numbering, and the pinned chapter-7 notes say nothing about it."
+  },
+  {
+   "id": "RV5",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "Greek 45_Mark_01 v2 critical_text: \"Καθὼς γέγραπται ἐν τῷ Ἠσαΐᾳ τῷ προφήτῃ· Ἰδοὺ ἀποστέλλω τὸν ἄγγελόν μου πρὸ προσώπου σου, ὃς κατασκευάσει τὴν ὁδόν σου·\". Apparatus slot 3, lemma 'τῷ Ἠσαΐᾳ τῷ προφήτῃ Ἰδοὺ': variant 'τοῖς προφήταις Ἰδού ἐγὼ' (12 witnesses) has weight_sum 1.32, the sum of admitted weights RP2018 0.72 + TR 0.6. Latin: 'Sicut scriptum est in Isaia propheta: ...'. English (Mark.txt line 10, identical to verses.json v1-2): 'As it is written in Isaiah the prophet: ...'.",
+   "qualification": "The 'prophets' reading is stored only as the bundled unit 'τοῖς προφήταις Ἰδού ἐγὼ'. Ἐγώ also occurs in several weight-0 Isaiah-reading variants and, for א, at slot 4 ('εγω αποστελω', 0.96). Ὡς/Καθὼς is a separate unit (slot 0). The Latin apparatus has no 'prophets' reading, and the Latin is a single-admitted-witness (Clem1598-USFX) text. Whether to 'preserve' is a recommendation. The pinned side files record no decision on it."
+  },
+  {
+   "id": "RV6",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "Greek slot_index 16 adopts lemma 'om.' over 'ἔμπροσθέν σου' (16 witnesses, weight_sum 1.32). The note reads \"Adopted 'om.' [...] (weight 5.73, confidence 99%)\". Latin critical_text ends '...qui præparabit viam tuam ante te.', and the apparatus records lemma 'ante te.' against 'om.' [Amiatinus (A)], 0.0. English in both formats has exactly one 'before' ('before Thy face') and ends 'who will prepare Thy way;'. Both lenses left the weight 5.73 against 5.61 unexplained. I resolved it in the code: offline_philological.py:57 sets LECTIO_BREVIOR_BONUS = 0.12, and lines 2772-2776 add it to an 'om.' group containing a witness of weight ≥ 0.96 (B 0.98, א 0.96). The homoeoteleuton finding is 'weak', a function-word skip, so textual_analysis.py:418-431 does not withhold the bonus.",
+   "qualification": "'ante te' is in the ADOPTED Latin text (sole admitted witness Clem1598-USFX), not only in the apparatus. The same holds for 'ego'. So at Mark 1:2 the adopted Latin differs from the adopted Greek at two points, and the English follows the Greek. The English reads 'Thy', not 'you', so the right test for the variant is 'before/ahead of Thee'. Luke 7:27 renders ἔμπροσθέν σου as 'ahead of Thee', so a search on 'before' can also miss the phrase where it is present. Aligning 'before Thy face' with πρὸ προσώπου σου is interpretation."
+  },
+  {
+   "id": "RV7",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "Greek Exod 23:20: 'Καὶ ἰδοὺ ἐγὼ ἀποστέλλω τὸν ἄγγελόν μου πρὸ προσώπου σου ἵνα φυλάξῃ σε ἐν τῇ ὁδῷ, ...' (no apparatus). It shares the seven-word string 'ἀποστέλλω τὸν ἄγγελόν μου πρὸ προσώπου σου' with Mark 1:2. Greek Mal 3:1: 'Ἰδοὺ ἐξαποστέλλω τὸν ἄγγελόν μου, καὶ ἐπιβλέψεται ὁδὸν πρὸ προσώπου μου, ...'. Hebrew Mal 3:1: 'הִנְנִ֤י שֹׁלֵ֙חַ֙ מַלְאָכִ֔י וּפִנָּה־דֶ֖רֶךְ לְפָנָ֑י ...'. Latin Mal 3:1: 'Ecce ego mitto angelum meum, et præparabit viam ante faciem meam: ...'. Hebrew Exod 23:20 'מַלְאָךְ֙ לְפָנֶ֔יךָ' has no 'my'. Latin Exod 23:20: 'Ecce ego mittam angelum meum, qui præcedat te, ...'. English Exodus 23:20 (line 705): 'I send My angel before your face'. English Malachi 3:1 (line 46): 'he will look to a way before My face'.",
+   "qualification": "The Exodus match exists only in the Greek column. In the Latin column, Mark 1:2 is verbally closer to Latin Malachi. 'Way preparation' in Mal 3:1 holds for the Hebrew and Latin, but not for adopted Greek ἐπιβλέψεται or for pinned English 'he will look to a way'. The English renders the shared Greek differently in each book ('My angel ... your face' against 'My messenger ... Thy face'), so the parallel cannot be seen in English. 'Keep as source parallels' is a recommendation the files are consistent with. No local file records the Exodus parallel except the tool's n-gram candidate (see TC)."
+  },
+  {
+   "id": "RV8",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "Greek Mark 1:3: 'φωνὴ βοῶντος ἐν τῇ ἐρήμῳ· Ἑτοιμάσατε τὴν ὁδὸν κυρίου, εὐθείας ποιεῖτε τὰς τρίβους αὐτοῦ,'. Its apparatus has lemma 'αὐτοῦ,' against 'του θυ̅ υμων (= του θεοῦ υμων)' [D (05)], 0.0, and W (032) continues with Isa 40:4–8 text (0.0). Greek Isa 40:3: '... εὐθείας ποιεῖτε τὰς τρίβους τοῦ θεοῦ ἡμῶν.'. Hebrew Isa 40:3: '... יַשְּׁרוּ֙ בָּעֲרָבָ֔ה מְסִלָּ֖ה לֵאלֹהֵֽינוּ׃'. Latin Isa 40:3: '... rectas facite in solitudine semitas Dei nostri.'. Isaiah.txt lines 953–955 ('40:3 A voice of one crying in the wilderness:' / 'Prepare the way of the Lord;' / 'make straight the paths of our God.') equal verses.json display_text when joined with \\n, and equal the text field when joined with spaces.",
+   "qualification": "The adopted text and every voting witness read αὐτοῦ, but the non-voting D (05) has 'your God' and W (032) runs on into Isaiah 40:4–8. The English verse ends with the word 'straight'. The Hebrew head noun is singular מְסִלָּה, and בָּעֲרָבָה / 'in solitudine' is absent from Greek Isaiah and from Mark. The two English Isaiah formats agree exactly only once line breaks are accounted for. A parser that reads only the labelled .txt line would lose the closing line."
+  },
+  {
+   "id": "TA",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "Single code lens. I re-checked the line numbers at 2bebbc3 in english.py: RIVAL_RULE at 183-194; RIVAL_IGNORED_POS at 198 (PREP, PART, CONJ, PRON, ART, DET, INTERJ); GREEK_FUNCTION_WORDS at 1126, whose list includes 'εκεινα'; classify_unit at 2335; stems = english_stems(e_text) at 2866 (whole verse, no alignment); unit_index from enumerate at 2993; the function-word skip at 3002-3003; the rival-evidence filter at 3047; rule 'rival_gloss_in_english' at 3057; the flag added at 3067. In the base 2bebbc3 Mark run there is no rival flag at 1:2, 1:3, 7:15 or 7:20. Mark 7:16 produces studio_greek_source_verse_without_saints_anchor / no_saints_counterpart, detail {after_saints [7,15], extra_site_anchor [7,16]}.",
+   "qualification": "Only one lens examined this; I re-checked it directly. At 2bebbc3 the rows are consistent with the English following the adopted text. That rests on filters (PREP exclusion; gloss ownership by πρό) and a function-word list, not on any word alignment. unit_index is not slot_index: Mark 1:2 u4 is slot 16, and 7:15 u9 is slot 14."
+  },
+  {
+   "id": "TB",
+   "verdict": "refuted",
+   "lenses_agree": true,
+   "key_evidence": "Single code lens; I re-checked it. In logs/mark_base_vs_r9_list.log, line 1 reads '== REMOVED 53' and line 55 '== ADDED 278'. Line 333 is the only rival line: 'english_may_follow_rival_reading [[[7, 15]], [[7, 15]]] u9 'ἐκ τοῦ ἀνθρώπου ἐκπορευόμενά' / 'ἐκπορευόμενα ἀπ αὐτοῦ ἐκεῖνά''. Lines 321-322 add impact rows at 7:15 u9 (b) and 7:20 u4 'ἐκεῖνο' / 'εκεινα'. mark_added_attr.log lines 206-209 resolve εκεινα and εκειναι to 'ἐκεῖσε' 'there'. In the run outputs, Mark has 82 rival flags at base and 83 at r9. sp-r9.patch lines 820-825 define _is_check_function_word, whose docstring says: 'less the listed words that are not function forms (ὡσεί, ἑαυτοῦ, ἐκεῖνα ...)'. lemmatize.py:226 at 2bebbc3 lists ἐκεῖνος forms without ἐκεῖνα, ἐκεῖναι, ἐκείναις or ἐκείνας. mark_r9_vs_r9fix3.log moves only the two unaccented rows to apparatus_impact_undetermined and has 0 rival lines. The attack-r9 'proto' run still has rival@7:15 with {'16429': ['there']}, and 83 rival flags in total.",
+   "qualification": "The task did not give me TB's claim text. 'Refuted' carries over the tool lens's verdict: the proposition that the r9 candidate patch keeps these rows sound is false. Its new Mark 7:15 rival flag is an artefact: ἐκεῖνά is mis-resolved to ἐκεῖσε 'there' and matched to the existential 'There'. r9fix3 does not remove that flag. The r9 logs' 'base' is 2bebbc3 plus sp-r5; for these verses it matches the plain-2bebbc3 run (no rival flag at 7:15). I take 'proto' to be r9fix3, but I did not verify that."
+  },
+  {
+   "id": "TC",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "Single code lens; I re-checked the output in review5/stats/hs/q1. Manifest studio_checkout.commit is 0ba6960…, tracked_changes 0. The 'mark 1:2' record has cardinality 'many' and three candidates: exodus 23:20 ['ngram'] (in_swete False, covered 7), exodus 33:2 ['ngram'], and malachi 3:1 ['swete'] (detection null). The 'mark 1:3' record has one candidate, isaiah 40:3-5 ['ngram','swete']. In nt_mapping, hebrew is status 'missing_data', reason 'language_lacks_book', and texts has only greek and latin. git diff 0ba6960 2bebbc3 shows no change to quotations.py or vendored/swete_nt_quotations.json, and the Swete table has 0 Exod xxiii rows. In quotations.py: LABEL 'informational (never a vote)' at 122, _SPEAKER_FORMS at 1181, and the note 'every candidate is listed; none is chosen' at 2195.",
+   "qualification": "The Mark rows come from a 0ba6960 run and were not re-run at 2bebbc3. Other modules (english.py, lemmatize.py; per the lens also bridge, exports, mapping, pack) changed between the commits, so 'same at 2bebbc3' is likely but unproven. The tool splits the composite citation: the Isaiah attribution stays in 1:2's verbatim NT text, while Isaiah 40:3 attaches only to 1:3."
+  },
+  {
+   "id": "TD",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "I re-checked the same 0ba6960 output. 'matthew 22:37-38' has one candidate, deuteronomy 6:4-5 ['swete'] (detection null). 'matthew 22:39' has one candidate, leviticus 19:18 ['ngram','swete'], covered 6. The Hebrew mapping for 22:37, 22:38 and 22:39 is 'missing_data' / 'language_lacks_book'. Studio Greek Deut 6:5 critical_text is '... ἐξ ὅλης τῆς διανοίας σου ...', and its apparatus slot -1 records 'διανοίας' against 'καρδίας' [LXX-Orthodox (Οʹ)], weight_sum 0.0. The LXX-Orthodox witness_reading is '... ἐξ ὅλης τῆς καρδίας σου ...'.",
+   "qualification": "Hebrew Deut 6:5 and Lev 19:18 appear only as OT-source columns, never as a Hebrew Matthew witness, which agrees with the user's statement. The Swete 'f.' widens the spans to Deut 6:4 and Matt 22:38. mt_only/lxx_only are counted against the adopted Studio Deut 6:5 (διανοίας) and ignore the export's non-voting καρδίας. External editions cannot be checked here."
+  },
+  {
+   "id": "N1",
+   "verdict": "confirmed",
+   "lenses_agree": true,
+   "key_evidence": "Re-checked. Greek Matt 11:10: '... ὃς κατασκευάσει τὴν ὁδόν σου ἔμπροσθέν σου.' Latin: 'Hic est enim de quo scriptum est: Ecce ego mitto angelum meum ante faciem tuam, qui præparabit viam tuam ante te.' English .txt: '11:10 This is the one about whom it is written: ‘Behold, I send My messenger before Thy face, who will prepare Thy way before Thee.’' This equals verses.json text and display_text.",
+   "qualification": "Single lens; re-checked. The Latin 'enim' corresponds to the non-adopted γάρ (slot 1, 1.32). The English follows the Greek (interpretation)."
+  },
+  {
+   "id": "N2",
+   "verdict": "confirmed",
+   "lenses_agree": true,
+   "key_evidence": "Re-checked. Greek Luke 7:27: 'οὗτός ἐστιν περὶ οὗ γέγραπται· Ἰδοὺ ἀποστέλλω ... τὴν ὁδόν σου ἔμπροσθέν σου.' Latin: 'hic est, de quo scriptum est: Ecce mitto angelum meum ante faciem tuam, qui præparabit viam tuam ante te.' English: '7:27 ... who will prepare Thy way ahead of Thee.’' This equals verses.json exactly.",
+   "qualification": "Single lens; re-checked. 'ahead of Thee' against Matthew's 'before Thee' for the same Greek is a style difference that was already in the inherited English."
+  },
+  {
+   "id": "N3",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "Re-checked. Greek Matt 3:3: 'οὗτος γάρ ἐστιν ὁ ῥηθεὶς διὰ Ἠσαΐου τοῦ προφήτου λέγοντος· Φωνὴ βοῶντος ... τὰς τρίβους αὐτοῦ.' Latin: '... per Isaiam prophetam dicentem: ...'. English: '3:3 For this is the one spoken of through Isaiah the prophet: “A voice of one crying in the wilderness: ‘Prepare the way of the Lord; make His paths straight.’”' This equals verses.json exactly.",
+   "qualification": "Single lens; re-checked. The adopted λέγοντος and the Latin 'dicentem' have no English word, so Matthew 3:3 has the same English shape as Luke 3:4, where λέγοντος is not adopted (interpretation)."
+  },
+  {
+   "id": "N4",
+   "verdict": "confirmed",
+   "lenses_agree": true,
+   "key_evidence": "Re-checked. Greek Luke 3:4: 'ὡς γέγραπται ἐν βίβλῳ λόγων Ἠσαΐου τοῦ προφήτου· Φωνὴ βοῶντος ... τὰς τρίβους αὐτοῦ.' Latin: '... in libro sermonum Isaiæ prophetæ: ...'. English: '3:4 as it is written in the book of the words of Isaiah the prophet: “A voice of one crying in the wilderness: Prepare the Lord’s way; make His paths straight.' This equals verses.json exactly.",
+   "qualification": "Single lens; re-checked. Style only: 'Prepare the Lord’s way' against 'Prepare the way of the Lord' for identical Greek in Matthew 3:3 and Mark 1:3, and Luke 3:4 has no inner quotation marks."
+  },
+  {
+   "id": "N5",
+   "verdict": "confirmed",
+   "lenses_agree": true,
+   "key_evidence": "Re-checked; English via git show 9bd952d:john. Greek John 1:23: 'ἔφη· Ἐγὼ φωνὴ βοῶντος ἐν τῇ ἐρήμῳ· Εὐθύνατε τὴν ὁδὸν κυρίου, καθὼς εἶπεν Ἠσαΐας ὁ προφήτης.' Latin: 'Ait: Ego vox clamantis in deserto: Dirigite viam Domini, sicut dixit Isaias propheta.' English: '1:23 He said, “I am a voice of one crying in the wilderness, ‘Make straight the way of the Lord,’ just as Isaiah the prophet said.”' This equals verses.json exactly.",
+   "qualification": "Single lens; re-checked. Where the speech ends is an editorial punctuation decision. The adopted text has no quotation marks."
+  },
+  {
+   "id": "U1 (user item 1: Deut 6:4–7 edition base; checked in synthesis only, no verifier lens)",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "Pinned deuteronomy/source-checks.json names 'Rahlfs–Hanhart Septuaginta, second revised edition (2006), provisional continuation authorized by the user'. The changes.json v6-5 entry reads: before 'And thou shalt love the Lord thy God with all thy heart, ...', after '... with all your heart, ...', decision '... inherited source reading retained'. English .txt equals verses.json text for 6:4, 6:5 and 6:7 (verses.json has no display_text). 6:4: '... which the Lord commanded the sons of Israel in the wilderness, when they came forth out of the land of Egypt: Hear, O Israel: ...'. 6:7: 'And you shall teach them to your sons, ...'. The Studio Greek differs. 6:4 adopts 'om.' at slot 13 over 'ἐν τῇ ἐρήμῳ' [Sixtine/Brenton, LXX-Orthodox (Οʹ)], 0.84. The rationale reads \"(weight 0.93, confidence 53%)\", and verse confidence is 0.28. The Studio places the wilderness preface inside 6:4: in its Sixtine/Brenton witness_reading, '...Ἰσραὴλ ἐν τῇ ἐρήμῳ, ἐξελθόντων αὐτῶν...' falls under verse 4. A versification note says 'LXX-Orthodox (Οʹ): verse 6:3 runs into its neighbour across the anchor's division between 6:3 and 6:4; re-divided there'. 6:5 adopts 'ἐξ ὅλης τῆς διανοίας σου', with 'καρδίας' only from the non-voting LXX-Orthodox (Οʹ), 0.0. 6:7 adopts 'καὶ προβιβάσεις τοὺς υἱούς σου' with slot 2 'om.' over 'αὐτὰ' [Sixtine/Brenton, LXX-Orthodox (Οʹ)], 0.84, confidence 53%, verse 0.529. Latin 6:7: 'et narrabis ea filiis tuis, et meditaberis in eis ...'.",
+   "qualification": "The local parts are confirmed: base named; 'heart' retained; adopted Greek has the sons as object and no αὐτά. The die-bibel and Brenton readings and placements cannot be checked here. Adoption at 6:4 and 6:7 is a single-unit choice between the Swete-derived family (0.93) and Sixtine/Brenton (0.84), at 53% confidence. The Studio Latin 'narrabis ea' also supplies an explicit 'them'."
+  },
+  {
+   "id": "U2 (user item 2: Deut 6:8–9 First1K transcription loss; synthesis-only check)",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "Greek 6:8 critical_text: 'καὶ ἀφάψεις αὐτὰ εἰς σημεῖον ἐπὶ τῆς χειρός σου, καὶ ἔσται ἀσάλευτον πρὸ ὀφθαλμῶν σου·'. In witness_readings, 1st1K-LXX and Swete (B/A/א) both read 'καὶ αὐτὰ εἰς σημεῖον ... καὶ ἔσται πρὸ ὀφθαλμῶν σου·'. 'disregarded' keeps 'ἀφάψεις' (slot 1) and 'ἀσάλευτον' (slot 11) over 'om.' with the reason 'Encoding difference between digital copies of the same printed edition (the sister copy agrees with the other editions); not counted as a variant'. At 6:9 the 1st1K-LXX and Swete (B/A/א) readings are '... τὰς φλιὰς τῶν οἱ καὶ τῶν πυλῶν ὑμῶν.', and 'disregarded' keeps 'οἰκιῶν ὑμῶν' over 'οἱ' for the same reason. Neither verse has an apparatus entry. English 6:8: '... and it shall be immovable before your eyes.'; 6:9: '... upon the doorposts of your houses and of your gates.'",
+   "qualification": "The Studio already classifies these as copy defects, not variants, which agrees with the user's print inspection. The Swete print, the TEI sourceDesc and the GitHub file cannot be checked here. Interpretation: 'Swete (B/A/א)' shares the losses, so it is not independent of that transcription. In the Studio export, καρδίας at 6:5 is attested only by LXX-Orthodox (Οʹ), consistent with the user's caution against generalising."
+  },
+  {
+   "id": "U3 (user item 3: Deut 11:13 'His'; synthesis-only check)",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "Greek 11:13 critical_text: 'Ἐὰν δὲ ἀκοῇ εἰσακούσητε πάσας τὰς ἐντολὰς ἃς ἐγὼ ἐντέλλομαί σοι σήμερον, ...' (confidence 0.529). None of the five Greek witness_readings has αὐτοῦ after ἐντολάς. Hebrew: 'אֶל־מִצְוֺתַ֔י'. Latin: 'Si ergo obedieritis mandatis meis, ...'. English .txt equals verses.json: 'And if you diligently hearken unto all His commandments ...'. changes.json v11-13 'before': 'And if ye diligently hearken unto all His commandments ...'.",
+   "qualification": "Confirmed: there is no possessive in the Studio Greek, Hebrew and Latin have 'my', and 'His' is inherited. Stronger than the user's wording: no Studio Greek witness carries αὐτοῦ, so 'His' has no support anywhere in the Studio export. The publisher's αὐτοῦ cannot be checked here."
+  },
+  {
+   "id": "U4 (user item 4: Matt 22:36–40; synthesis-only check)",
+   "verdict": "confirmed_with_qualification",
+   "lenses_agree": true,
+   "key_evidence": "Greek 22:37: '... ἐν ὅλῃ καρδίᾳ σου καὶ ἐν ὅλῃ τῇ ψυχῇ σου καὶ ἐν ὅλῃ τῇ διανοίᾳ σου·'. Latin 22:37: 'Ait illi Jesus: Diliges Dominum Deum tuum ex toto corde tuo, et in tota anima tua, et in tota mente tua.' Greek 22:38: 'αὕτη ἐστὶν ἡ μεγάλη καὶ πρώτη ἐντολή.'; Latin 22:38: 'Hoc est maximum, et primum mandatum.' Greek 22:40: '... ὅλος ὁ νόμος κρέμαται καὶ οἱ προφῆται.' English 22:36–40 .txt equals verses.json text and display_text, e.g. 22:37 'He said to him, “‘You shall love the Lord your God with all your heart, with all your soul, and with all your mind.’' Greek Mark 12:30: 'ἐξ ὅλης' ×4 (καρδίας, ψυχῆς, διανοίας, ἰσχύος). Greek Luke 10:27: 'ἐξ ὅλης τῆς καρδίας σου καὶ ἐν ὅλῃ τῇ ψυχῇ ... ἐν ὅλῃ τῇ ἰσχύϊ ... ἐν ὅλῃ τῇ διανοίᾳ'.",
+   "qualification": "Confirmed. Points not in the user's wording: the Latin 22:37 itself mixes ex/in and adds 'Jesus' (the Greek has a non-adopted 'Ἰησοῦς', slot 2 weight 0.72 and slot 3 weight 0.6). The Latin 22:36 has 'magnum' but 22:38 has 'maximum'. Greek 22:38 has the word-order variant 'πρώτη καὶ μεγάλη', 1.32. At 22:39 δὲ is adopted at verse confidence 0.395 (lemma weight 3.14 against om. 2.93 [א, SRGNT, Nestle1904, THGNT, Tisch8, WH1881]). The English 'A second is like it' cannot show which reading it follows (interpretation). The 22:40 'κρέμαται'/'κρέμανται' units (1.32) are not distinguished by English 'hang'."
+  }
+ ],
+ "disagreements_with_reviewer": [
+  "Mark 7:15 (RV1): only the non-voting reading (b) is 'longer': 'εκ του ανου̅ εκπορευομενα εκεινα' [33, 565, 700, 892, D (05), W (032)], weight_sum 0.0, 5 words. The voting rival 'ἐκπορευόμενα ἀπ αὐτοῦ ἐκεῖνά' [RP2018, TR + 8 apparatus-only], 1.32, has the same length as the lemma 'ἐκ τοῦ ἀνθρώπου ἐκπορευόμενά' (4 words / 28 characters each). It is a substitution, not a longer text.",
+  "Mark 7:15 (RV1): the files show the English 'Rather, the things coming out of a person are what defile the person.' Interpretation: 'out of a person' tracks ἐκ τοῦ ἀνθρώπου (adopted text and (b)), not ἀπ αὐτοῦ (the voting rival). So the English does distinguish the adopted text from the RP2018/TR reading on the prepositional phrase. It does not distinguish them on the demonstrative alone.",
+  "Mark 7:15 (RV1): the files do not show that Latin 'illa' is independent. All six Latin witnesses have it, and Latin 7:20 'quæ de homine exeunt, illa communicant' is plural where the Greek adopts singular 'ἐκεῖνο'.",
+  "Mark 7:15 (RV3): the inference's 'there' gloss is not grounded in the 2bebbc3 exports or the 2bebbc3 English check. The base run has no rival flag at 7:15. ἐκεῖσε occurs in the Greek Mark JSON only in 45_Mark_06. The flag appears only in the r9 candidate patch, as rival_gloss_hits {\"16429\": [\"there\"]}. English 7:15 does contain 'There' and 'that', both in the first clause.",
+  "Mark 7:16 (RV4): the Studio Greek does not drop the verse. It keeps an entry with critical_text '⟦Εἴ τις ἔχει ὦτα ἀκούειν ἀκουέτω.⟧', confidence 0.19, needs_review True. The rationale's 'Only one text stream ... has this verse' counts voting witnesses only: lemma_witnesses include A (02), D (05), W (032), Θ (038), f¹, f¹³, 33, 565, 700, 892 and 1424.",
+  "Mark 1:2 (RV6): 'ante te' is in the ADOPTED Latin critical_text ('... qui præparabit viam tuam ante te.'), and so is 'ego' ('Ecce ego mitto'). Only the non-voting Amiatinus (A) omits them. The adopted Latin therefore diverges from the adopted Greek ('om.' at slot 16; no ἐγώ) at this verse. The English reads 'Thy face ... Thy way', not 'your way'.",
+  "Mark 1:2 (RV5): the 'the prophets' reading is stored as the unit 'τοῖς προφήταις Ἰδού ἐγὼ', not as a standalone phrase. Its weight_sum 1.32 comes from RP2018 (0.72) and TR (0.6) only.",
+  "Mark 1:2 / Mal 3:1 (RV7): 'way preparation' does not hold for the adopted Greek Malachi 'καὶ ἐπιβλέψεται ὁδὸν πρὸ προσώπου μου' or for the pinned English 'he will look to a way before My face'. The verbal match with Exod 23:20 is Greek-only: Hebrew 'מַלְאָךְ֙' has no 'my', and the Latin 'mittam ... qui præcedat te' lacks 'ante faciem'.",
+  "Mark 1:3 (RV8): not every Studio witness has 'His paths'. The non-voting D (05) reads 'του θυ̅ υμων' ('of your God'), and W (032) continues with Isa 40:4–8, both recorded at weight 0.0. The Hebrew Isa 40:3 head noun is singular 'מְסִלָּ֖ה', not 'paths'."
+ ],
+ "review_note_rows": [
+  {
+   "ref": "Mark 7:15",
+   "issue": "ἐκεῖνά appears in two non-adopted readings at slot 14: the voting 'ἐκπορευόμενα ἀπ αὐτοῦ ἐκεῖνά' (1.32) and the non-voting (b) (0.0). The r9 candidate patch adds a spurious rival flag ('there' from ἐκεῖσε).",
+   "evidence": "critical_text '... ἀλλὰ τὰ ἐκ τοῦ ἀνθρώπου ἐκπορευόμενά ἐστιν τὰ κοινοῦντα τὸν ἄνθρωπον.' The 2bebbc3 check has no flag. r9 adds rival_gloss_hits {\"16429\": [\"there\"]}. English (both formats): 'Rather, the things coming out of a person are what defile the person.”'",
+   "reviewer_suggestion": "Reviewer suggestion: retain the English. Note that it follows the adopted ἐκ τοῦ ἀνθρώπου and the declared NA28 base, as represented by NA28 (TAGNT), a lemma_witness at slot 14. Classify the r9 rival flag as undetermined/artefact. Cite slot_index 14 and unit_index 9."
+  },
+  {
+   "ref": "Mark 7:16",
+   "issue": "The Studio prints the verse as doubtful in ⟦ ⟧. Latin has it. Pinned English has no verse in either format, and nothing records why.",
+   "evidence": "Greek '⟦Εἴ τις ἔχει ὦτα ἀκούειν ἀκουέτω.⟧', confidence 0.19, needs_review True; 'om. verse' 5.61. Latin 'Si quis habet aures audiendi, audiat.' Mark.txt goes from 7:15 to 7:17. No changes.json or editorial-notes entry.",
+   "reviewer_suggestion": "Reviewer suggestion: add an edition-status note that the verse is absent in the English base (consistent with NA28 (TAGNT) 'om. verse'), bracketed in the Studio Greek, and present in the Clementine Latin. The same treatment could apply to the gaps at 9:44, 9:46, 11:26 and 15:28."
+  },
+  {
+   "ref": "Mark 1:2",
+   "issue": "The Isaiah attribution is kept against 'τοῖς προφήταις Ἰδού ἐγὼ'. Greek adopts 'om.' over 'ἔμπροσθέν σου', but the adopted Latin has 'ante te' and 'ego'. It is a composite quotation (Greek Exod 23:20 wording; Mal 3:1).",
+   "evidence": "Greek slot 3 (5.61 against 1.32) and slot 16 ('om.' 5.73 = 5.61 + lectio-brevior 0.12, against 1.32). Latin '... Ecce ego mitto ... viam tuam ante te.' English: '... before Thy face, who will prepare Thy way;'. Pinned notes say nothing.",
+   "reviewer_suggestion": "Reviewer suggestion: retain the English. Add a note recording the Greek/Latin column divergence (ego, ante te) and listing Exod 23:20 (Greek) and Mal 3:1 as source parallels, without changing the attribution."
+  },
+  {
+   "ref": "Mark 1:3",
+   "issue": "Isa 40:3 parallel: Mark has 'τὰς τρίβους αὐτοῦ' where Greek Isaiah has 'τοῦ θεοῦ ἡμῶν'. Non-voting D (05) and W (032) assimilate toward Isaiah.",
+   "evidence": "Greek '... εὐθείας ποιεῖτε τὰς τρίβους αὐτοῦ,'. D (05) 'του θυ̅ υμων' (0.0). W (032) adds Isa 40:4–8. English: '... make His paths straight.’”'",
+   "reviewer_suggestion": "Reviewer suggestion: retain. A cross-reference note to Isa 40:3 could mention the 'His' / 'our God' difference."
+  },
+  {
+   "ref": "Deut 6:4",
+   "issue": "English includes 'in the wilderness', following its declared Rahlfs–Hanhart base (the user's external check). The Studio adopts its omission. Verse division of the preface differs by edition.",
+   "evidence": "Studio slot 13 adopts 'om.' over 'ἐν τῇ ἐρήμῳ' [Sixtine/Brenton, LXX-Orthodox (Οʹ)] 0.84, confidence 53%, verse 0.28. Versification note: LXX-Orthodox re-divided at 6:3/6:4. English 6:4: '... the sons of Israel in the wilderness, when they came forth ...'.",
+   "reviewer_suggestion": "Reviewer suggestion: retain the English. Annotate the edition difference, citing verse numbers by edition (RH 2006 within v4 per the user; Brenton English end of v3 per the user; the Studio within v4)."
+  },
+  {
+   "ref": "Deut 6:5",
+   "issue": "English 'heart' against Studio adopted 'διανοίας'.",
+   "evidence": "Studio critical_text '... ἐξ ὅλης τῆς διανοίας σου ...'. 'καρδίας' only in LXX-Orthodox (Οʹ), weight 0.0. changes.json v6-5: 'inherited source reading retained'. English: 'with all your heart'.",
+   "reviewer_suggestion": "Reviewer suggestion: retain 'heart' as the reading of the declared base (user: die-bibel RH 2006 καρδίας; Swete apparatus lists καρδίας). Annotate the Studio divergence. Do not describe καρδίας's history from the Studio export alone."
+  },
+  {
+   "ref": "Deut 6:7",
+   "issue": "English 'teach them to your sons' has an explicit 'them'. Studio Greek adopts the omission of αὐτά.",
+   "evidence": "Studio slot 2 adopts 'om.' over 'αὐτὰ' [Sixtine/Brenton, LXX-Orthodox (Οʹ)] 0.84, confidence 53%, verse 0.529. Latin 'et narrabis ea filiis tuis'.",
+   "reviewer_suggestion": "Reviewer suggestion: retain the English. Note that the explicit pronoun follows the declared base (user's external check) and the Studio Latin 'ea'."
+  },
+  {
+   "ref": "Deut 6:8",
+   "issue": "Two Studio witness copies lack 'ἀφάψεις' and 'ἀσάλευτον'. The user's inspection of the Swete print shows transcription loss.",
+   "evidence": "'disregarded' slots 1 and 11, kept over 'om.' [1st1K-LXX, Swete (B/A/א)], reason 'Encoding difference between digital copies of the same printed edition ...; not counted as a variant'. English: 'and it shall be immovable before your eyes'.",
+   "reviewer_suggestion": "Reviewer suggestion: no English change. Record the edition citation (Swete 1901 vol. I p. 355, as reported by the user) alongside the Studio's existing 'disregarded' classification."
+  },
+  {
+   "ref": "Deut 6:9",
+   "issue": "Truncated 'τῶν οἱ' in 1st1K-LXX and Swete (B/A/א).",
+   "evidence": "'disregarded' slot 7 keeps 'οἰκιῶν ὑμῶν' over 'οἱ', same encoding-difference reason. English: 'upon the doorposts of your houses and of your gates'.",
+   "reviewer_suggestion": "Reviewer suggestion: no English change. Record it with the Swete print citation as a transcription defect."
+  },
+  {
+   "ref": "Deut 11:13",
+   "issue": "English 'His commandments' has no support in any Studio column. The Greek has no possessive in all 5 witnesses, and the Hebrew and Latin have 'my'.",
+   "evidence": "Greek 'πάσας τὰς ἐντολὰς ἃς ἐγὼ ἐντέλλομαί σοι σήμερον'. Hebrew 'אֶל־מִצְוֺתַ֔י'. Latin 'mandatis meis'. changes.json 'before' already has 'His'.",
+   "reviewer_suggestion": "Reviewer suggestion: retain 'His' for pinned Saints English as an edition difference (the user reports αὐτοῦ in the publisher's RH 2006 text). Note that the Studio has no witness for that reading."
+  },
+  {
+   "ref": "Matt 22:37",
+   "issue": "Prepositions and three terms. The Latin mixes 'ex' and 'in' and adds 'Jesus'.",
+   "evidence": "Greek 'ἐν ὅλῃ' ×3. Latin 'Ait illi Jesus: ... ex toto corde tuo, et in tota anima tua, et in tota mente tua.' English 'with all your heart, with all your soul, and with all your mind'.",
+   "reviewer_suggestion": "Reviewer suggestion: retain. Optionally note that the Latin column differs from the Greek in its opening preposition and in 'Jesus'."
+  },
+  {
+   "ref": "Matt 22:38",
+   "issue": "Greek and English 'great' against Latin 'maximum'. There is also a word-order variant.",
+   "evidence": "Greek 'ἡ μεγάλη καὶ πρώτη' against 'πρώτη καὶ μεγάλη' (1.32). Latin 'Hoc est maximum, et primum mandatum.' English 'This is the great and first commandment.'",
+   "reviewer_suggestion": "Reviewer suggestion: retain. Note the difference in degree in the Latin column."
+  }
+ ],
+ "tool_behaviour": [
+  "At 2bebbc3, studio/trilingual/english.py: the rival heuristic (RIVAL_RULE, 183-194) matches gloss words against stems of the whole English verse (stems = english_stems(e_text), 2866), with no alignment. Prepositions etc. are excluded through RIVAL_IGNORED_POS (198) and _rival_evidence (2405-2413). Function-word units are skipped (3002-3003) using GREEK_FUNCTION_WORDS (1126-1137, which includes 'εκεινα'). Rival evidence is filtered at 3047 and gloss-owner filtered at 3049-3050. The rule is set at 3057 and the flag added at 3067.",
+  "In the 2bebbc3 base Mark English check there are 82 rival flags and none at Mark 1:2, 1:3, 7:15 or 7:20. Mark 7:16 is reported as studio_greek_source_verse_without_saints_anchor / no_saints_counterpart. Mark 1:2 u4 (slot_index 16, ἔμπροσθεν PREP) is an impact row but is never a rival flag.",
+  "Candidate patch sp-r9 (roundc/stats-cache/sp-r9.patch, _is_check_function_word at patch lines 820-825) makes ἐκεῖνα, ἐκεῖναι etc. content words, because lemmatize.py:226 lacks those forms. The pack then resolves them to ἐκεῖσε (16429, ADV, 'there'). Results: new impact rows at Mark 7:15 u9 (b), 7:20 u4 and 8:1 u0 (mark_base_vs_r9_list.log 321-322; mark_added_attr.log 206-209), and a new rival flag at 7:15 u9 (log line 333; rival_gloss_hits {\"16429\": [\"there\"]}), taking the total from 82 to 83.",
+  "r9fix3 (logs/prototype_r9fix3.diff; mark_r9_vs_r9fix3.log) turns only the two unaccented rows into apparatus_impact_undetermined. The accented 7:15 rival flag persists: the attack-r9 'proto' run still shows it, with 83 rival flags in total. I assume 'proto' is r9fix3 but have not verified it.",
+  "The weight 5.73 on Mark 1:2 slot 16 equals 5.61 plus LECTIO_BREVIOR_BONUS 0.12 (studio/brains/offline_philological.py:57, 2772-2776). The weak function-word homoeoteleuton finding does not withhold it (studio/brains/textual_analysis.py:418-431).",
+  "studio/trilingual/quotations.py, unchanged between 0ba6960 and 2bebbc3: the label 'informational (never a vote)' is at 122, the note 'none is chosen' at 2195, and _SPEAKER_FORMS at 1181 lacks the dative Ἠσαΐᾳ. Mark 1:2 gets Exod 23:20 and 33:2 (n-gram) and Mal 3:1 (Swete). Mark 1:3 gets Isa 40:3-5. Matt 22:37-38 gets Deut 6:4-5 (Swete only) and 22:39 gets Lev 19:18. Hebrew is never an NT witness (missing_data / language_lacks_book). The Mark rows come from the 0ba6960 run.",
+  "The integration review must check four things. (1) Do not integrate r9 or r9fix3 as is. Add regression tests: no english_may_follow_rival_reading at Mark 7:15 u9, and no translation-impact row at 7:20 u4 or 8:1 u0. Resolve the ἐκεῖνος-form gap: either complete lemmatize.py:226 or keep them as check function words. Audit the other pronoun paradigms. (2) Consider excluding English expletive or deictic words (there, here, then) or place-adverb lemmas from rival evidence, and re-measure on the sample books. (3) Ledger citations should give both unit_index and slot_index. (4) Do not publish DRAFT notes that rest on wrong lemmas, such as Mark 7:20 u0 'ελεγον' glossed as ἐλέγχω 'to rebuke'."
+ ],
+ "next_rows": [
+  "1. Matt 11:10: the Greek adopts no γάρ (slot 1 'om.' against 'γάρ' 1.32), while the Latin has 'Hic est enim'. The English 'This is the one' follows the Greek. Checked: Greek and Latin critical_text; English .txt equals verses.json.",
+  "2. Matt 3:3 compared with Luke 3:4: λέγοντος is adopted in Matthew (and Latin 'dicentem') but not rendered in English. In Luke it is a non-adopted Byzantine addition (slot 8, 1.32). The English shapes of the two verses are identical. Checked: both critical_texts and both English formats.",
+  "3. Mark 8:1 u0 and Mark 13:20 ('εκειναι'/'εκεινας'): the same ἐκεῖνος→ἐκεῖσε mis-resolution appears in the r9 logs. Checked: log lines only. Exports and English not re-read.",
+  "4. Mark 9:44, 9:46, 11:26, 15:28: these are English verse gaps of the same kind as 7:16. Checked: the gaps in pinned verses.json. Studio bracket status not yet read.",
+  "5. Matt 22:39: δὲ is adopted at verse confidence 0.395 (3.14 against om. 2.93). Checked: apparatus and English 'A second is like it'.",
+  "6. Luke 7:27 / Matt 11:10 style: ἔμπροσθέν σου is rendered 'ahead of Thee' in Luke and 'before Thee' in Matthew. Checked: both formats. Style only.",
+  "7. John 1:23: where the Baptist's speech ends. Checked: Greek, Latin and English (git show). Editorial punctuation only."
+ ],
+ "unresolved": [
+  "Scope: the relayed user request covers Deut 6:4–9, Deut 11:13 and Matt 22:36–40. The verifier groups covered Mark 7, Mark 1:2–3, tool behaviour and next rows. Only TD touched Matt 22 / Deut 6:5. I checked the local-file parts of the user's four items in this synthesis only (U1–U4), with no second lens.",
+  "Every claim that rests on external editions is cannot_check here: die-bibel RH 2006 at Deut 6:4/6:5/6:7/11:13, Brenton English, the Swete 1901 print p. 355 and its apparatus καρδίας, the First1K GitHub TEI sourceDesc, and the printed NA28 (as against the Studio's NA28 (TAGNT)). The Studio export has no witness for the RH readings ἐν τῇ ἐρήμῳ, καρδίας, αὐτά or αὐτοῦ except where noted (Sixtine/Brenton and LXX-Orthodox at 6:4 and 6:7; LXX-Orthodox at 6:5). Per a verifier, Rahlfs (1935) is excluded from the open export.",
+  "It is likely, but not proven, that the reviewer's 'automatic rival inference' at Mark 7:15 is the r9 candidate-patch flag.",
+  "I did not verify that the attack-r9 'proto' run is the r9fix3 prototype.",
+  "The quotation rows for Mark come from a 0ba6960 run. quotations.py and the Swete table are unchanged at 2bebbc3, but other modules changed, and the rows were not re-run.",
+  "The Studio export records L (019), Δ (037) and 𝔓45 on neither side at Mark 7:16.",
+  "TB's original claim wording was not given in the task text. The verdict is carried over with its meaning stated.",
+  "Memory: I applied the stored feedback note on scoping claims and keeping uncertainty only to the wording of this report. No fact here comes from memory, and I found nothing new to save."
+ ]
+}

@@ -1,0 +1,249 @@
+{
+ "claims": [
+  {
+   "id": "R1",
+   "claim": "Matt 22:37: Θ and 13 keep 'soul' and add 'strength'; 33 has 'strength' in place of 'soul'. The reviewer says this was verified in the INTF verse-level TEI.",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "Stored witness strings, identical at 2bebbc3 and fa9e858, in Saints-Greek-Critical-Text/05_Salvation/44_Matthew/44_Matthew_22_Critical_Text.json:",
+    "  Θ (038): 'ο δε ις̅ ειπεν αυτω αγαπησεις κν̅ τον θν̅ σου εν ολη καρδια σου και εν ολη ψυχη σου και εν ολη τη ισχυι σου και εν ολη τη διανοια σου'",
+    "  13 (f¹³): '... και εν ολη τη ψυχη σου και εν ολη τη ισχυι σου και εν ολη τη διανοια σου'",
+    "  33: 'ο δε εφη αυτω αγαπησεις κν̅ τον θν̅ σου εν […] τη καρδια σου και εν ολη τη ισχυι σου και εν ολη τη διανοια σου' (no ψυχη)",
+    "At fa9e858 the apparatus records Θ and 13 as the addition 'και εν ολη τη ισχυι σου' (wi 19, slot -1) and 33 as 'ισχυι' at ψυχῇ (slot -1)."
+   ],
+   "qualification": "I checked only the Studio's stored strings and apparatus. The INTF TEI is external and I could not check it; it is recorded as reported."
+  },
+  {
+   "id": "R2",
+   "claim": "Matt 22:39: B's first hand reads αγαπησις and the corrector αγαπησεις; the verb is present in both.",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "Stored B (03) string at 2bebbc3, 60e472c and fa9e858: 'δευτερα ομοιωσ αγαπησισ τον πλησιον σου ωσ σεαυτον'. The verb is present and the first-hand form matches."
+   ],
+   "qualification": "The corrector's reading is not in the stored data, and the INTF TEI is external, so I could not check that part. fa9e858 now writes this claim, with NTVMR URLs, into the collator constant _MATTHEW_ALIGNMENT_NOTES."
+  },
+  {
+   "id": "R3",
+   "claim": "At Matt 22:39 the δὲ unit resolves to omission at weight 3.91 against inclusion at 3.14, with unit confidence .836.",
+   "source": "reviewer",
+   "verdict": "confirmed",
+   "evidence": [
+    "60e472c and fa9e858 export, 22:39, unit slot 1: lemma 'om.', confidence 0.836. Note: \"'om.' [B (03), א (01), SRGNT, Nestle1904] (weight 3.91, confidence 84%) over δὲ (SBLGNT, BHP, RP2018 (Byz), TR (KJTR))\". Variant δὲ has weight_sum 3.14. Adopted text: 'Δευτέρα ὁμοία αὐτῇ· Ἀγαπήσεις ...'.",
+    "Base 2bebbc3 for comparison: δὲ adopted at 3.14, confidence 0.403, over om. 2.93 (א, SRGNT, Nestle1904) and 'ομοιωσ' 0.98 (B)."
+   ],
+   "qualification": "Confirmed from the exported JSON only. I did not re-run the 'Studio inspector' replay. At the PR head B counts 0.98 in the om. sum (3.91 = .98+1.08+.95+.90), not the 1.1 omission weight B receives in some other om. variants (for example Mark 14:72 τρίς)."
+  },
+  {
+   "id": "R4",
+   "claim": "Matt 11:10: all 30 Greek witnesses have ἐγώ.",
+   "source": "reviewer",
+   "verdict": "confirmed",
+   "evidence": [
+    "2bebbc3, Saints-Greek-Critical-Text/05_Salvation/44_Matthew/44_Matthew_11_Critical_Text.json, verse 10: 30 witness strings are present and all 30 contain εγω under canonical keys; none lacks it. The adopted text contains 'Ἰδοὺ ἐγὼ ἀποστέλλω'."
+   ],
+   "qualification": ""
+  },
+  {
+   "id": "R5",
+   "claim": "Matt 11:10 also: the Latin has enim / ante faciem tuam / ante te; Greek Exodus 23:20 matches the opening verbatim after καί; Hebrew Malachi 3:1 reads 'before me' where Matthew has 'before you'. The reviewer recommends keeping the English.",
+   "source": "reviewer",
+   "verdict": "cannot_check",
+   "evidence": [
+    "Outside this lens (Greek NT exports only). I read no Latin, LXX or Hebrew export and fetched no external source."
+   ],
+   "qualification": "Recorded as reported."
+  },
+  {
+   "id": "R6",
+   "claim": "Precision: Mark 1:2 has no second Greek phrase to translate. Matthew and Luke give two English renderings of that phrase, and Mark reflects a Greek textual difference.",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "2bebbc3, Mark 1:2 adopted text: 'Καθὼς γέγραπται ἐν τῷ Ἠσαΐᾳ τῷ προφήτῃ· Ἰδοὺ ἀποστέλλω τὸν ἄγγελόν μου πρὸ προσώπου σου, ὃς κατασκευάσει τὴν ὁδόν σου·'. There is no ἔμπροσθέν σου.",
+    "16 stored witness strings do contain εμπροσθεν σου: RP2018, TR (KJTR), TCGNT, PT1904, TR-Scrivener, TR-Boyd, TR-Stephanus, TR-Elzevir, A, 33, 892, Δ, 565, 1, 13 and 1424. So the difference lies inside Mark's own Greek tradition, and the adopted text lacks the phrase."
+   ],
+   "qualification": "Greek side only. I did not check the English renderings."
+  },
+  {
+   "id": "M1",
+   "claim": "Main session's reading of Matt 22:39 at base: B is recorded as ομοιωσ on δὲ, αγαπησισ on ὁμοία αὐτῇ, and om. on Ἀγαπήσεις. Correcting this tips δὲ to omission.",
+   "source": "main_session",
+   "verdict": "confirmed",
+   "evidence": [
+    "2bebbc3: my scan (b) flags B at the Ἀγαπήσεις unit (om. 1.1, B alone; adopted 5.95). B's token 'αγαπησισ' sits at witness index 2, and B is recorded with 'αγαπησισ' (0.98) in the adjacent unit ὁμοία αὐτῇ. B string: 'δευτερα ομοιωσ αγαπησισ τον πλησιον σου ωσ σεαυτον'.",
+    "This is the only hit that disappears at 60e472c and fa9e858 (set difference of hit keys)."
+   ],
+   "qualification": ""
+  },
+  {
+   "id": "O1",
+   "claim": "Mechanical symptom-(b) scan over all 260 Greek NT chapter exports at 2bebbc3: 989 hits. 141 are on voting witnesses and 848 on apparatus-only witnesses; 844 are strict-tier and 145 broad-tier only.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "Scale: 7,960 verses and 39,286 apparatus units. Candidate units: 8,157 single-word units with an om. variant, holding 24,901 om. witness entries. A matching token in the ±2 window: 6,913 entries (strict) or 7,197 (broad).",
+    "Classes: S (token aligns exactly at the lemma position) 215, of which 90 voting. T 580, of which 43 voting. D (token belongs to another occurrence of the same word) 194, of which 8 voting.",
+    "Voting S hits by witness: א 49, B 21, RP2018 7, TR 5, Nestle1904 4, BHP 3, SRGNT 1.",
+    "Lemma/word_index mismatches: 0.",
+    "Output: /tmp/claude-0/s/053848108704/scratchpad/work/pr1-review/pr-parallels/hits_nt_2bebbc3.json and classified_nt_2bebbc3.json."
+   ],
+   "qualification": "A hit means: the witness is recorded 'om.' for a word, a matching token stands in its string near that place, and the same witness is recorded with a non-om. reading in a unit at most one word away. This is consistent with the collator's left-aligned 'replace' handling, but the cause is not proven for each hit. T and D hits include genuine transpositions and repeated words, so not every hit is a defect."
+  },
+  {
+   "id": "O2",
+   "claim": "At both PR heads, 60e472c and fa9e858, the same scan gives 988 hits (140 voting). The only change from base is that Matt 22:39 B no longer hits.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "/tmp/claude-0/s/053848108704/scratchpad/work/pr1-review/pr-parallels/scan_pr_head.log (60e472c) and scan_fa9e858.log (fa9e858): 988 hits, 39,285 units, 24,895 om. entries.",
+    "Hit-key set difference against base: only {('matthew',22,39,'Ἀγαπήσεις','B (03)')}. Nothing new appears.",
+    "`git diff --stat 60e472c fa9e858` touches only the Matt 22 .json/.md/.tsv files, studio/apparatus_witnesses.py, studio/collator.py and tests/test_studio.py."
+   ],
+   "qualification": ""
+  },
+  {
+   "id": "O3",
+   "claim": "Outside the PR's verses, three units have a voting witness misrecorded in the 22:39 way, where moving that witness's weight to its actual reading would exceed the adopted reading's weight. A fourth is uncertain.",
+   "source": "own",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "Matt 21:29 δὲ (wi 7, confidence 0.406). א string: 'ο δε αποκριθεισ ειπεν ου θελω υστερον μεταμεληθισ απηλθεν' (no δε after υστερον). א is recorded 'μεταμεληθισ' (0.96) at δὲ, and om. (with 1424) at μεταμεληθεὶς. At δὲ: om. 2.95 (B, SRGNT, Nestle1904; apparatus-only 1424, Tisch8, WH1881) against adopted δὲ 3.14. Moving א gives 3.91–4.03.",
+    "Matt 14:10 τὸν (wi 3, confidence 0.535). B: 'και πεμψασ απεκεφαλισεν ιωανην εν τη φυλακη'. Nestle1904: 'καὶ πέμψας ἀπεκεφάλισεν Ἰωάνην ἐν τῇ φυλακῇ.' Both are recorded 'Ἰωάνην' (1.88) at τὸν and om. (2.0) at Ἰωάννην. At τὸν: om. 2.03 (א, SRGNT) against τὸν 3.14 (SBLGNT, BHP, RP2018, TR). Moving both gives 3.91–4.03.",
+    "Acts 16:29 τῷ before Σιλᾷ (wi 11, confidence 0.453; file Saints-Greek-Critical-Text/06_Discipleship/48_Acts/48_Acts_16_Critical_Text.json). B: '... προσεπεσεν τω παυλω και σειλα'. B is recorded 'σειλα' (0.98) at τῷ and om. (1.1) at Σιλᾷ. At τῷ: om. 2.73 (SRGNT, Nestle1904, BHP) against τῷ 3.22 (א, SBLGNT, RP2018, TR). Moving B gives 3.71–3.83.",
+    "Mark 14:72 δὶς after φωνῆσαι (wi 21, confidence 0.403), uncertain. B: '... πριν αλεκτορα δισ φωνησαι τρεισ με απαρνηση ...'. B's δισ is already counted at the addition before φωνῆσαι (wi 20, 'δὶς' 1.88 with Nestle1904). B is recorded 'τρεισ' at wi 21 and om. (1.1, with D) at τρίς. At wi 21: δὶς 3.14 against om. 2.93. Moving B gives 3.91–4.03, but verse-level word conservation may restore δὶς.",
+    "No change expected: Matt 13:28 (λέγουσιν is already kept by word conservation). Corrections that would only strengthen the adopted reading: John 6:52 א, Luke 17:30 א, Mark 6:23 ὅτι (B, Nestle1904, BHP). All other voting S hits have large margins (examples: Luke 1:7 B ελεισαβετ, John 18:31 B πειλατοσ, Rom 3:1 א ωφελια)."
+   ],
+   "qualification": "The flip check is my own recount (recount.py / recount2.py). It moves one witness's admitted weight and does not model the engine's calibration, external canons or verse-level word conservation, so no flip is proven. The 0.96/0.98 versus 1.08/1.1 range reflects that I could not determine whether the engine's om. weighting would apply. All of this is pre-existing at 2bebbc3 and unchanged at fa9e858; the PR does not introduce it."
+  },
+  {
+   "id": "O4",
+   "claim": "In the love-commandment and Malachi parallels, no voting-witness record is misassigned at 2bebbc3. Misrecords there affect apparatus-only witnesses (weight 0.0) only, so none can change an adopted reading.",
+   "source": "own",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "Verses checked unit by unit for every witness, by reconstruction (recon.py) and dumps: Mark 12:29–33, Luke 10:25–28, Matt 19:19, Mark 12:31, Rom 13:9, Gal 5:14, Jas 2:8, Luke 7:27, Mark 1:2, Matt 11:10. Mark 1:2 and Matt 11:10 were clean for all witnesses.",
+    "Example (Mark 12:33, apparatus-only). 33: '... εξ ολης της καρδιας και εξ ολης της ισχυος και εξ ολης της διανοιας και εξ ολης της ψυχης και το αγαπαν ...'. Only 'ισχυος' at συνέσεως is recorded; 33 is counted with the lemma at τῆς (wi 16) and at the wi 17 addition, so its διανοιας and ψυχης are dropped.",
+    "Same verse, 1 (f¹): '... καρδιας και εξ ολης της ισχυος και εξ ολης της συνεσεως ...'. Recorded 'ισχυος' at συνέσεως; its συνεσεως is not recorded.",
+    "Same verse, double record: 13, 700, A, PT1904, TCGNT, TR-Boyd, TR-Elzevir, TR-Scrivener and TR-Stephanus appear both as 'της ψυχης και εξ ολης της' replacing τῆς (wi 16) and in the addition 'ψυχῆς καὶ ἐξ ὅλης τῆς' (wi 17). The voting RP2018 and TR are recorded once, correctly."
+   ],
+   "qualification": "This answers the lens question. The Θ-type mis-segmentation does recur in other four-term and lacuna witnesses in the Synoptic parallels (Mark 12:29/33, Luke 10:27, Luke 7:27), but only among apparatus-only witnesses."
+  },
+  {
+   "id": "O5",
+   "claim": "Luke 7:27, the Malachi parallel: 33 and Θ are counted with the lemma (no ἐγώ) of the ἐγὼ addition unit, although both strings contain εγω. 1, 33 and Θ have γαρ recorded twice. This holds at 2bebbc3, 60e472c and fa9e858.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "Saints-Greek-Critical-Text/05_Salvation/46_Luke/46_Luke_07_Critical_Text.json, verse 27.",
+    "33: 'ουτος γαρ εστιν περι ου γεγραπται ιδου εγω α ποστελλω τον αγγελον μου ...'",
+    "Θ (038): 'ουτος γαρ εστιν περι ου γεγραπται ιδου εγω αποστελω τον αγγελον μου πρω προσωπου σου ...'",
+    "Unit slot 6, wi 6, lemma 'om.': variant 'ἐγὼ' 1.32 (RP2018, TR, 13, A, ...). 33 and Θ are in lemma_witnesses.",
+    "γαρ: slot -1 wi 0 'ουτος γαρ' and slot -1 wi 1 addition 'γαρ', both listing 1, 33 and Θ.",
+    "33 and Θ are apparatus-only (weight 0.0), so there is no effect on the adopted text."
+   ],
+   "qualification": "The cause is consistent with 33's split word 'α ποστελλω' and Θ's 'αποστελω' breaking the equal anchor, so that the adjacent εγω falls outside any unit range. This is not proven."
+  },
+  {
+   "id": "O6",
+   "claim": "Matt 22:37 and 22:40 at the newest PR head, fa9e858: further apparatus-only misrecords remain.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "22:37, 700: 'ο δε ις̅ ειπεν αυτωι αγαπησεις ...'. Recorded as 'ις̅ (= ἰησοῦσ)' replacing ἔφη, so εἶπεν is lost. 13, W and Θ, with the same words, are recorded as 'Ἰησοῦς εἶπεν'.",
+    "22:37, D (05): 'εφη αυτω ιησ̅ αγαπησεισ ...' (no ὁ δὲ). The added ιησ̅ is now recorded (slot -1, wi 4), but no unit records D's lack of ὁ δὲ.",
+    "22:40: 1, 700, W and 13 are recorded both as 'προφηται κρεμανται' at προφῆται (wi 11) and in the addition 'κρέμανται' (wi 12). At 60e472c the same double record also covers 1424, 565, PT1904, TCGNT and TR-Boyd/Elzevir/Scrivener/Stephanus. Example, 1 (f¹): 'εν ταυταις ταις δυσιν εντολαις ολος ο νομος και οι προφηται κρεμανται'."
+   ],
+   "qualification": "Apparatus-only, so no weight effect. I did not establish why D's lack of ὁ δὲ is not recorded."
+  },
+  {
+   "id": "O7",
+   "claim": "Greek OT/LXX exports at 2bebbc3 (1,031 chapters, 26,238 verses, 23,002 units): 42 symptom-(b) hits. All 14 voting hits are on Sixtine/Brenton, and none can change an adopted reading.",
+   "source": "own",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "/tmp/claude-0/s/053848108704/scratchpad/work/pr1-review/pr-parallels/hits_ot_2bebbc3.json and scan_ot.log: 2,445 candidate units and 3,719 om. entries.",
+    "Example, Gen 7:17. Sixtine/Brenton: 'Καὶ ἐγένετο ὁ κατακλυσμὸς τεσσαράκοντα ἡμέρας καὶ τεσσαράκοντα νύκτας ἐπὶ τῆς γῆς ...'. It is recorded om. at τεσσεράκοντα and 'τεσσαράκοντα' (0.84) at 'ἐπὶ τῆς γῆς' (adopted 0.93).",
+    "Other voting hits: Gen 30:35, Num 12:4 (×2), Josh 11:14, Judg 4:17, Judg 9:23, 1 Chr 23:7, 2 Chr 2:12, 24:3, 24:22, 27:3, 2 Macc 7:25, Isa 6:12.",
+    "The one lemma mismatch (Amos 5:25 'μ' vs 'μ᾽') is only an elision mark."
+   ],
+   "qualification": "In every OT voting hit the adjacent unit is decided 0.93 against 0.84, and correcting the record would move Sixtine/Brenton toward the adopted reading. This lies outside the lens's NT focus and is given as context."
+  },
+  {
+   "id": "O8",
+   "claim": "Supplementary scan (b″): addition units where a witness is counted with the 'om.' lemma although its string has the added word near that place. Of 4,189 raw entries, 965 have the word recorded nowhere else for that witness; 37 of those are voting. Hand triage of all 37 found 2 genuine unrecorded additions, neither of which can change an adopted reading.",
+   "source": "own",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "Matt 6:2, א: '... υπο των ανων̅ αμην αμην λεγω υμιν ...'. The second αμην appears only in the apparatus-only unit (slot -1, wi 25, variant 'αμην' 0.0), where א is listed under lemma_witnesses.",
+    "Mark 14:45, TR (KJTR): 'Καὶ ἐλθών, εὐθέως προσελθὼν αὐτῷ, λέγει, Ῥαββί, ῥαββί· καὶ κατεφίλησεν αὐτόν.' The second ῥαββί appears only in the slot -1 unit at wi 7 ('ῥαββί·' 0.0), where TR is listed under lemma_witnesses.",
+    "The other 35 are not misrecords on inspection: transpositions (Matt 17:3–4, Mark 3:27, Mark 15:20, John 12:34, Acts 23:17, Rom 9:15, Titus 2:8), crasis (Luke 19:23, Acts 26:29 καὶ ἐγώ/κἀγώ), elision (Phil 4:6 μετʼ), assimilated spellings (συν-/ενκ-: Matt 17:3, Luke 6:44, 1 Cor 9:12, Phil 4:3), letter numeral (Mark 1:13 μʹ), prothetic ε (Acts 7:28), and dittography or spelling (Luke 3:1, Luke 4:2, Mark 2:21, Matt 4:2).",
+    "Output: /tmp/claude-0/s/053848108704/scratchpad/work/pr1-review/pr-parallels/b2_nt_2bebbc3.json and b2_unrecorded_nt_2bebbc3.json."
+   ],
+   "qualification": "The 928 apparatus-only entries in b″ were not hand-triaged, and their noise rate is unknown."
+  }
+ ],
+ "pr_observations": [
+  {
+   "id": "P1",
+   "severity": "major",
+   "observation": "The PR's fix is hard-coded to Matt 22:37/39. The generic left-alignment of unequal 'replace' spans that causes the 22:39 B misrecord is unchanged, so the same symptom persists across the NT: 988 hits, 140 of them on voting witnesses, at both 60e472c and fa9e858.",
+   "evidence": "At fa9e858, collator.witness_alignment() takes the special path only when language=='greek', book_slug=='matthew', chapter 22 and verse in _MATTHEW_ALIGNMENT_NOTES (37, 39). fa9e858 also adds two further branches tied to (22,37) and (22,39) in apparatus_witnesses._attach_apparatus_readings. Elsewhere the collator still uses `common=min(p_len,w_len)`: extra pivot positions become ('',''), i.e. om., and extra witness words attach to the last replaced token. Scan logs: /tmp/claude-0/s/053848108704/scratchpad/work/pr1-review/pr-parallels/scan_pr_head.log and scan_fa9e858.log.",
+   "file": "/home/user/saints-critical-text-studio/studio/collator.py",
+   "suggestion": "Do not present 22:39 as a one-off. Either generalise the placement: inside unequal replace spans, place witness tokens by key similarity (for example _greek_ortho_variant or ει/ι-folded equality) rather than leftmost-first, in both the collator and apparatus_witnesses._pos_map; then regenerate and re-run this scan. Or record the analogous units in O3 for editorial review alongside the 22:39 change. A per-verse registry will not scale to 140 voting hits."
+  },
+  {
+   "id": "P2",
+   "severity": "major",
+   "observation": "Pre-existing, outside the PR diff. There are three exact analogues of the 22:39 δὲ case, where correcting one voting witness's misrecord could flip the adopted Greek. Mark 14:72 is uncertain. Applying the PR's principle consistently implies these change too.",
+   "evidence": "Matt 21:29 δὲ: א 'υστερον μεταμεληθισ απηλθεν'; δὲ 3.14 against om. 2.95, becoming 3.91–4.03; confidence 0.406. Matt 14:10 τὸν: B 'απεκεφαλισεν ιωανην εν τη φυλακη' and Nestle1904 'ἀπεκεφάλισεν Ἰωάνην ἐν τῇ φυλακῇ'; τὸν 3.14 against om. 2.03, becoming 3.91–4.03; confidence 0.535. Acts 16:29 τῷ before Σιλᾷ: B 'προσεπεσεν τω παυλω και σειλα'; τῷ 3.22 against om. 2.73, becoming 3.71–3.83; confidence 0.453. Mark 14:72 δὶς: B 'πριν αλεκτορα δισ φωνησαι τρεισ με απαρνηση'; 3.14 against 2.93, becoming 3.91–4.03, but subject to word conservation. Full figures are in claim O3.",
+   "file": "/home/user/saints-critical-text-studio/Saints-Greek-Critical-Text/05_Salvation/44_Matthew/44_Matthew_21_Critical_Text.json",
+   "suggestion": "Flag these units to the editor as proposed Greek changes of the same kind as 22:39, with the same no-English-change caveat as appropriate. Confirm each against the manuscripts before adopting it; my recount is heuristic."
+  },
+  {
+   "id": "P3",
+   "severity": "minor",
+   "observation": "Luke 7:27 is the Lucan parallel to the Matt 11:10 ἐγώ verification. Its apparatus lists 33 and Θ as lacking ἐγώ even though their strings have εγω, and γαρ is recorded twice for 1, 33 and Θ. This is unchanged at every PR head.",
+   "evidence": "33: 'ουτος γαρ εστιν περι ου γεγραπται ιδου εγω α ποστελλω ...'. Θ: '... ιδου εγω αποστελω ...'. Both are in lemma_witnesses of unit slot 6, wi 6 (lemma om.; variant 'ἐγὼ' 1.32). γαρ appears in both slot -1 wi 0 'ουτος γαρ' and slot -1 wi 1 'γαρ'.",
+   "file": "/home/user/saints-critical-text-studio/Saints-Greek-Critical-Text/05_Salvation/46_Luke/46_Luke_07_Critical_Text.json",
+   "suggestion": "If the Matt 11:10/Luke 7:27/Mark 1:2 comparison is going to be cited, correct or annotate the Luke 7:27 apparatus first. The adopted text is unaffected (both witnesses are apparatus-only)."
+  },
+  {
+   "id": "P4",
+   "severity": "minor",
+   "observation": "Inside the PR's own chapter at fa9e858: at 22:37, 700's εἶπεν is lost and D's lack of ὁ δὲ is unrecorded; at 22:40, apparatus-only witnesses are recorded twice with κρέμανται.",
+   "evidence": "700: 'ο δε ις̅ ειπεν αυτωι ...', recorded 'ις̅ (= ἰησοῦσ)' at ἔφη, whereas 13, W and Θ with the same words are recorded 'Ἰησοῦς εἶπεν'. D: 'εφη αυτω ιησ̅ ...'. 22:40, 1 (f¹): '... και οι προφηται κρεμανται', recorded both as 'προφηται κρεμανται' (wi 11) and 'κρέμανται' (wi 12).",
+   "file": "/home/user/saints-critical-text-studio/Saints-Greek-Critical-Text/05_Salvation/44_Matthew/44_Matthew_22_Critical_Text.json",
+   "suggestion": "Since the PR regenerates this chapter, fix these before merging or note them as known. They carry no weight."
+  },
+  {
+   "id": "P5",
+   "severity": "note",
+   "observation": "refs/remotes/review/pr1 moved during the review. The task named af43c10; the ref was at 60e472c (docstring-only change on top of af43c10) and is now at fa9e858 ('Trace the reviewed alignments and preserve the adjacent manuscript readings'). The fa9e858 changes touch only Matt 22 exports and code. My scan results are identical at 60e472c and fa9e858.",
+   "evidence": "`git rev-parse refs/remotes/review/pr1` returns fa9e8589900767576f577e03ce2235053146920c. `git log 2bebbc3..fa9e858` lists 421522b, af43c10, 60e472c and fa9e858. `git diff --stat 60e472c fa9e858` shows 6 files.",
+   "file": "/home/user/saints-critical-text-studio/studio/apparatus_witnesses.py",
+   "suggestion": "State in the review record which head each verification rests on."
+  },
+  {
+   "id": "P6",
+   "severity": "note",
+   "observation": "fa9e858 embeds INTF NTVMR transcript URLs and reviewer conclusions as hard-coded strings in collator._MATTHEW_ALIGNMENT_NOTES, and emits them as an 'info' analysis canon ('reviewed manuscript alignment').",
+   "evidence": "In the diff 60e472c..fa9e858 of studio/collator.py: the _INTF_TRANSCRIPT constant and the notes for verses 37 and 39.",
+   "file": "/home/user/saints-critical-text-studio/studio/collator.py",
+   "suggestion": "Consider keeping reviewed alignments as data (a reviewed-alignment table with provenance) rather than code, so the same-class units in P2 can be added without new code branches. I could not check the external URLs."
+  }
+ ],
+ "extra_findings": [
+  "Mark 12:29, apparatus-only, at 2bebbc3: words are dropped next to existing units. C (04) 'ο δε ισ̅ απεκριθη αυτω οτι πρωτη παντων εντολη εστιν αυτη ...' is recorded only as 'εστιν αυτη' at ἐστίν, so 'παντων εντολη' is lost. 13 (f¹³) 'ο δε ις̅ ειπεν αυτω οτι πρωτη παντων των εντολων εστιν ...' is recorded only as 'ο δε ις̅ ειπεν αυτω' at ἀπεκρίθη ὁ Ἰησοῦς, so 'παντων των εντολων' is lost. 700 'ο δε ις̅ αποκριθεις ειπεν αυτωι παντων πρωτον ...' has αποκριθεις at ὅτι and 'αυτωι παντων πρωτον' at ἐστίν; its ειπεν is not recorded.",
+  "Matt 19:19, apparatus-only, 1424 ('τιμα τον πρα̅ σου και την μρα̅ σου και αγαπησεις ...'): the second σου is recorded twice, as 'μρα̅ σου' at μητέρα (slot -1, wi 5) and again as the addition 'σου' (slot -1, wi 6).",
+  "Luke 10:27, apparatus-only. 𝔓45 '… και εν …' is recorded as 'εν' replacing 'ἐν ὅλῃ τῇ ψυχῇ' (wc 4); the position of a two-word fragment cannot be determined from the string. D (05) is recorded both in the slot -1 unit 'εν ολη τη καρδια' (wi 9, wc 4) and as 'τη' at τῆς (wi 11), which overlap.",
+  "Gal 5:14, apparatus-only. Dᵖ 'ο γαρ πας νομος εν υμιν εν ενι λογω πληρουται αγαπησις ...', and Fᵖ/Gᵖ likewise, lack 'ἐν τῷ' before Ἀγαπήσεις. They are recorded only with 'υμιν εν' and 'πληροῦται' (and 'ἑαυτόν' for F and G); the omission of ἐν τῷ is not recorded.",
+  "Jas 2:8, apparatus-only. C (04) 'ει μεντοι νομον βασιλικον τελειτε ...' is recorded only as om. βασιλικὸν (slot -1, wi 4); its βασιλικον before τελειτε is recorded nowhere.",
+  "Rom 13:9, apparatus-only. A (02) '... εν τουτω τω λογω ανακεφαλαιουται ...' is recorded with the addition 'τούτῳ' before τῷ, but its lack of τούτῳ after λόγῳ is not recorded. A also has internal lacunae ('ου … ου', 'ει … ετερα'), and apparatus_witnesses deliberately silences all omissions inside a verse for such a witness. That matches documented behaviour, not a new fault.",
+  "Scan b′: 185 entries where a single adopted word is recorded om. for a witness, the word is present and unaligned in the witness string within ±2, and it is recorded in no other unit for that witness. All 185 are apparatus-only; there are 0 voting. Output: /tmp/claude-0/s/053848108704/scratchpad/work/pr1-review/pr-parallels/bprime_nt_2bebbc3.json.",
+  "Mechanism (consistent with, not proven): apparatus_witnesses.record_apparatus_witnesses (step 1) skips non-equal ops that touch a voting unit's range, and step 2 evaluates only the existing unit ranges. Material just outside a unit is therefore silently dropped, as in Mark 12:29 C and 13, Mark 12:33 33 and 1, Gal 5:14 and Luke 7:27 ἐγώ. The collator's leftmost-first 'replace' handling produces the shifted voting records in O3.",
+  "Matt 13:28 (א 'θελισ') and Mark 6:23 (B, Nestle1904 and BHP recorded om. ὅτι although present) are voting misrecords where the adopted reading survives through verse-level word conservation. Correcting them would not change the text and would remove an engine fallback that is currently masking the misrecord."
+ ],
+ "method_notes": "Scope and revisions:\n- Read-only throughout. Repo data came only via `git show`, `git cat-file --batch`, `git diff` and `git log`, against 2bebbc3b240b9cb579e49ceea681987124c8866b, 60e472cfff5d644eb36780995d460287257ea65f and fa9e8589900767576f577e03ce2235053146920c (refs/remotes/review/pr1 had moved to fa9e858 by the end).\n- Studio modules (collator, parsers, catalog, apparatus_witnesses at 2bebbc3) were copied into /tmp/claude-0/s/053848108704/scratchpad/work/pr1-review/pr-parallels/pkg/studio/ and imported with python3 -B. Only pure functions were called: tokenize_for_alignment, canonical_compare_key, _greek_ortho_variant and the nomina-sacra/numeral resolution.\n- Nothing was written to the repo, data/, studio.db or corpora. No GitHub writes, no web fetches, no memory used or saved.\n\nSymptom (b) algorithm (scan_b.py):\n- For each Greek NT chapter JSON (book folders 44–70; 260 chapters), each verse, each apparatus unit with kind 'word', lemma ≠ 'om.', word_count == 1, word_index ≥ 0 and a variant reading 'om.'.\n- For each witness W listed in that om. variant that has a stored string:\n  - Tokenise W as the collator does, resolving nomina sacra and letter numerals.\n  - Align the adopted words to W's tokens with difflib on itacism-tolerant keys (ει→ι, δαβι/λεβι, movable ν).\n  - Expected place = W positions projected from the nearest equal-aligned adopted word on the left and on the right; window ±2.\n  - Match = equal canonical key, or a non-empty collator _greek_ortho_variant (strict tier); or, for words of 3+ letters, equal after an additional οι/υ/η→ι, αι→ε, ω→ο fold (broad tier).\n- Hit = a matching token lies in the window AND W is recorded with a non-om. reading in another unit whose span is within one word. Addition units count at word_index − 0.5.\n- Voting = W not in the verse's apparatus_witnesses list. Apparatus-only units (slot −1) carry weight 0.0.\n- Classes come from a second, broader aligner (also collapsing double consonants): S = token aligns at the lemma position; D = token aligns to another occurrence of the same word; T = otherwise.\n- Same scan re-run for the OT/LXX (scope 'ot') and at 60e472c and fa9e858.\n\nSupplementary scans:\n- b′ (scan_bprime.py): om. entries whose word is present, unaligned and recorded nowhere else for that witness.\n- b″ (scan_b2.py, then a filter): addition units where W is counted with the om. lemma but has an unaligned token matching the added word within ±2; the filter removes entries where the word is recorded elsewhere for W.\n\nAdopted-reading impact:\n- recount.py and recount2.py move one witness's admitted weight (admitted_witnesses in the export) between readings and compare with the adopted weight parsed from the unit note '(weight X ...)'.\n- Heuristic only: no calibration, external canons or verse-level word conservation are modelled, so flips are 'could change', not proven.\n\nTargeted parallels:\n- Checked with dump.py (full unit/witness dumps) and recon.py (rebuilds each witness from adopted text plus its recorded readings and diffs against its string). recon.py cannot detect symptom (b) itself, because a shifted record still rebuilds the same text; it catches only lost or duplicated material.\n\nOutputs: hits_nt_2bebbc3.json, hits_nt_60e472c.json, hits_nt_fa9e858.json, hits_ot_2bebbc3.json, classified_nt_2bebbc3.json, bprime_nt_2bebbc3.json, b2_nt_2bebbc3.json, b2_unrecorded_nt_2bebbc3.json and the dumps mk12_30.txt, mk12_33.txt, lk10_27.txt, lk7_27.txt — all under /tmp/claude-0/s/053848108704/scratchpad/work/pr1-review/pr-parallels/.\n\nExternal INTF NTVMR TEI and Latin/LXX/Hebrew claims were not fetched or checked; they are recorded as reported."
+}

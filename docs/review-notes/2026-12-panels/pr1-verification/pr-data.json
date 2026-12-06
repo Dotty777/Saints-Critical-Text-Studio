@@ -1,0 +1,296 @@
+{
+ "claims": [
+  {
+   "id": "R1",
+   "claim": "Reviewer verified all four readings (22:37 Θ, 13, 33; 22:39 B first hand/corrector) directly in the INTF verse-level TEI.",
+   "source": "reviewer",
+   "verdict": "cannot_check",
+   "evidence": [
+    "External source (INTF NTVMR), not fetched by rule. No witness corpora exist locally: no data/ dir in /home/user/saints-critical-text-studio, only small test-fixture studio.db files under /tmp/cts_* (about 475 KB each).",
+    "Export provenance at af43c10 (apparatus_witnesses titles): Θ (038) = 'Codex Koridethi Direct Transcription (INTF NTVMR XML)', 13 (f¹³) = 'INTF NTVMR XML', 33 = 'INTF NTVMR & IGNTP Paul XML'. But the stored B (03) is a voting witness titled 'Codex Vaticanus Direct Transcription (CNTR Early MSS)', so it is a CNTR transcription, not INTF."
+   ]
+  },
+  {
+   "id": "R2",
+   "claim": "At 22:37 Θ and 13 retain soul and add strength.",
+   "source": "reviewer",
+   "verdict": "confirmed",
+   "evidence": [
+    "Stored strings (identical at 2bebbc3 and af43c10), Θ (038): 'ο δε ις̅ ειπεν αυτω αγαπησεις κν̅ τον θν̅ σου εν ολη καρδια σου και εν ολη ψυχη σου και εν ολη τη ισχυι σου και εν ολη τη διανοια σου'",
+    "13 (f¹³): '... εν ολη καρδια σου και εν ολη τη ψυχη σου και εν ολη τη ισχυι σου και εν ολη τη διανοια σου'",
+    "PR export af43c10, 44_Matthew_22_Critical_Text.json v37: apparatus-only unit (slot -1, word_index 19, word_count 0) has lemma 'om.' and variant 'και εν ολη τη ισχυι σου' [13 (f¹³), Θ (038)] at weight 0.0. The insertion point is critical-text word 19 'καὶ', i.e. after 'ψυχῇ σου' and before the mind clause. ψυχῇ unit: Θ (038) is now in lemma_witnesses."
+   ]
+  },
+  {
+   "id": "R3",
+   "claim": "At 22:37, 33 substitutes strength for soul.",
+   "source": "reviewer",
+   "verdict": "confirmed",
+   "evidence": [
+    "Stored 33 string: 'ο δε εφη αυτω αγαπησεις κν̅ τον θν̅ σου εν […] τη καρδια σου και εν ολη τη ισχυι σου και εν ολη τη διανοια σου'. It has no ψυχη, and one lost word '[…]' in the heart clause.",
+    "PR export v37 slot -1 unit (word_index 17): 'ψυχῇ' ] 'ισχυι' [33] only, weight 0.0. At the base the same unit was 'ισχυι' [33, Θ (038)]."
+   ]
+  },
+  {
+   "id": "R4",
+   "claim": "At 22:39 B first hand reads αγαπησις.",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "Stored B (03) at 22:39 (both commits): 'δευτερα ομοιωσ αγαπησισ τον πλησιον σου ωσ σεαυτον'. The stored form is αγαπησισ.",
+    "studio/parsers.py (af43c10) l.770-785: CNTR MES lines are rendered as first-hand text and corrector readings are dropped. So the stored form is Studio's first-hand reading from CNTR."
+   ],
+   "qualification": "The local form comes from the CNTR transcription. Agreement with INTF/Münster is external and cannot be checked here."
+  },
+  {
+   "id": "R5",
+   "claim": "At 22:39 B corrected reads αγαπησεις.",
+   "source": "reviewer",
+   "verdict": "cannot_check",
+   "evidence": [
+    "Searched the tracked files with git grep for 'αγαπησεις' at 2bebbc3. It occurs only in other witnesses' strings in export JSON/MD (Matt 5, 19, 22; Mark 12; Luke 10; Rom 13; Gal 5; Jas 2), never as a B reading at Matt 22:39.",
+    "The parsers drop corrector readings (parsers.py l.770-785, 1533-1545). No raw source corpora are present locally."
+   ]
+  },
+  {
+   "id": "R6",
+   "claim": "Both B forms have the verb present.",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "The PR export puts B's αγαπησισ on the verb as a spelling. JSON v39 disregarded slot 3: kept 'Ἀγαπήσεις' over ['αγαπησισ','‘ἀγαπήσεις'] (witnesses B (03), BHP, א (01)), reason 'Koine/Uncial itacistic spelling (ει / ι equivalence)'. The base unit 'Ἀγαπήσεις ] om. B (03)' is gone.",
+    "Replaying the PR collator (scratch git-archive copy of af43c10/studio, align_witnesses_for_verse on the 8 stored voting strings) gives slot 3 orthographic_noise with αγαπησισ [B (03), א (01)]."
+   ],
+   "qualification": "Verified for the first-hand form only. The corrected form is not stored locally (see R5)."
+  },
+  {
+   "id": "R7",
+   "claim": "Replaying all stored witnesses and the Studio inspector confirms the δὲ outcome: omission weight 3.91 vs inclusion 3.14.",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "PR export v39 slot 1: lemma 'om.' [B (03), א (01), SRGNT, Nestle1904 + apparatus THGNT, Tisch8, WH1881]. Rationale weight 3.91. Variant 'δὲ' weight_sum 3.14 [SBLGNT, BHP, RP2018 (Byz), TR (KJTR) + 18 apparatus witnesses].",
+    "Recomputed from the admitted weights in the export (B 0.98, א 0.96, SRGNT 0.95, Nestle1904 0.90) plus LECTIO_BREVIOR_BONUS 0.12 (offline_philological.py l.57, applied at l.2770-2776 because B and א weigh ≥ 0.96): om. = 3.79 + 0.12 = 3.91. δὲ = 0.94 + 0.88 + 0.72 + 0.60 = 3.14.",
+    "A scratch replay of the PR collator on the 8 stored voting strings gives slot 1 'om.' [B, א, SRGNT, Nestle1904] vs 'δὲ' [SBLGNT, BHP, RP2018, TR] (matches the export)."
+   ],
+   "qualification": "Only the 8 voting witnesses carry weight. The 21 apparatus-only witnesses are at 0.0 and split 3 om. / 18 δὲ, so they do not confirm the omission. 3.91 includes the 0.12 shorter-reading bonus; without it, 3.79 > 3.14 still. I did not run the Studio inspector, and could not replay from raw sources because none are present."
+  },
+  {
+   "id": "R8",
+   "claim": "Unit confidence .836.",
+   "source": "reviewer",
+   "verdict": "confirmed",
+   "evidence": [
+    "PR export v39 slot 1 confidence 0.836.",
+    "Recomputed with calibrated_unit_confidence (offline_philological.py l.1080-1135; identical file at both commits), called from a scratch copy of af43c10/studio. Support is the softmax over classes of k=1.3 × family-deduplicated support with RP2018/TR dependence rho=0.84. om. = 3.79; δὲ = 0.94 + 0.88 + 0.72/1.84 + 0.60/1.84 = 2.537. Result: 1/(1+e^(-1.3×1.2526)) = 0.836. The real function returned 0.836."
+   ]
+  },
+  {
+   "id": "R9",
+   "claim": "This is a proposed Greek editorial change; no English update.",
+   "source": "reviewer",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "Pinned English (9bd952d copy) Matthew.txt l.836 and verses.json v22-39 text/display_text: 'A second is like it: ‘You shall love your neighbor as yourself.’' It has no word for δέ.",
+    "changes.json[764] (Matthew 22:39): changed false, decision 'Successful wording retained after individual review'. editorial-notes['22'] and source-checks ch.22 do not mention δέ.",
+    "source-checks.json says the English base is NA28. The stored NA28 (TAGNT) witness at 22:39 reads 'δευτέρα δὲ ὁμοία αὐτῇ·'. Studio Latin (2bebbc3, Saints-Latin-Critical-Text/.../44_Matthew_22_Critical_Text.json) v39 critical_text is 'Secundum autem simile est huic: Diliges proximum tuum, sicut teipsum.', and all 6 Latin witnesses have autem."
+   ],
+   "qualification": "No English wording depends on δέ, so 'no English update' holds. However, after the PR the Saints Greek omits δὲ while the English's declared base (NA28) and the Studio Latin (autem) include it. The English renders neither. This basis difference is not recorded in the English notes."
+  },
+  {
+   "id": "P1",
+   "claim": "PR body: Θ omits the article before soul.",
+   "source": "pr_body",
+   "verdict": "confirmed",
+   "evidence": [
+    "Θ string: 'και εν ολη ψυχη σου' (no τη).",
+    "PR export v37 slot 18 (τῇ before ψυχῇ): Θ (038) moved from lemma 'τῇ' (base) to variant 'om.' [B (03), SRGNT, RP2018 (Byz), 700, TCGNT (Byz), W (032), Θ (038)]. Weight stays 2.77 and confidence stays 0.893 because Θ is apparatus-only.",
+    "Θ is not singular here: B, SRGNT, RP2018, 700, TCGNT and W also lack the article."
+   ]
+  },
+  {
+   "id": "P2",
+   "claim": "PR body: Θ and 13 retain soul and add the full strength clause before mind; 33 substitutes strength for soul.",
+   "source": "pr_body",
+   "verdict": "confirmed",
+   "evidence": [
+    "See R2/R3. PR MD l.918-919: '`ψυχῇ` ... Θ (038) **]** **ισχυι** 33' and '`om.` ... **]** **και εν ολη τη ισχυι σου** 13 (f¹³) Θ (038)'."
+   ]
+  },
+  {
+   "id": "P3",
+   "claim": "PR body: at 22:39 Vaticanus omits δὲ, reads ὁμοίως, retains the verb; the engine now omits δὲ.",
+   "source": "pr_body",
+   "verdict": "confirmed",
+   "evidence": [
+    "PR export v39 critical_text: 'Δευτέρα ὁμοία αὐτῇ· Ἀγαπήσεις τὸν πλησίον σου ὡς σεαυτόν.' (base: 'Δευτέρα δὲ ὁμοία αὐτῇ· ...').",
+    "Slot 2 'ὁμοία αὐτῇ' ] 'ομοιωσ' B (03) 0.98 ; 'ομοια ταυτη' D (05) 0.0. B's ὁμοίως stands for the two words ὁμοία αὐτῇ, so B also lacks αὐτῇ."
+   ]
+  },
+  {
+   "id": "P4",
+   "claim": "PR body: Studio preserves the first-hand form (αγαπησις) in the spelling record.",
+   "source": "pr_body",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "JSON v39 disregarded slot 3 and PR MD l.959: '*Disregarded Surface Variant:* kept `Ἀγαπήσεις` over `αγαπησισ`, `‘ἀγαπήσεις` (B (03), BHP, א (01)) — *Koine/Uncial itacistic spelling*'. At the base this entry listed only (BHP, א (01)) with reason 'Spelling variant pooled before the vote'. The count 'Also normalised 6 orthographic/surface variation(s)' is unchanged at 6.",
+    "B's full string also appears in witness_readings and in the MD verse-39 witness list."
+   ],
+   "qualification": "The entry pools B's form with א's identical αγαπησισ and BHP. It does not label the form as first hand. The correction is not recorded anywhere."
+  },
+  {
+   "id": "P5",
+   "claim": "PR body: replaying the eight voting witnesses and 21 additional witnesses gives 3.91 for omission of δὲ and 3.14 for inclusion.",
+   "source": "pr_body",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "PR export v39 has 29 witness_readings: 8 voting (SRGNT, SBLGNT, BHP, Nestle1904, RP2018 (Byz), TR (KJTR), B (03), א (01)) and 21 apparatus_witnesses. C (04) is listed at chapter level but present only in vv.1, 3-20.",
+    "Apparatus-only at slot 1: om. = THGNT, Tisch8, WH1881 (3). δὲ = 1 (f¹), 13 (f¹³), 1424, 33, 565, 700, 892, D (05), L (019), NA28 (TAGNT), PT1904 (Byz), TCGNT (Byz), TR-Boyd, TR-Elzevir, TR-Scrivener, TR-Stephanus, W (032), Θ (038) (18)."
+   ],
+   "qualification": "The 3.91/3.14 weights come only from the 8 voting witnesses. The 21 add 0.0 and favour δὲ 18 to 3 by headcount."
+  },
+  {
+   "id": "P6",
+   "claim": "PR body: the raw witness strings match the previous export throughout the chapter; all 44 other verse records match.",
+   "source": "pr_body",
+   "verdict": "confirmed",
+   "evidence": [
+    "Parsed both JSONs (python3 -B). witness_readings are value-identical with key order preserved (json.dumps without sort) in all 46 verses. absent_witnesses, witness_refs and apparatus_witnesses are unchanged too.",
+    "Only v37 (field apparatus) and v39 (critical_text, confidence, apparatus, disregarded, rationale, analysis) differ. 46 - 2 = 44 records are identical. At top level only updated_at changed (2026-11-25T00:07:44Z -> 2026-12-06T13:31:16Z).",
+    "The MD diff touches no witness lines (it changes l.3, 101, 916-919, 953-962, 2414-2415 and 2445-2446)."
+   ]
+  },
+  {
+   "id": "P7",
+   "claim": "PR body: two regression tests added.",
+   "source": "pr_body",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "tests/test_studio.py at af43c10 adds test_matthew_22_37_witnesses_with_an_extra_strength_clause and test_matthew_22_39_vaticanus_aligns_the_verb_in_both_directions."
+   ],
+   "qualification": "Present but not run in this lens (read-only)."
+  },
+  {
+   "id": "M1",
+   "claim": "Main session: at 2bebbc3 B (03) at 22:39 was misaligned (ομοιωσ on δὲ, αγαπησισ on ὁμοία αὐτῇ, om. on Ἀγαπήσεις).",
+   "source": "main_session",
+   "verdict": "confirmed",
+   "evidence": [
+    "Base export v39 units: slot 1 'δὲ' ] om. [א, SRGNT, Nestle1904 +3] 2.93 ; 'ομοιωσ' B 0.98. Slot 2 'ὁμοία αὐτῇ' ] 'αγαπησισ' B 0.98. Slot 3 'Ἀγαπήσεις' ] 'om.' B 1.1.",
+    "Replaying the base collator (scratch git-archive of 2bebbc3/studio, plain difflib) on the stored strings reproduces it: slot1 {'ομοιωσ':[B],'om.':[א,SRGNT,Nestle1904],'δὲ':[...]}, slot2 {'αγαπησισ':[B],...}, slot3 {'om.':[B],...}."
+   ]
+  },
+  {
+   "id": "M2",
+   "claim": "Main session: base raw totals om. 3.91 vs δὲ 3.14; δὲ unit undecided (0.403).",
+   "source": "main_session",
+   "verdict": "confirmed_with_qualification",
+   "evidence": [
+    "The base export records om. 2.93 (= 2.81 + 0.12 bonus) and ομοιωσ 0.98 as separate readings. Their sum is 3.91 against δὲ 3.14.",
+    "Base slot 1 confidence 0.403, with analysis 'external: uncertain choice ... Treat this unit as undecided.'",
+    "Recomputed with the real calibrated_unit_confidence over classes δε 2.537, om. 2.81, ομοιωσ 0.98×0.3 (B singular downweight): 0.403."
+   ],
+   "qualification": "3.91 is a sum across two base readings, not a recorded om. total. δὲ won only because B's 0.98 sat in a separate ομοιωσ class."
+  },
+  {
+   "id": "M3",
+   "claim": "Main session: at base, Matt 22:37 Θ was recorded as ψυχῇ->ισχυι with 33 (a mis-record) and 13 as an insertion.",
+   "source": "main_session",
+   "verdict": "confirmed",
+   "evidence": [
+    "Base v37: 'ψυχῇ' ] 'ισχυι' [33, Θ (038)]. Insertion unit word_index 23 'ισχυι σου και εν ολη τη' [13 (f¹³)] only, placed before διανοίᾳ with shifted boundaries. Base also listed Θ under lemma 'τῇ' before ψυχῇ, a second Θ mis-record that the PR corrects."
+   ]
+  },
+  {
+   "id": "O1",
+   "claim": "Own: verse confidences follow the product formula and the adopted texts behave as reported.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "offline_philological.py l.2330-2342: verse_confidence = product of word-unit confidences, capped at 0.99.",
+    "v39 PR: 0.836 × 0.99 = 0.828 (JSON, TSV 0.828, MD '82.8%', analysis 'product of 2 unit confidence(s)'). v39 base: 0.403 × 0.99 × 0.99 = 0.395.",
+    "v37: 0.99 × 0.99 × 0.593 × 0.893 = 0.519 in both commits. Adopted text, TSV row and flag 'scribal tendency...' are unchanged; needs_review is False for v37 and v39 in both commits."
+   ]
+  },
+  {
+   "id": "O2",
+   "claim": "Own: the base 'Ἀγαπήσεις ] om. B (03)' weight 1.1 = B 0.98 + LECTIO_BREVIOR_BONUS 0.12.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "score_groups (offline_philological.py l.2766-2777) adds 0.12 to an 'om.' group containing a witness weighted ≥ LECTIO_BREVIOR_MIN_WEIGHT 0.96. B = 0.98 qualifies.",
+    "The base aligner left B with no token at the verb slot, because its αγαπησισ had been consumed by the ὁμοία αὐτῇ slot. B therefore became a one-witness 'omission' and got the bonus.",
+    "Unit confidence 0.99 came from the real function with B's singular 0.3 downweight. _family_weighted_sum(['B (03)']) + bonus = 1.1."
+   ]
+  },
+  {
+   "id": "O3",
+   "claim": "Own: the TSV/MD changes at 22:39 match the JSON.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "TSV diff (only line 40): Confidence 0.395 -> 0.828, Substantive_Variants 4 -> 3, Analysis_Flags 'external: uncertain choice' -> ''. Substantive_Variants equals the count of apparatus units, including the apparatus-only slot -1 unit: base 3 voting + 1, PR 2 voting + 1.",
+    "Automated check of all 46 verses in both commits: TSV Critical_Text, Confidence and Substantive_Variants equal JSON; the MD 'Verse N (Confidence: x%)' header, the Critical Text line and the Philological Rationale equal JSON. No inconsistencies. The TSV flags equal the JSON non-info analysis canons for v37 and v39."
+   ]
+  },
+  {
+   "id": "O4",
+   "claim": "Own: the PR's Greek at 22:39 now differs from the Studio Latin there; at 22:37 Greek, Latin and English agree on three clauses.",
+   "source": "own",
+   "verdict": "confirmed",
+   "evidence": [
+    "Latin v39 'Secundum autem simile est huic' (autem = δέ) in Clem1598-USFX, Clem-Saints, Hetzenauer, Amiatinus, Conte and Sistina, with confidence 0.99 and no apparatus. The Latin export is unchanged by the PR and the base Greek had δὲ, so the Greek–Latin difference is new with this PR.",
+    "Latin v37 'ex toto corde tuo, et in tota anima tua, et in tota mente tua' has three clauses, no strength clause, matching the Greek CT and English 22:37."
+   ]
+  }
+ ],
+ "pr_observations": [
+  {
+   "id": "OBS1",
+   "severity": "note",
+   "file": "studio/collator.py",
+   "observation": "The export change comes from a hard-coded, verse-specific alignment override, not a general alignment fix. witness_alignment() only takes effect for language=='greek', book=='matthew', chapter==22, verse in (37, 39). The 39 branch also requires the witness to begin exactly 'δευτερα ομοιωσ αγαπησισ'. The regenerated data is consistent with the override, but the same misalignment patterns elsewhere (an added clause beside a repeated clause, a one-word adverb for a two-word predicate) are not addressed.",
+   "evidence": "git diff 2bebbc3..af43c10 -- studio/collator.py, new function witness_alignment (l.1242-1282 at af43c10). It is also used in apparatus_witnesses.py l.444.",
+   "suggestion": "Record in the review that this is a reviewed-span override (its docstring says it is: 'Reviewed spans constrain pairing'). The owner can then decide whether that is the intended mechanism, or whether a general rule plus a list of reviewed spans is wanted."
+  },
+  {
+   "id": "OBS2",
+   "severity": "minor",
+   "file": "Saints-Greek-Critical-Text/05_Salvation/44_Matthew/44_Matthew_22_Critical_Text.json",
+   "observation": "After the PR, the Saints Greek at 22:39 omits δὲ, while the Studio Latin (autem) and NA28 (the English's declared base in source-checks.json) include it. The English wording 'A second is like it' renders neither, so no English edit is needed. The English chapter-22 records (changes.json[764], editorial-notes['22'], source-checks ch.22) do not note the basis difference.",
+   "evidence": "PR v39 CT 'Δευτέρα ὁμοία αὐτῇ·'. Stored NA28 (TAGNT) 'δευτέρα δὲ ὁμοία αὐτῇ·'. Latin 'Secundum autem simile est huic'. Pinned English 22:39 'A second is like it: ‘You shall love your neighbor as yourself.’'",
+   "suggestion": "If the owner accepts the Greek change, add a one-line note to the English/trilingual record that δέ/autem is unrendered by design."
+  },
+  {
+   "id": "OBS3",
+   "severity": "note",
+   "file": "Saints-Greek-Critical-Text/05_Salvation/44_Matthew/44_Matthew_22_Critical_Text.json",
+   "observation": "The omission's margin rests on B moving from a separate 'ομοιωσ' class into the om. class. The raw weights 3.91/3.14 already existed at the base, split across two readings. 3.91 includes the 0.12 shorter-reading bonus; without it the vote is 3.79 vs 3.14. On the calibrated scale the support is 3.79 vs 2.54. The apparatus-only witnesses, which do not vote, lean 18 to 3 toward δὲ.",
+   "evidence": "Base slot 1: om. 2.93 / ομοιωσ 0.98 / δὲ 3.14. PR slot 1: om. 3.91 / δὲ 3.14. My recomputations are under R7/R8/M2.",
+   "suggestion": "State in the PR record that the decision is driven by the 8 voting witnesses and that the apparatus witnesses were recorded but did not vote."
+  },
+  {
+   "id": "OBS4",
+   "severity": "minor",
+   "file": "Saints-Greek-Critical-Text/05_Salvation/44_Matthew/44_Matthew_22_Critical_Text.json",
+   "observation": "Pre-existing, unchanged by the PR. At 22:37, 33 is listed among the 'om.' witnesses for the article before καρδίᾳ, although its stored string reads 'εν […] τη καρδια σου' (article present, the word before it lost). This is consistent with, but not proven by, the gap-word handling: the aligner pairs 'ὅλῃ' with '[…] τη' as one replace, so the addition unit finds no inserted token and shelves 33 with the lemma.",
+   "evidence": "v37 slot 12 lemma 'om.' lemma_witnesses include '33' in both commits. An approximate scratch replay of witness_alignment on the stored strings shows 33: replace ['ὅλῃ'] -> ['[…]', 'τη']. apparatus_witnesses.py l.450 tests LACUNA_MARK '…', not GAP_WORD '[…]', for lost_inside. Step 2 (l.509-526) takes the addition segment only from an insert op.",
+   "suggestion": "Track separately; outside this PR's two fixes."
+  },
+  {
+   "id": "OBS5",
+   "severity": "note",
+   "file": "Saints-Greek-Critical-Text/05_Salvation/44_Matthew/44_Matthew_22_Critical_Text.md",
+   "observation": "Pre-existing. At 22:39 the apparatus folds WH1881/TCGNT and the minuscules' 'αὕτη' ('this') into the lemma 'ὁμοία αὐτῇ' ('to it') under accent-insensitive comparison. The stored SBLGNT reference apparatus treats 'αὐτῇ Treg NA28 RP ] αὕτη WH' as a real variant. That reference apparatus for the whole chapter is attached to the verse 1 rationale, and it has no δὲ entry for 22:39 although the stored WH1881 text lacks δὲ. Whether WH brackets δὲ is external and was not checked.",
+   "evidence": "pr.md l.1148 (verse 1 rationale, the same in both commits). v39 slot 2 lemma_witnesses include WH1881, TCGNT (Byz), 565, 892, 13 (f¹³) and 1424, whose strings read αὕτη.",
+   "suggestion": "Outside this PR's scope; note for a later apparatus pass."
+  }
+ ],
+ "extra_findings": [
+  "The reviewer's 'one precision' about Matthew 11:10 vs Mark 1:2 vs Luke 7:27 is outside this lens (22:37/39 export data) and was not checked here.",
+  "The base mis-records at 22:37 were worse than the main session described. Θ's soul clause was effectively dropped: Θ was shelved under 'τῇ' before ψυχῇ and under 'ισχυι' for ψυχῇ, and was absent from the insertion unit. 13's insertion was placed before διανοίᾳ with shifted word boundaries. The PR fixes all three. The v37 adopted text, the confidence 0.519, all voting-unit weights and the TSV row are unchanged.",
+  "The voting-witness alignment at 22:37 does not change, because no voting witness has the strength clause. Only the apparatus-only units moved.",
+  "No other tracked file holds the 22:39 Saints Greek critical text (no Concordance Pack entry for Matthew; swete_nt_quotations.json has only the reference rows ot-038/nt-038). Regenerating these three exports therefore leaves no stale copies in tracked files."
+ ],
+ "method_notes": "Read-only lens on PR #1 export data. The checkout at /home/user/saints-critical-text-studio was untouched: HEAD stayed at 2bebbc3 and `git status --short` was empty before and after.\n\nExports from `git show 2bebbc3b240b9cb579e49ceea681987124c8866b:` and `refs/remotes/review/pr1:` (= af43c10) went to /tmp/claude-0/s/053848108704/scratchpad/work/pr1-review/pr-data/ as base.* and pr.*, and were parsed with python3 -B.\n\nFor the replays I extracted each commit's studio/ code with `git archive` into scratch (src/ and src_base/) and imported it with python3 -B -I. No __pycache__ was created. I called only in-memory functions: calibrated_unit_confidence, _family_weighted_sum, align_witnesses_for_verse, witness_alignment and _align_key, fed with the stored witness strings and the admitted weights. No engine run, no database, and no full brain adjudication; I did not run record_apparatus_witnesses or the Studio inspector.\n\nLatin is from the Saints-Latin-Critical-Text Matthew 22 JSON at 2bebbc3 (unchanged in the PR). English is from the pinned 9bd952d copies under /tmp/claude-0/s/053848108704/scratchpad/work/roundc/codex-ed/pinned/matthew/.\n\nNo GitHub calls and no web fetches; external claims (INTF TEI, Münster corrector, die-bibel.de NA28, WH brackets) are marked cannot_check.\n\nMemory: I read the stored feedback note 'scope-claims-and-keep-uncertainty' (repository dotty777/saints-bible-site). It matches the task's reporting rules: scope every number and keep reviewer claims separate. Nothing was saved to memory."
+}

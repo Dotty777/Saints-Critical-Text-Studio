@@ -1,0 +1,127 @@
+{
+ "summary": "This review only read files. It covers the next passage after Matthew 11:10, using the Studio exports at 2bebbc3b240b9cb579e49ceea681987124c8866b and the pinned 9bd952d English copies. I did not modify /home/user/saints-critical-text-studio: HEAD is still 2bebbc3 and git status is clean. I made no GitHub or web calls. My extracted copies and helper scripts are in /tmp/claude-0/s/053848108704/scratchpad/work/de-review/next-passage/ (scripts in scripts/).\n\n(A) Matthew 3:3, adopted texts:\n- Greek (confidence 0.98): \"οὗτος γάρ ἐστιν ὁ ῥηθεὶς διὰ Ἠσαΐου τοῦ προφήτου λέγοντος· Φωνὴ βοῶντος ἐν τῇ ἐρήμῳ· Ἑτοιμάσατε τὴν ὁδὸν κυρίου, εὐθείας ποιεῖτε τὰς τρίβους αὐτοῦ.\"\n- Latin (0.99): \"Hic est enim, qui dictus est per Isaiam prophetam dicentem: Vox clamantis in deserto: Parate viam Domini; rectas facite semitas ejus.\"\n- English: \"For this is the one spoken of through Isaiah the prophet: “A voice of one crying in the wilderness: ‘Prepare the way of the Lord; make His paths straight.’”\"\n\nThe Greek of Matthew 3:3 is clean. It has 2 voting units, both at 0.99, and every apparatus listing agrees with the stored witness texts. The English renders every adopted word except λέγοντος. Leaving out \"saying\" is the edition's practice in all 11 Matthew quotation-introduction verses where the adopted Greek has λέγοντος, so it is not a slip in this verse. The remaining points sit in the parallel verses and in Isaiah 40:3, not in Matthew 3:3:\n- Luke 3:4 has \"the Lord’s way\" where Matthew and Mark have \"the way of the Lord\".\n- The same Greek phrase is \"make straight the paths\" in Isaiah and \"make His paths straight\" in the Gospels.\n- The Isaiah record still lists \"wilderness punctuation\" as pending.\n\n(B) Luke 7:27, adopted texts:\n- Greek (0.99): \"οὗτός ἐστιν περὶ οὗ γέγραπται· Ἰδοὺ ἀποστέλλω τὸν ἄγγελόν μου πρὸ προσώπου σου, ὃς κατασκευάσει τὴν ὁδόν σου ἔμπροσθέν σου.\"\n- Latin (0.99): \"hic est, de quo scriptum est: Ecce mitto angelum meum ante faciem tuam, qui præparabit viam tuam ante te.\"\n- English: \"This is the one about whom it is written: ‘Behold, I send My messenger before Thy face, who will prepare Thy way ahead of Thee.’\"\n\nThe Greek text decision is strong: leaving out ἐγώ scores 5.73 against 1.32. I confirmed the reported misrecords in the apparatus, which is the list of witness readings, and found more:\n- 33 and Θ are listed as omitting ἐγώ although their texts read εγω, and their εγω is not recorded anywhere else.\n- 𝔓75 is missing from the ἐγώ entry.\n- 𝔓75's lost text (a gap in the manuscript) is recorded as a reading.\n- γαρ is recorded twice, and 13 is listed inconsistently.\n- Overlapping entries repeat the same readings.\n\nThese witnesses are apparatus-only (weight 0), so none of this changes the text, but it does show in the owner-facing .md export. In the English, the only difference from Matthew 11:10 is \"before Thee\" against \"ahead of Thee\", at the one place where the Greek is identical. That difference existed before the Thee revision.\n\nRecommendation: review Luke 7:27 next. Leave Matthew 3:3 for a later batch on Isaiah 40:3 together with its Gospel parallels.\n\nTiming and merge, within this lens only:\n- Both exports are byte-identical at 2bebbc3, at PR #1 head fa9e858 and at main 8cba0d5; they were last changed in 8cba0d5.\n- PR #1 changes only the Matthew 22 exports and alignment code that applies only to Matthew 22:37 and 22:39. Merging it therefore neither invalidates this review nor corrects the Luke 7:27 misrecords.\n- I did not check the pending Round C integration streams.\n\nMemory: I applied the stored owner preference to keep claims scoped and uncertainty explicit (memory note scope-claims-and-keep-uncertainty). The memory note on where the Studio lives says the raw corpora and data/ are git-ignored. I confirmed locally that both are absent, so every witness claim here rests on the exported witness texts, not on raw transcriptions. I have nothing new to suggest saving.",
+ "recommendation": "Review Luke 7:27 next, not Matthew 3:3. Reasons:\n1. Its Greek differs from Matthew 11:10 only by ἐγώ, and it uses the same Malachi 3:1 and Exodus 23:20 evidence. The 11:10 review's sources and findings carry straight over, and the messenger-quotation set (Matthew 11:10, Mark 1:2, Luke 7:27) can be closed together.\n2. It has a live English decision that has to be made together with 11:10: \"before Thee\" in Matthew against \"ahead of Thee\" in Luke, for identical Greek.\n3. Its apparatus has concrete misrecords that can be checked: 33 and Θ, 𝔓75, γαρ recorded twice. They sit in the same alignment step that PR #1 changes, and PR #1 only covers Matthew 22:37 and 22:39, so it will not fix them.\n\nMatthew 3:3 is low-risk. Its Greek is clean, and its English covers every adopted word apart from λέγοντος, which follows the edition's practice. It fits better in a later batch covering Isaiah 40:3 and its parallels (Mark 1:3, Luke 3:4-6, John 1:23), where the real decisions are: Luke 3:4 \"the Lord’s way\", the word order of \"make straight\", and the pending wilderness punctuation.\n\nRecommendations only, for the owner to decide:\n- Luke 7:27 Greek: no change.\n- Luke 7:27 apparatus: correct the record. Move 33 and Θ to the ἐγώ reading, add 𝔓75 to the omission, stop recording 𝔓75's gap as a reading, and remove the duplicate γαρ and the overlapping entries. These witnesses carry no weight, so the text is unaffected.\n- Luke 7:27 English: pick one rendering of ἔμπροσθέν σου for both Luke 7:27 and Matthew 11:10.\n- Matthew 3:3: no Greek or English change. Optionally, make Luke 3:4 read \"Prepare the way of the Lord\".",
+ "findings": [
+  {
+   "id": "NP-A1",
+   "finding": "Matthew 3:3 Greek is stable and its apparatus is internally consistent. The adopted text is byte-identical to the stored SBLGNT string. Verse confidence 0.98 is the product of two voting units, both at 0.99. No voting witness is misaligned.",
+   "bears_on": "next_passage",
+   "strength": "strong",
+   "evidence": [
+    "File: Saints-Greek-Critical-Text/05_Salvation/44_Matthew/44_Matthew_03_Critical_Text.json, read with git show at 2bebbc3, verse 3. critical_text: 'οὗτος γάρ ἐστιν ὁ ῥηθεὶς διὰ Ἠσαΐου τοῦ προφήτου λέγοντος· Φωνὴ βοῶντος ἐν τῇ ἐρήμῳ· Ἑτοιμάσατε τὴν ὁδὸν κυρίου, εὐθείας ποιεῖτε τὰς τρίβους αὐτοῦ.' Python check: critical_text == witness_readings['SBLGNT'] is True. needs_review false; human_locked false.",
+    "Slot 5: διὰ 5.61 (B 0.98 + א 0.96 + SRGNT 0.95 + SBLGNT 0.94 + Nestle1904 0.90 + BHP 0.88), confidence 0.99, against ὑπὸ 1.32 (RP2018 0.72 + TR 0.60). Slot 20: ποιεῖτε 5.97, confidence 0.99, against ποιειται 0.96 (א, plus W, which does not vote). L's ποιητε is apparatus-only.",
+    "Entries from non-voting witnesses only, all weight 0.0: 700 reads αυτος for οὗτος; 1 (f¹) omits γάρ; 700 reads φωνηι; 1424 adds του before κυ̅.",
+    "Accent-stripped token check of all 29 witness texts. γαρ is missing only in 1 (f¹). δια appears in exactly the 17 witnesses listed under διὰ, and υπο in exactly the 12 listed under ὑπὸ (892, L, 565, 1424, PT1904, TCGNT, 4 TR editions, RP2018, TR). ποιειται appears only in א and W. λεγοντοσ and αυτου appear in 29 of 29.",
+    "The file is byte-identical at 2bebbc3, at fa9e858 (PR #1) and at main 8cba0d5. It was last changed by 8cba0d5 (2026-11-24)."
+   ],
+   "caveat": "These checks cover the exported witness texts only. The raw corpora and data/ are not in this checkout, which I confirmed locally; the memory note on the Studio's location says they are git-ignored. I made no external comparison with NA28 or INTF."
+  },
+  {
+   "id": "NP-A2",
+   "finding": "The Matthew 3:3 English renders every adopted Greek word except λέγοντος. Leaving it out follows the edition's practice in Matthew, so it is not an error specific to this verse. \"Through\" matches the adopted διὰ: the Byzantine ὑπὸ would have been rendered \"by\". \"For\" renders γάρ.",
+   "bears_on": "next_passage",
+   "strength": "strong",
+   "evidence": [
+    "Pinned matthew/Matthew.txt line 65: '3:3 For this is the one spoken of through Isaiah the prophet: “A voice of one crying in the wilderness: ‘Prepare the way of the Lord; make His paths straight.’”'. Line 66 starts '3:4', so there are no continuation lines. The verses.json text, display_text and the changes.json 'after' value are all byte-identical to it. changes.json has changed:false.",
+    "The Studio Greek has λέγοντος in all 11 of these verses: Matthew 1:22, 2:15, 2:17, 3:3, 4:14, 8:17, 12:17, 13:35, 21:4, 22:31 and 27:9 (checked with git show at 2bebbc3). None of the matching English lines contains 'saying'. Each uses a colon instead, for example 4:14 'so that what was spoken through Isaiah the prophet might be fulfilled:'.",
+    "Matthew 1:22 English, 'spoken by the Lord through the prophet', renders ὑπὸ κυρίου διὰ τοῦ προφήτου. So 'through' corresponds to διά, which supports 3:3 'through' as a rendering of the adopted διὰ.",
+    "The Studio Latin keeps dicentem ('per Isaiam prophetam dicentem'), so Latin represents λέγοντος and English does not.",
+    "Matthew editorial-notes chapter 3 and source-checks chapter 3 do not mention 3:3. Their pending item covers only brackets in 3:2 and 3:16, the baptism dialogue and the divine-address convention."
+   ],
+   "caveat": "Leaving out 'saying' is an English style decision. Whether it is intended edition policy is not documented in the pinned notes. I only infer it from 11 out of 11 matching verses."
+  },
+  {
+   "id": "NP-A3",
+   "finding": "Isaiah 40:3 in the three languages: Matthew's αὐτοῦ, replacing the LXX's τοῦ θεοῦ ἡμῶν, shows up correctly in English ('His paths' against 'the paths of our God'). The Isaiah English follows its Rahlfs (LXX) base, not the Hebrew. The same Greek words εὐθείας ποιεῖτε τὰς τρίβους come out in different English word order in Isaiah and in the Gospels. The Isaiah record also has open 'wilderness punctuation' work.",
+   "bears_on": "next_passage",
+   "strength": "moderate",
+   "evidence": [
+    "Greek Isaiah 40:3 (Saints-Greek-Critical-Text/04_Providence/28_Isaiah/28_Isaiah_40_Critical_Text.json at 2bebbc3): 'Φωνὴ βοῶντος ἐν τῇ ἐρήμῳ Ἑτοιμάσατε τὴν ὁδὸν Κυρίου, εὐθείας ποιεῖτε τὰς τρίβους τοῦ θεοῦ ἡμῶν.', confidence 0.99. The witnesses (Swete-Amicarelli, 1st1K-LXX, Sixtine/Brenton, plus apparatus-only A-Ottley and LXX-Orthodox) agree on the substance, and the apparatus is empty.",
+    "Hebrew Isaiah 40:3 (Saints-Hebrew-Critical-Text, same path): 'ק֣וֹל קוֹרֵ֔א בַּמִּדְבָּ֕ר פַּנּ֖וּ דֶּ֣רֶךְ יְהֹוָ֑ה יַשְּׁרוּ֙ בָּעֲרָבָ֔ה מְסִלָּ֖ה לֵאלֹהֵֽינוּ׃', 0.99. It has the second locative בָּעֲרָבָה and the singular מְסִלָּה. Latin Isaiah 40:3: 'Vox clamantis in deserto: Parate viam Domini, rectas facite in solitudine semitas Dei nostri.' (keeps 'in solitudine').",
+    "Pinned isaiah/Isaiah.txt lines 953-955: '40:3 A voice of one crying in the wilderness:' / 'Prepare the way of the Lord;' / 'make straight the paths of our God.' The verses.json text equals these lines joined by spaces; display_text keeps the line breaks. The pinned isaiah/verses.json source_status names Rahlfs–Hanhart 2006 as the provisional base. changes.json shows only 'Prepare ye' changed to 'Prepare'.",
+    "Pinned Isaiah source-checks chapter 40, pending: 'Wilderness punctuation, 40:26’s final reference, 40:28’s conditional wording and 40:29’s difficult grief clause need specialist review.'",
+    "Word order: Isaiah 'make straight the paths of our God' against Matthew 3:3 and Mark 1:3 'make His paths straight'. The Greek order εὐθείας ποιεῖτε τὰς τρίβους is the same in both."
+   ],
+   "caveat": "How the Hebrew accents divide the verse ('a voice cries: in the wilderness prepare') is external knowledge I did not verify here. Within the repository, all I can show is the two parallel locatives in the Hebrew. A word-order harmonisation would be a style choice, not a correction."
+  },
+  {
+   "id": "NP-A4",
+   "finding": "Across the Isaiah 40:3 parallels, the English is inconsistent where the Studio Greek is identical: Luke 3:4 'Prepare the Lord’s way' against Matthew 3:3 and Mark 1:3 'Prepare the way of the Lord', and the inner quotation marks differ in all three. Luke 3:4 correctly has no 'saying', because its adopted Greek leaves out λέγοντος. Swete's quotation table links this group only as information.",
+   "bears_on": "next_passage",
+   "strength": "moderate",
+   "evidence": [
+    "Studio Greek at 2bebbc3. Mark 1:3: 'φωνὴ βοῶντος ἐν τῇ ἐρήμῳ· Ἑτοιμάσατε τὴν ὁδὸν κυρίου, εὐθείας ποιεῖτε τὰς τρίβους αὐτοῦ,' (0.99). Luke 3:4: '... Φωνὴ βοῶντος ἐν τῇ ἐρήμῳ· Ἑτοιμάσατε τὴν ὁδὸν κυρίου, εὐθείας ποιεῖτε τὰς τρίβους αὐτοῦ.' (0.97). The Luke 3:4 slot-8 unit has 'om.' adopted over λέγοντος (1.32: RP2018 and TR, plus apparatus-only 33, A, C and PT1904).",
+    "Pinned English. Mark 1:3 (Mark.txt line 11): 'a voice of one crying in the wilderness, ‘Prepare the way of the Lord; make His paths straight.’”'. Luke 3:4 (Luke.txt line 150): '... “A voice of one crying in the wilderness: Prepare the Lord’s way; make His paths straight.' The inner quotation has no single quotes. changes.json has changed:false for both verses.",
+    "John 1:23 English, taken from /home/user/Greek-Translation (git show 9bd952d:john/John.txt; John is not in the pinned set): '“I am a voice of one crying in the wilderness, ‘Make straight the way of the Lord,’ just as Isaiah the prophet said.”' The Studio Greek reads Εὐθύνατε, a different verb.",
+    "studio/trilingual/vendored/swete_nt_quotations.json at 2bebbc3. Row ot-141 links Isaiah 40:3-5 with Matthew 3:3, Mark 1:3, Luke 3:4-6 and John 1:23. Row nt-006 links Isaiah 40:3-5 with Matthew 3:3, Mark 1:3 and Luke 3:4-6. Row nt-046 links John 1:23 with Isaiah 40:3. The file is labelled 'informational (never a vote)'."
+   ],
+   "caveat": "The Luke 3:4 wording is outside Matthew 3:3 itself. Whether to harmonise it is an English style decision for the owner."
+  },
+  {
+   "id": "NP-B1",
+   "finding": "The Luke 7:27 Greek decision to leave out ἐγώ is strong, and no voting witness is misaligned. The adopted text is identical to SBLGNT and differs from the Studio's Matthew 11:10 only by ἐγώ. LXX Exodus 23:20 and the apparatus-only LXX-Orthodox at Malachi 3:1 both have ἐγώ. That fits the Byzantine ἐγώ in Luke being a harmonisation, but does not prove it.",
+   "bears_on": "next_passage",
+   "strength": "strong",
+   "evidence": [
+    "File: Saints-Greek-Critical-Text/05_Salvation/46_Luke/46_Luke_07_Critical_Text.json at 2bebbc3, verse 27, confidence 0.99, 1 voting unit. Slot 6 'om.' 5.73 = 5.61 (B, א, SRGNT, SBLGNT, Nestle1904, BHP) + LECTIO_BREVIOR_BONUS 0.12, against ἐγὼ 1.32 (RP2018 0.72 + TR 0.60). Without the bonus it is still 5.61 to 1.32. The bonus is defined at studio/brains/offline_philological.py:57 (0.12, minimum weight 0.96) and applied at :2772-2776.",
+    "Accent-stripped check of the 28 witness texts. εγω appears in 12: RP2018, TR, TCGNT, PT1904, TR-Scrivener, TR-Boyd, TR-Stephanus, TR-Elzevir, A (02), 33, Θ (038), 13. It is absent in 16, including B, א, 𝔓75, W, L, D, 1 and Ξ. The two voting witnesses with ἐγώ are the Byzantine and TR editions.",
+    "Word diff of the adopted Greek, Matthew 11:10 against Luke 7:27: [('delete', ['ἐγὼ'], [])], with no other difference.",
+    "Exodus 23:20 Greek (Saints-Greek-Critical-Text/01_Law/02_Exodus/02_Exodus_23_Critical_Text.json): 'Καὶ ἰδοὺ ἐγὼ ἀποστέλλω τὸν ἄγγελόν μου πρὸ προσώπου σου ...', 0.99. Malachi 3:1 Greek: 'Ἰδοὺ ἐξαποστέλλω τὸν ἄγγελόν μου, καὶ ἐπιβλέψεται ὁδὸν πρὸ προσώπου μου ...'; apparatus-only LXX-Orthodox has 'ἐγὼ ἐξαποστέλλω' (weight 0). That verse's confidence of 0.529 comes from ἐξέφνης against ἐξαίφνης later in the verse, not from the quoted words. Malachi 3:1 Hebrew begins 'הִנְנִי שֹׁלֵחַ מַלְאָכִי וּפִנָּה־דֶרֶךְ לְפָנָי'.",
+    "The file is byte-identical at 2bebbc3, fa9e858 and main 8cba0d5. It was last changed by 8cba0d5."
+   ],
+   "caveat": "The harmonisation explanation is an inference and is not proven. I did not check NA28's apparatus or any manuscript images."
+  },
+  {
+   "id": "NP-B2",
+   "finding": "The Luke 7:27 apparatus has several misrecords, all of witnesses that carry no weight, so the text is unchanged; they do appear in the owner-facing .md export. (1) 33 and Θ are listed as omitting ἐγώ although their texts read εγω, and their εγω is not recorded anywhere. (2) 𝔓75, whose text reads 'ιδου αποστελλω', is missing from the ἐγώ entry. (3) 𝔓75's gap 'τον αγγελον … προσωπου σου' is recorded as the reading 'προσωπου σου' under 'πρὸ προσώπου σου,'. (4) γαρ is recorded twice for 1, 33 and Θ, once as 'ουτος γαρ' at οὗτός and once as an added 'γαρ', while 13 ('ουτως γαρ') is listed as omitting γαρ in the second entry. (5) Overlapping entries at word_index 10 (πρὸ, and 'πρὸ προσώπου σου,') and at 18 and 19 repeat Θ πρω, Ξ om. and D om.",
+   "bears_on": "next_passage",
+   "strength": "strong",
+   "evidence": [
+    "Verse 27 apparatus at 2bebbc3. The slot-6 'om.' entry lists B, א, SRGNT, SBLGNT, Nestle1904, BHP, 1, 33, D, L, NA28, THGNT, Tisch8, W, WH1881, Θ and Ξ. The ἐγὼ reading lists RP2018, TR, 13, A, PT1904, TCGNT and TR-Boyd/Elzevir/Scrivener/Stephanus. 𝔓75 appears in neither. Stored texts: 33 'ουτος γαρ εστιν περι ου γεγραπται ιδου εγω α ποστελλω ...'; Θ '... ιδου εγω αποστελω τον αγγελον μου πρω προσωπου σου ...'; 𝔓75 '… εστιν περι ου γεγραπται ιδου αποστελλω τον αγγελον … προσωπου σου ...'.",
+    "Other entries: 'οὗτός' has the readings 'ουτως γαρ' [13] and 'ουτος γαρ' [1, 33, Θ]. The next entry, 'om.' at word_index 1, has the reading 'γαρ' [1, 33, Θ], and its lemma list includes 13. 'πρὸ προσώπου σου,' has the readings om. [Ξ], 'προ προσωπου' [D], 'πρω προσωπου σου' [Θ] and 'προσωπου σου' [𝔓75]. The single-word 'πρὸ' entry also records πρω [Θ] and om. [Ξ].",
+    "The same entries appear in the export Saints-Greek-Critical-Text/05_Salvation/46_Luke/46_Luke_07_Critical_Text.md under '### Luke 7:27' (about line 849): the ἐγώ line lists 33 and Θ (038) under om.",
+    "An approximate replay with difflib, using my own key normalisation rather than the Studio's _align_key: for 33 and Θ, εγω is absorbed into a 'replace' of αποστελλω, because the next word differs ('α ποστελλω' is split; 'αποστελω' has a single λ). A and 13 get a clean 'insert' of εγω. This fits the misrecord.",
+    "PR #1 does not touch this. git diff --stat 2bebbc3..fa9e858 changes only the Matthew 22 exports, studio/collator.py, studio/apparatus_witnesses.py and tests. The new witness_alignment() takes its special path only for book_slug 'matthew', chapter 22, verses 37 and 39. Everywhere else it returns difflib.SequenceMatcher(a=base, b=witness, autojunk=False).get_opcodes(), the same call that was replaced."
+   ],
+   "caveat": "The mechanism is not proven: I did not replay record_apparatus_witnesses itself, which needs studio.db and the corpora. The 33, Θ and 𝔓75 readings come from the stored transcriptions only; I did not check them against INTF."
+  },
+  {
+   "id": "NP-B3",
+   "finding": "The Luke 7:27 English renders every adopted Greek word. 'I send' is right for ἀποστέλλω, since English needs a subject. The English does not mark ἐγώ in either Gospel ('I send' in both), whereas the Studio Latin does ('Ecce ego mitto' in Matthew, 'Ecce mitto' in Luke). The only English difference between Matthew 11:10 and Luke 7:27 is 'before Thee' against 'ahead of Thee', exactly where the Greek is identical (ἔμπροσθέν σου), and that difference predates the Thee revision.",
+   "bears_on": "next_passage",
+   "strength": "strong",
+   "evidence": [
+    "Pinned luke/Luke.txt line 355: '7:27 This is the one about whom it is written: ‘Behold, I send My messenger before Thy face, who will prepare Thy way ahead of Thee.’'. There are no continuation lines. The verses.json text, display_text and the changes.json 'after' value are identical to it.",
+    "changes.json 'before' values: Luke 7:27 '... prepare Your way ahead of You.'; Matthew 11:10 '... prepare Your way before You.' Both have changed:true; only the pronouns changed.",
+    "English word diff, Matthew 11:10 against Luke 7:27: [('replace', ['before'], ['ahead', 'of'])]. Greek word diff: only ἐγώ. Latin word diff: 'Hic est enim' against 'hic est,' and 'ego' deleted. Studio Latin Luke 7:27: 'hic est, de quo scriptum est: Ecce mitto angelum meum ante faciem tuam, qui præparabit viam tuam ante te.' (0.99; apparatus is Amiatinus, Clem-Saints and 3 Vulgate editions, no units).",
+    "'ahead of' appears in the pinned Luke.txt only at 7:27. In Matthew and Mark the English uses it for motion verbs (for example Matthew 26:32 and Mark 14:28 'go ahead of you'). Luke's wording keeps πρό ('before Thy face') distinct from ἔμπροσθεν ('ahead of Thee'); Matthew uses 'before' for both.",
+    "Pinned Luke source-checks chapter 7, decision: 'Use Thou/Thee in address to Jesus and Thy/Thee in the messenger quotation.' Neither the Luke nor the Matthew record mentions before against ahead of.",
+    "Mark 1:2 English uses 'Look, I send' (Mark.txt line 10). Mark.txt has 0 'Behold' against 9 'Look,', while Matthew has 22 'Behold' and Luke 18, so the difference is house style across books, not a local inconsistency."
+   ],
+   "caveat": "Which rendering to use for ἔμπροσθέν σου, and whether to harmonise at all, is the owner's English decision. Either wording is a faithful rendering of the Greek."
+  },
+  {
+   "id": "NP-B4",
+   "finding": "The OT background and quotation-table links for Luke 7:27 are already gathered in the repository, so the 11:10 evidence can be reused. Swete's table links Luke 7:27 only to Malachi 3:1; the vendored table has no Exodus 23:20 row. The Gospel wording 'prepare Thy way' corresponds to the Hebrew of Malachi 3:1 rather than its LXX, and the pinned English Malachi follows the LXX.",
+   "bears_on": "next_passage",
+   "strength": "moderate",
+   "evidence": [
+    "swete_nt_quotations.json at 2bebbc3: row ot-125 (Malachi 3:1 with Matthew 11:10, Mark 1:2 and Luke 7:27) and row nt-020 (Matthew 11:10, Mark 1:2 and Luke 7:27 with Malachi 3:1). Searching rows and pairs for exodus 23:20 finds nothing.",
+    "Malachi 3:1 Hebrew in the Studio: 'הִנְנִי שֹׁלֵחַ מַלְאָכִי וּפִנָּה־דֶרֶךְ לְפָנָי' ('he will clear a way before me'). Greek: 'καὶ ἐπιβλέψεται ὁδὸν πρὸ προσώπου μου' ('he will look over a way'). Luke has 'κατασκευάσει τὴν ὁδόν σου' ('he will prepare your way').",
+    "Pinned malachi verses.json 3:1: '“Look, I am sending out My messenger, and he will look to a way before My face. ...”' (LXX-based; Rahlfs base per source_status). Pinned exodus verses.json 23:20: 'And behold, I send My angel before your face, ...'. The same Greek τὸν ἄγγελόν μου is 'angel' in Exodus and 'messenger' in the Gospels."
+   ],
+   "caveat": "The glosses of the Hebrew and Greek verbs ('clear', 'look over') are general lexical knowledge, not verified in the repository. The Swete table is informational, and having no Exodus 23:20 row does not show that Swete never mentions Exodus 23:20 elsewhere."
+  },
+  {
+   "id": "NP-R",
+   "finding": "My recommended next passage is Luke 7:27. Matthew 3:3 can wait for a later batch on Isaiah 40:3 and its parallels. Merging PR #1 neither invalidates a review of either candidate at 2bebbc3 nor fixes the Luke 7:27 apparatus.",
+   "bears_on": "next_passage",
+   "strength": "moderate",
+   "evidence": [
+    "Luke 7:27 shares the 11:10 quotation and evidence (NP-B1, NP-B4). It has an open English decision that has to be made together with 11:10 (NP-B3) and owner-visible apparatus defects (NP-B2). Matthew 3:3 has clean Greek (NP-A1), and its English matches the edition's practice (NP-A2). Its open items sit in the parallels and in Isaiah (NP-A3, NP-A4).",
+    "Both chapter exports are byte-identical at 2bebbc3, fa9e858 and main 8cba0d5 (git diff --quiet). PR #1's code change only takes effect for Matthew 22:37 and 22:39."
+   ],
+   "caveat": "This is a judgment about which review is most useful next, not a measurement. I did not check the pending Round C integration streams for changes to these chapters."
+  }
+ ]
+}

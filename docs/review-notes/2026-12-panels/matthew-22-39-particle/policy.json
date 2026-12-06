@@ -1,0 +1,178 @@
+{
+ "summary": "Edition-policy lens on δὲ at Matt 22:39 (read-only; nothing in /home/user/saints-critical-text-studio was modified; scratch files are in /tmp/claude-0/s/053848108704/scratchpad/work/de-review/edition-policy/).\n\n1. The edition's stated rule. The Saints Greek NT text comes from a weighted vote of 8 open-licence witnesses. Apparatus-only editions, including NA28 (TAGNT), THGNT, WH1881 and Tisch8, never vote (AGENTS.md:23; README.md:55-57). An omission whose supporters include B or א gets a 0.12 bonus. Changing the text by hand is reserved for the owner: README.md:28 (\"edited and locked\", \"Adopt variant\") and README.md:88.\n\n2. What the vote does at 22:39. PR #1 (fa9e858) records B as its stored text reads: no δε, ομοιωσ standing for ὁμοία αὐτῇ, and the verb present. Once B is recorded that way, the rule gives the omission 3.79 to 3.14 before the bonus, so the bonus does not decide it. I re-derived the calibrated scores from the code and the seed weights: 0.836 at the PR, and 0.403 for δὲ at 2bebbc3. At 2bebbc3 the model already preferred the omission (0.575), and the unit carried the note 'uncertain choice … Treat this unit as undecided.' The δὲ win at 2bebbc3 rested on a misaligned B.\n\n3. How the PR presents it. At fa9e858 the unit shows 0.836, the verse 0.828, needs_review is false and the uncertainty note is gone. The 0.836 matches the formula, but the formula claims to give the chance that a modern critical edition agrees. On this unit the modern editions in the repository split 5 to 3 (2 to 2 among the voting ones), and NA28 prints δὲ. So 0.836 overstates this unit. needs_review has no confidence threshold. The uncertainty note appears only when a unit scores below 0.5.\n\n4. How the owner could keep δὲ. engine.adopt_variant inserts δὲ at the PR's om. position and locks the verse. The lock is stored in the verses table of data/studio.db, which is git-ignored and exists only on the owner's PC. It survives re-collation, and the exports mark it (Human_Locked=1, 'Human Scholarly Override', '(Human Verified)'). It also sets the verse confidence to 1.0. After a re-collation the apparatus would still show the omission as the adopted reading next to a text that prints δὲ (I inferred this from the code; I did not run it). No committed export has a human lock today: 0 of 92,363 TSV rows. There is no bracket convention for doubtful words: 44 whole-verse ⟦ ⟧ and no word-level brackets.\n\n5. Consistency with other units. The PR's code applies only to Matthew 22:37/39. Three other units have the same misalignment, and fixing it would flip them: Matt 21:29 δὲ (א), Matt 14:10 τὸν (B and Nestle1904), Acts 16:29 τῷ (B). Unlike 22:39, each flip would go against NA28, THGNT and SBLGNT together. Mark 14:72 stays uncertain because B's δὶς is a transposition.\n\n6. Earlier decisions. The repo records owner decisions only about which witnesses vote and how. No document records a decision to follow, or depart from, NA28 at a single unit.\n\n7. Timing (checked with a read-only `gh api` call). PR #1 is open and draft at fa9e858. Its base is 2bebbc3, the same as the local and remote feature branch, so merging is a fast-forward that touches 6 files. The PR body says it is draft because of this editorial consequence. A merge puts the omission into the committed export but does not touch the owner's local studio.db.\n\n8. Next passage: Luke 7:27, the parallel to Matt 11:10.\n\nMemory used: the reference note on where the Studio lives says data/ and the corpora are git-ignored and that the owner's Studio is on their PC; I confirmed .gitignore:11 (data/). The feedback note shaped the reporting (claims scoped, uncertainty kept). One candidate fact for the main session to decide whether to save, measured here: at 2bebbc3, no committed Saints critical-text export carries a human lock.",
+ "findings": [
+  {
+   "id": "P1-declared-rule",
+   "finding": "The Saints Greek NT text is set by a weighted vote of 8 voting witnesses. Copies of one edition count once. An 'om.' group gets a 0.12 shorter-reading bonus when it holds a witness weighted 0.96 or more (B, א). Apparatus-only witnesses never vote; letting one vote is an owner decision. The stated NT basis is reasoned eclecticism, with the Byzantine stream keeping its two votes. Human decisions go through edit/lock and 'Adopt variant'.",
+   "bears_on": "policy",
+   "strength": "strong",
+   "evidence": [
+    "README.md:20 (weighted vote, lectio-brevior bonus for B/א/Amiatinus omissions, ⟦ ⟧ for whole verses)",
+    "README.md:57 ('reasoned eclecticism in the NT (the Byzantine stream keeps its two votes, RP2018 and the TR)')",
+    "README.md:28 ('Lets a human decide. Any verse can be edited and locked; locked verses survive re-collation. \"Adopt variant\" swaps exactly the lemma's words by position.'); README.md:88 is the same advice inside the OpenAI-review section",
+    "AGENTS.md:23 invariant 17 ('Making one of them vote is an editorial decision for the owner')",
+    "studio/brains/offline_philological.py:57-58 (LECTIO_BREVIOR_BONUS 0.12, MIN_WEIGHT 0.96), :2769-2776 (bonus applied to 'om.' groups in greek/latin)",
+    "studio/db.py seed weights @2bebbc3: א 0.96 (:397), B 0.98 (:414), SRGNT 0.95 (:431), SBLGNT 0.94 (:448), Nestle1904 0.90 (:465), BHP 0.88 (:482), RP2018 0.72 (:499), TR 0.60 (:550)"
+   ],
+   "caveat": "These are the repository's own descriptions of its method, read at 2bebbc3. offline_philological.py is byte-identical at fa9e858."
+  },
+  {
+   "id": "P2-vote-with-corrected-B",
+   "finding": "Once B is recorded as its stored string reads (no δε), the declared rule gives the omission by a margin that does not depend on the bonus: 3.79 to 3.14, or 3.91 with the bonus. Any 4-4 split of B+א+SRGNT+Nestle1904 against SBLGNT+BHP+RP2018+TR comes out this way, with calibrated confidence 0.836. Even at 2bebbc3, with B misrecorded, the calibration model preferred the omission (0.575 against 0.403 for δὲ). δὲ won the vote only because RP2018 and TR counted in full (3.14 vs 2.93), and the unit was flagged 'uncertain choice … Treat this unit as undecided'.",
+   "bears_on": "for_omission",
+   "strength": "moderate",
+   "evidence": [
+    "Export 44_Matthew_22_Critical_Text.json @fa9e858, verse 39, slot 1: lemma 'om.' [B, א, SRGNT, Nestle1904] 'weight 3.91, confidence 84%' over δὲ 3.14",
+    "Same file @2bebbc3: δὲ adopted, confidence 0.403, over om. 2.93 (א, SRGNT, Nestle1904) and 'ομοιωσ' 0.98 (B); finding 'external: uncertain choice'",
+    "Reproduced calibrated_unit_confidence (offline_philological.py:1077-1137: k=1.3, RP2018/TR dependence ρ=0.84, singular-B downweight 0.3) from the seed weights: PR om. 0.836; base δὲ 0.403, om. 0.575",
+    "B (03) stored string, identical at both commits: 'δευτερα ομοιωσ αγαπησισ τον πλησιον σου ωσ σεαυτον'. At 2bebbc3 B was also wrongly counted as omitting Ἀγαπήσεις (om. 1.1)"
+   ],
+   "caveat": "I did the arithmetic from the code and seed weights; I did not run the engine. The vote treats SRGNT and Nestle1904 as independent of B/א (separate families). If those editions largely follow B/א, the omission side is closer to two manuscripts plus editions that depend on them. That last point is external knowledge, not verified here."
+  },
+  {
+   "id": "P3-witness-split",
+   "finding": "The repository's evidence divides along familiar lines. Without δὲ: B and א (the two early voting manuscripts), SRGNT, Nestle1904, THGNT, WH1881, Tisch8. With δὲ: SBLGNT, BHP, RP2018, TR, NA28 (TAGNT), PT1904, TCGNT, the TR prints, and every apparatus-only manuscript in the repository (D, L, W, Θ, f1, 13, 33, 565, 700, 892, 1424). The PR text matches THGNT; the base text matches NA28 and SBLGNT. Either way the verse stays inside the audit's 'NA28 or THGNT' exact-match benchmark. The Textual Analysis Brain recorded no internal-evidence finding on this unit in either version.",
+   "bears_on": "neutral",
+   "strength": "strong",
+   "evidence": [
+    "witness_readings, verse 39, @2bebbc3 and @fa9e858 (all 29 strings identical between the commits)",
+    "THGNT 'δευτέρα ὁμοία αὐτῇ· ἀγαπήσεις …' = PR critical_text apart from capitals; NA28 (TAGNT) 'δευτέρα δὲ ὁμοία αὐτῇ· …' = base critical_text",
+    "docs/ACCURACY-AUDIT-2026-11-21.md:14 (94.25% exact match with NA28 or THGNT used as the benchmark)",
+    "db.py:417 describes B as a '4th-century Alexandrian manuscript'"
+   ],
+   "caveat": "Dates and text types beyond what the repository states are left out. The reviewer's report that NA28 prints δέ agrees with the TAGNT stream here. Whether NA28 brackets δέ is not verified."
+  },
+  {
+   "id": "P4-mark-parallel",
+   "finding": "In the Markan parallel, Mark 12:31, later witnesses supply a connective at the same phrase. This fits scribes adding δέ in Matthew, but does not prove it. Saints Greek prints 'δευτέρα αὕτη' there with B, א, SRGNT, SBLGNT, Nestle1904, BHP and NA28. RP2018 and TR read 'Καὶ δευτέρα ὁμοία αὕτη', and 33, 565 and Θ read 'δευτερα δε ομοια'.",
+   "bears_on": "for_omission",
+   "strength": "weak",
+   "evidence": [
+    "Saints-Greek-Critical-Text/05_Salvation/45_Mark/45_Mark_12_Critical_Text.json @2bebbc3, verse 31: adopted 'δευτέρα' (0.99) over 'Καὶ δευτέρα ὁμοία' (RP2018, TR, 13, PT1904, TCGNT, THGNT, TR prints) and 'δευτερα δε ομοια' (33, 565, Θ)"
+   ],
+   "caveat": "THGNT (TAGNT stream) also prints 'καὶ … ὁμοία' in Mark 12:31, so the connective there is not only in late witnesses. Internal evidence only, and indirect."
+  },
+  {
+   "id": "P5-for-inclusion",
+   "finding": "Points for keeping δὲ. NA28 (TAGNT) and SBLGNT print it, and every apparatus-only manuscript in the repository has it. It has been the committed Saints Greek text. Four open voting witnesses attest it (SBLGNT, BHP, RP2018, TR), so an owner adoption of δὲ brings in no apparatus-only or Tier 5 wording and crosses no licence boundary. The Saints English is unaffected either way. The Studio Latin reads 'autem' in every Latin witness, but the Latin is adjudicated separately and does not vote on the Greek.",
+   "bears_on": "for_inclusion",
+   "strength": "moderate",
+   "evidence": [
+    "Base export, verse 39: δὲ lemma_witnesses include SBLGNT, BHP, RP2018, TR, NA28 (TAGNT), D, L, W, Θ, 1, 13, 33, 565, 700, 892, 1424",
+    "docs/OPEN-LICENCE-ACQUISITION-PLAN.md:7 (the voting text derives only from open witnesses; NA28/THGNT word streams are study-only, never vote)",
+    "Pinned English matthew/changes.json, Matthew 22:39: 'A second is like it: …', changed false, 'Successful wording retained after individual review'",
+    "Saints-Latin-Critical-Text/05_Salvation/44_Matthew/44_Matthew_22_Critical_Text.json @2bebbc3, verse 39: 'Secundum autem simile est huic: …' (0.99); Clem1598, Clem-Saints, Amiatinus, Hetzenauer, Conte, Sistina all have autem"
+   ],
+   "caveat": "How much weight NA28's choice should carry is an editorial judgement. The repository docs use NA28 agreement as an audit benchmark, not as a rule for deciding units."
+  },
+  {
+   "id": "P6-confidence-presentation",
+   "finding": "The 0.836 is a correct output of the documented formula, but it overstates this unit. The verse note says the score is 'probability that a modern critical edition agrees', yet the repository's 8 modern or historic critical editions split 5 to 3 here (omit: SRGNT, Nestle1904, THGNT, WH1881, Tisch8; include: SBLGNT, BHP, NA28), and the 4 voting modern editions split 2 to 2. The fitting data and script are not in the repository, so the calibration cannot be checked here. README calls the verse score a heuristic, not a measured probability. Nothing in either version flags this verse for review, and the PR removes the only uncertainty signal the base had.",
+   "bears_on": "policy",
+   "strength": "strong",
+   "evidence": [
+    "@fa9e858: unit 0.836, verse 0.828 (0.836 × 0.99), needs_review false, no 'uncertain choice' finding; TSV row 'MAT 22 39 … 0.828 3 0 reviewed manuscript alignment'",
+    "@2bebbc3: TSV row '… 0.395 4 0 external: uncertain choice'",
+    "offline_philological.py:3183-3211: the 'uncertain choice' note appears only when unit confidence < 0.5",
+    "studio/brains/textual_analysis.py:809-862: needs_review has no confidence threshold. It is set for a ⟦ ⟧ verse; for a close vote (margin < 0.5, :834) that also has moderate or strong internal evidence against the adopted reading; for adoption on modern editions alone against early manuscripts; or by a model-review disagreement. At the PR the margin is 3.79 − 3.14 = 0.65, so not close. At the base the vote was close but had no internal evidence, so no flag either",
+    "offline_philological.py:2348-2352 (verse confidence note wording); README.md:27 ('a heuristic verse-level score, not a measured probability')",
+    "Searched the tree @2bebbc3 for the calibration fit (CONFIDENCE_K, 'held out', 'calibrat'): only the constant and descriptions, no fitting script or data"
+   ],
+   "caveat": "Calibration is fitted over a population, so a single unit can depart from it without the fit being wrong. 'Overstates' is my reading of this unit's own data, not a measured miscalibration."
+  },
+  {
+   "id": "P7-owner-mechanism",
+   "finding": "If the owner prefers δὲ, the documented route is 'Adopt variant' (or edit and lock) in the desktop Studio. On the PR's om. lemma (word_index 1, word_count 0) it inserts δὲ by position, giving 'Δευτέρα δὲ ὁμοία αὐτῇ· …', and locks the verse. The decision is stored in the verses table of data/studio.db, which is git-ignored and lives only on the owner's PC. It survives re-collation and re-export, and all three export formats mark it. Side effects: the verse confidence becomes 1.0, and after a re-collation the machine apparatus is refreshed while the text is kept, so the apparatus would still name 'om.' as the adopted reading next to a text that prints δὲ.",
+   "bears_on": "policy",
+   "strength": "strong",
+   "evidence": [
+    "app.py:1360-1389 _adopt_selected_variant → studio/engine.py:1285-1326 adopt_variant ('Replace exactly the lemma's words … and lock the verse'; rationale '[Human editorial adoption: …]') → engine.py:1247-1283 override_verse (confidence 1.0, decision_source 'Human Scholarly Override', human_locked 1, needs_review 0)",
+    "engine.py:1005-1010 and :1060-1072: locked rows keep critical_text/confidence/decision_source/rationale while apparatus_json/analysis_json are rewritten from the new machine run; preserve_human_locks=True at app.py:1006, :1141, :1183 and cli.py:130",
+    "tests/test_studio.py:1077-1094 and :1797-1803 check that locks survive re-collation",
+    "Export markers: JSON 'human_locked': true plus decision_source; Markdown Section II '*(Human Verified)*' (studio/exporter.py:434); TSV Human_Locked=1 and Confidence 1.000 (exporter.py:300-306, :542)",
+    ".gitignore:11 'data/'"
+   ],
+   "caveat": "The apparatus/text mismatch after re-collation is inferred from code; I did not run it. A cloud session cannot apply the lock. The repository shows it only after the owner re-exports and commits."
+  },
+  {
+   "id": "P8-no-precedent-no-word-brackets",
+   "finding": "No committed export carries a human decision, so keeping δὲ by lock would be the edition's first unit-level human decision. There is also no convention for doubtful words: ⟦ ⟧ is used only for whole verses, and brackets inside a verse turn off positional adoption. An NA-style [δὲ] would therefore be a new convention that needs code support.",
+   "bears_on": "policy",
+   "strength": "strong",
+   "evidence": [
+    "@2bebbc3, 3,518 critical-text TSVs (all languages): 0 of 92,363 rows with Human_Locked=1; git grep finds no JSON with \"human_locked\": true and no 'Human Scholarly Override', 'Human editorial adoption' or '(Human Verified)' string in the Saints-*-Critical-Text exports",
+    "@2bebbc3, Greek TSVs: 44 rows begin with ⟦; 0 rows with ⟦/⟧ inside the verse or any [ ] in Critical_Text (34,198 rows)",
+    "studio/parsers.py:37 (DOUBTFUL_OPEN/CLOSE = ⟦ ⟧); offline_philological.py:2339-2343 (verse-level bracketing sets word_index −1: 'adopt by hand'); studio/apparatus_witnesses.py:484; textual_analysis.py:815 and exporter.py:556 key on the text starting with ⟦"
+   ],
+   "caveat": "Measured on committed exports only. The owner's local studio.db may hold locks that were never committed; I cannot see it."
+  },
+  {
+   "id": "P9-record-vs-text",
+   "finding": "Under the current engine, correcting the witness record and deciding the text cannot be separated. The base apparatus misstates B in three units: it treats ομοιωσ as a substitute for δὲ, places αγαπησισ against ὁμοία αὐτῇ, and counts B as omitting Ἀγαπήσεις even though B's string has the verb. Correcting that is what the invariants call for, but alignment feeds the vote, so the correction changes the text. The PR presents the resulting text as engine output: decision_source stays 'Textual Analysis Brain', and a 'reviewed manuscript alignment' finding cites the INTF transcripts. The fix is hard-wired to Matthew 22:37/39 in the collator, not a general rule and not a human lock. The only way to have both a correct B record and δὲ is a lock by the owner.",
+   "bears_on": "policy",
+   "strength": "strong",
+   "evidence": [
+    "@2bebbc3 export, verse 39 units: slot 1 var 'ομοιωσ' (B) 0.98; slot 2 var 'αγαπησισ' (B) 0.98; Ἀγαπήσεις unit var 'om.' (B) 1.1",
+    "git diff 2bebbc3..fa9e858 -- studio/collator.py: new _MATTHEW_ALIGNMENT_NOTES {37, 39} and witness_alignment(), used only when language=='greek', book_slug=='matthew', chapter==22 and verse is 37 or 39; otherwise the plain difflib SequenceMatcher",
+    "@fa9e858 export verse 39 analysis: canon 'reviewed manuscript alignment', with an INTF URL",
+    "AGENTS.md:13 (invariant 7 'Nothing disappears silently'), AGENTS.md:19 (invariant 13 'Print what some witness reads')"
+   ],
+   "caveat": "The INTF first-hand and corrector readings are the reviewer's statements, not checked here. Only the stored B string was checked."
+  },
+  {
+   "id": "P10-analogues-consistency",
+   "finding": "Three other units show the same misalignment, and the 22:39 principle would flip them. Unlike 22:39, where THGNT backs the omission, each flip would move the Saints text away from NA28, THGNT and SBLGNT together. If 22:39 changes because 'the record is corrected and the vote follows', consistency means these three flip too. If δὲ is kept by lock, the edition is in effect following NA28 at contested units, a criterion no document states. It would also logically call for locks at these units once they are realigned, and it comes close to letting an apparatus-only edition vote (AGENTS.md:23). Either way the choice should be written down as a rule, not settled one verse at a time. Mark 14:72 remains uncertain.",
+   "bears_on": "policy",
+   "strength": "strong",
+   "evidence": [
+    "Matt 21:29 @2bebbc3 (44_Matthew_21, wi 7): δὲ 3.14 (SBLGNT, BHP, RP2018, TR), conf 0.406, 'uncertain choice', against om. 2.95 (B, SRGNT, Nestle1904 + 1424, Tisch8, WH1881) and 'μεταμεληθισ' א 0.96. The א string '… υστερον μεταμεληθισ απηλθεν' has no δε, and א is also listed as omitting μεταμεληθεὶς (1.08). NA28, THGNT and SBLGNT print δὲ. Moving א gives om. 3.91 against 3.14 (calibrated 0.836)",
+    "Matt 14:10 (44_Matthew_14, wi 3): τὸν 3.14, conf 0.535, against om. 2.03 (א, SRGNT) and 'Ἰωάνην' 1.88 (B, Nestle1904, whose strings have no τον; also listed om. at Ἰωάννην 2.0). NA28, THGNT and SBLGNT print τὸν; WH1881 and Tisch8 omit. Moving B and Nestle1904 gives 3.91 against 3.14 (0.836)",
+    "Acts 16:29 (48_Acts_16, wi 11): τῷ (א, SBLGNT, RP2018, TR = 3.22), conf 0.453, 'uncertain choice', against om. 2.73 (SRGNT, Nestle1904, BHP) and 'σειλα' B 0.98 (B reads 'και σειλα'; also listed om. at Σιλᾷ 1.1). NA28, THGNT, SBLGNT and Tisch8 print τῷ; WH1881 omits. Moving B gives 3.83 against 3.22 (0.805)",
+    "Mark 14:72 (45_Mark_14, wi 21): δὶς 3.14, conf 0.403, against om. 2.93 and 'τρεισ' B 0.98. B and Nestle1904 have δὶς before φωνῆσαι (slot 19), so B's 'omission' here is a transposition, and word conservation (README.md:22) may intervene",
+    "These match the earlier lens /tmp/claude-0/s/053848108704/scratchpad/work/roundc/codex-ed/pr1/pr-parallels.json, which I re-read independently from the exports"
+   ],
+   "caveat": "The flipped results are my arithmetic, assuming the moved witness joins 'om.' at full weight. Other engine steps (omission credit, word conservation, the attested-run check) could change them. Not proven until regenerated. Matt 21:29 is complicated further because B, Nestle1904 and WH1881 carry the other son-order wording in that verse."
+  },
+  {
+   "id": "P11-prior-decisions",
+   "finding": "The decisions recorded in the repository are about which witnesses vote and how; none concerns a single unit. The Majority/ecclesiastical editions were made apparatus-only, letting any of them vote is called an owner editorial decision, and the doc says Byzantine weight is better handled as a stream weight. NA28 and THGNT word streams were added at the owner's request as non-voting comparison. NA28 agreement is used as a benchmark for method changes (a family merge was rejected because it lowered it), and 25 split-unit verses that match none of 6 editions were accepted as reasoned-eclectic outputs. No document records an owner decision to follow, or depart from, NA28 at a single unit.",
+   "bears_on": "policy",
+   "strength": "moderate",
+   "evidence": [
+    "docs/MAJORITY-WITNESSES-2026-11-17.md:12-16 and :82-83 ('Letting one of these editions vote is an editorial decision … better decided as a stream weight')",
+    "docs/OPEN-LICENCE-ACQUISITION-PLAN.md:7 ('at the owner's explicit request … never vote') and :53 (keep new editions apparatus-only 'so the audited voting panel and calibrated confidence remain stable')",
+    "docs/ACCURACY-AUDIT-2026-11-21.md:14 (94.25% NA28-or-THGNT exact), :67 (BHP→SRGNT merge rejected; it lowered NA28 agreement 7,073→7,039), :70 (25 reasoned-eclectic split-unit verses kept)",
+    "docs/TRILINGUAL-COMPARISON.md:924-930 (owner policy of 5 Dec 2026: conservative defaults; trilingual only, not the Greek text)",
+    "AGENTS.md:23 (invariant 17)"
+   ],
+   "caveat": "The repository does not say whether the audit and majority docs were written or approved by the owner. Only OPEN-LICENCE-ACQUISITION-PLAN.md:7 and TRILINGUAL §16 name the owner explicitly."
+  },
+  {
+   "id": "P12-timing-and-data",
+   "finding": "Mechanically the merge is a clean fast-forward onto the active branch head. The real issues are timing and data. Merging commits the omission into the committed Matthew 22 exports, so the merge is itself the editorial decision; the PR author keeps it in draft for that reason. A merge does not update the owner's local studio.db. If the owner locks δὲ there, the committed export and the owner's database will differ until the owner re-exports and commits.",
+   "bears_on": "neutral",
+   "strength": "moderate",
+   "evidence": [
+    "Read-only `gh api` GET pulls/1 (this run): state open, draft true, merged false, mergeable_state clean, head fa9e8589900767576f577e03ce2235053146920c, base 2bebbc3b240b9cb579e49ceea681987124c8866b (base_ref claude/great-maxwell-kzbpt9), 4 commits, updated_at 2026-12-06T14:39:33Z; branches/claude/great-maxwell-kzbpt9 = 2bebbc3",
+    "Local: HEAD 2bebbc3 on claude/great-maxwell-kzbpt9, `git status --short` empty; merge-base(2bebbc3, fa9e858) = 2bebbc3; diff touches 6 paths (Matthew 22 .json/.md/.tsv, studio/collator.py, studio/apparatus_witnesses.py, tests/test_studio.py); offline_philological.py identical",
+    "PR body: 'NA28 prints δὲ … This editorial consequence is the reason for the draft.'",
+    "Earlier lens pr-integration.json (I re-checked only the PR state): no path overlap with the Round C studio/trilingual/* streams; the Greek exports digest change rebuilds the trilingual lemmatizer cache once (δέ share 0.2488→0.2489) with no change in results; the PR head moved af43c10→60e472c→fa9e858 during review"
+   ],
+   "caveat": "If the Round C integration is pushed onto the feature branch before PR #1, the PR is no longer a fast-forward. The earlier lens expects no textual conflict; I did not re-check that. Pin the SHA in any merge decision, because the head has moved during review before."
+  },
+  {
+   "id": "N1-next-passage-luke-7-27",
+   "finding": "I recommend Luke 7:27, the synoptic parallel of Matt 11:10, as the next passage. Initial findings: the Greek is identical to Matt 11:10 except that it has no ἐγώ (adopted at 0.99), and the Latin also has no ego. The pinned English renders the same Greek ἔμπροσθέν σου as 'ahead of Thee' in Luke but 'before Thee' in Matthew. That cross-Gospel difference is the open translation question.",
+   "bears_on": "next_passage",
+   "strength": "moderate",
+   "evidence": [
+    "Saints-Greek-Critical-Text/05_Salvation/46_Luke/46_Luke_07_Critical_Text.json @2bebbc3, verse 27: 'οὗτός ἐστιν περὶ οὗ γέγραπται· Ἰδοὺ ἀποστέλλω τὸν ἄγγελόν μου πρὸ προσώπου σου, ὃς κατασκευάσει τὴν ὁδόν σου ἔμπροσθέν σου.' (0.99). Lemma om. (B, א, SRGNT, SBLGNT, Nestle1904, BHP) against ἐγὼ 1.32 (RP2018, TR, 13, A, PT1904, TCGNT, TR prints); NA28 and THGNT also lack ἐγώ",
+    "Matt 11:10 @2bebbc3: same Greek with ἐγὼ; om. against γάρ (RP2018, TR, …) 1.32",
+    "Saints-Latin-Critical-Text/05_Salvation/46_Luke/46_Luke_07_Critical_Text.json verse 27: 'Ecce mitto angelum meum ante faciem tuam, qui præparabit viam tuam ante te.' (no ego)",
+    "Pinned English: luke/Luke.txt:355 '7:27 … who will prepare Thy way ahead of Thee.'; matthew/Matthew.txt:363 '11:10 … who will prepare Thy way before Thee.'; mark/Mark.txt:10 '1:2 … Look, I send My messenger before Thy face, who will prepare Thy way;'; luke/changes.json Luke 7:27 records only the You→Thy/Thee revision ('Provisional editorial revision')"
+   ],
+   "caveat": "This is outside my lens (edition policy) and is only an initial look. The live site was not checked. A δέ-policy follow-up (Matt 21:29) is separate from the English review series."
+  }
+ ],
+ "recommendation": "My recommendation (edition-policy lens, moderate confidence): print the omission, Δευτέρα ὁμοία αὐτῇ, as the Saints Greek reading, but do not merge PR #1 as it stands until three conditions are met.\n\nWhy the omission. It is what the edition's own 8-witness rule gives once B is recorded as its stored string reads: 3.79 to 3.14 before the 0.12 bonus, so the bonus is not decisive. Both voting early manuscripts lack δέ, and THGNT, WH1881 and Tisch8 agree. Keeping δέ would be the edition's first human lock (0 of 92,363 committed rows), and it would in effect let an apparatus-only edition, NA28, decide a unit; AGENTS.md:23 reserves that kind of step to the owner.\n\nThe three conditions:\n1. Record the text change as an explicit owner decision, for example a docs note saying the Saints Greek follows the corrected vote even where NA28 and SBLGNT differ. Today the PR presents it as engine output.\n2. Show the unit as contested. A score of 0.836 with needs_review false and no 'uncertain choice' note does not fairly describe a unit where the repository's modern editions split 5 to 3.\n3. Decide the rule for the analogues (Matt 21:29 δὲ, Matt 14:10 τὸν, Acts 16:29 τῷ). Under the same principle these would flip against NA28, THGNT and SBLGNT together, and the PR's code covers only Matthew 22:37/39.\n\nIf the owner prefers δέ: merge the record correction, then use Adopt variant in the desktop Studio. It inserts δὲ at the PR's om. position and locks the verse. That writes Human_Locked=1 and confidence 1.000, and after any re-collation the apparatus will still show 'om.' as the adopted reading.\n\nTiming: PR #1 is still draft at fa9e858 on base 2bebbc3, which is the active branch head. It is a fast-forward over 6 files and, per the earlier integration lens, has no overlap with the Round C work. Merging is mechanically safe but is itself the editorial decision, so it should wait for the owner's ruling on δέ, with the SHA pinned.\n\nNext passage after Matthew 11:10: Luke 7:27. The Greek has no ἐγώ, and the pinned English has 'ahead of Thee' where Matt 11:10 has 'before Thee' for the same ἔμπροσθέν σου."
+}

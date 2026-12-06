@@ -1,0 +1,203 @@
+{
+ "summary": "Documentary lens, read-only, on the repository only. Commits checked: 2bebbc3 (the active branch head) and fa9e858 (PR #1, = refs/remotes/review/pr1). The merge-base is 2bebbc3.\n\n**Witness table.** Matt 22:39 has the same 29 Greek witness_readings at both commits: 8 voting and 21 apparatus-only. Twenty-two strings have δέ. Seven lack it: SRGNT, Nestle1904, B, א, THGNT, WH1881 and Tisch8.\n\n**Manuscripts.** 11 of the 13 stored manuscripts read δέ: W, D, L, Θ, 33, 892, 565, 700, 1, 13 and 1424. Only א and B lack it, and those are the two oldest by the repository's own seed dates.\n\n**B's reading.** B's 'δευτερα ομοιωσ' is singular in all 28 Matthew exports. No stored witness reads 'δευτερα δε ομοιωσ'.\n\n**Latin.** All 6 Latin strings read 'Secundum autem simile est huic'. Clem1598-USFX is the only voter, the apparatus is empty, and there is no Old Latin for Matthew in the stored exports.\n\n**Reference notes.** No stored reference apparatus or edition note mentions δέ at 22:39. The only SBLGNT reference entry for this verse is 'αὐτῇ Treg NA28 RP ] αὕτη WH'. That absence tells us little: the stored reference apparatus also has no δέ entries at 12:46 or 25:22, where the stored editions disagree on δέ.\n\n**Counterfactuals.** These use the stored weights.\n- PR as is: om. 3.91 vs δέ 3.14.\n- Without the 0.12 bonus: om. 3.79 vs 3.14.\n- B not counted: δέ 3.14 vs om. 2.93.\n- א removed: δέ 3.14 vs om. 2.95.\n- Raw manuscript headcount: 11 vs 2 for δέ.\n\n**Matthew precedent at 2bebbc3.**\n- There are 536 omission units where the six edition voters split. In 305 of them א and B both lack the word, and the engine omitted the word in 295.\n- In all 10 such δέ units the engine omitted δέ, at 0.98–0.99. That includes 25:22, where stored manuscript support for δέ is broader than at 22:39.\n- PR #1's exact 4-against-4 split appears at 8 other places in Matthew, and every one was resolved as omission at 0.836.\n\n**Base apparatus errors about B.** The base apparatus misdescribes B in two places. It lists 'αγαπησισ' as B's reading for ὁμοία αὐτῇ, and it records B as omitting Ἀγαπήσεις at weight 1.1. B's stored string contains the verb. The PR corrects both.\n\n**Merge timing.** Out of lens; a brief, read-only check only. PR #1 sits directly on 2bebbc3 and changes 6 files. Only 22:39's text changes; 22:37 changes in apparatus and analysis only. The PR's alignment code applies only to Matthew 22:37 and 22:39, so analogues such as 21:29 and 14:10 stay as they are.\n\n**Memory used.** The fact that the raw corpora and data/ are git-ignored came from the memory note on the Studio's location; I confirmed locally that they are absent. The owner's feedback note on keeping claims scoped and uncertainty explicit shaped how this report is written. No memories were saved.",
+ "findings": [
+  {
+   "id": "D1",
+   "finding": "Full Greek witness table for Matt 22:39. witness_readings are byte-identical at 2bebbc3 and fa9e858 (29 witnesses). 22 have δέ; 7 lack it (SRGNT, Nestle1904, B, א, THGNT, WH1881, Tisch8). Only 8 vote. Every manuscript except B and א is apparatus-only. Dates and kinds below are the repository's own seed text in studio/db.py seed_default_witnesses() at 2bebbc3, quoted and not externally verified.",
+   "bears_on": "neutral",
+   "strength": "strong",
+   "evidence": [
+    "Source: Saints-Greek-Critical-Text/05_Salvation/44_Matthew/44_Matthew_22_Critical_Text.json, verse 39, field witness_readings, read via git show at both commits. Weights are from the export's admitted_witnesses and match the seed tuples.",
+    "VOTERS (siglum | first words | δέ? | weight | seed date / kind):",
+    "SRGNT | 'Δευτέρα ὁμοία αὐτῇ, ‘Ἀγαπήσεις τὸν πλησίον' | no | 0.95 | '2022 Modern Critical' / 'Earliest-Manuscript Statistical Critical Edition'; its note says it was 'reconstructed directly from pre-400 CE papyri and uncials'",
+    "SBLGNT | 'Δευτέρα δὲ ὁμοία αὐτῇ· Ἀγαπήσεις τὸν' | yes | 0.94 | '2010 Modern Critical' / 'Reasoned Eclectic Critical Edition'",
+    "BHP | 'δευτέρα δὲ ὁμοία αὐτῇ, ‘ἀγαπήσεις τὸν' | yes | 0.88 | '2022 Algorithmic Critical' / 'Algorithmic Alexandrian/Early Witness Reconstruction'",
+    "Nestle1904 | 'δευτέρα ὁμοία αὐτῇ Ἀγαπήσεις τὸν πλησίον' | no | 0.90 | '1904 Consensus Critical' / 'Tischendorf / Westcott-Hort / Weymouth Consensus'",
+    "RP2018 (Byz) | 'Δευτέρα δὲ ὁμοία αὐτῇ, Ἀγαπήσεις τὸν' | yes | 0.72 | '2018 Byzantine Majority'",
+    "TR (KJTR) | 'Δευτέρα δὲ ὁμοία αὐτῇ, Ἀγαπήσεις τὸν' | yes | 0.60 | '16th–19th c. Printed TR'",
+    "B (03) | 'δευτερα ομοιωσ αγαπησισ τον πλησιον σου' | no | 0.98 | '4th c. CE (c. 300–325 CE)' / 'Premier Alexandrian Uncial'",
+    "א (01) | 'δευτερα ομοια αυτη αγαπησισ τον πλησιον' | no | 0.96 | '4th c. CE (c. 330–360 CE)' / 'Alexandrian / Western Mixed Uncial'",
+    "APPARATUS-ONLY EDITIONS (never vote, catalog.APPARATUS_ONLY):",
+    "NA28 (TAGNT) | yes | '2012 Nestle–Aland 28th Edition (Apparatus-Only Reference)'",
+    "THGNT | no | '2017 Tyndale House Critical Edition' / 'Documentarily-Grounded Modern Critical Edition'",
+    "WH1881 | no, reads αὕτη | '1881 Classic Critical Edition' / 'Neutral / Alexandrian Critical Edition (Westcott–Hort)'",
+    "Tisch8 | no | '1869–1872 Historic Critical Edition' / 'Sinaiticus-Weighted Critical Edition (Tischendorf 8th)'",
+    "TCGNT | yes, reads αὕτη | '2024–2026 Byzantine Majority'",
+    "PT1904 | yes | '1904 / 1912 Patriarchal Majority'",
+    "TR-Scrivener, TR-Boyd, TR-Stephanus, TR-Elzevir | all yes | printed TR, 1550–1894",
+    "APPARATUS-ONLY MANUSCRIPTS (all have δέ; never vote):",
+    "W (032) | 'δευτερα δε ομοια αυτη αγαπησισ τον' | '4th–5th c. CE Uncial' / 'Block-Mixed Gospels Uncial (Alexandrian, Western, Caesarean, Byzantine)'",
+    "D (05) | 'δευτερα δε ομοια ταυτη ...' | '5th c. CE Bilingual Uncial' / 'Premier Western Text-Type'",
+    "L (019) | '8th c. CE Uncial' / 'Late Alexandrian Gospels Uncial'",
+    "Θ (038) | '9th c. CE Uncial' / 'Caesarean Gospels Uncial'",
+    "33 | '9th c. CE Minuscule' / 'Premier Alexandrian Minuscule'",
+    "892 | 'δε ομοια αὕτη' | '9th c. CE Minuscule' / 'Premier Alexandrian Gospels Minuscule'",
+    "565 | 'δε ομοια αὕτη' | '9th c. CE Purple Minuscule' / 'Premier Caesarean Gospels Minuscule'",
+    "1424 | 'δε ομοια αὕτη' | '9th–10th c. CE Minuscule' / 'Family 1424'",
+    "700 | '11th c. CE Minuscule' / 'Caesarean Gospels Minuscule'",
+    "1 (f¹) | '12th c. CE Minuscule' / 'Family 1'",
+    "13 (f¹³) | 'δε ομοια αὕτη' | '13th c. CE Minuscule' / 'Family 13'",
+    "Not present at 22:39: C (04) appears in this chapter only at 22:1–20; A (02) is not in the Matt 22 witness list."
+   ],
+   "caveat": "Dates and text-type labels are the repository's own descriptive strings and were not checked against outside sources."
+  },
+  {
+   "id": "D2",
+   "finding": "Raw manuscript breadth favours δέ. Among the 13 stored manuscripts at 22:39, 11 have δέ and 2 (א, B) lack it. The δέ manuscripts carry every stored manuscript stream label except the one shared by B and א. They include 4th/5th-century W and 5th-century D, and witnesses the repository itself labels Alexandrian (L, 33, 892). Under invariant 17 none of these 11 can vote.",
+   "bears_on": "for_inclusion",
+   "strength": "moderate",
+   "evidence": [
+    "Stream labels from studio/catalog.py STREAM_OF_SIGLUM at 2bebbc3. No δέ: א 'early manuscripts', B 'early manuscripts'. δέ: W 'early manuscripts', D 'Western early manuscripts', L 'later Alexandrian uncials', Θ 'Caesarean manuscripts', 33 and 892 'Alexandrian minuscules', 1 'Family 1 / Caesarean minuscules', 13 'Family 13 / Caesarean minuscules', 565 and 700 'Caesarean minuscules', 1424 'Family 1424 minuscules'.",
+    "Headcount: 11 vs 2.",
+    "Hypothetical only: if these manuscripts voted at their seed weights, δέ would total W .91 + D .88 + L .89 + Θ .87 + 33 .90 + 892 .90 + 565 .86 + 700 .85 + 1 .85 + 13 .84 + 1424 .84 = 9.59, against om. B .98 + א .96 (+.12) = 2.06. This is not the engine's method.",
+    "AGENTS.md:23 (invariant 17) at 2bebbc3: 'Apparatus witnesses never vote ... Making one of them vote is an editorial decision for the owner'."
+   ],
+   "caveat": "A headcount does not weigh genealogy. Several δέ witnesses may share an ancestor; that cannot be tested from the stored data. W's 'block-mixed' label means its text-type in Matthew is not stated by the repository."
+  },
+  {
+   "id": "D3",
+   "finding": "The two oldest stored manuscripts, by the repository's own dates, both lack δέ. א's omission is clean: ὁμοία αὐτῇ is intact and δέ is simply absent. The engine is built to favour this pair: B 0.98 and א 0.96 are the highest NT weights, and the 0.12 shorter-reading bonus needs a witness of weight 0.96 or more in the om. group.",
+   "bears_on": "for_omission",
+   "strength": "moderate",
+   "evidence": [
+    "Seed dates: B '4th c. CE (c. 300–325 CE)'; א '4th c. CE (c. 330–360 CE)'. The next earliest are W '4th–5th c.' and D '5th c.', and both have δέ.",
+    "א string: 'δευτερα ομοια αυτη αγαπησισ τον πλησιον σου ωσ σεαυτον'. No δε token.",
+    "studio/brains/offline_philological.py at 2bebbc3: LECTIO_BREVIOR_BONUS = 0.12 and LECTIO_BREVIOR_MIN_WEIGHT = 0.96 (lines 57–58); applied in score_groups (around line 2772–2776) when ckey == 'om.' and any member has weight ≥ 0.96.",
+    "Stored editions lacking δέ: SRGNT, Nestle1904, THGNT, Tisch8, WH1881. The repository describes them as built from early uncials, as a Tischendorf/WH consensus, or as Sinaiticus-weighted, so as documentary evidence they largely depend on א/B (inference from the seed descriptions; not proven)."
+   ],
+   "caveat": "Age alone does not prove originality. That B and א agree in lacking δέ is consistent with a shared ancestor without δέ; it is not proven by the stored data."
+  },
+  {
+   "id": "D4",
+   "finding": "B's reading is singular in the stored data. No other witness at 22:39, or anywhere in the 28 Matthew exports, pairs δευτερα with ομοιωσ, and no witness reads 'δευτερα δε ομοιωσ'. B's stored string lacks a δε token. So B's lack of δέ is a fact of the transcription, but it sits inside a singular rewording of the predicate (ὁμοίως for ὁμοία αὐτῇ). The stored data cannot show whether B's lack of δέ is independent of that rewording.",
+   "bears_on": "neutral",
+   "strength": "strong",
+   "evidence": [
+    "Accent-stripped token check of all 29 strings at both commits: 'ομοιωσ' occurs only in B (03); only B starts 'δευτερα ομοιωσ'; no witness reads 'δευτερα δε ομοιωσ'.",
+    "Matthew-wide scan of witness_readings (28 files at 2bebbc3): the only verse with both δευτερα and ομοιωσ is 22:39 in B.",
+    "PR analysis note (fa9e858, studio/collator.py _MATTHEW_ALIGNMENT_NOTES[39]): 'In Vaticanus, ὁμοίως corresponds to ὁμοία αὐτῇ and δὲ is absent.' This is the PR author's alignment claim, now hard-coded.",
+    "Reviewer statement, not checked here: B first hand reads αγαπησις, the corrector αγαπησεις (INTF). The stored string has the first-hand form αγαπησισ; the corrector is not in stored data."
+   ],
+   "caveat": "An argument from Greek usage is not documentary evidence: 'δευτέρα δὲ ὁμοίως' would be acceptable Greek, so the rewording does not require dropping δέ. That makes it more plausible that B's exemplar lacked δέ, but this is not proven."
+  },
+  {
+   "id": "D5",
+   "finding": "Counterfactuals from the stored weights for the δέ unit (slot 1). Omission wins only when B is counted as attesting it. With B counted, omission survives removing the bonus. Without B, or without א, δέ wins by about 0.2.",
+   "bears_on": "neutral",
+   "strength": "strong",
+   "evidence": [
+    "Weights: B .98, א .96, SRGNT .95, Nestle1904 .90 | SBLGNT .94, BHP .88, RP2018 .72, TR .60. The δέ side = .94+.88+.72+.60 = 3.14 in every scenario.",
+    "(a) PR as is (fa9e858): om. = .98+.96+.95+.90+.12 = 3.91 vs 3.14. om. wins by 0.77. Stored unit confidence 0.836, verse 0.828.",
+    "(b) No bonus, B counted: om. 3.79 vs 3.14. om. wins by 0.65.",
+    "(c) B not counted, i.e. the base 2bebbc3 state where B is a separate 'ομοιωσ' group at 0.98: om. = .96+.95+.90+.12 = 2.93 vs 3.14. δέ wins by 0.21 (stored unit confidence 0.403, verse 0.395). Without the bonus as well: 2.81 vs 3.14, δέ by 0.33.",
+    "(d) א removed, PR alignment: om. = .98+.95+.90+.12 = 2.95 vs 3.14. δέ wins by 0.19; the bonus still applies through B. Base alignment with א removed: om. = .95+.90 = 1.85, no bonus because SRGNT is 0.95 < 0.96. δέ wins by 1.29.",
+    "(e) Raw headcount among stored non-edition witnesses: δέ 11 (W, D, L, Θ, 33, 892, 565, 700, 1, 13, 1424) vs no δέ 2 (א, B).",
+    "Arithmetic matches the stored weight_sum values: 2.93 and 3.14 at 2bebbc3; 3.91 and 3.14 at fa9e858."
+   ],
+   "caveat": "Hand-computed from the stored weights. The engine was not re-run. Unit confidences are the stored calibrated figures, not recomputed."
+  },
+  {
+   "id": "D6",
+   "finding": "Matthew precedent at 2bebbc3: the edition already rests many decisions on א+B agreement, and always omits δέ when both lack it. If B is accepted as lacking δέ, omitting δέ at 22:39 matches how the Saints Greek edition handles every comparable δέ case in Matthew. The closest analogue is 25:22, where δέ was omitted despite broader stored manuscript support for δέ than at 22:39.",
+   "bears_on": "for_omission",
+   "strength": "moderate",
+   "evidence": [
+    "Scan of all 28 Greek Matthew exports at 2bebbc3: 536 word-level omission units where the six edition voters split. In 305 of them א and B are both in the om. group: 295 adopted om. and 10 adopted the word.",
+    "Of the 295 om. adoptions, 283 already had more edition weight on the om. side. In 12, the editions alone favoured the word and the omission rests on א+B plus the bonus.",
+    "The commonest split, 222 of 305, is RP2018+TR alone having the word.",
+    "Exact PR configuration (א+B+SRGNT+Nestle1904 vs SBLGNT+BHP+RP2018+TR): 8 units, all omitted at 0.836. They are 3:14 Ἰωάννης, 9:14 πολλά, 9:32 ἄνθρωπον, 10:23 ἂν, 11:8 εἰσίν, 12:18 εἰς, 13:22 τούτου, 18:15 εἰς σὲ.",
+    "δέ units with א+B both lacking δέ and the editions split: 10, all omitted at 0.98–0.99. They are 7:15, 12:46, 13:1, 20:26, 25:9, 25:16, 25:21, 25:22, 26:33, 27:41.",
+    "Example 25:22: om. SRGNT, BHP, Nestle1904, B, א = 4.79 vs δέ SBLGNT, RP2018, TR = 2.26, om. adopted at 0.98. Stored manuscripts lacking δέ: B, א, 1. Having δέ: 13, 1424, 33, 565, 700, 892, A, C, D, L, W, Θ. NA28 (TAGNT) and THGNT also print δέ there.",
+    "Example 12:46: om. adopted at 0.98 even though SBLGNT has δέ.",
+    "Example 9:14 πολλά: same 4-against-4 split as the PR, om. adopted at 0.836."
+   ],
+   "caveat": "Unlike 22:39, none of these cases has B in a singularly reworded clause. The survey counts units by apparatus groups, and some groups may themselves come from misalignment (as 22:39 did in the base). The counts are not proven free of such cases."
+  },
+  {
+   "id": "D7",
+   "finding": "Latin: every stored Latin witness reads autem, and the Latin apparatus is empty. Latin Matthew has one voting witness. This is versional evidence consistent with a Greek exemplar that had δέ, but it is Vulgate-only.",
+   "bears_on": "for_inclusion",
+   "strength": "weak",
+   "evidence": [
+    "Saints-Latin-Critical-Text/05_Salvation/44_Matthew/44_Matthew_22_Critical_Text.json, verse 39, unchanged between 2bebbc3 and fa9e858. Critical text: 'Secundum autem simile est huic: Diliges proximum tuum, sicut teipsum.' Confidence 0.99. Apparatus []. Rationale: 'Unanimous witness agreement across Clem1598-USFX (1 admitted witnesses; zero substantive divergence).'",
+    "Strings: Clem1598-USFX (the only voter, weight 0.88), Clem-Saints, VulgHetzenauer (1906), VulgConte (2009) and VulgSistina (1590) all read 'Secundum autem simile est huic'. Amiatinus (A) reads 'secundum autem simile est huic diliges proximum tuum sicut te ipsum'. The only disregarded item is te ipsum / teipsum word division.",
+    "Seed (studio/db.py): Amiatinus 'c. 700 CE Northumbrian Hieronymian Pandect' / 'Early Hieronymian Vulgate'; Clementine '1592–1598 CE Printed Ecclesiastical Edition'.",
+    "No Old Latin is present: every Latin Matthew chapter lists only Clem-Saints, VulgHetzenauer, Amiatinus, VulgConte and VulgSistina as apparatus witnesses. VL 5 (d) is not present for Matthew.",
+    "The Latin 'simile est huic' also agrees with ὁμοία αὐτῇ, not B's ὁμοίως."
+   ],
+   "caveat": "autem can be a translator's connective, so it does not prove a Greek δέ. The Latin is a separate edition and never votes in the Greek."
+  },
+  {
+   "id": "D8",
+   "finding": "No stored reference apparatus or edition note in the repository mentions δέ at Matt 22:39. The only SBLGNT reference entry for this verse concerns αὐτῇ/αὕτη, and it is stored on verse 1. That absence is weak evidence, because the stored SBLGNT reference apparatus also has no δέ entry at 12:46 or 25:22, where the stored editions disagree on δέ.",
+   "bears_on": "neutral",
+   "strength": "weak",
+   "evidence": [
+    "Matt 22 verse 1 rationale at 2bebbc3 holds 11 'Reference apparatus (SBLGNT):' entries. The one fitting 22:39 is quoted exactly: 'αὐτῇ Treg NA28 RP ] αὕτη WH'. 22:39 is the only verse in the chapter where SBLGNT has αὐτῇ and WH1881 has αὕτη. None of the 11 entries mentions δέ.",
+    "In every Matthew chapter that has entries (27 of 28; chapter 16 has none), all of the chapter's SBLGNT entries sit on a single verse. This is consistent with studio/parsers.py load_sblgnt_apparatus (around line 851) collapsing a chapter's entries into one verse. Not proven, because the raw sblgntapp file is git-ignored and absent.",
+    "The stored WH1881 omits a word that SBLGNT prints in 72 Matthew units, yet only 13 reference entries cite WH as omitting. Ch. 12 has no 12:46 δέ entry and ch. 25 has no 25:22 δέ entry. This gap is consistent with the stored WH1881 not matching what the SBLGNT apparatus records for WH. Not proven.",
+    "No other stored notes: git grep at both commits for 'Matt 22:39', 'Matt.22.39' and ομοιωσ/ὁμοίως outside the exports finds only the PR's new note in studio/collator.py (fa9e858). There are no TAGNT/NA28 variant markers in stored data because the raw TAGNT files are absent. The stored NA28 (TAGNT) string has δέ and the stored THGNT string lacks it.",
+    "The pinned English (Matthew.txt line 836: '22:39 A second is like it: ‘You shall love your neighbor as yourself.’') has no 22:39 entry in source-checks.json or editorial-notes.json. changes.json records it as 'changed: false'.",
+    "Reviewer statement, not checked here: NA28 prints δέ. That agrees with the stored NA28 (TAGNT) string."
+   ],
+   "caveat": "Possible reasons why WH's δέ status may be misrepresented (for example how WH's bracketed or marginal words are handled) are external knowledge, not verified here. I draw no conclusion about WH's actual reading."
+  },
+  {
+   "id": "D9",
+   "finding": "The base export (2bebbc3) misdescribes B in two apparatus units, independently of the δέ question. It records B's verb 'αγαπησισ' as B's reading for ὁμοία αὐτῇ. It also records B as omitting Ἀγαπήσεις, at weight 1.1 (0.98 + 0.12 bonus). B's stored string contains the verb. The PR's realignment describes B correctly. So whether the apparatus describes B correctly is a separate question from the text decision.",
+   "bears_on": "policy",
+   "strength": "strong",
+   "evidence": [
+    "2bebbc3, 22:39, slot 2: \"Adopted 'ὁμοία αὐτῇ' ... over αγαπησισ (B (03))\". Slot 3: \"Adopted 'Ἀγαπήσεις' ... over om. (B (03))\", variant om. weight_sum 1.1.",
+    "Stored B string at both commits: 'δευτερα ομοιωσ αγαπησισ τον πλησιον σου ωσ σεαυτον'. The verb is present.",
+    "fa9e858: slot 2 records 'ομοιωσ' (B) against ὁμοία αὐτῇ. The disregarded log pools 'αγαπησισ' as an itacistic spelling of Ἀγαπήσεις ('Koine/Uncial itacistic spelling (ει / ι equivalence)').",
+    "README.md:88 at 2bebbc3: 'Adopt a variant or lock a verse only after your own editorial decision.'"
+   ],
+   "caveat": "Fixing how B is described automatically flips the vote under the current engine. Keeping δέ after merging would need an explicit owner adoption or lock. I did not check how a lock interacts with re-export."
+  },
+  {
+   "id": "D10",
+   "finding": "How much the vote can show: in the Greek NT panel, B and א are the only voting manuscripts, so the vote cannot register the manuscript breadth behind δέ. The PR's 0.836 measures agreement among the 8 voters, two of which are manuscripts. It does not measure documentary support. The PR's fix is also verse-specific code, so identical mechanisms elsewhere stay unfixed.",
+   "bears_on": "policy",
+   "strength": "moderate",
+   "evidence": [
+    "Export admitted_witnesses (Matt 22, 2bebbc3): SRGNT, SBLGNT, BHP, Nestle1904, RP2018, TR (KJTR), B (03), א (01). The other 21 witnesses at 22:39 are listed 'apparatus only (recorded, not voting)'.",
+    "Confidence note at fa9e858, 22:39: 'calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out)'.",
+    "fa9e858 studio/collator.py witness_alignment: the special case requires language == 'greek', book_slug == 'matthew', chapter == 22 and verse in {37, 39}. Every other verse falls through to difflib.SequenceMatcher. Matt 21:29 (א) and 14:10 (B, Nestle1904) are therefore unchanged by the PR.",
+    "Diff of the Matt 22 export between the commits: only verse 39 changes text (0.395 → 0.828). Verse 37 changes apparatus and analysis only (0.519 unchanged)."
+   ],
+   "caveat": "Whether a 'modern critical edition agrees' calibration should govern a unit where NA28 and SBLGNT print δέ is a policy question for the owner, not a documentary finding."
+  },
+  {
+   "id": "D11",
+   "finding": "Recommended single next passage after Matt 11:10: Matthew 21:29, the δέ unit (slot 8). It has the same particle, the same stored weights and the same 4-against-4 split as 22:39, caused by a voting manuscript's misalignment. Here the cause is plain spelling: א's itacistic μεταμεληθισ. So the case is documentarily cleaner than 22:39, and the same editorial principle should be applied, or deliberately not applied, to both.",
+   "bears_on": "next_passage",
+   "strength": "moderate",
+   "evidence": [
+    "2bebbc3, 44_Matthew_21_Critical_Text.json, 21:29: text 'ὁ δὲ ἀποκριθεὶς εἶπεν· Οὐ θέλω· ὕστερον δὲ μεταμεληθεὶς ἀπῆλθεν.', verse confidence 0.388.",
+    "Slot 8 note: \"Adopted 'δὲ' [SBLGNT, BHP, RP2018 (Byz), TR (KJTR)] (weight 3.14, confidence 41%) over om. (B (03), SRGNT, Nestle1904); μεταμεληθισ (א (01))\". om. weight_sum is 2.95 and 'μεταμεληθισ' (א) is 0.96.",
+    "א string: 'ο δε αποκριθεισ ειπεν ου θελω υστερον μεταμεληθισ απηλθεν'. No δε before the participle.",
+    "Slot 9 then records a phantom omission: \"om. (א (01))\" of μεταμεληθεὶς, weight_sum 1.08 = 0.96 + 0.12.",
+    "If א is aligned as lacking δέ: om. = .98+.96+.95+.90+.12 = 3.91 vs 3.14, which flips to omission. This matches 22:39 in the PR.",
+    "Stored manuscripts with δέ: 1, 13, 33, 565, 700, 892, C, D, L, W, Θ. Lacking it: B, א. NA28 (TAGNT) and THGNT have δέ; Tisch8 and WH1881 lack it.",
+    "1424 reads 'ο δε αποκριθεις […]' but is recorded as om. for δέ, μεταμεληθεὶς and 'Οὐ θέλω·'. It is apparatus-only, so this does not affect the vote, but it is a separate data issue.",
+    "The same verse also holds a larger variant (slot 0): 'προσελθὼν δὲ τῷ δευτέρῳ εἶπεν ὡσαύτως', read by B, Nestle1904, 700 and WH1881 (13 and Θ similar), was omitted at 0.966. The reviewer should expect content re-alignment there."
+   ],
+   "caveat": "Runner-up: Matt 14:10 τὸν, where B and Nestle1904's spelling Ἰωάνην is misplaced into the article slot; correct alignment gives the same 3.91 vs 3.14 flip. I pick 21:29 because it is the same particle as 22:39. Its two-sons order variant makes the verse heavier to review."
+  },
+  {
+   "id": "D12",
+   "finding": "Merge timing and data compatibility. This is a light, read-only check and outside the documentary lens. PR #1 sits directly on the active branch head. In the integration worktrees I could see, I found no file overlap with its 6 changed files. The PR export carries a newer timestamp than the rest of the corpus.",
+   "bears_on": "neutral",
+   "strength": "weak",
+   "evidence": [
+    "git merge-base 2bebbc3 fa9e858 = 2bebbc3. The PR commits are 421522b, af43c10, 60e472c and fa9e858.",
+    "Changed files: the Matt 22 .json, .md and .tsv exports, studio/apparatus_witnesses.py, studio/collator.py and tests/test_studio.py.",
+    "git --no-optional-locks diff --name-only HEAD in the worktrees work/merge (0 changed files), roundc/wt/trial-int (24) and roundc/wt/trial-c6 (26): none of the PR's 6 files appear. These are uncommitted states at the time of my check and may change.",
+    "Export updated_at: base 2026-11-25T00:07:44Z; PR Matt 22 file 2026-12-06T13:51:13Z."
+   ],
+   "caveat": "I did not run tests, try a merge, or inspect any other session's in-progress edits beyond the --name-only diff."
+  }
+ ],
+ "recommendation": "Recommendation, from documentary evidence only, for the Saints Greek edition: lean towards omitting δέ ('Δευτέρα ὁμοία αὐτῇ'), but make it an explicit owner decision, not a quiet engine result at 0.836. The documentary evidence genuinely conflicts:\n- **For δέ:** breadth. 11 of 13 stored manuscripts across every other stream label, including W, D, L, 33 and 892. All stored Latin reads autem. NA28 and SBLGNT print δέ.\n- **For omission:** age. The two oldest stored manuscripts lack δέ. The edition's own Matthew practice always omits δέ when א and B both lack it (10 of 10 cases), including 25:22, where stored support for δέ is even broader.\n\nThe decisive question is whether B's lack of δέ counts. B does lack δέ, but inside a singular rewording. Since dropping δέ is not grammatically required by that rewording, I find it more plausible than not that B's exemplar lacked δέ, as א's does. That is not proven.\n\nPractical path:\n1. B's misdescription is real and independent of the text decision: the base apparatus says B omits its verb. Either merge the realignment and adopt or lock the reading deliberately, or keep δέ by an owner lock.\n2. Whichever way it goes, record B as 'lacks δέ within singular ὁμοίως' in the apparatus. Do not let the unit's 0.836 be read as documentary consensus.\n3. Apply the same principle next to Matthew 21:29 δέ. There the misalignment of א is a plain spelling difference, and the same 3.91 vs 3.14 flip results.\n\nThe PR's code fix is limited to Matthew 22:37–39, so merging it alone leaves 21:29, 14:10 and Acts 16:29 handled by the old, unfixed alignment."
+}
