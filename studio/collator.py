@@ -1249,10 +1249,16 @@ _MATTHEW_ALIGNMENT_NOTES = {
          f"{_INTF_TRANSCRIPT}?docID=30013&indexContent=Matt.22.37&format=teiraw "
          f"{_INTF_TRANSCRIPT}?docID=30033&indexContent=Matt.22.37&format=teiraw"),
     39: ("In Vaticanus, ὁμοίως corresponds to ὁμοία αὐτῇ and δὲ is absent. "
-         "The verb is present in the first hand (αγαπησις) and the correction (αγαπησεις). "
+         "The Studio uses the CNTR transcription of Vaticanus. "
+         "INTF independently records αγαπησις in the first hand and αγαπησεις in the correction. "
          f"INTF transcription {_INTF_TRANSCRIPT}?docID=20003&indexContent=Matt.22.39&format=teiraw "
          "In the adjoining phrase, an explicitly accented αὕτη is displayed separately. Unaccented αυτη "
-         "does not distinguish the two forms."),
+         "does not distinguish the two forms. "
+         "The presence of δὲ is disputed. The first hands of Sinaiticus and Vaticanus omit it. "
+         "A corrector adds it in Sinaiticus, and Bezae, Washingtonianus and Dublinensis include it. "
+         "NA28 prints δὲ and the Tyndale House Greek New Testament omits it. "
+         f"{_INTF_TRANSCRIPT}?docID=20001&indexContent=Matt.22.39&format=teiraw "
+         f"{_INTF_TRANSCRIPT}?docID=20035&indexContent=Matt.22.39&format=teiraw"),
 }
 
 
