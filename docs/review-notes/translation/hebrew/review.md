@@ -30,6 +30,8 @@ All 26 verses were read with the current adopted Hebrew, current English and ear
 | 26–28 | Keep the collective “humanity” and the divine plural forms at 26. Keep the deliberate change from the singular object אתו to the plural אתם at 27, the three occurrences of “created,” and the two explicit occurrences of “God” at 28. |
 | 29–31 | In 30 propose “everything that moves on the earth and has life in it” for the relative clause containing נפש חיה. This connects with the living creatures in 20 and 24. The governing gift is supplied from 29, as the current note explains. Retain “very good” and the marked definite form “the sixth day” in 31. |
 
+In the subsequent Genesis revision, `623f8dfc` adopted the broader verb “moves” in 1:28 and 1:30, and in 1:30 clarified the relative clause about the creature having life. Other suggestions above concern style. The revised naming passages should be read against 1:5 at the same edition revision.
+
 ## Other passages examined
 
 Each entry identifies a source feature checked in the running English or notes. References use the edition’s MT numbering.
