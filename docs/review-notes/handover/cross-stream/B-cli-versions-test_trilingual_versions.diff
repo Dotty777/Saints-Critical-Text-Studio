@@ -1,0 +1,51 @@
+--- a/tests/test_trilingual_versions.py
++++ b/tests/test_trilingual_versions.py
+@@ -290,7 +290,9 @@
+             sword.fetch_known_module("Peshitta", self.tmp / "cache", allow_network=True, settings_path=settings)
+         settings.write_text("{broken", encoding="utf-8")
+         self.assertTrue(sword.offline_locked(settings))                       # unreadable -> locked
+-        self.assertFalse(sword.offline_locked(self.tmp / "absent.json"))
++        self.assertTrue(sword.offline_locked(self.tmp / "absent.json"))        # no settings file -> locked
++        settings.write_text(json.dumps({"offline_locked": False}), encoding="utf-8")
++        self.assertFalse(sword.offline_locked(settings))
+         self.assertFalse((self.tmp / "cache").exists())
+ 
+     def test_record_routes_nt(self):
+@@ -2267,10 +2269,10 @@
+         return Path(tempfile.mkdtemp(dir=_SANDBOX)) / "exp"
+ 
+     @staticmethod
+-    def change_one_newline(p: Path):
++    def change_one_byte(p: Path):
+         raw = p.read_bytes()
+-        assert b"\n" in raw
+-        p.write_bytes(raw.replace(b"\n", b"\r\n", 1))
++        assert b"BETASECRET" in raw
++        p.write_bytes(raw.replace(b"BETASECRET", b"BETASECREX", 1))
+ 
+     def test_unchanged_stale_file_is_removed_after_a_downgrade(self):
+         d = self.fresh()
+@@ -2281,10 +2283,21 @@
+         marker = json.loads((d / R.EXPORT_MARKER).read_text(encoding="utf-8"))
+         self.assertEqual((marker["removed_stale"], marker["left_in_place"]), (["rec-b.json"], []))
+ 
+-    def test_one_changed_newline_after_a_downgrade_fails(self):
++    def test_a_crlf_only_change_after_a_downgrade_is_removed(self):
++        """A Windows checkout turned LF into CR LF (report.digest_matches): the file is unchanged, so removed."""
+         d = self.fresh()
+         R.write_records([self.a, self.b], d)
+-        self.change_one_newline(d / "rec-b.json")
++        p = d / "rec-b.json"
++        p.write_bytes(p.read_bytes().replace(b"\n", b"\r\n"))
++        R.write_records([self.a, self.b_down], d)
++        self.assertFalse(p.exists())
++        marker = json.loads((d / R.EXPORT_MARKER).read_text(encoding="utf-8"))
++        self.assertEqual((marker["removed_stale"], marker["left_in_place"]), (["rec-b.json"], []))
++
++    def test_one_changed_byte_after_a_downgrade_fails(self):
++        d = self.fresh()
++        R.write_records([self.a, self.b], d)
++        self.change_one_byte(d / "rec-b.json")
+         before = self.snapshot(d)
+         for kw in ({}, {"remove_stale": False}, {"include_text": False}):
+             with self.assertRaises(R.ExportIsolationError) as cm:

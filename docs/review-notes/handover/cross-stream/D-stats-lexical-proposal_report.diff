@@ -1,0 +1,60 @@
+diff --git a/studio/trilingual/report.py b/studio/trilingual/report.py
+index 64814b1..dcda89e 100644
+--- a/studio/trilingual/report.py
++++ b/studio/trilingual/report.py
+@@ -996,7 +996,11 @@ def _support_text(sup: Mapping[str, Any]) -> str:
+ 
+ LEXICAL_RELATIONS = ("same", "different", "undetermined")
+ LEXICAL_RELATION_TEXT = {"same": "same lemmas", "different": "different lemmas",
+-                         "undetermined": "lexical relation undetermined (unresolved words)"}
++                         "undetermined": "lexical relation undetermined (unresolved words or a possible spelling "
++                                         "pair)"}
++#: How ``_apparatus_lines`` names the ``basis`` of an orthographic pair (``compare._pair_occurrence``).
++PAIR_BASIS_TEXT = {"orthographic_key": "same orthographic key", "same_letters": "same letters",
++                   "word_division": "word division", "near_spelling": "lone preposition, near spelling"}
+ 
+ 
+ def unit_lexical_relation(u: Mapping[str, Any]) -> str:
+@@ -1030,6 +1034,15 @@ def _apparatus_lines(app: Mapping[str, Any]) -> List[str]:
+         head += " · %s" % LEXICAL_RELATION_TEXT[rel]
+         if rel == "different" and u.get("difference_confirmed") is False:
+             head += " (not confirmed: an unresolved word may account for it)"
++        # function words are not compared as lemmas: say so, or "same lemmas" reads as "the same words"
++        if u.get("function_words_differ"):
++            head += " · function words differ"
++        pairs = [x for x in u.get("orthographic_pairs") or [] if isinstance(x, Mapping)]
++        if pairs:
++            head += " · possible spelling pair%s: %s" % ("s" if len(pairs) > 1 else "", "; ".join(
++                "*%s* / *%s* (%s)" % (x.get("token"), x.get("other_token"),
++                                      PAIR_BASIS_TEXT.get(str(x.get("basis")), str(x.get("basis") or "?")))
++                for x in pairs))
+         readings = []
+         for r in u.get("readings") or []:
+             wit = ", ".join(r.get("witnesses") or []) or "—"
+@@ -1039,6 +1052,10 @@ def _apparatus_lines(app: Mapping[str, Any]) -> List[str]:
+             unres = r.get("unresolved_content_tokens", r.get("unresolved_tokens")) or []
+             if unres:
+                 txt += " [unresolved: %s]" % _plain_list(list(unres))
++            reps = [x for x in r.get("repeated_lemmas") or [] if isinstance(x, Mapping)]
++            if reps:
++                txt += " [repeated: %s]" % ", ".join("%s ×%d" % (x.get("lemma"), int(x.get("count") or 0))
++                                                     for x in reps)
+             if r.get("distinct_lemmas"):
+                 txt += " [only here: %s; Hebrew support %s, Latin support %s]" % (
+                     ", ".join(r["distinct_lemmas"]), _support_text(r.get("distinct_hebrew_support") or {}),
+@@ -2286,9 +2303,12 @@ def summary_markdown(sections: Mapping[str, Mapping[str, Any]], open_only: bool
+         lines.append("Greek apparatus units shown (Old Testament; informational, never a vote): " +
+                      (" · ".join("%s %d" % (k, v) for k, v in sorted(app.items())) or "none"))
+         if rel:
+-            lines.append("Apparatus units by lexical relation of their readings (`same` = every resolved lemma set "
+-                         "equal and nothing unresolved; `different` = two resolved sets differ; `undetermined` = "
+-                         "sets equal so far but unresolved words): " +
++            lines.append("Apparatus units by lexical relation of their readings (content lemmas counted with "
++                         "repeats; function words judged by form and not compared as lemmas; `same` = equal "
++                         "content-lemma counts and no unresolved content word; `different` = a content lemma occurs "
++                         "more often in one reading, confirmed when no reading that lacks it has an unresolved "
++                         "content word; `undetermined` = equal so far but unresolved content words, or a difference "
++                         "explained only by a possible spelling pair): " +
+                          " · ".join("%s %d" % (k, int(rel.get(k, 0))) for k in LEXICAL_RELATIONS))
+         ks = comp.get("keyed_status") or {}
+         lines.append("Keyed apparatus entries shown: %d%s" % (int(comp.get("keyed_entries") or 0), (

@@ -1,0 +1,21 @@
+diff --git a/studio/trilingual/english.py b/studio/trilingual/english.py
+index e2151d0..ed7a266 100644
+--- a/studio/trilingual/english.py
++++ b/studio/trilingual/english.py
+@@ -1900,8 +1900,14 @@ class EnglishCheckContext:
+             self._lemmatizer = None
+             return {"status": "unavailable", "reason": "lemmatizer could not be built (%s: %s); prefix rule only"
+                     % (type(exc).__name__, exc)}
+-        reused = (unreadable is None and cache is not None and before is not None and cache.is_file()
+-                  and cache.stat().st_mtime_ns == before)
++        # what build_or_load did (lemmatize.Lemmatizer.cache_status): a model trained again whose cache could
++        # not be written keeps the old file and its mtime, which is no proof of reuse
++        status = getattr(self._lemmatizer, "cache_status", None)
++        if unreadable is None and status is not None:
++            reused = status == "loaded"
++        else:
++            reused = (unreadable is None and cache is not None and before is not None and cache.is_file()
++                      and cache.stat().st_mtime_ns == before)
+         # params sorted: a trained lemmatizer keeps DEFAULT_PARAMS order, a loaded one the cache's sorted order
+         state = {"status": "loaded" if reused else "built", "cache": cache.name if cache is not None else None,
+                  "seconds": secs, "params": dict(sorted(self._lemmatizer.params.items())),

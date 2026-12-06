@@ -1,0 +1,28 @@
+diff --git a/tests/test_trilingual_cli.py b/tests/test_trilingual_cli.py
+index 5152deb..d77a7ce 100644
+--- a/tests/test_trilingual_cli.py
++++ b/tests/test_trilingual_cli.py
+@@ -433,6 +433,23 @@ class TestRenderers(unittest.TestCase):
+         self.assertIn("different lemmas (not confirmed", md)
+         self.assertIn("[unresolved: xx]", md)
+ 
++    def test_apparatus_line_names_function_words_spelling_pairs_and_repeats(self):
++        A, B = "\u03b1", "\u03b2"
++        # Ps 9:36 shape: the readings differ in function words only, so "same lemmas" must say so
++        fw = _unit(([A], []), ([A], []), lexical_relation="same", function_words_differ=True)
++        md = "\n".join(RP.verse_markdown(_row(apparatus={"units": [fw]})))
++        self.assertIn("same lemmas \u00b7 function words differ", md)
++        pair = _unit(([A], []), ([], ["xx"]), lexical_relation="undetermined", orthographic_pairs=[
++            {"reading": 0, "token": "aa", "lemma": A, "other_reading": 1, "other_token": "xx",
++             "basis": "orthographic_key"}])
++        rep = _unit(([A, B], []), ([A, B], []), lexical_relation="different", difference_confirmed=True)
++        rep["readings"][1]["repeated_lemmas"] = [{"lemma": B, "count": 2}]
++        md = "\n".join(RP.verse_markdown(_row(apparatus={"units": [pair, rep]})))
++        self.assertIn("lexical relation undetermined (unresolved words or a possible spelling pair)", md)
++        self.assertIn("possible spelling pair: *aa* / *xx* (same orthographic key)", md)
++        self.assertIn("[repeated: %s \u00d72]" % B, md)
++        self.assertNotIn("function words differ", md)
++
+     def test_undetermined_coverage_pairs_numbers_and_latin(self):
+         pairs = {
+             "heb-grc": {"status": "aligned", "reason": "ok",

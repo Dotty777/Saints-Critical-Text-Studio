@@ -1,0 +1,92 @@
+--- a/studio/trilingual/compare.py
++++ b/studio/trilingual/compare.py
+@@ -312,6 +312,23 @@
+         """Names of the second mapping opinions in use (``[]`` = the Studio's versification only)."""
+         return sorted(self.opinions)
+ 
++    @property
++    def opinion_parameters(self) -> Dict[str, Any]:
++        """How each second mapping opinion in use reads its tables, by name, for opinions that say so
++        (``fn.parameters()``; for TVTMS, ``versions.tvtms.mapping_opinion``: the Studio Greek verses given no
++        opinion and why, the marked chapters, the target-side exclusions, the renumbered blocks).  An opinion whose
++        ``parameters()`` fails is recorded as ``{'unavailable': reason}``, never a silent gap."""
++        out: Dict[str, Any] = {}
++        for name in sorted(self.opinions):
++            fn = getattr(self.opinions[name], "parameters", None)
++            if not callable(fn):
++                continue
++            try:
++                out[name] = json.loads(json.dumps(fn(), ensure_ascii=True, sort_keys=True))
++            except Exception as exc:  # noqa: BLE001 - recorded, never fatal
++                out[name] = {"unavailable": "%s: %s" % (type(exc).__name__, exc)}
++        return out
++
+     def _load_keyed(self) -> Tuple[List[Dict[str, Any]], Dict[str, Any]]:
+         from .keyed_apparatus import DEFAULT_PATH, load_entries, validate_entry
+         if self.keyed is not None:
+@@ -371,6 +388,7 @@
+                 "lemmatizer": None if self.lemmatizer is None else {"params": self.lemmatizer.params},
+                 "registry_records": None if self.registry is None else len(self.registry.records(self.open_only)),
+                 "mapping_opinions": self.opinion_names, "mapping_opinion_source": self.opinion_source,
++                "mapping_opinion_parameters": self.opinion_parameters,
+                 "keyed_apparatus": dict(self.keyed_status),
+                 "warnings": json.loads(json.dumps(self.warnings, ensure_ascii=False)),
+                 "thresholds": self.thresholds}
+--- a/studio/trilingual/cli.py
++++ b/studio/trilingual/cli.py
+@@ -517,12 +517,17 @@
+ 
+ def mapping_opinions_of(ctx: Any) -> Dict[str, Any]:
+     """The second mapping opinions a ``compare.CompareContext`` uses: ``names``, ``source`` (default /
+-    given / none) and, for the default, the tables (the vendored compact STEPBible TVTMS)."""
++    given / none), for the default, the tables (the vendored compact STEPBible TVTMS), and ``parameters``: how
++    each opinion reads them (``CompareContext.opinion_parameters``; for TVTMS the Studio Greek verses given no
++    opinion, by reason, book and chapter, the marked chapters, the target-side exclusions, the renumbered blocks)."""
+     names = list(getattr(ctx, "opinion_names", []) or [])
+     src = getattr(ctx, "opinion_source", None)
+     out: Dict[str, Any] = {"names": names, "source": src}
+     if src == "default" and names:
+         out["tables"] = "vendored compact STEPBible TVTMS (versions/vendored/tvtms_compact.json.gz)"
++    params = getattr(ctx, "opinion_parameters", None)
++    if params:
++        out["parameters"] = params
+     warn = [w for w in (getattr(ctx, "warnings", []) or []) if w.get("warning") == "mapping_opinion_unavailable"]
+     if warn:
+         out["unavailable"] = [{"opinion": w.get("opinion"), "reason": w.get("reason")} for w in warn]
+--- a/tests/test_trilingual_compare.py
++++ b/tests/test_trilingual_compare.py
+@@ -1569,11 +1569,17 @@
+         ctx = world_ctx()
+         self.assertEqual((ctx.opinion_names, ctx.opinion_source), (["tvtms"], "default"))
+         self.assertEqual(ctx.describe()["mapping_opinions"], ["tvtms"])
++        p = ctx.describe()["mapping_opinion_parameters"]["tvtms"]
++        self.assertEqual(p, ctx.opinion_parameters["tvtms"])
++        for key in ("excluded_greek_verses", "excluded_by_reason", "excluded_by_chapter", "excluded_by_target_rows",
++                    "forced_rows_failing_tests", "renumbered_blocks"):
++            self.assertIn(key, p)
+         d = C.compare_verse(ctx, "genesis", 1, 15).to_dict()
+         self.assertEqual(d["mapping_opinions"], ["tvtms"])
+         self.assertIn("tvtms", json.dumps(mapping.saints_row("genesis", 1, 15, opinions=ctx.opinions).to_dict()))
+         off = world_ctx(opinions={})
+         self.assertEqual((off.opinion_names, off.opinion_source), ([], "none"))
++        self.assertEqual(off.describe()["mapping_opinion_parameters"], {})
+         self.assertEqual(C.compare_verse(off, "genesis", 1, 15).to_dict()["mapping_opinions"], [])
+ 
+     def test_disagreement_is_uncertain_alignment(self):
+--- a/tests/test_trilingual_cli.py
++++ b/tests/test_trilingual_cli.py
+@@ -1195,10 +1195,14 @@
+         default, row = params(_out("tvtms_default"))
+         self.assertEqual((default["names"], default["source"], row), (["tvtms"], "default", ["tvtms"]))
+         self.assertIn("vendored", default["tables"])
++        tv = default["parameters"]["tvtms"]          # how TVTMS was read: what got no opinion, and why
++        self.assertEqual(tv["excluded_greek_verses"], sum(tv["excluded_by_reason"].values()))
++        self.assertIn("Studio-Greek", tv["renumbered_blocks"])
+         alias, _row = params(_out("tvtms_alias"), "--tvtms-opinion")              # documented no-op alias
+         self.assertEqual(alias, default)
+         none, row = params(_out("tvtms_none"), "--no-tvtms-opinion")
+         self.assertEqual((none["names"], none["source"], row), ([], "none", []))
++        self.assertNotIn("parameters", none)
+         # reported from what the context actually uses, never from the flags: tables that cannot be read
+         from studio.trilingual import compare as C
+         broken = ({}, [{"warning": C.W_OPINION_UNAVAILABLE, "opinion": "tvtms", "reason": "OSError: no tables"}])

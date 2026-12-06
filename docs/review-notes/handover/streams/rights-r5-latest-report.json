@@ -1,0 +1,696 @@
+{
+ "patch_path": "/tmp/claude-0/s/053848108704/scratchpad/work/roundc/rights-r5/sp-r9.patch",
+ "patch_sha256": "46b9a5c3c386a5c00addc50f5c4715f9eb4f8ec851e6396607760b68b87cd64e",
+ "items": [
+  {
+   "id": "r9-1 BLOCKER: a row's or the manifest's free text naming the target inside a longer text was not read (D2 / problem 6 residual)",
+   "status": "fixed",
+   "what_changed": "Reproduced first (logs/p6_before.log, p8_before.log): all 8 p6 shapes and the p8 top-level notes stayed open, with 0 invalid manifests.\n\nChanges in sefaria.py:\n- New _FileNames.mentions(text) finds a version file of the folder named anywhere inside a text. It looks at:\n  - the whole text, as before, plus its NFC and NFKC-casefolded forms;\n  - each token that holds '/', '_' or '-', or ends in '.json';\n  - every '.json' ending in the text, through _path_ending_at: the file name that ends there, extended leftwards over whole or partial folder segments;\n  - a file's squashed title + versionTitle of more than 8 characters, inside the squashed text.\n  Each lookup is bounded by a window of the longest known name plus 16 characters (at most 512), so the scan stays linear.\n- _stray_digest_problem finds a 64-hex digest anywhere inside a text (after NFKC), not only a text that is a whole digest.\n- New Manifest.top_texts (_top_texts): the top-level string fields other than sections and '.json' keys ('source', 'note', 'generated' ...). Both checks read them as pseudo rows named '(top level) <key>'. A digest or a version-file name in one of them makes the manifest invalid.\n- _row_other_strings counts as the row's own only its PATH_KEYS fields, its first digest, and its title + versionTitle when it has both. This is the verifier's prototype (2). Repeated identification values are covered under r9-9.\n- _other_file_problem has a new reason. It names the row or '(top level) <key>', the JSON path, the file named, the remedy and '_read_manifest_rows', and says that every file below the manifest stays local_only.\n\nResults on the final code:\n- p6: 8 of 8 closed, each with 1 invalid manifest.\n- p8: 10 of 10 closed; the controls stay open.\n- p5_cli: in all 9 cases `versions import` exits 0 and no marker reaches open output.\n- The owner simulation is unchanged (43/6). Owner edit v41 ('duplicate of <file name>.json' in an excluded row) now closes; see r9-11.\n\nLimits, listed in docs (e):\n- a digest written with spaces;\n- a stem written with spaces ('onkelos genesis synthetic');\n- a title alone, without its versionTitle.",
+   "tests": "NamesInTextAndLayoutTests:\n- test_names_inside_texts_close. Its 14 _r9_names_inside cases cover:\n  - notes naming the file or its path;\n  - title + versionTitle written together;\n  - a licence '(also <name>)';\n  - a comma list;\n  - a full-width file name;\n  - 'sha256:' + a digest;\n  - a second existing file's row naming the first;\n  - top-level 'note' and 'source'.\n  The reason must name '(top level) note', 'names', the file path, '_read_manifest_rows' and 'local_only'.\n- test_own_identification_and_plain_texts_stay_open.\n- test_new_checks_take_linear_time.\nOn r8 code: 15 and 1 subtest failures, and 11 errors in the timing test."
+  },
+  {
+   "id": "r9-2 MAJOR: stated licence links with dotted key names, statements spread over lines, a second link after an open deed, and RDF licence elements stayed open (D3)",
+   "status": "fixed",
+   "what_changed": "Reproduced first with p2_links and p7_struct (logs/p2_r9.log, p7_r9.log).\n\nexports.py, with the verifier's (a) to (c) applied and extended:\n- (a) _LICENCE_KEY_LINK_RE allows '.' in the key prefix, so 'dcterms.license', 'DC.rights' and 'metadata.license' count.\n- (b) In _STATED_LINK_RE, the 80-character gap crosses single line breaks but not a blank line. The new _SENTENCE_END does not end a sentence after 'e.g.', 'i.e.', 'cf.', 'viz.' or 'vs.'.\n- (c) _stated_link_tokens also yields every link token in the rest of the sentence, up to _REST_SPAN = 160 characters, cut at a sentence end, a blank line, '!' or '?'. So a second link after an open deed closes.\n- Multi-line objects close too: pretty-printed JSON '{\\n  \"license\": {\\n    \"url\": U}}' and YAML 'license:\\n  url: U'.\n\nsefaria.py, for (d) and the r9-7 fix:\n- A tag whose own name holds licen[cs]e or rights ('<cc:license rdf:resource=...>', '<dc:rights>', '<license>') is a licence tag, like a tag that names the licence by an attribute.\n- Each target of such a tag is judged. A licence tag with no target closes, as the r7 rule already did for attribute-named tags.\n- Tags are found by _tag_spans, the union of the quote-aware _HTML_TAG and a plain '<[^<>]*>?' reading.\n\nResults:\n- p2: 47 closed. Open: a gap over 80 characters, and the 2 controls.\n- p7: 13 of 14 closed. Open: a Markdown reference link after a blank line.\n- p3_pack: stated links in 'changes' close all 3 streams; the CC BY control stays open.\n- p5_cli: no marker in open output.\n- Controls stay open: the CC0 deed, the CC BY deed, and 'Licensed under CC0. See https://www.sefaria.org/about'.",
+   "tests": "NamesInTextAndLayoutTests.test_stated_link_layouts_close covers:\n- R9_STATED_LINKS: dotted keys, line breaks, 'e.g.' and 'cf.', a second link, hosts, schemes, other languages' words, look-alike letters, invisible characters, and multi-line YAML / JSON / Markdown / HTML;\n- R9_HTML_STATED: RDF and tag-name forms;\n- the open controls R9_STATED_CONTROLS and R9_HTML_CONTROLS.\nOn r8 code: 47 subtest failures."
+  },
+  {
+   "id": "r9-3 minor: stated links left open by the word and TLD lists (bare hosts outside the list, other schemes, other-language words, long gaps, abbreviation periods)",
+   "status": "partial",
+   "what_changed": "What now closes (exports.py):\n- After a heading (only punctuation between the licence word and the host), _HEADING_LINK_TOKEN accepts a bare host under any final label of 2 to 24 letters: 'Licence: saints.bible', 'example.co', 'example.app', 'example.church', 'Licence: Saints.Bible terms'.\n- After a heading, 'mailto:', 'urn:', 'doi:', 'tel:' and 'data:' values count as links.\n- _LINK_TOKEN accepts IPv4 hosts and 'localhost' with a path. JSON-escaped '\\\\/' is read as '/'.\n- _LICENCE_WORD covers:\n  - licen[cs]\\w*, licenti[ae]\\w* ('Licentie'), lizenz\\w*, licenza, nutzungsbedingungen, rights, terms of use, and Hebrew 'רישיון';\n  - a word joined by '_' ('the_licence').\n- Cf characters such as the soft hyphen are dropped before the search.\n- _same_length_fold with _LATIN_LOOKALIKES (40 letters) reads accented and Cyrillic or Greek look-alike letters as Latin, so 'Licença', 'Licènce' and the Cyrillic 'Lіcence' close.\n- 'e.g.' and 'cf.' no longer end a sentence.\nAll of the verifier's listed forms close, except the >80-character gap.\n\nLeft open (decision 13 and docs (e)):\n- prose with a bare host outside the common TLDs and no path ('licensed under the terms at saints.bible');\n- 'Licence (see e.g. saints.bible)';\n- mailto / urn / doi values in prose rather than after a heading;\n- an e-mail address ('Licence: write to rights@example.org');\n- a gap over 80 characters;\n- a Markdown reference link after a blank line.\nThe stated_licence_link docstring states these limits.",
+   "tests": "test_stated_link_layouts_close (R9_STATED_LINKS). The open controls: CC0 / CC BY deeds and the sentence-break control."
+  },
+  {
+   "id": "r9-4 minor: the round-8 narrowings reopened round-7 closures that carry a limiting qualifier ('Permitted for study and all church purposes', \"requires the owner's licence\", a fee after an exempt 'licence text')",
+   "status": "fixed",
+   "what_changed": "exports._RESTRICTED_RE:\n- The free-for lookahead is narrowed as in r9-8. A limit after the open form ('in', 'within', 'by', 'for', 'at', 'only', 'on', 'to', 'under', 'inside') also keeps the phrase closed. So 'free for personal and commercial use within the parish only' closes.\n- The requires branch allows up to two words between the article and the licence word: 'requir\\\\w* (?:(?:a|an|the) (?:\\\\w+ s )?(?:\\\\w+ ){0,2}|(?:\\\\w+ ){0,2})(?:licen[cs]e(?! (?:notice|text|statement|attribution|to be (?:kept|included|retained)))|agreement|contract|subscription|payment|fee)'.\n- New fee branch: '(?:plus|for|against|upon|on payment of|subject to) (?:a |an |the )?(?!(?:no|zero) )(?:\\\\w+ )?(?:fee|fees|payment|charge)'.\n\nAll five of the verifier's phrases now close. These stay open:\n- 'Free for personal and commercial use.';\n- 'Permitted for study or any purpose.';\n- 'Reuse requires the text of the licence.';\n- 'requires the license notice to be kept';\n- 'Free of charge.';\n- 'Available for no charge.'.\n\nText corpus (103,618 real strings): r8 to r9, 0 changes.",
+   "tests": "NamesInTextAndLayoutTests.test_limit_phrases_close:\n- R9_PHRASES: the six r9-8 phrases, 'Permitted for study and all church purposes.', \"Reuse requires the owner's licence.\", \"Use requires the publisher's written licence.\", 'Available to scholars, plus a fee.', 'Copies may be shared for a small fee.' and 'Available on payment of a fee.';\n- R9_PHRASE_CONTROLS;\n- R7_PHRASE_CONTROLS and R8_PHRASE_CONTROLS, which still pass.\nOn r8 code: 12 subtest failures."
+  },
+  {
+   "id": "r9-5 minor: a licence manifest in a sibling folder whose row climbs out of its folder ('../Onkelos/<file>.json', NC or excluded) was never applied",
+   "status": "fixed",
+   "what_changed": "sefaria.py:\n- New _climbs_out, _climbing_rows and _climbing_problem. A row whose path keeps a leading '..' after resolving against its manifest's folder makes that manifest invalid. This includes a percent-escaped form or one in another letter case. The S5 reason says the row climbs out of the manifest's folder and gives the remedy. Every file below that manifest becomes local_only.\n- _Evidence registers such a row's target with os.path.normpath(os.path.join(folder, *_loose_relpath(value).split('/'))), keyed by _folded_path.\n- climbing_rows walks the folders under the .trilingual-root marker. load_report runs a pre-pass, ev.chain(...), over the folders it loads.\n- assess() applies a climbing row to the file it names, restriction only:\n  - its labels become restriction-only labels;\n  - an excluded row gives RIGHTS_LEFT_OUT;\n  - schema reasons are added;\n  - provenance records the rows under 'manifest_rows_outside_their_folder'.\n\nResults:\n- p10: the Onkelos target is closed, and the Jonathan manifest is invalid, so the Jonathan file closes too (decision 13). The control is open.\n- load_report with no marker: the target is closed; the control is open.\n\nLimits (docs (e)):\n- a single load_file without a marker does not see a sibling folder's manifest;\n- an absolute path in a row is not resolved.",
+   "tests": "NamesInTextAndLayoutTests.test_rows_climbing_out_of_their_folder covers three cases:\n- NC;\n- excluded;\n- 'escaped, other case, NC' ('..%2FONKELOS%2F' + the name).\nIt checks the reason ('climbs out of the manifest's folder'), rec.edition['provenance'], load_report without a marker, the controls, and that import hides the target. On r8 code: 4 subtest failures."
+  },
+  {
+   "id": "r9-6 minor: the cp1252 crash stays reachable through a new trigger (a stated IDN licence link becomes the record's displayed licence)",
+   "status": "not_fixed",
+   "what_changed": "Not fixable in the owned files. The closure is correct, and the label text must stay as written. The fix is changes_needed_elsewhere item 5 (cli.py). That diff is unchanged from r8 and is now verified for this trigger.\n\nSimulated with PYTHONIOENCODING=cp1252:strict, using the verifier's cp1252_fields.py:\n- On the worktree: 4 tracebacks. The triggers are the Hebrew / emoji relative_path and the IDN note 'Licence: https://例え.jp/terms', each in the human and --json lists.\n- With the r8 cli diff, applied with patch -p1 in a symlinked scratch tree since deleted: 0 tracebacks in 8 cases × 4 modes.",
+   "tests": "Scratch-tree runs (logs/cp1252_fields_wt_r9.log, cp1252_fields_clidiff_r9.log); test_findings_print_on_a_cp1252_console (carried)."
+  },
+  {
+   "id": "r9-7 BLOCKER: the r8 quote-aware _HTML_TAG let a stray '<' plus an unbalanced quote hide a later licence tag",
+   "status": "fixed",
+   "what_changed": "Reproduced with tag_swallow.py: all 5 shapes were open on r8.\n\nThe new sefaria._tag_spans reads licence attributes from both tag readings, de-duplicated by span:\n- the quote-aware _HTML_TAG matches;\n- the plain '<[^<>]*>?' spans (_PLAIN_TAG).\nA tag counts as a licence tag when its name (_TAG_NAME) or one of its attributes holds licen[cs]e or rights.\n\nResults (logs/tag_swallow_r9.log):\n- local_only: the 5 leak shapes, the other 7 probes, and 3 RDF tags;\n- open: 4 controls, including the CC0 <a> control and '<meta content=\"a<b\" name=\"description\">'.\n- _tag_spans takes at most 0.3 s on 200 kB.",
+   "tests": "R9_HTML_STATED holds the five shapes and the RDF tags; R9_HTML_CONTROLS holds the controls (test_stated_link_layouts_close); test_new_checks_take_linear_time."
+  },
+  {
+   "id": "r9-8 BLOCKER: the round-8 'free for ... and commercial/any/all' exception reopened restriction phrases that r7 closed",
+   "status": "fixed",
+   "what_changed": "The lookahead is now '(?! (?:and|or) (?:commercial|any|all)(?: other)? (?:use|uses|purpose|purposes)\\\\b(?!\\\\s+(?:in|within|by|for|at|only|on|to|under|inside)\\\\b))'. This is the verifier's narrowing, plus a limit check after the open form (r9-4).\n\nAll six phrases close again:\n- 'Allowed for members and commercial partners only.'\n- 'Permitted for internal and commercial partners.'\n- 'Free for personal or all educational purposes.'\n- 'Free for study and all academic uses.'\n- 'Free for teaching or any classroom use.'\n- 'Allowed for viewing and commercial licensing on request.'\n\nThese stay open:\n- v20 'free for personal and commercial use' (43/6);\n- 'Permitted for study or any purpose.';\n- 'Free for personal or any other use.';\n- 'Free for private and all other purposes.'.\n\nText corpus: r8 to r9, 0 changes.",
+   "tests": "test_limit_phrases_close (R9_PHRASES and controls)."
+  },
+  {
+   "id": "r9-9 minor: a schema-valid row whose 'version' repeats its own versionTitle made the whole manifest invalid (v38, w06)",
+   "status": "fixed",
+   "what_changed": "The new sefaria._same_identification is used by _row_other_strings. A value under any _SHA_KEYS, _TITLE_KEYS or _VTITLE_KEYS key counts as the row's own when it equals the row's first identification of the same kind. Titles are compared after NFKC, case-folding and squashing; digests in lower case.\n\nResults:\n- v38 and w06: 43/6, as at base and r7.\n- w07, w09 and w10 stay 43/6.\n- The P9 control 'Jonathan/Synthetic Edition.json', a row whose own versionTitle names another file stem, stays open.",
+   "tests": "test_own_identification_and_plain_texts_stay_open (1 subtest failure on r8)."
+  },
+  {
+   "id": "r9-10 minor: a boolean or number under a section key invalidated the whole manifest instead of closing the row (w01, w03, w08)",
+   "status": "fixed",
+   "what_changed": "_scalar_is_a_row(key, value) is true only for a text under a section key that is no status key. A boolean or a number cannot name a file. It stays with the row as an unknown field, and the row schema closes that row's file.\n\nResults:\n- w01 'excluded': false, w03 'retained': true and w08 'versions': 1 give 42/7, as in r7.\n- w02 stays 0/49, as in r7.\n- 'kept': true and 'include': 'yes' stay 43/6.",
+   "tests": "test_scalar_under_a_section_key_is_the_rows_own_field (4 subtest failures on r8)."
+  },
+  {
+   "id": "r9-11 minor: the D2 residual rule invalidates the manifest for ordinary excluded-row bookkeeping that names a kept edition (v36, v37, v40, v41, w12)",
+   "status": "docs_only",
+   "what_changed": "Kept fail-closed and listed under decision 13 (docs_proposal (d)). A reason or duplicate_of that names another edition of the folder has the same shape as the r9-1 leak, for example 'onkelos_genesis_synthetic.json is NC'. The reader cannot tell bookkeeping from a statement about that edition.\n\nOwner edits on the final code:\n- v37 'Mikraot Gedolot': 0/49 with the manifest invalid (r8: the same);\n- w12 'Title (versionTitle)': 0/49 invalid;\n- v40 duplicate_of <sha256>: 0/49 invalid;\n- v41 'duplicate of <file name>.json': 0/49 invalid. r8 gave 43/6; round 9 reads names inside prose (r9-1).\n- v36 'NonCommercial; superseded by Mikraot Gedolot' stays 43/6, because a stem written with spaces inside prose is not read as a name.\n- v39 replaced_by <path> stays 43/6.\n\nOwner question (owner_decisions): keep fail-closed, or define bookkeeping fields such as reason / duplicate_of / replaced_by in excluded rows as references.",
+   "tests": "test_bookkeeping_naming_a_kept_edition_closes (1 subtest failure on r8: v41's shape)."
+  },
+  {
+   "id": "r9-12 minor: owner-shaped top-level notes with a host after a licence word close all 49 (v30, v31, v32, v34, v43)",
+   "status": "docs_only",
+   "what_changed": "These are stated host links under the round-8 rule, widened in round 9 by r9-3. Kept fail-closed and listed under decision 13 (docs (d)).\n\nVariants that close (0/49, no invalid manifest; the reason names the host):\n- v30 'Licences as labelled by Sefaria (sefaria.org)';\n- v31 'licence per row, see github.com/Sefaria/...';\n- v32 '(licences: Public Domain / CC-BY-SA), github.com/...';\n- v34 'licence data from sefaria.org';\n- v43 'Licence data: sefaria.org API, 1 Dec 2026'.\n\nVariants that stay open (43/6):\n- v33, a host before the licence word;\n- v44 'Public Domain and CC-BY-SA texts only'.",
+   "tests": "Owner-edit runs (out/oe_r9d.json)."
+  },
+  {
+   "id": "D1 BLOCKER / problem 5: a nested object naming the target by digest or by title + 'version' was consumed as row scope (rights leak)",
+   "status": "fixed",
+   "what_changed": "Round 8. sefaria._could_name_a_file uses the reader's own identification keys. An object counts as naming a file when it holds:\n- a text under _SHA_KEYS; or\n- texts under _TITLE_KEYS together with _VTITLE_KEYS.\nKeys are compared through _key_text (NFKC, case-folded, stripped). Such an object nested in a row is not read, so the manifest is invalid.\nResults: b1 closed in every placement; b8 fuzz 60/60 closed.\nRound 9: unchanged.",
+   "tests": "ManifestIdentityAndLinkTests.test_nested_identifications_close; test_seeded_fuzz_of_nested_statements."
+  },
+  {
+   "id": "D2 BLOCKER / problem 6: every scalar of a row was consumed whatever its key (rights leak), and the residual (a digest or stem of another file under an unknown key)",
+   "status": "fixed",
+   "what_changed": "Round 8: _Consumed.take_row takes a scalar only when _scalar_is_a_row is false. A scalar is its own row or section when its key names a '.json' file, or when its key is a section key that is no status key. Two checks close the residual:\n- _stray_digest_problem;\n- _other_file_problem, through _FileNames and _row_other_strings.\nb3: 8/8 closed.\n\nRound 9:\n- names and digests inside longer texts, and the manifest's top-level texts (r9-1);\n- own identification by PATH_KEYS, the first digest, title + versionTitle when both are present, and repeated identification values (r9-1, r9-9);\n- only a text under a section key is a row; booleans and numbers stay with the row (r9-10);\n- rows that climb out of their folder (r9-5).",
+   "tests": "test_row_scalars_naming_a_file_close (r8); round 9: test_names_inside_texts_close, test_own_identification_and_plain_texts_stay_open, test_scalar_under_a_section_key_is_the_rows_own_field, test_rows_climbing_out_of_their_folder."
+  },
+  {
+   "id": "D3 MAJOR / problem 7: stated licence links were a phrase grammar; most natural forms stayed open",
+   "status": "fixed",
+   "what_changed": "Round 8:\n- _LINK_TOKEN, a rewritten _STATED_LINK_RE (80 characters in the same sentence, or 60 characters of punctuation for a heading), and _LICENCE_KEY_LINK_RE for keys and attributes;\n- <a> elements read as 'text (href)', and autolinks kept.\n\nRound 9:\n- dotted keys;\n- a gap across single line breaks;\n- abbreviations that do not end a sentence;\n- every further link in the rest of the sentence;\n- multi-line JSON / YAML objects;\n- tag names (RDF) as licence tags;\n- both tag readings (r9-2, r9-7);\n- the wider word, host and scheme lists, Cf characters dropped, look-alike letters folded, JSON escapes read (r9-3).\n\nControls stay open: the CC0 and CC BY deeds, 'Licensed under CC0. See https://www.sefaria.org/about', and the r2-3 page links.",
+   "tests": "test_stated_links_close (r8); test_stated_link_layouts_close (r9)."
+  },
+  {
+   "id": "D4 bounded time / problems 3 and 8: quadratic backtracking in _STATED_LINK_RE and in the HTML link-element pass",
+   "status": "fixed",
+   "what_changed": "Round 8:\n- bounded token parts;\n- _stated_link_tokens tries a match only near a token start;\n- tempered _LINK_ELEMENT;\n- a two-step tag scan;\n- a bounded _URL_IN_TEXT.\n\nRound 9, the new checks are bounded too:\n- _FileNames.mentions uses windowed lookups (_bounded_lookup, _tail, _path_ending_at). Before the bound, a window scan took 18 to 220 s on 200 kB; now at most 0.48 s.\n- _tag_spans: at most 0.3 s.\n- stated_licence_link: at most 0.18 s.\n- _raw_html_restrictions: 0.33 to 1.0 s.\n\nEquivalence fuzz: _path_ending_at against the plain window scan, 0 differences in 200,000 texts; mentions before and after the bound, 0 differences in 150,000.",
+   "tests": "test_judging_takes_linear_time (r8); test_new_checks_take_linear_time (r9, 5 s bounds, including a ~500-character deep path)."
+  },
+  {
+   "id": "D5 minors (requires regex, reason names the phrase, pack licence-map keys, docs; S5 and cp1252 stay a cli.py item)",
+   "status": "fixed",
+   "what_changed": "Carried from r8: problem 1, problem 0 (b), problem 9, docs_proposal, and changes_needed_elsewhere item 5. Round 9 widens the requires regex (r9-4).",
+   "tests": "test_requires_phrases_and_free_for_every_use, test_closure_reason_names_the_matched_words, test_pack_licence_map_keys_are_exact, test_findings_print_on_a_cp1252_console, test_limit_phrases_close."
+  },
+  {
+   "id": "problem 0: round-7 phrases and the stated-link rule close all 49 Targum records on owner prose in 'source' / 'note'; the reason did not name the words",
+   "status": "fixed",
+   "what_changed": "Round 8:\n- (b) sefaria._with_why appends the verdict detail to a restriction-only label's source.\n- (c) the free-for narrowing.\n- (a) v10 and v19 are listed under decision 13.\n\nRound 9:\n- (c) is narrowed to the open forms it names, with no limit after them (r9-8, r9-4).\n- v20 stays 43/6.\n- The owner-shaped host notes v30 to v34 and v43 are listed under decision 13 (r9-12).",
+   "tests": "test_closure_reason_names_the_matched_words; test_requires_phrases_and_free_for_every_use; test_limit_phrases_close."
+  },
+  {
+   "id": "problem 1: the round-7 '(?!the\\b)' narrowing reopened r6 closures ('Requires the licence.')",
+   "status": "fixed",
+   "what_changed": "Round 8: the verifier's requires regex.\n\nRound 9:\n- up to two words between the article and the licence word (\"requires the owner's licence\", \"the publisher's written licence\");\n- a fee branch.\n'requires the license notice to be kept' and 'Reuse requires the text of the licence.' stay open.",
+   "tests": "test_requires_phrases_and_free_for_every_use; test_limit_phrases_close."
+  },
+  {
+   "id": "problem 2: the stream makes the Windows cp1252 crash reachable (manifest text copied into the displayed licence and reason)",
+   "status": "partial",
+   "what_changed": "Round 8: findings, schema keys and reasons are ASCII-escaped in the owned files. A label text must stay as written.\n\nRound 9:\n- The verifier found a new trigger: a stated IDN link becomes the label (r9-6).\n- The r8 cli diff covers it: 0 tracebacks in 8 cases × 4 modes.\n- Without the diff, on the worktree: 4 tracebacks.\n\nWindows was simulated with PYTHONIOENCODING=cp1252:strict only.",
+   "tests": "test_findings_print_on_a_cp1252_console; scratch-tree CLI runs."
+  },
+  {
+   "id": "problem 3: quadratic time in _raw_html_restrictions on many unclosed <a> tags",
+   "status": "fixed",
+   "what_changed": "Carried (D4). 90 kB: 0.6 s; 360 kB: 2.7 s. Round 9's _tag_spans keeps the time linear.",
+   "tests": "test_judging_takes_linear_time; test_new_checks_take_linear_time."
+  },
+  {
+   "id": "problem 4: closure reasons visible only in 'versions list --json --include-local-only' (r7-9, S5)",
+   "status": "partial",
+   "what_changed": "Owned side: every closure names the remedy before the rule. Round 9's new reasons follow the same order, and name '_read_manifest_rows' and local_only. The display needs cli.py (changes_needed_elsewhere item 5).",
+   "tests": "Scratch-tree CLI runs; test_names_inside_texts_close checks the reason words."
+  },
+  {
+   "id": "problem 5 (= D1)",
+   "status": "fixed",
+   "what_changed": "See D1.",
+   "tests": "test_nested_identifications_close, test_seeded_fuzz_of_nested_statements."
+  },
+  {
+   "id": "problem 6 (= D2, with the residual)",
+   "status": "fixed",
+   "what_changed": "See D2 and r9-1.",
+   "tests": "test_row_scalars_naming_a_file_close; test_names_inside_texts_close."
+  },
+  {
+   "id": "problem 7 (= D3)",
+   "status": "fixed",
+   "what_changed": "See D3, r9-2 and r9-3. Page links after 'Terms:' / 'Usage:' stay open by decision r2-3.",
+   "tests": "test_stated_links_close; test_stated_link_layouts_close."
+  },
+  {
+   "id": "problem 8: _STATED_LINK_RE backtracks quadratically on a long word after 'licence is'",
+   "status": "fixed",
+   "what_changed": "Carried (D4). Round 9: stated_licence_link takes at most 0.18 s on 200 kB, with the rest-of-sentence scan.",
+   "tests": "test_judging_takes_linear_time."
+  },
+  {
+   "id": "problem 9: pack 'licences' map keys judged by a word list (grc-withheld, grc-paid ... stayed open)",
+   "status": "fixed",
+   "what_changed": "Carried: LICENCE_MAP_KEYS, an exact enum. Round 9: the committed pack still has 524 label rows, 0 closing, and 3 + 3 streams open. p3_pack: stated links in 'changes' close all 3 streams.",
+   "tests": "test_pack_licence_map_keys_are_exact."
+  },
+  {
+   "id": "problem 10: S5 partial even with the cli diff; compare traceback on a pack of another schema",
+   "status": "partial",
+   "what_changed": "Carried. The cli diff (changes_needed_elsewhere item 5) has _REASON_LIMIT 1200, reason lines in the human list, and a UsageError for an unsupported pack schema.",
+   "tests": "Scratch-tree CLI runs (r8)."
+  },
+  {
+   "id": "cosmetic: docs no longer describe manifest row matching exactly; section 16 lists fixed rights items",
+   "status": "docs_only",
+   "what_changed": "docs_proposal (a2) and (e), updated for round 9.",
+   "tests": "n/a"
+  },
+  {
+   "id": "C5 (round 7, output-safety item 4): hide an outer git work tree; fail once for an unusable sandbox",
+   "status": "fixed",
+   "what_changed": "Carried. setUpModule calls _hide_outer_git_work_tree and _open_output_sandbox_problem, and tearDownModule stops the patch. No patch was needed in the round-9 suite (0 skips).",
+   "tests": "The module fixtures; scripts/c5_sim.py (r8)."
+  },
+  {
+   "id": "round-8 residual: a matched row whose title + versionTitle are another file's",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "test_matched_row_naming_another_file_by_title."
+  },
+  {
+   "id": "D7 (round-7 directives C1-C4)",
+   "status": "fixed",
+   "what_changed": "Carried. Round 9 closes the C1 residual (names inside texts, climbing rows) and widens C2 (layouts, lists).",
+   "tests": "Carried."
+  },
+  {
+   "id": "r7-1 nested row never read (blocker)",
+   "status": "fixed",
+   "what_changed": "Carried; extended by D1, D2 and r9-1.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r7-2 'Licence: https://...' stays open (major)",
+   "status": "fixed",
+   "what_changed": "Rewritten in round 8 (D3, D4), and widened in round 9 (r9-2, r9-3).",
+   "tests": "Carried; test_stated_links_close; test_stated_link_layouts_close."
+  },
+  {
+   "id": "r7-3 a licence tag with two target attributes judged on its first only",
+   "status": "fixed",
+   "what_changed": "Carried. Round 9: tags are found by both readings, and tag names count.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r7-4a link text / title / aria-label",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r7-4b phrasings such as 'Licence unknown', 'Rights status pending'",
+   "status": "fixed",
+   "what_changed": "Carried. Round 9 corrects the round-8 narrowings (r9-4, r9-8).",
+   "tests": "Carried."
+  },
+  {
+   "id": "r7-4c identifier words left open (researchonly, allrightsreserved, staff, secret, personal, unreleased, beta)",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r7-4d pack 'files' values and licence key 'grc-private'",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r7-5 cp1252 crash in cli._print_versions",
+   "status": "partial",
+   "what_changed": "Findings and reasons are ASCII-escaped in the owned files. A Hebrew label, or an IDN stated link (round 9), still needs the cli diff, which is verified to cover both (problem 2, r9-6).",
+   "tests": "test_findings_print_on_a_cp1252_console."
+  },
+  {
+   "id": "r7-6 name-licence manifest whose row carries a status closes with a wrong reason",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r7-7 untied excluded or NC rows (same title+versionTitle at another path; bare title string; %5F escapes; zero-width suffix)",
+   "status": "fixed",
+   "what_changed": "Carried. Round 9 adds rows that climb out of their folder (r9-5).",
+   "tests": "Carried."
+  },
+  {
+   "id": "r7-8 compare traceback on a language mismatch",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r7-9 extra key in LICENCE_MANIFEST closes all 49 with no reason shown (S5)",
+   "status": "partial",
+   "what_changed": "Carried. The display needs changes_needed_elsewhere item 5.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r7-10 rebuilt pack gives only 'pack_manifest_unreadable'",
+   "status": "partial",
+   "what_changed": "Carried. Display: the cli diff.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r7-11 round-6 phrases close real-shaped PD files",
+   "status": "fixed",
+   "what_changed": "Carried. Round 9: the text corpus shows 0 changes from r8.",
+   "tests": "Carried."
+  },
+  {
+   "id": "D6 (round-6 class rules S1-S4)",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r6-1 rows in sections or containers the reader does not read (blocker)",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r6-2 status fields that disagree (blocker)",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r6-3 path fields accept any text and are not judged (blocker)",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r6-4 version-file 'schema' node strings not judged (blocker)",
+   "status": "fixed",
+   "what_changed": "Carried. research_sefaria stays 86 / 60 open.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r6-5 base64-shaped pack text skipped (minor)",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r6-6 free-text phrasing gaps (minor)",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r6-7 HTML licence markup other than rel=license (minor)",
+   "status": "fixed",
+   "what_changed": "Carried. Round 9: tag names (RDF) count.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r6-8 pack manifest 'schema' accepts any word (minor)",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r6-9 load_file RecursionError for deeply nested text (minor)",
+   "status": "fixed",
+   "what_changed": "Carried. The round-9 walks are iterative too.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r6-10 owner's LICENCE_MANIFEST schema comes from a simulation with guessed field names (major)",
+   "status": "partial",
+   "what_changed": "Carried. The owner simulation is identical in all 39 variants. The real key names still need owner check (a).",
+   "tests": "Carried."
+  },
+  {
+   "id": "r6-11 rebuilt pack with a new 'measured' counter or attribution source (regress finding 2)",
+   "status": "not_a_problem",
+   "what_changed": "Carried: the known-schema rule fails closed under decision 13 and names the remedy.",
+   "tests": "Carried."
+  },
+  {
+   "id": "D5 (round-5 schema directive)",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-1 versionStatus / heVersionStatus 'locked'",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-2 'Text' / 'TEXT' / 'Versions' / 'VERSIONS' skipped as text (blocker)",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-3 count-key exemption (blocker)",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-4 holder / part / copyright prose (blocker)",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-5 conditional permissions below 'permissions' (blocker)",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-6 descriptor siblings ({'terms': {'scope': 'classroom', 'ok': true}})",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-7 action keys answered 0 or in prose, 'private', 'dont_*'",
+   "status": "fixed",
+   "what_changed": "Carried. A lone 'private' in free text stays open (known limit).",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-8 CamelCase / digit keys (CCLicense, DCRights, SPDXLicenseId, rights2, licence1, sublicence)",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-9 pack payload nested duplicates",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-10 <link rel=\"license\" href=custom> and title 'ask first'",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-11 free-text phrasing gaps",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-12 pack '...postings' keys skipped inside rights scopes",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-13 'licenseVetted' over-closure",
+   "status": "docs_only",
+   "what_changed": "Carried (decision 13).",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-14 RecursionError at about 990 levels",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-15 inconsistent copyright-status reading",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-c1 record licence is the finding text (cosmetic)",
+   "status": "fixed",
+   "what_changed": "Carried. _with_why changes only the label's source, never its text.",
+   "tests": "Carried."
+  },
+  {
+   "id": "v4-c2 docstrings describe the old readings (cosmetic)",
+   "status": "fixed",
+   "what_changed": "Round 9 docstrings:\n- _FileNames / mentions;\n- _row_other_strings;\n- _scalar_is_a_row;\n- the climbing-row helpers;\n- _tag_spans;\n- stated_licence_link (the round-9 forms and limits);\n- _RESTRICTED_RE comments.\nAll are rewrapped, with no new line over 120 characters.",
+   "tests": "n/a"
+  },
+  {
+   "id": "v4-c3 report count (cosmetic)",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "P-A",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "P-B",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "P-C",
+   "status": "fixed",
+   "what_changed": "Carried. A licence object that holds a digest, or a title with a version title, invalidates the manifest (D1).",
+   "tests": "Carried."
+  },
+  {
+   "id": "P-D",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "P-E",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "P-F",
+   "status": "fixed",
+   "what_changed": "Carried; widened by D3 and r9-2 / r9-3.",
+   "tests": "Carried."
+  },
+  {
+   "id": "P-G",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "P-H",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "P-I",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "P-J",
+   "status": "docs_only",
+   "what_changed": "Carried (decision 13).",
+   "tests": "Carried."
+  },
+  {
+   "id": "R1",
+   "status": "fixed",
+   "what_changed": "Carried. Re-measured in round 9: 524 label rows, 0 closing, and 3 + 3 streams open.",
+   "tests": "Carried."
+  },
+  {
+   "id": "R2",
+   "status": "fixed",
+   "what_changed": "Carried; extended by D1, D2, the title tie, r9-1 and r9-5.",
+   "tests": "Carried."
+  },
+  {
+   "id": "R3",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "R4",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "R5",
+   "status": "not_fixed",
+   "what_changed": "Unchanged and not fixable in the owned files: studio.exporter imports studio.db at load time (changes_needed_elsewhere item 1).",
+   "tests": "Carried."
+  },
+  {
+   "id": "V1",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "V2",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "V3",
+   "status": "fixed",
+   "what_changed": "Carried. The allow-list also judges the round-9 stated-link forms.",
+   "tests": "Carried."
+  },
+  {
+   "id": "V4",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "V5",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r2-1",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r2-2",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r2-3",
+   "status": "fixed",
+   "what_changed": "Carried and kept. Page links after 'Terms:', 'Usage:', 'Reuse policy:' and 'Terms and conditions:' in prose stay open; 'terms' and 'copyright' are not licence words. ('terms of use' is.)",
+   "tests": "Carried."
+  },
+  {
+   "id": "r2-4",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r2-5",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r2-6",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r2-7",
+   "status": "fixed",
+   "what_changed": "Carried. Notes inside an 'excluded' section still do not apply to the kept file. Since round 9, though, a note there that names another file invalidates the manifest.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r2-8",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r2-9",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r2-10",
+   "status": "fixed",
+   "what_changed": "Tests kept.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r2-11",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "r2-12",
+   "status": "docs_only",
+   "what_changed": "Carried (decision 13).",
+   "tests": "Carried."
+  },
+  {
+   "id": "P1",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "P2",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  },
+  {
+   "id": "P3",
+   "status": "docs_only",
+   "what_changed": "Carried (decision 13).",
+   "tests": "Carried."
+  },
+  {
+   "id": "P4",
+   "status": "docs_only",
+   "what_changed": "Carried (pending decision 13).",
+   "tests": "Carried."
+  },
+  {
+   "id": "P5-P14",
+   "status": "fixed",
+   "what_changed": "Carried.",
+   "tests": "Carried."
+  }
+ ],
+ "test_results": "Final code: patch sha256 46b9a5c3c386a5c00addc50f5c4715f9eb4f8ec851e6396607760b68b87cd64e. Worktree /tmp/claude-0/s/053848108704/scratchpad/work/roundc/wt/sp-rights-r5-repair-r9 (a sparse worktree), with sp-r8.patch applied cleanly by `git apply --index`.\n\nFull trilingual suite, run on the final code: `PYTHONPATH=$PWD python3 -B -m unittest discover -s tests -p \"test_trilingual_*.py\"`.\n- Ran 694 tests in 699.5 s (11 min 44 s wall): 693 passed, 1 failed, 0 skipped.\n- The failure is the environment-limited test, as in r4 to r8: test_trilingual_cli TestSubprocess.test_no_database_and_no_engine. It exits 3 ('no Saints-*-Critical-Text folder') in a sparse worktree; its 'ENGINE False DB False' check passes.\n- Log: /tmp/claude-0/s/053848108704/scratchpad/work/roundc/sp-rights-r5-repair-r9/logs/suite_r9b.log.\n- An earlier run was killed by SIGTERM after 3 min 20 s. The cause was outside the suite; no test sends signals. The rerun above completed.\n\nTargeted runs on the final code: NamesInTextAndLayoutTests + ManifestIdentityAndLinkTests, 18 OK.\n\nThe round-9 tests against r8 code, in a scratch tree with r8's studio and the final tests file (logs/r9tests_on_r8_final.log):\n- All 8 new tests fail: 84 subtest failures and 11 errors.\n- Per test:\n  - names inside texts: 15;\n  - own identification: 1;\n  - bookkeeping: 1;\n  - section-key scalar: 4;\n  - climbing rows: 4;\n  - stated-link layouts: 47;\n  - limit phrases: 12;\n  - linear time: 11 errors (the r8 code lacks the new functions).\n\nExpectations: none relaxed. The round-9 reopenings, v38 / w06 version = versionTitle and w01 / w03 / w08 booleans and numbers under section keys, return to base or r7 behaviour. They are tested as such. Every other new expectation is stricter, or an open control of a real shape.\n\npyflakes on the owned files: only the pre-existing unused 'local' in sefaria.py, which base has too.\n\nPatch checks:\n- Built with `git add -A`, then `git diff --cached 2bebbc3b240b9cb579e49ceea681987124c8866b -- <4 owned files>`.\n- 4 files: 7351 insertions and 162 deletions against 2bebbc3.\n- The reverse check (`git apply -R --check --cached`) succeeds, and the patch applies forward onto 2bebbc3 (temporary index).\n- git add -A staged only the 4 owned files.\n- No model identifier. The only Windows user path is the placeholder 'Users\\\\someone'. No __pycache__.\n- Nothing committed; HEAD is still 2bebbc3. The worktree is left in place.\n\nCarried from r8: 686 tests, 685 passed, with the same environment-limited failure. The CLI diff scratch-tree runs: 62 tests, 57 passed. The 4 failures from the scratch-tree layout also fail with base cli.py; the 5th is the environment-limited test.",
+ "changes_needed_elsewhere": "1. R5, studio/exporter.py. Unchanged from r4; for the owner or the main session.\n- Delete line 15, `from .db import utc_now`.\n- Add `from .db import utc_now` as the first statement of export_chapter_files, before `now = utc_now()`.\nNothing else uses exporter.utc_now.\n\n2. If item 1 lands, tighten two tests:\n- tests/test_trilingual_cli.py test_no_database_and_no_engine: assert `'studio.db' not in sys.modules` after an output-writing compare.\n- tests/test_trilingual_rights.py CompareRunImportTests.test_output_writing_run: assertNotIn for studio.db, studio.parsers and studio.concordance. This stream owns that file and can make the change once the exporter change merges.\n\n3. The --tvtms path gate (CLI / TVTMS loader stream). Unchanged. A --tvtms file under a quarantine folder, or a symlink into one, is used in open runs. It needs exports.gate_paths on the supplied path.\n\n4. docs/TRILINGUAL-COMPARISON.md: apply docs_proposal (a), (a2), (c), (d) and (e) of round 9. They replace the r8 versions; (b) is unchanged from r4.\n\n5. studio/trilingual/cli.py. Unchanged from r8. It covers r7-5, r7-9 and r7-10, round-8 problems 2, 4 and 10, round-9 r9-6 (the IDN trigger), and the 'unsupported pack schema' ValueError.\n- The diff file: /tmp/claude-0/s/053848108704/scratchpad/work/roundc/sp-rights-r5-repair-r8/cli_changes.diff (121 lines). `git apply --check` succeeds against cli.py at 2bebbc3.\n- Contents:\n  - `_REASON_LIMIT = 1200`;\n  - `_first_reason` ends a longer text with '...';\n  - each non-open row of the human list prints up to 3 lines of `    <code>: <detail>` from licence_decision.local_only_details, through `_console_text`;\n  - `_local_only_reason`, giving the '(most common reason: ...)' stderr line;\n  - `_console_text`;\n  - the ensure_ascii fallback for --json;\n  - 'First reason:' in the compare refusal;\n  - the UsageError for a ValueError from ConcordancePack.\n- Round-9 verification. cp1252 was simulated with PYTHONIOENCODING=cp1252:strict, using the verifier's cp1252_fields.py.\n  - On the worktree: 4 tracebacks. The triggers are the Hebrew / emoji relative_path and the IDN note 'Licence: https://例え.jp/terms', each in the human and --json lists.\n  - With the diff (patch -p1 in a symlinked scratch tree, since deleted): 0 tracebacks in 8 cases × 4 modes.\n- r8 verification, carried:\n  - test_trilingual_cli + CompareRunImportTests + ManifestIdentityAndLinkTests: 62 tests, 57 passed (4 from the scratch-tree layout, 1 environment-limited);\n  - b7, a3 and a2: 0 tracebacks;\n  - b11: the reason lines are shown;\n  - b10: exit 2 with no traceback.\n- Before applying, check that cli.py imports Sequence, Mapping, Dict, Optional and DISTRIBUTION_OPEN. It did at 2bebbc3.\n- Note: this stream makes the trigger reachable. A judged path, or a stated link, can become the record's winning restriction label, and the label text must stay as written. All findings and reasons are ASCII-escaped in the owned files.\n\n6. Environment note, not a code change. In sparse worktrees test_no_database_and_no_engine exits 3 instead of 2; run it in a full checkout.\n\n7. Checkpoint push. It belongs to the main session's merged tree; this stream delivers only sp-r9.patch. Outstanding items to list with the checkpoint:\n- (i) R5 (item 1);\n- (ii) the --tvtms quarantine path (item 3);\n- (iii) the docs update (item 4);\n- (iv) the CLI diff (item 5), which now also covers the IDN-link trigger;\n- (v) owner check (a), the real LICENCE_MANIFEST.json key names and row shapes, with the round-9 checks;\n- (vi) the conservative closures under pending decision 13, now with the round-9 classes:\n  - bookkeeping that names another edition (v37, v40, v41, w12);\n  - file names or digests in top-level texts;\n  - rows climbing out of their folder;\n  - host links after a licence word in descriptive prose (v30, v31, v32, v34, v43);\n  - a second link after an open deed;\n  - heading hosts and schemes;\n  - licence tags with no target;\n  - fee phrases;\n- (vii) unchanged: a pack payload licence given as a list or object counts only when manifest.json names the stream's licence;\n- (viii) unchanged: notes inside an 'excluded' section do not apply to the kept file;\n- (ix) unchanged, base behaviour: a 'licences' label keyed by the hubs, decoder or hub-occurrence file closes no stream;\n- (x) new: whether bookkeeping fields in excluded rows (reason, duplicate_of, replaced_by) stay fail-closed or become defined references.",
+ "docs_proposal": "docs/TRILINGUAL-COMPARISON.md is not edited by this stream. (b) is unchanged from r4. (a), (a2), (c), (d) and (e) replace the r8 versions. Round-9 wording is marked \"(round 9)\" where it is new.\n\n(a) Section 8, subsection \"Paths, licence text, the Concordance pack and manifests (repairs of 5 Dec 2026)\". Add these two bullets after the \"Sefaria licence manifests\" bullet. They replace the round-5 bullet \"Licence URLs, licence objects, flags and rights-scoped metadata\".\n\n\"- **Licence URLs** (rights review round 5). A URL is judged by what it names, never by its host.\n  - Under a licence key, a URL that is the only label of its entry is judged in full: a Creative Commons NC / ND deed is restricted, and any other URL, an open deed included, is `unknown`.\n  - Beside a label of the same entry, a URL can only restrict.\n  - Its path, query and fragment are searched for restriction tokens as written, and percent- and HTML-decoded up to eight rounds (`exports.judged_forms`).\n\n- **Known schemas, read in full** (rights review rounds 5 to 9). The metadata of every place the gate reads must keep to the keys and value forms of the real inputs:\n  - a Concordance pack payload and `manifest.json` (`pack.PAYLOAD_SCHEMA`, `pack.MANIFEST_SCHEMA`);\n  - a Sefaria version file (`sefaria.VERSION_FILE_SCHEMA`, 24 keys; only `text` is data);\n  - a licence-manifest row that can open its file (`sefaria.MANIFEST_ROW_SCHEMA`);\n  - a licence manifest's top level (`sefaria.MANIFEST_TOP_SCHEMA`).\n  Keys are compared exactly, case included. Any of these makes the material `local_only`: another key, another value form, a duplicate key, or nesting deeper than 12 levels. The scope of that closure:\n  - for a version file, the file;\n  - for a row, the file it names;\n  - for a manifest's top level or a pack manifest, everything below it.\n  Every such closure names three things, with the remedy before the rule, so a shortened display keeps the remedy:\n  - the field;\n  - the owner's remedy, and what stays `local_only` until then. The remedy is either the constant to extend (`MANIFEST_TOP_SCHEMA`, `MANIFEST_ROW_SCHEMA`, `VERSION_FILE_SCHEMA`, `pack.MANIFEST_SCHEMA`, `pack.PACK_LAYOUT`, `pack.LICENCE_MAP_KEYS`, `pack._SCHEMA_ID_WORDS`, the `_ATTRIBUTION_*` lists) or a rebuild without the field;\n  - the rule.\n  Keys and values quoted in a reason have characters outside ASCII escaped (`א`), so the reason prints on any console.\n  The schemas only ever close, and what they accept is still judged:\n  - Every accepted string is either a controlled value or judged.\n    - Controlled values:\n      - Enumerated values:\n        - a version file's `status` `locked`;\n        - a row's status words;\n        - a pack attribution entry's `data` / `source` / `link`;\n        - the pack manifest's `files`, which must be exactly the committed layout;\n        - each key of the pack manifest's `licences` / `licenses` map, which must be one of `pack.LICENCE_MAP_KEYS`: a file name of the committed layout with or without `./`, a layout key (`grc`, `grc-lex`, `hubs`) or a language name (`greek`). Any other key (`grc-withheld`, `grc-paid`, `Saints-Concordance-GRC.json.gz`, `saints-concordance-grc.json`) closes every stream.\n      - Strict forms: a row's sha256, or a file path ending in `.json` with no URL, control character or `<>\"|?*`.\n    - Judged values:\n      - a licence label, in full;\n      - a URL, by what it names;\n      - any other string, as free text (`exports.explicit_restriction`). Free text includes titles, notes, paths, keys naming a file, a version file's `schema` node titles, and a pack's `changes` / `numbering`.\n    - A pack manifest's `schema` identifier and each key of its `licences` map are also read as identifiers (`exports.identifier_restriction`).\n      - They close when a word states a restriction, access, an unreleased state or an unsettled status: `private`, `internal`, `staff`, `secret`, `personal`, `beta`, `draft`, `local-only`, or glued forms such as `allrightsreserved` and `researchonly`.\n      - The identifier's words must come from `_SCHEMA_ID_WORDS`, versions (`v3`, `3.1`) or single characters.\n  - Only these are data:\n    - a pack payload's top-level `lemmas`, `roots`, `books` and `lemma_postings`;\n    - a base64 string below a key ending in `postings`;\n    - a version file's `text`.\n  - Every node of a licence manifest is read (the consumed-node rule, rounds 7 to 9):\n    - The rows of the sections and of the one container the reader reads are read as rows.\n    - A row's scalar fields, and any object or list in it that cannot name a file of its own, are read by the row's judge: restriction only, for the row's own file.\n    - Two kinds of text are a row or a section of their own and are not read:\n      - a text under a key naming a `.json` file (a `{file: licence}` row inside the row);\n      - a text under a section or container key that is no status key (`\"excluded\": \"<file>\"`).\n      `\"kept\": true` and `\"include\": \"yes\"` stay the row's status. A boolean or a number under a section key (`\"excluded\": false`, `\"versions\": 1`) cannot name a file: it stays with the row, whose schema closes that row's file (round 9).\n    - The top-level values the schema accepts are read whole.\n    - Anything else makes the manifest invalid, and every file below it is `local_only`:\n      - a section or container beside the ones read (`files` beside `kept`, `files: {\"excluded\": ...}`);\n      - a row inside a row;\n      - a `kept` / `excluded` section or row container (`rows`, `files`, `versions` ...) inside a row;\n      - a text row or section inside a row (above);\n      - inside a row, anything the matcher would read as identifying a file:\n        - a `.json` path (escapes decoded, invisible characters dropped);\n        - an object with a path field;\n        - an object with a digest (`sha256`, `sha`, `hash`, `checksum`, `digest` ...);\n        - an object with a title (`title`, `book_title`, `index_title`) and a version title (`versionTitle`, `version_title`, `version`);\n      - a row list inside a licence object.\n    - A text that is not a row's own identification also makes the manifest invalid when it holds one of these anywhere inside it (round 9: in prose, a list or a longer token, after NFKC folding):\n      - a sha256 other than the row's own;\n      - the name of another version file of the folder: its path or a tail of whole folder segments; its file name, with or without `.json`; or its title and versionTitle written together (more than 8 characters once spaces and punctuation are dropped).\n      A row's own identification is:\n      - its path fields;\n      - its first digest;\n      - its title + versionTitle, when it has both;\n      - any further identification field that repeats them: `version` equal to its `versionTitle`, `sha256sum` equal to its `sha256`, `index_title` equal to its `title`. Titles are compared after NFKC, case-folding and squashing; digests in lower case (round 9).\n      The manifest's top-level texts (`source`, `note`, `generated` ...) are read the same way, as `(top level) <key>`; they have no own identification (round 9).\n      Such a text states something about another file that the reader does not read.\n    - A row whose path climbs out of its manifest's folder makes that manifest invalid, so every file below it is `local_only` (round 9). Examples: `../Onkelos/<file>.json`, also percent-escaped or in another letter case.\n      - The row's labels also restrict, never open, the file it names, when that file lies below the evidence root: the folder holding `.trilingual-root`, or the folders `load_report` reads.\n      - An excluded row leaves that file out.\n      - The record's provenance lists such rows under `manifest_rows_outside_their_folder`.\n      - An absolute path in a row is not resolved.\n    - The reason names the file, the JSON path of the first nodes not read, the remedy and the rule.\n  - A row opens its file only when every status field it holds says kept.\n    - The status fields: `status`, `decision`, `action`, `result`, `state`, `kept`, `keep`, `include`, `included`, `selected`.\n    - The kept values: `kept`, `keep`, `include`, `included`, `selected`, `retained`, `downloaded`, `ok`, `yes`, `true`.\n    - One left-out word or `false` leaves the file out.\n  - A row that the matcher cannot tie to exactly one file but that still names it restricts that file: its labels count as restrictions only, and an excluded row leaves the file out. Such rows are:\n    - the same title and versionTitle at another path;\n    - a `Title (versionTitle)` text;\n    - a path with percent escapes or invisible characters.\n    Since round 8, a row tied to one file whose title and versionTitle are those of exactly one other file restricts that other file too, unless the row's sha256 differs from it.\n  - A link stated as the licence opens only as an allow-listed open-licence deed or legal-code URL, with or without a scheme: Creative Commons BY / BY-SA, CC0, or the Public Domain Mark. Every link stated as the licence must be allow-listed (round 9: a second link after an open deed closes).\n    The licence words:\n    - `Licence`, `License`, `Licensed`, `Licensing` and other words starting `licenc` or `licens`;\n    - `Licentie`, `Licenza`, `Licença`, `Lizenz`, `Nutzungsbedingungen` and Hebrew `רישיון`;\n    - `rights` and `terms of use`.\n    Before the search (round 9):\n    - invisible format characters such as a soft hyphen are dropped;\n    - accented and look-alike letters (Cyrillic `і`, Greek `ο` ...) are read as their Latin letters;\n    - a word joined by `_` (`the_licence`) counts.\n    A link is stated as the licence when it is:\n    - the first link within 80 characters after a licence word, in the same sentence. The gap may cross a single line break but not a blank line, and `e.g.`, `i.e.`, `cf.`, `viz.` and `vs.` do not end the sentence (round 9);\n    - the first link after nothing but punctuation and white space within 60 characters: a heading such as `Licence:`, or `LICENSE` underlined with `=` or `-`;\n    - any further link in the rest of that sentence, up to 160 characters (round 9). Examples: `Licences: <CC BY deed>, <link>`, `Licence: <deed> and <link>`, `[CC BY 4.0](<deed>) + [our terms](<link>)`.\n    A link here is any of these:\n    - a URL, `//host/...`, `www.host` or `host/path`;\n    - a bare host under a common top-level domain, such as `example.org`;\n    - an IPv4 address or `localhost` with a path (round 9).\n    After a heading, these also count (round 9):\n    - a bare host under any top-level domain of 2 to 24 letters (`Licence: saints.bible`);\n    - a `mailto:`, `urn:`, `doi:`, `tel:` or `data:` value.\n    JSON-escaped slashes (`https:\\/\\/...`) are read as slashes. A quote or bracket may come before the link.\n    This covers:\n    - prose:\n      - `Licence: <link>`, `Licence URL: <link>`, `License <link>`, `License (<link>)`, `Licence → <link>`, `Licence: \"<link>\"`, `Lizenz: <link>`;\n      - `The licence for this text is <link>`, also with a line break before the link;\n      - `Licensed under the terms at <link>`, `Licence: our terms at <link>`, `Licence: see e.g. <link>`;\n      - a `LICENSE` heading underlined with `=` and followed by the link;\n      - `rights: //host/path`;\n    - Markdown: `Licence: [Our terms](<link>)`;\n    - a key or attribute named like a licence or rights field, then `:` or `=` and a link:\n      - `{\"license\": \"<link>\"}`, `\"licenseUrl\": \"<link>\"`, `license=\"<link>\"`, `data-license=<link>`, `dc:rights <<link>>`, `@license <link>`;\n      - dotted names (`dcterms.license`, `DC.rights`, `metadata.license`) (round 9);\n      - a value that is an object spread over lines: pretty-printed JSON `{\"license\": {\"url\": \"<link>\"}}`, or YAML `license:` and then `  url: <link>` (round 9);\n    - every target (`href`, `content`, `resource`, `src`) of a licence tag. A licence tag is one whose own name (`<cc:license>`, `<dc:rights>`, `<license>`; round 9), or whose `rel`, `rev`, `property`, `name` or `itemprop`, names a licence or rights. A licence tag with no target, or with text instead (`<dc:rights>Public Domain</dc:rights>`), closes. Tags are found both by a quote-aware reading and by a plain `<...>` reading, so a stray `<` before an unbalanced quote cannot hide a later licence tag (round 9);\n    - an HTML link, read as its text followed by its target: `License: <a href=\"<link>\">our terms</a>` reads as `License: our terms (<link>)`;\n    - the `href` of a link whose text, `title` or `aria-label` names a licence, usage, reuse, rights or permissions (`License info`, `Licensing terms`, `Reuse policy`, `Lizenz`).\n    Any other link stated as the licence closes. These stay open:\n    - a page link: a link whose text is only `terms` or `copyright`, or a link after `Terms:`, `Usage:`, `Reuse policy:` or `Terms and conditions:` in prose (round 2);\n    - `Licensed under CC0. See https://www.sefaria.org/about`, because the link is in another sentence.\n  - Free text also closes when it:\n    - states a licence or rights status as unsettled (`Licence unknown`, `Rights status pending`, `licence TBD`);\n    - states use by consent or arrangement, or an exclusive licence;\n    - limits use to some people (`Usage limited to the team`, `Only <name> may publish this`, `Permitted for viewing in class`);\n    - names an edition for limited use (`Staff edition`, `Internal draft`, `Personal study edition`);\n    - names a rights holder (`Rights holder: <publisher>`);\n    - says `no reposting`, or is only `secret`;\n    - requires a licence, agreement, contract, subscription, payment or fee. Up to two words may come between the article and the licence (`requires the owner's licence`, `requires the publisher's written licence`; round 9). Only the licence notice, text, statement or attribution is exempt, or a licence `to be kept / included / retained`;\n    - asks a fee or payment after `plus`, `for`, `against`, `upon`, `on payment of` or `subject to` (`Available to scholars, plus a fee`, `Copies may be shared for a small fee`; round 9). `Free of charge` and `Available for no charge` stay open.\n    Round 7 narrows four round-6 phrases, so that notes of real-shaped Public Domain files stay open:\n    - a licence notice that a licence requires;\n    - `ask the editors`;\n    - `subject to the terms of that licence`, or of the CC0 waiver;\n    - `Digitized for Sefaria only from ...`;\n    - `owned by`, said of a manuscript rather than the text.\n    A list of permitted uses states no limit only when it goes on to every use with no limit after it (round 9 narrows the round-8 exemption):\n    - The open forms are `and commercial use`, `or any purpose`, and `and all (other) uses / purposes`.\n    - A limit is a following `in`, `within`, `by`, `for`, `at`, `only`, `on`, `to`, `under` or `inside`.\n    - These close: `Permitted for study and all church purposes`, `Free for teaching or any classroom use`, `Allowed for members and commercial partners only`, `free for personal and commercial use within the parish only`.\n    - These stay open: `free for personal and commercial use`, `Permitted for study or any purpose`, `Free for personal or any other use`.\n  - A closure on free text names the words or the link that closed it, after the field. Examples:\n    - `(manifest-level field 'source'; restriction only; explicit restriction 'personal edition')`;\n    - `(...; a link stated as the licence that is no recognised open licence ('https://www.sefaria.org/terms'))`.\n  - Judging takes time linear in the text. A 200 kB adversarial note is judged in about a second at most. Examples:\n    - `licence is aaa...`;\n    - thousands of unclosed `<a>` tags;\n    - a long tag of repeated attributes;\n    - long runs of `.json` or `/` (round 9);\n    - a text naming files at every position (round 9).\n  - A pack payload whose `language` names another stream is left out with a reason (`pack_metadata_invalid`), never raised as an error.\n  - A version file whose text is nested too deeply to read is unreadable (`load_errors`), as invalid JSON is.\nEvery distinct label of these classifies exactly as at `2bebbc3`: the committed exports and pack, the Targum owner simulation, the research Sefaria files and the CrossWire SWORD confs.\"\n\n(a2) Section 8, bullet \"**Sefaria licence manifests.**\". After \"A row with a multi-segment path matches only by exact path, a unique suffix or sha256; a bare-name row only by a unique file name or title.\", add:\n\"Any row may also restrict (never open) a file it names another way:\n- a title + versionTitle borne by exactly one file, also when the row is matched by its path to another file;\n- a path that matches once percent escapes are decoded and invisible characters dropped;\n- a text naming the title and versionTitle together;\n- a path that climbs out of the manifest's folder, for the file it names below the evidence root. The manifest itself becomes invalid (round 9).\nA row whose sha256 differs from the file's names other content and does not restrict it.\"\n\n(b) Section 14, the paragraph before \"Environment variables:\". Unchanged from r4: use the first or the second sentence, depending on whether the studio/exporter.py import move lands.\n\n(c) Section 15 \"Real inputs\". After the sentence \"Codex QA, 5th batch, on `fab4a4c` ... 5 Torat Emet Onkelos `local_only`.\", add the r6 text unchanged (the simulated schemas, the accepted top-level and row keys, what closes). Then append:\n\"Each such closure names the key, the remedy and then the rule. For example: `(top level): unknown key \"total\". If this field is legitimate, the owner adds it to MANIFEST_TOP_SCHEMA in studio/trilingual/versions/sefaria.py; until then every file below this manifest stays local_only`.\nThe text is in `versions list --include-local-only --json`, in each record's `licence_decision.local_only_details`. Once the CLI change lands, it is also shown:\n- in the open `versions list`;\n- under each local-only row of the human `--include-local-only` list;\n- in the `compare` refusal.\nThe whole manifest becomes invalid when a row holds any of these:\n- an object or list that could name a file: a nested row; a `kept` / `excluded` list; a `.json` path; or an object with a `name` / `path` field, a digest (`sha256`, `hash`, `checksum` ...), or a title with a version title;\n- a text under a `.json` key or under `excluded`;\n- anywhere inside any of its texts (round 9): a sha256 other than its own, or the path, file name, or title + versionTitle of another file of the folder. This includes bookkeeping such as an excluded row's `reason: \"duplicate of <file name>.json\"` or `duplicate_of: <another row's sha256>`;\n- a path that climbs out of the manifest's folder (`../`) (round 9).\nThe whole manifest also becomes invalid when a top-level text (`source`, `note`, `generated`) names a version file of the folder or holds a digest (round 9).\nA boolean or a number under a section key in a row (`\"excluded\": false`) closes only that row's file.\"\n\n(d) Section 16 \"Owner decisions pending\", item 13. Append, unchanged, the r6 paragraph (rounds 5 and 6) and the r7 paragraph (round 7, from the r7 docs_proposal (d)). Then add these round-8 and round-9 paragraphs, before \"Confirm or relax.\":\n\"Rights review round 8 adds conservative closures of the same kind. These are synthetic shapes: no committed or real input changes its decision. These read closed although they may be genuinely open:\n  - descriptive prose with a link after a licence word. Example: a manifest's top-level `source` `Sefaria export. Licences: see https://www.sefaria.org/terms` closes all 49 Targum records of the owner simulation. The reason names the link.\n  - an edition word for limited use in descriptive prose. Example: `source` `Sefaria export (owner's personal edition of the manifest)` closes all 49. The reason names `personal edition`.\n  - an object in a manifest row that holds a digest or a title with a version title. It closes the whole manifest, not only the row's file. Example: a licence object `{\"name\": \"CC0\", \"checksum\": \"<digest of the licence text>\"}`.\n  - these also close the whole manifest:\n    - a row text under a key naming a `.json` file, or under a section key (`\"excluded\": \"<file>\"`);\n    - a row text that is a sha256 other than the row's own;\n    - a row text that names another file of the folder by its path, file name or title + versionTitle. Example: a licence-object note reading `onkelos_exodus_synthetic.json`.\n  - every link stated as the licence that is not an allow-listed open-licence URL. This includes:\n    - a bare host (`Licence: example.org`);\n    - a JSON key or attribute (`\"license\": \"https://example.org/terms\"`, `data-license=...`);\n    - Markdown and quoted links;\n    - an HTML link stated as the licence by its surrounding text (`License: <a href=\"...\">our terms</a>`);\n    - a mirror or archive copy of a CC deed.\n  - a pack `licences` key outside `pack.LICENCE_MAP_KEYS` closes every stream. Examples: `saints-concordance-grc.json` (no `.gz`), `Saints-Concordance-GRC.json.gz`, `./SAINTS-CONCORDANCE-GRC.JSON.GZ` (base closed only the Greek stream for these case variants), `glosses`.\n  - a row matched to one file by its path, whose title + versionTitle are those of exactly one other file, restricts that other file too.\nRound 8 also reopens one round-7 closure, never beyond base: `free for personal and commercial use` (owner simulation variant v20 is back to 43 open / 6 local_only, as at base). And it restores the round-6 closures of `requires the licence / agreement / subscription`.\n\nRights review round 9 adds more conservative closures of the same kind. Again no committed or real input changes its decision. These read closed although they may be genuinely open:\n  - bookkeeping in a manifest row that names another edition of the folder closes the whole manifest. It cannot be told apart from a statement about that edition. Examples:\n    - an excluded row's `reason` equal to another file's name (`Mikraot Gedolot`, owner simulation variant v37);\n    - a `reason` equal to another file's `Title (versionTitle)` (w12);\n    - a `reason` of `duplicate of <file name>.json` (v41);\n    - a `duplicate_of` holding another row's sha256 (v40).\n    Each closes all 49. `NonCommercial; superseded by Mikraot Gedolot` stays open (v36: 43 / 6), because a file stem written with spaces inside prose is not read as a name.\n  - any version-file name or digest in the manifest's top-level `source`, `note` or `generated` text closes the whole manifest.\n  - a row whose path climbs out of its folder makes its own manifest invalid, so the files of that folder close too.\n  - a host after a licence word in descriptive prose closes all 49 Targum records. Examples:\n    - `Licences as labelled by Sefaria (sefaria.org)` (v30);\n    - `licence per row, see github.com/Sefaria/...` (v31);\n    - `(licences: Public Domain / CC-BY-SA), github.com/...` (v32);\n    - `licence data from sefaria.org` (v34);\n    - `Licence data: sefaria.org API, 1 Dec 2026` (v43).\n    A host before the licence word stays open (v33), as does `Public Domain and CC-BY-SA texts only` (v44).\n  - a second link after an open deed in the same sentence.\n  - after a heading: a bare host under any top-level domain, and a `mailto:`, `urn:` or `doi:` value.\n  - a licence tag with no target: `<dc:rights>Public Domain</dc:rights>`, `<rights>CC0</rights>`.\n  - a fee or payment after `plus`, `for`, `on payment of` and the like (`Copies may be shared for a small fee`).\nRound 9 also reopens two round-8 closures, never beyond base or r7:\n  - a row whose `version` repeats its own versionTitle (v38, w06) is 43 open / 6 local_only again, as at base;\n  - a boolean or a number under a section key in a row (`\"excluded\": false`, `\"retained\": true`, `\"versions\": 1`; w01, w03, w08) now closes only that row's file (42 / 7, as in r7), not the whole manifest.\nAnd it narrows the round-8 free-for exemption to the open forms it names, so `Permitted for study and all church purposes` closes again.\"\n\n(e) Section 16 \"Known limits\". Replace the bullet \"**Rights items still open at the intermediate checkpoint** ...\" with the text below. Its deed-URL pack licence, URL row licence, `License` / `LICENSE` key and boolean items are all fixed.\n\"- **Rights review rounds 5 to 9** (synthetic inputs, `tests/test_trilingual_rights.py`). What is in place:\n  - known schemas in every place;\n  - every accepted string controlled or judged;\n  - every node of a licence manifest read, by every identification the matcher uses for a row, including names and digests inside longer texts and in the top-level texts;\n  - rows that climb out of their folder;\n  - row statuses that must agree;\n  - links stated as the licence judged against the open-licence allow-list, in prose, Markdown, JSON / YAML keys, HTML and RDF tags, across line breaks;\n  - every closure names its remedy and the words that closed it;\n  - judging in linear time.\n  Still open:\n  - a `--tvtms` file under a quarantine folder is used in open runs (CLI / TVTMS loader);\n  - `compare`, `manifest` and `all` import `studio.db` (never opened) through `studio.exporter`;\n  - the licence-manifest schemas are unverified against the owner's real manifest (section 15);\n  - until the CLI change lands:\n    - the open `versions list` and the `compare` refusal show reason codes only, and the human `--include-local-only` list shows none;\n    - `versions list` crashes on a cp1252 Windows console when a record's licence label holds Hebrew or other non-cp1252 text. Examples: a manifest row whose extra path field holds Hebrew; a link to an internationalised host stated as the licence (`Licence: https://例え.jp/terms`). The reasons and findings themselves are escaped since round 8;\n    - a pack file of an unsupported schema ends `compare` with a traceback.\n  Limits of judging free text:\n  - Free text is judged by a phrase list (`exports.explicit_restriction`), which cannot be complete.\n  - A lone word such as `private` in a pack's `numbering` or `changes` stays open, as does prose in another language.\n  - A link after `Terms:`, `Usage:`, `Reuse policy:` or `Terms and conditions:` in prose is a page link (round 2).\n  - A link is not read as the licence when it is:\n    - more than 80 characters after the licence word;\n    - in another sentence;\n    - after a blank line, such as a Markdown reference link `[terms]: <link>` below the paragraph;\n    - in prose, a bare host outside the common top-level domains with no path (`licensed under the terms at saints.bible`, `Licence (see e.g. saints.bible)`);\n    - a `mailto:` / `urn:` / `doi:` value in prose rather than after a heading;\n    - an e-mail address.\n  - A name inside a text is found by its file name, path, or title + versionTitle. A stem or digest written with spaces (`onkelos genesis synthetic`), or a title alone, is judged as free text only.\n  - A single `load_file` without a `.trilingual-root` marker does not see a sibling folder's manifest whose row climbs into this folder; `load_report` and a marked tree do. An absolute path in a row is not resolved.\n  - A restriction in a scanned image is not seen.\n  Unchanged:\n  - a pack payload licence given as a list or object counts as the file's own licence only when manifest.json also names the stream's licence;\n  - notes inside a Sefaria manifest's `excluded` section do not apply to the kept file, though one that names another file now invalidates the manifest;\n  - a `licences` label keyed by the hubs file, the decoder or the hub-occurrence table applies to that file only and closes no stream: no stream reads those files.\"",
+ "measurements": "All figures are under test conditions in this environment: load average 3 to 6 on 4 CPUs (2 to 8 in r8). Round-9 scratch folder: /tmp/claude-0/s/053848108704/scratchpad/work/roundc/sp-rights-r5-repair-r9 (1.6 MB). It holds:\n- vs/ and rs/: copies of the verifier scripts, run with WT=$PWD;\n- scripts/: p10_nomarker.py, perf_r9.py, mentions_equiv.py, mentions_equiv2.py;\n- logs/;\n- out/;\n- r8_report.json.\nThe r8 scratch folder (sp-rights-r5-repair-r8) is kept as it was. Its cli_changes.diff is changes_needed_elsewhere item 5.\n\nRound 9.\n\nReal-input classification: out/cls_r9d.json is byte-identical to base 2bebbc3. Per key:\n- exports: 3518 files, 83 witnesses;\n- pack: 3 + 3 streams open, 0 local-only; 524 label rows, 0 closing;\n- research_sefaria: 86 records, 60 open;\n- SWORD: as at base;\n- Targum simulation: 49 records, 51 files, 54 rows (49 kept / 5 excluded), 0 restrictions, 0 invalid manifests.\n\nOwner simulation, 39 variants (out/omp_r9d.json): identical to the verifier's r8 omp_new.json.\n- The unchanged simulation is 43 open / 6 local_only.\n- Distribution of the variants: (43, 6, 0) x 8; (0, 49, 0) x 21; (0, 49, 1) x 10.\n\nOwner edits on the final code (out/oe_r9d.json, oe2_r9d.json; open/local):\n- Reopened against r8:\n  - v38 and w06: r8 0/49 invalid, now 43/6, as at base;\n  - w01, w03 and w08: r8 0/49 invalid, now 42/7, as in r7.\n- Stricter than r8: v41 'duplicate of <file name>.json', r8 43/6, now 0/49 invalid (decision 13).\n- Unchanged from r8:\n  - v37, v40 and w12: 0/49 invalid;\n  - w11: 0/49 invalid;\n  - w02: 0/49;\n  - v30, v31, v32, v34 and v43: 0/49 (host after a licence word; decision 13);\n  - v36, v39, v33 and v44: 43/6.\n- As in r8:\n  - v01 to v04, v09 and v17: 0/49 invalid;\n  - v05 to v07, v13 and v21: 42/7;\n  - v10 and v19: 0/49;\n  - v20: 43/6;\n  - v12, v15, v15b, v18, v22, v35, v35b, v42, w04, w05, w07, w09, w10 and w13 to w17: 43/6.\n\nText corpus, 103,618 distinct real metadata strings (logs/tcdiff_r8_r9b.log, tcdiff_base_r9b.log):\n- r8 against r9: 0 changes in any field.\n- base against r9: only the 4 round-7 'rights-unclear' closures in a research fixture, all stricter.\n\nVerifier repros on the final code:\n- p6: 8/8 closed, each with 1 invalid manifest. p8: 10/10 closed; controls open.\n- p2: 47 closed. Open: the >80-character gap and the 2 controls.\n- p7: 13/14 closed. Open: a Markdown reference link after a blank line.\n- tag_swallow: 12 shapes and 3 RDF tags local_only; 4 controls open.\n- p3_pack: stated links in 'changes' close all 3 streams; the CC BY control is open.\n- p5_cli: in all 9 cases `versions import` exits 0 with no marker in open output.\n- p10 sibling: the target is closed and the Jonathan manifest invalid, so the Jonathan file is closed too; the control is open. With load_report and no marker: closed; control open.\n- The five r9-4 phrases and the six r9-8 phrases close; the open-form controls stay open.\n\nTimings on 200 kB adversarial inputs (scripts/perf_r9.py, logs/perf_r9.log, perf_mentions_r9.log):\n- _FileNames.mentions: at most 0.48 s, including the 512-window worst cases. Before the bound, a window scan took 18 to 220 s, and token or whole-text tail lookups were quadratic.\n- _tag_spans: at most 0.3 s.\n- stated_licence_link: at most 0.18 s.\n- _raw_html_restrictions: 0.33 to 1.0 s.\n\nEquivalence fuzz (logs/mentions_equiv2.log):\n- _path_ending_at against the plain window scan: 0 differences in 200,000 texts.\n- mentions before and after the bound: 0 differences in 150,000 texts.\n\ncp1252, simulated with PYTHONIOENCODING=cp1252:strict, using the verifier's cp1252_fields.py:\n- the worktree: 4 tracebacks (the Hebrew / emoji relative_path and the IDN note, each in the human and --json lists);\n- with the r8 cli diff: 0 tracebacks in 8 cases × 4 modes.\n\nWindows was simulated only:\n- the cp1252 console, via PYTHONIOENCODING in subprocesses;\n- backslash and 'C:\\\\Users\\\\someone\\\\...' path strings;\n- percent-escaped and other-case climbing paths.\nNothing ran on Windows.\n\nHousekeeping:\n- The vs scripts first used the verifier's WT and showed every case open. All runs reported here set WT to this worktree.\n- Large outputs are deleted: the text-corpus snapshots and the scratch trees for r8 code and for the cli diff.\n- Scripts, logs, out/*.json and the report copy are kept.\n\nCarried from r8:\n- r8 timings: stated_licence_link at most 0.04 s on 200 kB, against 65 s in r7 for 'licence is ' + 'a'*32000. The HTML patterns take at most 0.08 s.\n- Unclosed <a> tags: 90 kB 0.6 s (r7: 9.2 s); 360 kB 2.7 s (r7: 240 s).\n- Repeated unquoted rel attributes: 294 s in r7, now 0.7 s.\n- load_file with a 10,000-character note: 0.1 s (r7: 27 s).\n- stated_equiv: 0 differences on 120,000 random and 103,618 real strings.\n- Pack key scope: base, r7 and r8 agree for 26 of 27 keys. The upper-case './SAINTS-CONCORDANCE-GRC.JSON.GZ' now closes all three streams; base and r7 closed only the Greek stream.\n- C5 simulation: OK.\n- r8 repros (b1 to b11, a1 to a13): as reported in r8.",
+ "owner_checks": "(a) Before merge, on the owner's machine, read only the key names (no values) of the real LICENCE_MANIFEST.json in the Targum folder.\n- In PowerShell, for the top level: `(Get-Content LICENCE_MANIFEST.json -Raw | ConvertFrom-Json).PSObject.Properties.Name`.\n- The same with `.kept[0]` for a row, and with `.excluded[0]` if present.\n- Compare them with the lists in docs_proposal (c). A key that is not listed closes every Targum file (top level) or that row's file (row).\n- Check that no row holds an object or list that names a file:\n  - a nested `name` / `path`;\n  - a nested list of rows;\n  - an object with `sha256` / `hash` / `checksum`;\n  - a title with a version.\n- Since round 8, also check that no row holds:\n  - a text under a `.json` key or under `excluded`;\n  - a sha256 other than its own.\n- Since round 9, check these too. Any of them closes the whole manifest.\n  - No row text names another file of the folder anywhere inside it: by its path, its file name (with or without `.json`), or its title + versionTitle. This includes an excluded row's `reason`, `duplicate_of` or `replaced_by`, notes and lists.\n  - No row text holds another row's sha256.\n  - No top-level `source` / `note` / `generated` text names a version file or holds a digest.\n  - No row path starts with `../`.\n  - Any repeated identification field (`version`, `index_title`, `sha256sum`, `hash`) equals the row's own versionTitle, title or sha256.\n- Check that status values are lower case and that each path field ends in '.json'.\n- Check that the top-level 'source' / 'note' prose holds none of these; each closes every Targum file (decision 13):\n  - 'Licence(s): <link>';\n  - a host after a licence word ('licence data from sefaria.org');\n  - 'personal / private / internal edition' wording.\n- Expected with matching keys, as recorded at fab4a4c: 49/49 rows matched, 44 open, 5 local_only.\n\n(b) On native Windows, after the cli.py diff lands, run these on a cp1252 console:\n- `python -m studio.trilingual versions list --include-local-only`, and the same with `--json`, in a Targum folder whose titles hold Hebrew.\n- The same with a manifest row whose extra path field holds Hebrew; that case becomes the record's licence label.\n- The same with a version file whose versionNotes read 'Licence: https://例え.jp/terms' (round 9).\n- `compare`, refusing a pack stream closed by a non-ASCII rights note.\nExpected: exit 0, or exit 2 for the refusal, with no traceback, and each local-only row followed by its reason lines. All of these were simulated here with PYTHONIOENCODING=cp1252:strict.\n\n(c) Run tests/test_trilingual_rights.py in a full checkout.\n\n(d) Run tests/test_trilingual_cli.py TestSubprocess.test_no_database_and_no_engine in a full checkout; it is environment-limited in a sparse worktree.",
+ "owner_decisions": "Pending decisions stay pending. Round 9 relaxes no conservative default that the docs list. No committed or real input is more open than at 2bebbc3: classification is byte-identical, and the text-corpus changes against base are all stricter (0 changes against r8).\n\nRound 9 reopens two round-8 closures, never beyond base or r7. The verifier asked for both:\n- a row whose `version` (or another identification field) repeats its own identification: v38 and w06 are back to 43/6, as at base;\n- a boolean or a number under a section key in a row: w01, w03 and w08 now close only that row's file (42/7, as in r7), not the whole manifest.\nIt also narrows the round-8 free-for exemption to the open forms it names. 'free for personal and commercial use' (v20) stays 43/6, as at base.\n\nDecision 13 (conservative closures) should be extended with the round-9 classes in docs_proposal (d). Under the convergence rule these synthetic over-closures are accepted only if they are listed there:\n- bookkeeping in an excluded row that names another edition: v37 'Mikraot Gedolot', w12 'Title (versionTitle)', v41 'duplicate of <file name>.json' and v40 duplicate_of <sha256> each close all 49 with the manifest invalid. These cannot be told apart from the r9-1 leak shape.\n- a version-file name or digest in the manifest's top-level texts closes the whole manifest.\n- a row climbing out of its folder makes its own manifest invalid, so that folder's files close too.\n- a host after a licence word in descriptive prose: v30, v31, v32, v34 and v43 each close all 49.\n- a second link after an open deed in the same sentence; and, after a heading, a bare host under any top-level domain and mailto / urn / doi values.\n- a licence tag with no target: `<dc:rights>Public Domain</dc:rights>`.\n- fee phrases ('for a small fee', 'plus a fee').\nThe r8, r7, r6, r5 and r2 to r4 classes are carried unchanged.\n\nA question for the owner (new): keep fail-closed for bookkeeping fields in excluded rows (`reason`, `duplicate_of`, `replaced_by`), or define them as references? A reference would be a schema field whose value names another file without stating anything about its rights. Defining them would reopen v37, v40, v41 and w12. It needs an exact field list, because the same text in a note or a licence is the leak this round closes.\n\nCarried for the owner to confirm, base behaviour: a 'licences' label keyed by the hubs file, the decoder or the hub-occurrence table closes no stream, because no stream reads those files. A layout key ('hubs', 'decoder', 'csv') applies to every stream instead. Keep this, or close every stream for any non-open label in the pack manifest? The committed decoder label is 'MIT (Saints.Bible code)'.\n\nFor the owner or the main session:\n- the real LICENCE_MANIFEST.json key names and row shapes (owner_checks (a), with the round-9 checks). This decides whether the owner's 44 open Targums stay open;\n- the studio/exporter.py import move (R5);\n- the cli.py diff (changes_needed_elsewhere item 5), which also covers the round-9 IDN trigger;\n- whether a pack payload licence given as a list or object should count without a manifest licence (unchanged; closed today).\n\nMemory: nothing new worth saving from this round."
+}

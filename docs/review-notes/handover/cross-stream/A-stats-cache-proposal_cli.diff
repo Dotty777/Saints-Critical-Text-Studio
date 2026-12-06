@@ -1,0 +1,32 @@
+--- a/studio/trilingual/cli.py
++++ b/studio/trilingual/cli.py
+@@ -712,8 +712,8 @@
+         cache = run._cache_path("lemmatizer-greek-%s.json.gz" % ("open" if run.open_only else "local"))
+         if cache is not None:
+             kw["lemmatizer_cache"] = cache
+-        lem_from = ("Greek-only lemmatizer, cache <cache-dir>/%s" % cache.name) if cache is not None else \
+-            "Greek-only lemmatizer built in memory (no --cache-dir)"
++        # no cache name: whether a --cache-dir was given, and its state, go to the manifest's caches block
++        lem_from = "Greek-only lemmatizer (lemmatize.Lemmatizer, langs=('greek',))"
+     if run._bridge is not None:
+         kw["bridge"] = run._bridge
+     ectx = E.EnglishCheckContext(run.reader(), run.pack(), open_only=run.open_only, **kw)
+@@ -746,8 +746,17 @@
+     if missing and books is not None:
+         info["no_english_file"] = list(missing)
+     if checked:
++        # the report view (no cache state); the cache state goes to the run manifest's caches block
++        view = ectx.lemmatizer_report
++        info["greek_lemmatizer_status"] = {k: view.get(k) for k in ("status", "reason") if view.get(k) is not None}
+         st = ectx.lemmatizer_status
+-        info["greek_lemmatizer_status"] = {k: st.get(k) for k in ("status", "reason") if st.get(k) is not None}
++        if run._lemmatizer is None and st.get("status") in E.USED_STATES:
++            lc = kw.get("lemmatizer_cache")
++            entry = {"status": st["status"],
++                     "cache": None if lc is None else M.display_path(lc, "cache-dir", run.paths.get("cache_dir"))}
++            if st.get("cache_unreadable"):
++                entry["cache_unreadable"] = st["cache_unreadable"]
++            run.caches["english_greek_lemmatizer"] = entry
+     w.scope = "english"
+     RP.write_section(w, "english", info, inputs=[], parameters=params)
+     w.scope = RP.SCOPE_RUN

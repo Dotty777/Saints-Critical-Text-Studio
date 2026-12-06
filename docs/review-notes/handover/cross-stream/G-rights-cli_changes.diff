@@ -1,0 +1,121 @@
+--- a/studio/trilingual/cli.py
++++ b/studio/trilingual/cli.py
+@@ -210,6 +210,56 @@
+                                         ", ".join(x.get("reasons") or ()) or "local_only")
+ 
+ 
++#: The longest reason text a console line shows: long enough for what was found, the JSON path and the owner's remedy
++#: (the rights layer puts the remedy before the rule, so a cut keeps it); longer texts end in '...'.
++_REASON_LIMIT = 1200
++
++
++def _first_reason(details: Sequence[Any], limit: int) -> Optional[str]:
++    """The text of the first reason in ``details`` (``{"code", "detail"}`` items: what was found and the owner's
++    remedy), local paths scrubbed, at most ``limit`` characters; None when none gives a text."""
++    from .versions.registry import scrub_paths
++    for d in details or ():
++        if isinstance(d, Mapping) and d.get("detail"):
++            text = scrub_paths(str(d["detail"]))
++            return text if len(text) <= limit else text[:limit - 3] + "..."
++    return None
++
++
++def _local_only_reason(records: Sequence[Any]) -> Optional[str]:
++    """The most common reason code of the local-only ``records`` with the reason text of the first record that has
++    it (``licence_decision["local_only_details"]``, at most ``_REASON_LIMIT`` characters), or None."""
++    from collections import Counter
++    count: Counter = Counter()
++    first: Dict[str, str] = {}
++    for r in records:
++        if getattr(r, "distribution", None) == DISTRIBUTION_OPEN:
++            continue
++        details = (getattr(r, "licence_decision", None) or {}).get("local_only_details") or ()
++        text = _first_reason(details, _REASON_LIMIT)
++        if text:
++            code = str(next(d.get("code") for d in details if isinstance(d, Mapping) and d.get("detail")) or "")
++            count[code] += 1
++            first.setdefault(code, text)
++    if not count:
++        return None
++    code, n = count.most_common(1)[0]
++    return "%d record(s) %s: %s" % (n, code or "local_only", first[code])
++
++
++def _console_text(text: str, stream: Any = None) -> str:
++    """``text`` as the console can show it: characters its encoding cannot hold are written as backslash escapes
++    (a Windows console in cp1252 raises UnicodeEncodeError on Hebrew, Aramaic or Syriac otherwise)."""
++    enc = getattr(stream or sys.stdout, "encoding", None) or "utf-8"
++    try:
++        text.encode(enc)
++        return text
++    except UnicodeEncodeError:
++        return text.encode(enc, "backslashreplace").decode(enc)
++    except LookupError:
++        return text
++
++
+ class Run:
+     """Resolved options of one invocation plus what it loaded (lazily) and wrote."""
+ 
+@@ -317,15 +367,23 @@
+         BEFORE the bridge, the lemmatizer, a cache or a report reads it.  ``--include-local-only`` loads it,
+         labelled ``local_only``, and notes each local-only stream in the run marker."""
+         if self._pack is None:
+-            pk = ConcordancePack(self.paths.get("pack_dir"), open_only=self.open_only)
++            try:
++                pk = ConcordancePack(self.paths.get("pack_dir"), open_only=self.open_only)
++            except ValueError as exc:
++                # a pack file of another format ('unsupported pack schema'): refused, no traceback, nothing read
++                raise UsageError("the Concordance pack cannot be read (%s).  Point --pack-dir at a pack of schema "
++                                 "saints-concordance-pack/v3." % exc)
+             local = pk.local_only_streams()
+             if local and self.open_only:
++                why = next((t for t in (_first_reason(x.get("details") or (), _REASON_LIMIT) for x in local) if t),
++                           None)
+                 raise UsageError(
+                     "the Concordance pack (%s) has local-only language stream(s): %s.  An open run refuses it "
+                     "before anything is derived from it (bridge, lemmatizer, caches, reports).  Point --pack-dir at "
+                     "an open pack, or pass --include-local-only with --out outside the repository for a local "
+-                    "report." % (M.display_path(pk.pack_dir, "pack-dir", self.paths.get("pack_dir")),
+-                                 "; ".join(_describe_local_stream(x) for x in local)))
++                    "report.%s" % (M.display_path(pk.pack_dir, "pack-dir", self.paths.get("pack_dir")),
++                                   "; ".join(_describe_local_stream(x) for x in local),
++                                   ("  First reason: %s" % why) if why else ""))
+             for x in local:
+                 self.notes.append("local_only Concordance pack stream: %s" % _describe_local_stream(x))
+             if not pk.present_languages:
+@@ -875,19 +933,31 @@
+     for r in recs:
+         r["source_path"] = r.get("source_label") or r.get("source_path") or None    # portable, never absolute
+     if getattr(run.args, "json", False):
+-        print(json.dumps({"open_only": run.open_only, "records": recs}, ensure_ascii=False, indent=1))
++        doc = {"open_only": run.open_only, "records": recs}
++        text = json.dumps(doc, ensure_ascii=False, indent=1)
++        # a console that cannot show every character gets the same JSON with \u escapes (still valid JSON)
++        print(text if _console_text(text) == text else json.dumps(doc, ensure_ascii=True, indent=1))
+     else:
+         if not recs:
+             print("no version records%s" % (" with an open licence" if run.open_only else ""))
+         for r in recs:
+-            print("%-28s %-10s %-9s %-11s %-24s %6s verses  %s" % (
++            print(_console_text("%-28s %-10s %-9s %-11s %-24s %6s verses  %s" % (
+                 r.get("id"), r.get("classification") or r.get("language"), r.get("distribution"),
+                 ("tier %s" % r.get("tier")) if r.get("tier") is not None else "", r.get("licence"),
+-                r.get("verse_count"), r.get("title")))
++                r.get("verse_count"), r.get("title"))))
++            if r.get("distribution") != DISTRIBUTION_OPEN:
++                # S5: each local-only row names why (reason code, what was found, the owner's remedy)
++                for d in ((r.get("licence_decision") or {}).get("local_only_details") or ())[:3]:
++                    if isinstance(d, Mapping) and d.get("detail"):
++                        print(_console_text("    %s: %s" % (d.get("code") or "local_only",
++                                                            _first_reason([d], _REASON_LIMIT))))
+     if reg is not None and run.open_only:
+         hidden = len(reg.records(open_only=False)) - len(reg.records(open_only=True))
+         if hidden:
+             print("(%d local-only record(s) not listed; --include-local-only lists them)" % hidden, file=sys.stderr)
++            why = _local_only_reason(reg.records(open_only=False))
++            if why:
++                print(_console_text("(most common reason: %s)" % why, sys.stderr), file=sys.stderr)
+     if reg is None:
+         print("(no versional input given: --hebps-zip / --peshitta-zip / --targum-dir / --tvtms or their "
+               "environment variables)", file=sys.stderr)

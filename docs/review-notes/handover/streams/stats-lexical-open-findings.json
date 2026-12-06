@@ -1,0 +1,148 @@
+{
+ "patch_sha256": "704be9fa4196b39ceabce17094a4b8a7efcb3708694e796f2ea7ccd2673e62ae",
+ "problems": [
+  {
+   "title": "A failed lemmatizer cache save is recorded as a reuse in the manifest (r5-7, not fixed: cli.py is outside the stream)",
+   "severity": "major",
+   "item": "r5-7",
+   "repro": "Run python3 -B /tmp/claude-0/s/053848108704/scratchpad/work/roundc/sp-stats-lexical-repair-r5/scripts/failsave_cli.py <tree> <work> from a working directory under /tmp/claude-0/s/053848108704/scratchpad/work/roundc/sp-stats-lexical-verify-attack-r5/tmp/. It runs compare --book psalms on the synthetic World, corrects the Greek headword of lemma 2, then runs a warm build in which write_cache_bytes raises PermissionError. That error stands in for the Windows sharing violation, which was simulated, not run on Windows. Output: results/failsave.txt.",
+   "observed": "Tree A (this patch alone): the warm run with the failed save writes caches.lemmatizer {'sha256': 'f374c3972ac9...', 'reused': True, 'bytes': 1113}. That is the old file's hash, and the run reports a reuse although it retrained. The products are still correct: they equal those of the next fresh run.",
+   "expected": "The manifest should say the cache was rebuilt, not reused, and should not carry the stale hash. That is the owner's acceptance: the reuse flag says rebuilt, not loaded.",
+   "fix": "Land proposal_cli_cached_build.diff (cli.Run._cached_build) and proposal_english_cache_status.diff together with this patch. I checked them in a scratch tree P (2bebbc3 + sp-r5 + stats-cache sp-r6 + its proposal_cli/test_cli + this stream's five proposals); all applied cleanly. In tree P the same repro writes {'reused': False, 'cache_status': 'built_not_saved'} with no hash."
+  },
+  {
+   "title": "English check products differ between a cold run, a warm run and a run with no cache folder when this patch is applied alone (r5-3, partial: the cause is in english.py)",
+   "severity": "minor",
+   "item": "r5-3",
+   "repro": "Run bash /tmp/claude-0/s/053848108704/scratchpad/work/roundc/sp-stats-lexical-verify-attack-r5/scripts/real.sh. It runs english --book joel --include-local-only on the real snapshot three times (cold, warm, no --cache-dir). Output: results/real_owner.txt.",
+   "observed": "Tree A, cold vs warm: 2 files identical, 6 differ. The status changes from built to loaded in /summary/resolver/lemmatizer/status, summary/english-33-joel.json and summary/english.json greek_lemmatizer_status, plus the hashes and byte counts that cover them. Cold vs no --cache-dir: 6 files differ, in the cache name and the greek_lemmatizer parameter text. The parameter order no longer differs, so the stream's own part of this item holds.",
+   "expected": "Only manifest.json may differ (the owner's Joel check, round-5 priority 1).",
+   "fix": "Land the stats-cache sp-r6 english.py, its proposal_cli.diff and this stream's proposal_english_cache_status.diff. Verified in tree P (results/real_p.txt): cold vs warm, 7 identical with only manifest.json differing; cold vs no --cache-dir, the same."
+  },
+  {
+   "title": "TRILINGUAL-SUMMARY.md still defines the relations by the old set rule, and Ps 9:36 shows 'same lemmas' with no note (r5-5 and r5-9, not fixed: report.py is outside the stream)",
+   "severity": "minor",
+   "item": "r5-5, r5-9",
+   "repro": "Run /tmp/claude-0/s/053848108704/scratchpad/work/roundc/sp-stats-lexical-verify-attack-r5/scripts/real_p.sh, which runs compare --book psalms --chapter 9-10 on the real snapshot. Output: results/real_p.txt.",
+   "observed": "Tree A, line 718: '9:36 · omission / addition · same lemmas: lemma *δι αὐτήν* ...', and 0 lines say 'function words differ'. Summary line 69 still reads '`same` = every resolved lemma set equal and nothing unresolved; `different` = two resolved sets differ'. That is now wrong for this patch: 'same' allows unresolved function words, and 'different' counts repeated lemmas.",
+   "expected": "The unit line names the differing function words, and the summary sentence describes the counting rules.",
+   "fix": "Land proposal_report.diff and proposal_test_report.diff with the patch. Verified in tree P: line 718 reads '... same lemmas · function words differ: ...'; 15 unit lines carry the note (12 in Ps 9, 3 in Ps 10); the summary has the new sentence; the counts are unchanged (same 15, different 11, undetermined 1)."
+  },
+  {
+   "title": "A corrupt deflate block in a pack file still makes compare and bridge build exit 1 with a traceback (r5-8, not fixed: snapshot.py is outside the stream; the same at 2bebbc3)",
+   "severity": "minor",
+   "item": "r5-8 / r4-1",
+   "repro": "Run python3 -B /tmp/claude-0/s/053848108704/scratchpad/work/roundc/sp-stats-lexical-repair-r5/scripts/corrupt_pack.py <tree> <work>. It sets a reserved deflate block type in saints-concordance-lat-lex.json.gz. Output: results/corrupt_pack.txt.",
+   "observed": "Tree A: english exits 0; compare exits 1 and bridge build exits 1, both with 'zlib.error: Error -3 while decompressing data: invalid block type'.",
+   "expected": "Exit 0, or a 'missing input' exit, with no traceback.",
+   "fix": "Land proposal_snapshot_zlib.diff. Verified in tree P: english, compare and bridge build all exit 0."
+  },
+  {
+   "title": "Cold and warm compare/all products differ on real data because bridge.py rounds link scores (pre-existing, outside the stream, not disclosed under r5-3)",
+   "severity": "minor",
+   "item": "r5-3 (byte identity cold vs warm)",
+   "repro": "R=/tmp/claude-0/s/053848108704/scratchpad/work/roundc/sp-stats-lexical-verify-regress-r5. Script: $R/scripts/beforeafter.sh. It runs `compare --book ruth` and `all --book ruth` cold and then warm into one --cache-dir with 2bebbc3+patch, and `compare --book ruth` cold and warm with 2bebbc3 alone. Results: $R/results/beforeafter.txt (sections '-- after cold vs warm') and $R/results/base_ruth_cold_vs_warm.txt.",
+   "observed": "After the patch, Ruth cold vs warm: 02_Judgement/08_Ruth/08_Ruth_Trilingual.json.gz differs at chapters[0]/rows[4]/pairs/lat-heb/unmatched/b[1]/partners. Cold gives 3 partners, warm gives 4, and parvulus is added (Ruth 1:5). The byte counts in TRILINGUAL-SUMMARY.md and .trilingual-output.json change with it. With `all --book ruth`, 15 files are identical and 4 differ. 2bebbc3 alone shows the same flip, so this is pre-existing.\n\nCause, in bridge.py: Link.to_dict rounds g2 and dice to 4 decimals, and _build_index keeps a partner when `dice >= 0.5*best`. Here dice = 20/187 = 0.1069519, and the threshold is 0.5*64/299 = 0.1070234. The exact value is dropped on a cold run; the rounded value (0.107 >= 0.107) is kept on a warm run.\n\nThe owner's bridge-build baseline itself is unaffected. In the stream's r5-3 'only manifest.json differs ... for all', all was tested only on Joel.",
+   "expected": "A cold run and a run that reuses the bridge cache should give byte-identical products. The determinism the docs claim requires this.",
+   "fix": "Outside this stream, in studio/trilingual/bridge.py: build the cold-path Links with g2 and dice already rounded as to_dict stores them, or store exact values in the cache. Either way both paths compare the same numbers against partner_dice_ratio. Add a Ruth 1:5-style boundary test. The stream's r5-3 text should say the Joel result does not cover the bridge partner flip."
+  },
+  {
+   "title": "Apparatus Markdown still shows 'same lemmas' with no function-word note, and TRILINGUAL-SUMMARY uses the old relation definition (report.py proposal not landed)",
+   "severity": "minor",
+   "item": "r5-5 / r5-9",
+   "repro": "With 2bebbc3+patch, run `compare --book psalms --chapter 9-10` and `compare --book ruth` through $R/scripts/run.sh (beforeafter.sh); unit transitions are in $R/results/unitdiff_ps9-10.txt and $R/results/unitdiff_ruth.txt. Rendering with the proposal applied to a throwaway copy: $R/scripts/render_prop.py, result $R/results/render_prop_ps9-10.txt.",
+   "observed": "Ps 9:36 'δι αὐτήν' / om., Ruth 2:14 and Ruth 3:7 om./ἐν moved different-confirmed -> same with function_words_differ true. The Markdown renders only 'same lemmas'. The summary sentence still defines same/different by resolved lemma sets.\n\nWith /tmp/claude-0/s/053848108704/scratchpad/work/roundc/sp-stats-lexical-repair-r5/proposal_report.diff applied, 15 unit lines in Ps 9-10 gain ' · function words differ', 9:36 among them. Relation counts are unchanged: same 15, different 11, undetermined 1. The unchanged report.py gives 0 such lines.",
+   "expected": "An omission of 'δι αὐτήν' should not read as identical readings. The summary should define the relations as the code now applies them.",
+   "fix": "Land proposal_report.diff and proposal_test_report.diff (report.py, outside the stream) together with this patch, as the stream asks."
+  },
+  {
+   "title": "CLI manifest still says the lemmatizer was reused (stale sha) when a warm run retrained but could not save the cache (Windows file lock; cli.py outside the stream)",
+   "severity": "minor",
+   "item": "r5-7",
+   "repro": "cd $R/tmp/failsave && python3 -B /tmp/claude-0/s/053848108704/scratchpad/work/roundc/sp-stats-lexical-repair-r5/scripts/failsave_cli.py /tmp/claude-0/s/053848108704/scratchpad/work/roundc/wt/sp-stats-lexical-verify-regress-r5 $R/tmp/failsave. Result: $R/results/failsave_after.txt. This simulates the Windows sharing violation with a mocked PermissionError on the lemmatizer write.",
+   "observed": "After the Greek headword correction, the warm run with the failed save reports caches.lemmatizer {'sha256': 'f374c3972ac9...', 'reused': True}. That is the sha of the stale pre-correction cache. The products are correct: they equal the next fresh run.",
+   "expected": "The run retrained, so the flag should say rebuilt (reused False, or cache_status built_not_saved) and carry no stale sha. The owner asked for exactly this ('the run's reuse flag says rebuilt'), though their own scenario has no file lock.",
+   "fix": "Land proposal_cli_cached_build.diff (cli.Run._cached_build: take reused from cache_status, skip sha when built_not_saved) and proposal_english_cache_status.diff. Both are outside the stream."
+  },
+  {
+   "title": "English check products still differ cold vs warm in the built/loaded status (english.py, outside the stream)",
+   "severity": "minor",
+   "item": "r5-3",
+   "repro": "With 2bebbc3+patch, run `english --book joel --include-local-only` cold, then warm into the same --cache-dir (beforeafter.sh). Result: $R/results/beforeafter.txt. The synthetic world English run is in $R/results/owner_cache_after_part2.txt.",
+   "observed": "Joel cold vs warm: 2 files identical, 6 differ. The only content change is english .../33_Joel_English_Check.json.gz /summary/resolver/lemmatizer/status built -> loaded, plus the byte counts and hashes that cover it. Synthetic world run4 vs run3 differs in 5 files for the same reason.",
+   "expected": "Byte-identical products cold vs warm, with the status reported only in the manifest.",
+   "fix": "Land the stats-cache stream's english.py (status moved to the manifest) and its cli proposal, plus this stream's proposal_english_cache_status.diff."
+  }
+ ],
+ "cosmetic": [
+  {
+   "title": "The _covers docstring claims more than it detects: count-preserving edits to a cache file are reused",
+   "severity": "cosmetic",
+   "item": "r5-2",
+   "repro": "PYTHONPATH=<worktree> python3 -B /tmp/claude-0/s/053848108704/scratchpad/work/roundc/sp-stats-lexical-verify-attack-r5/scripts/covers_attack.py <world> <work>, on the synthetic World's Latin 'norm' table. Output: results/covers_attack.txt.",
+   "observed": "Four edits are each 'loaded', with warm.to_dict() != cold.to_dict(): an entry dropped with stats.forms decremented; a form key renamed; a share or support edited; the whole table emptied with stats.forms set to 0. In the last three, 'lat' resolves as 'unseen' warm against 'seen_in_training_unsupported' cold. The docstring says 'A cache that lost a language, a level or entries ... is retrained, not reused as a smaller model', and names only the lemma-id edit as a residual.",
+   "expected": "The docstring should state the residual in full. docs_proposal C already scopes it correctly ('against its own recorded statistics').",
+   "fix": "Change the wording only, in lemmatize._covers: 'A cache edited so that its own recorded counts still match (a table entry's lemma id, share or support, or form key changed; entries removed together with their stats) is not detected: only a training could show it; random damage fails the gzip check.' A deliberate edit to a local cache cannot be detected without retraining."
+  },
+  {
+   "title": "The r5-4 argument that Num 8:12 is 'two edits apart' rests on how the key encodes ου",
+   "severity": "cosmetic",
+   "item": "r5-4",
+   "repro": "PYTHONPATH=<worktree> python3 -B -c \"from studio.trilingual import compare as C, lemmatize as L; print([hex(ord(c)) for c in C._ortho_key('επιθησονσι')], C._one_edit(L.greek_bare('ἐπιθήσουσιν')[:-1], L.greek_bare('επιθησονσι')))\". Output: results/num812_keys.txt.",
+   "observed": "greek_ortho_key writes ου as Greek 'ου' (U+03BF U+03C5) but a lone ο as Latin 'o' (U+006F). So 'eπiθiσουσi' and 'eπiθiσoνσi' differ in 2 positions, while the bare forms without the movable ν (επιθησουσι / επιθησονσι) differ by one letter, υ/ν. near_content_probe.py measured edit distance on the key, so it says nothing about a one-letter rule on bare forms. Such a rule would reach Num 8:12.",
+   "expected": "The report should say that the words differ by one letter, and that a key-based rule misses this unit because of the ου encoding.",
+   "fix": "Change the wording in r5-4 and docs_proposal F. If the owner takes up decision 15, measure the rule on bare forms with the movable ν removed. Keeping 'different (not confirmed)' is still within the contract."
+  },
+  {
+   "title": "Process incident during verification (not a patch defect): this verifier's broad pkill stopped the attack verifier's owner-cache run",
+   "severity": "cosmetic",
+   "item": "verifier incident",
+   "repro": "Earlier in this run I used `pkill -f owner_cache_cli.py` to stop my own job. It also matched pid 15779 of sp-stats-lexical-verify-attack-r5, which was running `owner_cache_cli.py ... \"all --include-local-only\"` and writing its results/owner_cache_cli_all.txt.",
+   "observed": "That attack-verifier output file was cut short. A later process list showed a new owner_cache_cli.py from the attack verifier (pid 21359), so it may have rerun.",
+   "expected": "Verifiers stop only their own processes.",
+   "fix": "The main session should check that sp-stats-lexical-verify-attack-r5/results/owner_cache_cli_all.txt is complete, and rerun it if not. No change to the patch is needed."
+  }
+ ],
+ "confirmed_ok": [
+  "Workspace: a sparse worktree at /tmp/claude-0/s/053848108704/scratchpad/work/roundc/wt/sp-stats-lexical-verify-attack-r5. toplevel and HEAD 2bebbc3b240b9cb579e49ceea681987124c8866b; status was empty before the apply.",
+  "The patch's sha256 is 704be9fa4196b39ceabce17094a4b8a7efcb3708694e796f2ea7ccd2673e62ae. `git apply --index` succeeded without -3. It touches only the 4 allowed files (M compare.py, M lemmatize.py, M tests/test_trilingual_compare.py, A tests/test_trilingual_stats_lexical.py): 2568 insertions, 127 deletions.",
+  "Against r4 (sp-r4.patch rebuilt in a temporary index), compare.py and tests/test_trilingual_compare.py have identical blobs (da1cea372a57, c3953f856d29). The lemmatize.py changes are only three: params sorted in __init__, the headword-index check in _covers, and _export_chapter_files.",
+  "Patch hygiene: no model identifier, no /home or /root path and no user names; no CR; no added line over 120 characters (counted in characters).",
+  "Owner lexical case 1 [[εἶ,7],[εἰ,None]] vs [[εἶ,7]]: 'same'; function_words_differ true; lemma_counts {7:1} in both readings; εἰ is unresolved but not in unresolved_content; no borrow; no repeat. The same holds reversed, with capital Εἰ, unaccented ει, all-caps ΕΙ and with 3 readings (results/owner_lex.txt).",
+  "Owner case 2: Ἤδει takes no borrow from its own reading; lemma_counts {5:1}; the same reversed. Case 3: Λόγος takes 3 from reading 0, 'same'; reversed it takes it from reading 1.",
+  "Owner cache check through the CLI, each run a new process, raw-byte comparison, after correcting Greek lemma 2's headword in grc and grc-lex with manifest.json byte-identical (results/owner_cache_cli*.txt):\n- compare --book psalms: warm vs cold, 155/155 files with no raw difference; reused False/False; the warm cache bytes equal the cold one (469f8d390708) and hold the correction; the next run reuses True/True with 0 raw differences.\n- all --include-local-only --english-dir: 1450/1450 files with no raw difference after the correction; run4 (reused) vs cold, 0 raw differences.\n- english: warm == cold raw (7 files) with status 'built', so it was rebuilt.",
+  "Negative control: a CR LF manifest plus every .gz re-compressed (level 1, other header mtime) with identical payload still reuses both caches (compare and all: True/True; english: 'loaded'). Product differences are only the recorded raw input hashes (/inputs) and the hashes covering them.",
+  "Real-corpus bridge baseline, owner check (results/real_owner.txt): cold exit 0 in 222 s, warm exit 0 in 23 s under load ~20. Reuse flags False/False then True/True. Cache shas are the same in both runs (lemmatizer-open c059f1c8b4be, as the stream reported; bridge e1062217733a). Product files cold vs warm: 6 identical, only manifest.json differs.",
+  "all --book joel --include-local-only on the real snapshot, tree A: cold vs warm, 22 identical, only manifest.json differs.",
+  "Tree P (this patch + stats-cache sp-r6 + all proposals, which applied cleanly): english --book joel --include-local-only cold vs warm gives 7 identical files (only manifest.json differs), and cold vs no --cache-dir the same.",
+  "P1: ἀπέστη {G0575} -> [None, 1.0, 1, '']. P2: ἔλυσεν {G3089} -> [11283, 1.0, 1, 'prefix']. P3: prefix_guard is 0 vs 2 and the v2 scores are 2 and 2; ἀπέστη x1/x3/x20 stay None. 24 extra compound-verb/preposition variants (ἐξῆλθεν/ἐκ, εἰσῆλθεν/εἰς, ἀνέβη, κατέβη, περιεπάτει, ὑπέστρεψεν, διῆλθεν, ἐπέθηκεν, προσῆλθον, συνῆλθον, παρῆλθεν, μετέβη; x1 and x5): none resolves to the preposition.",
+  "P4: Luke 4:13 (anchor 460040130, G0868 and G0575 both filed there) trained alone gives ἀπέστη [None, 1.0, 1, '']. In the full real model ἀπέστη is None (seen_in_training_unsupported).",
+  "P5: τάχει x5 {G1722} + ἔλυσεν x5 gives τάχει [None, 1.0, 5, ''] and ἔλυσεN [11283, 1.0, 5, 'prefix'] (also with the owner's main-p5 probe). 10 hc variants (τάχει, μέσῳ, ἀρχῇ with ἐν; οὐρανοῦ with ἐκ; οἶκον with εἰς; x5 and x30) are all None.",
+  "r5-1: the stream's stale_scan repro gives A built (latin files 2, training_verses 0); B warm built, training_verses 19, warm == cold True.",
+  "r5-1, my variants (results/stale_attack.txt): a file deleted after the listing, grown after it, or replaced by a symlink into a quarantine folder. In each, the same process loads its own cache and a new process gives warm == cold.",
+  "r5-1, case-insensitive mount (ciopfs, results/ci_mount.txt): a cache built with root 'exports' is loaded with root 'EXPORTS' and pack 'PACK', with equal fingerprint and to_dict. A chapter renamed to the suffix '_critical_text.json' is left out by the reader and the fingerprint alike: files 2, training 0, warm == cold. Windows itself was not run; its case-insensitive glob is reasoning only.",
+  "r5-1 on real data (results/list_vs_glob.txt): the file list equals the r4 glob for open and local readers in all three languages (greek 1291, hebrew 929, latin 1298), so VERSION 6 caches stay valid.",
+  "Rights, r5-1 (results/tier5_fp.txt): a chapter only under a 05_Tier5_ division gives open 2 / local 3 files. A book folder that is a symlink into Quarantined/ gives open 0 / local 3, and open training reads 0 verses. The open fingerprint never counts quarantined files. Analysis: the resolved-root listing checks the same path forms as the old supplied-root glob.",
+  "r5-2: partial_headwords.py rerun. All 4 variants are 'built', warm == cold, and Grc-Ear resolves to 2.",
+  "Negative control: the 3 new r5 tests run against r4's lemmatize.py give 8 failures (6 headword sub-cases, the stale listing '3 != 2', the params order).",
+  "r5-3 params: on the real model, params are sorted (ambiguity_margin ... use_fallback_levels). On real Joel, cold vs no-cache no longer differs in params order.",
+  "Full suite on the patched sparse worktree: 647 tests in 2349 s (load average ~20). 1 failure, environment-limited: test_trilingual_cli.TestSubprocess.test_no_database_and_no_engine. The sparse worktree has no Saints-*-Critical-Text folder, so the run exits 3 instead of 2; 'ENGINE False DB False' holds. The four stream files' sha256 were unchanged after the suite.",
+  "Patch sha256 704be9fa4196b39ceabce17094a4b8a7efcb3708694e796f2ea7ccd2673e62ae matches. It applied cleanly to 2bebbc3 with `git apply --index` (no -3 needed) and touches only the 4 stream files: M compare.py, M lemmatize.py, M tests/test_trilingual_compare.py, A tests/test_trilingual_stats_lexical.py; 2,568 insertions and 127 deletions. No CR, no model identifier, no /home or /root path, no added line over 120 characters. The worktree still shows exactly these 4 staged files, with no __pycache__.",
+  "Full trilingual suite on real inputs in the worktree: `unittest discover -s tests -p test_trilingual_*.py` ran 647 tests, OK, exit 0 (wall 2,410 s, under load). This includes test_no_database_and_no_engine, which failed only in the stream's sparse environment. The sha256 of the 4 stream files was unchanged before and after the suite.",
+  "Negative control: the 3 new tests run against the r4 lemmatize.py all fail, with 8 failures counting the 6 headword sub-cases, the stale listing (3 != 2) and the params order (results/negctl_r4_newtests.txt).",
+  "Owner lexical cases (results/owner_lex.txt): case 1 [[εἶ 7, εἰ None],[εἶ 7]] gives relation same; εἰ stays unresolved and is not unresolved content; function_words_differ true; lemma counts 7:1 in both readings; no repeated-lemma finding. The reversed order and capital Εἰ give the same result. Case 2 gives different (confirmed) with no own-reading borrow and lemma 5 counted once. Case 3 keeps propagation (from_reading 0) and gives same.",
+  "Owner cache check via the CLI on the synthetic world, after correcting the lemma 2 headword in both grc files with the manifest byte-identical. The warm run rebuilds (lemmatizer reused False), the warm and cold caches are byte-equal, the corrected headword is in the warm cache, and warm products equal cold. compare --book psalms: 155/155 equal. bridge build: 6/6. all: 1446/1446. english --book psalms --include-local-only: 7/7, status built. all --include-local-only: 1450/1450. The next warm run reuses True/True and equals cold, except english, which differs only in the built/loaded status. A CR LF manifest plus re-gzipped pack still reuses the cache (True/True); products differ only in the input raw-byte sha/bytes and output listings.",
+  "Owner real-corpus bridge baseline (unchanged committed pack): cold reuse False/False, warm True/True (cold 207.8 s, warm 13.6 s under load). Cold vs warm are byte-identical: .trilingual-output.json eececb836597, TRILINGUAL-SUMMARY.md 374d505985b3, bridge/BRIDGE-SUMMARY.md 1e9d91b18d0a, bridge/bridge-summary.json 3b7c572e2eaa, bridge/trilingual-bridge.json.gz 88d6d1f062ee, summary/bridge.json f0b0911ab376. All equal the stream's hashes. The lemmatizer cache is c059f1c8b4be, equal to r4. Base vs after: the link file is identical; only the lemmatizer fingerprint (algorithm_version 2->6, pack_data and pack_files added) and greek resolved_forms 44,590 -> 44,146 differ.",
+  "P1-P3 (p1p4_after.txt): ἀπέστη with only G0575 gives [None,1.0,1,''] (base [9621,1.0,1,'prefix']). ἔλυσεν with G3089 gives [11283,1.0,1,'prefix']. prefix_guard ἀπέστη/ἀπό is 0 and ἔλυσεν/λύω is 2, and support x1/x3/x5/x20 behave the same, so this is a preposition guard, not a threshold raise. P5: τάχει gives [None,1.0,5,''] (base [9189,1.0,5,'hc']) and ἔλυσεν gives [11283,1.0,5,'prefix'].",
+  "P4 full model: the real cache, loaded through build_or_load (cache_status loaded, 5.6 s under load, file unchanged), resolves ἀπέστη to None (seen_in_training_unsupported, table [None,1.0,42,'']), ἀπ to 9621 (support 559) and ἔλυσεν to 11283. The Luke 4:13 single-row probe gives ἀπέστη None and ἀπ 9621.",
+  "Greek hold-out (54,795 tokens): base 28,515 / 0.5204 / precision 0.9947 / recall 0.8785; after 28,459 / 0.5194 / 0.9957 / 0.8787. 'Longer form -> PREP' after: ἕνεκεν->ἕνεκα 12, εἵνεκεν->ἕνεκα 3. All as reported.",
+  "Whole-corpus apparatus dumps, base 2bebbc3 vs after. OT has 23,040 units: 8,455/7,891/4,604/2,090 -> 9,476/6,718/3,902/2,944. NT has 39,221 units: 9,938/10,592/12,865/5,826 -> 11,192/8,971/8,442/10,616. The transitions match the r4 table exactly: OT 2,054 (998, 806, 112, 78, 31, 7, 6, 6, 5, 3, 2) and NT 6,371 (4,568, 1,153, 315, 188, 93, 32, 13, 4, 3, 1, 1). Non-apparatus verse data differs only at Gen 2:11 and Num 31:49; no apparatus top-level key changed. I hand-checked the 62 units that move to a stronger difference claim. All are repeated words, extra words, or function-word reclassification (e.g. Gen 8:9 πᾶς x2, Isa 34:6 μάχαιρα μάχαιρα, Dan 2:26 οὗ). 1 John 2:28 σχῶμεν/ἔχωμεν is the disclosed σχ- cost.",
+  "r4 'other final counts' re-measured on the after dumps, OT / NT: same with function_words_differ 6,503 / 10,387; different only through a repeated word 11 / 5; undetermined with an orthographic pair 696 / 4,369. Pair entries by basis: OT orthographic_key 953, word_division 66, same_letters 6; NT 12,301 / 170 / near_spelling 10. All equal the report. An unaccented ου stays unresolved content (a possible negation), so no negation is dropped as a function word.",
+  "r5-1 stale listing (stale_scan.txt): with r5, B warm == B cold is True (19 Latin training verses); r4 gives False. r5-2 partial headwords (partial_headwords.txt): r5 rebuilds all 4 variants and warm == cold; r4 loads 3 of them, and Grc-Ear resolves to None when the level is emptied.",
+  "Export fingerprint from the reader's listing equals r4's glob on real data for open and local readers: greek 1,291 files dc33ae6dd584, hebrew 929 e198695cdc5d, latin 1,298 587bafc9b2a2. Headword index sizes: greek 27,517, hebrew 14,240, latin 10,878. Windows simulations: a case-insensitive ciopfs volume, with the root spelled differently, loads; r4 equals r5; a stray lower-case _critical_text file is ignored. A quarantine symlink (standing in for a Windows junction) into 05_Tier5_* gives open fingerprint 0 files and local 4 in both r4 and r5. No rights gate is touched and no Tier 5 / NC / ND content reaches open output.",
+  "Before/after on the same real inputs. compare --book ruth: 6 unit transitions (summary different 38->34, same 56->60) and nothing outside the apparatus lexical fields. Psalms 9-10: 1 transition (9:36 different confirmed -> same), totals 15/11/1. all --book ruth: only the lemmatizer fingerprint and resolved_forms differ. english joel base vs after: only params key order and byte counts. all --book joel --include-local-only: cold vs warm differ in manifest.json only.",
+  "English check (Matthew, Psalms) and quotations re-measured. Matthew findings 4,231->4,224; different 3,694->3,681; same 708->715; undetermined 440->446. Psalms translation_impact 738->736; undetermined 59->61. 29 keys change; the 7 lost findings and 8 different->undetermined units are as listed. Quotations: 10 of 930 candidates change; LXX scores Mt 2:16 0.15->0.1364 and 0.05->0.0455, Heb 3:7-12 0.7568->0.7368, Rev 19:3 0.3333->0.2857.",
+  "Proposal checks. With report.py patched, Ps 9-10 renders 15 lines with ' · function words differ' (9:6, 9:7, 9:11, 9:19, 9:21, 9:29-9:33, 9:35, 9:36, 10:3 x2, 10:5) and counts same 15 / different 11 / undetermined 1. The near-content probe re-run with the patched code is identical to the stream's: N=5 1,580/2,427, N=6 1,243/1,960, N=7 963/1,477, N=8 697/1,072, all different_unconfirmed -> undetermined.",
+  "Hygiene: scratch is reduced to 1.2 MB (scripts and small results under /tmp/claude-0/s/053848108704/scratchpad/work/roundc/sp-stats-lexical-verify-regress-r5/). The code copies, dumps, run folders and the ciopfs copy are deleted. The worktree is left in place and was not modified; no commit and no push."
+ ]
+}

@@ -1,0 +1,27 @@
+diff --git a/tests/test_trilingual_rights.py b/tests/test_trilingual_rights.py
+--- a/tests/test_trilingual_rights.py
++++ b/tests/test_trilingual_rights.py
+@@ -707,7 +707,8 @@
+         self.assertNotIn(PACK_MARK, _dump(br_open.to_dict()))
+         # the rewritten caches hold nothing of the stream either
+         self.assertNotIn(PACK_MARK, _all_text(cache))
+-        # an all-open pack's cache is reused (pack_rights trivial), including one written without pack_rights
++        # an all-open pack's cache is reused (pack_rights trivial); a bridge cache written without pack_rights
++        # (before the licence gate) is rebuilt and rewritten with them, never relabelled (bridge.build_or_load)
+         ok = P.ConcordancePack(self.ok)
+         built = B.Bridge.build_or_load(ok, cache / "bridge-ok.json.gz")
+         with mock.patch.object(B.Bridge, "build", side_effect=AssertionError("rebuilt")):
+@@ -715,8 +716,12 @@
+         old = built.to_dict()
+         old["source"] = {k: v for k, v in old["source"].items() if k != "pack_rights"}
+         L.write_cache_bytes(cache / "bridge-old.json.gz", json.dumps(old, ensure_ascii=False).encode("utf-8"))
++        with mock.patch.object(B.Bridge, "build", wraps=B.Bridge.build) as bd:
++            rebuilt = B.Bridge.build_or_load(ok, cache / "bridge-old.json.gz")
++            self.assertTrue(bd.called, "a bridge cache without pack_rights was reused")
++        self.assertEqual(rebuilt.source["pack_rights"], B.source_info(ok)["pack_rights"])
+         with mock.patch.object(B.Bridge, "build", side_effect=AssertionError("rebuilt")):
+-            B.Bridge.build_or_load(ok, cache / "bridge-old.json.gz")
++            B.Bridge.build_or_load(ok, cache / "bridge-old.json.gz")          # rewritten: reused from now on
+         self.assertFalse(P.same_cache_source(dict(old["source"]), B.source_info(opened)))
+ 
+ 

@@ -1,0 +1,23 @@
+diff --git a/studio/trilingual/snapshot.py b/studio/trilingual/snapshot.py
+index 4c3c485..94c3f3a 100644
+--- a/studio/trilingual/snapshot.py
++++ b/studio/trilingual/snapshot.py
+@@ -54,6 +54,7 @@ import json
+ import os
+ import sys
+ import unicodedata
++import zlib
+ from functools import lru_cache
+ from pathlib import Path
+ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
+@@ -242,8 +243,8 @@ def pack_fingerprint(pack_dir: Optional[Any] = None) -> Dict[str, Any]:
+             continue
+         try:
+             files[name] = _file_digest(p, "gzip" if name.endswith(".gz") else "text", st)
+-        except (OSError, EOFError, gzip.BadGzipFile) as exc:
+-            files[name] = "unreadable:%s" % type(exc).__name__
++        except (OSError, EOFError, zlib.error, ValueError) as exc:   # gzip.BadGzipFile is an OSError; zlib.error:
++            files[name] = "unreadable:%s" % type(exc).__name__     # a corrupt deflate block
+     digest = _rollup("%s\t%s\n" % (n, files[n] or "-") for n in sorted(files))
+     return {"present": base.is_dir(), "files": files, "manifest_sha256": files.get("manifest.json"),
+             "digest": digest}

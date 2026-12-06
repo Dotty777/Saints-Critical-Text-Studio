@@ -1,0 +1,17 @@
+--- a/tests/test_trilingual_cli.py
++++ b/tests/test_trilingual_cli.py
+@@ -1078,8 +1078,12 @@
+         self.assertEqual(_abs_path_hits(out, [World.base, _SANDBOX, ROOT]), [])
+         sec = json.loads((out / "summary" / "english.json").read_text(encoding="utf-8"))
+         self.assertIn("greek_lemmatizer", sec["parameters"])
+-        self.assertIn(sec["data"]["greek_lemmatizer_status"]["status"],
+-                      ("built", "loaded", "given", "unavailable", "disabled"))
++        # the report view: 'used' whether built, loaded or given (cache state is in the manifest's caches block)
++        self.assertIn(sec["data"]["greek_lemmatizer_status"]["status"], ("used", "unavailable", "disabled"))
++        self.assertNotIn("cache", sec["parameters"]["greek_lemmatizer"])
++        man = json.loads((out / RP.MANIFEST_NAME).read_text(encoding="utf-8"))
++        if sec["data"]["greek_lemmatizer_status"]["status"] == "used":
++            self.assertIn(man["caches"]["english_greek_lemmatizer"]["status"], ("built", "loaded"))
+ 
+     def test_withdrawn_english_opt_in_is_a_metadata_only_rerun(self):
+         """Open English reports written under the owner's opt-in are stale once it is withdrawn: an `all`

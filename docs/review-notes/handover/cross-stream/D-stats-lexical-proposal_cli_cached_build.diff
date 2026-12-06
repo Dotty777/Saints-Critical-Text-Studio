@@ -1,0 +1,27 @@
+diff --git a/studio/trilingual/cli.py b/studio/trilingual/cli.py
+index 5da1d5a..cdb0e58 100644
+--- a/studio/trilingual/cli.py
++++ b/studio/trilingual/cli.py
+@@ -345,13 +345,20 @@ class Run:
+         path = self._cache_path(filename)
+         before = M.sha256_file(path) if path is not None and path.is_file() else None
+         obj = self.timed("build_or_load_" + key, lambda: build(path))
++        # what build_or_load did, when the object says so (lemmatize.Lemmatizer.cache_status): a model trained
++        # again whose cache could not be written (a file held open on Windows) leaves the old file in place, so
++        # an unchanged sha256 is no proof of reuse, and that file is not the model this run used
++        status = getattr(obj, "cache_status", None)
+         info: Dict[str, Any] = {"cache": None if path is None else M.display_path(path, "cache-dir",
+                                                                                    self.paths.get("cache_dir"))}
+-        if path is not None and path.is_file():
++        if path is not None and path.is_file() and status != "built_not_saved":
+             after = M.sha256_file(path)
+-            info.update({"sha256": after, "reused": before == after, "bytes": path.stat().st_size})
++            info.update({"sha256": after, "reused": before == after if status is None else status == "loaded",
++                         "bytes": path.stat().st_size})
+         else:
+             info["reused"] = False
++        if status is not None:
++            info["cache_status"] = status
+         self.caches[key] = info
+         return obj
+ 
