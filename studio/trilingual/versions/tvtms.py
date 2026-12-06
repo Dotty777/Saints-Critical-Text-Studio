@@ -446,7 +446,16 @@ class Stream:
     inventory (``evaluate_tests``) and, for a verse whose base rows fail their tests (or that the base
     column has no row for although the Studio text has the verse), the first column of ``prefer`` whose
     rows pass is used instead.  Base rows that fail while another base row for the same verse passes
-    (edition variants) are dropped."""
+    (edition variants) are dropped.
+
+    ``renumbered``: reviewed blocks ``(book code, chapter, first verse, last verse, column, column chapter,
+    reason)`` that the text numbers in another chapter than the column does (a transposition): verse ``v`` of
+    the block is read as ``column`` verse ``column chapter:v`` (its rows, or the identity in that column when
+    it has none), with the row tests renumbered alike.  Like ``columns`` a reviewed choice: no column is chosen
+    by the tests there, and the standard refs the block reads are the block's own (``Tvtms._build_stream``).  The
+    block's own numbers are then no longer read as the identity: a conversion into the stream that lands on such a
+    standard ref, which no row names, gives no verse (``Correspondence.identity_withheld``,
+    ``Tvtms.renumbered_blocks`` 'standard_refs_unread')."""
 
     name: str
     base: str
@@ -454,12 +463,20 @@ class Stream:
     description: str = ""
     inventory: Optional[str] = None
     prefer: Tuple[str, ...] = ()
+    renumbered: Tuple[Tuple[str, int, int, int, str, int, str], ...] = ()
 
     def forced_column(self, code: str, chapter: Union[int, str, None]) -> Optional[str]:
         """The explicit column for a book / chapter, or None."""
         for c_code, c_ch, col, _why in self.columns:
             if c_code == code and (c_ch is None or c_ch == chapter):
                 return col
+        return None
+
+    def renumbered_at(self, code: str, chapter: Union[int, str, None], verse: int) -> Optional[Tuple[str, int]]:
+        """``(column, column chapter)`` when a ``renumbered`` block holds the verse, else None."""
+        for b_code, b_ch, first, last, col, col_ch, _why in self.renumbered:
+            if b_code == code and b_ch == chapter and first <= verse <= last:
+                return col, col_ch
         return None
 
     def column_for(self, code: str, chapter: Union[int, str, None]) -> str:
@@ -470,8 +487,25 @@ class Stream:
         return {"name": self.name, "base": self.base, "description": self.description,
                 "inventory": self.inventory, "prefer": list(self.prefer),
                 "columns": [{"book": b, "chapter": c, "column": col, "reason": why}
-                            for b, c, col, why in self.columns]}
+                            for b, c, col, why in self.columns],
+                "renumbered": [{"book": b, "chapter": c, "verses": [v1, v2], "column": col, "column_chapter": cc,
+                                "reason": why} for b, c, v1, v2, col, cc, why in self.renumbered]}
 
+
+#: Why the Studio Greek reads Swete's Sir 34:1-36:15 in TVTMS's 'Greek' chapters 31-33 (``Stream.renumbered``).
+_SIR_TRANSPOSED = (
+    "Swete prints Sirach in the order of the Greek manuscripts, in which two blocks are transposed: his 34:1-31, "
+    "35:1-24 and 36:1-15 hold the text that Rahlfs and TVTMS's 'Greek' column number 31:1-31, 32:1-24 and 33:1-15 "
+    "(studio.lexica.versification: Swete 34:12 = Saints 31:12 = Latin 31:12-13; Swete 35:5 = Saints 32:5 = Latin "
+    "32:7).  TVTMS's tests cannot see this: Swete's chapters 34-36 end at 31, 24 and 31, where the columns' own "
+    "chapters 34-36 also end.  Owner-checked anchors in the pinned TVTMS file (Dec 2026): Greek 31:12 -> Latin "
+    "31:12-13 (condensed line 3223, expanded 23528-23530), Greek 32:5 -> Latin 32:7 (condensed 3241, expanded "
+    "23660).  Not renumbered: Swete 36:16, which straddles the end of the block (Latin 33:16 + 36:13), and the "
+    "other half of the transposition (Swete 30:25-33:12 = Saints 33:16-36:10 and 30:25), whose chapters TVTMS's "
+    "tests mark (``Tvtms.opinion_exclusions``).  So the reverse is left open too: a conversion into the Studio Greek "
+    "that lands on standard Sir 34:1-31, 35:1-24 or 36:1-10 gives no verse (their numbers are block keys; Latin "
+    "34:1 'Vana spes' is Swete's 31:1, in the half not renumbered), with the reason in "
+    "``Correspondence.identity_withheld``")
 
 STREAMS: Dict[str, Stream] = {
     "Studio-Greek": Stream(
@@ -489,8 +523,12 @@ STREAMS: Dict[str, Stream] = {
         "Studio Greek (Swete / Codex B numbering): TVTMS 'Greek' column (LXX numbering; Psalms with the "
         "title as verse 1) except where noted, and except where TVTMS's own tests, run on the Studio Greek "
         "verse inventory, show that Swete follows another column (Swete keeps the Hebrew chapter division "
-        "in e.g. Exod 7-8, Lev 5-6, Num 16-17, Deut 12-13, where TVTMS's 'Greek' column has the English one)",
-        inventory="greek", prefer=("Greek2", "Hebrew", "Eng-KJV", "Latin")),
+        "in e.g. Exod 7-8, Lev 5-6, Num 16-17, Deut 12-13, where TVTMS's 'Greek' column has the English one; "
+        "Sirach's transposed block read in the 'Greek' column's own chapters)",
+        inventory="greek", prefer=("Greek2", "Hebrew", "Eng-KJV", "Latin"),
+        renumbered=(("Sir", 34, 1, 31, "Greek", 31, _SIR_TRANSPOSED),
+                    ("Sir", 35, 1, 24, "Greek", 32, _SIR_TRANSPOSED),
+                    ("Sir", 36, 1, 15, "Greek", 33, _SIR_TRANSPOSED))),
     "Studio-Hebrew": Stream("Studio-Hebrew", "Hebrew", (),
                             "Studio Hebrew (MT numbering): TVTMS 'Hebrew' column, checked by TVTMS's tests on "
                             "the Studio Hebrew verse inventory",
@@ -519,7 +557,11 @@ class Correspondence:
     target is given, e.g. MT Jer 33:14 -> Greek); ``absent_in_source``: the source tradition itself
     lacks text at this number; ``via``: the standard refs the conversion went through; ``uncertain``: a
     row used is in ``UNCERTAIN_ROWS`` (kept as printed but not trusted as a clause equivalence), with
-    ``uncertain_reasons``.  A title is verse 0; a title that a tradition prints inside verse 1 comes back
+    ``uncertain_reasons``; ``identity_withheld``: for each standard ref of ``via`` that no target row names, in a
+    book the target has, why it was not taken as the identity either: the target numbers that verse as other text
+    (its own rows read it as another standard ref; '(renumbered block)' when a ``Stream.renumbered`` block re-keys
+    it: the Studio Greek's Sir 34:1 is Swete's, read as standard Sir 31:1, so standard / Latin Sir 34:1 gets no
+    Studio Greek verse).  A title is verse 0; a title that a tradition prints inside verse 1 comes back
     as ``(c, 1, 'title')``."""
 
     source: TRef
@@ -536,6 +578,7 @@ class Correspondence:
     absent_in_source: bool = False
     uncertain: bool = False
     uncertain_reasons: Tuple[str, ...] = ()
+    identity_withheld: Tuple[str, ...] = ()
 
     @property
     def pairs(self) -> List[Tuple[int, int]]:
@@ -564,13 +607,19 @@ class Correspondence:
 
     def describe(self) -> str:
         tgt = ", ".join(format_ref(r) for r in self.refs) or "none"
+        # no target because the identity was withheld (``identity_withheld``), not because the book is missing
+        why_none = "no identity: " + "; ".join(self.identity_withheld) \
+            if self.identity_withheld and not self.refs else ""
         if self.identity:
             how = "identity (no TVTMS row)"
         elif self.actions:
             how = "TVTMS " + "/".join(self.actions)
+        elif why_none:
+            how = "no TVTMS row, " + why_none
         else:
             how = "no TVTMS row and the verse is outside the %s tradition's books" % self.dst_tradition
         flags = "".join([", partial" if self.partial else "", ", maybe empty" if self.maybe_empty else "",
+                         ", " + why_none if why_none and self.actions else "",
                          ", uncertain anchor" if self.uncertain else "",
                          ", absent in %s" % self.dst_tradition if self.absent_in_target else "",
                          ", absent in %s" % self.src_tradition if self.absent_in_source else ""])
@@ -690,6 +739,27 @@ def _identity_action(action: str) -> bool:
     return a == "Keep verse" or a == IFEMPTY
 
 
+def _renumber_tests(tests: str, code: str, from_ch: int, to_ch: int) -> str:
+    """A 'Tests' cell with its clauses on ``code`` chapter ``from_ch`` moved to chapter ``to_ch`` (a renumbered
+    block, ``Stream.renumbered``: TVTMS Greek 'Sir.31:31=Last' read as Swete's 'Sir.34:31=Last'); other clauses
+    unchanged."""
+    out = []
+    for cl in (c.strip() for c in tests.split("&")):
+        m = _CLAUSE_RE.match(cl)
+        if m and _CODE_ALIASES.get(m.group(1).lower()) == code and int(m.group(2)) == from_ch:
+            cl = "%s.%d:%s=%s" % (m.group(1), to_ch, m.group(3), m.group(4))
+        out.append(cl)
+    return " & ".join(c for c in out if c)
+
+
+# Why ``Tvtms.opinion_exclusions`` marks a chapter (``Tvtms.opinion_chapter_marks``): it holds a test-failed verse of
+# the inventory; it holds a test-failed long verse (which keeps its own opinion); a test-failed row of a verse the
+# inventory lacks fails its test on the end of that same chapter.
+MARK_TEST_FAILED = "test_failed_verse"
+MARK_LONG_VERSE = "test_failed_long_verse"
+MARK_CHAPTER_END = "chapter_end_contradicted"
+
+
 class Tvtms:
     """The kept tradition tables plus the stream tables.  Build with ``load_tvtms``."""
 
@@ -706,16 +776,35 @@ class Tvtms:
         self.streams: Dict[str, Stream] = dict(STREAMS if streams is None else streams)
         self._inventories = inventories
         self._stream_reports: Dict[str, Dict[str, Any]] = {}
+        #: per stream: the source keys whose chosen rows all fail their tests on the stream's inventory (kept as
+        #: the base column because no other column passes; ``stream_report`` 'base_failed_no_alternative')
+        self._failed_keys: Dict[str, frozenset] = {}
+        #: per stream: the keys of the stream's inventory read through a forced column (``Stream.columns``, a
+        #: reviewed choice) whose rows all fail their tests; recorded only, never excluded (``forced_failed_keys``)
+        self._forced_failed: Dict[str, frozenset] = {}
+        #: per stream: the keys read through a renumbered block (``Stream.renumbered``), and those of the stream's
+        #: inventory whose rows all fail their renumbered tests (recorded only, ``renumbered_blocks``)
+        self._renumbered: Dict[str, frozenset] = {}
+        self._renumbered_failed: Dict[str, frozenset] = {}
+        self._exclusions: Dict[str, Dict[Tuple, str]] = {}
+        self._chapter_marks: Dict[str, Dict[Tuple[str, int], Tuple[str, ...]]] = {}
+        self._target_exclusions: Dict[str, Dict[Tuple, Tuple[Tuple, ...]]] = {}
+        self._long_kept: Dict[str, frozenset] = {}
+        self._chapters: Dict[str, Tuple[Tuple[str, int], ...]] = {}
         rows_used, self.errata_report = _apply_errata(self.rows, self.errata)
         self._by_src: Dict[str, Dict[Tuple, List[_Entry]]] = {t: defaultdict(list) for t in KEPT_TRADITIONS}
         self._by_std: Dict[str, Dict[Tuple, List[_Entry]]] = {t: defaultdict(list) for t in KEPT_TRADITIONS}
         self.unparsed: List[Row] = []
+        #: entries of 'Concatenation' rows whose source names SEVERAL verses ('Hebrew+Greek 1Sa.20:42-21:1 ->
+        #: 1Sa.20:42'): a statement about what the group holds together (``convert(per_verse=True)``)
+        self._group_entries: set = set()
         for row in rows_used:
             srcs = parse_refs(row.source)
             stds = tuple(parse_refs(row.standard))
             if not srcs or not stds:
                 self.unparsed.append(row)
                 continue
+            group = row.action.rstrip("*") == "Concatenation" and len({s[:3] for s in srcs}) > 1
             for src in srcs:
                 for t in row.traditions:
                     if t not in self._by_src:
@@ -725,6 +814,8 @@ class Tvtms:
                     self._by_src[t][src[:3]].append(entry)
                     for std in stds:
                         self._by_std[t][std[:3]].append(entry)
+                    if group:
+                        self._group_entries.add(entry)
         for s in self.streams.values():
             _TRADITION_BOOKS.setdefault(s.name, _TRADITION_BOOKS[s.base])
 
@@ -757,37 +848,91 @@ class Tvtms:
                                   "base_failed_no_alternative": Counter(), "variants_dropped": Counter()}
         report["chapter_columns"] = {}
         report["chapter_switched"] = defaultdict(Counter)
+        report["renumbered"] = Counter()
+        report["not_indexed_by_standard"] = Counter()
+        failed: set = set()
+        forced_failed: set = set()
+        renum_failed: set = set()
         alts = tuple(c for c in stream.prefer if c in self._by_src and c != stream.base)
         keys = set(self._by_src[stream.base])
         for col in alts + tuple(col for _b, _c, col, _w in stream.columns):
             keys |= set(self._by_src[col])
-        chapter_col = self._chapter_columns(stream, keys, inv, alts) if inv is not None else {}
+        # renumbered blocks: each verse read as the column's verse in the column's chapter (its rows re-keyed to the
+        # stream's verse, tests renumbered alike), or as the identity in that column when it has no row
+        renum: Dict[Tuple, List[_Entry]] = {}
+        for b_code, b_ch, first, last, col, col_ch, _why in stream.renumbered:
+            if col not in self._by_src:
+                continue
+            for v in range(first, last + 1):
+                entries: List[_Entry] = []
+                for e in self._by_src[col].get((b_code, col_ch, v), []):
+                    ne: _Entry = ((b_code, b_ch, v, e[0][3]), e[1], e[2], e[3],
+                                  _renumber_tests(e[4], b_code, col_ch, b_ch), e[5])
+                    if e in self._group_entries:
+                        self._group_entries.add(ne)
+                    entries.append(ne)
+                renum[(b_code, b_ch, v)] = entries or [((b_code, b_ch, v, ""), ((b_code, col_ch, v, ""),),
+                                                        "Renumber verse", False, "", col)]
+        # the standard refs a block reads are its own: the stream's other entries naming them (Swete's Sir 31:12-26
+        # read as TVTMS Greek 31:12-26, which are Swete's 34:12-26) are not looked up from the standard side
+        claimed = {std[:3] for es in renum.values() for e in es for std in e[1]}
+        keys |= set(renum)
+        chapter_col = self._chapter_columns(stream, [k for k in keys if k not in renum], inv, alts) \
+            if inv is not None else {}
         for (code, ch), col in sorted(chapter_col.items(), key=lambda x: (x[0][0], str(x[0][1]).zfill(4))):
             report["chapter_columns"]["%s %s" % (code, ch)] = col
         for key in sorted(keys, key=lambda k: (k[0], str(k[1]).zfill(4), k[2])):
             code, ch, v = key
             col = stream.forced_column(code, ch)
-            if col is not None:
+            if key in renum:
+                chosen = renum[key]
+                report["renumbered"][code] += 1
+                slug = TVTMS_BOOKS.get(code)
+                if inv is not None and slug and v in (inv.get(slug, {}).get(ch) or ()) \
+                        and any(not _is_absent(e) for e in chosen) \
+                        and all(_row_check(e, inv) is False for e in chosen if not _is_absent(e)):
+                    renum_failed.add(key)
+            elif col is not None:
                 chosen = list(self._by_src[col].get(key, []))
                 if chosen:
                     report["forced"][code] += 1
+                slug = TVTMS_BOOKS.get(code)
+                if inv is not None and slug and isinstance(ch, int) and v in (inv.get(slug, {}).get(ch) or ()) \
+                        and any(not _is_absent(e) for e in chosen) \
+                        and all(_row_check(e, inv) is False for e in chosen if not _is_absent(e)):
+                    forced_failed.add(key)
             elif (code, ch) in chapter_col:
                 col = chapter_col[(code, ch)]
                 entries = self._by_src[col].get(key, [])
                 chosen = [e for e in entries if _row_check(e, inv) is not False] or list(entries)
                 if chosen:
                     report["chapter_switched"][code][col] += 1
+                if any(not _is_absent(e) for e in chosen) and \
+                        all(_row_check(e, inv) is False for e in chosen if not _is_absent(e)):
+                    failed.add(key)
             else:
                 chosen = self._choose(stream, key, inv, alts, report)
+                if report.pop("_failed", False):
+                    failed.add(key)
+            shadowed = False
             for e in chosen:
                 by_src[key].append(e)
                 for std in e[1]:
-                    by_std[std[:3]].append(e)
+                    if key in renum or std[:3] not in claimed:
+                        by_std[std[:3]].append(e)
+                    else:
+                        shadowed = True
+            if shadowed:
+                report["not_indexed_by_standard"][code] += 1
         self._by_src[stream.name] = by_src
         self._by_std[stream.name] = by_std
+        self._failed_keys[stream.name] = frozenset(failed)
+        self._forced_failed[stream.name] = frozenset(forced_failed)
+        self._renumbered[stream.name] = frozenset(renum)
+        self._renumbered_failed[stream.name] = frozenset(renum_failed)
         report["switched"] = {b: dict(c) for b, c in sorted(report["switched"].items())}
         report["chapter_switched"] = {b: dict(c) for b, c in sorted(report["chapter_switched"].items())}
-        for k in ("forced", "base_failed_no_alternative", "variants_dropped"):
+        for k in ("forced", "base_failed_no_alternative", "variants_dropped", "renumbered", "not_indexed_by_standard"):
             report[k] = dict(sorted(report[k].items()))
         report["switched_total"] = sum(sum(c.values()) for c in report["switched"].values())
         self._stream_reports[stream.name] = report
@@ -856,17 +1001,204 @@ class Tvtms:
                 return a_good + [e for e in entries if _is_absent(e)]
         if base:
             report["base_failed_no_alternative"][code] += 1
+            report["_failed"] = True
         return base
 
     def stream_report(self, name: Optional[str] = None) -> Dict[str, Any]:
         """How each stream (or the named one) chose its columns: verses taken from an explicit column
         (``forced``, by book), switched to another column by the tests (``switched``: book -> column ->
         verses), base rows kept although their tests failed and nothing else passed, edition-variant
-        base rows dropped because their tests failed."""
+        base rows dropped because their tests failed, verses read through a renumbered block (``renumbered``,
+        by book) and verses whose entries are not looked up from the standard side because a block reads the
+        same standard refs (``not_indexed_by_standard``, by book)."""
         names = [norm_tradition(name)] if name else list(self.streams)
         for n in names:
             self._table(n, "src")
         return {n: self._stream_reports[n] for n in names}
+
+    def opinion_exclusions(self, name: str = "Studio-Greek") -> Dict[Tuple[str, int, int], str]:
+        """The verses of a stream's Studio inventory that ``mapping_opinion`` gives no opinion for, ``(book code,
+        chapter, verse) -> reason``:
+
+        * ``'test_failed'``: every row the stream reads the verse through fails its TVTMS tests on the Studio
+          inventory, and no other column passes (``stream_report`` 'base_failed_no_alternative'); the row then
+          numbers another edition (TVTMS's 'Greek' column is Rahlfs's order in Jer 25-51: Swete's Jer 30:6 is MT
+          49:12, the row says 49:28);
+        * ``'identity_in_test_failed_chapter'``: the stream has no row for the verse (TVTMS would number it alike
+          in every tradition) in a chapter whose numbering TVTMS's tests show to differ (``opinion_chapters``): it
+          holds a test-failed verse of the inventory (Swete's Jer 30:1 is MT 49:7, the identity says 30:1), or a
+          test-failed row of a verse the inventory lacks fails its test on the end of that same chapter (TVTMS
+          Greek Sir 33:31-33, 'Sir.33:33=Last': Swete's Sir 33 ends at 12, and its 33:1 is Latin 36:1, not 33:1).
+
+        A test-failed verse that the stream reads through a long-verse row (``_long_verse``: a 'Concatenation' row
+        of ONE source verse naming several standard verses) keeps its opinion: such a row says what the verse itself
+        holds (Swete's 3 Kgdms 2:35 and 2:46 fail only on '1Ki.4:19=Last'; their rows name the verses the additions
+        2:35a-o and 2:46a-l hold).  Those verses are listed by ``opinion_long_verses_kept``.  They still mark their
+        chapter for the identity fallbacks, like any test-failed verse (Swete's Exod 38:19, on the rings, has no row;
+        its identity, MT 38:19 on the pillars, lies in the chapter of the test-failed long verse 38:27).
+        ``opinion_chapter_marks`` says why each chapter is marked.
+
+        Not covered: verses read through a forced column (``forced_failed_keys``) or a renumbered block
+        (``renumbered_blocks``: Swete's Sir 34:1-36:15, read in TVTMS's 'Greek' chapters 31-33), both reviewed
+        choices, recorded and not excluded; and rows that pass their tests only because the Studio's chapter happens
+        to end where the tested edition's does (a known limit: Swete's Sir 34-36 passed so on 'Sir.34:31=Last',
+        'Sir.35:24=Last' and 'Sir.36:31=Last' until the block was renumbered).  Empty for a stream without an
+        inventory (no tests run).  Measured, not asserted."""
+        n = norm_tradition(name)
+        if n not in self._exclusions:
+            tbl = self._table(n, "src")
+            stream = self.streams.get(n)
+            inv = self._inventory(stream.inventory) if stream is not None else None
+            out: Dict[Tuple[str, int, int], str] = {}
+            if inv is not None:
+                def has(code: str, ch: Any, v: int) -> bool:
+                    slug = TVTMS_BOOKS.get(code)
+                    return bool(slug) and isinstance(ch, int) and v in (inv.get(slug, {}).get(ch) or ())
+                failed = {k for k in self._failed_keys.get(n, ()) if has(*k)}
+                kept = {k for k in failed if any(self._long_verse(e) for e in tbl.get(k, ()))}
+                marks: Dict[Tuple[str, int], set] = defaultdict(set)     # chapter -> why it is marked
+                for k in failed:                                         # long verses kept below included
+                    marks[(k[0], k[1])].add(MARK_LONG_VERSE if k in kept else MARK_TEST_FAILED)
+                for k in self._failed_keys.get(n, ()):
+                    if isinstance(k[1], int) and not has(*k) and any(
+                            kind == "last" and (code, ch) == (k[0], k[1]) and evaluate_tests(cl, inv) is False
+                            for e in tbl.get(k, ()) if not _is_absent(e)
+                            for cl, code, ch, _v, kind in _clauses(e[4])):
+                        marks[(k[0], k[1])].add(MARK_CHAPTER_END)
+                chapters = set(marks)
+                self._long_kept[n] = frozenset(kept)
+                self._chapters[n] = tuple(sorted(chapters))
+                self._chapter_marks[n] = {c: tuple(sorted(marks[c])) for c in sorted(chapters)}
+                failed -= kept
+                for k in failed:
+                    out[k] = "test_failed"
+                for code, ch in sorted(chapters):
+                    for v in sorted(inv.get(TVTMS_BOOKS[code], {}).get(ch) or ()):
+                        if (code, ch, v) not in tbl:
+                            out[(code, ch, v)] = "identity_in_test_failed_chapter"
+            self._exclusions[n] = out
+        return self._exclusions[n]
+
+    def opinion_chapters(self, name: str = "Studio-Greek") -> List[Tuple[str, int]]:
+        """The chapters ``(book code, chapter)`` in which ``opinion_exclusions`` gives the identity fallbacks no
+        opinion (whether or not they hold such a verse)."""
+        n = norm_tradition(name)
+        self.opinion_exclusions(n)
+        return list(self._chapters.get(n, ()))
+
+    def opinion_long_verses_kept(self, name: str = "Studio-Greek") -> List[Tuple[str, int, int]]:
+        """The test-failed verses ``opinion_exclusions`` keeps because a long-verse row reads them."""
+        n = norm_tradition(name)
+        self.opinion_exclusions(n)
+        return sorted(self._long_kept.get(n, ()))
+
+    def opinion_chapter_marks(self, name: str = "Studio-Greek") -> Dict[Tuple[str, int], Tuple[str, ...]]:
+        """Why each chapter of ``opinion_chapters`` is marked: ``MARK_TEST_FAILED`` (it holds a test-failed verse
+        of the inventory), ``MARK_LONG_VERSE`` (a test-failed long verse, which keeps its own opinion: Exod 38) and
+        ``MARK_CHAPTER_END`` (a test-failed row of a verse the inventory lacks fails its test on the end of that
+        same chapter: Sir 33, Deut 14, Exod 28, Jer 34).  A chapter can have several."""
+        n = norm_tradition(name)
+        self.opinion_exclusions(n)
+        return dict(self._chapter_marks.get(n, {}))
+
+    def forced_failed_keys(self, name: str) -> List[Tuple[str, int, int]]:
+        """The verses of a stream's inventory that it reads through a forced column (``Stream.columns``) whose rows
+        all fail their tests on that inventory.  They are NOT excluded: a forced column is a reviewed choice, made
+        where the tests cannot see the edition (Theodotion Daniel 4 numbered like the KJV: every KJV row of chapter
+        4 fails 'Dan.3:30=Last', because Swete's Dan 3 holds the additions and ends at 97).  Listed for
+        ``mapping_opinion(...).parameters()``; empty for a stream without an inventory or forced columns."""
+        n = norm_tradition(name)
+        self._table(n, "src")
+        return sorted(self._forced_failed.get(n, ()), key=lambda k: (k[0], str(k[1]).zfill(4), k[2]))
+
+    def renumbered_blocks(self, name: str) -> List[Dict[str, Any]]:
+        """A stream's renumbered blocks (``Stream.renumbered``) as read: book, the stream's verses and what they are
+        read as, how many keys the block gives, and how many verses of the stream's inventory have rows that all
+        fail their renumbered tests (recorded, never excluded: like a forced column, a block is a reviewed choice;
+        none on the real tables, where Swete's 'Sir.34:31=Last' and 'Sir.35:24=Last' hold).  For
+        ``mapping_opinion(...).parameters()``; empty for a stream without blocks.
+
+        ``standard_refs_unread``: how many standard refs with the block's own numbers (standard Sir 34:1-31) no entry
+        of the stream reads any more.  Their identity number is a block key, read as another standard ref, so a
+        conversion INTO the stream that lands on one gives no verse (``Correspondence.identity_withheld``): Latin
+        Sir 34:1 'Vana spes' is Swete's 31:1, in the half of the transposition that is not renumbered.  On the real
+        tables 31, 24 and 10 (standard 36:11-15 are read by Swete's 36:16-20)."""
+        n = norm_tradition(name)
+        self._table(n, "src")
+        stream = self.streams.get(n)
+        keys = self._renumbered.get(n, frozenset())
+        failed = self._renumbered_failed.get(n, frozenset())
+        by_std = self._by_std.get(n, {})
+        out: List[Dict[str, Any]] = []
+        for b_code, b_ch, first, last, col, col_ch, _why in (stream.renumbered if stream is not None else ()):
+            def inside(k: Tuple) -> bool:
+                return k[0] == b_code and k[1] == b_ch and first <= k[2] <= last
+            out.append({"book": TVTMS_BOOKS.get(b_code) or b_code, "verses": "%s:%d-%d" % (b_ch, first, last),
+                        "read_as": "%s %s:%d-%d" % (col, col_ch, first, last),
+                        "keys": sum(1 for k in keys if inside(k)),
+                        "rows_failing_tests": sum(1 for k in failed if inside(k)),
+                        "standard_refs_unread": sum(1 for k in keys if inside(k) and not by_std.get(k))})
+        return out
+
+    def failed_target_rows(self, corr: Correspondence, per_verse: bool = False) -> Tuple[Tuple, ...]:
+        """The source keys ``(book code, chapter, verse)`` of the destination stream's test-failed rows (as for
+        ``opinion_exclusions``: every row of the key fails its tests on the stream's inventory and no other column
+        passes) that the conversion ``corr`` read on the target side to give text.  ``mapping_opinion`` gives no
+        opinion when there is one: such a row numbers another edition of the target (TVTMS's Latin Esther additions
+        are letter chapters A-F, 'Est.E:1 -> Est.16:1', which the Clementine Latin lacks; its Latin Ps 15:1-11 rows
+        assume a chapter of 11 verses, the Clementine's has 10).  ``per_verse``: as given to ``convert``.  Empty
+        for a stream without an inventory."""
+        dt = corr.dst_tradition
+        self._table(dt, "src")
+        failed = self._failed_keys.get(dt)
+        if not failed:
+            return ()
+        out: List[Tuple] = []
+        for std in corr.via:
+            hits = self._std_hits(dt, std, per_verse)
+            if not hits and std[2] == 0 and not dt.startswith("Eng"):
+                hits = self._std_hits(dt, (std[0], std[1], 1, ""), per_verse)     # a title: read in verse 1
+            for h in hits:
+                k = h[0][:3]
+                if not _is_absent(h) and k in failed and k not in out:
+                    out.append(k)
+        return tuple(out)
+
+    def opinion_target_exclusions(self, lang: str) -> Dict[Tuple[str, int, int], Tuple[Tuple, ...]]:
+        """The Studio Greek verses (``(book code, chapter, verse)``, those ``opinion_exclusions`` keeps) whose
+        conversion into ``lang``'s Studio stream reads a test-failed row of that stream (``failed_target_rows``,
+        read per verse): ``mapping_opinion`` gives them no opinion in ``lang``.  Value: the keys of those rows.
+        Computed over the whole Studio Greek inventory on first use (for ``mapping_opinion(...).parameters()``);
+        ``mapping_opinion`` itself checks each verse it converts."""
+        if lang not in self._target_exclusions:
+            src_s, dst_s = STUDIO_STREAM["greek"], STUDIO_STREAM[lang]
+            out: Dict[Tuple[str, int, int], Tuple[Tuple, ...]] = {}
+            self._table(dst_s, "src")
+            src_inv = self._inventory(self.streams[src_s].inventory) if src_s in self.streams else None
+            dst_inv = self._inventory(self.streams[dst_s].inventory) if dst_s in self.streams else None
+            if self._failed_keys.get(dst_s) and src_inv is not None and dst_inv is not None:
+                skip = self.opinion_exclusions(src_s)
+                for slug, chapters in sorted(src_inv.items()):
+                    code = _SLUG_TO_CODE.get(slug)
+                    if code is None or code not in _TRADITION_BOOKS[src_s] or code not in _TRADITION_BOOKS[dst_s] \
+                            or slug not in dst_inv:
+                        continue
+                    for c in sorted(chapters):
+                        for v in sorted(chapters[c]):
+                            if (code, c, v) in skip:
+                                continue
+                            got = self.failed_target_rows(self.convert(src_s, dst_s, code, c, v, per_verse=True),
+                                                          per_verse=True)
+                            if got:
+                                out[(code, c, v)] = got
+            self._target_exclusions[lang] = out
+        return self._target_exclusions[lang]
+
+    def _long_verse(self, entry: _Entry) -> bool:
+        """A 'Concatenation' row of one source verse that names several standard verses (a long verse: Greek
+        3 Kgdms 2:35 -> standard 1Ki 2:35, 4:29-30, 3:1 ...), as opposed to a group row (``_group_entries``)."""
+        return entry[2].rstrip("*") == "Concatenation" and entry not in self._group_entries and \
+            len({s[:3] for s in entry[1]}) > 1
 
     # -- primitive steps ----------------------------------------------------------------------------
 
@@ -874,6 +1206,37 @@ class Tvtms:
         hits = self._table(t, "src").get((code, ch, int(verse)), [])
         if sub:
             hits = [h for h in hits if h[0][3] == sub] or hits
+        return hits
+
+    def _without_groups(self, hits: List[_Entry]) -> List[_Entry]:
+        """``hits`` without the entries of group 'Concatenation' rows (``_group_entries``) when another entry
+        gives text (``convert(per_verse=True)``); unchanged when the group row is all there is."""
+        own = [h for h in hits if h not in self._group_entries]
+        return own if len(own) < len(hits) and any(not _is_absent(h) for h in own) else hits
+
+    def _std_hits(self, t: str, std: TRef, per_verse: bool = False) -> List[_Entry]:
+        """The entries of ``t`` whose standard is ``std`` (narrowed to the part ``std[3]`` names, if any), as
+        ``_from_standard`` reads them.  ``per_verse``: a group entry (``_group_entries``) is left out when its
+        source verse has rows of its own that give text and none of them names ``std`` (that part, or the whole
+        verse): each verse's own rows say whether it holds ``std`` (Latin Sir 5:8-9, standard 5:7!a / 5:7!b by their
+        own rows, are not standard 5:6, which the group row 'Latin Sir.5:6-9 -> Sir.5:6' would add).  A group entry
+        whose source verse has no such row of its own is kept (Latin Sir 11:19, read through 'Sir.11:19-20 ->
+        Sir.11:19' alone), and so are all of them when no other entry would give text (standard Sir 35:18!c, which
+        no Latin row names: the group Latin 35:22-23 holds it)."""
+        code, ch, v, sub = std
+        hits = self._table(t, "std").get((code, ch, v), [])
+        if sub:
+            hits = [h for h in hits if any(s[:3] == std[:3] and s[3] in (sub, "") for s in h[1])] or hits
+        if per_verse and any(h in self._group_entries for h in hits):
+            by_src = self._table(t, "src")
+
+            def holds(e: _Entry) -> bool:
+                own = [o for o in by_src.get(e[0][:3], ()) if o not in self._group_entries and not _is_absent(o)]
+                return not own or any(s[:3] == std[:3] and (not sub or s[3] in (sub, "")) for o in own for s in o[1])
+
+            kept = [h for h in hits if h not in self._group_entries or holds(h)]
+            if any(not _is_absent(h) for h in kept):
+                hits = kept
         return hits
 
     def to_standard(self, tradition: str, book: Union[str, TRef], chapter=None, verse: Optional[int] = None,
@@ -903,11 +1266,14 @@ class Tvtms:
         return out
 
     def _to_standard(self, tradition: str, book: str, chapter, verse: int,
-                     sub: str = "", notes: Optional[List[str]] = None) -> Tuple[List[TRef], List[str], bool, bool]:
+                     sub: str = "", notes: Optional[List[str]] = None,
+                     per_verse: bool = False) -> Tuple[List[TRef], List[str], bool, bool]:
         t = norm_tradition(tradition)
         code = book_code(book)
         ch = _chapter(str(chapter))
         hits = self._src_entries(t, code, ch, verse, sub)
+        if per_verse:
+            hits = self._without_groups(hits)
         if not hits:
             return [(code, ch, int(verse), sub)], [], False, False
         present = [h for h in hits if not _is_absent(h)]
@@ -940,14 +1306,15 @@ class Tvtms:
         out, actions, alternatives, maybe_empty, _absent = self._from_standard(tradition, std)
         return out, actions, alternatives, maybe_empty
 
-    def _from_standard(self, tradition: str, std: TRef,
-                       notes: Optional[List[str]] = None) -> Tuple[List[TRef], List[str], bool, bool, bool]:
+    def _from_standard(self, tradition: str, std: TRef, notes: Optional[List[str]] = None,
+                       per_verse: bool = False,
+                       withheld: Optional[List[str]] = None) -> Tuple[List[TRef], List[str], bool, bool, bool]:
+        """``from_standard`` plus whether the answer is missing material; ``notes`` collects the ``UNCERTAIN_ROWS``
+        reasons and ``withheld`` why the identity was not used (``Correspondence.identity_withheld``)."""
         t = norm_tradition(tradition)
         code, ch, v, sub = std
         by_src = self._table(t, "src")
-        hits = self._table(t, "std").get((code, ch, v), [])
-        if sub:
-            hits = [h for h in hits if any(s[:3] == std[:3] and s[3] in (sub, "") for s in h[1])] or hits
+        hits = self._std_hits(t, std, per_verse)
         absent = [h for h in hits if _is_absent(h)]
         present = [h for h in hits if not _is_absent(h)]
         out: List[TRef] = []
@@ -969,7 +1336,7 @@ class Tvtms:
             if v == 0 and not t.startswith("Eng"):
                 # the title lies inside the tradition's verse that holds standard verse 1 of the psalm
                 # (Greek 10:1 for standard Ps 11, not '11:1')
-                first, a1, _alt, _e, _g = self._from_standard(t, (code, ch, 1, ""))
+                first, a1, _alt, _e, _g = self._from_standard(t, (code, ch, 1, ""), per_verse=per_verse)
                 for r in first or [(code, ch, 1, "")]:
                     if (r[0], r[1], r[2], "title") not in out:
                         out.append((r[0], r[1], r[2], "title"))
@@ -977,6 +1344,19 @@ class Tvtms:
                 actions.append("title in verse 1")
             elif (code, ch, v) not in by_src:
                 out.append((code, ch, v, sub))
+            elif withheld is not None:
+                # the tradition numbers this verse as other text: its own rows read it as another standard ref
+                read_as: List[str] = []
+                own = by_src[(code, ch, v)]
+                for e in (self._without_groups(own) if per_verse else own):
+                    for s in e[1]:
+                        if format_ref(s) not in read_as:
+                            read_as.append(format_ref(s))
+                why = "%s %s is read as standard %s%s" % (
+                    t, format_ref((code, ch, v, "")), "+".join(read_as),
+                    " (renumbered block)" if (code, ch, v) in self._renumbered.get(t, ()) else "")
+                if why not in withheld:
+                    withheld.append(why)
         alternatives = any(len(by_src.get(src[:3], [])) > len({h[0] for h in by_src.get(src[:3], [])})
                            for src in out)
         return out, actions, alternatives, maybe_empty, bool(absent) and not present
@@ -984,19 +1364,30 @@ class Tvtms:
     # -- conversions --------------------------------------------------------------------------------
 
     def convert(self, src_tradition: str, dst_tradition: str, book: str, chapter, verse: int,
-                sub: str = "") -> Correspondence:
-        """TVTMS's correspondence from a verse numbered in one tradition (or stream) to another."""
+                sub: str = "", *, per_verse: bool = False) -> Correspondence:
+        """TVTMS's correspondence from a verse numbered in one tradition (or stream) to another.
+
+        ``per_verse`` (used by ``mapping_opinion``): a 'Concatenation' row whose source names several verses
+        states what that GROUP holds together ('Hebrew+Greek 1Sa.20:42-21:1 -> 1Sa.20:42': Greek 20:42 and 21:1
+        together are standard 20:42), while each verse's own rows say which part is its own (20:42 -> 20:42!a,
+        21:1 -> 20:42!b).  Read per verse, the group row would add the other verses of the group (the partners:
+        Greek 20:42 -> MT 20:42 + 21:1), so it is left out on the source side when the verse has other rows that
+        give text, and on the target side for a target verse whose own rows give text and do not name the standard
+        verse (or the part of it) looked up (``_std_hits``).  A group row that is the only answer is kept, and so
+        is a 'Concatenation' row of one source verse (a long verse holding several standard verses: Greek
+        3 Kgdms 2:35)."""
         st, dt = norm_tradition(src_tradition), norm_tradition(dst_tradition)
         code = book_code(book)
         source: TRef = (code, _chapter(str(chapter)), int(verse), sub)
         notes: List[str] = []
-        stds, a1, alt, absent_src = self._to_standard(st, code, chapter, verse, sub, notes)
+        withheld: List[str] = []
+        stds, a1, alt, absent_src = self._to_standard(st, code, chapter, verse, sub, notes, per_verse=per_verse)
         refs: List[TRef] = []
         actions: List[str] = list(a1)
         maybe_empty = absent_src
         absent_dst = False
         for std in stds:
-            got, a2, alt2, empty, gone = self._from_standard(dt, std, notes)
+            got, a2, alt2, empty, gone = self._from_standard(dt, std, notes, per_verse=per_verse, withheld=withheld)
             alt = alt or alt2
             maybe_empty = maybe_empty or empty
             absent_dst = absent_dst or gone
@@ -1011,7 +1402,8 @@ class Tvtms:
                    or any(a.rstrip("*") in _PARTIAL_ACTIONS for a in actions) or source[2] == 0)
         return Correspondence(source, st, dt, tuple(refs), tuple(actions), tuple(stds), identity, partial,
                               alt, maybe_empty, absent_dst and not refs, absent_src,
-                              uncertain=bool(notes), uncertain_reasons=tuple(notes))
+                              uncertain=bool(notes), uncertain_reasons=tuple(notes),
+                              identity_withheld=tuple(withheld))
 
     def kjv_to_hebrew(self, book: str, chapter, verse: int) -> Correspondence:
         """MT verse(s) holding a KJV-numbered verse (Psalm titles: ``verse=0``; Mal 4, Joel 2:28-3:21 ...)."""
@@ -1032,10 +1424,11 @@ class Tvtms:
         return not (c.identity or (c.pairs == [(int(chapter), int(verse))] and not c.partial))
 
     def studio_refs(self, src_lang: str, dst_lang: str, book_slug: str, chapter: int, verse: int,
-                    inventory_filter: bool = True) -> Optional[List[Tuple[int, int]]]:
+                    inventory_filter: bool = True, *, per_verse: bool = False) -> Optional[List[Tuple[int, int]]]:
         """TVTMS's refs in the Studio stream of ``dst_lang`` for a verse of the Studio stream of
         ``src_lang`` ('hebrew' | 'latin' | 'greek'); None when TVTMS has no table for the book in either
-        stream.  With ``inventory_filter`` only refs the Studio ``dst_lang`` inventory has are kept."""
+        stream.  With ``inventory_filter`` only refs the Studio ``dst_lang`` inventory has are kept;
+        ``per_verse``: as for ``convert`` (Concatenation partners left out)."""
         src_s, dst_s = STUDIO_STREAM[src_lang], STUDIO_STREAM[dst_lang]
         try:
             code = book_code(book_slug)
@@ -1043,7 +1436,7 @@ class Tvtms:
             return None
         if code not in _TRADITION_BOOKS[src_s] or code not in _TRADITION_BOOKS[dst_s]:
             return None
-        corr = self.convert(src_s, dst_s, code, chapter, verse)
+        corr = self.convert(src_s, dst_s, code, chapter, verse, per_verse=per_verse)
         out = corr.pairs
         if inventory_filter:
             inv = _studio_inventory(dst_lang).get(book_slug, {})
@@ -1338,9 +1731,49 @@ def mapping_opinion(tv: Optional[Tvtms] = None) -> Callable[[str, str, int, int]
     ``fn.source_greek_refs(lang, book, ch, v)`` (``mapping.OPINION_SOURCE_GREEK_ATTR``) is the reverse, unfiltered:
     a Studio ref of a span that ``fn`` names at no Saints verse because its TVTMS counterpart is a Greek ref the
     Studio Greek lacks (MT Jer 23:7-8 = TVTMS Greek 23:7-8, inside Swete's 23:40) is then not comparable
-    (``incomplete``), not a disagreement."""
+    (``incomplete``), not a disagreement.
+
+    Read per verse (``Tvtms.convert(per_verse=True)``): a 'Concatenation' row, which states what a group of
+    verses holds together, is left out where the verse has rows of its own, so the other verses of the group are
+    not added (Greek Rev 12:18 is Latin 12:18, not 12:18 + 13:1; Greek 1 Sam 20:42 is MT 20:42, not 20:42 + 21:1).
+
+    No opinion (None) for a Studio Greek verse in ``Tvtms.opinion_exclusions('Studio-Greek')``: every row it is
+    read through fails its TVTMS tests on the Studio Greek inventory (the row numbers another edition: Swete's Jer
+    30:6 is MT 49:12, TVTMS's Rahlfs-ordered row says 49:28), or it has no row in a chapter whose numbering the
+    tests show to differ (``Tvtms.opinion_chapters``; the identity fallback: Swete's Jer 30:1 is MT 49:7, not
+    30:1).  A test-failed long verse (Greek 3 Kgdms 2:35, 2:46) keeps its opinion.  No opinion either, in that
+    language, for a Studio Greek verse whose conversion reads a test-failed row of the Hebrew / Latin stream on the
+    target side (``Tvtms.failed_target_rows``: TVTMS's Latin Esther additions are letter chapters the Clementine
+    lacks).  ``fn`` is then None for every Saints verse that verse belongs to.  ``fn.parameters()`` counts the
+    excluded Greek verses (by reason, book and chapter, and per language for the target side) and names the long
+    verses kept and the chapters marked, with why.
+
+    Swete's transposed Sirach block 34:1-36:15 is read in TVTMS's 'Greek' chapters 31-33 (``Stream.renumbered``,
+    a reviewed choice: Swete's 34:12 is TVTMS Greek 31:12, Latin 31:12-13), so TVTMS no longer names the Latin
+    verse three chapters on.  In the reverse direction (``fn.source_greek_refs``) Studio Latin Sir 34:1-31, 35:1-26
+    and 36:1-12 (69 verses) now have no Studio Greek ref: their text is in the half of the transposition that is not
+    renumbered, Swete's 30:25-33:12, whose chapters give no opinion.  68 of them had a wrong Swete 34-36 ref before.
+
+    Not filtered: verses read through a forced column (``Tvtms.forced_failed_keys``, a reviewed choice: the 37
+    verses of Theodotion Dan 4, read like the KJV, fail 'Dan.3:30=Last' and keep their opinion; counted in
+    ``fn.parameters()``) or a renumbered block (``Tvtms.renumbered_blocks``; none of its rows fails its renumbered
+    tests), and the reverse lookup ``fn.source_greek_refs``, which applies neither the exclusions nor the
+    target-side check (it only decides whether a left-out Studio ref of a span is ``not_in_studio_stream``)."""
     t = tv if tv is not None else default()
     V = _versification()
+
+    def one(lang: str, book: str, chapter: int, verse: int) -> Optional[List[Tuple[int, int]]]:
+        try:
+            code = book_code(book)
+        except ValueError:
+            return None
+        if (code, int(chapter), int(verse)) in t.opinion_exclusions(STUDIO_STREAM["greek"]):
+            return None
+        if code in _TRADITION_BOOKS[STUDIO_STREAM["greek"]] and code in _TRADITION_BOOKS[STUDIO_STREAM[lang]] and \
+                t.failed_target_rows(t.convert(STUDIO_STREAM["greek"], STUDIO_STREAM[lang], code, int(chapter),
+                                               int(verse), per_verse=True), per_verse=True):
+            return None
+        return t.studio_refs("greek", lang, book, int(chapter), int(verse), per_verse=True)
 
     def fn(lang: str, book: str, chapter: int, verse: int) -> Optional[List[Tuple[int, int]]]:
         if lang not in ("hebrew", "latin"):
@@ -1352,7 +1785,7 @@ def mapping_opinion(tv: Optional[Tvtms] = None) -> Callable[[str, str, int, int]
             return None
         out: List[Tuple[int, int]] = []
         for g in greek:
-            got = t.studio_refs("greek", lang, book, g[0], g[1])
+            got = one(lang, book, g[0], g[1])
             if got is None:
                 return None
             for r in got:
@@ -1365,21 +1798,64 @@ def mapping_opinion(tv: Optional[Tvtms] = None) -> Callable[[str, str, int, int]
         conversion ``fn`` unites over a Saints verse's Greek verses); None: no opinion."""
         if lang not in ("hebrew", "latin") or book not in _studio_inventory(lang):
             return None
-        got = t.studio_refs("greek", lang, book, int(chapter), int(verse))
+        got = one(lang, book, int(chapter), int(verse))
         return None if got is None else sorted(set(got))
 
     def source_greek_refs(lang: str, book: str, chapter: int, verse: int) -> Optional[List[Tuple[int, int]]]:
         """The reverse: TVTMS's Studio-Greek refs for ONE verse (``chapter``, ``verse``) of ``lang``'s Studio stream,
         UNfiltered -- Greek refs the Studio Greek inventory lacks are kept, because ``fn`` and ``by_greek_ref``
-        convert only the Greek refs the Studio has (``mapping.OPINION_SOURCE_GREEK_ATTR``); None: no opinion."""
+        convert only the Greek refs the Studio has (``mapping.OPINION_SOURCE_GREEK_ATTR``); None: no opinion.
+        Read per verse, like ``fn``, but neither ``Tvtms.opinion_exclusions`` nor the target-side check applies:
+        it only sorts the Studio refs a span's opinion leaves out into ``not_in_studio_stream`` / ``unplaced``."""
         if lang not in ("hebrew", "latin") or book not in _studio_inventory(lang):
             return None
-        got = t.studio_refs(lang, "greek", book, int(chapter), int(verse), inventory_filter=False)
+        got = t.studio_refs(lang, "greek", book, int(chapter), int(verse), inventory_filter=False, per_verse=True)
         return None if got is None else sorted(set(got))
+
+    def parameters() -> Dict[str, Any]:
+        """How the opinion reads TVTMS, for a run's recorded parameters: the per-verse reading of 'Concatenation'
+        rows; the Studio Greek verses given no opinion in any language (``Tvtms.opinion_exclusions``), counted by
+        reason and by book, with the test-failed long verses that keep theirs and the chapters whose identity
+        fallbacks are given none (``Tvtms.opinion_chapters``), each with why it is marked and how many verses it
+        loses by reason (``excluded_by_chapter``; ``Tvtms.opinion_chapter_marks``); per language, the further Studio
+        Greek verses given none because their conversion reads a test-failed row of that language's stream
+        (``Tvtms.opinion_target_exclusions``), by book; per Studio stream and book, the verses read through a
+        forced column whose rows all fail their tests, which keep their opinion (``Tvtms.forced_failed_keys``); and
+        per Studio stream, the renumbered blocks (``Tvtms.renumbered_blocks``: Swete's Sir 34:1-36:15 read as TVTMS
+        Greek 31:1-33:15, with the standard refs of their own numbers that no Studio Greek verse reads any more,
+        'standard_refs_unread').  The target part converts the whole Studio Greek once per language (a few seconds),
+        then is cached on the tables."""
+        g = STUDIO_STREAM["greek"]
+        ex = t.opinion_exclusions(g)
+        target = {lang: t.opinion_target_exclusions(lang) for lang in ("hebrew", "latin")}
+        by_chapter: Dict[str, Dict[str, Any]] = {}
+        for chap, why in t.opinion_chapter_marks(g).items():
+            n = Counter(r for k, r in ex.items() if (k[0], k[1]) == chap)
+            by_chapter["%s %s" % chap] = {"marked_by": list(why), "test_failed": n["test_failed"],
+                                          "identity_in_test_failed_chapter": n["identity_in_test_failed_chapter"]}
+        return {"concatenation_rows": "read per verse: a group row is left out where a verse's own rows say "
+                                      "otherwise",
+                "excluded_greek_verses": len(ex),
+                "excluded_by_reason": dict(sorted(Counter(ex.values()).items())),
+                "excluded_by_book": dict(sorted(Counter(TVTMS_BOOKS.get(k[0]) or k[0] for k in ex).items())),
+                "test_failed_long_verses_kept": ["%s %s:%s" % k for k in t.opinion_long_verses_kept(g)],
+                "identity_fallback_chapters": ["%s %s" % c for c in t.opinion_chapters(g)],
+                "excluded_by_chapter": by_chapter,
+                "excluded_by_target_rows": {
+                    lang: {"greek_verses": len(got),
+                           "by_book": dict(sorted(Counter(TVTMS_BOOKS.get(k[0]) or k[0] for k in got).items()))}
+                    for lang, got in target.items()},
+                "forced_rows_failing_tests": {
+                    s: dict(sorted(Counter(TVTMS_BOOKS.get(k[0]) or k[0] for k in t.forced_failed_keys(s)).items()))
+                    for s in sorted(STUDIO_STREAM.values())},
+                "renumbered_blocks": {s: t.renumbered_blocks(s) for s in sorted(STUDIO_STREAM.values())},
+                "not_filtered": "forced columns and renumbered blocks (reviewed choices) and the reverse lookup "
+                                "source_greek_refs"}
 
     fn.opinion_scope = OPINION_SCOPE  # type: ignore[attr-defined]
     fn.by_greek_ref = by_greek_ref  # type: ignore[attr-defined]
     fn.source_greek_refs = source_greek_refs  # type: ignore[attr-defined]
+    fn.parameters = parameters  # type: ignore[attr-defined]
     return fn
 
 

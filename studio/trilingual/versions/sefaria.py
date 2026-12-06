@@ -55,9 +55,62 @@ whose multi-segment path names another, absent file never closes a file sharing 
 Gedolot.json').  Several manifests in one folder (``LICENCE_MANIFEST.json`` beside ``LICENSE_MANIFEST.json``, or
 case variants such as ``licence_manifest.json``: ``find_manifests``) all apply -- an unreadable, empty or too
 deeply nested one is invalid -- and are listed in ``LoadReport.several_manifests`` (coverage incomplete).
-Other fields of a version file (``versionNotes`` ...) restrict the record when they state an explicit
-restriction (``exports.explicit_restriction``).  The quarantine markers are checked on the path as found and
-its absolute form with '..' kept (``exports.gate_paths``), each as supplied and resolved.
+Known schemas (review round 5, repair 5): a version file, a manifest row that can open its file and a manifest's
+top level must keep to the keys and value forms of the real inputs (``VERSION_FILE_SCHEMA``,
+``MANIFEST_ROW_SCHEMA``, ``MANIFEST_TOP_SCHEMA``; ``exports.schema_findings``).  Keys are compared exactly, case
+included: 'License', 'licence', 'Text', 'Versions', 'versionStatus', 'licenseVetted', 'rights', 'notes', a
+'reason' in a kept row ... are unknown keys.  Another value form (a status other than 'locked', an object where a
+label belongs, a number where a text belongs), a duplicate key and nesting deeper than
+``exports.SCHEMA_MAX_DEPTH`` close too.  A version file outside its schema is local-only (``licence_label``); a
+row outside the row schema closes the file it names (``manifest_unreadable_or_invalid``); a top level outside its
+schema makes the whole manifest invalid (every file below its folder is local-only).  A row left out closes its
+file anyway, so its other fields ('reason': 'NonCommercial') are not checked.  Only the version file's ``text``
+(exactly that key) is data, not metadata.  The schemas only ever close: everything they accept is still judged
+by the rules below.  Review round 6: every string a schema accepts is either a controlled value (an enumerated
+value; a strict pattern: a row's sha256, a path ending in '.json' with no URL, control or Windows-forbidden
+character, ``_PATH_FORM``) or judged (a licence label in full, any other string as free text -- a path, a key naming
+a file and a ``schema`` node's 'heTitle' / 'enTitle' / 'key' included); every section and container a manifest's
+top-level schema accepts is read, and a manifest holding rows in one the reader does not read beside the ones it
+reads ('files' beside 'kept', 'entries' beside 'files', 'files': {'excluded': ...} beside 'kept') is invalid; a
+row's status fields ('status', 'decision', 'kept', 'include' ...) must all say kept for the row to open its file
+(the first field never wins).  Review round 7 (the consumed-node rule): every object, list and value of a licence
+manifest must be read by ``_read_manifest_rows`` -- a row inside a row, a 'kept' / 'excluded' section or a path
+inside a row (whatever in a row could name a file of its own: ``_could_name_a_file``), a row list inside a licence
+object or a section nobody reads makes the manifest invalid, with a reason naming the file, the JSON path, the rule
+and the owner's remedy (``_Consumed``, ``_unread_problem``); any other object or list in a row is read by the row's
+judge (restriction only, for the row's own file); a version file needs no such pass, since every one of its fields
+but ``text`` is judged.  A row the matcher cannot tie to one file but that still names it
+-- the same title + versionTitle at another path, a 'Title (versionTitle)' text, a path with escapes or invisible
+characters -- restricts that file (``match_manifest``, ``secondary``).
+
+Other fields of a version file (``versionNotes`` ..., nested objects included) and of a manifest row (every
+field but its digest fields) restrict, never open, the record (``_value_restrictions``):
+
+* a licence label nested at any depth (``{"source": {"license": "CC BY-NC 4.0"}}``, ``{"rights": {"License":
+  ...}}``) is judged in full -- restricted or unknown closes; an open one in a version file is kept as a
+  restriction-only label, so the most restrictive label still wins;
+* other text in a rights field ('licence_notes', 'rights', 'terms', 'copyright', 'usage', an auxiliary
+  'licence_url') closes when ``exports.licence_verdict`` calls it restricted, free text elsewhere ('title',
+  'description', 'source') when it states an explicit restriction (``exports.explicit_restriction``); a URL
+  outside a licence field is judged on its path, query and fragment, as written and percent-decoded
+  (``exports.judged_forms``), never its host, so a deed path such as '/licenses/by-nc/4.0/' closes and a host
+  such as 'archives.nd.edu' states nothing (a top-level version-file string is also judged as written, as
+  before);
+* a permission listed under a restriction key (``"limitations": ["commercial use"]``), a key stating a
+  restriction and a yes / no flag stating one (``exports.flag_restriction``: ``"noncommercial": true``,
+  ``"commercial_use": false`` or ``0``, ``{"commercial_use": {"allowed": false}}``, ``[{"type": "commercial",
+  "allowed": false}]``) close too; a state of the work (``"modified": false``) and a number below a count key
+  ('counts', 'stats') are not permissions.
+
+A licence field in another case or spelling ('License', 'LICENSE', 'licence') is a restriction-only label judged
+in full (an unknown label closes too), and licence fields that disagree make the record local-only.  In a manifest
+row a URL in a licence field is a label like any other (a Creative Commons NC / ND deed URL is restricted, any
+other URL unknown: no URL opens a record); a URL in an auxiliary licence field ('license_url', 'licence_link')
+beside the row's licence is restriction only.  At the manifest's top level a licence field's URL beside a licence
+label (``{"license": {"name": ..., "url": ...}}``) is judged on its path; a URL that is the field's only text is
+judged in full; flags, keys and free text stating a restriction there restrict every file below the manifest.
+The quarantine markers are checked on the path as found and its absolute form with '..' kept
+(``exports.gate_paths``), each as supplied and resolved.
 
 Licence (``registry.decide_rights``): the *most restrictive* of the labels seen wins (``licence_rank``:
 NonCommercial / NoDerivatives > unknown > ShareAlike > Attribution > Public Domain / CC0), but only
@@ -93,8 +146,11 @@ import unicodedata
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
+from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple, Union
 
+from ..exports import (SCHEMA_BOOL, SCHEMA_COUNT, SCHEMA_DATA, SCHEMA_LABEL, SCHEMA_NUMBER, SCHEMA_OPEN_URL,
+                       SCHEMA_TEXT, SCHEMA_URL, schema_any, schema_enum, schema_findings, schema_list, schema_map,
+                       schema_pattern, schema_problem, schema_ref)
 from . import registry as R
 from .sword_versification import slug_for_book_name
 
@@ -245,6 +301,13 @@ LICENCE_KEYS = ("licence", "license", "licence_label", "license_label", "licence
                 "licence_id", "license_id", "spdx", "rights", "owner_licence", "owner_license",
                 "sefaria_licence", "sefaria_license", "version_licence", "version_license", "file_licence",
                 "file_license")
+#: The form of a file path in a manifest (review round 6: a controlled value, for a path field and a key naming a
+#: file): a path ending in '.json' (any case; relative or absolute, '/' or '\\' separated, spaces and commas allowed:
+#: 'Tanakh\\Targum\\Onkelos\\...\\Sifsei Chachomim Chumash, Metsudah Publications, 2009.json'), with no control
+#: character, no character Windows forbids in a name ('<', '>', '"', '|', '?', '*') and no URL ('://').  Its text is
+#: judged as free text as well (``_row_restrictions``, ``_key_name_restrictions``).
+_PATH_FORM = r"(?i)(?!.*://)[^\x00-\x1f\x7f<>\"|?*]*[^\x00-\x1f\x7f<>\"|?*/\\]\.json"
+_PATH_RE = re.compile(_PATH_FORM)
 _SHA_KEYS = ("sha256", "sha_256", "sha256sum", "sha", "hash", "checksum", "digest")
 _TITLE_KEYS = ("title", "book_title", "index_title")
 _VTITLE_KEYS = ("versiontitle", "version_title", "version")
@@ -268,9 +331,12 @@ def _ci_get(d: Mapping[str, Any], key: str) -> Any:
 
 
 def _licence_value(v: Any) -> Optional[str]:
+    """The licence label a manifest field holds: a non-empty string (a URL included: ``exports.licence_verdict``
+    calls a Creative Commons NC / ND deed URL restricted and any other URL unknown, so a URL never opens a
+    record), or the first label field of a licence object; else None."""
     if isinstance(v, str):
         s = v.strip()
-        return s if s and not s.lower().startswith(("http://", "https://")) else None
+        return s or None
     if isinstance(v, dict):
         for kk in ("id", "name", "spdx", "label", "licence", "license"):
             x = _ci_get(v, kk)
@@ -288,7 +354,13 @@ def _entry_licence(val: Any) -> Optional[str]:
 
 
 def _row_licences(row: Mapping[str, Any]) -> List[Tuple[str, str]]:
-    """``[(field, label)]``: every licence label of a row, preferred fields first."""
+    """``[(field, label)]``: every licence label of a row, preferred fields first.  A URL in an auxiliary
+    '*licen*' field (``licence_url``, ``license_link``, ``source_license``: not one of ``LICENCE_KEYS``) is no label
+    here: it accompanies the row's licence and is judged restriction only (``_row_restrictions``: an NC / ND deed
+    path closes the record, any other URL adds nothing).  Since review round 5, repair 5 such a field, and a
+    licence field spelt in another case ('License'), is outside the known row schema (``MANIFEST_ROW_SCHEMA``,
+    keys compared exactly), so a row that can open its file and holds one closes that file whatever it says."""
+    from ..exports import is_url
     out: List[Tuple[str, str]] = []
     seen_fields = set()
     for key in LICENCE_KEYS:
@@ -302,7 +374,7 @@ def _row_licences(row: Mapping[str, Any]) -> List[Tuple[str, str]]:
         if k in seen_fields or "licen" not in str(k).lower():
             continue
         lab = _licence_value(v)
-        if lab:
+        if lab and not is_url(lab):
             out.append((str(k), lab))
     return out
 
@@ -344,17 +416,22 @@ def _first_str(row: Mapping[str, Any], keys: Sequence[str]) -> Optional[str]:
 
 
 def _row_kept(row: Mapping[str, Any]) -> Optional[bool]:
-    for key in _STATUS_KEYS:
-        v = _ci_get(row, key)
+    """The row's kept / left-out status from EVERY status field it holds (``_STATUS_KEYS``, any case): True only when
+    each of them says kept; False when any says left out (review round 6: fields that disagree -- 'status': 'kept'
+    with 'decision': 'excluded' -- leave the file out; the first field never wins); None when none states one."""
+    seen: List[bool] = []
+    for k, v in row.items():
+        if str(k).lower() not in _STATUS_KEYS:
+            continue
         if isinstance(v, bool):
-            return v
-        if isinstance(v, str):
+            seen.append(v)
+        elif isinstance(v, str):
             w = v.strip().lower()
             if w in _KEPT_WORDS:
-                return True
-            if w in _EXCLUDED_WORDS:
-                return False
-    return None
+                seen.append(True)
+            elif w in _EXCLUDED_WORDS:
+                seen.append(False)
+    return all(seen) if seen else None
 
 
 #: Row / manifest fields whose text can state a restriction besides the licence fields (judged restriction only:
@@ -365,49 +442,275 @@ _RIGHTS_FIELD_RE = re.compile(r"licen[cs]|rights|copyright|terms|usage|permissio
 #: only: an unknown label closes too).
 _MANIFEST_LICENCE_KEYS = frozenset(LICENCE_KEYS) | {
     "default_licence", "default_license", "licence_default", "license_default", "global_licence", "global_license",
-    "manifest_licence", "manifest_license", "all_licence", "all_license", "common_licence", "common_license"}
+    "manifest_licence", "manifest_license", "all_licence", "all_license", "common_licence", "common_license",
+    "licences", "licenses", "default_licences", "default_licenses", "all_licences", "all_licenses"}
+#: The plural manifest-level licence keys: a summary of the files' labels (an open label there adds nothing).
+_MANIFEST_SUMMARY_KEYS = frozenset({"licences", "licenses", "default_licences", "default_licenses", "all_licences",
+                                    "all_licenses"})
 
 
 def _strings_in(v: Any) -> List[str]:
-    """Every non-empty string in a JSON value (any depth), URLs excluded."""
+    """Every non-empty string in a JSON value (any depth), URLs included."""
     out: List[str] = []
-    if isinstance(v, str):
-        t = v.strip()
-        if t and not t.lower().startswith(("http://", "https://")):
-            out.append(t)
-    elif isinstance(v, Mapping):
-        for x in v.values():
-            out.extend(_strings_in(x))
-    elif isinstance(v, (list, tuple)):
-        for x in v:
-            out.extend(_strings_in(x))
+    stack: List[Any] = [v]
+    while stack:
+        x = stack.pop()
+        if isinstance(x, str):
+            t = x.strip()
+            if t:
+                out.append(t)
+        elif isinstance(x, Mapping):
+            stack.extend(reversed(list(x.values())))
+        elif isinstance(x, (list, tuple)):
+            stack.extend(reversed(list(x)))
     return out
+
+
+def _flag_and_key_restrictions(field: str, v: Any, *, label_keys: bool,
+                                primary: bool = False) -> List[Tuple[str, str]]:
+    """``[(where, text)]``: the restrictions stated by the field ``(field, v)`` itself -- a yes / no flag
+    (``exports.flag_restriction``: ``"noncommercial": true``, ``"commercial_use": false`` or ``0``) or a field name
+    stating an explicit restriction (``exports.key_restriction``) -- and by flags and mapping keys anywhere inside
+    ``v`` (``label_keys``: ``v`` is a rights field's value, so its keys are judged like labels).  Directly below a
+    licence field (``primary``) or a nested key naming a licence (``_names_licence``: ``{"source": {"licenseName":
+    {...}}}``) a key that is no label field can only be a label: it is judged like a label whatever it holds
+    (``{"license": {"CC BY-NC 4.0": ""}}``; ``exports.key_restriction(any_value=True)``).  A generic flag ('allowed',
+    'permitted') is read with the key above it and its descriptor siblings (``"commercial_use": {"allowed":
+    false}``, ``{"type": "commercial", "allowed": false}``); a number below a count key ('counts', 'stats',
+    'excluded_by_reason') is a count, not a flag, and does not make its key a restriction.  Judged restriction
+    only."""
+    from ..exports import counting_key, descriptor_words, flag_restriction, key_restriction
+    out: List[Tuple[str, str]] = []
+    t = flag_restriction(field, v)
+    if t:
+        out.append((field, t))
+    kr = key_restriction(field, v)
+    if kr:
+        out.append(("%s (key)" % field, kr))
+    stack: List[Tuple[str, Any, str, bool, bool]] = [(field, v, field, counting_key(field), primary)]
+    while stack:
+        where, x, xkey, counting, prim = stack.pop()
+        if isinstance(x, Mapping):
+            siblings = descriptor_words(x)
+            for k, y in x.items():
+                ks = str(k)
+                sub = "%s.%s" % (where, ks)
+                t = flag_restriction(ks, y, parent=xkey, siblings=siblings, counting=counting)
+                if t:
+                    out.append((sub, t))
+                any_value = prim and _licence_key_name(ks) not in _LICENCE_LABEL_FIELDS
+                kr = key_restriction(ks, y, label=label_keys or prim, counting=counting, any_value=any_value)
+                if kr:
+                    out.append(("%s (key)" % sub, kr))
+                stack.append((sub, y, ks, counting or counting_key(ks), _names_licence(ks)))
+        elif isinstance(x, (list, tuple)):
+            stack.extend(("%s[%d]" % (where, i), y, xkey, counting, prim) for i, y in enumerate(x))
+    return out
+
+
+#: A nested key naming a licence label, judged in full wherever it sits (compared after a camelCase split and
+#: ``exports.normalise_licence``: ``_licence_key_name``): 'license' / 'licence' in any case or spelling, their
+#: plurals, '... label / name / id / type' ('licenseType', 'licence_label', 'LicenseName'), 'spdx'.
+_NESTED_LICENCE_NAMES = frozenset({"license", "licence", "licenses", "licences", "license label", "licence label",
+                                   "license name", "licence name", "license id", "licence id", "license type",
+                                   "licence type", "spdx"})
+#: Inside a licence value that is an object: the fields naming the licence.
+_LICENCE_LABEL_FIELDS = frozenset({"id", "name", "spdx", "label", "licence", "license", "title", "code"})
+#: Inside a licence value that is an object: fields that accompany a label (a link, a note, a holder, a version
+#: ...: ``exports.licence_aux_field``, whole words of the key, never a substring), judged restriction only, and only
+#: when the same object holds a label field with a label.  Any other field there (a part of the text: 'glosses',
+#: 'all', 'default', 'text', 'verse_text') keys a licence of its own and is judged in full (as in the pack).
+#: A key holding 'licence' / 'license' in any spelling: an object below it is a licence object (``_licence_object``).
+_LICENCE_WORD_RE = re.compile(r"licen[cs]", re.I)
+
+
+def _licence_object(key: Any, value: Any) -> bool:
+    """True for an object below a key holding 'licence' / 'license' that is not a count key ('license_terms':
+    {"all": ...}; not 'licence_counts': {"CC BY": 4}): its fields are judged as a licence object's
+    (``_value_restrictions``)."""
+    from ..exports import counting_key
+    return isinstance(value, Mapping) and _LICENCE_WORD_RE.search(str(key)) is not None and not counting_key(key)
+#: A nested key whose value states rights, judged restriction only (as in the pack); 'note' / 'comment' are not
+#: included, so ``versionNotes`` and other notes keep the free-text rule.
+_NESTED_RIGHTS_RE = re.compile(r"licen[cs]|rights|copyright|terms|usage|permission|restrict|condition", re.I)
+
+
+def _licence_key_name(key: Any) -> str:
+    """A key as compared with ``_NESTED_LICENCE_NAMES`` / ``_LICENCE_LABEL_FIELDS``: camelCase split, then
+    ``exports.normalise_licence`` ('licenseType' -> 'license type', 'Licence_Label' -> 'licence label')."""
+    from ..exports import normalise_licence
+    return normalise_licence(re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", str(key)))
+
+
+def _names_licence(key: Any) -> bool:
+    """True when a key names a licence label ('license', 'License', 'licenseType', 'licence_label', 'spdx' ...:
+    ``_NESTED_LICENCE_NAMES``)."""
+    return _licence_key_name(key) in _NESTED_LICENCE_NAMES
+
+
+def _value_restrictions(field: str, value: Any, *, context: str, skip: Iterable[str] = (),
+                        top_full: bool = False, html: bool = False
+                        ) -> Tuple[List[Tuple[str, str]], List[Tuple[str, str]]]:
+    """``(closing, open_labels)``: ``(where, text)`` pairs from every string of ``value`` (any depth), each judged in
+    the context it sits in.
+
+    ``context`` is the field's own: ``'licence'`` (a licence field), ``'rights'`` (a rights field: licence notes,
+    terms, copyright, conditions, an auxiliary ``licence_url`` ...) or ``'text'`` (free text: a title, description,
+    source, a version file's ``schema`` node titles and keys: review round 6).  Below it, a key naming a
+    licence (``_names_licence``: 'license', 'License', 'licenseType', 'licence_label' ...), and a key holding
+    'licence' / 'license' whose value is an object (``"license_terms": {"all": ...}``), switches to ``'licence'``;
+    inside a licence object that holds a label field, the fields that accompany the label
+    (``exports.licence_aux_field``: whole words such as 'url', 'note', 'holder', 'version'; a recognised open
+    licence URL in such a field, label or not) are ``'rights'``, and every other field (a label field, a licence
+    name, a part of the text keying a licence of its own: ``{"licenses": {"glosses": "unknown"}}``) stays
+    ``'licence'``; a rights key
+    (``_NESTED_RIGHTS_RE``) below free text switches to ``'rights'``.  A string is judged
+
+    * in ``'licence'``: in full (``exports.licence_verdict``): restricted or unknown -> ``closing``, open ->
+      ``open_labels``; a number or boolean there -> ``closing`` as 'unknown'; a URL there is judged in full too when
+      the licence value holds nothing but URLs (``{"license": "https://..."}``: an NC / ND deed is restricted, any
+      other URL unknown), and beside a label (``["CC BY 4.0", "<its deed URL>"]``) accompanies it and is judged as in
+      ``'rights'``;
+    * in ``'rights'``: ``closing`` when ``licence_verdict`` calls one of its ``exports.judged_forms`` restricted (a
+      URL on its path, query and fragment, as written and percent-decoded, never its host);
+    * in ``'text'``: ``closing`` when ``exports.explicit_restriction`` finds a restriction in one of its forms.
+
+    A permission listed under a restriction key (``exports.listed_restriction``: 'limitations': ['commercial use'])
+    closes in any context.  Strings in ``skip`` (a row's own licence labels, judged as evidence elsewhere) are not
+    judged.  ``top_full``: a string that is the field's value, or an item of a list that is, is also judged as
+    written (host included) by ``explicit_restriction``, as every version-file field was before.  ``html``: a
+    string's HTML tags are taken apart first; the prose without its tags is judged as above, and each tag attribute
+    value (``_TAG_ATTR``: href, src, title, alt, cite, data-*) as a string of its own that is never top-level text,
+    so a link in ``versionNotes`` is judged on its deed tokens only, as a link anywhere else ('/licenses/by-nc/4.0/'
+    and a by-nc badge image close; a link to a copyright or terms page states nothing).
+    Restriction only: nothing here can establish a licence."""
+    from ..exports import (LICENCE_OPEN, LICENCE_RESTRICTED, counting_key, explicit_restriction, is_url,
+                           judged_forms, licence_aux_field, licence_verdict, listed_restriction, open_licence_url)
+    skip = set(skip)
+    closing: List[Tuple[str, str]] = []
+    open_labels: List[Tuple[str, str]] = []
+
+    def urls_only(v: Any) -> bool:
+        found = _strings_in(v)
+        return bool(found) and all(is_url(t) for t in found)
+
+    stack: List[Tuple[str, Any, str, str, bool, bool]] = [
+        (field, value, context, field, True, context == "licence" and urls_only(value))]
+    while stack:
+        where, x, ctx, key, top, lone = stack.pop()
+        if isinstance(x, Mapping):
+            # a licence object holding a label field with a label ({"name": "CC0", "url": ...}): its fields that
+            # accompany the label are rights text; without one ({"url": "<custom>"}) every field is a label
+            labelled = any(_licence_key_name(kk) in _LICENCE_LABEL_FIELDS and isinstance(vv, str) and vv.strip()
+                           for kk, vv in x.items())
+            for k, y in reversed(list(x.items())):
+                ks = str(k)
+                kn = _licence_key_name(ks)
+                sub_lone = False
+                licence_object = _licence_object(ks, y)
+                if ctx == "licence" and (kn in _LICENCE_LABEL_FIELDS or kn in _NESTED_LICENCE_NAMES):
+                    c = "licence"
+                    sub_lone = lone
+                elif ctx == "licence" and (((labelled or (isinstance(y, str) and open_licence_url(y)))
+                                            and licence_aux_field(ks)) or counting_key(ks)) and not licence_object:
+                    # a field accompanying the label ('url', 'note', 'holder'; a link that is a recognised open
+                    # licence URL, label or not: {"url": "<the CC0 deed>"}), a count
+                    c = "rights"
+                elif ctx == "licence" or kn in _NESTED_LICENCE_NAMES or licence_object:
+                    c = "licence"                 # a part keying a licence of its own, or a licence object
+                    sub_lone = urls_only(y)
+                elif ctx == "text" and _NESTED_RIGHTS_RE.search(ks):
+                    c = "rights"
+                else:
+                    c = ctx
+                stack.append(("%s.%s" % (where, ks), y, c, ks, False, sub_lone))
+        elif isinstance(x, (list, tuple)):
+            # each item on its own: an object item of a licence list is a licence statement of its own, so a URL that
+            # is its only label is judged in full, whatever another item says
+            stack.extend(("%s[%d]" % (where, i), y, ctx, key, top,
+                          urls_only(y) if (ctx == "licence" and isinstance(y, Mapping)) else lone)
+                         for i, y in reversed(list(enumerate(x))))
+        elif isinstance(x, str):
+            # with ``html``: the prose with its tags removed is judged like any string; each tag attribute value
+            # (href, src, title, alt ...) is judged on its own, never as written top-level text, so a link there is
+            # judged on its deed tokens only ('/licenses/by-nc/4.0/', a by-nc badge), as a link anywhere else is
+            pieces = [(x, top)] if not html else [(_TAG.sub(" ", x), top)] + [
+                (a or b or c, False) for m in _TAG.finditer(x) for a, b, c in _TAG_ATTR.findall(m.group(0))]
+            if html and x.strip() not in skip:
+                closing.extend((where, t) for t in _raw_html_restrictions(x))
+            for raw, ptop in pieces:
+                s = raw.strip()
+                if not s or s in skip:
+                    continue
+                listed = listed_restriction(key, s)
+                if listed:
+                    closing.append((where, listed))
+                if top_full and ptop and explicit_restriction(s):
+                    closing.append((where, s))
+                    continue
+                if ctx == "licence" and (lone or not is_url(s)):
+                    (open_labels if licence_verdict(s)[0] == LICENCE_OPEN else closing).append((where, s))
+                    continue
+                for f in judged_forms(s):
+                    if explicit_restriction(f) if ctx == "text" else licence_verdict(f)[0] == LICENCE_RESTRICTED:
+                        closing.append((where, f))
+                        break
+        elif x is not None and ctx == "licence":
+            closing.append((where, "unknown"))         # a number or boolean where a licence label belongs
+    return closing, open_labels
 
 
 def _row_restrictions(row: Mapping[str, Any]) -> List[Tuple[str, str]]:
-    """``[(field, text)]``: restrictive text in a row's rights fields other than its licence labels (a
-    ``licence_notes`` list, a ``terms`` / ``note`` / ``copyright`` field, a non-label field of a licence object):
-    only text that ``exports.licence_verdict`` calls 'restricted'.  Judged restriction only."""
-    from ..exports import LICENCE_RESTRICTED, licence_verdict
+    """``[(where, text)]``: what in a manifest row restricts its file besides the row's licence labels, judged
+    restriction only, in every field but the path and digest fields (``_value_restrictions``): text in a licence or
+    rights field (a ``licence_notes`` list, a ``terms`` / ``note`` / ``copyright`` field, a non-label field of a
+    licence object, an auxiliary ``licence_url``) that ``exports.licence_verdict`` calls restricted, a URL there on
+    its path; a licence label nested anywhere (``"source": {"license": ...}``) judged in full; free text in any other
+    field (a title, ``description``, ``source``, ``derivatives``) stating an explicit restriction; a permission
+    listed under a restriction key; and flags and keys stating a restriction in any field at any depth
+    (``_flag_and_key_restrictions``: ``"noncommercial": true``, ``"commercial_use": false``).
+
+    Only a digest field's string (64 hexadecimal digits under the row schema) is exempt.  Since review round 6 a path
+    field's string is judged as free text too, like a title ('relative_path': 'CC BY-NC 4.0', 'target': 'NC/ND only,
+    see terms', 'output': 'all rights reserved, do not share.json' close); no real path states a restriction.
+    Independently of these rules, a row that can open its file must keep to the known row schema
+    (``MANIFEST_ROW_SCHEMA``, checked in ``_make_row``): any other key, or another value form (a path field holding
+    anything but a file path ending in '.json'), closes the file it names."""
     labels = {lab for _, lab in _row_licences(row)}
     out: List[Tuple[str, str]] = []
     for k, v in row.items():
-        if not _RIGHTS_FIELD_RE.search(str(k)):
-            continue
-        for t in _strings_in(v):
-            if t not in labels and licence_verdict(t)[0] == LICENCE_RESTRICTED:
-                out.append((str(k), t))
+        ks = str(k)
+        kl = ks.lower()
+        if kl in LICENCE_KEYS or _is_licence_field(ks) or _names_licence(ks) or _licence_object(ks, v):
+            ctx = "licence"
+        elif _RIGHTS_FIELD_RE.search(ks):
+            ctx = "rights"
+        else:
+            ctx = "text"
+        out.extend(_flag_and_key_restrictions(ks, v, label_keys=ctx != "text", primary=ctx == "licence"))
+        if isinstance(v, str) and kl in _SHA_KEYS:
+            continue                      # a digest (the schema admits 64 hexadecimal digits only)
+        out.extend(_value_restrictions(ks, v, context=ctx, skip=labels)[0])
     return out
 
 
-def _json_dup_hook(duplicates: List[str]):
-    """``object_pairs_hook`` recording keys given twice in one object (compared case-insensitively): ``json`` keeps
-    only the last, so a restrictive licence or an exclusion could be silently overwritten."""
+def _key_name_restrictions(name: str) -> List[Tuple[str, str]]:
+    """``[(where, text)]``: a key naming a file (a row of ``{file: licence}`` or of a section / container object)
+    that states an explicit restriction ('CC BY-NC 4.0.json', 'all rights reserved.json'), judged as free text like a
+    path field (review round 6)."""
+    from ..exports import explicit_restriction, judged_forms
+    return [("(key)", f) for f in judged_forms(name) if explicit_restriction(f)][:1]
+
+
+def _json_dup_hook(duplicates: List[str], *, fold: bool = True):
+    """``object_pairs_hook`` recording keys given twice in one object (compared case-insensitively; with
+    ``fold=False`` exactly as written, the keys ``json`` itself merges): ``json`` keeps only the last, so a
+    restrictive licence or an exclusion could be silently overwritten."""
     def hook(pairs: List[Tuple[Any, Any]]) -> Dict[Any, Any]:
         out: Dict[Any, Any] = {}
         seen: set = set()
         for k, v in pairs:
-            f = unicodedata.normalize("NFC", k).casefold() if isinstance(k, str) else k
+            f = unicodedata.normalize("NFC", k).casefold() if fold and isinstance(k, str) else k
             if f in seen:
                 duplicates.append(str(k))
             seen.add(f)
@@ -431,6 +734,9 @@ class ManifestRow:
     version_title: Optional[str] = None
     #: (field, text) of restrictive text in the row's other rights fields (``_row_restrictions``; restriction only)
     restrictions: Tuple[Tuple[str, str], ...] = ()
+    #: Why the row's fields are outside the known row schema (``MANIFEST_ROW_SCHEMA``): a row that could open its
+    #: file and holds an unknown key or value form closes the file it names (``registry.RIGHTS_MANIFEST_INVALID``).
+    invalid: Tuple[str, ...] = ()
 
     @property
     def path(self) -> Optional[str]:
@@ -485,6 +791,10 @@ class Manifest:
     #: ``default_licence``, or restrictive text in another top-level rights field): applied to every version file
     #: below the manifest's folder as restriction-only labels.
     restrictions: List[Tuple[str, str]] = field(default_factory=list)
+    #: (JSON path, text) of every text of the top level outside the rows ('note', 'source', a licence field, keys
+    #: and texts inside them): a text naming a version file makes the manifest invalid (``_other_file_problem``,
+    #: review round 9).
+    top_texts: List[Tuple[str, str]] = field(default_factory=list)
 
     @property
     def found(self) -> bool:
@@ -534,6 +844,82 @@ def find_manifest(directory: Union[str, Path]) -> Optional[Path]:
 
 
 
+# -- the known schemas of a licence manifest and a version file (review round 5, repair 5) -----------------------------
+#
+# Provenance.  The version-file schema is built from real files (the Sefaria version files of the research corpus and
+# the owner's Targum folder as simulated, Dec 2026).  The manifest schemas follow the owner's LICENCE_MANIFEST.json AS
+# SIMULATED (``build_owner_sim.py``: top level 'generated', 'source', 'counts', 'kept', 'excluded'; rows 'title',
+# 'versionTitle', 'relative_path', 'sha256', 'license', and 'reason' in left-out rows) plus the documented key tables
+# above; the simulation's field names are a guess and are UNVERIFIED against the owner's real manifest, so any other
+# key there closes every file below it until the owner confirms the real keys (owner decision 13).  Keys are compared
+# exactly, case included (``exports.schema_findings``).  The schemas only close, and every string they accept is
+# either a controlled value (an enumerated value, a strict pattern such as a path ending in '.json' or a sha256) or
+# judged (a licence label in full; titles, paths, notes and node titles as free text: ``_row_licences``,
+# ``_row_restrictions``, ``_file_restrictions`` ...); every section and container they accept is read (review round
+# 6, ``_read_manifest_rows``).
+
+#: A licence object in a manifest ({"id": "Public Domain"}, {"name": "CC0", "url": "<the CC0 deed>"}): its label
+#: fields, and a link only when it is an allow-listed open licence URL (``exports.open_licence_url``).
+_LICENCE_OBJECT_SCHEMA = schema_map(dict({k: SCHEMA_LABEL for k in sorted(_LICENCE_LABEL_FIELDS)}, url=SCHEMA_OPEN_URL))
+_ROW_LICENCE_SCHEMA = schema_any(SCHEMA_LABEL, _LICENCE_OBJECT_SCHEMA)
+#: A row's kept / left-out status, as the manifest reader acts on it (``_row_kept``).
+_ROW_STATUS_SCHEMA = schema_any(SCHEMA_BOOL, schema_enum(*sorted(_KEPT_WORDS | _EXCLUDED_WORDS)))
+#: A row of a licence manifest that can open its file: a path (``PATH_KEYS``: a file path ending in '.json',
+#: ``_PATH_FORM``), a licence label or licence object (``LICENCE_KEYS``), a sha256 (64 hexadecimal digits), a title and
+#: versionTitle (free text), a kept status (``_STATUS_KEYS``; every one the row holds must say kept, ``_row_kept``).
+#: Each string it accepts is either such a controlled value or judged (labels in full, paths and titles as free
+#: text, ``_row_restrictions``).  A row left out ('excluded' section, or a left-out status) closes its file whatever
+#: it holds, so its other fields ('reason': 'NonCommercial') are not checked; in any other row, 'reason', 'notes' or
+#: any other key closes the file.
+MANIFEST_ROW_SCHEMA = schema_map(dict(
+    {k: schema_pattern(_PATH_FORM) for k in PATH_KEYS},
+    **{k: _ROW_LICENCE_SCHEMA for k in LICENCE_KEYS},
+    **{k: schema_pattern(r"[0-9A-Fa-f]{64}") for k in _SHA_KEYS},
+    **{k: SCHEMA_TEXT for k in _TITLE_KEYS + ("versionTitle", "version_title", "version")},  # ``_VTITLE_KEYS``
+    **{k: _ROW_STATUS_SCHEMA for k in _STATUS_KEYS}))
+#: A key naming a file (a row of ``{file: licence}``, a key of a section or container object): the path form.
+_FILE_KEY_PATTERN = _PATH_FORM
+#: A section ('kept', 'excluded' ...): a list of rows or an object of file -> row (each row checked on its own).
+_SECTION_SCHEMA = schema_any(schema_list(SCHEMA_DATA), schema_map(keys=_FILE_KEY_PATTERN, values=SCHEMA_DATA))
+#: A container ('files', 'entries' ...): a list of rows, an object of file -> row, or an object of sections.
+_CONTAINER_SCHEMA = schema_any(schema_list(SCHEMA_DATA), schema_map(keys=_FILE_KEY_PATTERN, values=SCHEMA_DATA),
+                               schema_map({k: _SECTION_SCHEMA for k in KEPT_SECTIONS + EXCLUDED_SECTIONS}))
+#: A manifest-level licence statement (restriction only): a label, a licence object, a list of them, or a summary of
+#: labels with their counts ({"licenses": {"Public Domain": 38}}).
+_MANIFEST_LICENCE_SCHEMA = schema_any(SCHEMA_LABEL, _LICENCE_OBJECT_SCHEMA,
+                                      schema_list(schema_any(SCHEMA_LABEL, _LICENCE_OBJECT_SCHEMA)),
+                                      schema_map(keys=r"(?s).+", values=SCHEMA_COUNT))
+#: The top level of a licence manifest (an object): sections, containers, manifest-level licence fields, rows keyed by
+#: file name (the ``{file: licence}`` shape only), and the descriptive fields of the owner's manifest ('generated',
+#: 'generated_by', 'source', 'note': free text; 'counts' of the sections).
+MANIFEST_TOP_SCHEMA = schema_map(dict(
+    {k: _SECTION_SCHEMA for k in KEPT_SECTIONS + EXCLUDED_SECTIONS},
+    **{k: _CONTAINER_SCHEMA for k in _CONTAINER_KEYS},
+    **{k: _MANIFEST_LICENCE_SCHEMA for k in sorted(_MANIFEST_LICENCE_KEYS)},
+    generated=SCHEMA_TEXT, generated_by=SCHEMA_TEXT, source=SCHEMA_TEXT, note=SCHEMA_TEXT,
+    counts=schema_map({k: SCHEMA_COUNT for k in KEPT_SECTIONS + EXCLUDED_SECTIONS})),
+    keys=_FILE_KEY_PATTERN, values=SCHEMA_DATA)
+
+
+def _manifest_schema_problem(data: Any, shape: str, name: str) -> Optional[str]:
+    """Why a manifest's top level is outside ``MANIFEST_TOP_SCHEMA``, or None.  Also outside it: a top-level key naming
+    a file beside a kept list or a container (the reader would not read it as a row), and a container object that
+    mixes sections with keys naming files."""
+    if not isinstance(data, Mapping):
+        return None                        # a list of rows: each row is checked on its own (``_make_row``)
+    found = schema_findings(data, MANIFEST_TOP_SCHEMA)
+    sections = set(KEPT_SECTIONS) | set(EXCLUDED_SECTIONS)
+    if shape != "name-licence":
+        found.extend("%s: a key naming a file beside the manifest's %s (it would not be read as a row)"
+                     % (k, "kept list" if shape == "kept-list" else "rows") for k in data
+                     if str(k).lower().endswith(".json"))
+    for k in _CONTAINER_KEYS:
+        v = data.get(k)
+        if isinstance(v, Mapping) and any(kk in sections for kk in v) and any(kk not in sections for kk in v):
+            found.append("%s: an object mixing sections with keys naming files" % k)
+    return R.scrub_paths(schema_problem(found, name, _TOP_REMEDY)) if found else None
+
+
 def _manifest_shape_problems(data: Any, rows: Sequence[ManifestRow], name: str) -> List[str]:
     """Why a parsed manifest's shape cannot be trusted (``Manifest.invalid``): see ``Manifest``."""
     out: List[str] = []
@@ -565,9 +951,8 @@ def _manifest_shape_problems(data: Any, rows: Sequence[ManifestRow], name: str) 
                 # licence_notes: [...], license_details: {url}) is auxiliary: judged for restrictions only.
                 if str(k).lower() not in LICENCE_KEYS:
                     continue
-                if v is None or (isinstance(v, str) and (not v.strip() or v.strip().lower().startswith(
-                        ("http://", "https://")))):
-                    continue                                  # not stated / a link: as before
+                if v is None or (isinstance(v, str) and not v.strip()):
+                    continue                                  # not stated
                 if _licence_value(v) is None:
                     out.append("%s %s: licence field %r holds a JSON %s that is not a licence label"
                                % (name, r.describe(), str(k), type(v).__name__))
@@ -589,17 +974,508 @@ def _make_row(index: int, section: str, kept: Optional[bool], raw: Any, name: Op
         licences = _row_licences(raw)
         sha = _first_str(raw, _SHA_KEYS)
         st = _row_kept(raw)
-        return ManifestRow(index=index, section=section, kept=kept if st is None else (st if kept is None else kept and st),
+        kept = kept if st is None else (st if kept is None else kept and st)
+        # a row that could open its file must keep to the known row schema; a row left out closes its file anyway
+        invalid = () if kept is False else tuple(schema_findings(raw, MANIFEST_ROW_SCHEMA))
+        return ManifestRow(index=index, section=section, kept=kept,
                            raw=raw, paths=tuple(paths), licences=tuple(licences),
                            sha256=sha.strip().lower() if sha else None, title=_first_str(raw, _TITLE_KEYS),
-                           version_title=_first_str(raw, _VTITLE_KEYS), restrictions=tuple(_row_restrictions(raw)))
+                           version_title=_first_str(raw, _VTITLE_KEYS),
+                           restrictions=tuple(_row_restrictions(raw) + (_key_name_restrictions(name) if name else [])),
+                           invalid=invalid)
     if isinstance(raw, str):
         if name:                                    # {file: licence}
             return ManifestRow(index=index, section=section, kept=kept, raw=raw, paths=(("(key)", name),),
-                               licences=(("(value)", raw.strip()),) if raw.strip() else ())
-        return ManifestRow(index=index, section=section, kept=kept, raw=raw, paths=(("(value)", raw.strip()),))
+                               licences=(("(value)", raw.strip()),) if raw.strip() else (),
+                               restrictions=tuple(_key_name_restrictions(name)))
+        # a bare path: the row schema's path form (a controlled value), and judged as free text (review round 6)
+        invalid = () if kept is False or _PATH_RE.fullmatch(raw) else (
+            "(value): %s is not a file path ending in '.json'" % json.dumps(raw[:80], ensure_ascii=False),)
+        return ManifestRow(index=index, section=section, kept=kept, raw=raw, paths=(("(value)", raw.strip()),),
+                           restrictions=tuple(_key_name_restrictions(raw)), invalid=invalid)
     return ManifestRow(index=index, section=section, kept=kept, raw=raw,
-                       paths=(("(key)", name),) if name else ())
+                       paths=(("(key)", name),) if name else (),
+                       restrictions=tuple(_key_name_restrictions(name)) if name else ())
+
+
+#: Where an owner-visible closure's remedy points (review round 7, S5): the reader and the schemas live in this file.
+_SOURCE_FILE = "studio/trilingual/versions/sefaria.py"
+_TOP_REMEDY = ("If this field is legitimate, the owner adds it to MANIFEST_TOP_SCHEMA in %s; until then every file "
+               "below this manifest stays local_only" % _SOURCE_FILE)
+_ROW_REMEDY = ("If this field is legitimate, the owner adds it to MANIFEST_ROW_SCHEMA in %s; until then the file this "
+               "row names stays local_only" % _SOURCE_FILE)
+_FILE_REMEDY = ("If this field is legitimate, the owner adds it to VERSION_FILE_SCHEMA in %s; until then this version "
+                "file stays local_only" % _SOURCE_FILE)
+_UNREAD_REMEDY = ("If these entries are legitimate, the owner moves them into what the reader reads (rows as flat "
+                  "objects in one 'kept' list and its 'excluded' list, or in one 'files' list), or has "
+                  "_read_manifest_rows in %s extended to read them; until then every file below this manifest stays "
+                  "local_only" % _SOURCE_FILE)
+
+
+class _Consumed:
+    """The nodes of a parsed licence manifest that its reader consumed (review round 7, C1: the consumed-node rule).
+
+    The reader records each place it reads: ``take(parent, key)`` -- a key of an object or an index of a list -- and,
+    for a value it reads as a whole (a flat licence object below a licence key, a list of labels, a summary of counts),
+    ``whole=True``.  ``unread(data)`` then walks the whole parsed manifest (iteratively: no depth raises) and lists the
+    path of every node no reader step took: a row inside a row (or anything in a row that could name a file of its
+    own), an object in a place nobody reads, a section nobody reads.  Any such node makes the manifest invalid
+    (``_read_manifest_rows``): it could hold a licence or an exclusion that would otherwise be lost."""
+
+    def __init__(self) -> None:
+        self.slots: Set[Tuple[int, Any]] = set()
+        self.whole: Set[int] = set()
+
+    def take(self, parent: Any, key: Any, *, whole: bool = False) -> None:
+        self.slots.add((id(parent), key))
+        if whole:
+            self.whole.add(id(parent[key]))
+
+    def take_row(self, parent: Any, key: Any) -> None:
+        """A row at ``parent[key]``: the row itself, each scalar field of an object row, and each object or list in
+        it that cannot name a file of its own (``_could_name_a_file``): the row's judge reads those (its licence
+        fields, ``_row_restrictions`` and the row schema: restriction only, for the row's own file).  An object or
+        list in the row that could name another file -- a row inside the row, a 'kept' / 'excluded' section in it,
+        a path -- is not read: what it says of that file would be lost.  Nor is a scalar field that is a row or a
+        section of its own (review round 8, D2): one under a key naming a '.json' file (``'<file>.json': 'CC BY-NC
+        4.0'``, a ``{file: licence}`` row inside the row) or under a section or container key that is no status key
+        (``'excluded': '<file>'``, ``'rows': ...``; 'kept': true and 'include': 'yes' stay the row's own status).
+        Since review round 9 only a text under a section key is such a row: a boolean, a number or null there
+        ('excluded': false, 'versions': 1) names no file, so it stays the row's own field, outside the row schema
+        (the row closes its own file)."""
+        self.take(parent, key)
+        raw = parent[key]
+        if not isinstance(raw, Mapping):
+            return
+        for k, v in raw.items():
+            if not isinstance(v, (Mapping, list)):
+                if not _scalar_is_a_row(k, v):
+                    self.take(raw, k)
+            elif not _could_name_a_file(k, v):
+                self.take(raw, k, whole=True)
+
+    def unread(self, data: Any) -> List[Tuple[str, Any]]:
+        out: List[Tuple[str, Any]] = []
+        stack: List[Tuple[str, Any]] = [("", data)]
+        while stack:
+            where, node = stack.pop()
+            if id(node) in self.whole or not isinstance(node, (Mapping, list)):
+                continue
+            items = list(node.items()) if isinstance(node, Mapping) else list(enumerate(node))
+            todo: List[Tuple[str, Any]] = []
+            for k, v in items:
+                sub = ("%s[%d]" % (where, k)) if isinstance(node, list) else ("%s.%s" % (where, k) if where else str(k))
+                if (id(node), k) not in self.slots:
+                    out.append((sub, v))
+                elif isinstance(v, (Mapping, list)):
+                    todo.append((sub, v))
+            stack.extend(reversed(todo))
+        return out
+
+
+def _flat(v: Any) -> bool:
+    """An object or list holding only scalars (no object or list inside)."""
+    vals = v.values() if isinstance(v, Mapping) else v
+    return all(not isinstance(x, (Mapping, list)) for x in vals)
+
+
+def _reads_as_licence(key: Any) -> bool:
+    """A row field ``_row_licences`` reads as a licence: one of ``LICENCE_KEYS`` (any case) or any '*licen*' field."""
+    kl = str(key).lower()
+    return kl in LICENCE_KEYS or "licen" in kl
+
+
+_ROW_SECTION_KEYS = frozenset(KEPT_SECTIONS + EXCLUDED_SECTIONS + _CONTAINER_KEYS)
+
+
+def _key_text(key: Any) -> str:
+    """A key as the reader compares it with its own key names: NFKC, case folded, surrounding space dropped."""
+    return unicodedata.normalize("NFKC", str(key)).strip().casefold()
+
+
+def _json_path_text(s: Any) -> bool:
+    """True for a text naming a '.json' file once percent escapes are decoded, invisible characters dropped and NFKC
+    applied (``_loose_relpath``); a URL ('://') never."""
+    t = str(s)
+    return "://" not in t and unicodedata.normalize("NFKC", _loose_relpath(t)).endswith(".json")
+
+
+def _scalar_is_a_row(key: Any, value: Any = "") -> bool:
+    """True when a scalar field of a row is no field of that row but a row or a section of its own (review round 8,
+    D2): its key names a '.json' file (``_json_path_text``: a ``{file: licence}`` row inside the row), or it is a
+    text under a section or container key (``_ROW_SECTION_KEYS``: 'excluded', 'skipped', 'rows', 'files' ...) that
+    is no status key (``_STATUS_KEYS``: 'kept': true and 'include': 'yes' are the row's own status).  The reader never
+    reads such a field as what it says, so the consumed-node rule leaves it unread (the manifest is invalid).  A
+    boolean, a number or null under a section key names no file (review round 9): it is the row's own field, outside
+    the row schema, so the row closes its own file."""
+    kt = _key_text(key)
+    return _json_path_text(key) or (isinstance(value, str) and kt in _ROW_SECTION_KEYS and kt not in _STATUS_KEYS)
+
+
+def _could_name_a_file(key: Any, value: Any) -> bool:
+    """True when the object or list ``value`` below the row field ``key`` could name a file of its own (review round
+    7, C1), anywhere inside it, by any identification the manifest reader itself uses for a row (``_make_row`` and
+    ``match_manifest``; review round 8, D1): a key or text naming a '.json' path (escapes decoded, invisible
+    characters dropped, NFKC; no URL), a row section or container ('kept', 'excluded', 'rows', 'files', 'versions'
+    ...) that is not empty, or an object the reader would read as a row -- a path field (``PATH_KEYS`` holding text;
+    the 'name' of a licence object below a licence field is its licence), a digest (any of ``_SHA_KEYS`` holding
+    text: 'sha256', 'sha', 'hash', 'checksum', 'digest' ...), or a title (``_TITLE_KEYS``: 'title', 'book_title',
+    'index_title') with a version title (``_VTITLE_KEYS``: 'versionTitle', 'version_title', 'version').  Keys are
+    compared as the reader compares them (any case; NFKC too, so a full-width spelling counts)."""
+    stack: List[Tuple[Any, Any, bool]] = [(key, value, _reads_as_licence(key))]
+    sha_keys, title_keys, vtitle_keys = set(_SHA_KEYS), set(_TITLE_KEYS), set(_VTITLE_KEYS)
+    while stack:
+        k, v, in_licence = stack.pop()
+        if k is not None and (_json_path_text(k) or (_key_text(k) in _ROW_SECTION_KEYS
+                                                     and isinstance(v, (Mapping, list)) and len(v) > 0)):
+            return True
+        if isinstance(v, str):
+            if _json_path_text(v):
+                return True
+        elif isinstance(v, Mapping):
+            texts = {_key_text(kk) for kk, vv in v.items() if isinstance(vv, str) and vv.strip()}
+            if any(p in texts for p in PATH_KEYS if not (in_licence and p == "name")):
+                return True
+            if texts & sha_keys or (texts & title_keys and texts & vtitle_keys):
+                return True
+            stack.extend((kk, vv, _reads_as_licence(kk)) for kk, vv in v.items())
+        elif isinstance(v, list):
+            stack.extend((None, x, in_licence) for x in v)
+    return False
+
+
+def _top_value_read(key: Any, v: Any) -> bool:
+    """True when the manifest-level pass reads the top-level value ``v`` whole (``_read_manifest_rows``): a scalar
+    (judged as a licence label, rights text or free text); below a manifest licence key a licence object, a list of
+    labels or licence objects, or a summary of labels with their counts; below 'counts' an object of counts."""
+    if not isinstance(v, (Mapping, list)):
+        return True
+    kl = str(key).lower()
+    if kl in _MANIFEST_LICENCE_KEYS:
+        if isinstance(v, Mapping):
+            return _flat(v)
+        return all(not isinstance(x, (Mapping, list)) or (isinstance(x, Mapping) and _flat(x)) for x in v)
+    return kl == "counts" and isinstance(v, Mapping) and _flat(v)
+
+
+def _unread_problem(name: str, unread: Sequence[Tuple[str, Any]]) -> str:
+    """The visible reason of the consumed-node rule (review round 7, C1 / S5): the file, the JSON path and value of the
+    first nodes nobody reads, the remedy, then the rule (review round 8: the remedy comes before the rule, so a
+    display that cuts a long reason keeps it)."""
+    from ..exports import _schema_shown, ascii_shown
+    shown = "; ".join("%s (%s)" % (ascii_shown(w), _schema_shown(v)) for w, v in unread[:3])
+    more = " (and %d more)" % (len(unread) - 3) if len(unread) > 3 else ""
+    return R.scrub_paths(
+        "%s holds %d entr%s the manifest reader does not read: %s%s. %s (rule: every object, list and value of a "
+        "licence manifest is read; a row, a section or a path inside a row, or a section nobody reads, could hold a "
+        "licence or an exclusion that would be lost)"
+        % (name, len(unread), "y" if len(unread) == 1 else "ies", shown, more, _UNREAD_REMEDY))
+
+
+#: A sha256 digest inside a text (64 hexadecimal digits, any case, with no hexadecimal digit on either side).
+_HEX64_IN_TEXT_RE = re.compile(r"(?<![0-9A-Fa-f])[0-9A-Fa-f]{64}(?![0-9A-Fa-f])")
+#: The key names of the known row schema (``MANIFEST_ROW_SCHEMA``), as ``_key_text`` gives them: a key spelt so is a
+#: field of the row, never a name of another file (``_row_other_strings``).
+_ROW_FIELD_NAMES = frozenset(_key_text(k) for k in PATH_KEYS + LICENCE_KEYS + _SHA_KEYS + _TITLE_KEYS + _VTITLE_KEYS
+                             + _STATUS_KEYS)
+
+
+def _first_key(row: Mapping[str, Any], keys: Sequence[str]) -> Optional[Any]:
+    """The key of ``row`` whose text ``_first_str`` reads for ``keys`` (the row's own digest, title or version
+    title), or None."""
+    for key in keys:
+        for k, v in row.items():
+            if str(k).lower() == key:
+                if isinstance(v, str) and v.strip():
+                    return k
+                break
+    return None
+
+
+def _same_identification(a: Any, b: Any, digest: bool) -> bool:
+    """True when two texts give the same identification: digests in any case, titles once NFKC, case and every
+    character but letters and digits are set aside (``_squashed_name``)."""
+    if digest:
+        return str(a).strip().lower() == str(b).strip().lower()
+    sa = _squashed_name(a)
+    return bool(sa) and sa == _squashed_name(b)
+
+
+def _row_other_strings(row: ManifestRow) -> List[Tuple[str, str]]:
+    """``[(where, text)]``: every text of a manifest row that is not the row's own identification (review round 8,
+    D2), keys included, at any depth: the value of a ``{file: licence}`` row; in an object row every key outside the
+    known row schema, every string value except the row's own identification, and every key and string inside its
+    objects and lists.  The row's own identification is (review round 9): the values of its path fields proper
+    (``PATH_KEYS``; another value ending in '.json' -- prose, a comma list under any key -- is judged like any text),
+    its digest (the first of ``_SHA_KEYS``), its title and version title only when it holds both (a title alone is no
+    identification the reader uses: the first of ``_TITLE_KEYS`` and of ``_VTITLE_KEYS``), and a value under another
+    of those keys that repeats the first of its kind ('version' equal to 'versionTitle', 'index_title' equal to
+    'title', 'hash' equal to 'sha256' in another case).  Such a text that is a digest other than the row's own, or
+    that names another file of the folder, is a statement about that other file the reader does not read
+    (``_stray_digest_problem``, ``_other_file_problem``)."""
+    raw = row.raw
+    if isinstance(raw, str):
+        return [("(value)", raw)] if row.paths and row.paths[0][0] == "(key)" else []
+    if not isinstance(raw, Mapping):
+        return []
+    own = {str(k) for k, _ in _row_paths(raw) if str(k).lower() in PATH_KEYS}
+    sk, tk, vk = _first_key(raw, _SHA_KEYS), _first_key(raw, _TITLE_KEYS), _first_key(raw, _VTITLE_KEYS)
+    firsts = [(sk, _SHA_KEYS, True)] + ([(tk, _TITLE_KEYS, False), (vk, _VTITLE_KEYS, False)]
+                                        if tk is not None and vk is not None else [])
+    for first, keys, digest in firsts:
+        if first is None:
+            continue
+        own.add(str(first))
+        own.update(str(k) for k, v in raw.items() if str(k).lower() in keys and isinstance(v, str)
+                   and _same_identification(v, raw[first], digest))
+    out: List[Tuple[str, str]] = []
+    stack: List[Tuple[str, Any, Any, int]] = [(str(k), k, v, 0) for k, v in reversed(list(raw.items()))]
+    while stack:
+        where, k, v, depth = stack.pop()
+        if k is not None and (depth > 0 or _key_text(k) not in _ROW_FIELD_NAMES):
+            out.append((where + " (key)", str(k)))
+        if isinstance(v, str):
+            if depth > 0 or str(k) not in own:
+                out.append((where, v))
+        elif isinstance(v, Mapping):
+            stack.extend(("%s.%s" % (where, kk), kk, vv, depth + 1) for kk, vv in reversed(list(v.items())))
+        elif isinstance(v, list):
+            stack.extend(("%s[%d]" % (where, i), None, x, depth + 1) for i, x in reversed(list(enumerate(v))))
+    return out
+
+
+def _stray_digest_problem(name: str, rows: Sequence[ManifestRow], top: Sequence[Tuple[str, str]] = ()
+                          ) -> Optional[str]:
+    """Why a manifest holds a digest the reader does not read (review round 8, D2), or None: a row text other than
+    the row's own digest (``_row_other_strings``) that holds a sha256 other than the row's ('excluded_sha256': '<the
+    digest of another file>', ``{"<digest>": "CC BY-NC 4.0"}``; since review round 9 also inside a longer text,
+    'sha256:<digest>', 'duplicate of <digest>', NFKC applied), or any sha256 in a text of the manifest's top level
+    (``top``).  A digest names a file, so the text is a statement about other content that would be lost: the
+    manifest is invalid (every file below it local_only)."""
+    from ..exports import _schema_shown, ascii_shown
+    found: List[str] = []
+    for r in rows:
+        for where, text in _row_other_strings(r):
+            if any(h.group(0).lower() != (r.sha256 or "") for h in _HEX64_IN_TEXT_RE.finditer(
+                    unicodedata.normalize("NFKC", text))):
+                found.append("%s, %s = %s" % (ascii_shown(r.describe()), ascii_shown(where), _schema_shown(text)))
+    for where, text in top:
+        if _HEX64_IN_TEXT_RE.search(unicodedata.normalize("NFKC", text)):
+            found.append("(top level) %s = %s" % (ascii_shown(where), _schema_shown(text)))
+    if not found:
+        return None
+    more = " (and %d more)" % (len(found) - 3) if len(found) > 3 else ""
+    return R.scrub_paths(
+        "%s holds a sha256 digest that is not the digest of the row holding it: %s%s. %s (rule: a digest names a file; "
+        "a row or a top-level text holding another file's digest states something about that file that the reader "
+        "does not read)" % (name, "; ".join(found[:3]), more, _UNREAD_REMEDY))
+
+
+#: A word of a text that could name a file on its own (review round 9): letters, digits, '_', '.', '-', '/', '~' and
+#: '%' (searched in the text as ``_loose_relpath_text`` gives it).
+_NAME_TOKEN_RE = re.compile(r"[\w.\-/~%]+")
+#: The shortest title + versionTitle (letters and digits) searched for inside a longer text.
+_MIN_NAME_INSIDE = 8
+#: How far before a '.json' ending a name with spaces may start, beyond the longest path form of the folder.
+_NAME_MARGIN = 16
+
+
+class _FileNames:
+    """The ways a text of a manifest row can name one of the version files below the manifest's folder, as the
+    matcher ties rows (``match_manifest``): a relative path or its tail of whole segments, with or without '.json'
+    (the path forms ``norm_relpath`` and ``_loose_relpath`` give), or the file's title and versionTitle together
+    (``_squashed_name``).  ``lookup`` gives the files the most specific form names when the whole text is that form
+    (several when that form is shared: a file name borne by several files names all of them, as an ambiguous row
+    does); ``mentions`` also finds the names inside a longer text (review round 9)."""
+
+    def __init__(self, files: Sequence[Any]) -> None:
+        self.by_form: Dict[str, Set[int]] = {}
+        #: squashed title + versionTitle forms of at least ``_MIN_NAME_INSIDE`` characters, by their first characters
+        self.by_head: Dict[str, List[Tuple[str, Set[int]]]] = {}
+        for i, f in enumerate(files):
+            segs = [s for s in str(f.key).split("/") if s]
+            for j in range(len(segs)):
+                tail = "/".join(segs[j:])
+                self.by_form.setdefault(tail, set()).add(i)
+                if tail.endswith(".json") and len(tail) > len(".json"):
+                    self.by_form.setdefault(tail[:-len(".json")], set()).add(i)
+            data = f.data if isinstance(f.data, Mapping) else {}
+            t, vt = _squashed_name(data.get("title")), _squashed_name(data.get("versionTitle"))
+            if t and vt:
+                for form in (t + vt, vt + t):
+                    self.by_form.setdefault("\x00" + form, set()).add(i)
+        heads: Dict[str, Dict[str, Set[int]]] = {}
+        for form, idx in self.by_form.items():
+            if form.startswith("\x00") and len(form) - 1 >= _MIN_NAME_INSIDE:
+                heads.setdefault(form[1:_MIN_NAME_INSIDE + 1], {})[form[1:]] = idx
+        self.by_head = {h: list(d.items()) for h, d in heads.items()}
+        self.window = min(512, max((len(f) for f in self.by_form if not f.startswith("\x00")), default=0)
+                          + _NAME_MARGIN)
+        #: the file names ('<name>.json') and folder names of the path forms, and their lengths, longest first
+        #: (``_path_ending_at``)
+        self.base_names: Set[str] = set()
+        self.dir_names: Set[str] = set()
+        for form in self.by_form:
+            if not form.startswith("\x00") and form.endswith(".json"):
+                segs = form.split("/")
+                self.base_names.add(segs[-1])
+                self.dir_names.update(segs[:-1])
+        self.base_lengths = sorted({len(n) for n in self.base_names}, reverse=True)
+        self.dir_lengths = sorted({len(n) for n in self.dir_names}, reverse=True)
+
+    def mentions(self, text: Any) -> Set[int]:
+        """The files a text names, whole (``lookup``) or inside a longer text (review round 9): a word holding '/',
+        '\\', '_', '-' or a '.json' ending that names a file ('onkelos_genesis.json is CC BY-NC too', 'a.json,
+        b.json', 'Onkelos/onkelos_genesis withdrawn'); a path or file name with spaces that ends in '.json', read from
+        the start of the text or after any character that is no letter, digit, '.', '_' or '-' ('Leave out Torat
+        Emet.json': the longest form a file bears); and a file's title and versionTitle written together inside the
+        text ('Onkelos Genesis (Synthetic Edition) withdrawn', letters and digits only, at least
+        ``_MIN_NAME_INSIDE``).  The text is read once escapes are decoded and invisible characters dropped
+        (``_loose_relpath_text``), as written and with NFKC applied (a full-width spelling).  A single word without
+        those characters ('merged') and a file stem with spaces and without '.json' inside prose ('superseded by
+        Mikraot Gedolot') are not read as names.  Time: linear in the text; a name is looked for only in the last
+        ``window`` characters of a word or of the text (``_tail``), and a '.json' ending is followed back only while
+        it spells a known file and folder name (``_path_ending_at``)."""
+        out = self._bounded_lookup(str(text), 3 * self.window)       # as written: its escapes are not yet decoded
+        nfc = _loose_relpath_text(text)
+        for low in dict.fromkeys((nfc, unicodedata.normalize("NFKC", nfc).casefold())):
+            if low != nfc:
+                out |= self._bounded_lookup(low, self.window)
+            for tok in _NAME_TOKEN_RE.findall(low):
+                tok = tok.rstrip(".")
+                if tok and (tok.endswith(".json") or any(c in tok for c in "/_-")):
+                    out |= self._bounded_lookup(tok, self.window)
+            for m in re.finditer(r"\.json(?![\w-])", low):
+                out |= self._path_ending_at(low, m.end())
+        sq = _squashed_name(text)
+        for i in range(len(sq) - _MIN_NAME_INSIDE + 1):
+            for form, idx in self.by_head.get(sq[i:i + _MIN_NAME_INSIDE], ()):
+                if sq.startswith(form, i):
+                    out |= idx
+        return out
+
+    @staticmethod
+    def _tail(t: str, limit: int) -> str:
+        """``t`` when it is at most ``limit`` characters long; else its end from the first '/' or '\\' within its last
+        ``limit`` characters (its last ``limit`` characters when there is none).  ``_path_lookup`` finds a path form
+        only at the end of a text, and no form is longer than ``window``, so a longer text is looked up by its end (a
+        time bound: ``_path_lookup`` tries every tail of segments)."""
+        if len(t) <= limit:
+            return t
+        cut = len(t) - limit
+        j = min((k for k in (t.find("/", cut), t.find("\\", cut)) if k >= 0), default=-1)
+        return t[j:] if j >= 0 else t[cut:]
+
+    def _path_ending_at(self, low: str, e: int) -> Set[int]:
+        """The files of the longest path form (``by_form``, as ``norm_relpath`` reads a path) that ``low`` holds as a
+        name ending at ``e`` (just after '.json') and starting at the start of the text or after a character that is
+        no letter, digit, '.', '_' or '-' (a name with spaces: 'Leave out Torat Emet.json').  The file name is
+        looked up among the known file names by their lengths, then the folders before it one segment at a time
+        while the longer form is known, so the time per name is bounded by the number of name lengths and the
+        folder's longest path form (``window``)."""
+        lo = max(0, e - self.window)
+
+        def starts_name(i: int) -> bool:
+            return i == 0 or not (low[i - 1].isalnum() or low[i - 1] in "._-")
+
+        def known(t: str, names: Set[str]) -> Optional[str]:
+            if t in names:
+                return t
+            n = norm_relpath(t) if not t.isascii() else t
+            return n if n in names else None
+
+        for size in self.base_lengths:
+            st = e - size
+            if st < lo or not starts_name(st) or "/" in low[st:e]:
+                continue
+            tail = known(low[st:e], self.base_names)
+            if tail is None:
+                continue
+            pos = st - 1                                  # the '/' before the form found so far, if any
+            while pos >= lo and low[pos] == "/":
+                prev = low.rfind("/", lo, pos)
+                seg_start = prev + 1 if prev >= 0 else lo
+                seg = low[seg_start:pos]
+                segn = seg if seg in (".", "..") else seg.rstrip(" .")
+                if not segn.isascii():
+                    segn = norm_relpath(segn)
+                if segn in ("", "."):                     # dropped by ``norm_relpath`` ('a//b.json', 'a/./b.json')
+                    if prev < 0:
+                        break
+                    pos = prev
+                    continue
+                if prev >= 0 and segn + "/" + tail in self.by_form:
+                    tail, pos = segn + "/" + tail, prev   # a whole folder name: try the folder before it
+                    continue
+                for size_d in self.dir_lengths:            # a name starting inside this folder name
+                    k = len(segn) - size_d
+                    if k >= 0 and starts_name(seg_start + k):
+                        d = known(segn[k:], self.dir_names)
+                        if d is not None and d + "/" + tail in self.by_form:
+                            tail = d + "/" + tail
+                            break
+                break
+            return set(self.by_form.get(tail, ()))
+        return set()
+
+    def lookup(self, text: Any) -> Set[int]:
+        return self._path_lookup(text) | self._title_lookup(text)
+
+    def _path_lookup(self, text: Any) -> Set[int]:
+        """The files the most specific path form ending the text names (its whole path or a tail of segments)."""
+        out: Set[int] = set()
+        for form in dict.fromkeys((norm_relpath(text), _loose_relpath(text))):
+            segs = [s for s in form.split("/") if s]
+            hit = next((self.by_form["/".join(segs[j:])] for j in range(len(segs))
+                        if "/".join(segs[j:]) in self.by_form), None)
+            if hit:
+                out |= hit
+        return out
+
+    def _title_lookup(self, text: Any) -> Set[int]:
+        """The files whose title and versionTitle together are the whole text (letters and digits)."""
+        sq = _squashed_name(text)
+        return set(self.by_form.get("\x00" + sq, ())) if sq else set()
+
+    def _bounded_lookup(self, text: str, limit: int) -> Set[int]:
+        """``lookup`` with the path forms looked for in the end of the text only (``_tail``; review round 9)."""
+        return self._path_lookup(self._tail(text, limit)) | self._title_lookup(text)
+
+
+def _other_file_problem(name: str, rows: Sequence[ManifestRow], files: Sequence[Any], own: Mapping[int, Set[int]],
+                        top: Sequence[Tuple[str, str]] = ()) -> Optional[str]:
+    """Why a manifest holds a statement about a file that its reader does not read (review round 8, D2), or None: a
+    row text other than the row's own identification (``_row_other_strings``: 'nc_applies_to':
+    '<the stem of another file>', 'also': ['<Title (versionTitle) of another file>'], a key naming another file)
+    that names a version file below the manifest's folder (``_FileNames.mentions``: whole, or inside a longer text
+    since review round 9: 'note': '<file>.json is CC BY-NC 4.0 too') other than the files the row itself names
+    (``own``: row index -> file indices matched, ambiguous, in digest conflict or named restriction-only); or a text
+    of the manifest's top level (``top``: 'note', 'source', a licence field ...; ``Manifest.top_texts``) that names
+    such a file ('Excluded: <file>.json', 'Leave out <path>').  The reader reads no row out of free text."""
+    from ..exports import _schema_shown, ascii_shown
+    names = _FileNames(files)
+    found: List[str] = []
+    for r in rows:
+        mine = own.get(r.index, set())
+        for where, text in _row_other_strings(r):
+            others = sorted(names.mentions(text) - mine)
+            if others:
+                found.append("%s, %s = %s names %s" % (ascii_shown(r.describe()), ascii_shown(where),
+                                                       _schema_shown(text), _schema_shown(files[others[0]].rel)))
+    for where, text in top:
+        others = sorted(names.mentions(text))
+        if others:
+            found.append("(top level) %s = %s names %s" % (ascii_shown(where), _schema_shown(text),
+                                                          _schema_shown(files[others[0]].rel)))
+    if not found:
+        return None
+    more = " (and %d more)" % (len(found) - 3) if len(found) > 3 else ""
+    return R.scrub_paths(
+        "%s holds a text naming a version file of its folder outside a row about that file: %s%s. %s "
+        "(rule: a text that names a file -- by its path, its file name with or without '.json', or its title and "
+        "versionTitle, whole or inside a longer text -- in a row about another file or at the manifest's top level "
+        "states something about that file that the reader does not read)"
+        % (name, "; ".join(found[:3]), more, _UNREAD_REMEDY))
 
 
 def read_manifest_rows(directory: Union[str, Path], manifest_path: Optional[Union[str, Path]] = None) -> Manifest:
@@ -642,13 +1518,20 @@ def _read_manifest_rows(p: Path, man: Manifest) -> Manifest:
         man.invalid.append("%s cannot be read or parsed (%s)" % (p.name, why))
         return man
     rows: List[ManifestRow] = []
+    # review round 7 (C1): every node the reader reads is recorded; any other node makes the manifest invalid (below)
+    used = _Consumed()
 
-    def add_list(items: Iterable[Any], section: str, kept: Optional[bool]) -> None:
-        for e in items:
+    def add_list(items: List[Any], section: str, kept: Optional[bool]) -> None:
+        for i, e in enumerate(items):
+            used.take_row(items, i)
             rows.append(_make_row(len(rows), section, kept, e))
 
-    def add_dict(items: Mapping[str, Any], section: str, kept: Optional[bool]) -> None:
+    def add_dict(items: Mapping[str, Any], section: str, kept: Optional[bool],
+                 only: Optional[Callable[[str], bool]] = None) -> None:
         for k, v in items.items():
+            if only is not None and not only(str(k)):
+                continue
+            used.take_row(items, k)
             rows.append(_make_row(len(rows), section, kept, v, name=str(k)))
 
     def sections_of(obj: Mapping[str, Any]) -> List[Tuple[str, Any, bool]]:
@@ -661,6 +1544,15 @@ def _read_manifest_rows(p: Path, man: Manifest) -> Manifest:
                 found.append((str(k), v, False))
         return found
 
+    # review round 6: the top-level keys whose rows the reader reads (exactly as written); any other section or
+    # container -- a second container beside the first, an 'excluded' section beside a holder of the kept list --
+    # holds rows the reader would ignore, so the manifest is invalid (below)
+    read: Set[str] = set()
+    unread: List[str] = []
+
+    def first_item(obj: Mapping[str, Any], key: str) -> Optional[Tuple[str, Any]]:
+        return next(((str(k), v) for k, v in obj.items() if str(k).lower() == key), None)
+
     if isinstance(data, list):
         man.shape = "list"
         add_list(data, "(list)", None)
@@ -669,13 +1561,17 @@ def _read_manifest_rows(p: Path, man: Manifest) -> Manifest:
         holder = None
         if not any(kept for _, _, kept in secs):
             for k in _CONTAINER_KEYS:
-                v = _ci_get(data, k)
-                if isinstance(v, dict) and any(kept for _, _, kept in sections_of(v)):
-                    holder, secs = k, sections_of(v)
+                item = first_item(data, k)
+                if item is not None and isinstance(item[1], dict) and any(kept for _, _, kept in sections_of(item[1])):
+                    holder, secs = item[0], sections_of(item[1])
                     break
         if any(kept for _, _, kept in secs):
             man.shape, man.has_kept_list = "kept-list", True
+            read.update([holder] if holder else [n for n, _, _ in secs])
+            if holder:
+                used.take(data, holder)
             for name, v, kept in secs:
+                used.take(data[holder] if holder else data, name)
                 section = "%s.%s" % (holder, name) if holder else name
                 if isinstance(v, list):
                     add_list(v, section, kept)
@@ -684,30 +1580,44 @@ def _read_manifest_rows(p: Path, man: Manifest) -> Manifest:
         else:
             container = None
             for k in _CONTAINER_KEYS:
-                v = _ci_get(data, k)
-                if isinstance(v, (list, dict)):
-                    container = (k, v)
+                item = first_item(data, k)
+                if item is not None and isinstance(item[1], (list, dict)):
+                    container = item
                     break
+            if container is not None:
+                used.take(data, container[0])
             if container is not None and isinstance(container[1], list):
                 man.shape = "files-list"
                 add_list(container[1], container[0], None)
             elif container is not None:
                 man.shape = "files-dict"
+                # an object of files: a section inside it ({"files": {"excluded": {...}}}) would be read as a file
+                unread.extend("%s.%s" % (container[0], n) for n, _, _ in sections_of(container[1]))
                 add_dict(container[1], container[0], None)
             else:
                 man.shape = "name-licence"
-                add_dict({k: v for k, v in data.items() if str(k).lower().endswith(".json")}, "(top level)", None)
+                add_dict(data, "(top level)", None, only=lambda k: k.lower().endswith(".json"))
+            if container is not None:
+                read.add(container[0])
+            read.update(n for n, _, _ in secs)
             for name, v, kept in secs:                       # rows left out, without a kept list
+                used.take(data, name)
                 if isinstance(v, list):
                     add_list(v, name, kept)
                 else:
                     add_dict(v, name, kept)
+        row_keys = set(KEPT_SECTIONS) | set(EXCLUDED_SECTIONS) | set(_CONTAINER_KEYS)
+        unread[:0] = [str(k) for k in data if str(k).lower() in row_keys and str(k) not in read]
+        for k, v in data.items():
+            if str(k).lower() in row_keys and not isinstance(v, (Mapping, list)):
+                used.take(data, k)                   # a section holding a scalar: ``_manifest_shape_problems``
     else:
         man.shape = "unreadable"
         man.problems.append("%s holds a JSON %s, not rows: the files below its folder are local_only"
                             % (p.name, type(data).__name__))
         man.invalid.append("%s holds a JSON %s, not an object or a list of rows" % (p.name, type(data).__name__))
         return man
+    read_shape = man.shape          # the shape the rows were read in (the file-key check below depends on it)
     if not man.has_kept_list and any(r.kept is True for r in rows):
         man.shape, man.has_kept_list = "status-rows", True
     for r in rows:
@@ -716,27 +1626,148 @@ def _read_manifest_rows(p: Path, man: Manifest) -> Manifest:
         elif not r.licences:
             man.problems.append("manifest %s has no licence" % r.describe())
     man.invalid.extend(_manifest_shape_problems(data, rows, p.name))
+    if unread:
+        man.invalid.append("%s holds rows in %s, which the manifest reader does not read beside the %s it reads (an "
+                           "exclusion or a licence there would be lost)" % (
+                               p.name, ", ".join(repr(u) for u in unread), "kept list" if man.has_kept_list else
+                               "rows"))
     if duplicates:
         man.invalid.append("%s gives the key %r more than once in one object (only the last would count: a "
                            "licence or an exclusion could be lost)" % (p.name, duplicates[0]))
     if isinstance(data, dict):
-        from ..exports import LICENCE_RESTRICTED, licence_verdict
+        from ..exports import LICENCE_OPEN, LICENCE_RESTRICTED, is_url, judged_forms, licence_verdict
         section_keys = set(KEPT_SECTIONS) | set(EXCLUDED_SECTIONS) | set(_CONTAINER_KEYS)
         for k, v in data.items():
             kl = str(k).lower()
             if kl in section_keys or kl.endswith(".json"):
                 continue
+            if _top_value_read(k, v):
+                used.take(data, k, whole=isinstance(v, (Mapping, list)))
+            ks = str(k)
+            rights = bool(_RIGHTS_FIELD_RE.search(kl))
+            # a top-level key or yes / no flag stating a restriction, and flags or keys stating one at any depth
+            # ({"noncommercial": true}, {"rights": {"CC BY-NC 4.0": [...]}}): restriction only, for every file
+            man.restrictions.extend(_flag_and_key_restrictions(
+                ks, v, label_keys=kl in _MANIFEST_LICENCE_KEYS or rights, primary=kl in _MANIFEST_LICENCE_KEYS))
+            judged: Set[str] = set()
             if kl in _MANIFEST_LICENCE_KEYS:
-                texts = _strings_in(v)
+                # Every string that is no URL is a manifest-level label, judged in full (restriction only).  A URL
+                # beside one (a licence object's 'url') accompanies it and is judged on its path (an NC / ND deed
+                # closes); a URL that is the field's only text is judged in full (unknown: closes every file).  A
+                # map of labels to counts ({"licenses": {"Public Domain": 38, "CC-BY-NC": 5}}: a summary of the
+                # files' labels) gives its keys as the labels.  In a summary under a plural key ('licences',
+                # 'licenses' ...) an open label adds nothing (it cannot close, and a summary establishes no file's
+                # licence); every other label of it is judged in full.
+                counts = isinstance(v, Mapping) and bool(v) and all(
+                    isinstance(x, (int, float)) and not isinstance(x, bool) for x in v.values())
+                strings = [str(x).strip() for x in v if str(x).strip()] if counts else _strings_in(v)
+                texts = [t for t in strings if not is_url(t)]
+                urls = [t for t in strings if is_url(t)]
+                if not texts:
+                    texts, urls = urls, []
                 if not texts and v is not None and not (isinstance(v, str) and not v.strip()):
                     man.invalid.append("%s: manifest-level licence field %r holds a JSON %s that is not a licence "
-                                       "label" % (p.name, str(k), type(v).__name__))
-                man.restrictions.extend((str(k), t) for t in texts)
-            elif _RIGHTS_FIELD_RE.search(kl):
-                man.restrictions.extend((str(k), t) for t in _strings_in(v)
-                                        if licence_verdict(t)[0] == LICENCE_RESTRICTED)
+                                       "label" % (p.name, ks, type(v).__name__))
+                judged.update(texts)
+                if kl in _MANIFEST_SUMMARY_KEYS:
+                    texts = [t for t in texts if licence_verdict(t)[0] != LICENCE_OPEN]
+                man.restrictions.extend((ks, t) for t in texts)
+                for u in urls:
+                    f = next((f for f in judged_forms(u) if licence_verdict(f)[0] == LICENCE_RESTRICTED), None)
+                    if f:
+                        man.restrictions.append((ks, f))
+            else:
+                # a rights field (notes, terms, copyright ...) restricts every file when its text is restricted; any
+                # other field ('description', 'source', a nested {'rights': {'license': ...}}) when it states an
+                # explicit restriction or nests a licence label that is not open (``_value_restrictions``)
+                # ({"license_terms": {"all": "<URL>"}}: an object below a key naming a licence is a licence object)
+                ctx = "licence" if _licence_object(ks, v) else "rights" if rights else "text"
+                man.restrictions.extend(_value_restrictions(ks, v, context=ctx)[0])
+    # the known schema of a manifest's top level (``MANIFEST_TOP_SCHEMA``; rows are checked one by one, ``_make_row``)
+    problem = _manifest_schema_problem(data, read_shape, p.name)
+    if problem:
+        man.invalid.append(problem)
+    # the consumed-node rule (review round 7, C1): a node of the manifest that no step above read
+    not_read = used.unread(data)
+    if not_read:
+        man.invalid.append(_unread_problem(p.name, not_read))
+    # review round 8 (D2): a digest in a row that is not the row's own names other content (the texts of a row that
+    # name another file of the folder are checked where the files are known: ``_Evidence.context``)
+    man.top_texts = _top_texts(data)
+    stray = _stray_digest_problem(p.name, rows, man.top_texts)
+    if stray:
+        man.invalid.append(stray)
+    climbing = _climbing_problem(p.name, rows)
+    if climbing:
+        man.invalid.append(climbing)
     man.rows = rows
     return man
+
+
+def _climbs_out(value: Any) -> bool:
+    """True when a relative path climbs out of the folder it is relative to ('../Onkelos/<file>.json',
+    'a/../../b.json'): its '..' segments go above its first segment.  An absolute path or a URL never does (review
+    round 9)."""
+    v = str(value).strip()
+    if not v or _looks_absolute(v) or "://" in v:
+        return False
+    depth = 0
+    for seg in _loose_relpath(v).split("/"):
+        if seg == "..":
+            depth -= 1
+            if depth < 0:
+                return True
+        elif seg not in ("", "."):
+            depth += 1
+    return False
+
+
+def _climbing_rows(rows: Sequence[ManifestRow]) -> List[Tuple[ManifestRow, str, str]]:
+    """``[(row, field, path)]``: each path of a row that climbs out of the manifest's folder (``_climbs_out``)."""
+    return [(r, fld, v) for r in rows for fld, v in r.paths if _climbs_out(v)]
+
+
+def _climbing_problem(name: str, rows: Sequence[ManifestRow]) -> Optional[str]:
+    """Why a manifest holds a row the reader cannot apply below its own folder (review round 9), or None: a row whose
+    path climbs out of the manifest's folder ('../Onkelos/<file>.json').  The reader matches a manifest's rows only
+    against the files below its folder, so what such a row says (a licence, an exclusion) would be lost: the manifest
+    is invalid, and the row is applied, restriction only, to the file it names when that file is loaded with it
+    (``_Evidence``)."""
+    from ..exports import _schema_shown, ascii_shown
+    found = ["%s, %s = %s" % (ascii_shown(r.describe()), ascii_shown(fld), _schema_shown(v))
+             for r, fld, v in _climbing_rows(rows)]
+    if not found:
+        return None
+    more = " (and %d more)" % (len(found) - 3) if len(found) > 3 else ""
+    return R.scrub_paths(
+        "%s holds a row whose path climbs out of the manifest's folder: %s%s. The owner moves the row into a licence "
+        "manifest at or above that file's folder; until then every file below this manifest stays local_only and the "
+        "file the row names is judged by the row restriction only (rule: a manifest's rows apply to the files below "
+        "its own folder; a row naming a file elsewhere would be lost)" % (name, "; ".join(found[:3]), more))
+
+
+def _top_texts(data: Any) -> List[Tuple[str, str]]:
+    """``[(JSON path, text)]``: every text of a manifest's top level outside its rows (review round 9): the value of
+    each field that is no section, container or key naming a file ('note', 'source', 'generated', a licence field),
+    and every key and text inside such a field (walked iteratively).  ``_other_file_problem`` checks that none
+    names a version file: the reader reads no row out of free text."""
+    if not isinstance(data, Mapping):
+        return []
+    row_keys = set(KEPT_SECTIONS) | set(EXCLUDED_SECTIONS) | set(_CONTAINER_KEYS)
+    out: List[Tuple[str, str]] = []
+    stack: List[Tuple[str, Any, bool]] = [(str(k), v, False) for k, v in reversed(list(data.items()))
+                                          if str(k).lower() not in row_keys and not _json_path_text(k)]
+    while stack:
+        where, v, nested = stack.pop()
+        if isinstance(v, str):
+            out.append((where, v))
+        elif isinstance(v, Mapping):
+            for kk, vv in reversed(list(v.items())):
+                stack.append(("%s.%s" % (where, kk), vv, True))
+            out.extend(("%s.%s (key)" % (where, kk), str(kk)) for kk in v)
+        elif isinstance(v, list):
+            stack.extend(("%s[%d]" % (where, i), x, True) for i, x in reversed(list(enumerate(v))))
+    return out
 
 
 def read_manifest(directory: Union[str, Path]) -> Tuple[Dict[str, str], List[str]]:
@@ -916,29 +1947,303 @@ def _walk_dict(rec: R.VersionRecord, node: Dict[str, Any], file_book: Optional[s
         rec.sections[where] = strip_html(_flatten(val))
 
 
-#: Top-level fields of a version file that hold the text or its structure (never read as rights statements).
-_TEXT_FIELDS = frozenset({"text", "versions", "schema", "sectionnames"})
+#: A node of a version file's ``schema`` (a book with named parts: Targum Jerusalem's Genesis ... Deuteronomy).
+_SCHEMA_NODE = schema_map({"heTitle": SCHEMA_TEXT, "enTitle": SCHEMA_TEXT, "key": SCHEMA_TEXT,
+                           "nodes": schema_list(schema_ref("node"))})
+_VERSION_FILE_REFS = {"node": _SCHEMA_NODE}
+_LANGUAGE_CODE = schema_pattern(r"[a-z]{2,3}")
+#: A version file's ``languageFamilyName``: the real files give 'hebrew'; the languages of this layer are accepted too.
+#: Any other word ('private', 'yiddish') closes (owner decision 13).
+_LANGUAGE_FAMILY = schema_enum("hebrew", "aramaic", "english", "greek", "latin")
+#: The known schema of a Sefaria version file (review round 5, repair 5; ``exports.schema_findings``): exactly the
+#: keys and value forms of the real version files (the 76 files of the research corpus and the owner's Targum folder,
+#: Dec 2026).  ``text`` (exactly that key, at the top level) is the text, not metadata; ``versions`` is the list of
+#: [versionTitle, versionSource] pairs of a merged export (always local-only).  Any other key ('License', 'licence',
+#: 'Text', 'rights', 'versionStatus', 'licenseVetted'), another value form (a status other than 'locked', an object
+#: where a label belongs) or deeper nesting makes the record local-only (``registry.RIGHTS_LICENCE``).
+VERSION_FILE_SCHEMA = schema_map({
+    "title": SCHEMA_TEXT, "heTitle": SCHEMA_TEXT, "categories": schema_list(SCHEMA_TEXT),
+    "language": _LANGUAGE_CODE, "actualLanguage": _LANGUAGE_CODE, "languageFamilyName": _LANGUAGE_FAMILY,
+    "versionTitle": SCHEMA_TEXT, "versionTitleInHebrew": SCHEMA_TEXT, "versionSource": SCHEMA_TEXT,
+    "versionNotes": SCHEMA_TEXT, "versionNotesInHebrew": SCHEMA_TEXT, "license": SCHEMA_LABEL,
+    "status": schema_enum("locked"), "isSource": SCHEMA_BOOL, "isPrimary": SCHEMA_BOOL,
+    "digitizedBySefaria": SCHEMA_BOOL, "direction": schema_enum("rtl", "ltr"), "sectionNames": schema_list(SCHEMA_TEXT),
+    "priority": SCHEMA_NUMBER, "purchaseInformationImage": SCHEMA_URL, "purchaseInformationURL": SCHEMA_URL,
+    "schema": schema_ref("node"), "versions": schema_list(schema_list(SCHEMA_TEXT)), "text": SCHEMA_DATA,
+})
+#: Top-level fields of a version file that hold the text, compared exactly ('Text', 'VERSIONS' are unknown keys and
+#: close): never read as rights statements.  ``text`` is data; ``versions`` must still be a list of [versionTitle,
+#: versionSource] string pairs (``VERSION_FILE_SCHEMA``), and a file holding it is a merged export, always local-only.
+_TEXT_FIELDS = frozenset({"text", "versions"})
+#: Attributes of an HTML tag whose values are links or text ('<a href="...">', '<img alt="...">'): each value is
+#: judged as a string of its own (``_value_restrictions`` with ``html``).
+_TAG_ATTR = re.compile(r"""\b(?:href|src|title|alt|cite|data-[\w-]+)\s*=\s*"""
+                       r"""(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""", re.I)
+
+
+#: An HTML tag that names the licence or rights of the text by an attribute (review round 5, repair 5; widened in
+#: round 6): '<link rel="license" href=...>', '<a rel="dc:rights" ...>', '<a property="cc:license" ...>', '<meta
+#: name="dcterms.license" content=...>', '<span itemprop="license">'.  Its target is the licence of the text, judged
+#: by ``_raw_html_restrictions`` (matched on the text as written and with HTML character references decoded, so
+#: 'rel="&#108;icense"' counts).  Found in two steps, each linear in the text (review round 8, D4: one pattern with a
+#: free prefix before the attribute took minutes on a long tag of repeated attributes): each tag (``_HTML_TAG``, a
+#: quoted value may hold '<' or '>'), then its naming attributes (``_LICENCE_ATTR``) holding 'license', 'licence' or
+#: 'rights' (``_LICENCE_TAG_WORD``).
+_HTML_TAG = re.compile(r"""<(?:[^<>"']|"[^"]*"|'[^']*')*>?""")
+#: Each tag read without quotes (review round 9): from '<' to the next '<' or '>'.  A stray '<' followed by an
+#: unbalanced quote ('Readings < 5" wide; <span property="dc:rights">...') makes the quote-aware ``_HTML_TAG`` run
+#: over the next tag, so both readings are used (``_tag_spans``).
+_PLAIN_TAG = re.compile(r"""<[^<>]*>?""")
+_LICENCE_ATTR = re.compile(r"""\b(?:rel|rev|property|name|itemprop)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'<>]+))""", re.I)
+_LICENCE_TAG_WORD = re.compile(r"licen[cs]e|rights", re.I)
+#: The name of a tag ('<cc:license', '<dc:rights', '<license'): a tag so named states the licence or rights of the
+#: text, like a tag naming them by an attribute (review round 9: '<license rdf:resource="<link>"/>').
+_TAG_NAME = re.compile(r"""<\s*([\w:.-]{1,64})""")
+#: The attribute holding a licence tag's target: a link ('href', 'resource', 'src') or a value ('content').
+_TARGET_ATTR = re.compile(r"""\b(?:href|content|resource|src)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""", re.I)
+_HREF_ATTR = re.compile(r"""\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""", re.I)
+#: A link ('<a href=...>License</a>') whose text, 'title' or 'aria-label' names the licence or rights of the text in
+#: any wording ('License info', 'Licensing terms', 'Reuse policy', 'Usage', 'Lizenz', 'Licencia', title="License":
+#: review round 7, ``_LICENCE_LINK_WORDS`` searched, not matched in full): its target is that licence.  A link whose
+#: text is only 'terms' or 'copyright' stays a page link (review round 2: a terms or copyright page is no licence).
+#: ``_LINK_ELEMENT`` gives a link's opening-tag attributes and its text, up to its '</a>' or, for a link left open, up
+#: to the next link tag or the end (review round 8, D4: the text never runs past another '<a' or '</a', so each
+#: character is read once, however many links are left open).
+_LINK_ELEMENT = re.compile(r"""<a\b([^<>]*)>((?:(?!</?a\b).)*)(?:</a\s*>)?""", re.I | re.S)
+_LINK_OPEN_TAG = re.compile(r"""<a\b([^<>]*)>?""", re.I)
+#: A link written in angle brackets ('<https://example.org/terms>', '<www.example.org>'), no tag: it is kept, in
+#: brackets, when the tags are taken out of the text for the stated-link check (review round 8, D3).
+_AUTOLINK = re.compile(r"""<((?:[a-z][a-z0-9+.\-]{0,30}:)?//[^\s<>"']+|www\.[^\s<>"']+)>""", re.I)
+_LICENCE_LINK_WORDS = re.compile(r"""licen[cs]|lizenz|licencia|licenza|rights|usage|re-?use|permissions?""", re.I)
+_LABEL_ATTR = re.compile(r"""\b(?:title|aria-label)\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))""", re.I)
+_SCHEMELESS_LINK = re.compile(r"""(?:www\.)?[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)+/\S*""", re.I)
+
+
+#: A URL inside a text, as written ('https://...', '//host/...', 'www....'), up to whitespace, a quote or '<' / '>'.
+#: The scheme starts where no scheme character precedes it and is at most 31 characters long (review round 8, D4: an
+#: unbounded scheme read from every word start took quadratic time on 'a.a.a. ...'); a longer one leaves '//...'.
+_URL_IN_TEXT = re.compile(r"""(?:(?<![a-z0-9+.\-])[a-z][a-z0-9+.\-]{0,30}:)?//[^\s"'<>]+|\bwww\.[^\s"'<>]+""", re.I)
+
+
+def _licence_target_problem(target: str) -> Optional[str]:
+    """Why a licence named by HTML markup is not open, or None: a link must be on the allow-list of open licence URLs
+    (``exports.open_licence_url``), any other value must be an open licence label (``exports.licence_verdict``); no
+    target at all is not open either."""
+    from ..exports import LICENCE_OPEN, is_url, licence_verdict, open_licence_url
+    t = target.strip()
+    if not t:
+        return "no target"
+    if is_url(t) or _SCHEMELESS_LINK.fullmatch(t):
+        return None if open_licence_url(t if is_url(t) else "https://" + t) else "no recognised open licence"
+    return None if licence_verdict(t)[0] == LICENCE_OPEN else "no open licence label"
+
+
+def _tag_spans(text: str) -> List[str]:
+    """Each tag of ``text`` as the quote-aware ``_HTML_TAG`` reads it (a quoted value may hold '<' or '>') and as
+    ``_PLAIN_TAG`` reads it (up to the next '<' or '>'), each span once (review round 9): a stray '<' and an
+    unbalanced quote before a licence tag can hide that tag from one reading, never from both.  Linear in the text."""
+    seen: Set[Tuple[int, int]] = set()
+    out: List[str] = []
+    for pattern in (_HTML_TAG, _PLAIN_TAG):
+        for m in pattern.finditer(text):
+            if m.span() not in seen:
+                seen.add(m.span())
+                out.append(m.group(0))
+    return out
+
+
+def _raw_html_restrictions(raw: str) -> List[str]:
+    """Restrictions in the RAW text of an HTML field (review round 5, repair 4), comments, text in angle brackets and
+    every attribute value included ('<!-- non-commercial use only -->', '<CC BY-NC 4.0>', 'aria-label="..."',
+    '<meta content="CC BY-NC 4.0">', 'srcset="... 1x"', '<object data="...">'), judged as written and with HTML
+    character references decoded (review round 6):
+
+    * each URL in it (``_URL_IN_TEXT``; 'srcset' lists split at whitespace and commas) whose user information, path,
+      query or fragment states a restriction (``exports.judged_forms``: '/l/by-nc/4.0/88x31.png'), or that names a
+      licence (``exports.licence_url``: a licence host, a 'licenses' / 'legalcode' / 'deed' path) and is not on the
+      allow-list of open licence URLs (``exports.open_licence_url``);
+    * every target of each tag naming the text's licence or rights by an attribute ('rel', 'rev', 'property',
+      'name', 'itemprop' holding 'license' / 'licence' / 'rights': ``_LICENCE_ATTR``; each of its 'href', 'content',
+      'resource' and 'src': round 7) or by its own name ('<cc:license rdf:resource=...>', '<dc:rights>': round 9),
+      each tag read with and without quotes (``_tag_spans``, round 9), and of each link whose text, title or
+      aria-label names them in any wording ('<a href="...">License</a>', 'License info', 'Reuse policy',
+      title="License": ``_LICENCE_LINK_WORDS``): closing unless it is an allow-listed open licence URL, or for a
+      value that is no link, an open licence label (no target closes too);
+    * a link stated as the licence in the text ('Licence: https://example.org/our-terms', 'rights =
+      www.example.org/terms', with or without a scheme: ``exports.stated_licence_link``, review round 7) that is no
+      allow-listed open licence URL;
+    * the text with every URL taken out, judged by ``exports.explicit_restriction`` (a host is never judged here).
+
+    Each returned text is restricted under ``exports.licence_verdict``."""
+    from ..exports import (LICENCE_RESTRICTED, explicit_restriction, judged_forms, licence_url, licence_verdict,
+                           open_licence_url, stated_licence_link)
+    out: List[str] = []
+
+    def attr_value(h: Any) -> str:
+        return next((g for g in h.groups() if g is not None), "")
+    for text in dict.fromkeys([raw, html.unescape(raw)]):
+        for m in _URL_IN_TEXT.finditer(text):
+            for u in re.split(r"[\s,]+", m.group(0)):
+                u = u.rstrip(".,;:!)]}")
+                if not u:
+                    continue
+                f = next((f for f in judged_forms(u) if licence_verdict(f)[0] == LICENCE_RESTRICTED), None)
+                if f:
+                    out.append("%s (a link in the raw HTML text: restricted)" % f[:200])
+                elif licence_url(u) and not open_licence_url(u):
+                    out.append("%s (a licence URL in the raw HTML text that is no recognised open licence: "
+                               "restricted)" % u[:200])
+        targets: List[Tuple[str, str]] = []
+        for tag in _tag_spans(text):
+            name = _TAG_NAME.match(tag)
+            if not ((name and _LICENCE_TAG_WORD.search(name.group(1)))
+                    or any(_LICENCE_TAG_WORD.search(attr_value(a)) for a in _LICENCE_ATTR.finditer(tag))):
+                continue
+            # every target attribute of the tag must be open ('<a rel="license" content="CC0" href="<custom>">')
+            found = [attr_value(h) for h in _TARGET_ATTR.finditer(tag)]
+            targets.extend(("a tag naming the licence or rights", t) for t in (found or [""]))
+        for m in _LINK_ELEMENT.finditer(text):
+            if _LICENCE_LINK_WORDS.search(_TAG.sub(" ", m.group(2))):
+                h = _HREF_ATTR.search(m.group(1))
+                targets.append(("a link whose text names the licence", attr_value(h) if h else ""))
+        for m in _LINK_OPEN_TAG.finditer(text):
+            if any(_LICENCE_LINK_WORDS.search(attr_value(a)) for a in _LABEL_ATTR.finditer(m.group(1))):
+                h = _HREF_ATTR.search(m.group(1))
+                targets.append(("a link whose title or aria-label names the licence", attr_value(h) if h else ""))
+        # each link written as its text followed by its target in brackets (review round 8, D3), so 'License: <a
+        # href="<link>">our terms</a>' is read as 'License: our terms (<link>)': the link stated as the licence; a
+        # link in angle brackets ('dc:rights <link>') is kept in brackets
+        def inline(m: Any) -> str:
+            h = _HREF_ATTR.search(m.group(1))
+            return " %s (%s) " % (m.group(2), attr_value(h)) if h else " %s " % m.group(2)
+        link = stated_licence_link(_TAG.sub(" ", _AUTOLINK.sub(r" (\1) ", _LINK_ELEMENT.sub(inline, text))))
+        if link:
+            targets.append(("a link stated as the licence in the text", link))
+        for what, target in targets:
+            why = _licence_target_problem(target)
+            if why:
+                out.append("%s (the target of %s in the raw HTML text, %s: restricted)"
+                           % (target.strip()[:200] or "no target", what, why))
+        hit = explicit_restriction(_URL_IN_TEXT.sub(" ", text))
+        if hit:
+            out.append("%s (stated in the raw HTML text: restricted)" % hit[:200])
+    return list(dict.fromkeys(out))
+
+
+def _is_licence_field(key: Any) -> bool:
+    """A version-file field naming its licence in any case or spelling: 'license', 'License', 'LICENSE',
+    'licence', 'Licence' ... (after ``exports.normalise_licence``)."""
+    from ..exports import normalise_licence
+    return normalise_licence(key) in ("license", "licence")
+
+
+def _licence_field_labels(j: Mapping[str, Any]) -> Tuple[List[Dict[str, Any]], List[str]]:
+    """The labels of every licence field of a version file other than the exact key ``license`` (the evidence
+    label): ``License`` / ``LICENSE`` / ``licence`` ... -- each string inside (URLs included), or 'unknown' for a
+    value that holds no string (a number, an empty object): restriction only, judged in full (an unknown label
+    closes the record too).  Inside a licence object that holds a label field (``{"name": "CC0", "url": ...}``),
+    a field that accompanies the label (``exports.licence_aux_field``: 'url', 'note', 'holder' ..., whole words) is
+    no label: it is judged restriction only as rights text (``_value_restrictions``: an NC / ND deed path closes).
+    Any licence field but the exact key ``license`` is also outside the known version-file schema
+    (``VERSION_FILE_SCHEMA``, review round 5, repair 5), which closes the record whatever it holds.  Also returns the
+    label text of every licence field (the exact key's included) in ``exports.licence_match_text`` form, so the
+    caller can tell when the fields disagree."""
+    from ..exports import licence_aux_field, licence_match_text, open_licence_url
+    labels: List[Dict[str, Any]] = []
+    texts: List[str] = []
+    for k, v in j.items():
+        if not _is_licence_field(k):
+            continue
+        found: List[str] = []
+        aux: List[Tuple[str, str]] = []
+        stack: List[Tuple[str, Any]] = [(str(k), v)]
+        while stack:
+            where, x = stack.pop()
+            if isinstance(x, Mapping):
+                labelled = any(_licence_key_name(kk) in _LICENCE_LABEL_FIELDS and isinstance(vv, str) and vv.strip()
+                               for kk, vv in x.items())
+                for kk, vv in reversed(list(x.items())):
+                    sub = "%s.%s" % (where, kk)
+                    if (labelled or (isinstance(vv, str) and open_licence_url(vv))) and licence_aux_field(kk) \
+                            and _licence_key_name(kk) not in _LICENCE_LABEL_FIELDS and not _licence_object(kk, vv):
+                        aux.extend(_value_restrictions(sub, vv, context="rights")[0])
+                    else:
+                        stack.append((sub, vv))
+            elif isinstance(x, (list, tuple)):
+                stack.extend((where + "[%d]" % i, y) for i, y in reversed(list(enumerate(x))))
+            elif isinstance(x, str) and x.strip():
+                found.append(x.strip())
+        texts.extend(licence_match_text(t) for t in found)
+        if k == "license":
+            continue
+        if not found and v is not None and not (isinstance(v, str) and not v.strip()):
+            found = ["unknown"]
+        labels.extend({"source": "file %r field (a variant of 'license'; restriction only)" % str(k),
+                       "licence": t[:300], "evidence": False} for t in found)
+        labels.extend({"source": "file %r field (beside a licence label; restriction only)" % where,
+                       "licence": t[:300], "evidence": False} for where, t in aux)
+    return labels, texts
 
 
 def _file_restrictions(j: Mapping[str, Any]) -> List[Dict[str, Any]]:
-    """Restriction-only labels from the version file's other fields: every top-level string (or string in a
-    top-level list) other than ``license`` and the text / structure fields whose text states an explicit
-    restriction (``exports.explicit_restriction``: a ``versionNotes`` saying 'non-commercial use only' or
-    '© 2020 ...'; free text, so the negation / condition rules for licence labels do not apply).  They can only
-    close the record, never open it."""
-    from ..exports import explicit_restriction
+    """Restriction-only labels from the version file's other fields (every field but the licence fields --
+    ``_licence_field_labels`` -- and the text fields ``text`` / ``versions``), at any depth
+    (``_value_restrictions``; HTML prose judged without its tags, each tag's link and text attributes on their
+    own, never as top-level text):
+
+    * a top-level string, or a string in a top-level list, stating an explicit restriction as written
+      (``exports.explicit_restriction``: a ``versionNotes`` saying 'non-commercial use only' or '© 2020 ...'; free
+      text, so the negation / condition rules for licence labels do not apply);
+    * a licence label in a field naming a licence other than the ``license`` spellings ('licenseType',
+      'licence_label', 'license_id') or nested at any depth (``{"source": {"license": "CC BY-NC 4.0"}}``,
+      ``{"rights": {"License": "CC BY-SA 3.0"}}``, ``{"versionInfo": {"licenseName": ...}}``), judged in full: a
+      label that is restricted or unknown closes the record; an open one is added as a restriction-only label too,
+      so a label more restrictive than the file's own ``license`` wins and an open one cannot widen it;
+    * in ``schema`` (its nodes' 'heTitle' / 'enTitle' / 'key'), free text like any other field (review round 6: every
+      string the version-file schema accepts is judged; before, only nested licence labels, flags and keys were);
+    * other nested text in a rights field ('rights', 'terms', 'usage', 'permissions' ...) that
+      ``exports.licence_verdict`` calls restricted, and other nested free text stating an explicit restriction --
+      a URL in either on its path, query and fragment, never its host;
+    * a permission listed under a restriction key, and flags and keys stating a restriction
+      (``_flag_and_key_restrictions``: ``"noncommercial": true``, ``"commercial_use": false`` or ``0``,
+      ``{"commercial_use": {"allowed": false}}``).
+
+    They can only close the record, never open it."""
     out: List[Dict[str, Any]] = []
     for k, v in j.items():
-        kl = str(k).casefold()
-        if kl in _TEXT_FIELDS or kl == "license":
+        ks = str(k)
+        if ks in _TEXT_FIELDS or _is_licence_field(k):
             continue
-        vals = [v] if isinstance(v, str) else [x for x in v if isinstance(x, str)] if isinstance(v, list) else []
-        for x in vals:
-            t = _TAG.sub(" ", x).strip()
-            if t and explicit_restriction(t):
-                out.append({"source": "file %r field (restriction only)" % str(k), "licence": t[:300],
-                            "evidence": False})
+        rights = bool(_NESTED_RIGHTS_RE.search(ks))
+        named = _names_licence(ks) or _licence_object(ks, v)
+        ctx = "licence" if named else "rights" if rights else "text"
+        for where, t in _flag_and_key_restrictions(ks, v, label_keys=rights or named, primary=named):
+            out.append({"source": "file %r field (restriction only)" % where, "licence": t[:300], "evidence": False})
+        closing, open_labels = _value_restrictions(ks, v, context=ctx, top_full=True, html=True)
+        for where, t in closing:
+            out.append({"source": "file %r field (restriction only)" % where, "licence": t[:300], "evidence": False})
+        for where, t in open_labels:
+            out.append({"source": "file %r field (a nested licence label; restriction only)" % where,
+                        "licence": t[:300], "evidence": False})
     return out
+
+
+def _with_why(label: Mapping[str, Any]) -> Dict[str, Any]:
+    """``label`` -- a restriction-only label that is not open -- with the reason it is not open added to its source
+    (``exports.licence_verdict``: the phrase or the link that closed it, 'explicit restriction 'free for personal''),
+    so a closure on free text names the words that closed it, not only the whole text (review round 8, D5).  The
+    label's text is unchanged; an evidence label or an open one is returned as it is."""
+    from ..exports import LICENCE_OPEN, licence_verdict
+    d = dict(label)
+    lic = str(d.get("licence") or "").strip()
+    if d.get("evidence", True) or not lic:
+        return d
+    verdict, why = licence_verdict(lic)
+    if verdict == LICENCE_OPEN or not why:
+        return d
+    src = str(d.get("source") or "")
+    d["source"] = "%s; %s)" % (src[:-1], why) if src.endswith(")") else "%s (%s)" % (src, why)
+    return d
 
 
 def _record_from_json(p: Path, data_bytes: bytes, j: Mapping[str, Any], *, manifest_licence: Optional[str],
@@ -970,6 +2275,8 @@ def _record_from_json(p: Path, data_bytes: bytes, j: Mapping[str, Any], *, manif
     labels: List[Dict[str, Any]] = []
     if file_lic:
         labels.append({"source": "file 'license' field", "licence": file_lic, "evidence": True})
+    variant_labels, licence_texts = _licence_field_labels(j)
+    labels.extend(variant_labels)
     labels.extend(_file_restrictions(j))
     labels.extend(dict(x) for x in manifest_labels)
     if entry is not None:
@@ -986,6 +2293,16 @@ def _record_from_json(p: Path, data_bytes: bytes, j: Mapping[str, Any], *, manif
         labels.append({"source": "caller (licence=; restriction only)", "licence": licence, "evidence": False})
     merged = vtitle.lower() == "merged" or "versions" in j
     reasons: List[Tuple[str, str]] = list(force_reasons)
+    # the known schema of a version file (``VERSION_FILE_SCHEMA``): any other key, in any case or spelling, or another
+    # value form makes the record local-only; its licence stays the edition's own label
+    problem = schema_problem(schema_findings(j, VERSION_FILE_SCHEMA, refs=_VERSION_FILE_REFS), "the version file",
+                             _FILE_REMEDY)
+    if problem:
+        reasons.append((R.RIGHTS_LICENCE, R.scrub_paths("licence evidence that cannot be trusted: %s" % problem)))
+    if len(set(licence_texts)) > 1:
+        reasons.append((R.RIGHTS_LICENCE, "the version file states its licence in several fields that disagree (%s): "
+                                          "contradictory licence evidence is never open"
+                                          % ", ".join(repr(str(k)) for k in j if _is_licence_field(k))))
     if force_local:
         reasons.append((R.RIGHTS_NOT_KEPT if "kept list" in force_local else R.RIGHTS_LEFT_OUT, force_local))
     if merged:
@@ -994,7 +2311,7 @@ def _record_from_json(p: Path, data_bytes: bytes, j: Mapping[str, Any], *, manif
     local = os.path.abspath(str(p))
     # the quarantine markers are checked on the path as found and its absolute form with '..' kept, each also
     # resolved (``exports.gate_paths``): abspath alone removes '..' before a symlink is followed
-    decision = R.decide_rights(labels, tier=tier, path=R.gate_paths(p), force_local=reasons)
+    decision = R.decide_rights([_with_why(x) for x in labels], tier=tier, path=R.gate_paths(p), force_local=reasons)
     flags: List[str] = []
     for e in ([entry] if entry else []) + restrictions:
         for fl in e.get("flags") or []:
@@ -1079,6 +2396,29 @@ class _Found:
     data: Any = None
     sha256: str = ""
     problem: Optional[str] = None  # why it is not a version file (None: it is one)
+    duplicates: Tuple[str, ...] = ()   # keys given twice in one object (``_duplicate_reasons``)
+
+
+def _parse_version_json(b: bytes) -> Tuple[Any, Tuple[str, ...]]:
+    """``(data, duplicate keys)`` of a version file's bytes: the keys given twice in one object, exactly as written
+    (``json`` keeps only the last value of such a key, so a restrictive licence, note or flag given first would be
+    lost).  JSON nested too deeply for the reader raises ValueError, as invalid JSON does (``load_file``), never
+    RecursionError."""
+    dups: List[str] = []
+    try:
+        data = json.loads(b.decode("utf-8-sig"), object_pairs_hook=_json_dup_hook(dups, fold=False))
+    except RecursionError:
+        raise ValueError("RecursionError: nested too deeply") from None
+    return data, tuple(dups)
+
+
+def _duplicate_reasons(duplicates: Sequence[str]) -> List[Tuple[str, str]]:
+    """The local-only reason of a version file that gives a key more than once in one object (fail closed: the
+    value read is the last, and an earlier one -- a licence, a note, a flag -- could restrict the file)."""
+    if not duplicates:
+        return []
+    return [(R.RIGHTS_LICENCE, "the version file gives the key %r more than once in one object: only the last "
+                               "value would count, so a licence or restriction could be lost" % str(duplicates[0]))]
 
 
 def _relative(p: Path, root: Path) -> str:
@@ -1117,6 +2457,11 @@ _SKIP_NESTED_MANIFEST = ("a licence manifest in a subfolder (licence evidence fo
                          "not a version file)")
 
 
+def _folded_path(p: str) -> str:
+    """An absolute path as climbing rows are compared (``_Evidence.climbing_rows``): normalised, case folded."""
+    return os.path.normcase(os.path.normpath(os.path.abspath(p))).casefold()
+
+
 def _is_manifest_name(name: str) -> bool:
     return name.lower() in {n.lower() for n in MANIFEST_NAMES}
 
@@ -1131,6 +2476,7 @@ class _Reader:
 
     def __init__(self) -> None:
         self._cache: Dict[str, Tuple[bytes, Any, str, Optional[str]]] = {}
+        self._duplicates: Dict[str, Tuple[str, ...]] = {}
 
     def read(self, p: Path) -> Tuple[bytes, Any, str, Optional[str]]:
         k = os.path.normcase(os.path.abspath(str(p)))
@@ -1143,7 +2489,7 @@ class _Reader:
             else:
                 sha = hashlib.sha256(b).hexdigest()
                 try:
-                    data = json.loads(b.decode("utf-8-sig"))
+                    data, self._duplicates[k] = _parse_version_json(b)
                 except (ValueError, RecursionError) as exc:
                     hit = (b, None, sha, "unreadable JSON (%s)" % R.scrub_paths(
                         exc if isinstance(exc, ValueError) else "RecursionError: nested too deeply"))
@@ -1155,7 +2501,9 @@ class _Reader:
     def found(self, p: Path, root: Path) -> _Found:
         rel = _relative(p, root)
         b, data, sha, problem = self.read(p)
-        return _Found(path=p, rel=rel, key=norm_relpath(rel), data_bytes=b, data=data, sha256=sha, problem=problem)
+        dups = self._duplicates.get(os.path.normcase(os.path.abspath(str(p))), ())
+        return _Found(path=p, rel=rel, key=norm_relpath(rel), data_bytes=b, data=data, sha256=sha, problem=problem,
+                      duplicates=dups)
 
 
 def _read_found(p: Path, root: Path, manifest_path: Optional[Path], reader: Optional[_Reader] = None) -> _Found:
@@ -1173,6 +2521,36 @@ _MATCH_SUFFIX = "relative path suffix"
 _MATCH_SHA = "sha256"
 _MATCH_BASENAME = "file name (unique)"
 _MATCH_TITLE = "title + versionTitle (unique)"
+#: Secondary (restriction-only) matches only: a row path naming the file without its '.json' ending.
+_MATCH_NO_EXT = "relative path without '.json' (unique)"
+#: Secondary (restriction-only) matches only (review round 7): a row path that names the file once its escapes are
+#: decoded and invisible characters dropped ('onkelos%5Fgenesis.json', a zero-width space after '.json'), and a
+#: row text that names the file's title and versionTitle together ('Onkelos Genesis (Synthetic Edition)').
+_MATCH_LOOSE = "relative path once escapes are decoded and invisible characters dropped"
+_MATCH_NAME_TEXT = "a text naming its title and versionTitle (unique)"
+
+
+def _loose_relpath(value: Any) -> str:
+    """``norm_relpath`` of ``value`` with percent escapes decoded and format / control characters dropped (a
+    zero-width space, a BOM): the path a person meant, for restriction-only ties (``match_manifest``)."""
+    from urllib.parse import unquote
+    s = unquote(str(value))
+    return norm_relpath("".join(ch for ch in s if unicodedata.category(ch) not in ("Cf", "Cc")))
+
+
+def _loose_relpath_text(value: Any) -> str:
+    """A text as ``_loose_relpath`` reads a path, kept whole: percent escapes decoded, format / control characters
+    dropped, NFC, backslashes as '/', case folded (``_FileNames.mentions`` searches it for names ending in '.json')."""
+    from urllib.parse import unquote
+    s = unicodedata.normalize("NFC", unquote(str(value)))
+    return "".join(ch for ch in s if unicodedata.category(ch) not in ("Cf", "Cc") or ch in "\t\n\r").replace(
+        "\\", "/").casefold()
+
+
+def _squashed_name(value: Any) -> str:
+    """Letters and digits of ``value`` only, case folded (NFKC): 'Onkelos Genesis (Synthetic Edition)' and
+    'onkelos genesis - synthetic edition' give the same text."""
+    return "".join(ch for ch in unicodedata.normalize("NFKC", str(value or "")).casefold() if ch.isalnum())
 
 
 def _strip_ci(s: Optional[str]) -> str:
@@ -1202,10 +2580,18 @@ def match_manifest(files: Sequence[Tuple[str, str, Optional[str], Optional[str],
     still names this file (a row pinning another sha256 excluded): by its relative path or path tail or sha256;
     or -- only for a row whose path is a bare file name, or that has no path -- by a file name or a title +
     versionTitle that exactly one of the files given bears (the primary passes' uniqueness rule; a path tail
-    too must name exactly one file).  Such a row
+    too must name exactly one file); or by its path without the '.json' ending ('Onkelos/onkelos_genesis' for
+    'Onkelos/onkelos_genesis.json', whole or as a tail), when exactly one file is so named.  Such a row
     contradicts the row that matched (a second, restrictive or excluding row for the same file) and is applied
     as restriction-only evidence.  A row whose multi-segment path names another (absent) file never names this
-    one by a shared file name or identity ('Mikraot Gedolot.json' is borne by many Sefaria editions).
+    one by a shared file name ('Mikraot Gedolot.json' is borne by many Sefaria editions); since review round 7 it
+    still names it by a title + versionTitle that exactly one file bears (the same edition listed under another
+    path), and any row names it, restriction only, by a path that matches once escapes are decoded and invisible
+    characters dropped (``_loose_relpath``: whole, or as a tail naming one file) or by a path value that holds the
+    file's title and versionTitle together and nothing else (``_squashed_name``: 'Onkelos Genesis (Synthetic
+    Edition)', one file so named).  Since review round 8 a row that IS matched to a file and whose title +
+    versionTitle are those of exactly one OTHER file (its path names one edition, its title another) names that other
+    file too, restriction only, unless the row pins a sha256 the other file does not have.
     Returns ``({file index: (row index, how, manifest path value)}, ambiguities)``."""
     from collections import Counter
     matched: Dict[int, Tuple[int, str, str]] = {}
@@ -1289,11 +2675,41 @@ def match_manifest(files: Sequence[Tuple[str, str, Optional[str], Optional[str],
                 return v
         return None
 
+    def no_ext(row: ManifestRow, fi: int) -> Optional[str]:
+        fk = files[fi][0]
+        if not fk.endswith(".json"):
+            return None
+        stem = fk[:-len(".json")]
+        for (_, v) in row.paths:
+            rk = norm_relpath(v)
+            if rk and not rk.endswith(".json") and (
+                    rk == stem or rk.endswith("/" + stem) or stem.endswith("/" + rk)):
+                return v
+        return None
+
     def title(row: ManifestRow, fi: int) -> Optional[str]:
         if not (row.title and row.version_title):
             return None
         if _strip_ci(row.title) == _strip_ci(files[fi][3]) and _strip_ci(row.version_title) == _strip_ci(files[fi][4]):
             return row.path or "(title + versionTitle)"
+        return None
+
+    def loose(row: ManifestRow, fi: int) -> Optional[str]:
+        fk = files[fi][0]
+        for (_, v) in row.paths:
+            lk = _loose_relpath(v)
+            if lk and lk != norm_relpath(v) and (lk == fk or lk.endswith("/" + fk)
+                                                 or ("/" in lk and fk.endswith("/" + lk))):
+                return v
+        return None
+
+    def name_text(row: ManifestRow, fi: int) -> Optional[str]:
+        t, vt = _squashed_name(files[fi][3]), _squashed_name(files[fi][4])
+        if not (t and vt):
+            return None
+        for (_, v) in row.paths:
+            if _squashed_name(v) in (t + vt, vt + t):
+                return v
         return None
 
     run(_MATCH_EXACT, exact)
@@ -1309,19 +2725,33 @@ def match_manifest(files: Sequence[Tuple[str, str, Optional[str], Optional[str],
         used = {ri for ri, _h, _v in matched.values()}
         amb_files = {(a["row"], rel) for a in amb_out for rel in a["files"]}
         conf_pairs = {(c["row"], fi) for fi, lst in conf.items() for c in lst}
+        matched_file = {ri: fi for fi, (ri, _h, _v) in matched.items()}
         for ri, row in enumerate(rows):
             if ri in used:
+                # review round 8: the row's title + versionTitle naming another file restrict that file too
+                for fi in range(len(files)):
+                    if fi == matched_file[ri] or (ri, files[fi][1]) in amb_files or (ri, fi) in conf_pairs:
+                        continue
+                    if row.sha256 and row.sha256 != (files[fi][2] or ""):
+                        continue
+                    if title(row, fi) is not None and n_title[(_strip_ci(files[fi][3]),
+                                                               _strip_ci(files[fi][4]))] == 1:
+                        secondary.setdefault(fi, []).append((ri, _MATCH_TITLE))
                 continue
             row_keys = [norm_relpath(v) for (_, v) in row.paths]
             # a row with a multi-segment path names a file by that path (or its tail / a sha256) only
             bare = not any("/" in k for k in row_keys if k)
             n_tail = sum(1 for fj in range(len(files)) if suffix(row, fj) is not None)
+            n_stem = sum(1 for fj in range(len(files)) if no_ext(row, fj) is not None)
+            n_loose = sum(1 for fj in range(len(files)) if loose(row, fj) is not None)
+            n_named = sum(1 for fj in range(len(files)) if name_text(row, fj) is not None)
             passes: List[Tuple[str, Callable[[ManifestRow, int], Optional[str]], Optional[Callable[[int], bool]]]] = [
-                (_MATCH_EXACT, exact, None), (_MATCH_SUFFIX, suffix, lambda fi: n_tail == 1), (_MATCH_SHA, sha, None)]
+                (_MATCH_EXACT, exact, None), (_MATCH_SUFFIX, suffix, lambda fi: n_tail == 1), (_MATCH_SHA, sha, None),
+                (_MATCH_NO_EXT, no_ext, lambda fi: n_stem == 1), (_MATCH_LOOSE, loose, lambda fi: n_loose == 1),
+                (_MATCH_NAME_TEXT, name_text, lambda fi: n_named == 1),
+                (_MATCH_TITLE, title, lambda fi: n_title[(_strip_ci(files[fi][3]), _strip_ci(files[fi][4]))] == 1)]
             if bare:
-                passes += [(_MATCH_BASENAME, basename, lambda fi: n_base[_basename_key(files[fi][0])] == 1),
-                           (_MATCH_TITLE, title,
-                            lambda fi: n_title[(_strip_ci(files[fi][3]), _strip_ci(files[fi][4]))] == 1)]
+                passes += [(_MATCH_BASENAME, basename, lambda fi: n_base[_basename_key(files[fi][0])] == 1)]
             for fi in range(len(files)):
                 if (ri, files[fi][1]) in amb_files or (ri, fi) in conf_pairs:
                     continue
@@ -1422,6 +2852,10 @@ class _Evidence:
         self.override = override
         self._ctx: Dict[str, _ManifestCtx] = {}
         self._chains: Dict[str, List[_ManifestCtx]] = {}
+        #: review round 9: the file a row climbing out of its manifest's folder names (absolute, normalised, case
+        #: folded) -> [(manifest context, row index)] (``_climbing_rows``), and the marked roots already searched
+        self._climbing: Dict[str, List[Tuple[_ManifestCtx, int]]] = {}
+        self._searched: Set[str] = set()
 
     def context(self, folder: Path, mpath: Path) -> _ManifestCtx:
         k = os.path.normcase(os.path.abspath(str(mpath))) + "|" + os.path.normcase(os.path.abspath(str(folder)))
@@ -1448,6 +2882,22 @@ class _Evidence:
             for a in amb:
                 for rel in a["files"]:
                     amb_by_file.setdefault(rel_index[rel], []).append(a["row"])
+            # review round 8 (D2): a row's text naming another file of this folder (not the files the row itself
+            # names) is a statement nobody reads: the manifest is invalid, every file below it local_only
+            own: Dict[int, Set[int]] = {}
+            for fi, (ri, _h, _v) in matched.items():
+                own.setdefault(ri, set()).add(fi)
+            tied = list(secondary.items()) + [(fi, [(c["row"], "") for c in cs]) for fi, cs in conflicts.items()]
+            for fi, lst in tied:
+                for ri, _h in lst:
+                    own.setdefault(ri, set()).add(fi)
+            for fi, ris in amb_by_file.items():
+                for ri in ris:
+                    own.setdefault(ri, set()).add(fi)
+            other = _other_file_problem(man.path.name if man.path is not None else "the licence manifest", man.rows,
+                                        files, own, man.top_texts) if (man.rows or man.top_texts) and files else None
+            if other:
+                man.invalid.append(R.scrub_paths(other))
             by_key: Dict[str, int] = {}
             for i, f in enumerate(files):
                 by_key.setdefault(f.key, i)
@@ -1455,7 +2905,37 @@ class _Evidence:
                                matched=matched, conflicts={fi: c for fi, c in conflicts.items() if c},
                                ambiguous=amb, ambiguous_by_file=amb_by_file, secondary_by_file=secondary)
             self._ctx[k] = ctx
+            for r, _fld, v in _climbing_rows(man.rows):
+                # the path as the matcher reads one (escapes decoded, invisible characters dropped, '\\' as '/');
+                # compared case folded
+                target = os.path.normpath(os.path.join(str(ctx.folder), *_loose_relpath(v).split("/")))
+                self._climbing.setdefault(_folded_path(target), []).append((ctx, r.index))
         return ctx
+
+    def climbing_rows(self, cands: Sequence[Path]) -> List[Tuple[_ManifestCtx, int]]:
+        """The rows of other folders' manifests that climb out of their folder and name one of ``cands`` (a file as
+        supplied and as resolved; review round 9).  The manifests below the nearest folder holding a
+        ``.trilingual-root`` marker are read first (once per marked root), so a single file loaded on its own sees
+        them too; without a marker, only the manifests already read for this load count."""
+        for c in cands:
+            stop = evidence_stop(c.parent)
+            if stop is None or not (stop / R.ROOT_MARKER).exists():
+                continue
+            key = _folded_path(str(stop))
+            if key in self._searched:
+                continue
+            self._searched.add(key)
+            for dirpath, dirnames, filenames in os.walk(str(stop)):
+                dirnames[:] = [x for x in dirnames if x != ".git"]
+                if any(_is_manifest_name(n) for n in filenames):
+                    for m in find_manifests(Path(dirpath)):
+                        self.context(Path(dirpath), m)
+        out: List[Tuple[_ManifestCtx, int]] = []
+        for c in cands:
+            for hit in self._climbing.get(_folded_path(str(c)), []):
+                if hit not in out:
+                    out.append(hit)
+        return out
 
     def _apparent_chain(self, d: Path) -> List[_ManifestCtx]:
         mpaths = manifest_chain(d)
@@ -1588,6 +3068,9 @@ class _Evidence:
                     entry["decision"] = "left out"
                 else:
                     entry["decision"] = "row applies"
+                if row.invalid:
+                    entry["row_outside_schema"] = list(row.invalid)
+                    reasons.append(_row_schema_reason(mlabel, ri, row, "names this file"))
             else:
                 entry.update({"row": None, "matched_by": None})
                 for c in (ctx.conflicts.get(fi) or []) if fi is not None else []:
@@ -1612,6 +3095,8 @@ class _Evidence:
                         if row.kept is False:
                             reasons.append((R.RIGHTS_LEFT_OUT, "%s row %d lists a file left out and may name this "
                                                                "file (ambiguous)" % (mlabel, ri)))
+                        if row.invalid:
+                            reasons.append(_row_schema_reason(mlabel, ri, row, "may name this file (ambiguous)"))
                 if man.has_kept_list:
                     reasons.append((R.RIGHTS_NOT_KEPT, "not on the kept list of the owner's licence manifest (%s)"
                                     % mlabel))
@@ -1631,6 +3116,8 @@ class _Evidence:
                     reasons.append((R.RIGHTS_LEFT_OUT, "%s row %d (%s) also names this file (by %s) and lists it "
                                                        "as left out" % (mlabel, ri, row.section, how)))
                     entry["decision"] = "left out (another row)"
+                if row.invalid:
+                    reasons.append(_row_schema_reason(mlabel, ri, row, "also names this file (by %s)" % how))
             for fld, lab in man.restrictions:
                 labels.append({"source": "%s (manifest-level field %r; restriction only)" % (mlabel, fld),
                                "licence": lab, "evidence": False})
@@ -1644,6 +3131,23 @@ class _Evidence:
                                 "every version file below its folder is local_only"
                                 % (mlabel, "; ".join(man.invalid))))
             entries.append(entry)
+        outside: List[Dict[str, Any]] = []
+        for ctx, ri in self.climbing_rows(cands):
+            # review round 9: a row of another folder's manifest whose path climbs out of its folder and names this
+            # file: restriction only (its manifest is invalid for the files below its own folder)
+            if any(ctx is c for c in chain):
+                continue
+            row = ctx.manifest.rows[ri]
+            mlabel = _relative(ctx.manifest.path, ev_root) if ctx.manifest.path is not None else None
+            for fld, lab in list(row.licences) + list(row.restrictions):
+                labels.append({"source": "%s (row %d, a path outside its folder naming this file; restriction only)"
+                                         % (mlabel, ri), "licence": lab, "evidence": False})
+            if row.kept is False:
+                reasons.append((R.RIGHTS_LEFT_OUT, "%s row %d (%s) names this file by a path outside its own folder "
+                                                   "and lists it as left out" % (mlabel, ri, row.section)))
+            if row.invalid:
+                reasons.append(_row_schema_reason(mlabel, ri, row, "names this file by a path outside its folder"))
+            outside.append({"manifest": mlabel, "manifest_sha256": ctx.manifest.sha256, "row": ri, "kept": row.kept})
         prim = entries[0] if entries else None
         prov: Dict[str, Any] = {"directory": R.safe_name(ev_root.name), "relative_path": rel, "sha256": sha,
                                 "evidence_root": how_root,
@@ -1663,10 +3167,22 @@ class _Evidence:
             if prim is not None and prim.get("digest_mismatch"):
                 prov["sha256_matches_manifest"] = False
         prov["manifests"] = entries
+        if outside:
+            prov["manifest_rows_outside_their_folder"] = outside
         if mismatches:
             prov["manifest_digest_mismatch"] = mismatches
         return {"labels": labels, "reasons": reasons, "prov": prov, "ev_root": ev_root, "rel": rel,
                 "chain": chain, "entries": entries}
+
+
+def _row_schema_reason(mlabel: Optional[str], ri: int, row: ManifestRow, how: str) -> Tuple[str, str]:
+    """The local-only reason of a manifest row outside the known row schema (``MANIFEST_ROW_SCHEMA``) that names a
+    file: a key or value the gate does not know could carry a licence or restriction it cannot read."""
+    return (R.RIGHTS_MANIFEST_INVALID, R.scrub_paths(
+        "%s row %d (%s) %s but holds metadata outside the known row schema (a key or value form not seen in real "
+        "manifests: %s%s): the file is local_only. %s" % (mlabel, ri, row.section, how, "; ".join(row.invalid[:3]),
+                                                          " (and %d more)" % (len(row.invalid) - 3)
+                                                          if len(row.invalid) > 3 else "", _ROW_REMEDY)))
 
 
 def _describe(row: ManifestRow) -> str:
@@ -1909,13 +3425,18 @@ def load_report(directory: Union[str, Path], licence: Optional[str] = None, tier
     loaded_rows: set = set()
     infos: Dict[str, Dict[str, Any]] = {}
     for f in versions:
+        # review round 9: every manifest governing a loaded file is read before any file is judged, so a row of one
+        # folder's manifest that climbs out to a file of another loaded folder applies to it (``climbing_rows``)
+        ev.chain(f.path.parent, Path(os.path.realpath(str(f.path))).parent)
+    for f in versions:
         a = ev.assess(f.path, f.sha256, d)
         for ctx in a["chain"]:
             infos.setdefault(os.path.normcase(str(ctx.manifest.path)), _manifest_info(ctx, a["ev_root"]))
         try:
             rec = _record_from_json(f.path, f.data_bytes, f.data, manifest_licence=None,
                                     licence=licence, tier=tier, record_id=None, numbering=R.NUMBERING_SEFARIA,
-                                    known=known, manifest_labels=a["labels"], force_reasons=a["reasons"],
+                                    known=known, manifest_labels=a["labels"],
+                                    force_reasons=list(a["reasons"]) + _duplicate_reasons(f.duplicates),
                                     provenance=a["prov"], input_root=a["ev_root"], apply_profile=apply_profile)
         except (ValueError, OSError, TypeError, RecursionError) as exc:
             if strict:
@@ -2050,20 +3571,26 @@ def load_file(path: Union[str, Path], manifest_licence: Optional[str] = None, li
               known: Optional[Sequence[Mapping[str, Any]]] = None, *,
               apply_profile: bool = True) -> R.VersionRecord:
     """One Sefaria version file -> one record (raises ValueError when ``version_file_problem`` says it is not
-    a version file).  The licence manifests in its folder and above it apply exactly as for a directory
-    import (``manifest_chain``; each matched over every version file below its own folder), so the record's
+    a version file, or when it cannot be read: invalid JSON, or nesting too deep to read).  The licence manifests
+    in its folder and above it apply exactly as for a directory import (``manifest_chain``; each matched over every
+    version file below its own folder), so the record's
     licence, distribution and provenance do not depend on the entry point.  ``known``: the table of known
     editions / labels (default: the vendored one; ``()`` for none).  ``manifest_licence`` and ``licence``
     (caller) are restriction-only labels: they can make the record stricter, never more open."""
     p = Path(path)
     data_bytes = p.read_bytes()
-    j = json.loads(data_bytes.decode("utf-8-sig"))
+    j, dups = _parse_version_json(data_bytes)
     ev = _Evidence()
     a = ev.assess(p, hashlib.sha256(data_bytes).hexdigest(), p.parent)
-    return _record_from_json(p, data_bytes, j, manifest_licence=manifest_licence, licence=licence, tier=tier,
-                             record_id=record_id, numbering=numbering, known=known, manifest_labels=a["labels"],
-                             force_reasons=a["reasons"], provenance=a["prov"], input_root=a["ev_root"],
-                             apply_profile=apply_profile)
+    try:
+        return _record_from_json(p, data_bytes, j, manifest_licence=manifest_licence, licence=licence, tier=tier,
+                                 record_id=record_id, numbering=numbering, known=known, manifest_labels=a["labels"],
+                                 force_reasons=list(a["reasons"]) + _duplicate_reasons(dups), provenance=a["prov"],
+                                 input_root=a["ev_root"], apply_profile=apply_profile)
+    except RecursionError:
+        # a text nested too deeply to read (hundreds of list levels): unreadable, as invalid JSON is, never a
+        # RecursionError (review round 6; ``load_report`` lists such a file under ``load_errors``)
+        raise ValueError("%s: RecursionError: nested too deeply to read" % p.name) from None
 
 
 def _manifests_above(p: Path, levels: int = 8) -> List[Path]:

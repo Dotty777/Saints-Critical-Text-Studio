@@ -866,19 +866,26 @@ def load_record(path, module: Optional[str] = None, expected_sha256: Optional[st
 # ---------------------------------------------------------------------------------------------------
 
 def offline_locked(settings_path=None) -> bool:
-    """The Studio's offline lock from ``settings.json`` (default ``studio.catalog.DATA_DIR/settings.json``;
-    absent file -> not locked; an unreadable file -> locked, the safe reading)."""
+    """The Studio's offline lock from ``settings.json`` (default ``studio.catalog.DATA_DIR/settings.json``),
+    read the way the Studio reads it: the lock is on unless the file exists, parses as a JSON object and sets
+    ``offline_locked`` to a false value.  An absent file, an unreadable or malformed one, or one without the key
+    -> locked (the Studio's own default, ``BrainConfig.offline_locked = True``).
+
+    Behaviour change: an absent ``settings.json`` used to read as *not* locked here, so ``versions fetch`` and
+    ``english fetch`` could go online on a machine where the Studio itself stays offline.  To fetch, unlock
+    Strict Offline Mode in the Studio settings (which writes ``"offline_locked": false``)."""
     import json as _json
     if settings_path is None:
         from ...catalog import DATA_DIR
         settings_path = Path(DATA_DIR) / "settings.json"
     p = Path(settings_path)
-    if not p.exists():
-        return False
     try:
-        return bool(_json.loads(p.read_text(encoding="utf-8")).get("offline_locked", True))
-    except (OSError, ValueError):
+        raw = _json.loads(p.read_text(encoding="utf-8"))
+    except (OSError, ValueError):                 # absent, unreadable or malformed -> locked
         return True
+    if not isinstance(raw, dict):
+        return True
+    return bool(raw.get("offline_locked", True))
 
 
 def fetch_known_module(name: str, cache_dir, allow_network: bool = False, timeout: float = 60.0,
@@ -887,8 +894,10 @@ def fetch_known_module(name: str, cache_dir, allow_network: bool = False, timeou
 
     Refuses unless ``allow_network`` is True and the Studio's offline lock is off (``PermissionError``).
     The file is written as ``<Name>.zip.part`` and renamed only after its SHA-256 matches
-    ``KNOWN_ZIP_SHA256`` (``ChecksumMismatch`` otherwise, and the part file is removed).  An existing ZIP
-    with the right hash is reused without any network access."""
+    ``KNOWN_ZIP_SHA256`` (``ChecksumMismatch`` otherwise, and the part file is removed; a download that fails
+    part-way removes it too and re-raises the error, e.g. ``urllib.error.URLError`` / ``OSError``).  An
+    existing ZIP with the right hash is reused without any network access.  The offline lock is read by
+    ``offline_locked``: no ``settings.json`` means locked."""
     key = name.lower()
     if key not in KNOWN_ZIP_SHA256:
         raise ValueError("unknown module %r (known: %s)" % (name, ", ".join(sorted(KNOWN_ZIP_SHA256))))
@@ -905,12 +914,21 @@ def fetch_known_module(name: str, cache_dir, allow_network: bool = False, timeou
     dest_dir.mkdir(parents=True, exist_ok=True)
     part = dest.with_suffix(".zip.part")
     url = CROSSWIRE_RAWZIP_URL % canonical
-    with urllib.request.urlopen(url, timeout=timeout) as resp, part.open("wb") as fh:  # noqa: S310 (fixed https URL)
-        while True:
-            chunk = resp.read(1 << 16)
-            if not chunk:
-                break
-            fh.write(chunk)
+    try:
+        with urllib.request.urlopen(url, timeout=timeout) as resp:  # noqa: S310 (fixed https URL)
+            with part.open("wb") as fh:
+                while True:
+                    chunk = resp.read(1 << 16)
+                    if not chunk:
+                        break
+                    fh.write(chunk)
+    except BaseException:
+        # a failed or interrupted download leaves no partial file behind
+        try:
+            part.unlink()
+        except OSError:
+            pass
+        raise
     got = sha256_file(part)
     if got != KNOWN_ZIP_SHA256[key]:
         part.unlink()

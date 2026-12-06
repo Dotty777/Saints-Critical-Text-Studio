@@ -13,7 +13,9 @@ imported (AGENTS.md invariant 1).  Groups:
   presence both ways, brackets, numbers (local and ``compare.extract_numbers`` sources), names, apparatus
   translation impact with DRAFT notes, the rival heuristic, the base-difference tag and the open-licence gate;
 * resolver: the statistical lemmatizer is the default (trained on the synthetic exports), the prefix rule is
-  its fallback (``prefix_fallback``), an explicit resolver wins; a fake lemmatizer pins the order;
+  its fallback (``prefix_fallback``), an explicit resolver wins; a fake lemmatizer pins the order; the report
+  bytes are the same whether the lemmatizer was trained, loaded from a cache, built without one or given, and
+  an unreadable (corrupt) cache is trained again and rewritten, never left to the prefix rule;
 * English licence gate: in open output of a ``local_only`` English, a scan of ``to_dict()`` finds no English
   word of the source (allowed: JSON keys, pack-side glosses, and the words of the same report computed on an
   English-free twin of the book, i.e. labels and module text); the scan is shown to catch leaks
@@ -36,9 +38,11 @@ import io
 import json
 import os
 import re
+import shutil
 import sys
 import tempfile
 import unittest
+import zlib
 from pathlib import Path
 from unittest import mock
 
@@ -1047,8 +1051,10 @@ class CheckBookSyntheticTests(unittest.TestCase):
         self.assertEqual(self.ctx.resolve_with_method("ὠτία"), (2, E.METHOD_PREFIX_FALLBACK))   # never seen
         self.assertEqual(self.ctx.resolve_with_method("δύο"), (None, E.METHOD_UNRESOLVED))      # seen, no lemma
         res = self.rep.summary["resolver"]
-        self.assertEqual(res["lemmatizer"]["status"], "built")
-        self.assertNotIn("seconds", res["lemmatizer"])                     # the report stays deterministic
+        # the report says 'used', never built / loaded / given, a cache name or seconds (cache state)
+        self.assertEqual(res["lemmatizer"]["status"], E.STATUS_USED)
+        self.assertEqual(set(res["lemmatizer"]), {"status", "reason", "params"})
+        self.assertEqual(list(res["lemmatizer"]["params"]), sorted(res["lemmatizer"]["params"]))
         self.assertEqual(res["prefix_fallback"], "unseen")
         self.assertGreater(res["words_by_method"].get("adopted:" + E.METHOD_STATISTICAL, 0), 0)
         self.assertGreater(res["words_by_method"].get("reading:" + E.METHOD_PREFIX_FALLBACK, 0), 0)
@@ -1084,8 +1090,10 @@ class CheckBookSyntheticTests(unittest.TestCase):
         rep = E.check_book(ctx, "hebrews", self.heb, chapters=[10])
         impact = [f for f in rep.findings_at(10, 5) if f.kind == "apparatus_translation_impact"][0]
         self.assertEqual([i["lemma_id"] for i in impact.detail["reading_only"]], [2])
-        self.assertEqual(rep.summary["resolver"]["lemmatizer"]["status"], "given")
+        self.assertEqual(rep.summary["resolver"]["lemmatizer"]["status"], E.STATUS_USED)       # given: cache state
         self.assertGreater(rep.summary["resolver"]["words_by_method"]["reading:" + E.METHOD_STATISTICAL], 0)
+        self.assertEqual(plain.lemmatizer_report, {"status": "disabled",
+                                                   "reason": plain.lemmatizer_status["reason"]})
 
     def test_lexical_diff_three_way_relation(self):
         """The apparatus field contract: 'different' when the resolved sets differ (whatever is unresolved),
@@ -1108,6 +1116,238 @@ class CheckBookSyntheticTests(unittest.TestCase):
         self.assertEqual(rel("θυσίαν", "om.")["relation"], E.LEXICAL_DIFFERENT)
         self.assertEqual(set(E.LEXICAL_RELATIONS), {"same", "different", "undetermined"})
 
+    def test_function_words_by_form_keep_content_homographs(self):
+        """K4 1.b (the owner's rule: do not exclude every function-shaped token) with the r9 decision (the English
+        check keeps its 2bebbc3 function-word set): a word is left out only when both rules call it a function
+        word, the check's own list by orthographic key and the form rule (lemmatize.is_greek_function_token).  A
+        content word with a function word's letters is kept (by its accent; an unaccented one as a possible content
+        word); the prepositions, ἀλλά and the other function forms the list lacks stay content words, as at
+        2bebbc3; an accented listed function word, an elided one and one written with iota adscript are dropped;
+        negations count."""
+        def content(text):
+            return [t for t, _k in E._content_tokens(text)]
+        self.assertEqual(content("ἦν ἥν εἶ εἰ ἕν ἐν ᾖ ἡ ὦ ᾧ ἄλλα ἀλλά Δία διά"),
+                         ["ἦν", "εἶ", "ἕν", "ἐν", "ᾖ", "ὦ", "ἄλλα", "ἀλλά", "Δία", "διά"])
+        self.assertEqual(content("ην ει εν η ω την και"), ["ην", "ει", "εν", "η", "ω"])      # unaccented: kept
+        self.assertEqual(content("υἱοί εἰμί ἰδεῖν δεῖ μοι"), ["υἱοί", "εἰμί", "ἰδεῖν", "δεῖ"])  # the ortho key's merges
+        self.assertEqual(content("οὐ οὐκ μή οὗ οὐδ’"), ["οὐ", "οὐκ", "μή", "οὐδ’"])         # οὗ 'where' is no negation
+        self.assertEqual(content("δ’ τ’ ἵν’ τῆι αυτωι ταυτηι λόγος"), ["λόγος"])         # elided, iota adscript
+        # r10: an unaccented ωι is ᾧ (ὦ has no subscript), ηι may be ᾗ or ᾖ; a lunate sigma is σ
+        self.assertEqual(content("ωι ηι ὯΙ τηϲ λόγοϲ"), ["ηι", "λόγοϲ"])
+        # function forms the check's list lacks stay content words, as at 2bebbc3 (owner decision pending):
+        # prepositions (elided too), ἔμπροσθεν, ἐνώπιον, ἰδού, ἀλλά, πλήν, ἕως; and the list's words that are not
+        # function forms (ὡσεί, ἑαυτοῦ); εἰς and ἐπί are left out, as at 2bebbc3, by their keys (ἧς, ἐπεί)
+        self.assertEqual(content("ἐκ ἀπὸ πρὸς ἀπ’ κατ᾽ ἀλλʼ ἔμπροσθεν ἐνώπιον ἰδού πλὴν ἕως ὡσεί ἑαυτοῦ εἰς ἐπί ἐπ’"),
+                         ["ἐκ", "ἀπὸ", "πρὸς", "ἀπ’", "κατ᾽", "ἀλλʼ", "ἔμπροσθεν", "ἐνώπιον", "ἰδού", "πλὴν", "ἕως",
+                          "ὡσεί", "ἑαυτοῦ"])
+        # an elided content homograph is content like its full form (ἄλλ’ = ἄλλα), ἀλλ’ = ἀλλά a function form
+        self.assertEqual([E._is_function_word(w) for w in ("ἄλλα", "ἄλλ’", "ἀλλ’", "Ἄλλ’")],
+                         [False, False, True, False])
+        self.assertEqual(content("om."), [])
+        # the relation: εἶ 'you are' is a content word, εἰ 'if' is not a second one; ἦν 'was' is not ἥν 'whom'
+        ctx = self._ctx(lemma_resolver={"εἶ": 7, "ἦν": 9}.get)
+        self.assertEqual(E.lexical_diff(ctx, "εἶ εἰ", "εἶ", [])["relation"], E.LEXICAL_SAME)
+        for adopted, reading, lid in (("εἶ", "εἰ", 7), ("ἦν", "ἥν", 9)):
+            d = E.lexical_diff(ctx, adopted, reading, [])
+            self.assertEqual((d["relation"], [i["lemma_id"] for i in d["adopted_only"]], d["reading_only"]),
+                             (E.LEXICAL_DIFFERENT, [lid], []), (adopted, reading))
+        # an unaccented transcription's ην may be ἦν: unresolved, it leaves the relation undetermined, never same
+        self.assertEqual(E.lexical_diff(ctx, "λόγος", "λόγος ην", [])["relation"], E.LEXICAL_UNDETERMINED)
+
+    def test_unaccented_homograph_letters_are_never_resolved(self):
+        """r9 (E2): an unaccented word in the letters of a function word and a content word (εις / εισ, δια, εν, η,
+        ει, ον) is never given a lemma, by any resolver: εις is εἰς or εἷς 'one', δια is διά, not διάγω 'to live'.
+        Facing that function word, accented, on the other side it is the same word (lexical_diff's
+        same-word rule); facing nothing, it leaves the relation undetermined, never different, and no gloss of the
+        content homograph reaches a DRAFT note."""
+        table = {"εις": 50, "εισ": 50, "Δια": 51, "δια": 52, "διὰ": 52, "λόγος": 6, "οἶκον": 9, "οικον": 9,
+                 "παντὸς": 53, "πασης": 53, "Μαρία": 54, "μαρια": 54, "Μαγδαληνὴ": 55, "μαγδαλενη": 55, "ἐν": 56,
+                 "ου": 57, "ηι": 58, "ειϲ": 50}
+        ctx = self._ctx(lemma_resolver=table.get)
+        for w in ("εις", "εισ", "Δια", "εν", "η", "ει", "ον", "ου", "ηι", "ειϲ"):
+            self.assertEqual(ctx.resolve_with_method(w), (None, E.METHOD_UNRESOLVED), w)
+        self.assertEqual(ctx.resolve_with_method("ἐν"), (56, E.METHOD_RESOLVER))           # accented: resolved
+        # r10: a lower-case unaccented δια is the preposition (only Δια may be Δία, Acts 14:12)
+        self.assertEqual(ctx.resolve_with_method("δια"), (52, E.METHOD_RESOLVER))
+        d = E.lexical_diff(ctx, "λόγος", "λόγος εις", [])
+        self.assertEqual((d["relation"], d["unresolved_reading"], [i["lemma_id"] for i in d["reading_only"]]),
+                         (E.LEXICAL_UNDETERMINED, ["εις"], [None]))
+        for adopted, reading in (("εἰς οἶκον", "εισ οικον"), ("καὶ διὰ", "και δια"), ("ἐν τῷ λόγῳ", "εν λόγῳ"),
+                                 ("Μαρία ἡ Μαγδαληνὴ", "μαρια η μαγδαλενη"), ("καὶ διὰ παντὸς", "και δια πασης"),
+                                 ("εἰς οἶκον", "ειϲ οικον"), ("ᾗ λόγος", "ηι λόγος"), ("οὗ λόγος", "ου λόγος")):
+            for a, b in ((adopted, reading), (reading, adopted)):
+                d = E.lexical_diff(ctx, a, b, [])
+                self.assertEqual((d["relation"], d["adopted_only"], d["reading_only"]), (E.LEXICAL_SAME, [], []),
+                                 (a, b))
+        # two unaccented copies count as one word; an unaccented copy is one for one with the accented word
+        self.assertEqual(E.lexical_diff(ctx, "η λόγος", "η λόγος", [])["relation"], E.LEXICAL_SAME)
+        self.assertEqual(E.lexical_diff(ctx, "ἡ λόγος", "η η λόγος", [])["relation"], E.LEXICAL_UNDETERMINED)
+        # the prefix rule: no εἷς for εις / εισ, no διάγω for δια; the accented words still resolve
+        h = refs.encode_anchor("hebrews", 10, 5)
+        lemmas = [[30, "grc", "εἷς", "G1520", 1, "ADJ", "one", "", 1, 1, "heis"],
+                  [31, "grc", "διάγω", "G1236", 1, "V", "to live", "", 1, 1, "diagō"],
+                  [32, "grc", "εἰς", "G1519", 1, "PREP", "into", "", 1, 1, "eis"],
+                  [33, "grc", "διά", "G1223", 1, "PREP", "through", "", 1, 1, "dia"]]
+        pk = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "pack"
+        fx.write_pack(pk, {"greek": (lemmas, {i: [h] for i in (30, 31, 32, 33)})}, with_lex=False)
+        plain = E.EnglishCheckContext(exports_root=self.exports_root, pack_dir=pk, use_lemmatizer=False)
+        self.assertEqual([plain.resolve_prefix(w, [30, 31]) for w in ("εις", "εισ", "Δια", "ΕΙΣ")], [None] * 4)
+        self.assertEqual([plain.resolve(w, [30, 31]) for w in ("εις", "Δια")], [None, None])
+        self.assertEqual([plain.resolve_prefix(w, [lid]) for w, lid in (("εἷς", 30), ("διάγειν", 31), ("εἰς", 32),
+                                                                         ("διά", 33))], [30, 31, 32, 33])
+        # lower-case δια is the preposition: διά, not διάγω, even with διάγω filed under the verse
+        self.assertEqual(plain.resolve_prefix("δια", [30, 31]), 33)
+        with mock.patch.object(E, "_unmarked_homograph", return_value=False):          # what r8 gave
+            self.assertEqual(plain.resolve_prefix("εις", [30, 31]), 30)
+
+    def test_classify_unit_and_the_compared_words_agree(self):
+        """r9 (E1): classify_unit and lexical_diff read the same content words (_compared_content), so a unit is
+        'function_words' exactly when only function words of the check differ, and is then never counted
+        'content' with 'same lemmas'.  With a resolver that gives each spelling (orthographic key) its own lemma, a
+        'function_words' unit has nothing to compare and a 'content' unit is never 'same'."""
+        ids = {}
+
+        def by_key(t):
+            return ids.setdefault(E.gk_ortho(t), 100 + len(ids))
+        ctx = self._ctx(lemma_resolver=by_key)
+        units = [("om.", "ἔμπροσθέν σου"), ("ἐκ", "ἀπὸ"), ("ἐν", "om."), ("Διότι", "Ὅτι"), ("καὶ εἶπεν", "εἶπεν δὲ"),
+                 ("εἰς τὸν οἶκον", "εισ οικον"), ("ἐν τῷ", "εν"), ("καὶ διὰ παντὸς", "και δια πασης"),
+                 ("Μαρία ἡ Μαγδαληνὴ", "μαρια η μαγδαλενη"), ("οἱ υἱοί", "ὁ υἱός"), ("ἦν", "ἥν"), ("ὡς εἰ", "ὡσεί"),
+                 ("τῇ ἡμέρᾳ", "τηι ημερα"), ("αὐτῷ", "αυτωι"), ("ἀλλά", "ἄλλα"), ("ἀλλ’ ἐγώ", "ἄλλ’ ἐγώ"),
+                 ("οὗ", "οὐ"), ("ἡ αὐτή", "η"), ("εἰς", "om."), ("ἐπὶ τῆς γῆς", "ἐν τῇ γῇ"), ("καὶ ἰδού", "καί"),
+                 # r10: a function word of the check and its unaccented spelling on the other side are one word
+                 ("ὅτι δεῖ ἐλθεῖν", "δι ελθειν"), ("Μωϋσῆς ἡμῖν", "ὁ μωυσησ ημειν"), ("οὗ ἦλθεν", "ου ηλθεν ὁ"),
+                 ("ᾧ ὁ νυμφίος", "ωι ο νυμφιοσ"), ("ἐκ τοῦ οἴκου", "εξ οικου"), ("τῷ λόγῳ σοι", "λογω σιν"),
+                 ("οἱ υἱοί", "οι"), ("εἰς οἶκον", "ειϲ οικον")]
+        seen = set()
+        for a, b in units:
+            cls = E.classify_unit(a, b)
+            seen.add(cls)
+            d = E.lexical_diff(ctx, a, b, [])
+            if cls == "function_words":
+                self.assertEqual((d["relation"], d["adopted_only"], d["reading_only"]), (E.LEXICAL_SAME, [], []),
+                                 (a, b))
+            elif cls == "content":
+                self.assertNotEqual(d["relation"], E.LEXICAL_SAME, (a, b))
+        self.assertEqual(seen, {"orthographic", "function_words", "content"})
+        # E1 (owner decision pending): a preposition added, omitted or replaced is content, as at 2bebbc3
+        self.assertEqual([E.classify_unit(a, b) for a, b in units[:4]], ["content"] * 4)
+        self.assertEqual([E.classify_unit(a, b) for a, b in units[4:7]], ["function_words"] * 3)
+        # r10 (F1): the unaccented spelling pairs with the function word one for one, only with a function word
+        # the first side lacks ('οἱ υἱοί' against 'οι' still lacks υἱοί), and a negation only in its own letters
+        self.assertEqual([E.classify_unit(a, b) for a, b in units[21:27]],
+                         ["function_words", "function_words", "function_words", "function_words", "function_words",
+                          "function_words"])
+        self.assertEqual(E.classify_unit("οἱ υἱοί", "οι"), "content")
+        self.assertEqual([t for t, _k in E._compared_content("μή λόγος", "μοι λόγος")[0]], ["μή", "λόγος"])
+        self.assertEqual([t for t, _k in E._compared_content("οὗ", "ουκ")[1]], ["ουκ"])
+
+    def test_reading_for_compare_is_the_lemmatizer_s(self):
+        """K4 1.a: the English check reads an apparatus reading as compare does (lemmatize.reading_for_compare):
+        an expansion that holds parentheses (Mark 16:8, the only such reading of the committed exports) is
+        compared alone, not together with the transcription before it."""
+        from studio.trilingual import lemmatize as L
+        self.assertIs(E.reading_for_compare, L.reading_for_compare)
+        self.assertEqual(E.reading_for_compare("α ις̅ β (γ) (= α ἰησοῦσ β (γ))"), "α ἰησοῦσ β (γ)")
+        self.assertEqual(E.reading_for_compare("θυ̅ (= θεοῦ)"), "θεοῦ")
+        self.assertEqual(E.reading_for_compare("α (β)"), "α (β)")
+
+    def test_prefix_rule_gives_no_content_word_a_function_word_s_lemma(self):
+        """K4 1.d: the prefix rule refuses, as the lemmatizer's guard does, a function word's lemma (πρό, PREP)
+        for a content word (προδοῖ, even with πρό filed under the verse), and for any word, function words
+        included, the lemma of a preposition that is not a function word (ἐπάνω) when the word runs on past it by
+        more than lemmatize.GREEK_SHORT_LEMMA_RUN_ON letters; the words themselves still resolve."""
+        h = refs.encode_anchor("hebrews", 10, 5)
+        lemmas = [[20, "grc", "πρό", "G4253", 1, "PREP", "before", "", 1, 1, "pro"],
+                  [21, "grc", "ἐπάνω", "G1883", 1, "PREP", "above", "", 1, 1, "epanō"],
+                  [22, "grc", "λόγος", "G3056", 1, "N", "word", "", 1, 1, "logos"]]
+        pk = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "pack"
+        fx.write_pack(pk, {"greek": (lemmas, {20: [h], 21: [h], 22: [h]})}, with_lex=False)
+        ctx = E.EnglishCheckContext(exports_root=self.exports_root, pack_dir=pk, use_lemmatizer=False)
+        self.assertIsNone(ctx.resolve_prefix("προδοῖ", [20]))
+        self.assertIsNone(ctx.resolve_prefix("ἐπανωτέρον", [21]))
+        self.assertEqual(ctx.resolve_prefix("πρό", [20]), 20)
+        self.assertEqual(ctx.resolve_prefix("ἐπάνω", [21]), 21)
+        self.assertEqual(ctx.resolve_prefix("λόγους", [22]), 22)
+        # what the rule gave before (no guard): the function word's / preposition's lemma
+        with mock.patch.object(E, "is_greek_function_token", return_value=False), \
+                mock.patch.object(E, "GREEK_SHORT_LEMMA_RUN_ON", 99):
+            self.assertEqual((ctx.resolve_prefix("προδοῖ", [20]), ctx.resolve_prefix("ἐπανωτέρον", [21])), (20, 21))
+        # read as a function word, a token may take a function word's lemma, but only one with its own orthographic
+        # key (r10: a function word never takes a look-alike's lemma by prefix), and the run-on bound still holds
+        # (lemmatize._decide: its lemma_prep test does not depend on the form)
+        with mock.patch.object(E, "_is_function_word", return_value=True):
+            self.assertEqual((ctx.resolve_prefix("προδοῖ", [20]), ctx.resolve_prefix("ἐπανωτέρον", [21])),
+                             (None, None))
+            self.assertEqual(ctx.resolve_prefix("προ", [20]), 20)
+
+    def test_misspelt_function_words_take_no_look_alike_lemma(self):
+        """r10 (F1, F2): the prefix rule gives a function word, or a word whose orthographic key is that of a word of
+        the check's list (a function word misspelt: ημειν for ἡμῖν, τιναις for τινες, ιδοι for ἤδη, σιν for σοί; or
+        a pronoun form the form rule lacks: ἐκεῖνά), only a lemma with its own key that is no proper name.  So
+        ἐκεῖνά is never ἐκεῖσε 'there' (Mark 7:15, a rival flag at r9), ημειν never ἡμέρα 'day', even with the
+        look-alike filed under the verse; ἤδη, ὡσεί, διά and δεῖ keep their lemmas.  A word that begins with the
+        negation, or a word that begins with οὐκ, takes only a lemma spelt as it is (μήτε is not μήτηρ 'mother', οὐδέ
+        not οὐδείς, ουκ not Ουκαν), a word in οὐδ- no proper name's; εἰσίν, ἦσαν, ὄντες, οὖσιν are εἰμί (never εἷς
+        'one', Ἠσαῦ, ὄντως 'really', οὐσία), and a nomen sacrum (an overline) is not resolved by prefix."""
+        h = refs.encode_anchor("hebrews", 10, 5)
+        rows = [(60, "ἡμέρα", "N", "day"), (61, "τίνω", "V", "to pay"), (62, "Σιν", "PROPN", "Sin"),
+                (63, "ἐκεῖσε", "ADV", "there"), (64, "Ουκαν", "PROPN", "Aqan"), (65, "εἷς", "NUM", "one"),
+                (66, "εἰς", "PREP", "toward"), (67, "εἰμί", "V", "to be"), (68, "ἤδη", "ADV", "already"),
+                (69, "ὡσεί", "PREP", "like"), (70, "διά", "PREP", "through"), (71, "διάγω", "V", "to live"),
+                (72, "Ιιηλ", "PROPN", "Iiel"), (73, "δεῖ", "V", "be necessary"), (74, "Ιδουδ", "PROPN", "Idoud"),
+                (75, "Μωϋσῆς", "PROPN", "Moses"), (76, "μήτηρ", "N", "mother"), (77, "οὐδείς", "ADJ", "none"),
+                (78, "Ἠσαῦ", "PROPN", "Esau"), (79, "ὄντως", "ADV", "really"), (80, "Ουδια", "PROPN", "Oudia"),
+                (81, "οὐσία", "N", "estate")]
+        lemmas = [[i, "grc", w, "G%d" % i, 1, pos, gl, "", 1, 1, "x"] for i, w, pos, gl in rows]
+        pk = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "pack"
+        fx.write_pack(pk, {"greek": (lemmas, {i: [h] for i, *_r in rows})}, with_lex=False)
+        plain = E.EnglishCheckContext(exports_root=self.exports_root, pack_dir=pk, use_lemmatizer=False)
+        every = [i for i, *_r in rows]
+        refused = ("ημειν", "τιναις", "τιν", "σιν", "ἐκεῖνά", "εκεινα", "εκεινας", "εκειναι", "ουκ", "ουκετι",
+                   "ιιησ", "ιιησ̅", "ιιηλ̅", "εισω", "ιδοι", "μητε", "μήτε", "μητι", "μηδε", "ουδε", "ουδισ",
+                   "τίνει")     # the cost: τίνει 'pays' is spelt (itacism) like τινί, so it is left unresolved too
+        self.assertEqual({w: plain.resolve_prefix(w, every) for w in refused}, {w: None for w in refused})
+        self.assertEqual({w: plain.resolve_with_method(w, every) for w in ("ημειν", "ἐκεῖνά", "ουκ")},
+                         {w: (None, E.METHOD_UNRESOLVED) for w in ("ημειν", "ἐκεῖνά", "ουκ")})
+        # Mark 12:19 (the verifier's case): a misspelt ἡμῖν added after Μωϋσῆς leaves the unit undetermined
+        d = E.lexical_diff(plain, "Μωϋσῆς", "μωυσησ ημειν", every)
+        self.assertEqual((d["relation"], [i["lemma_id"] for i in d["reading_only"]], d["unresolved_reading"]),
+                         (E.LEXICAL_UNDETERMINED, [None], ["ημειν"]))
+        self.assertEqual(E.lexical_diff(plain, "δεῖ ἐλθεῖν", "δι ελθειν", every)["relation"], E.LEXICAL_SAME)
+        kept = {"ηδη": 68, "ωσει": 69, "δια": 70, "δει": 73, "εισιν": 67, "εισι": 67, "εἰσίν": 67, "ἡμέραν": 60,
+                "τίνω": 61, "ησαν": 67, "ημεν": 67, "οντεσ": 67, "ὄντας": 67, "ουσιν": 67, "ουσησ": 67, "ουδεν": 77,
+                "μητερα": 76, "ὄντως": 79}
+        self.assertEqual({w: plain.resolve_prefix(w, every) for w in kept}, kept)
+        # what r9 gave (no key rule, no homograph run-on rule, no εἰσί(ν) entry, no overline rule)
+        with mock.patch.object(E, "_FUNCTION_ORTHO", {}), mock.patch.object(E, "_HOMOGRAPH_BARE", frozenset()), \
+                mock.patch.object(E, "_IRREGULAR_FORMS", {}), mock.patch.object(E, "_OVERLINES", frozenset()), \
+                mock.patch.object(E, "_is_function_word", return_value=False):
+            self.assertEqual([plain.resolve_prefix(w, every)
+                              for w in ("ημειν", "ἐκεῖνά", "εισιν", "ιιησ̅", "ησαν", "ιιηλ̅", "εισω")],
+                             [60, 63, 65, 72, 78, 72, 65])
+
+    def test_a_rebuild_whose_save_fails_is_not_called_a_reuse(self):
+        """K4 1.e: the lemmatizer's state is what build_or_load did (Lemmatizer.cache_status), not the cache file's
+        mtime.  A cache that cannot be read is retrained; when the new one cannot be written (simulated: a
+        PermissionError, as a Windows sharing violation gives), the old file keeps its bytes and its mtime, and
+        the run is still 'built', never 'loaded'."""
+        from studio.trilingual import lemmatize as L
+        cache = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "lemmatizer-greek.json.gz"
+        cache.write_bytes(b"not a lemmatizer cache")
+        before = (cache.read_bytes(), cache.stat().st_mtime_ns)
+        with mock.patch.object(L, "write_cache_bytes", side_effect=PermissionError("sharing violation (simulated)")):
+            ctx = self._ctx(lemmatizer_cache=cache)
+            st = ctx.lemmatizer_status
+        self.assertEqual(ctx.statistical.cache_status, L.CACHE_BUILT_NOT_SAVED)
+        self.assertEqual((st["status"], st["cache"]), ("built", cache.name))
+        self.assertEqual((cache.read_bytes(), cache.stat().st_mtime_ns), before)
+        ok = self._ctx(lemmatizer_cache=cache)                         # the next run writes it, then reuses it
+        self.assertEqual((ok.lemmatizer_status["status"], ok.statistical.cache_status), ("built", L.CACHE_BUILT))
+        again = self._ctx(lemmatizer_cache=cache)
+        self.assertEqual((again.lemmatizer_status["status"], again.statistical.cache_status),
+                         ("loaded", L.CACHE_LOADED))
+
     def test_lemmatizer_cache(self):
         cache = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "lemmatizer-greek.json.gz"
         a = self._ctx(lemmatizer_cache=cache)
@@ -1119,6 +1359,77 @@ class CheckBookSyntheticTests(unittest.TestCase):
         c = E.EnglishCheckContext.coerce({"exports_root": str(self.exports_root), "pack_dir": str(self.pack_dir),
                                           "lemmatizer_cache": str(cache)})
         self.assertEqual(c.lemmatizer_status["status"], "loaded")
+        # params sorted whatever the cache state (a trained lemmatizer keeps DEFAULT_PARAMS order)
+        for ctx in (a, b):
+            self.assertEqual(list(ctx.lemmatizer_status["params"]), sorted(ctx.lemmatizer_status["params"]))
+
+    def test_report_bytes_do_not_depend_on_the_lemmatizer_cache_state(self):
+        """review cli #9: a run that trains the lemmatizer (writing the cache), one that loads it, one without a
+        cache and one given the lemmatizer write the same report and summary bytes."""
+        cache = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "lemmatizer-greek.json.gz"
+        trained = self._ctx(lemmatizer_cache=cache)
+        loaded = self._ctx(lemmatizer_cache=cache)
+        no_cache = self._ctx()
+        reps = {}
+        for name, ctx in (("trained", trained), ("loaded", loaded), ("no_cache", no_cache)):
+            reps[name] = E.check_book(ctx, "hebrews", self.heb, chapters=[10])
+        self.assertEqual((trained.lemmatizer_status["status"], loaded.lemmatizer_status["status"]),
+                         ("built", "loaded"))
+        reps["given"] = E.check_book(self._ctx(lemmatizer=loaded.statistical), "hebrews", self.heb, chapters=[10])
+
+        def dump(obj):
+            return json.dumps(obj, ensure_ascii=False, indent=1).encode("utf-8")
+        want = (dump(reps["trained"].to_dict()), dump(E.summary_counts(reps["trained"])))
+        for name, rep in reps.items():
+            self.assertEqual((dump(rep.to_dict()), dump(E.summary_counts(rep))), want, name)
+        blob = want[0].decode("utf-8")
+        for word in ('"built"', '"loaded"', '"given"', cache.name):
+            self.assertNotIn(word, blob)
+
+    def test_unreadable_lemmatizer_cache_is_retrained_not_dropped(self):
+        """end-to-end review (corrupt cache): a cache whose gzip stream is corrupt is trained again and
+        rewritten, so the report is the same as a cold run's, never the prefix rule only.  lemmatize.py's
+        build_or_load did not catch zlib.error (5 Dec 2026), so the context retries without the cache; the
+        second part forces that path whatever build_or_load catches."""
+        from studio.trilingual.lemmatize import Lemmatizer
+        d = Path(tempfile.mkdtemp(dir=_SANDBOX))
+        cold = E.check_book(self._ctx(lemmatizer_cache=d / "cold.json.gz"), "hebrews", self.heb, chapters=[10])
+        gz = (d / "cold.json.gz").read_bytes()
+
+        def dump(r):
+            return json.dumps([r.to_dict(), E.summary_counts(r)], ensure_ascii=False, indent=1)
+
+        def corrupt(name):
+            p = d / name
+            p.write_bytes(gz[:10] + bytes([0x07]) + gz[11:])                # deflate block type 3 (reserved)
+            return p
+        # 1. a real corrupt file: trained, same report, rewritten (the next context loads it)
+        cache = corrupt("lemmatizer-greek.json.gz")
+        ctx = self._ctx(lemmatizer_cache=cache)
+        rep = E.check_book(ctx, "hebrews", self.heb, chapters=[10])
+        self.assertEqual(ctx.lemmatizer_status["status"], "built")
+        self.assertEqual(dump(rep), dump(cold))
+        self.assertNotIn("cache_unreadable", dump(rep))
+        self.assertEqual(self._ctx(lemmatizer_cache=cache).lemmatizer_status["status"], "loaded")
+        # 2. build_or_load raising on the cache (as it does for zlib.error): the context's own retry
+        orig = Lemmatizer.build_or_load
+
+        def raising(reader, pack, cache_path=None, **kw):
+            if cache_path is not None:
+                raise zlib.error("Error -3 while decompressing data: invalid block type")
+            return orig(reader, pack, cache_path, **kw)
+        cache = corrupt("forced.json.gz")
+        with mock.patch.object(Lemmatizer, "build_or_load", side_effect=raising):
+            ctx = self._ctx(lemmatizer_cache=cache)
+            rep = E.check_book(ctx, "hebrews", self.heb, chapters=[10])
+            missing = self._ctx(lemmatizer_cache=d / "absent.json.gz")      # no cache file: no retry, reported
+            self.assertEqual(missing.lemmatizer_status["status"], "unavailable")
+        st = ctx.lemmatizer_status
+        self.assertEqual((st["status"], st["cache"]), ("built", cache.name))
+        self.assertEqual(st["cache_unreadable"], "zlib.error")              # cache state, kept out of the report
+        self.assertEqual(rep.summary["resolver"]["lemmatizer"]["status"], E.STATUS_USED)
+        self.assertEqual(dump(rep), dump(cold))
+        self.assertEqual(self._ctx(lemmatizer_cache=cache).lemmatizer_status["status"], "loaded")   # rewritten
 
     # -- numbers ----------------------------------------------------------------------------------------
     def test_number_sources(self):
@@ -1258,7 +1569,9 @@ class LexicalCheckSyntheticTests(unittest.TestCase):
         self.assertIn("heuristic", d["rule_text"])
         lc = rep.summary["lexical_check"]
         self.assertEqual((lc["enabled"], lc["flags"], lc["groups_with_hebrew"]), (True, 1, len(self.verses)))
-        self.assertEqual(lc["bridge"]["status"], "given")
+        self.assertEqual(lc["bridge"]["status"], E.STATUS_USED)          # given / built / loaded: cache state
+        self.assertEqual(set(lc["bridge"]), {"status", "reason"})
+        self.assertEqual(self.ctx.bridge_status["status"], "given")
         # open output: the English word is withheld, the Greek / Hebrew evidence stays
         od = [f for f in rep.to_dict()["findings"] if f["kind"] == "base_difference_lexical"][0]["detail"]
         self.assertEqual(od["items"][0]["english_word"], E.WITHHELD)
@@ -1271,11 +1584,202 @@ class LexicalCheckSyntheticTests(unittest.TestCase):
             chapters=[39], lexical_check=True)
         self.assertEqual(rep.findings_of("base_difference_lexical"), [])
 
+    def test_bridge_state_is_what_build_or_load_did(self):
+        """K4 3.a: the bridge's state is Bridge.cache_status, not the cache file's mtime: a cache that cannot be
+        read is rebuilt, and when the new one cannot be written (simulated PermissionError) the old file keeps its
+        bytes and mtime while the state says 'built'; then 'built' (written) and 'loaded'."""
+        from studio.trilingual import bridge as B
+        cache = Path(tempfile.mkdtemp(dir=_SANDBOX)) / "bridge.json.gz"
+        cache.write_bytes(b"not a bridge cache")
+        before = (cache.read_bytes(), cache.stat().st_mtime_ns)
+
+        def ctx():
+            return E.EnglishCheckContext(exports_root=self.root / "exports", pack_dir=self.root / "pack",
+                                         bridge_cache=cache)
+        with mock.patch.object(B, "write_cache_bytes", side_effect=PermissionError("sharing violation (simulated)")):
+            failed = ctx()
+            self.assertEqual((failed.bridge_status["status"], failed.bridge.cache_status),
+                             ("built", B.CACHE_BUILT_NOT_SAVED))
+        self.assertEqual((cache.read_bytes(), cache.stat().st_mtime_ns), before)
+        for want, status in (("built", B.CACHE_BUILT), ("loaded", B.CACHE_LOADED)):
+            c = ctx()
+            self.assertEqual((c.bridge_status["status"], c.bridge.cache_status, c.bridge_status["cache"]),
+                             (want, status, cache.name))
+        self.assertEqual(failed.bridge_report, c.bridge_report)            # cache state never reaches the report
+
+    def test_a_bridge_cache_is_reused_whatever_languages_the_pack_had_loaded(self):
+        """r9 (E3): the context loads its pack with Greek only (Hebrew when the bridge is needed, Latin inside
+        Bridge.build), so with a pack that has all three streams the rights its pack recorded at reuse time named
+        fewer streams than the cache and the bridge was rebuilt and rewritten on every run.  Now: built, then
+        loaded with the file untouched; a cache written from a pack that loaded all three (the CLI's) is reused as
+        it is."""
+        from studio.trilingual import bridge as B
+        root = Path(tempfile.mkdtemp(dir=_SANDBOX))
+        a = lambda v: refs.encode_anchor("psalms", 39, v)  # noqa: E731
+        fx.write_pack(root / "pack", {
+            "greek": ([[1, "grc", "σῶμα", "G4983", 1, "N", "body", "", 1, 1, "sōma"]], {1: [a(7)]}),
+            "hebrew": ([[1, "heb", "אֹזֶן", "H241", 1, "N", "ear", "", 1, 1, "ozen"]], {1: [a(7)]}),
+            "latin": ([[1, "lat", "corpus", "L1", 1, "N", "body", "", 1, 1, "corpus"]], {1: [a(7)]})}, with_lex=False)
+
+        def ctx(cache):
+            return E.EnglishCheckContext(exports_root=self.root / "exports", pack_dir=root / "pack", bridge_cache=cache)
+        cache = root / "english" / "bridge.json.gz"
+        cli = root / "cli" / "bridge.json.gz"
+        first = ctx(cache)
+        self.assertEqual((first.bridge_status["status"], first.bridge.cache_status), ("built", B.CACHE_BUILT))
+        self.assertEqual(B.Bridge.build_or_load(pack.ConcordancePack(root / "pack"), cli).cache_status, B.CACHE_BUILT)
+        for path in (cache, cli):
+            before = (path.read_bytes(), path.stat().st_mtime_ns)
+            with mock.patch.object(B.Bridge, "build", side_effect=AssertionError("rebuilt")):
+                again = ctx(path)
+                self.assertEqual((again.bridge_status["status"], again.bridge.cache_status),
+                                 ("loaded", B.CACHE_LOADED), path.parent.name)
+            self.assertEqual((path.read_bytes(), path.stat().st_mtime_ns), before, path.parent.name)
+        self.assertEqual(first.bridge_report, again.bridge_report)
+
     def test_no_hebrew_evidence_without_a_bridge_partner(self):
         ctx = E.EnglishCheckContext(exports_root=self.root / "exports", pack_dir=self.root / "pack",
                                     bridge=_FakeBridge({2: {5}, 3: {12}}))
         rep = E.check_book(ctx, "psalms", E.parse_txt(self.english(), "psalms"), chapters=[39], lexical_check=True)
         self.assertEqual(rep.findings_of("base_difference_lexical"), [])
+
+
+class ApparatusFunctionWordTests(unittest.TestCase):
+    """r9 (E1, E2) through check_book: the apparatus units of Mark 1:2 ('om.' / 'ἔμπροσθέν σου', the TR / Byzantine
+    addition), Mark 1:10 ('ἐκ' / 'ἀπὸ') and Joel 4:17 ('ἐν' / 'om.') stay translation impacts with their witnesses,
+    as at 2bebbc3 (owner decision pending); an unaccented copy of the adopted function word ('εισ' for 'εἰς') adds
+    no difference, and an unaccented εις facing nothing is undetermined, never glossed 'one'.  The units sit in a
+    synthetic Hebrews 10:5 (the fixture books); the witnesses are the fixture's."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(tempfile.mkdtemp(dir=_SANDBOX))
+        verses = [v for c, v in refs.saints_verses("hebrews", 10)]
+        plain = "λόγος ἀγαθός."
+        rows = {v: fx.verse_row(v, plain, {SWETE: plain}) for v in verses}
+        u = fx.apparatus_unit
+        cls.units = [u("om.", [SWETE], [("ἔμπροσθέν σου", [BRENTON, "NA28 (TAGNT)"])]),
+                     u("ἐκ", [SWETE], [("ἀπὸ", [BRENTON])]),
+                     u("ἐν", [SWETE], [("om.", [BRENTON])]),
+                     u("εἰς τὸν οἶκον", [SWETE], [("εισ οικον", [BRENTON])]),
+                     u("λόγος", [SWETE], [("λογος εις", [BRENTON])])]
+        five = "λόγος ἐκ ἐν εἰς τὸν οἶκον."
+        rows[5] = fx.verse_row(5, five, {SWETE: five}, cls.units, apparatus_witnesses=["NA28 (TAGNT)"])
+        fx.write_chapter(root / "exports", fx.chapter_payload("greek", "hebrews", 10, rows,
+                                                              admitted=fx.OPEN_WITNESSES["greek"],
+                                                              apparatus_witnesses=[NA28_WITNESS]))
+        h = lambda v: refs.encode_anchor("hebrews", 10, v)  # noqa: E731
+        lemmas = [[41, "grc", "ἔμπροσθεν", "G1715", 1, "PREP", "before", "", 1, 1, "emprosthen"],
+                  [42, "grc", "ἐκ", "G1537", 1, "PREP", "out of", "", 1, 1, "ek"],
+                  [43, "grc", "ἀπό", "G575", 1, "PREP", "from", "", 1, 1, "apo"],
+                  [44, "grc", "ἐν", "G1722", 1, "PREP", "in", "", 1, 1, "en"],
+                  [45, "grc", "εἷς", "G1520", 1, "ADJ", "one", "", 1, 1, "heis"],
+                  [46, "grc", "λόγος", "G3056", 1, "N", "word", "", 1, 1, "logos"],
+                  [47, "grc", "οἶκος", "G3624", 1, "N", "house", "", 1, 1, "oikos"]]
+        fx.write_pack(root / "pack", {"greek": (lemmas, {46: [h(v) for v in verses], 42: [h(5)], 44: [h(5)],
+                                                         47: [h(5)]})}, with_lex=False)
+        table = {"ἔμπροσθέν": 41, "ἐκ": 42, "ἀπὸ": 43, "ἐν": 44, "εις": 45, "λόγος": 46, "λογος": 46, "οἶκον": 47,
+                 "οικον": 47}
+        ctx = E.EnglishCheckContext(exports_root=root / "exports", pack_dir=root / "pack", lemma_resolver=table.get)
+        text = HEBREWS_TXT_HEAD + "".join("10:%d A good word.\n" % v for v in verses)
+        cls.rep = E.check_book(ctx, "hebrews", E.parse_txt(text, "hebrews"), chapters=[10])
+
+    def by_unit(self, kind):
+        return {f.detail["unit_index"]: f for f in self.rep.findings_at(10, 5) if f.kind == kind}
+
+    def test_prepositions_stay_translation_impacts(self):
+        impacts = self.by_unit("apparatus_translation_impact")
+        self.assertEqual(sorted(impacts), [0, 1, 2])
+        d = impacts[0].detail
+        self.assertEqual((d["lemma"], d["reading"], d["witnesses"], d["lexical_relation"]),
+                         ("om.", "ἔμπροσθέν σου", [BRENTON, "NA28 (TAGNT)"], E.LEXICAL_DIFFERENT))
+        self.assertEqual([(i["word"], i["lemma"], i["gloss"]) for i in d["reading_only"]],
+                         [("ἔμπροσθέν", "ἔμπροσθεν", "before")])
+        self.assertEqual(d["draft_note"], "DRAFT: Some Greek witnesses add ἔμπροσθέν σου [gloss: before] "
+                                          "(Sixtine/Brenton, NA28 (TAGNT); apparatus-only: NA28 (TAGNT)).")
+        self.assertEqual(([i["lemma"] for i in impacts[1].detail["adopted_only"]],
+                          [i["lemma"] for i in impacts[1].detail["reading_only"]]), (["ἐκ"], ["ἀπό"]))
+        self.assertEqual([i["lemma"] for i in impacts[2].detail["adopted_only"]], ["ἐν"])
+
+    def test_unaccented_copies_and_homograph_letters(self):
+        self.assertNotIn(3, {f.detail.get("unit_index") for f in self.rep.findings_at(10, 5)})   # εισ is εἰς
+        und = self.by_unit("apparatus_impact_undetermined")
+        self.assertEqual(sorted(und), [4])
+        d = und[4].detail
+        self.assertEqual((d["unresolved_reading"], d["reading_only"][0]["lemma_id"]), (["εις"], None))
+        self.assertNotIn("one", d["draft_note"])
+        app = self.rep.summary["apparatus"]
+        self.assertEqual([app.get(k, 0) for k in ("variants", "content", "function_words", "same_lemmas",
+                                                  "translation_impact", "translation_impact_undetermined")],
+                         [5, 4, 1, 0, 3, 1])
+
+
+class LookAlikeLemmaTests(unittest.TestCase):
+    """r10 (F1, F2) through check_book with the prefix rule (no lemmatizer): a misspelt or abbreviated function word
+    never brings a look-alike's gloss into a DRAFT note, nor a rival flag.  Synthetic Hebrews 10:5 with the
+    apparatus shapes of Mark 7:15 ('ἐκεῖνά' -> ἐκεῖσε 'there', a rival flag at r9), Mark 12:19 ('ημειν' ->
+    ἡμέρα 'day'), Mark 9:11 ('δεῖ' against an unaccented 'δι'), Mark 6:26 (an unaccented 'δια' added: the
+    preposition, a translation impact as at 2bebbc3) and Matt 26:36 ('οὗ' against 'ου'); the English says
+    'there' and 'day', so the r9 resolutions would have made rival evidence of them."""
+
+    @classmethod
+    def setUpClass(cls):
+        root = Path(tempfile.mkdtemp(dir=_SANDBOX))
+        verses = [v for c, v in refs.saints_verses("hebrews", 10)]
+        plain = "λόγος."
+        rows = {v: fx.verse_row(v, plain, {SWETE: plain}) for v in verses}
+        u = fx.apparatus_unit
+        cls.units = [u("ἀγαθὸς λόγος", [SWETE], [("λόγος ἐκεῖνά", [BRENTON, "NA28 (TAGNT)"])]),
+                     u("ἀγαθὸς λόγος", [SWETE], [("λόγος ημειν", [BRENTON, "NA28 (TAGNT)"])]),
+                     u("ὅτι δεῖ ἐλθεῖν", [SWETE], [("οτι δι ελθειν", [BRENTON])]),
+                     u("om.", [SWETE], [("δια", [BRENTON])]),
+                     u("οὗ ἦλθεν", [SWETE], [("ου ηλθεν εκει", [BRENTON])])]
+        five = "ἀγαθὸς λόγος ὅτι δεῖ ἐλθεῖν οὗ ἦλθεν."
+        rows[5] = fx.verse_row(5, five, {SWETE: five}, cls.units, apparatus_witnesses=["NA28 (TAGNT)"])
+        fx.write_chapter(root / "exports", fx.chapter_payload("greek", "hebrews", 10, rows,
+                                                              admitted=fx.OPEN_WITNESSES["greek"],
+                                                              apparatus_witnesses=[NA28_WITNESS]))
+        h = lambda v: refs.encode_anchor("hebrews", 10, v)  # noqa: E731
+        lemmas = [[80, "grc", "λόγος", "G3056", 1, "N", "word", "", 1, 1, "logos"],
+                  [81, "grc", "ἀγαθός", "G18", 1, "ADJ", "good", "", 1, 1, "agathos"],
+                  [82, "grc", "ἐκεῖσε", "G1566", 1, "ADV", "there", "", 1, 1, "ekeise"],
+                  [83, "grc", "ἡμέρα", "G2250", 1, "N", "day", "", 1, 1, "hēmera"],
+                  [84, "grc", "δεῖ", "G1163", 1, "V", "be necessary", "", 1, 1, "dei"],
+                  [85, "grc", "διά", "G1223", 1, "PREP", "through", "", 1, 1, "dia"],
+                  [86, "grc", "διάγω", "G1236", 1, "V", "to live", "", 1, 1, "diagō"],
+                  [87, "grc", "ἐκεῖ", "G1563", 1, "ADV", "yonder", "", 1, 1, "ekei"]]
+        fx.write_pack(root / "pack", {"greek": (lemmas, {80: [h(v) for v in verses], 81: [h(5)], 84: [h(5)],
+                                                         86: [h(5)]})}, with_lex=False)
+        ctx = E.EnglishCheckContext(exports_root=root / "exports", pack_dir=root / "pack", use_lemmatizer=False)
+        text = HEBREWS_TXT_HEAD + "".join("10:%d The word.\n" % v for v in verses if v != 5) + \
+            "10:5 The word came there on that day, through it, as it must.\n"
+        cls.rep = E.check_book(ctx, "hebrews", E.parse_txt(text, "hebrews"), chapters=[10])
+
+    def by_unit(self, kind):
+        return {f.detail["unit_index"]: f for f in self.rep.findings_at(10, 5) if f.kind == kind}
+
+    def test_no_look_alike_gloss_and_no_rival_flag(self):
+        self.assertEqual(self.rep.findings_of("english_may_follow_rival_reading"), [])
+        notes = " ".join(f.detail.get("draft_note", "") for f in self.rep.findings_at(10, 5))
+        for gloss in ("there", "day", "to live"):
+            self.assertNotIn("[gloss: %s" % gloss, notes)
+        und = self.by_unit("apparatus_translation_impact")
+        # ἀγαθός 'good' is adopted-only (resolved); ἐκεῖνά / ημειν are unpaired and unresolved, lemma None
+        for ui, word in ((0, "ἐκεῖνά"), (1, "ημειν")):
+            d = und[ui].detail
+            self.assertEqual((d["lexical_relation"], d["unresolved_reading"],
+                              [(i["word"], i["lemma_id"]) for i in d["reading_only"]]),
+                             (E.LEXICAL_DIFFERENT, [word], [(word, None)]), ui)
+
+    def test_unaccented_spellings_pair_and_dia_is_the_preposition(self):
+        self.assertNotIn(2, {f.detail.get("unit_index") for f in self.rep.findings_at(10, 5)})  # δεῖ / δι: one word
+        # οὗ / ου are one word: only the added εκει is a difference
+        d = self.by_unit("apparatus_translation_impact")[4].detail
+        self.assertEqual(([i["word"] for i in d["adopted_only"]], [(i["word"], i["gloss"]) for i in d["reading_only"]]),
+                         ([], [("εκει", "yonder")]))
+        d = self.by_unit("apparatus_translation_impact")[3].detail
+        self.assertEqual([(i["word"], i["lemma"], i["gloss"]) for i in d["reading_only"]], [("δια", "διά", "through")])
+        self.assertEqual(d["draft_note"], "DRAFT: Some Greek witnesses add δια [gloss: through] (Sixtine/Brenton).")
 
 
 class LocalExportTests(unittest.TestCase):
@@ -1566,7 +2070,8 @@ class RealDataTests(unittest.TestCase):
         da = self.load("daniel")
         rep = E.check_book(self.ctx, "daniel", da, chapters=[4])
         res = rep.summary["resolver"]
-        self.assertIn(res["lemmatizer"]["status"], ("built", "loaded"))
+        self.assertIn(self.ctx.lemmatizer_status["status"], ("built", "loaded"))
+        self.assertEqual(res["lemmatizer"]["status"], E.STATUS_USED)       # no cache state in the report
         self.assertEqual(res["prefix_fallback"], "unseen")
         # what the lemmatizer learns depends on the exports and pack: measured on the public snapshot
         self.public_snapshot("the lemmatizer's resolution of Daniel 4 and of four Greek forms")
@@ -1688,6 +2193,14 @@ class RealJsonTests(unittest.TestCase):
             compared += 1
         if not compared:
             self.skipTest("no book in both directories")
+
+
+def setUpModule() -> None:
+    os.makedirs(_SANDBOX, exist_ok=True)      # again when a run that mixes modules comes back to this one
+
+
+def tearDownModule() -> None:
+    shutil.rmtree(_SANDBOX, ignore_errors=True)
 
 
 if __name__ == "__main__":

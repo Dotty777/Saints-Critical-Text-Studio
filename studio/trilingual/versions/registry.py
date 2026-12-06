@@ -60,7 +60,16 @@ or holding any product JSON whose metadata says local-only (markerless legacy pr
 local-only export refuses one marked open.  A repeated export removes the stale product files its previous
 marker listed, but only when their sha256 still equals the marker's; any stale product file that cannot be
 removed safely (changed since, or a markerless legacy product) makes the export fail before anything is
-written, asking for a fresh output directory (``ExportIsolationError`` names the offending files).
+written, asking for a fresh output directory (``ExportIsolationError`` names the offending files).  The
+export directory is also checked against the run-marker isolation of ``studio.trilingual.report``
+(``check_mode_isolation``): an open export refuses to sit inside, above or beside local-only output, and the
+reverse.  The export marker, the index and every product name must be regular files (``lstat``: a symbolic
+link, a folder or a special file there is refused, never followed).  Every file is written as bytes with
+``\\n`` line ends, so a record has the same bytes and sha256 on every platform.  ``export_index`` reads what an
+export holds; ``withdraw_records`` takes records out of it (records a run no longer holds open) and rewrites
+notes an older open export wrote naming skipped input files, without rewriting the rest: every file it keeps
+must be unchanged since the marker (a CR LF spelling is written back as the recorded LF bytes), and the new
+marker records the digest of the bytes each file holds.
 
 Each lookup returns ``{text, status, reason, source_refs, ...}`` with status ``aligned``,
 ``missing_material`` (the record covers the book but has no text here), ``missing_data`` (the record does
@@ -73,10 +82,11 @@ from __future__ import annotations
 import json
 import os
 import re
+import stat
 from dataclasses import dataclass, field
 from functools import lru_cache
 from pathlib import Path
-from typing import Any, Callable, Dict, Iterable, Iterator, List, Optional, Sequence, Set, Tuple, Union
+from typing import Any, Callable, Dict, Iterable, Iterator, List, Mapping, Optional, Sequence, Set, Tuple, Union
 
 from ..exports import (
     DISTRIBUTION_LOCAL,
@@ -1297,6 +1307,9 @@ class VersionRegistry:
 
         if tvtms_path:
             label = path_label(tvtms_path)
+            # a TVTMS file under a quarantine folder (as supplied or resolved) is local_only by its location:
+            # recorded here; the CLI leaves it out of an open run (it would shape open output)
+            where = path_local_only_reason(gate_paths(tvtms_path))
             try:
                 reg.tvtms = use_tvtms(tvtms_path)
                 reg.inputs["tvtms_path"] = {"status": "loaded", "path": str(tvtms_path), "label": label,
@@ -1306,6 +1319,8 @@ class VersionRegistry:
                     raise
                 reg.inputs["tvtms_path"] = {"status": "error", "path": str(tvtms_path), "label": label,
                                             "error": err_text(exc, tvtms_path, label)}
+            if where is not None:
+                reg.inputs["tvtms_path"]["local_only_reason"] = "quarantine path marker on the %s" % where
         else:
             reg.inputs["tvtms_path"] = {"status": "not_given", "using": tvtms_source()}
 
@@ -1332,6 +1347,12 @@ class VersionRegistry:
             if targum_report[0].invalid_manifests:
                 # diagnostic: a present licence manifest could not be read / trusted; its records are local_only
                 reg.inputs["targum_dir"]["licence_manifest_invalid"] = True
+            # full lines (row paths, key names, sub-folders: stderr and local output only) and open-safe lines
+            probs = licence_manifest_problems(targum_report[0], open_only=False)
+            if probs:
+                reg.inputs["targum_dir"]["licence_manifest_problems"] = probs
+                reg.inputs["targum_dir"]["licence_manifest_problems_open"] = licence_manifest_problems(
+                    targum_report[0], open_only=True)
         for i, x in enumerate(extra or ()):
             attempt("extra[%d]" % i, x, lambda x=x: load_versions(x))
         return reg
@@ -1355,6 +1376,11 @@ class VersionRegistry:
                 d["coverage_complete"] = bool(info["coverage_complete"])
             if info.get("licence_manifest_invalid"):
                 d["licence_manifest_invalid"] = True
+            problems = licence_manifest_problem_lines(info, open_only)
+            if problems:
+                d["licence_manifest_problems"] = problems
+            if info.get("local_only_reason"):
+                d["local_only_reason"] = info["local_only_reason"]
             out[name] = d
         return out
 
@@ -1374,6 +1400,250 @@ class VersionRegistry:
 
 def _truthy(val: Optional[str]) -> bool:
     return str(val or "").strip().lower() in ("1", "true", "yes", "on")
+
+
+#: (substring of a ``sefaria`` manifest problem, the class open output names instead of the problem itself), in
+#: the order they are tried (``sefaria._read_manifest_rows`` / ``_manifest_shape_problems``).
+_MANIFEST_PROBLEM_CLASSES: Tuple[Tuple[str, str], ...] = (
+    ("cannot be read or parsed", "cannot be read or parsed"),
+    ("more than once in one object", "a key given more than once"),
+    ("manifest-level licence field", "a manifest-level licence field is not a licence label"),
+    (": section ", "a section is not a list or an object"),
+    ("holds no row that could be read", "no row could be read"),
+    ("not an object or a list of rows", "not an object or a list of rows"),
+)
+_ROW_PROBLEM_RE = re.compile(r"\brow \d+ \(")
+
+
+def _manifest_problem_class(reason: str) -> str:
+    """The generic class of one ``sefaria`` manifest problem (no row path, key name or file name)."""
+    for needle, cls in _MANIFEST_PROBLEM_CLASSES:
+        if needle in reason:
+            return cls
+    if _ROW_PROBLEM_RE.search(reason):
+        return "a row is invalid"
+    return "invalid"
+
+
+def licence_manifest_problems(report: Any, open_only: bool = True) -> List[str]:
+    """One portable line per licence-manifest problem of a ``sefaria.LoadReport``: a manifest that is present but
+    cannot be used (``invalid_manifests``: every record below its folder is local_only) and a folder holding
+    several manifests (``several_manifests``: all apply, the most restrictive wins).  Never a record, a text or
+    a count of records.
+
+    ``open_only=False`` (stderr and local output): the manifest file(s) by their path relative to the evidence
+    root and the reasons word for word -- which may name a manifest row's file (``row N (section): <path>``), a
+    key, or the sub-folder of local-only material.  ``open_only=True`` (the default; open output): a manifest is
+    named only when it lies at the top of the evidence (folder ``.``), with the number of problems and their
+    generic classes (``_manifest_problem_class``: 'cannot be read or parsed', 'a row is invalid', 'a key given
+    more than once', ...); a manifest in a sub-folder is not named at all (its folder holds the records it makes
+    local_only), and neither is a sub-folder holding several manifests -- both are named on stderr."""
+    out: List[str] = []
+    for m in getattr(report, "invalid_manifests", None) or []:
+        reasons = [str(x) for x in m.get("invalid") or []]
+        folder = str(m.get("folder") or ".")
+        top = folder in (".", "")
+        if not open_only:
+            where = str(m.get("file") or "LICENCE_MANIFEST.json")
+            if not top:
+                where = "%s (folder %s)" % (where, folder)
+            out.append(scrub_paths("licence manifest %s cannot be used (%s): every record below its folder is "
+                                   "local_only" % (where, "; ".join(reasons) or "invalid")))
+            continue
+        classes = list(dict.fromkeys(_manifest_problem_class(r) for r in reasons)) or ["invalid"]
+        what = "%d problem(s): %s" % (max(len(reasons), 1), "; ".join(classes))
+        if top:
+            name = safe_name(Path(str(m.get("file") or "LICENCE_MANIFEST.json")).name)
+            out.append("licence manifest %s cannot be used (%s): every record below its folder is local_only "
+                       "(the details are printed on the console)" % (name, what))
+        else:
+            out.append("a licence manifest in a sub-folder of the Targum folder cannot be used (%s): the records "
+                       "below it are local_only (the manifest is named on the console)" % what)
+    for m in getattr(report, "several_manifests", None) or []:
+        files = [str(x) for x in m.get("files") or []]
+        folder = str(m.get("folder") or ".")
+        if not open_only:
+            out.append(scrub_paths("folder %s holds %d licence manifests (%s): all apply, the most restrictive wins, "
+                                   "and the coverage is not complete" % (folder, len(files), ", ".join(files))))
+        elif folder in (".", ""):
+            out.append("the top folder of the licence evidence holds %d licence manifests (%s): all apply, the most "
+                       "restrictive wins, and the coverage is not complete"
+                       % (len(files), ", ".join(safe_name(Path(f).name) for f in files)))
+        else:
+            out.append("a sub-folder of the Targum folder holds %d licence manifests (named on the console): all "
+                       "apply, the most restrictive wins, and the coverage is not complete" % len(files))
+    return out
+
+
+def licence_manifest_problem_lines(info: Mapping[str, Any], open_only: bool = True) -> List[str]:
+    """The licence-manifest problem lines of one registry input (``VersionRegistry.inputs[name]``) fit for the
+    output mode: the open-safe lines for open output (``open_only``), the full ones otherwise."""
+    key = "licence_manifest_problems_open" if open_only else "licence_manifest_problems"
+    return [str(x) for x in info.get(key) or []]
+
+
+#: ``unmatched_rows`` reasons of a kept row whose file is absent or could not be loaded (the other reasons -- a
+#: sha256 pin that differs, an ambiguous row, a file another row matched, a file that is there but is not a
+#: version file -- mean the file is there).
+KEPT_ROW_MISSING_REASONS = ("no version file matched", "matched a version file that was not loaded")
+
+#: Reason of a kept row whose file is there, readable, but not a version file (a Sefaria index / schema file,
+#: ``books.json``, ...): not a missing input (``KEPT_ROW_MISSING_REASONS``), a row that keeps no record.
+KEPT_ROW_NOT_A_VERSION_FILE = "names a file that is not a version file"
+
+
+def _skipped_non_version_files(report: Any) -> Dict[str, Tuple[str, Path]]:
+    """{normalised path relative to the folder imported: (skip reason, the file)} of the JSON files ``load_report``
+    skipped because they are readable but not version files (an unreadable file, a licence manifest: not
+    listed)."""
+    from . import sefaria as S
+    out: Dict[str, Tuple[str, Path]] = {}
+    d = Path(str(getattr(report, "local_directory", None) or "."))
+    for s in getattr(report, "skipped", None) or []:
+        reason = str(s.get("reason") or "")
+        if not reason or reason.startswith("unreadable") or "licence manifest" in reason:
+            continue
+        out[S.norm_relpath(s.get("path") or "")] = (reason, d / str(s.get("path") or ""))
+    return out
+
+
+def _row_names_skipped(row: Any, to_d: Callable[[str], Optional[str]],
+                       skipped: Mapping[str, Tuple[str, Path]]) -> Optional[str]:
+    """The skip reason of the file a kept ``row`` names when that file is one ``_skipped_non_version_files``
+    lists: a key of the row (relative to its manifest's folder) made relative to the folder imported by ``to_d``
+    equals a skipped file's key; or one of them ends with the other at a folder boundary (the loader's path-tail
+    rule) AND the row pins no sha256 or the skipped file's sha256 is the pin -- so a kept file that is absent is
+    never taken for another file of the same name elsewhere in the folder (it stays a missing input)."""
+    pin = str(getattr(row, "sha256", None) or "").strip().lower()
+    for k in getattr(row, "keys", None) or ():
+        kd = to_d(k)
+        if not kd:
+            continue
+        for sk, (why, path) in skipped.items():
+            if sk == kd:
+                return why
+            if sk.endswith("/" + kd) or kd.endswith("/" + sk):
+                if not pin:
+                    return why
+                try:
+                    if _sha256_file(path) == pin:
+                        return why
+                except OSError:
+                    continue
+    return None
+
+
+def kept_rows_not_loaded(report: Any) -> List[Dict[str, Any]]:
+    """Kept rows (``kept: true``) of the licence manifests governing a Targum folder load (``sefaria.LoadReport``)
+    that keep no loaded file, as ``{"manifest", "index", "section", "kept", "path", "reason"}``; the reason
+    starts with one of ``KEPT_ROW_MISSING_REASONS`` when the file is absent or could not be loaded, and with
+    ``KEPT_ROW_NOT_A_VERSION_FILE`` when it is there and readable but is not a version file (the loader skipped
+    it, e.g. a Sefaria index / schema file with no 'text'): that file is not missing, it gives no record.
+
+    * The primary (topmost) manifest: its ``unmatched_rows`` (``sefaria.load_report`` scopes them to the folder
+      imported).
+    * Every other manifest that governs files below the folder imported -- one in a sub-folder, a second one
+      beside another, one at or above the folder below the topmost -- whose kept list ``load_report`` reads as
+      licence evidence but does not check against what loaded: matched here with the loader's own matcher
+      (``sefaria._Evidence``, read-only), only rows naming files below the folder imported.  So a kept file has
+      the same verdict whichever folder ``--targum-dir`` names.
+    * A manifest that cannot be used (``invalid``: e.g. a row naming no file, or one that is not an object) is
+      left out: its records are local_only and ``licence_manifest_problems`` reports it.
+
+    ``manifest`` is the manifest's path relative to the folder imported (``../NAME`` for one above it) and
+    ``path`` the row's path as written: both name local files, for stderr only."""
+    out: List[Dict[str, Any]] = []
+    d_abs = getattr(report, "local_directory", None)
+    skipped = _skipped_non_version_files(report) if d_abs else {}
+    man = getattr(report, "manifest", None)
+    if man is not None and not getattr(man, "is_invalid", False):
+        from . import sefaria as S
+        prefix0 = ""
+        if d_abs and man.path:
+            rel = os.path.relpath(os.path.abspath(str(d_abs)), os.path.abspath(str(Path(str(man.path)).parent)))
+            prefix0 = "" if rel == "." else S.norm_relpath(rel)
+
+        def to_d0(k: str) -> Optional[str]:
+            if not prefix0:
+                return k
+            return k[len(prefix0) + 1:] if k.startswith(prefix0 + "/") else None
+
+        rows = list(getattr(man, "rows", None) or [])
+        for r in getattr(report, "unmatched_rows", None) or []:
+            if r.get("kept") is not True:
+                continue
+            r = dict(r, manifest=safe_name(Path(str(man.path)).name) if man.path else None)
+            idx = r.get("index")
+            if (skipped and str(r.get("reason") or "").startswith("no version file matched")
+                    and isinstance(idx, int) and 0 <= idx < len(rows)):
+                why = _row_names_skipped(rows[idx], to_d0, skipped)
+                if why is not None:
+                    r["reason"] = "%s (%s)" % (KEPT_ROW_NOT_A_VERSION_FILE, why)
+            out.append(r)
+    if not d_abs:
+        return out
+    from . import sefaria as S
+    d = Path(d_abs)
+    key = lambda p: os.path.normcase(os.path.abspath(str(p)))  # noqa: E731
+    chain = S.manifest_chain(d)
+    others = list(chain[1:])                               # chain[0]: the primary, covered above
+    for s in getattr(report, "skipped", None) or []:
+        if str(s.get("reason") or "").startswith("a licence manifest in a subfolder"):
+            others.append(d / str(s.get("path")))
+    if not others:
+        return out
+    failed = {key(d / str(e.get("path"))) for e in getattr(report, "load_errors", None) or []}
+    ev = S._Evidence()
+    seen: Set[str] = {key(chain[0])} if chain else set()
+    for mpath in others:
+        if key(mpath) in seen:
+            continue
+        seen.add(key(mpath))
+        folder = Path(os.path.abspath(str(mpath))).parent
+        ctx = ev.context(folder, mpath)
+        m = ctx.manifest
+        if m.is_invalid or not m.has_kept_list:
+            continue
+        below = key(folder) == key(d) or key(folder).startswith(key(d).rstrip(os.sep) + os.sep)
+        prefix = "" if below else S.norm_relpath(os.path.relpath(str(d), str(folder)))
+        label = Path(os.path.relpath(str(mpath), str(d))).as_posix() if below else "../" + safe_name(mpath.name)
+        applied = ctx.applied_rows()
+        conflict_rows = {c["row"] for lst in ctx.conflicts.values() for c in lst}
+        amb_rows = {a["row"]: a for a in ctx.ambiguous}
+        second = {ri for lst in ctx.secondary_by_file.values() for ri, _how in lst}
+        for row in m.kept_rows():
+            fi = applied.get(row.index)
+            if fi is not None:
+                fkey = ctx.files[fi].key
+                if prefix and not (fkey == prefix or fkey.startswith(prefix + "/")):
+                    continue
+                if key(ctx.files[fi].path) not in failed:
+                    continue                               # kept and loaded
+                reason = "matched a version file that was not loaded (%s)" % ctx.files[fi].rel
+            else:
+                if prefix and not S._in_scope(row, prefix):
+                    continue
+                if row.index in conflict_rows:
+                    reason = "sha256 differs from the file(s) it names (manifest_digest_mismatch)"
+                elif row.index in amb_rows:
+                    reason = "ambiguous: %s" % (amb_rows[row.index].get("reason") or "several files match")
+                elif row.index in second:
+                    reason = "names a file another row matched"
+                else:
+                    sub = "" if key(folder) == key(d) else (
+                        S.norm_relpath(os.path.relpath(str(folder), str(d))) if below else None)
+
+                    def to_d(k: str, sub: Optional[str] = sub, prefix: str = prefix) -> Optional[str]:
+                        if sub is None:                    # a manifest above the folder imported
+                            return k[len(prefix) + 1:] if prefix and k.startswith(prefix + "/") else None
+                        return (sub + "/" + k) if sub else k
+
+                    why = _row_names_skipped(row, to_d, skipped) if skipped else None
+                    reason = ("%s (%s)" % (KEPT_ROW_NOT_A_VERSION_FILE, why) if why is not None
+                              else "no version file matched")
+            out.append({"manifest": label, "index": row.index, "section": row.section, "kept": True,
+                        "path": scrub_paths(row.path) if row.path else None, "reason": reason})
+    return out
 
 
 # ---------------------------------------------------------------------------------------------------
@@ -1434,11 +1704,43 @@ def _looks_like_product(obj: Any, name: str) -> bool:
     return {"id", "kind", "distribution", "licence"} <= set(obj)
 
 
+def _json_bytes(obj: Any) -> bytes:
+    """The bytes ``write_records`` writes for ``obj``: indented JSON, ``ensure_ascii=False``, UTF-8, ``\\n`` line
+    ends on every platform (bytes, never text mode: no CR LF on Windows), no trailing newline."""
+    return json.dumps(obj, ensure_ascii=False, indent=1).encode("utf-8")
+
+
+def _not_a_regular_file(p: Path) -> Optional[str]:
+    """None when ``p`` does not exist or is a regular file (not a symbolic link); else what it is.  An export never
+    reads, writes or removes such an entry (a marker that is a folder would crash the export, one that is a link
+    would be written through)."""
+    try:
+        st = os.lstat(p)
+    except (FileNotFoundError, NotADirectoryError):
+        return None
+    except (OSError, ValueError) as exc:
+        return "an entry that cannot be examined (%s)" % type(exc).__name__
+    if stat.S_ISREG(st.st_mode):
+        return None
+    if stat.S_ISLNK(st.st_mode):
+        return "a symbolic link"
+    if stat.S_ISDIR(st.st_mode):
+        return "a folder"
+    return "a special file (FIFO, device or socket)"
+
+
 def read_export_marker(out_dir: Union[str, Path]) -> Optional[Dict[str, Any]]:
     """The export marker of a directory (``EXPORT_MARKER``), or None.  Raises ExportIsolationError when a
-    marker exists but cannot be read (the directory's mode is then unknown)."""
+    marker exists but is not a regular file (a folder, a symbolic link: checked with ``lstat``) or cannot be
+    read (the directory's mode is then unknown)."""
     p = Path(out_dir) / EXPORT_MARKER
-    if not p.is_file():
+    why = _not_a_regular_file(p)
+    if why is not None:
+        raise ExportIsolationError("export marker %s is %s, not a file: the directory's mode is unknown (and the "
+                                   "marker would be written %s) -- use an empty directory (nothing was written)"
+                                   % (p, why, "through the link" if why == "a symbolic link" else "over it"),
+                                   [EXPORT_MARKER])
+    if not os.path.lexists(p):
         return None
     try:
         data = json.loads(p.read_text(encoding="utf-8"))
@@ -1452,7 +1754,7 @@ def read_export_marker(out_dir: Union[str, Path]) -> Optional[Dict[str, Any]]:
 
 
 def check_export_target(out_dir: Union[str, Path], open_only: bool = True,
-                        names: Sequence[str] = ()) -> Dict[str, Any]:
+                        names: Sequence[str] = (), *, resume: Iterable[str] = ()) -> Dict[str, Any]:
     """Check that ``out_dir`` may receive an export in this mode; raise ``ExportIsolationError`` otherwise.
 
     * an open export refuses a directory whose marker says ``local_only``, or that holds any JSON product
@@ -1462,11 +1764,24 @@ def check_export_target(out_dir: Union[str, Path], open_only: bool = True,
       legacy open product (an index with ``open_only: true``);
     * a file the export would write (``names``) may replace only a product file: one listed in the
       directory's marker, or (no marker) a legacy product of this writer; any other file of that name is
-      refused rather than overwritten.
+      refused rather than overwritten, and so is one that is not a regular file (a folder, a symbolic link);
+    * first of all, open and local-only output never share a folder tree (``report.check_mode_isolation``, on
+      ``out_dir`` as given, so a folder its spelling passes through a symbolic link counts too): an output folder
+      of the other mode (run marker, export marker or ``LOCAL-ONLY-OUTPUT.txt``) above ``out_dir`` or anywhere
+      below it, or a marker there that cannot be read, is refused -- also when ``out_dir`` does not exist yet.
+      Same-mode folders may nest (``report.write_version_records`` writes into ``<run folder>/versions/records``).
+    ``resume``: names of files an export of this writer into ``out_dir`` was writing when it was stopped outright
+    (SIGKILL, power loss), as the caller's own journal vouches (``cli``: its pending log, under a run marker that
+    says the run did not finish): such a file may be overwritten although the export marker does not list it.
     Returns ``{"mode", "previous_marker", "previous_files"}`` (files listed in the previous marker)."""
     out = Path(out_dir)
     mode = EXPORT_MODE_OPEN if open_only else EXPORT_MODE_LOCAL
     info: Dict[str, Any] = {"mode": mode, "previous_marker": None, "previous_files": {}}
+    from ..report import OutputRefused, check_mode_isolation   # lazy: report does not import this module
+    try:
+        check_mode_isolation(out_dir, open_only=open_only)      # as given (links count); strict=False
+    except OutputRefused as exc:
+        raise ExportIsolationError(str(exc), []) from None
     if not out.exists():
         return info
     if not out.is_dir():
@@ -1511,10 +1826,17 @@ def check_export_target(out_dir: Union[str, Path], open_only: bool = True,
         raise ExportIsolationError(
             "refusing the %s export into %s: %s. Keep open and local-only exports in separate directories "
             "(nothing was written)" % (mode, out, "; ".join(reasons)), offending)
+    odd = [(n, why) for n in dict.fromkeys(list(names) + [INDEX_NAME]) for why in [_not_a_regular_file(out / n)] if why]
+    if odd:
+        raise ExportIsolationError(
+            "refusing the %s export into %s: %s -- an export never writes over or through such an entry; move it "
+            "away or use an empty directory (nothing was written)"
+            % (mode, out, "; ".join("%s is %s, not a file" % x for x in odd)), [n for n, _ in odd])
     clash = []
+    resumed = set(resume)
     for n in names:
         p = out / n
-        if p.exists() and n not in listed and not (marker is None and n in legacy_products):
+        if p.exists() and n not in listed and n not in resumed and not (marker is None and n in legacy_products):
             clash.append(n)
     if clash:
         raise ExportIsolationError(
@@ -1527,15 +1849,65 @@ def _export_name(record_id: str) -> str:
     return re.sub(r"[^A-Za-z0-9._-]+", "_", record_id).strip("_") or "record"
 
 
+def _export_names(ids: Sequence[str]) -> List[str]:
+    """The file names ``write_records`` gives records with these ids, in this order (``<safe id>.json``; a name
+    used before, case-insensitively, or the index's name gets ``_2``, ``_3``, ...)."""
+    out: List[str] = []
+    used: Set[str] = set()
+    for rid in ids:
+        name = _export_name(rid)
+        base, n = name, 2
+        while name.lower() in used or (name + ".json").lower() == INDEX_NAME:
+            name, n = "%s_%d" % (base, n), n + 1
+        used.add(name.lower())
+        out.append(name + ".json")
+    return out
+
+
+def _listed_export_names(ids: Sequence[str], listed: Iterable[Any]) -> List[str]:
+    """The file names of the records ``ids`` (index order) of an export whose marker lists the names ``listed``:
+    per id the first of ``<safe id>.json``, ``<safe id>_2.json``, ... that the marker lists and no earlier id
+    took (case-insensitively; never the index's name).  For an export as ``write_records`` wrote it these are
+    ``_export_names(ids)``; after ``withdraw_records`` took out a record whose name had pushed a later one to
+    ``_2``, the later record keeps its ``_2`` file and is still found.  An id none of whose names is listed gets
+    the name ``write_records`` would give it (the caller reports it as not listed)."""
+    names = {str(n) for n in listed if isinstance(n, str)}
+    out: List[str] = []
+    used: Set[str] = set()
+    for rid, default in zip(ids, _export_names(ids)):
+        base = _export_name(rid)
+        name, n, chosen = base, 2, None
+        for _ in range(len(names) + 2):
+            cand = name + ".json"
+            if cand in names and cand.lower() not in used and cand.lower() != INDEX_NAME:
+                chosen = cand
+                break
+            name, n = "%s_%d" % (base, n), n + 1
+        chosen = chosen or default
+        used.add(chosen.lower())
+        out.append(chosen)
+    return out
+
+
+def _digest_matches(p: Path, sha: str) -> bool:
+    """``report.digest_matches``: the recorded file, or the same text with LF line ends spelt CR LF."""
+    from ..report import digest_matches                      # lazy: report does not import this module
+    return digest_matches(p, sha)
+
+
 def stale_product_files(out_dir: Union[str, Path], rewrite: Sequence[str],
-                        info: Optional[Dict[str, Any]] = None) -> Tuple[List[str], List[Tuple[str, str]]]:
+                        info: Optional[Dict[str, Any]] = None, *,
+                        resume: Iterable[str] = ()) -> Tuple[List[str], List[Tuple[str, str]]]:
     """``(removable, unsafe)``: the product files of ``out_dir`` that an export writing ``rewrite`` would
     leave behind (*stale*): files the previous marker listed, and top-level JSON that looks like a product
     of this writer (``_looks_like_product``, markerless legacy output included), that this run does not
     rewrite.  ``removable``: listed in the marker with a sha256 equal to the file's.  ``unsafe``:
     ``(name, why)`` for every other stale file (changed since the marker, no recorded digest, not listed by
-    any marker, or no marker at all): such a directory cannot take the export (``write_records`` fails)."""
+    any marker, or no marker at all): such a directory cannot take the export (``write_records`` fails).
+    ``resume`` (``check_export_target``): a stale file an interrupted export of this writer was writing is
+    removable whatever its bytes -- it is that run's own file, which no marker could record yet."""
     out = Path(out_dir)
+    resumed = set(resume)
     if info is None:
         marker = read_export_marker(out) if out.is_dir() else None
         listed = {}
@@ -1560,18 +1932,23 @@ def stale_product_files(out_dir: Union[str, Path], rewrite: Sequence[str],
             if p.exists():
                 unsafe.append((name, "the marker lists a name that is not a top-level product file"))
             continue
-        if not p.exists():
+        if not os.path.lexists(p):
             continue
-        if not p.is_file():
-            unsafe.append((name, "listed in the marker but not a file"))
+        if _not_a_regular_file(p) is not None:
+            unsafe.append((name, "listed in the marker but not a file (%s)" % _not_a_regular_file(p)))
+        elif name in resumed:
+            removable.append(name)
         elif not sha:
             unsafe.append((name, "listed in the marker without a sha256"))
-        elif _sha256_file(p) != sha:
+        elif not _digest_matches(p, sha):
             unsafe.append((name, "changed since the previous export (sha256 differs from the marker)"))
         else:
             removable.append(name)
     for p in sorted(out.iterdir(), key=lambda q: q.name):
         if not p.is_file() or not p.name.lower().endswith(".json") or p.name in seen or p.name.lower() in now:
+            continue
+        if p.name in resumed and _not_a_regular_file(p) is None:
+            removable.append(p.name)
             continue
         try:
             obj = json.loads(p.read_text(encoding="utf-8-sig"))
@@ -1584,7 +1961,7 @@ def stale_product_files(out_dir: Union[str, Path], rewrite: Sequence[str],
 
 
 def write_records(records: Iterable[VersionRecord], out_dir: Union[str, Path], open_only: bool = True,
-                  include_text: bool = True, *, remove_stale: bool = True) -> List[Path]:
+                  include_text: bool = True, *, remove_stale: bool = True, resume: Iterable[str] = ()) -> List[Path]:
     """Write one JSON file per record plus ``versions-index.json`` into an explicit ``out_dir`` (created),
     and the export marker ``.trilingual-versions-export.json`` (mode ``open`` | ``local_only``, the files
     written with their sha256).  Returns the paths written (records, index, marker).
@@ -1602,22 +1979,23 @@ def write_records(records: Iterable[VersionRecord], out_dir: Union[str, Path], o
     sha256 equal to the file's.  If any stale product file cannot be removed safely (changed since, even by
     one byte; no marker; not listed), or ``remove_stale`` is False while stale files exist, the export
     fails with ``ExportIsolationError`` naming them and asking for a fresh output directory: it never
-    reports success with stale files present.  Refusal leaves the directory unchanged."""
+    reports success with stale files present.  Refusal leaves the directory unchanged.
+
+    ``resume``: the names of files an earlier export of this writer into ``out_dir`` was writing when it was stopped
+    outright (no clean failure path), as the caller's journal vouches (``cli``: the pending log of a run marked
+    incomplete, for a run that rewrites this export): they may be overwritten although the export marker does not
+    list them (a record of a new id), and one this export does not rewrite is removed whatever its bytes
+    (``stale_product_files``).  Every other file is checked as above.  The order of the writes (stale files
+    removed, records, index, export marker last) leaves the export marker readable at every stop between two
+    writes."""
     out = Path(out_dir)
     recs = list(records)
     chosen = filter_open(recs) if open_only else recs
-    names: List[Tuple[str, VersionRecord]] = []
-    used: Set[str] = set()
-    for r in chosen:
-        name = _export_name(r.id)
-        base, n = name, 2
-        while name.lower() in used or (name + ".json").lower() == INDEX_NAME:
-            name, n = "%s_%d" % (base, n), n + 1
-        used.add(name.lower())
-        names.append((name + ".json", r))
+    names: List[Tuple[str, VersionRecord]] = list(zip(_export_names([r.id for r in chosen]), chosen))
     rewrite = [n for n, _ in names] + [INDEX_NAME]
-    info = check_export_target(out, open_only=open_only, names=rewrite)
-    removable, unsafe = stale_product_files(out, rewrite, info)
+    resumed = sorted(set(resume))
+    info = check_export_target(out, open_only=open_only, names=rewrite, resume=resumed)
+    removable, unsafe = stale_product_files(out, rewrite, info, resume=resumed)
     if unsafe:
         raise ExportIsolationError(
             "refusing the %s export into %s: %d stale product file(s) from an earlier export would be left "
@@ -1633,7 +2011,7 @@ def write_records(records: Iterable[VersionRecord], out_dir: Union[str, Path], o
         p = out / name
         expected = info["previous_files"].get(name, "")
         try:
-            if _sha256_file(p) != expected:
+            if _not_a_regular_file(p) is not None or (name not in resumed and not _digest_matches(p, expected)):
                 raise ExportIsolationError(
                     "stale file %s changed during the export; use a fresh output directory" % name, [name])
             p.unlink()
@@ -1643,23 +2021,282 @@ def write_records(records: Iterable[VersionRecord], out_dir: Union[str, Path], o
         removed.append(name)
     out.mkdir(parents=True, exist_ok=True)
     written: List[Path] = []
+    # bytes, never text mode: '\n' line ends on every platform, so a record has the same bytes and sha256 on
+    # Windows as on Linux (``_json_bytes``); an open export names no other input file (``_open_export_dict``)
+    shown = _open_export_dict if open_only else (lambda d: d)
     for fname, r in names:
         p = out / fname
-        p.write_text(json.dumps(r.to_dict(include_text=include_text), ensure_ascii=False, indent=1), encoding="utf-8")
+        p.write_bytes(_json_bytes(shown(r.to_dict(include_text=include_text))))
         written.append(p)
-    index = {"open_only": open_only, "records": [r.metadata() for r in chosen]}
-    (out / INDEX_NAME).write_text(json.dumps(index, ensure_ascii=False, indent=1), encoding="utf-8")
+    index = {"open_only": open_only, "records": [shown(r.metadata()) for r in chosen]}
+    (out / INDEX_NAME).write_bytes(_json_bytes(index))
     written.append(out / INDEX_NAME)
     marker = {"schema": EXPORT_MARKER_SCHEMA, "mode": info["mode"], "open_only": bool(open_only),
               "writer": "studio.trilingual.versions.registry.write_records",
-              "note": ("open export: no local-only record, text or count" if open_only else
-                       "LOCAL-ONLY export: holds restricted material; never publish this directory"),
+              "note": _export_note(open_only),
               "files": [{"name": p.name, "sha256": _sha256_file(p)} for p in written],
               "removed_stale": removed, "left_in_place": []}
     mp = out / EXPORT_MARKER
-    mp.write_text(json.dumps(marker, ensure_ascii=False, indent=1), encoding="utf-8")
+    mp.write_bytes(_json_bytes(marker))
     written.append(mp)
     return written
+
+
+#: Prefix of the notes ``sefaria.load_report`` adds to the first record of a folder for each other JSON file it
+#: skipped ("skipped: <relative path> (<reason>)").  Such a file may be one the licence manifest leaves out
+#: (NonCommercial, ...) or a local-only file, so an open export never names it.
+_SKIPPED_NOTE_PREFIX = "skipped: "
+
+
+def open_export_notes(notes: Iterable[Any]) -> List[str]:
+    """``notes`` of a record as an open export shows them: a note naming another file of the input folder that
+    the loader skipped (``skipped: <path> (<reason>)``) is replaced by one count-only note.  The other notes are
+    kept as they are."""
+    kept: List[str] = []
+    skipped = 0
+    for n in notes or ():
+        if isinstance(n, str) and n.startswith(_SKIPPED_NOTE_PREFIX):
+            skipped += 1
+        else:
+            kept.append(n)
+    if skipped:
+        kept.append("%d other JSON file(s) of the input folder were skipped (not a version file, or unreadable); an "
+                    "open export does not name them" % skipped)
+    return kept
+
+
+def _open_export_dict(d: Dict[str, Any]) -> Dict[str, Any]:
+    """A record's ``to_dict()`` / ``metadata()`` as an open export writes it (``open_export_notes``)."""
+    if d.get("notes"):
+        d = dict(d)
+        d["notes"] = open_export_notes(d["notes"])
+    return d
+
+
+def _export_note(open_only: bool) -> str:
+    return ("open export: no local-only record, text or count" if open_only else
+            "LOCAL-ONLY export: holds restricted material; never publish this directory")
+
+
+def export_index(out_dir: Union[str, Path]) -> Optional[List[Tuple[str, Dict[str, Any]]]]:
+    """``[(file name, record metadata)]`` of the records an export in ``out_dir`` holds, read from its index
+    (``versions-index.json``; file names as ``write_records`` gave them), or None when the directory holds no
+    export (no export marker).  Raises ``ExportIsolationError`` when the marker or the index cannot be read, the
+    index lists something that is not a record, or a record file the index names is not listed in the marker (the
+    export cannot be vouched for then)."""
+    out = Path(out_dir)
+    if not out.is_dir():
+        return None
+    marker = read_export_marker(out)
+    if marker is None:
+        return None
+    listed = {e.get("name") for e in marker.get("files") or [] if isinstance(e, dict)}
+    why = _not_a_regular_file(out / INDEX_NAME)
+    if why is not None:
+        raise ExportIsolationError("the index %s of the export in %s is %s, not a file; the records it holds are "
+                                   "unknown -- use a fresh output directory" % (INDEX_NAME, out, why), [INDEX_NAME])
+    try:
+        index = json.loads((out / INDEX_NAME).read_bytes().decode("utf-8-sig"))
+    except (OSError, ValueError) as exc:
+        raise ExportIsolationError("the index %s of the export in %s cannot be read (%s); the records it holds are "
+                                   "unknown -- use a fresh output directory" % (INDEX_NAME, out, type(exc).__name__),
+                                   [INDEX_NAME])
+    metas = index.get("records") if isinstance(index, dict) else None
+    if not isinstance(metas, list) or not all(isinstance(m, dict) and isinstance(m.get("id"), str) for m in metas):
+        raise ExportIsolationError("the index %s of the export in %s does not list records (id per record); use a "
+                                   "fresh output directory" % (INDEX_NAME, out), [INDEX_NAME])
+    names = _listed_export_names([m["id"] for m in metas], listed)
+    unlisted = [n for n in names if n not in listed]
+    if unlisted or INDEX_NAME not in listed:
+        raise ExportIsolationError("the export in %s does not match its marker (%s not listed); use a fresh output "
+                                   "directory" % (out, ", ".join(unlisted or [INDEX_NAME])), unlisted or [INDEX_NAME])
+    return list(zip(names, metas))
+
+
+def export_file_names(records: Iterable[VersionRecord], open_only: bool = True) -> List[str]:
+    """The names of every file ``write_records(records, ..., open_only)`` writes: one per record (open records only
+    with ``open_only``), the index and the export marker.  For a caller that logs them before the export begins."""
+    recs = list(records)
+    chosen = filter_open(recs) if open_only else recs
+    return _export_names([r.id for r in chosen]) + [INDEX_NAME, EXPORT_MARKER]
+
+
+def export_index_entries(out_dir: Union[str, Path]) -> Optional[List[Dict[str, Any]]]:
+    """The record metadata the index of the export in ``out_dir`` lists, read WITHOUT the check against the export
+    marker that ``export_index`` makes (None when the index is not a regular file, cannot be read or does not list
+    records by id).  Only to learn which records an export held when an export stopped between writing its index and
+    its marker (``cli``): never to vouch for them."""
+    p = Path(out_dir) / INDEX_NAME
+    if _not_a_regular_file(p) is not None or not os.path.lexists(p):
+        return None
+    try:
+        index = json.loads(p.read_bytes().decode("utf-8-sig"))
+    except (OSError, ValueError):
+        return None
+    metas = index.get("records") if isinstance(index, dict) else None
+    if not isinstance(metas, list) or not all(isinstance(m, dict) and isinstance(m.get("id"), str) for m in metas):
+        return None
+    return [dict(m) for m in metas]
+
+
+def export_notes_to_rewrite(entries: Iterable[Tuple[str, Mapping[str, Any]]]) -> List[str]:
+    """The ids of the records of an open export (``export_index`` entries) whose notes name a file of the input
+    folder that the loader skipped (``skipped: <path> (<reason>)``: an export written before open exports
+    stopped naming them, ``open_export_notes``).  Such an export is rewritten (``versions import``) or its notes
+    are (``withdraw_records``) before an open run vouches for it."""
+    return [str(meta.get("id")) for _name, meta in entries
+            if any(isinstance(n, str) and n.startswith(_SKIPPED_NOTE_PREFIX) for n in meta.get("notes") or ())]
+
+
+def withdraw_records(out_dir: Union[str, Path], ids: Iterable[str], open_only: bool = True, *,
+                     resume: bool = False, dry_run: bool = False) -> Dict[str, Any]:
+    """Take the records ``ids`` out of the export in ``out_dir`` (``write_records``): remove their files and rewrite
+    the index and the export marker without them.  For a caller that must not keep a record it no longer holds
+    open (an owner opt-in withdrawn, a record now local_only or no longer loaded) but does not rewrite the export.
+    The new marker does not name the records taken out (``removed_stale`` stays empty): in an open export they are
+    records this run does not hold open, which open output neither names nor counts.  In an open export the
+    notes naming skipped input files (``export_notes_to_rewrite``) are rewritten too (``open_export_notes``), in
+    the index and in the record files, even when no record is taken out.
+
+    Every file concerned -- the records taken out, every record kept and the index -- must be a regular file
+    unchanged since the marker recorded it (``report.digest_matches``: the recorded bytes, or the same text with
+    LF line ends spelt CR LF); otherwise ``ExportIsolationError`` and nothing is removed or written.  A record kept
+    is rewritten with LF bytes whenever it holds CR LF: a converted copy (its bytes are then the recorded ones
+    again) and a genuine legacy export whose marker recorded the CR LF bytes alike (the canonical LF bytes, as
+    ``write_records`` writes them); and from its parsed JSON when its notes must be rewritten.  The new marker
+    records the sha256 of the bytes each file now holds, so every survivor, the index and the marker are LF.  The
+    export's mode must be ``open_only``'s.  Returns ``{"removed": [file names], "written": [paths of
+    the record files rewritten, the index and the marker]}`` (both empty when there is nothing to do).
+
+    ``resume`` (the caller's run journal says an earlier take-out of this export -- this function -- stopped
+    before it finished, and the run marker registered what it left): the order above (unlink the records taken
+    out, rewrite the records kept, the index, the export marker last) makes what it left checkable, so the
+    take-out is completed instead of refused: a record file taken out that is already gone counts as removed;
+    a listed file that is gone and that the index no longer names (the earlier take-out had rewritten the index)
+    is dropped from the listing; a record kept that the earlier take-out had rewritten with LF bytes is accepted
+    when spelling each of its LF line ends CR LF gives exactly the bytes the export marker recorded (anything else,
+    a half-written file included, is still refused); and an index the export marker does not record is accepted
+    only when it parses and names nothing the marker does not list (``export_index``) -- the earlier take-out's
+    own index, records taken out left out.  The export marker is then rewritten even when nothing is left to take
+    out.  ``dry_run``: check only (the same ``ExportIsolationError``), write and remove nothing; returns
+    ``{"removed": [the file names it would remove], "written": []}``."""
+    import hashlib
+    out = Path(out_dir)
+    want = set(ids)
+    entries = export_index(out)
+    if entries is None:
+        return {"removed": [], "written": []}
+    marker = read_export_marker(out) or {}
+    mode = EXPORT_MODE_OPEN if open_only else EXPORT_MODE_LOCAL
+    if marker.get("mode") != mode:
+        raise ExportIsolationError("%s holds a %s export; refusing to change it in a %s run"
+                                   % (out, marker.get("mode"), mode), [EXPORT_MARKER])
+    listed = {e["name"]: str(e.get("sha256") or "") for e in marker.get("files") or []
+              if isinstance(e, dict) and isinstance(e.get("name"), str)}
+    drop = [name for name, meta in entries if meta["id"] in want]
+    keep = [(name, meta) for name, meta in entries if name not in drop]
+    notes = set(export_notes_to_rewrite(keep)) if open_only else set()
+    named = set(drop) | {n for n, _m in keep} | {INDEX_NAME, EXPORT_MARKER}
+    # resume: what the earlier take-out left -- files gone that the index no longer names, records kept it had
+    # rewritten with LF bytes, its own index
+    gone = sorted(n for n in listed if n not in named and not os.path.lexists(out / n)) if resume else []
+    relf: Set[str] = set()
+
+    def _relf(p: Path, sha: str) -> bool:
+        """``p`` holds the LF spelling of the CR LF bytes recorded as ``sha`` (``resume`` only)."""
+        try:
+            data = p.read_bytes()
+        except OSError:
+            return False
+        return b"\r" not in data and hashlib.sha256(data.replace(b"\n", b"\r\n")).hexdigest() == sha
+    unsafe = []
+    for name in drop + [n for n, _m in keep] + [INDEX_NAME]:
+        p = out / name
+        why = _not_a_regular_file(p)
+        if resume and name in drop and why is None and not os.path.lexists(p):
+            continue                         # the earlier take-out removed it
+        if why is not None or not os.path.lexists(p):
+            unsafe.append("%s (%s)" % (name, why or "missing"))
+        elif not listed.get(name):
+            unsafe.append("%s (changed since the export marker recorded it)" % name)
+        elif not _digest_matches(p, listed[name]):
+            if resume and name == INDEX_NAME:
+                relf.add(name)               # parsed and checked against the listing by ``export_index``
+            elif resume and _relf(p, listed[name]):
+                relf.add(name)
+            else:
+                unsafe.append("%s (changed since the export marker recorded it)" % name)
+    pending = resume and bool(gone or relf or any(not os.path.lexists(out / n) for n in drop))
+    if not drop and not notes and not pending and not unsafe:
+        return {"removed": [], "written": []}
+    # the bytes each record kept will hold: as recorded (CR LF spelling undone), or rewritten notes
+    new_bytes: Dict[str, bytes] = {}
+    for name, meta in keep:
+        if any(u.startswith(name + " ") for u in unsafe):
+            continue
+        data = (out / name).read_bytes()
+        if name in relf and meta["id"] not in notes:
+            new_bytes[name] = data           # already rewritten with LF bytes by the earlier take-out
+            continue
+        if meta["id"] in notes:
+            try:
+                new_bytes[name] = _json_bytes(_open_export_dict(json.loads(data.decode("utf-8-sig"))))
+            except ValueError as exc:
+                unsafe.append("%s (cannot be read: %s)" % (name, type(exc).__name__))
+        elif hashlib.sha256(data).hexdigest() != listed[name]:
+            lf = data.replace(b"\r\n", b"\n")
+            if hashlib.sha256(lf).hexdigest() != listed[name]:
+                unsafe.append("%s (its LF bytes differ from the ones the export marker recorded)" % name)
+            else:
+                new_bytes[name] = lf
+        elif b"\r" in data:
+            # a genuine legacy CR LF export (written in text mode on Windows: the marker recorded the CR LF
+            # bytes): rewritten with the canonical LF bytes, which the new marker records
+            lf = data.replace(b"\r\n", b"\n")
+            if b"\r" in lf:
+                try:
+                    lf = _json_bytes(json.loads(data.decode("utf-8-sig")))
+                except ValueError as exc:
+                    unsafe.append("%s (cannot be read: %s)" % (name, type(exc).__name__))
+                    continue
+            new_bytes[name] = lf
+    if unsafe:
+        raise ExportIsolationError("cannot %s the export in %s safely: %s -- use a fresh output directory (nothing "
+                                   "was removed or written)"
+                                   % ("take %d record(s) out of" % len(drop) if drop else
+                                      "rewrite the notes of" if notes else "complete the earlier take-out of records "
+                                      "from", out, "; ".join(unsafe)), [u.split(" ", 1)[0] for u in unsafe])
+    if dry_run:
+        return {"removed": [n for n in drop if os.path.lexists(out / n)], "written": []}
+    index = json.loads((out / INDEX_NAME).read_bytes().decode("utf-8-sig"))
+    for name in drop:
+        if resume and not os.path.lexists(out / name):
+            continue
+        try:
+            (out / name).unlink()
+        except OSError as exc:
+            raise ExportIsolationError("record file %s could not be removed (%s); use a fresh output directory"
+                                       % (name, type(exc).__name__), [name])
+    written: List[Path] = []
+    for name, data in sorted(new_bytes.items()):
+        (out / name).write_bytes(data)
+        written.append(out / name)
+    shown = _open_export_dict if open_only else (lambda d: d)
+    index["records"] = [shown(meta) for _name, meta in keep]
+    ip = out / INDEX_NAME
+    ip.write_bytes(_json_bytes(index))
+    files = [{"name": name, "sha256": _sha256_file(out / name)} for name, _meta in keep]
+    files.append({"name": INDEX_NAME, "sha256": _sha256_file(ip)})
+    new_marker = {"schema": EXPORT_MARKER_SCHEMA, "mode": mode, "open_only": bool(open_only),
+                  "writer": "studio.trilingual.versions.registry.withdraw_records",
+                  "note": _export_note(open_only) + ("; records the last run did not hold %s were taken out "
+                                                     "(not named)" % ("open" if open_only else "at all")
+                                                     if drop else "") + ("; notes naming skipped input files "
+                                                                         "rewritten" if notes else ""),
+                  "files": files, "removed_stale": [], "left_in_place": []}
+    mp = out / EXPORT_MARKER
+    mp.write_bytes(_json_bytes(new_marker))
+    return {"removed": list(drop), "written": written + [ip, mp]}
 
 
 # ---------------------------------------------------------------------------------------------------

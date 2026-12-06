@@ -38,19 +38,52 @@ payload without its data keys) and of ``manifest.json``, wherever and however it
 file name -- './' and case variants included -- applying to that file only, attribution entries, licence
 objects).  A label under a primary licence key is judged in full: an explicit restriction (NC / ND / closed /
 negated / conditioned) or a label naming no open licence makes the stream local-only.  A label under any other
-rights key (``licence_notes``, ``copyright``, ``terms``, a non-label field of a licence object, a bare string
-attribution) only ever restricts: an explicit restriction makes the stream local-only, anything else adds
-nothing.  Every other string of the metadata (``notes``, ``changes``, ``description``, an attribution's
-``source``; not the data keys or long space-free data strings) is free text: it closes the stream when it states
-an explicit restriction (``exports.explicit_restriction``).  A key naming a stream scopes its labels to that
+rights key (``licence_notes``, ``copyright``, ``terms``, a field of a licence object that accompanies its label --
+'url', 'note', 'holder', 'version' ...; any other field of a licence object, such as a part of the data keying a
+licence of its own, is a primary label --, a bare string attribution) only ever restricts: an explicit
+restriction makes the stream local-only, anything else adds nothing.  Every other string of the metadata
+(``notes``, ``changes``, ``description``, an attribution's ``source`` or ``link``; not the data keys or long base64
+data strings) is free text: it closes the stream when it states an explicit restriction
+(``exports.explicit_restriction``).  A URL is a label like any other string: under a primary key, as the only
+label of its scope in its entry, a Creative Commons NC / ND deed URL is restricted and any other URL is unknown
+(no URL is read as an open licence), so a stream whose only licence is a URL is local-only; beside a licence label
+of the same scope in the same entry, and under any other key, a URL is judged on its path, query and fragment, as
+written and decoded, never on its host (``exports.judged_forms``: '/licenses/by-nc/4.0/'
+closes, 'archives.nd.edu' does not).  Restrictions stated as a yes / no flag (``"noncommercial": true``,
+``"commercial_use": false`` or ``0``, ``{"commercial_use": {"allowed": false}}``: ``exports.flag_restriction``;
+a state of the work such as ``"modified": false`` is no restriction), as a mapping key (``{"rights": {"CC BY-NC
+4.0": [...]}}``: ``exports.key_restriction``; not a count below 'counts' / 'measured' / 'coverage' or a key
+holding nothing) or as a permission listed under a restriction key (``"limitations": ["commercial use"]``:
+``exports.listed_restriction``) close the stream too, at any depth.  A key naming a stream scopes its labels to that
 stream: a file name with or without '.json' / '.gz' ('saints-concordance-grc.json' and '...grc.json.gz' are the
-same stream) or the stream's language code or name ('grc', 'Greek').  ``manifest.json`` in another case
+same stream) or the stream's language code or name ('grc', 'Greek', 'grc.json.gz'); a manifest label keyed by a
+name that is no file of the pack or its layout ('greek-lex.json', 'saints_concordance_grc.json.gz') applies to
+every stream.  ``manifest.json`` in another case
 ('MANIFEST.json' on a case-sensitive file system) is read too.  The most restrictive label wins, and a stream
 with no primary label at all is local-only.  The pack
 folder, the file and ``manifest.json`` are checked as supplied AND resolved (a symlink or Windows junction into
 ``05_Tier5_*`` / ``Quarantined`` / ``.local-nc-only``).  A present ``manifest.json`` that cannot be read, gives
 a key twice in one object or has an invalid shape makes every stream local-only (``pack_manifest_unreadable``);
-a file whose own metadata does so is local-only (``pack_metadata_invalid``).  In open mode a local-only
+a file whose own metadata does so is local-only (``pack_metadata_invalid``).
+
+Known schemas (review round 5, repair 5; ``exports.schema_findings``): ``manifest.json`` and each file's payload
+metadata must keep to the keys and value forms of the committed pack (``MANIFEST_SCHEMA``, ``PAYLOAD_SCHEMA``).
+Keys are compared exactly, case included ('License', 'Licence', 'rights', 'distribution', 'tier', 'notes',
+'postings', a counter under 'measured' that the pack never wrote ...): any other key, another value form (a
+number where a label belongs, an object where a count belongs, a 'schema' other than the pack's own), a
+duplicate key in any object and nesting deeper than ``exports.SCHEMA_MAX_DEPTH`` close: the manifest outside its
+schema makes every stream local-only (``pack_manifest_unreadable``), a payload outside its schema its own stream
+(``pack_metadata_invalid``).  The data tables ``lemmas``, ``roots``, ``books`` and ``lemma_postings`` of a
+payload are data, not metadata: they are not checked against the schema (a key the pack does not use, such as
+``hubs`` or ``sense_postings`` in a payload, is not data and closes).  The schemas only ever close: everything they
+accept is still judged by the licence, free-text, flag and key rules above.  Since review round 7 every node of the
+manifest is controlled or judged: its ``files`` map is exactly the committed layout (``PACK_LAYOUT``), each key of
+its licence map is one of ``LICENCE_MAP_KEYS`` (review round 8: a file name of the layout, with or without './', a
+layout key or a language name) and is read as an identifier, each word of its ``schema`` identifier is read as an
+identifier, and every schema closure
+names the owner's remedy (the constant to extend, or a rebuild without the field).  A file whose ``language`` names
+another stream is that stream's data, not this one's: it is left out with a reason, never raised as an error.
+In open mode a local-only
 stream is left out BEFORE anything is derived from it: ``status`` / ``postings_status`` ``missing_data``,
 reason ``local_only_pack_excluded``, no lemma, root, posting, licence label or attribution in memory, so no
 lemma, bridge link, lexical finding, filing or count can come from it; ``rights`` keeps the reason codes.
@@ -81,6 +114,8 @@ from types import MappingProxyType
 from typing import Any, Dict, FrozenSet, Iterable, List, Mapping, Optional, Sequence, Tuple, Union
 
 from .. import catalog
+from .exports import (SCHEMA_COUNT, SCHEMA_DATA, SCHEMA_LABEL, SCHEMA_NUMBER, SCHEMA_TEXT, schema_enum,
+                      schema_findings, schema_list, schema_map, schema_pattern, schema_problem)
 from .refs import (
     LANGS,
     PACK_CODES,
@@ -113,16 +148,193 @@ _DATA_KEYS = frozenset({"lemmas", "roots", "books", "lemma_postings"})
 #: A key whose value states rights: every string below it is a licence label (any case, either spelling).
 _RIGHTS_KEY_RE = re.compile(r"licen[cs]|rights|copyright|spdx|terms|usage|permission|restrict", re.I)
 #: Rights keys whose value IS the licence (judged in full: a restricted or unknown label makes the stream
-#: local-only); any other rights key ('licence_notes', 'copyright', 'terms' ...) is judged restriction only.
+#: local-only); any other rights key ('licence_notes', 'copyright', 'terms' ...) is judged restriction only.  These
+#: readings apply to what the known schemas accept (``MANIFEST_SCHEMA``, ``PAYLOAD_SCHEMA``: only 'licence',
+#: 'licences' / 'licenses' and an attribution entry's 'licence' there); any other key closes before them.
 _PRIMARY_RIGHTS_KEYS = frozenset({"licence", "license", "licences", "licenses", "licence_label", "license_label",
                                   "licence_name", "license_name", "licence_id", "license_id", "spdx", "rights",
                                   "file_licence", "file_license", "default_licence", "default_license"})
-#: Inside a primary rights value that is an object: the fields naming the licence (others: restriction only).
+#: Inside a primary rights value that is an object: the fields naming the licence.
 _LABEL_FIELDS = frozenset({"id", "name", "spdx", "label", "licence", "license", "title", "code"})
+#: Inside a primary rights value that is an object: fields that accompany a label (a link, a note, a holder, a
+#: version ...), judged restriction only -- matched on the key's whole words (``exports.licence_aux_field``: 'url',
+#: 'licence_url', 'holder', 'notes'; not 'verse_text', 'commentary_notes', 'updates'), and only when the same object
+#: also holds a label field with a label (``{"name": "CC BY 4.0", "url": ...}``).  Any other field (a part of the
+#: data: 'glosses', 'all', 'text' alone ...) keys a licence of its own and stays primary.
+def _aux_field(key: Any) -> bool:
+    from .exports import licence_aux_field
+    return licence_aux_field(key)
+
+
 #: Attribution keys: object entries are searched like the rest; a bare string entry is judged restriction only.
 _ATTRIBUTION_KEY_RE = re.compile(r"attribut|credit", re.I)
 #: A key naming a file (its labels apply to that file only): matched by normalised base name.
 _FILE_KEY_RE = re.compile(r"\.(?:gz|json|js|csv|tsv|txt|xml|zip|md)\s*$", re.I)
+
+
+#: The known schema of the pack's metadata (review round 5, repair 5; ``exports.schema_findings``): exactly the keys
+#: and value forms of the committed pack (``manifest.json`` and the six language files of 4 Dec 2026) and of the
+#: layout documented above.  Any other key (in any case or spelling: 'License', 'rights', 'tier', 'notes'), another
+#: value form (an object where a label belongs, prose where a count belongs) or deeper nesting makes every stream
+#: local-only (an unknown manifest key: ``pack_manifest_unreadable``) or the file's own stream local-only (an
+#: unknown key of a pack file's metadata: ``pack_metadata_invalid``).  The data keys of a pack file
+#: (``_DATA_KEYS``, exactly, at its top level) are data and are not judged.
+_STREAM_COUNTS = schema_map({k: SCHEMA_COUNT for k in (
+    "indexed_tokens", "lemmas", "roots", "surface_forms", "lemma_verse_pairs", "surface_verse_pairs", "raw_bytes",
+    "gz_bytes", "surface_baseline_postings_gz_bytes")})
+_HUB_COUNTS = schema_map({k: SCHEMA_COUNT for k in ("hubs", "raw_bytes", "gz_bytes")})
+_COVERAGE = schema_map(dict({k: SCHEMA_COUNT for k in (
+    "tokens", "verses", "indexed", "content_words", "function_words", "with_morph", "untagged", "extra_site_verses",
+    "skipped_duplicate_verses", "tokens_in_duplicate_verses", "unmapped_verses", "tokens_in_unmapped_verses")},
+    **{k: SCHEMA_NUMBER for k in ("indexed_share_of_tokens", "content_share_of_tokens", "morph_share_of_indexed",
+                                  "untagged_share_of_tokens")}))
+#: An attribution entry: what data, its source, its licence (a label, judged in full) and a link.  ``data``,
+#: ``source`` and ``link`` name the provider of the data (the pack's holder statements), so they must be exactly one
+#: of the strings the committed pack carries (``manifest.json`` and the language files of 4 Dec 2026): any other
+#: text there, however harmless it looks ('internal draft', 'by arrangement'), is a statement the gate cannot read
+#: and closes (owner decision 13).  A rebuilt pack that names a new provider needs these sets extended.
+_ATTRIBUTION_DATA = frozenset({
+    "Brief lexicon glosses (Gloss column only)",
+    "English-word links (alignment dictionary)",
+    "Greek NT lemmas",
+    "Greek lemma keys and word families (src field)",
+    "Greek word families",
+    "Greek word families (derivations)",
+    "Hebrew roots (BDB) and lemma glosses",
+    "Hebrew/Aramaic lemmas and morphology",
+    "Latin and Hebrew proper names",
+    "Latin lemmas and word families",
+    "Parsing of Hebrew and Greek NT words (word layer)",
+    "Septuagint lemmas",
+    "Septuagint parsing (word layer)",
+    "Verse-number correspondences",
+})
+_ATTRIBUTION_SOURCES = frozenset({
+    "GLAUx corpus, A. Keersmaekers (Keersmaekers 2021, LChange); LXX source texts from el.wikisource; aligned "
+    "word by word to the Saints Critical Greek Text",
+    "Lewis & Short, A Latin Dictionary (Perseus Digital Library TEI)",
+    "MACULA Greek SBLGNT (Biblica, CC BY 4.0; english by Cherith CC BY 4.0, gloss Berean PD): english/gloss columns",
+    "MACULA Hebrew WLC (Biblica, CC BY 4.0; english by Cherith CC BY 4.0): english/gloss and greekstrong columns",
+    "MorphGNT morphological-lexicon derivation.yaml (J. Tauber)",
+    "OSHB VerseMap.xml, STEPBible TVTMS and the Saints.Bible verse map",
+    "OSHB morphology; STEPBible TAGNT, TEHMC, TEGMC",
+    "Open Scriptures Greek Word List (GreekResources)",
+    "Open Scriptures Septuagint Project (LxxLemmas)",
+    "OpenScriptures Hebrew Bible (OSHB) morphology of the WLC",
+    "OpenScriptures Hebrew Lexicon (lexical index of Brown-Driver-Briggs)",
+    "STEPBible TAGNT, Translators Amalgamated Greek NT (STEPBible.org / Tyndale House Cambridge, CC BY 4.0): "
+    "per-word English used as alignment dictionary",
+    "STEPBible TAGNT, Tyndale House Cambridge",
+    "STEPBible TAHOT, Translators Amalgamated Hebrew OT (STEPBible.org / Tyndale House Cambridge, CC BY 4.0): "
+    "per-morpheme English used as alignment dictionary",
+    "STEPBible TBESH/TBESG, Tyndale House Cambridge",
+    "STEPBible TIPNR, Tyndale House Cambridge",
+    "Strong's Greek Dictionary in XML (U. Sandborg-Petersen)",
+})
+_ATTRIBUTION_LINKS = frozenset({
+    "https://STEPBible.github.io/STEPBible-Data",
+    "https://github.com/Clear-Bible/macula-greek",
+    "https://github.com/Clear-Bible/macula-hebrew",
+    "https://github.com/PerseusDL/lexica",
+    "https://github.com/alekkeersmaekers/glaux",
+    "https://github.com/morphgnt/morphological-lexicon",
+    "https://github.com/morphgnt/strongs-dictionary-xml",
+    "https://github.com/openscriptures/GreekResources",
+    "https://github.com/openscriptures/HebrewLexicon",
+    "https://hb.openscriptures.org",
+})
+ATTRIBUTION_SCHEMA = schema_list(schema_map({"data": schema_enum(*_ATTRIBUTION_DATA),
+                                             "source": schema_enum(*_ATTRIBUTION_SOURCES),
+                                             "licence": SCHEMA_LABEL,
+                                             "link": schema_enum(*_ATTRIBUTION_LINKS)}))
+#: The manifest's ``schema``: a format identifier (letters, digits and '._/:-'; the committed
+#: 'saints-concordance-pack/v3'), read as such: an identifier stating a restriction, access or an unsettled status
+#: in one of its words ('cc-by-nc', 'private', 'internal', 'local-only', 'draft': ``exports.identifier_restriction``)
+#: closes every stream (review round 6, ``_schema_problem``).  Since review round 7 its words are also controlled:
+#: each must be one of ``_SCHEMA_ID_WORDS``, a version ('v3', '3', 'v3.1') or a single letter or digit, so a word no
+#: list names ('v3-nonfree', 'v3-paid') closes too.  A manifest of another identifier made of those words
+#: ('saints-concordance-pack/v4') is read as before (``verify_against_manifest`` reports its counts).
+_SCHEMA_ID_WORDS = frozenset({"saints", "concordance", "pack", "lex", "manifest", "schema", "licence", "license"})
+_SCHEMA_ID_TOKEN = re.compile(r"v?\d+|[a-z0-9]")
+#: The manifest's ``files`` (review round 7: exact, the layer never reads it, so a free value could only carry a
+#: statement such as 'saints-concordance-grc-private.json.gz'): the committed layout's keys, each naming exactly
+#: its committed file; any other key or file name closes every stream.
+PACK_LAYOUT = MappingProxyType({
+    "heb": "saints-concordance-heb.json.gz", "heb-lex": "saints-concordance-heb-lex.json.gz",
+    "grc": "saints-concordance-grc.json.gz", "grc-lex": "saints-concordance-grc-lex.json.gz",
+    "lat": "saints-concordance-lat.json.gz", "lat-lex": "saints-concordance-lat-lex.json.gz",
+    "hubs": "saints-concordance-hubs.json.gz", "decoder": "saints-concordance-decoder.js",
+    "csv": "saints-concordance-hub-occurrences.csv"})
+_FILES_MAP = schema_map({k: schema_enum(v) for k, v in PACK_LAYOUT.items()})
+#: The keys of the manifest's ``licences`` / ``licenses`` map (review round 8, D5: exact, as 'files'): a file name of
+#: the committed layout (``PACK_LAYOUT``), with or without './' (the committed manifest keys all eight of its files
+#: this way), a layout key ('grc', 'grc-lex', 'hubs') or a stream's language name ('greek').  Any other key --
+#: 'grc-paid', 'grc-withheld', 'grc-donotpublish', a case variant, a file name without its ending -- closes every
+#: stream.  Each key is also read as an identifier (``exports.identifier_restriction``, review round 7), so a key
+#: stating a restriction ('grc-private') names it in the reason (``_schema_problem``).
+LICENCE_MAP_KEYS = frozenset(set(PACK_LAYOUT.values()) | {"./" + v for v in PACK_LAYOUT.values()} | set(PACK_LAYOUT)
+                             | set(PACK_CODES))
+_LICENCE_MAP = schema_map({k: SCHEMA_LABEL for k in sorted(LICENCE_MAP_KEYS)})
+MANIFEST_SCHEMA = schema_map({
+    "schema": schema_pattern(r"[A-Za-z0-9][A-Za-z0-9._/:-]{0,79}"),
+    "files": _FILES_MAP,
+    "licences": _LICENCE_MAP,
+    "licenses": _LICENCE_MAP,
+    "measured": schema_map({"heb": _STREAM_COUNTS, "grc": _STREAM_COUNTS, "lat": _STREAM_COUNTS, "hubs": _HUB_COUNTS,
+                            "csv_rows": SCHEMA_COUNT}),
+    "coverage": schema_map({"hebrew": _COVERAGE, "greek": _COVERAGE, "latin": _COVERAGE}),
+    "attribution": ATTRIBUTION_SCHEMA,
+    "changes": SCHEMA_TEXT,
+})
+PAYLOAD_SCHEMA = schema_map(dict({
+    "schema": schema_enum(SCHEMA, LEX_SCHEMA),
+    "language": schema_enum(*sorted(set(PACK_CODES.values()))),
+    "licence": SCHEMA_LABEL,
+    "numbering": SCHEMA_TEXT,
+    "attribution": ATTRIBUTION_SCHEMA,
+    "changes": SCHEMA_TEXT,
+}, **{k: SCHEMA_DATA for k in _DATA_KEYS}))
+
+
+#: What the owner does when a pack file or manifest is closed by its schema (review round 7, S5: every closure names
+#: its remedy): shown after the findings (``exports.schema_problem``).
+_MANIFEST_REMEDY = ("If the field or value is legitimate, the owner adds it to MANIFEST_SCHEMA in "
+                    "studio/trilingual/pack.py (a 'files' entry: PACK_LAYOUT; a 'licences' key: LICENCE_MAP_KEYS; a "
+                    "'schema' word: _SCHEMA_ID_WORDS; an attribution string: _ATTRIBUTION_DATA / "
+                    "_ATTRIBUTION_SOURCES / _ATTRIBUTION_LINKS), or rebuilds the pack without it; until then every "
+                    "stream of the pack stays local_only")
+_PAYLOAD_REMEDY = ("If the field or value is legitimate, the owner adds it to PAYLOAD_SCHEMA in "
+                   "studio/trilingual/pack.py (an attribution string: _ATTRIBUTION_DATA / _ATTRIBUTION_SOURCES / "
+                   "_ATTRIBUTION_LINKS), or rebuilds the pack file without it; until then this stream stays local_only")
+
+
+def _schema_problem(data: Any, form: Any, what: str) -> Optional[str]:
+    """``exports.schema_problem`` of ``data`` against ``form`` (``MANIFEST_SCHEMA`` / ``PAYLOAD_SCHEMA``), with the
+    owner's remedy; for the manifest also its ``schema`` identifier read as an identifier
+    (``exports.identifier_restriction``) and kept to its vocabulary (``_SCHEMA_ID_WORDS``), and each key of its
+    ``licences`` / ``licenses`` map read as an identifier (review round 7)."""
+    from .exports import identifier_restriction
+    found = schema_findings(data, form)
+    manifest = form is MANIFEST_SCHEMA and isinstance(data, Mapping)
+    ident = data.get("schema") if manifest else None
+    if isinstance(ident, str):
+        shown = json.dumps(ident[:80], ensure_ascii=False)
+        word = identifier_restriction(ident) or next(
+            (w for w in re.split(r"[._/:-]+", ident.casefold())
+             if w and w not in _SCHEMA_ID_WORDS and not _SCHEMA_ID_TOKEN.fullmatch(w)), None)
+        if word:
+            found.append("schema: the format identifier %s holds %r (rule: an identifier states no restriction "
+                         "and holds only the words of _SCHEMA_ID_WORDS, versions and single characters)"
+                         % (shown, word))
+    for mk in ("licences", "licenses") if manifest else ():
+        m = data.get(mk)
+        for k in (m if isinstance(m, Mapping) else ()):
+            word = identifier_restriction(k) if isinstance(k, str) else None
+            if word:
+                found.append("%s.%s: the key states %r (rule: a key of the licence map names a file or a "
+                             "stream, never who may use it)" % (mk, json.dumps(str(k)[:80], ensure_ascii=False),
+                                                                word))
+    return schema_problem(found, what, _MANIFEST_REMEDY if form is MANIFEST_SCHEMA else _PAYLOAD_REMEDY)
 
 
 def default_pack_dir() -> Path:
@@ -266,81 +478,208 @@ def file_key(name: Any) -> str:
 
 def _scope_key(key: str) -> Optional[str]:
     """The file a metadata key scopes its labels to (``file_key``), or None: a key naming a file
-    (``_FILE_KEY_RE``), a stream's file name without its ending ('saints-concordance-grc'), or a language code or
-    name of a stream ('grc', 'greek', 'heb', 'lat' ...: that stream's main file)."""
+    (``_FILE_KEY_RE``; a file named by a stream's language code or name alone -- 'grc.json.gz', 'greek.json' --
+    is that stream's main file), a stream's file name without its ending ('saints-concordance-grc'), or a language
+    code or name of a stream ('grc', 'greek', 'heb', 'lat' ...: that stream's main file).  A scope that names no
+    file of the pack applies to every stream (``LanguagePack``: ``_known_file_keys``)."""
     ks = str(key)
-    if _FILE_KEY_RE.search(ks):
-        return file_key(ks)
     k = file_key(ks)
     if k.startswith("saints-concordance-"):
         return k
     try:
         return file_key(pack_file(norm_lang(k)))
     except (ValueError, KeyError):
-        return None
+        return k if _FILE_KEY_RE.search(ks) else None
 
 
-def metadata_labels(obj: Any, source: str) -> List[Dict[str, Any]]:
+def _known_file_keys(pack_dir: Path) -> FrozenSet[str]:
+    """``file_key`` of every file a manifest label can be scoped to without applying to every stream: the files in
+    the pack folder and the files of the pack layout (each stream's main and lex file, the hubs, the decoder and
+    the hub-occurrence table).  A label keyed by any other name ('greek.json', 'grc-lex.json.gz',
+    'saints-concordance-grc.json.gzip', a name with an invisible character) cannot be tied to a file of the pack,
+    so it applies to every stream (fail closed)."""
+    keys = {file_key(pack_file(lang, lex=lex)) for lang in LANGS for lex in (False, True)}
+    keys |= {file_key(n) for n in ("saints-concordance-hubs.json.gz", "saints-concordance-decoder.js",
+                                   "saints-concordance-hub-occurrences.csv", "manifest.json")}
+    try:
+        keys |= {file_key(q.name) for q in pack_dir.iterdir()}
+    except OSError:
+        pass
+    return frozenset(keys)
+
+
+def _data_string(v: str, *, postings: bool = False) -> bool:
+    """Data, not a statement (pack postings): below a key ending in 'postings' (``postings``), a string of base64
+    characters only that holds a digit or one of '+', '/', '='.  Anywhere else every string is text (review round 6:
+    a long base64-shaped string in 'changes' or 'numbering' is judged like any other; the known schemas admit no
+    'postings' key in metadata, and a payload's data keys are never walked)."""
+    s = v.strip()
+    return (postings and re.fullmatch(r"[A-Za-z0-9+/=]+", s) is not None
+            and re.search(r"[0-9+/=]", s) is not None)
+
+
+def metadata_labels(obj: Any, source: str, *, data_keys: bool = True) -> List[Dict[str, Any]]:
     """Every licence label in pack metadata (a payload without its data keys, or ``manifest.json``), wherever and
     however it is keyed: ``[{"source", "licence", "scope", "kind", "top"}]``.
 
+    Data keys.  With ``data_keys`` (a payload) only the payload's own data keys are skipped: the exact top-level
+    keys the loader reads as data (``_DATA_KEYS``: 'lemmas', 'roots', 'books', 'lemma_postings').  A key spelt
+    otherwise (' books', 'Lemmas'), a data-like key below the top level and every key of ``manifest.json``
+    (``data_keys=False``: it holds no data) is metadata and is judged.  A key ending in 'postings' is walked like
+    any other; below it a base64 string is data (``_data_string``; such a key is outside the known schemas).
+
     * ``kind`` ``'primary'``: a string under a primary rights key (``licence`` / ``license`` / ``licences`` /
-      ``rights`` / ``spdx`` ..., any case, any depth; in an object value only its label fields), judged in full;
-    * ``kind`` ``'restriction'``: a string under any other rights key (``licence_notes``, ``copyright``, ``terms``,
-      a non-label field of a licence object) or a bare string attribution entry, judged restriction only;
+      ``rights`` / ``spdx`` ..., any case, any depth; in an object value its label fields and every field keyed by a
+      file, a stream or a part of the data -- ``{"licences": {"glosses": "unknown"}}``, ``{"licence": {"all":
+      "<URL>"}}`` --, at any depth), judged in full;
+    * ``kind`` ``'restriction'``: a string under any other rights key (``licence_notes``, ``copyright``, ``terms``),
+      a field of a licence object that accompanies its label (``_aux_field``: 'url', 'link', 'note', 'holder',
+      'version' ...) or a bare string attribution entry, judged restriction only;
     * ``kind`` ``'text'``: any other string of the metadata ('notes', 'changes', 'description', an attribution's
       'source' ...): free text, which closes the stream only when it states an explicit restriction
       (``exports.explicit_restriction``: 'non-commercial use only', 'CC BY-NC 4.0', 'all rights reserved');
+      only a base64 data string below a key ending in 'postings' (``_data_string``) is skipped;
     * ``scope``: the normalised file name (``file_key``) when the label sits under a key naming a file or a stream
       (``licences`` / ``licenses`` / ``files`` maps keyed by file name with or without '.json' / '.gz', './' or
       case variants, or by a stream's language code or name: 'grc', 'greek'), else None (all files);
     * ``top``: the label is the object's own top-level licence field (``licence`` / ``license``, any case).
-    URLs and empty strings are not labels; numbers / booleans / null carry no label."""
+
+    URLs.  A URL under a primary key is judged in full (a Creative Commons NC / ND deed URL is restricted; any other
+    URL names no open licence the gate can read, so it is unknown and closes the stream) unless a licence label of
+    the same scope sits in the same entry (``"licence": ["CC BY-SA 4.0", "<its deed URL>"]``: the URL is restriction
+    only).  An entry is the value of one key; a key naming a file, a stream or a part of the data starts an entry of
+    its own, so ``{"licences": {"glosses": "<URL>", "lemmas": "CC BY 4.0"}}`` leaves the URL the only label of its
+    entry.  Under any other key a URL is judged on its path, query and
+    fragment, as written and percent-decoded, for licence-deed restriction tokens only (``exports.judged_forms``):
+    a deed path such as '/licenses/by-nc/4.0/' closes the stream; a host such as 'archives.nd.edu' and a page name
+    such as '/web/copyright.htm' or '/terms-of-use' state nothing.  Other restriction-only and free text with
+    percent escapes is judged decoded too.
+
+    Flags and keys.  Mapping keys and yes / no flags state restrictions too (``exports.key_restriction`` /
+    ``flag_restriction``): below a rights key, a key that ``exports.licence_verdict`` calls restricted
+    (``{"rights": {"CC BY-NC 4.0": [...]}}``) is a ``'restriction'`` label; elsewhere a key stating an explicit
+    restriction is a ``'text'`` label (a key made only of field-name words such as 'copyright' or 'restrictions'
+    names a field and is not judged; a key holding nothing -- '', [], {} -- or a count below a count key such as
+    'counts' / 'measured' / 'coverage' is not judged either).  Directly below a primary key a key other than a
+    label field or a file / stream name can only be a label, so it is judged whatever it holds (``{"licence":
+    {"CC BY-NC 4.0": ""}}``, ``{"rights": {"CC BY-NC 4.0": false}}``: ``exports.key_restriction(any_value=True)``).
+    A flag read as a restriction (``"noncommercial": true``, ``"commercial_use": false`` or ``0``,
+    ``"redistributable": false``, ``{"commercial_use": {"allowed": false}}``; not a state of the work such as
+    ``"modified": false`` or ``"modifications": "none"``) is a ``'restriction'`` label wherever it is, and so is a
+    permission listed under a restriction key (``"limitations": ["commercial use"]``: ``exports.listed_restriction``)
+    and a list of permitted uses naming only limited ones (``"permitted_use": "research"``).  Empty strings are not
+    labels; numbers, null and flags stating no restriction carry no label."""
+    from .exports import (counting_key, descriptor_words, flag_restriction, is_url, judged_forms, key_restriction,
+                          listed_restriction, open_licence_url)
     out: List[Dict[str, Any]] = []
 
-    def add(src: str, value: str, scope: Optional[str], kind: str, top: bool) -> None:
+    def add(src: str, value: str, scope: Optional[str], kind: str, top: bool, entry: Optional[str] = None) -> None:
         v = value.strip()
-        if v and not v.lower().startswith(("http://", "https://")):
-            out.append({"source": src, "licence": v, "scope": scope, "kind": kind, "top": top})
+        if not v:
+            return
+        for f in ([v] if kind == "primary" else judged_forms(v)):
+            out.append({"source": src, "licence": f, "scope": scope, "kind": kind, "top": top, "entry": entry})
 
-    def under(v: Any, src: str, scope: Optional[str], kind: str, top: bool) -> None:
+    def flag(src: str, key: str, value: Any, scope: Optional[str], parent: Optional[str], siblings: List[str],
+             counting: bool) -> None:
+        text = flag_restriction(key, value, parent=parent, siblings=siblings, counting=counting)
+        if text:
+            add(src, text, scope, "restriction", False)
+
+    def listed(src: str, key: Optional[str], value: str, scope: Optional[str]) -> None:
+        text = listed_restriction(key, value)
+        if text:
+            add(src, text, scope, "restriction", False)
+
+    def demote(start: int) -> None:
+        # a URL under a primary key beside a licence label of the same scope in the same entry: restriction only
+        block = out[start:]
+
+        def paired(x: Mapping[str, Any]) -> bool:
+            return (x["kind"] == "primary" and is_url(x["licence"])
+                    and (x["scope"], x["entry"]) in labelled)
+        labelled = {(x["scope"], x["entry"]) for x in block if x["kind"] == "primary" and not is_url(x["licence"])}
+        if not any(paired(x) for x in block):
+            return
+        del out[start:]
+        for x in block:
+            if paired(x):
+                add("%s (a URL beside a licence label: restriction only)" % x["source"], x["licence"], x["scope"],
+                    "restriction", False, x["entry"])
+            else:
+                out.append(x)
+
+    def under(v: Any, src: str, scope: Optional[str], kind: str, top: bool, key: Optional[str],
+              counting: bool, entry: str) -> None:
         if isinstance(v, str):
-            add(src, v, scope, kind, top)
+            add(src, v, scope, kind, top, entry)
+            listed(src, key, v, scope)
         elif isinstance(v, Mapping):
+            siblings = descriptor_words(v)
+            # an object holding a label field with a label ({"name": "CC BY 4.0", "url": ...}): its fields that
+            # accompany the label are restriction only; without one ({"url": "<custom>"}) every field is primary
+            labelled_object = any(str(kk).strip().casefold() in _LABEL_FIELDS and isinstance(vv, str) and vv.strip()
+                                  for kk, vv in v.items())
             for k, x in v.items():
                 ks = str(k)
                 named = _scope_key(ks)
                 sc = named if named is not None else scope
-                if named is not None:
-                    sub_kind = kind
-                elif kind == "primary" and ks.strip().casefold() not in _LABEL_FIELDS:
+                ksrc = "%s[%s]" % (src, ks)
+                flag(ksrc, ks, x, sc, key, siblings, counting)
+                # directly below a primary key a key that is no label field or file / stream name is a label
+                any_value = kind == "primary" and named is None and ks.strip().casefold() not in _LABEL_FIELDS
+                kr = key_restriction(ks, x, label=True, counting=counting, any_value=any_value)
+                if kr:
+                    add("%s (key)" % ksrc, kr, sc, "restriction", False)
+                label_field = ks.strip().casefold() in _LABEL_FIELDS
+                if kind == "primary" and named is None and not label_field and _aux_field(ks) and (
+                        labelled_object or (isinstance(x, str) and open_licence_url(x))):
+                    # a field accompanying the label ('url', 'note', 'holder'; a link that is a recognised open
+                    # licence URL, label or not: {"url": "<the CC0 deed>"})
                     sub_kind = "restriction"
                 else:
-                    sub_kind = kind
-                under(x, "%s[%s]" % (src, ks), sc, sub_kind, False)
+                    sub_kind = kind               # a label field, or a file / stream / part keying a licence
+                # a label field stays in its object's entry; any other key starts an entry of its own
+                under(x, ksrc, sc, sub_kind, False, ks, counting or counting_key(ks), entry if label_field else ksrc)
         elif isinstance(v, (list, tuple)):
             for i, x in enumerate(v):
-                under(x, "%s[%d]" % (src, i), scope, kind, False)
+                # a string item shares the list's entry (["CC BY-SA 4.0", "<its deed URL>"]); an object item is a
+                # licence statement of its own, so a URL in it is never paired with another item's label
+                isrc = "%s[%d]" % (src, i)
+                under(x, isrc, scope, kind, False, key, counting, entry if isinstance(x, str) else isrc)
 
-    def walk(v: Any, src: str, scope: Optional[str], depth: int) -> None:
+    def walk(v: Any, src: str, scope: Optional[str], depth: int, key: Optional[str], counting: bool,
+             postings: bool) -> None:
         if isinstance(v, str):
-            # free text under any other key ('notes', 'changes', 'description', an attribution's 'source'):
-            # it closes the stream when it states an explicit restriction (``exports.explicit_restriction``),
-            # never opens it.  A long string without any space is data (base64 postings), not a statement.
-            if re.search(r"\s", v) or len(v) <= 64:
+            # free text under any other key ('notes', 'changes', 'description', an attribution's 'source' or
+            # 'link'): it closes the stream when it states an explicit restriction (``exports.explicit_restriction``;
+            # a URL on the deed tokens of its path, query and fragment), never opens it.  A base64 string below a
+            # key ending in 'postings' is data.
+            if not _data_string(v, postings=postings):
                 add(src, v, scope, "text", False)
+            listed(src, key, v, scope)
         elif isinstance(v, Mapping):
+            siblings = descriptor_words(v)
             for k, x in v.items():
                 ks = str(k)
                 kf = ks.strip().casefold()
                 named = _scope_key(ks)
                 sc = named if named is not None else scope
                 sub = "%s %r" % (src, ks) if depth == 0 else "%s[%s]" % (src, ks)
-                if kf in _DATA_KEYS or kf.endswith("postings"):
-                    continue                                  # data, not metadata
+                if data_keys and depth == 0 and ks in _DATA_KEYS:
+                    continue                                  # the payload's data, exactly as the loader reads it
+                cnt = counting or counting_key(ks)
+                pst = postings or kf.endswith("postings")
+                flag(sub, ks, x, sc, key, siblings, counting)
+                kr = key_restriction(ks, x, counting=counting)
+                if kr:
+                    add("%s (key)" % sub, kr, sc, "text", False)
                 if _RIGHTS_KEY_RE.search(kf):
                     kind = "primary" if kf in _PRIMARY_RIGHTS_KEYS else "restriction"
-                    under(x, sub, sc, kind, depth == 0 and kf in ("licence", "license"))
+                    start = len(out)
+                    under(x, sub, sc, kind, depth == 0 and kf in ("licence", "license"), ks, cnt, sub)
+                    if kind == "primary":
+                        demote(start)
                 elif _ATTRIBUTION_KEY_RE.search(kf):
                     entries = x if isinstance(x, (list, tuple)) else [x]
                     for i, e in enumerate(entries):
@@ -348,14 +687,21 @@ def metadata_labels(obj: Any, source: str) -> List[Dict[str, Any]]:
                         if isinstance(e, str):
                             add(esrc, e, sc, "restriction", False)
                         else:
-                            walk(e, esrc, sc, depth + 1)
+                            walk(e, esrc, sc, depth + 1, ks, cnt, pst)
                 else:
-                    walk(x, sub, sc, depth + 1)
+                    walk(x, sub, sc, depth + 1, ks, cnt, pst)
         elif isinstance(v, (list, tuple)):
             for i, x in enumerate(v):
-                walk(x, "%s[%d]" % (src, i), scope, depth + 1)
+                walk(x, "%s[%d]" % (src, i), scope, depth + 1, key, counting, postings)
 
-    walk(obj, source, None, 0)
+    try:
+        walk(obj, source, None, 0, None, False, False)
+    except RecursionError:
+        # metadata nested too deeply to walk (the schema check closes it too: ``schema_problem``): fail closed
+        del out[:]
+        add(source, "nested too deeply to judge: restricted", None, "restriction", False, source)
+    for x in out:
+        del x["entry"]
     return out
 
 
@@ -474,15 +820,27 @@ class LanguagePack:
         lex = self.pack_dir / pack_file(self.lang, lex=True)
         payload = None
         duplicates: List[str] = []
+        if main.is_file() or lex.is_file():
+            try:
+                payload = _read_gz_json(main if main.is_file() else lex, duplicates)
+            except RecursionError:
+                # a pack file nested too deeply to parse: never a reason to use it (fail closed, nothing held)
+                self.path = main if main.is_file() else lex
+                self.rights = decide_stream_rights(
+                    [], own_label=None, paths=(self.pack_dir, self.path, self._manifest_path),
+                    manifest_problem=self._manifest_problem,
+                    metadata_problem="%s is nested too deeply to read" % self.path.name)
+                self.excluded = True
+                self.status, self.reason = STATUS_MISSING_DATA, PACK_EXCLUDED
+                self.postings_status, self.postings_reason = STATUS_MISSING_DATA, PACK_EXCLUDED
+                return
         if main.is_file():
-            payload = _read_gz_json(main, duplicates)
             if not isinstance(payload, dict) or payload.get("schema") != SCHEMA:
                 raise ValueError("%s: unsupported pack schema %r" % (main.name, payload.get("schema")
                                                                      if isinstance(payload, dict) else None))
             self.path = main
             self.postings_status, self.postings_reason = PRESENT, "ok"
         elif lex.is_file():
-            payload = _read_gz_json(lex, duplicates)
             if not isinstance(payload, dict) or payload.get("schema") not in (LEX_SCHEMA, SCHEMA):
                 raise ValueError("%s: unsupported pack schema %r" % (lex.name, payload.get("schema")
                                                                     if isinstance(payload, dict) else None))
@@ -491,17 +849,33 @@ class LanguagePack:
         if payload is None:
             return
         if payload.get("language") not in (None, self.code):
-            raise ValueError("%s: language %r, expected %r" % (self.path.name, payload.get("language"), self.code))
+            # a file naming another stream's language is not this stream's data (review round 7: was a ValueError
+            # that ended ``compare`` with a traceback): never used, closed with a visible reason
+            self.rights = decide_stream_rights(
+                [], own_label=None, paths=(self.pack_dir, self.path, self._manifest_path),
+                manifest_problem=self._manifest_problem,
+                metadata_problem="%s names the language %s, not %r (the file is not this stream's data; the owner "
+                                 "rebuilds the pack or puts the file under its own name)"
+                                 % (self.path.name, json.dumps(payload.get("language"), ensure_ascii=False)[:80],
+                                    self.code))
+            del payload
+            self.excluded = True
+            self.status, self.reason = STATUS_MISSING_DATA, PACK_EXCLUDED
+            self.postings_status, self.postings_reason = STATUS_MISSING_DATA, PACK_EXCLUDED
+            return
         # -- licence gate: decided before anything of the payload is kept --------------------------------
         # Every label of the file's metadata (any key spelling / case / depth, attribution included) and every
         # label of manifest.json that applies to the stream's main or lex file (or to the whole pack).
         meta = {k: v for k, v in payload.items() if k not in _DATA_KEYS}
         found = metadata_labels(meta, self.path.name)
         names = {file_key(pack_file(self.lang)), file_key(pack_file(self.lang, lex=True))}
+        known = _known_file_keys(self.pack_dir)
         mine: List[Dict[str, Any]] = []
         for x in self._manifest_labels:
             if isinstance(x, Mapping):
-                if x.get("scope") is None or x.get("scope") in names:
+                # a label scoped to a name that is no file of the pack applies to every stream (it is never the
+                # stream's own label: ``own_label`` below takes only labels scoped to the stream's own files)
+                if x.get("scope") is None or x.get("scope") in names or x.get("scope") not in known:
                     mine.append(dict(x))
             elif isinstance(x, (tuple, list)) and len(x) == 2:        # (source, licence) from an older caller
                 scope = next((n for n in names if str(x[0]).casefold().endswith("[%s]" % n)), None)
@@ -514,13 +888,14 @@ class LanguagePack:
         labels.extend(self._manifest_attribution)          # (source, licence) pairs from older callers
         own_label = next((x["licence"] for x in found if x["kind"] == "primary" and x["top"]), None) or next(
             (x["licence"] for x in mine if x["kind"] == "primary" and x.get("scope") in names), None)
-        meta_dups = [d for d in duplicates if str(d) in meta or _RIGHTS_KEY_RE.search(str(d))
-                     or _ATTRIBUTION_KEY_RE.search(str(d))]
+        # a key given twice anywhere in the file (metadata or data: the parser cannot tell them apart, and the
+        # committed files have none) and metadata outside the known schema (``PAYLOAD_SCHEMA``) close the stream
         self.rights = decide_stream_rights(labels, own_label=own_label,
                                            paths=(self.pack_dir, self.path, self._manifest_path),
                                            manifest_problem=self._manifest_problem,
                                            restriction_only=restriction_only,
-                                           metadata_problem=_metadata_shape_problem(meta, meta_dups, self.path.name))
+                                           metadata_problem=_metadata_shape_problem(meta, duplicates, self.path.name)
+                                           or _schema_problem(payload, PAYLOAD_SCHEMA, self.path.name))
         if self.open_only and self.rights["distribution"] != "open":
             del payload
             self.excluded = True
@@ -693,10 +1068,11 @@ class ConcordancePack:
                     exc, OSError) and exc.strerror else (": " + str(exc)) if not isinstance(exc, OSError) else "")
             else:
                 self.manifest_problem = _manifest_shape_problem(data) or (
-                    _metadata_shape_problem(data, dups, "manifest.json") if isinstance(data, dict) else None)
+                    _metadata_shape_problem(data, dups, "manifest.json") if isinstance(data, dict) else None) or (
+                    _schema_problem(data, MANIFEST_SCHEMA, "manifest.json"))
                 if isinstance(data, dict):
                     self.manifest = data
-                    self._manifest_found = metadata_labels(data, "manifest.json")
+                    self._manifest_found = metadata_labels(data, "manifest.json", data_keys=False)
         elif mpath.is_dir():
             self.manifest_problem = "manifest.json is a folder"
         self._read_manifest_variants(mpath)
@@ -727,11 +1103,12 @@ class ConcordancePack:
                 self.manifest_problem = self.manifest_problem or "%s cannot be read (%s)" % (n, type(exc).__name__)
                 continue
             problem = _manifest_shape_problem(data) or (
-                _metadata_shape_problem(data, dups, n) if isinstance(data, dict) else None)
+                _metadata_shape_problem(data, dups, n) if isinstance(data, dict) else None) or (
+                _schema_problem(data, MANIFEST_SCHEMA, n))
             if problem is not None:
                 self.manifest_problem = self.manifest_problem or "%s: %s" % (n, problem)
             elif isinstance(data, dict):
-                self._manifest_found.extend(metadata_labels(data, n))
+                self._manifest_found.extend(metadata_labels(data, n, data_keys=False))
 
     def _make(self, lang: str) -> LanguagePack:
         key = norm_lang(lang)

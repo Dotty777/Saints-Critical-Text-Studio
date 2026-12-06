@@ -57,10 +57,12 @@ Per verse
       the lemmas only it has, with the fixed caveat ``APPARATUS_CAVEAT``.  Apparatus-only witnesses (e.g. the
       Old Greek of Daniel) are flagged; their readings are apparatus entries, never a witness text.  Each unit
       carries ``lexical_relation`` ``same`` / ``different`` / ``undetermined`` (``lexical_relation``: the
-      resolved content-lemma SETS of the readings shown, with the unresolved content tokens that could hide a
-      difference; Codex QA sixth batch, Gen 5:9 slot 3), ``same_lemmas`` == (``lexical_relation`` == 'same'),
-      and per reading ``lemma_ids``, ``unresolved_content_tokens`` and ``distinct_lemmas`` (the lemmas no
-      other reading has: a display, never the test of sameness);
+      resolved content lemmas of the readings shown, counted with repeats, function words judged by form, with
+      the unresolved content tokens that could hide a difference and the orthographic pairs that may be one word
+      spelt two ways; Codex QA sixth batch, Gen 5:9 slot 3; review of 5 Dec 2026), ``same_lemmas`` ==
+      (``lexical_relation`` == 'same'), ``orthographic_pairs`` (each with its ``basis``), and per reading ``lemma_ids``,
+      ``repeated_lemmas``, ``function_word_lemmas``, ``unresolved_content_tokens`` and ``distinct_lemmas``
+      (the lemmas no other reading has: a display, never the test of sameness);
     * ``keyed_apparatus``: verified Brooke-McLean entries (``keyed_apparatus``), each with its provenance
       (``verified_by`` / ``verified_how`` / ``human_signoff``); ``keyed_apparatus_status`` says whether the
       keyed file could be loaded (``keyed_apparatus_unavailable`` + reason otherwise, also in ``warnings``);
@@ -89,6 +91,7 @@ import re
 import statistics
 import time
 import unicodedata
+from collections import Counter
 from functools import lru_cache
 from pathlib import Path
 from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set, Tuple, Union
@@ -96,8 +99,8 @@ from typing import Any, Dict, Iterable, List, Mapping, Optional, Sequence, Set, 
 from . import mapping
 from .bridge import PAIRS, Bridge, pair_name
 from .exports import DISTRIBUTION_LOCAL, DISTRIBUTION_OPEN, PSEUDO_SIGLA, ExportsReader, portable_location
-from .lemmatize import (Lemmatizer, greek_bare, hebrew_consonants, hebrew_pointed, is_greek_content_token,
-                        latin_norm, tokenize)
+from .lemmatize import (Lemmatizer, greek_bare, greek_ortho_key, hebrew_consonants, hebrew_pointed,
+                        is_greek_function_token, latin_norm, reading_for_compare, tokenize)
 from .pack import ConcordancePack, cache_rights, open_pack
 from .refs import (
     LANGS,
@@ -1231,9 +1234,173 @@ LEX_SAME = "same"
 LEX_DIFFERENT = "different"
 LEX_UNDETERMINED = "undetermined"
 LEXICAL_RELATIONS = (LEX_SAME, LEX_DIFFERENT, LEX_UNDETERMINED)
-LEXICAL_BASIS = ("resolved content-lemma SETS of the readings shown (lemmatize.Lemmatizer, statistical; a token "
-                 "unresolved in one reading takes the lemma its same bare spelling resolves to in another reading); "
-                 "function words (lemmatize.GREEK_FUNCTION_FORMS) are not content words, negations are")
+LEXICAL_BASIS = ("resolved content lemmas of the readings shown, counted with repeats (lemmatize.Lemmatizer, "
+                 "statistical; a reading 'raw (= expansion)' is compared as its expansion; a token unresolved in "
+                 "one reading takes the lemma its same bare spelling resolves to in another reading, also a "
+                 "function-word form such as ην for ἦν (then only with no accent and the same breathing, if any: "
+                 "ἤ is not ᾖ, ἀλλά not ἄλλα, nor is the proclitic εἰ εἶ), but a function-word "
+                 "form, or a token whose own reading already has that spelling with that lemma, only up to the "
+                 "number of times another reading has it); function words "
+                 "(lemmatize.GREEK_FUNCTION_FORMS, judged by form with lemmatize.is_greek_function_token, resolved "
+                 "or not) are not content words, negations are; a lemma that a reading lacks where it has an "
+                 "unresolved word with the same orthographic key (lemmatize.greek_ortho_key, double lambda / nu "
+                 "kept), a function word with the same letters (ἐν for ἕν), adjacent words that join to it (προ "
+                 "τον for πρῶτον), or, as a whole reading, an unmarked, unresolved preposition alone that begins "
+                 "it or differs from it by one letter (προ for προφάσει, ανα for ἕνα), is not counted as a "
+                 "difference (undetermined)")
+
+#: ``lexical_relation`` pairs a resolved word with an unresolved word of another reading when their
+#: orthographic keys are equal (``lemmatize.greek_ortho_key`` with ``keep_double_liquids``: λλ / νν stay apart
+#: from λ / ν, AGENTS.md rule 16), or with a resolved function word spelt with the same letters (ἐν / ἕν).
+#: Such a pair never makes two readings ``same``: the key also merges different words (ἔστη / ἐστί), so a
+#: difference explained only by pairs is ``undetermined``.
+LEXICAL_ORTHO_KEEP_DOUBLE_LIQUIDS = True
+
+
+def _ortho_key(token: str) -> str:
+    return greek_ortho_key(token, keep_double_liquids=LEXICAL_ORTHO_KEEP_DOUBLE_LIQUIDS)
+
+
+_BREATHINGS = {"\u0313": "smooth", "\u0314": "rough"}
+
+
+def _breathing(token: str) -> Optional[str]:
+    """``smooth`` / ``rough`` (the first breathing mark of ``token``), or None when it has none (an unmarked
+    transcription)."""
+    return next((_BREATHINGS[ch] for ch in unicodedata.normalize("NFD", token) if ch in _BREATHINGS), None)
+
+
+#: acute and grave are one accent here (a grave is an acute before another word), the circumflex another
+_ACCENTS = {"\u0301": "acute", "\u0300": "acute", "\u0342": "circumflex"}
+
+
+def _accent(token: str) -> Optional[str]:
+    """``acute`` (acute or grave) / ``circumflex`` (the first accent mark of ``token``), or None when it has none
+    (a proclitic such as ``εἰ``, or a transcription with breathings only, ``ἠ``)."""
+    return next((_ACCENTS[ch] for ch in unicodedata.normalize("NFD", token) if ch in _ACCENTS), None)
+
+
+#: The proclitic function words as an accented text writes them: a breathing, if any, and no accent.  So written,
+#: such a form is that proclitic (``εἰ`` 'if'), never the content word with its letters (``εἶ`` 'you are').
+_GREEK_PROCLITICS = frozenset(unicodedata.normalize("NFC", w) for w in "ὁ ἡ οἱ αἱ ἐν εἰς ἐς ἐκ ἐξ εἰ ὡς".split())
+
+
+def _function_form_may_borrow(token: str, reading: Sequence[str]) -> bool:
+    """Whether an unresolved function-word form of ``reading`` may take the lemma of a content word with its letters
+    in another reading (``lexical_relation`` step 2): only when it has no accent.  An accent the editor wrote is
+    evidence, its place too: an accented function form is not the content word that shares its letters, whatever
+    accent that word has (``ἤ`` 'or' is not ``ᾖ``, ``ἀλλά`` 'but' not ``ἄλλα`` 'other things', ``διά`` not
+    ``Δία``, ``ἄρα`` not ``ἀρά``; a function form accented exactly as the content word is that content word,
+    ``GREEK_FUNCTION_HOMOGRAPHS``).  A missing accent is evidence where the text writes breathings: a proclitic
+    with its breathing (``_GREEK_PROCLITICS``: ``εἰ`` 'if', also alone, not ``εἶ``) was written so by the editor,
+    and so was any form with a breathing but no accent in a reading with another accented word (``ἠ`` beside
+    ``ἐκεῖ`` gives at most the same letters as ``ᾖ``).  Otherwise, in an unaccented transcription (``ην``,
+    ``ει``) or alone without a proclitic's spelling (``ἠ``), it is no evidence and the form may borrow."""
+    if _accent(token) is not None:
+        return False
+    if _breathing(token) is None:
+        return True
+    if unicodedata.normalize("NFC", token).lower() in _GREEK_PROCLITICS:
+        return False
+    return not any(_accent(u) is not None for u in reading if u != token)
+
+
+#: ``lexical_relation`` step 4, besides equal keys: up to this many adjacent words of one reading may join to a word
+#: of another (a word division of a transcription: ``προ τον`` for ``πρῶτον``, Luke 12:1; of an editor, with the
+#: same letters: ``ἵνα τί`` for ``ἱνατί``).
+LEXICAL_DIVISION_MAX_WORDS = 3
+#: ... and a reading that is one unmarked, unresolved preposition alone (``_lone_fragment``) whose
+#: orthographic key has at least this many letters may be a fragment of a word whose key it begins (``προ`` for
+#: ``προφάσει``, Luke 20:47, where the next unit of that witness begins ``φασει``) or a slip of one letter (``ανα``
+#: for ``ἕνα``, Acts 1:24).
+LEXICAL_NEAR_MIN_LETTERS = 3
+#: Bare forms of the eighteen proper prepositions, elided forms included (all in ``GREEK_FUNCTION_FORMS``): the
+#: words a compound begins with, so the ones a transcription's word division or a unit boundary leaves alone.
+LEXICAL_FRAGMENT_FORMS = frozenset(greek_bare(w) for w in """
+ἀνά ἀντί ἀντ ἀπό ἀπ ἀφ διά δι εἰς ἐκ ἐξ ἐν ἐπί ἐπ ἐφ κατά κατ καθ μετά μετ μεθ παρά παρ περί πρό πρός σύν
+ὑπέρ ὑπό ὑπ ὑφ ἀμφί""".split())
+
+
+def _lone_fragment(seq: Sequence[Tuple[str, str, bool]]) -> bool:
+    """Whether a reading (``seq`` as in ``_pair_occurrence``) is one unresolved preposition alone
+    (``LEXICAL_FRAGMENT_FORMS``) written with no accent and no breathing, as a transcription writes it (an editor
+    writes ``ἐν``, ``ἀνά``): more often a fragment, cut by the unit's boundary, or a slip, than a reading in its
+    own right.  A difference that rests on it is never confirmed (``lexical_relation`` step 5: ``ανα`` against
+    ``Ἅγια``, Heb 9:3), and a close spelling pairs with it (``near_spelling``)."""
+    if len(seq) != 1:
+        return False
+    t, kind, resolved = seq[0]
+    return (kind == "function" and not resolved and _accent(t) is None and _breathing(t) is None
+            and greek_bare(t) in LEXICAL_FRAGMENT_FORMS)
+
+
+def _one_edit(a: str, b: str) -> bool:
+    """Whether ``a`` and ``b`` differ by at most one letter replaced, added or dropped."""
+    if a == b:
+        return True
+    if abs(len(a) - len(b)) > 1:
+        return False
+    if len(a) > len(b):
+        a, b = b, a
+    i = 0
+    while i < len(a) and a[i] == b[i]:
+        i += 1
+    return a[i:] == b[i + 1:] if len(a) < len(b) else a[i + 1:] == b[i + 1:]
+
+
+def _pair_occurrence(mine: Sequence[str], seq: Sequence[Tuple[str, str, bool]],
+                     free: Sequence[Tuple[int, str, str]], used: Set[int],
+                     shared: Set[int] = frozenset()) -> Optional[Tuple[List[int], str, str]]:
+    """``lexical_relation`` step 4 for one missing occurrence of a lemma: (positions in the other reading, the token
+    of ``mine`` matched, basis), or None.  ``mine``: the tokens with that lemma in the reading that has it more
+    often; ``seq``: the other reading's tokens as (token, kind, resolved), kind ``content`` (a resolved content
+    word: never paired), ``unresolved`` (content), ``function`` or ``other``; ``free``: (position, ``key`` /
+    ``bare``, key) of its unresolved content words and function words, in that order; ``used``: positions already
+    paired; ``shared``: positions whose word the reading that has the lemma also has (the same bare form, counted
+    once each): such a word answers to that one and joins no word division (``ὡς ἡ`` against ``ὡσεὶ ἡ``: the
+    article is in both).  Tried in turn:
+
+    * ``orthographic_key``: an unresolved content word with the same orthographic key (``ιεσσε`` / ``Ἰεσσαί``);
+    * ``same_letters``: a function word with the same letters (bare form; ``ἐν`` / ``ἕν``);
+    * ``word_division``: 2 to ``LEXICAL_DIVISION_MAX_WORDS`` adjacent unresolved or function words that join to
+      the token: unaccented (a transcription's) on the orthographic key (``προ τον`` / ``πρῶτον``), with an
+      accent or a breathing (an editor's) only with the same letters (bare form: ``ἵνα τί`` / ``ἱνατί``,
+      ``ὡς εἰ`` / ``ὡσεὶ``; not ``ὡς ἡ`` / ``ὡσεὶ``, nor ``μαίνεσθαι ὡς`` / ``Μενεσθέως``, readings in their own
+      right);
+    * ``near_spelling``: the other reading is one unresolved preposition alone with no accent and no breathing
+      (``_lone_fragment``, a transcription's) whose orthographic key has at least
+      ``LEXICAL_NEAR_MIN_LETTERS`` letters and begins the token's key or differs from it by one letter (``προ`` /
+      ``προφάσει``, ``ανα`` / ``ἕνα``): read as a preposition it would confirm a difference that may be a fragment
+      or a slip of the pen.  Not an accented preposition (the editor's reading), not one with other words in its
+      reading, not another function word: ``ουτος`` / ``οὕτως``, ``οτι`` / ``ἔτι``, ``της`` / ``γῆς`` stay
+      differences, as transcribed.
+
+    Each sets the occurrence aside (``undetermined``, never ``same``)."""
+    match = {"key": {_ortho_key(t): t for t in mine}, "bare": {greek_bare(t): t for t in mine}}
+    for x, how, key in free:
+        if x not in used and key in match[how]:
+            return [x], match[how][key], "orthographic_key" if how == "key" else "same_letters"
+    keys = [(t, _ortho_key(t)) for t in mine]
+    for size in range(2, LEXICAL_DIVISION_MAX_WORDS + 1):
+        for start in range(len(seq) - size + 1):
+            xs = list(range(start, start + size))
+            if any(x in used or x in shared or seq[x][1] not in ("unresolved", "function") for x in xs):
+                continue
+            run = "".join(seq[x][0] for x in xs)
+            if any(_accent(seq[x][0]) or _breathing(seq[x][0]) for x in xs):   # an editor's: the same letters
+                tok = next((t for t in mine if greek_bare(t) and greek_bare(t) == greek_bare(run)), None)
+            else:                                                     # a transcription's: the same key
+                tok = next((t for t, k in keys if k and k == _ortho_key(run)), None)
+            if tok is not None:
+                return xs, tok, "word_division"
+    if _lone_fragment(seq) and 0 not in used and 0 not in shared:
+        f = _ortho_key(seq[0][0])
+        if len(f) >= LEXICAL_NEAR_MIN_LETTERS:
+            tok = next((u for u, k in keys
+                        if len(k) >= LEXICAL_NEAR_MIN_LETTERS and (k.startswith(f) or _one_edit(f, k))), None)
+            if tok is not None:
+                return [0], tok, "near_spelling"
+    return None
 
 
 def lexical_relation(readings: Sequence[Sequence[Tuple[str, Optional[int]]]]) -> Dict[str, Any]:
@@ -1242,70 +1409,241 @@ def lexical_relation(readings: Sequence[Sequence[Tuple[str, Optional[int]]]]) ->
     ``readings``: per reading its Greek tokens with the lemma id each resolves to (None = unresolved), e.g.
     ``[(t, lemmatizer.resolve('greek', t)) for t in tokenize('greek', text)]`` (an omission has no token).
 
-    1. Same spelling: an unresolved token takes the lemma that a token with the same bare form
-       (``greek_bare``) resolves to in another reading of the unit, when that form resolves to one lemma only
-       (``spelling_resolved``: the token, its lemma id and the reading it came from).
-    2. Per reading the resolved content-lemma SET (``lemma_ids``) and the unresolved content tokens
-       (``unresolved_content``: unresolved tokens that are not function words; negations count as content).
-    3. ``relation``:
+    1. Function words: a token that is a function word by its form (``is_greek_function_token``: the bare form
+       of the article, pronouns, conjunctions, particles and prepositions of ``GREEK_FUNCTION_FORMS``, except
+       the content words with those letters listed in ``GREEK_FUNCTION_HOMOGRAPHS``, ``ἦν`` 'was', ``ἕν``
+       'one' ...) is never content, whether it resolved or not (``ἐν`` resolves to the pack's preposition);
+       negations are content.  Its bare form goes to the reading's function words, its lemma, if any, to
+       ``function_lemma_ids``.
+    2. Same spelling: an unresolved token takes the lemma that a content token with the same bare form
+       (``greek_bare``) resolves to in ANOTHER reading of the unit, when that form resolves to one lemma only in
+       the unit (``spelling_resolved``: the token, its lemma id and the reading it came from).  A token never
+       takes a lemma from its own reading only (``ᾔδει Ἤδει`` against ``γῆ``: ``Ἤδει`` stays unresolved), and
+       when its own reading already has that spelling with that lemma, only while its reading has it fewer times
+       than some other reading has it (``ὄρος ὅρος`` against ``ὄρος``: ``ὅρος`` stays unresolved content, not a
+       second 'mountain').
+       This also holds for a token that step 1 would call a function word: it then has the letters of a
+       content word of ``GREEK_FUNCTION_HOMOGRAPHS`` (``ἠ`` against ``ᾖ``, the unaccented ``ην`` against
+       ``ἦν``: accents and iota subscript are editorial) and counts as that content word, but only (a) when it
+       has no accent (``_function_form_may_borrow``: an accent the editor wrote is evidence, its place too, so
+       ``ἤ`` 'or' is not ``ᾖ`` and ``ἀλλά`` 'but' not ``ἄλλα``; a missing one is evidence where the text writes
+       breathings: the proclitic ``εἰ`` 'if', so written, is not ``εἶ``, also alone, and a breathed, unaccented
+       form in a reading with another accented word was written so by the editor; an unaccented transcription's
+       ``ην`` / ``ει``, or a lone ``ἠ``, still may) and no breathing or the breathing of that content word (``ἡ``,
+       rough, is not ``ᾖ``, smooth), and (b)
+       while its reading has that spelling with that lemma fewer times than some other reading has it, the
+       content tokens of step 2 counted first: in ``εἶ εἰ`` against ``εἶ`` the ``εἰ`` is 'if', a function word,
+       not a second 'you are'.  A function word that resolved never lends or takes a lemma this way.
+    3. Per reading the resolved content lemmas COUNTED WITH REPEATS (``lemma_counts``; ``lemma_ids`` = the
+       distinct ids) and the unresolved content tokens (``unresolved_content``).
+    4. Orthographic pairs: where a lemma occurs more often in reading a than in reading b, an unresolved
+       content token of b whose orthographic key (``greek_ortho_key``, λλ / νν kept apart) equals that of a
+       token of a with that lemma may be the same word spelt differently (``Ἰεσσαί`` / ``ιεσσε``), or another
+       word (``ἔστη`` / ``εστι``); so may a function word of b with the same letters (bare form) as that token
+       of a, which is then one of ``GREEK_FUNCTION_HOMOGRAPHS``: ``ἐν`` against ``ἕν``; so may 2 or 3 adjacent
+       unresolved or function words of b whose joined orthographic key is that token's (a word division of a
+       transcription: ``προ τον`` against ``πρῶτον``, Luke 12:1; words with an accent or a breathing, an
+       editor's, only with the same letters: ``ἵνα τί`` against ``ἱνατί``), not counting a word that a has too;
+       and so may a reading b that is one unmarked, unresolved preposition alone (a transcription's) whose
+       orthographic key, of 3 letters or more, begins that token's or differs from it by one letter (a fragment
+       or a slip: ``προ`` against ``προφάσει``, Luke 20:47; ``ανα`` against ``ἕνα``, Acts 1:24), which would
+       otherwise confirm the difference as a preposition (``_pair_occurrence``).
+       Each such pair (one token or run of b per missing occurrence; ``basis``: ``orthographic_key``,
+       ``same_letters``, ``word_division`` or ``near_spelling``) sets that occurrence aside
+       (``orthographic_pairs``).  Two content words that both resolved are never paired.
+    5. ``relation``:
 
-       * ``different`` -- at least two readings' resolved sets differ (whatever their unresolved tokens);
-         ``difference_confirmed`` is True when some lemma of one reading is missing from a reading that has no
-         unresolved content token (the difference cannot be an artefact of an unresolved word), else False;
-       * ``same`` -- every set is identical and no reading has an unresolved content token, except tokens
-         spelt alike (bare form) in EVERY reading, which cannot hide a difference between them;
-       * ``undetermined`` -- every set is identical but some reading has an unresolved content token not spelt
-         alike in every reading: it could hide a difference (``undetermined_tokens`` per reading).
+       * ``different`` -- a lemma occurs more often in one reading than in another and no orthographic pair
+         sets that aside: a lemma one reading lacks, or a repeat one reading lacks (``μάχαιρα`` /
+         ``μάχαιρα μάχαιρα``); ``difference_confirmed`` is True when the reading that lacks it has no
+         unresolved content token (the difference cannot be an artefact of an unresolved word) and is not one
+         unmarked, unresolved preposition alone (``_lone_fragment``: ``ανα`` against ``Ἅγια``, a fragment or a
+         slip more often than a reading), else False;
+       * ``undetermined`` -- every difference of lemma counts is set aside by orthographic pairs, or the counts
+         are equal but some reading has an unresolved content token not spelt alike (bare form, as often) in
+         every reading: it could hide a difference (``undetermined_tokens`` per reading);
+       * ``same`` -- the lemma counts are equal and no reading has an unresolved content token, except tokens
+         spelt alike (bare form) as often in EVERY reading, which cannot hide a difference between them.
 
     ``function_words_differ``: the readings' function words differ (article, pronoun, preposition,
     conjunction...): not a lexical difference under this contract, reported so that ``same`` is not read as
     "identical readings".  Independent of the exclusive-lemma display (``distinct_lemmas``)."""
     n = len(readings)
-    toks: List[List[Tuple[str, str, Optional[int]]]] = [[(t, greek_bare(t), i) for t, i in r] for r in readings]
-    by_key: Dict[str, Dict[int, int]] = {}
+    toks: List[List[Tuple[str, str, Optional[int], bool]]] = [
+        [(t, greek_bare(t), i, is_greek_function_token(t)) for t, i in r] for r in readings]
+    # step 2, same spelling: the content tokens that resolved, by bare form -> {lemma id: [(reading, token)]}
+    by_key: Dict[str, Dict[int, List[Tuple[int, str]]]] = {}
     for k, r in enumerate(toks):
-        for _t, key, lid in r:
-            if lid is not None and key:
-                by_key.setdefault(key, {}).setdefault(int(lid), k)
+        for t, key, lid, func_word in r:
+            if lid is not None and key and not func_word:
+                by_key.setdefault(key, {}).setdefault(int(lid), []).append((k, t))
+
+    def lender(k: int, key: str, breathing: Optional[str] = None) -> Optional[Tuple[int, int]]:
+        """(lemma id, reading) for a token of reading ``k``: ``key`` resolves to one lemma in the unit and
+        another reading has it (with ``breathing``, when given)."""
+        lids = by_key.get(key)
+        if not lids or len(lids) != 1:
+            return None
+        (lid, srcs), = lids.items()
+        js = [j for j, tok in srcs if j != k and (breathing is None or _breathing(tok) == breathing)]
+        return (lid, min(js)) if js else None
+
+    lemma_of = [[lid for _t, _key, lid, _f in r] for r in toks]
+    lent: List[Dict[int, int]] = [{} for _ in toks]           # token position -> reading it took its lemma from
+    # per reading, how often each spelling that resolves to one lemma in the unit resolved to it directly
+    direct = [Counter() for _ in toks]
+    for key, lids in by_key.items():
+        if len(lids) == 1:
+            for j, _tok in next(iter(lids.values())):
+                direct[j][key] += 1
+    held = [Counter(d) for d in direct]
+    for k, r in enumerate(toks):                              # content-form tokens first
+        for x, (_t, key, lid, func_word) in enumerate(r):
+            got = lender(k, key) if lid is None and not func_word else None
+            if got is None:
+                continue
+            # a reading that already has the spelling with that lemma lends no more of it to itself than another
+            # reading has (ὄρος ὅρος against ὄρος: ὅρος, 'boundary', is not a second 'mountain')
+            if direct[k][key] and held[k][key] >= max((direct[j][key] for j in range(n) if j != k), default=0):
+                continue
+            lemma_of[k][x], lent[k][x] = got
+            held[k][key] += 1
+    # per reading, how often each spelling counts as content with the lemma it has in the unit
+    have = [Counter(key for x, (_t, key, _l, func_word) in enumerate(r)
+                    if not func_word and key in by_key and lemma_of[k][x] in by_key[key])
+            for k, r in enumerate(toks)]
+    content_have = [Counter(h) for h in have]                 # the bound: other readings' content counts
+    for k, r in enumerate(toks):                              # then function-word forms, never above another reading
+        for x, (t, key, lid, func_word) in enumerate(r):
+            if lid is not None or not func_word or not _function_form_may_borrow(t, [u[0] for u in r]):
+                continue
+            got = lender(k, key, _breathing(t))
+            if got is not None and have[k][key] < max((content_have[j][key] for j in range(n) if j != k), default=0):
+                lemma_of[k][x], lent[k][x] = got
+                have[k][key] += 1
     per: List[Dict[str, Any]] = []
     for k, r in enumerate(toks):
-        ids: Set[int] = set()
+        counts: Dict[int, int] = {}
+        lemma_tokens: Dict[int, List[str]] = {}
         spelled: List[Dict[str, Any]] = []
         unresolved: List[str] = []
         content_un: Dict[str, List[str]] = {}
         func: List[str] = []
-        for t, key, lid in r:
-            if lid is None and key in by_key and len(by_key[key]) == 1:
-                (lid, src), = by_key[key].items()
-                spelled.append({"token": t, "lemma_id": lid, "from_reading": src})
+        func_ids: Set[int] = set()
+        func_tokens: List[str] = []
+        seq: List[Tuple[str, str, bool]] = []    # per position (token, kind, resolved) for step 4
+        un_pos: Dict[str, List[int]] = {}
+        for x, (t, key, lid, func_word) in enumerate(r):
+            if x in lent[k]:
+                lid = lemma_of[k][x]
+                spelled.append({"token": t, "lemma_id": lid, "from_reading": lent[k][x]})
+                func_word = False                   # the letters of a content word of another reading
+            if func_word:
+                func.append(key)
+                func_tokens.append(t)
+                seq.append((t, "function", lid is not None))
+                if lid is None:
+                    unresolved.append(t)
+                else:
+                    func_ids.add(int(lid))
+                continue
             if lid is not None:
-                ids.add(int(lid))
+                counts[int(lid)] = counts.get(int(lid), 0) + 1
+                lemma_tokens.setdefault(int(lid), []).append(t)
+                seq.append((t, "content", True))
                 continue
             unresolved.append(t)
-            if is_greek_content_token(t):
+            seq.append((t, "unresolved" if key else "other", False))
+            if key:
                 content_un.setdefault(key, []).append(t)
-            elif key:
-                func.append(key)
-        per.append({"lemma_ids": ids, "spelling_resolved": spelled, "unresolved": unresolved,
+                un_pos.setdefault(key, []).append(x)
+        per.append({"lemma_ids": set(counts), "lemma_counts": counts, "function_lemma_ids": sorted(func_ids),
+                    "spelling_resolved": spelled, "unresolved": unresolved,
                     "unresolved_content": [t for ts in content_un.values() for t in ts], "_ukeys": content_un,
-                    "_func": sorted(func)})
+                    "_tokens": lemma_tokens, "_func": sorted(func), "_func_tokens": func_tokens, "_seq": seq,
+                    "_un_pos": [x for xs in un_pos.values() for x in xs]})
     out: Dict[str, Any] = {"relation": LEX_SAME, "reason": "", "difference_confirmed": None,
-                           "undetermined_tokens": [], "function_words_differ": False, "readings": per}
+                           "undetermined_tokens": [], "function_words_differ": False, "orthographic_pairs": [],
+                           "readings": per}
     if n:
         out["function_words_differ"] = any(p["_func"] != per[0]["_func"] for p in per[1:])
-    sets = [p["lemma_ids"] for p in per]
-    if any(s != sets[0] for s in sets[1:]):
-        confirmed = any((sets[a] - sets[b]) and not per[b]["_ukeys"] for a in range(n) for b in range(n) if a != b)
+    excess_any = unexplained = confirmed = fragment = False
+    pairs: List[Dict[str, Any]] = []
+    for a in range(n):
+        for b in range(n):
+            if a == b:
+                continue
+            have = per[b]["lemma_counts"]
+            excess = {lid: c - have.get(lid, 0) for lid, c in per[a]["lemma_counts"].items() if c > have.get(lid, 0)}
+            if not excess:
+                continue
+            excess_any = True
+            # an unresolved content token is matched on its orthographic key, a function word on its bare form
+            # (the same letters: only a homograph of a function word can match it); then adjacent words that join
+            # to it, then a lone unmarked preposition that may be a fragment or a slip of it (_pair_occurrence)
+            seq = per[b]["_seq"]
+            free = ([(x, "key", _ortho_key(seq[x][0])) for x in per[b]["_un_pos"]]
+                    + [(x, "bare", greek_bare(t)) for x, (t, kind, _r) in enumerate(seq) if kind == "function"])
+            used: Set[int] = set()
+            avail = Counter(key for _t, key, _l, _f in toks[a])
+            shared: Set[int] = set()
+            for x, (t, _kind, _r) in enumerate(seq):
+                if avail[greek_bare(t)] > 0:
+                    avail[greek_bare(t)] -= 1
+                    shared.add(x)
+            left = 0
+            for lid in sorted(excess):
+                for _ in range(excess[lid]):
+                    hit = _pair_occurrence(per[a]["_tokens"][lid], seq, free, used, shared)
+                    if hit is None:
+                        left += 1
+                        continue
+                    xs, tok, basis = hit
+                    used.update(xs)
+                    pairs.append({"reading": a, "token": tok, "lemma_id": lid, "other_reading": b,
+                                  "other_token": " ".join(seq[x][0] for x in xs), "basis": basis})
+            if left:
+                unexplained = True
+                # confirmed only where the reading that lacks it has no unresolved content token and is not one
+                # unmarked, unresolved preposition alone (a fragment or a slip: ανα for Ἅγια, Heb 9:3)
+                confirmed = confirmed or not (per[b]["_ukeys"] or _lone_fragment(seq))
+                fragment = fragment or (not per[b]["_ukeys"] and _lone_fragment(seq))
+    out["orthographic_pairs"] = pairs
+    if unexplained:
+        same_sets = all(p["lemma_ids"] == per[0]["lemma_ids"] for p in per[1:])
         out.update({"relation": LEX_DIFFERENT, "difference_confirmed": confirmed,
-                    "reason": "the readings' resolved content-lemma sets differ" + (
+                    "reason": ("the readings' resolved content-lemma sets differ" if not same_sets else
+                               "the readings have the same resolved content lemmas, but one occurs more often in "
+                               "one reading (a repeated word)") + (
                         "" if confirmed else "; every reading that lacks a lemma of another has unresolved content "
-                                             "tokens, which might hold it (difference not confirmed)")})
+                                             "tokens" + (", or is one unmarked preposition alone (perhaps a "
+                                                         "fragment)" if fragment else "")
+                        + ", which might hold it (difference not confirmed)")})
     else:
+        # unresolved content spellings found as often in every reading cannot hide a difference between them
         common = set.intersection(*[set(p["_ukeys"]) for p in per]) if n else set()
-        left = [[t for key, ts in p["_ukeys"].items() if key not in common for t in ts] for p in per]
-        if any(left):
+        common = {key for key in common if len({len(p["_ukeys"][key]) for p in per}) == 1}
+        left_toks = [[t for key, ts in p["_ukeys"].items() if key not in common for t in ts] for p in per]
+        if excess_any or any(left_toks):
             out["relation"] = LEX_UNDETERMINED
-            out["undetermined_tokens"] = [{"reading": k, "tokens": ts} for k, ts in enumerate(left) if ts]
+            out["undetermined_tokens"] = [{"reading": k, "tokens": ts} for k, ts in enumerate(left_toks) if ts]
+        if excess_any:
+            # the wording of round 3 unless a word division or a lone preposition is among the pairs
+            bases = {x["basis"] for x in pairs}
+            ways = ["an unresolved word with the same orthographic key", "a function word with the same letters"]
+            if "word_division" in bases:
+                ways.append("words that join to it")
+            if "near_spelling" in bases:
+                ways.append("an unmarked preposition alone that begins it or differs from it by one letter")
+            out["reason"] = ("the resolved content lemmas differ only where the reading that lacks one has "
+                             + ", ".join(ways[:-1]) + ", or " + ways[-1] + ", which may be the same word "
+                             + ("spelt or accented differently" if len(ways) == 2 else
+                                "spelt, accented or divided differently, or cut short,")
+                             + " or another word: "
+                             + "; ".join(
+                                 "reading %d %s / reading %d %s" % (x["reading"], x["token"], x["other_reading"],
+                                                                    x["other_token"]) for x in pairs))
+        elif any(left_toks):
             out["reason"] = ("the resolved content-lemma sets are equal, but unresolved content tokens could hide a "
                              "difference: " + "; ".join("reading %d: %s" % (x["reading"], ", ".join(x["tokens"]))
                                                         for x in out["undetermined_tokens"]))
@@ -1314,9 +1652,10 @@ def lexical_relation(readings: Sequence[Sequence[Tuple[str, Optional[int]]]]) ->
                 " and the same unresolved spelling(s) %s" % ", ".join(sorted(common)) if common
                 else " and no unresolved content token")
     for p in per:
-        p.pop("_ukeys")
-        p.pop("_func")
+        for key in ("_ukeys", "_func", "_tokens", "_func_tokens", "_seq", "_un_pos"):
+            p.pop(key)
         p["lemma_ids"] = sorted(p["lemma_ids"])
+        p["lemma_counts"] = dict(sorted(p["lemma_counts"].items()))
     return out
 
 
@@ -1358,7 +1697,8 @@ def _apparatus(ctx: CompareContext, slug: str, views: Mapping[str, Dict[str, Any
                 if ctx.open_only and role == "variant" and not wl:
                     continue                      # a reading only local-only witnesses carry: not shown at all
                 omission = text.strip() in ("om.", "om", "")
-                toks = [] if omission else tokenize("greek", text)
+                # 'raw (= expansion)' is one reading: its words are compared once, in the expansion
+                toks = [] if omission else tokenize("greek", reading_for_compare(text))
                 resolved.append([(t, ctx.lemmatizer.resolve("greek", t)) for t in toks])
                 readings.append({
                     "role": role, "reading": text, "omission": omission, "witnesses": wl,
@@ -1378,6 +1718,10 @@ def _apparatus(ctx: CompareContext, slug: str, views: Mapping[str, Dict[str, Any
                 r["unresolved_content_tokens"] = list(info["unresolved_content"])
                 r["spelling_resolved"] = [{"token": x["token"], "lemma": _lemma_info(ctx, "greek", x["lemma_id"])["lemma"],
                                            "from_reading": x["from_reading"]} for x in info["spelling_resolved"]]
+                # resolved function words (prepositions), set aside as function words
+                r["function_word_lemmas"] = [_lemma_info(ctx, "greek", i)["lemma"] for i in info["function_lemma_ids"]]
+                r["repeated_lemmas"] = [{"lemma": _lemma_info(ctx, "greek", i)["lemma"], "count": c}
+                                        for i, c in info["lemma_counts"].items() if c > 1]
             for k, r in enumerate(readings):
                 others = set().union(*[set(ids_of[j]) for j in range(len(readings)) if j != k])
                 distinct = [i for i in ids_of[k] if i not in others]
@@ -1398,6 +1742,11 @@ def _apparatus(ctx: CompareContext, slug: str, views: Mapping[str, Dict[str, Any
                 "difference_confirmed": rel["difference_confirmed"],
                 "undetermined_tokens": rel["undetermined_tokens"],
                 "function_words_differ": rel["function_words_differ"],
+                "orthographic_pairs": [{"reading": x["reading"], "token": x["token"],
+                                        "lemma": _lemma_info(ctx, "greek", x["lemma_id"])["lemma"],
+                                        "other_reading": x["other_reading"], "other_token": x["other_token"],
+                                        "basis": x["basis"]}
+                                       for x in rel["orthographic_pairs"]],
                 "lexical_basis": LEXICAL_BASIS,
                 "same_lemmas": rel["relation"] == LEX_SAME,      # kept for callers: == (lexical_relation == 'same')
                 "readings": readings,

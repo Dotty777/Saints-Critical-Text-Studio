@@ -412,6 +412,13 @@ def registry_inputs(registry: Any, open_only: bool = True) -> List[Dict[str, Any
             rec["error"] = scrub_paths(info["error"], [(path, "<%s>" % label)] if path else [])
         if "coverage_complete" in info:
             rec["coverage_complete"] = bool(info["coverage_complete"])
+        # licence-manifest problems (a manifest that cannot be used, several manifests in one folder): in open
+        # output only the open-safe lines (``registry.licence_manifest_problems(open_only=True)``: no row path, key
+        # name or sub-folder); the full lines in local output
+        from .versions.registry import licence_manifest_problem_lines
+        problems = licence_manifest_problem_lines(info, open_only)
+        if problems:
+            rec["licence_manifest_problems"] = problems
         # ``info['load_report']`` (a sefaria.LoadReport naming local-only files) is never copied here
         records = []
         for rid in info.get("records") or []:
@@ -423,25 +430,51 @@ def registry_inputs(registry: Any, open_only: bool = True) -> List[Dict[str, Any
                             "source": _record_source(r, label),
                             "licence_decision": dict(r.licence_decision) or None})
         rec["licence"] = "per record (see %s)" % ("open_records" if open_only else "records")
+        if problems:
+            rec["licence"] += "; licence manifest problem: %s" % " | ".join(problems)
         rec["distribution"] = "per record"
         rec["open_records" if open_only else "records"] = records
         if not open_only:
             rec["open_record_ids"] = sorted(x["id"] for x in records if x["id"] in open_ids)
         out.append(rec)
-    out.append(tvtms_input(registry))
+    out.append(tvtms_input(registry, open_only=open_only))
     return out
 
 
-def tvtms_input(registry: Any = None) -> Dict[str, Any]:
-    """The TVTMS tables the routes use: the file given (``--tvtms``) or the vendored compact file."""
+def tvtms_input(registry: Any = None, open_only: bool = True) -> Dict[str, Any]:
+    """The TVTMS tables the routes use: the file given (``--tvtms``) or the vendored compact file.
+
+    A given file read from a quarantine location (``exports.path_local_only_reason`` of the path as given or
+    resolved: ``05_Tier5_*``, ``Quarantined``, ``.local-nc-only``, a symlink into one included) is
+    ``local_only`` whatever its licence label, with ``rights_reasons`` saying why; in an open manifest
+    (``open_only``, the default, so a caller that omits it fails closed) such an input is named only as withheld
+    (no file name, digest or source metadata); a local manifest (``open_only=False``) names it.  The CLI leaves
+    such a file out of an open run before anything reads it; this is the library-level backstop."""
     from .versions import registry as R
     from .versions import tvtms as T
+    from .exports import gate_paths, path_local_only_reason
     info = (getattr(registry, "inputs", None) or {}).get("tvtms_path") or {}
     given = info.get("path") if info.get("status") == "loaded" else None
+    quarantine = None
+    if given:
+        quarantine = info.get("local_only_reason")
+        if quarantine is None:
+            where = path_local_only_reason(gate_paths(given))
+            quarantine = ("quarantine path marker on the %s" % where) if where else None
+    if quarantine and open_only:
+        return {"name": "versions/tvtms", "kind": "tvtms", "status": "withheld",
+                "distribution": DISTRIBUTION_LOCAL, "rights_reasons": ["quarantine_path"],
+                "note": "a TVTMS file from a quarantine location (%s) was given; it is local-only and is "
+                        "neither named nor described in open output" % quarantine,
+                "routes_use": "given file" if R.tvtms_source() not in ("vendored",) else "vendored compact"}
     path = Path(given) if given else T.VENDORED_COMPACT
     rec = file_record(path, name="versions/tvtms", kind="tvtms", label="tvtms",
-                      licence="CC BY 4.0 (STEPBible TVTMS)", distribution=DISTRIBUTION_OPEN,
+                      licence="CC BY 4.0 (STEPBible TVTMS)",
+                      distribution=(DISTRIBUTION_LOCAL if quarantine else DISTRIBUTION_OPEN),
                       form=("given file" if given else "vendored compact"), status=info.get("status") or "vendored")
+    if quarantine:
+        rec["rights_reasons"] = ["quarantine_path"]
+        rec["local_only_reason"] = quarantine
     meta: Dict[str, Any] = {}
     if not given:
         try:

@@ -1480,7 +1480,8 @@ class TvtmsRound2Tests(unittest.TestCase):
         5:15, 6:2).  TVTMS's conversion of the Studio Greek drops those Greek refs (the inventory filter), so it
         names the Studio refs at no Saints verse: not comparable, the span 'incomplete', nothing flagged (verifier
         finding on the round-3 gate; Jer 23:40 H / L and Sir 6:2 L were flagged there, Jer 23:7-8 H / L and Sir
-        5:15 L also at 0ba6960).  Sir 33:32-33 L stays flagged: TVTMS gives the span no counterpart at all."""
+        5:15 L also at 0ba6960).  Sir 33:32-33 L, flagged here until round C because TVTMS gave the span no
+        counterpart at all, now gets no opinion: that answer was the identity fallback in a test-failed chapter."""
         from studio.trilingual import mapping as M
         fn = tvtms.mapping_opinion()
         rev = getattr(fn, M.OPINION_SOURCE_GREEK_ATTR)
@@ -1510,10 +1511,14 @@ class TvtmsRound2Tests(unittest.TestCase):
             self.assertEqual(dict(sp.not_in_studio_stream), gone)
             self.assertFalse(any("at no Saints verse" in n or "placed nowhere" in n for n in m.notes), m.notes)
             self.assertTrue(any("which the Studio Greek stream does not have" in n for n in m.notes), m.notes)
-        m = M.saints_row("sirach", 33, 32, opinions={"tvtms": fn})["latin"]
-        sp = m.span_opinions["tvtms"]
-        self.assertEqual((m.reason, sp.verdict, sp.opinion), (M.REASON_SOURCES_DISAGREE, M.SPAN_DISAGREE, ()))
-        self.assertTrue(any("one side gives no counterpart" in n for n in m.notes), m.notes)
+        # Sir 33:32-33 L (via Swete's 30:40, which is Latin 33:32-33): TVTMS has no row for Greek 30:40, and its
+        # identity fallback (Greek 30:40 -> standard 30:40, no Latin) lies in a chapter whose rows fail their tests
+        # on the Studio Greek, so the opinion gives none (round C, N2); flagged before ('no counterpart at all')
+        self.assertEqual(t.opinion_exclusions("Studio-Greek")[("Sir", 30, 40)], "identity_in_test_failed_chapter")
+        for v, status, reason in ((32, STATUS_UNCERTAIN, M.REASON_SHARED), (33, STATUS_ALIGNED, M.REASON_WHOLE_VERSES)):
+            m = M.saints_row("sirach", 33, v, opinions={"tvtms": fn})["latin"]
+            self.assertEqual((m.status, m.reason, m.opinions["tvtms"]), (status, reason, None), m.notes)
+            self.assertNotIn("tvtms", m.span_opinions)
         rep = tvtms.crosscheck_versification(books=["jeremiah"], examples=200)
         for lang in ("hebrew", "latin"):
             jer = rep["saints"][lang]["jeremiah"]

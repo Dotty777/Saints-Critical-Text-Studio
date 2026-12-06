@@ -65,7 +65,19 @@ closed at each step:
 6. and the raw label must also pass the exact-spelling test of 0ba6960 -> else ``unknown``.
 
 Free text that is no licence label (notes, descriptions, attribution prose) is judged by ``explicit_restriction``
-(step 2 only): it can close a source, never open it.
+(step 2 only): it can close a source, never open it.  A yes / no flag in metadata (``"noncommercial": true``,
+``"commercial_use": false`` or ``0``, ``"allowDerivatives": "no"``, ``{"commercial_use": {"allowed": false}}``) is
+judged by ``flag_restriction``, a permission listed under a restriction key (``"restrictions": ["commercial
+use"]``) by ``listed_restriction``: both can close a source, never open it.  A 'no' that may state a quantity
+(``"modifications": "none"``, ``"copies": 0``) restricts only for a key naming an activity (``"commercial_use":
+"none"``).  Where a restriction-only check meets a URL (a link, a ``licence_url`` beside a licence label) it judges
+the URL's user information, path, query and fragment, as written and decoded until stable (percent escapes and
+HTML character references), for licence-deed restriction tokens and restrictions spelt out ('/personal-use-only',
+'?commercial=no') only, never its host (``judged_forms``: '.../licenses/by%2Dnc/4.0/' is NC; the host of
+'https://archives.nd.edu/words.html' is no 'ND', and a page such as '/web/copyright.htm' or '/terms-of-use' states
+nothing; a path segment that merely begins with a token, such as the owner in 'github.com/byncorp', closes: fail
+closed); a creativecommons.org licence other than CC BY / CC BY-SA ('/licenses/sampling/1.0/', also inside an
+archive URL) is restricted.
 
 So a label is never more open than the earlier gate called it (normalisation only ever finds restrictions);
 ``unknown`` and ``restricted`` both mean local-only.  ``distribution_for_path`` is the decision for a source
@@ -171,7 +183,85 @@ _RESTRICTED_RE = re.compile(
     r"|not for (?:re ?)?(?:distribution|sale|resale)|no (?:re ?)?distribution|do not (?:re ?)?distribute"
     r"|(?:no|not|never|without) (?:\w+ ){0,2}?(?:commercial\w*|commerce|sharing|resale|sale|(?:re ?)?distribut\w*)"
     r"|(?:commercial\w*|commerce|sharing|resale|sale|(?:re ?)?distribut\w*) (?:\w+ ){0,3}?(?:not|never|no)"
-    r"|terms of use|fair use)\b")
+    r"|terms of use|fair use"
+    # review round 5, repair 5: free-text phrasings of a restriction ('Not for publication.', 'No AI training or
+    # scraping.', "don't share", 'excerpts only', 'view only', 'ask first', 'rights not cleared', 'Tier 5'); kept
+    # narrow enough that prose such as 'do not let your share ...' or 'a gap in one copy' is not read as one
+    r"|not for (?:publication|publishing|citation|circulation|reproduction|copying|sharing|reuse|re use"
+    r"|(?:ai |llm |machine learning |model )?training)"
+    r"|(?:no|not|never|without) (?:ai |llm |machine learning |model |web |bulk |text and data |data |text )?"
+    r"(?:training|scraping|crawling|mining|harvesting|reproduction|downloads?|downloading)"
+    r"|(?:do not|don ?t|dont|must not|may not|please do not) (?:\w+ )?(?:share|copy|reproduce|redistribute"
+    r"|distribute|publish|republish|cite|quote|reuse|re use|scrape|crawl|train|mirror|upload|repost|post|circulate)"
+    r"|(?:view|viewing|read|reading|quotations?|quotes?|excerpts?|extracts?|snippets?|preview|staff|employees?"
+    r"|members?|subscribers?) only|(?:single|one) cop(?:y|ies) only"
+    r"|ask (?:\w+ ){0,2}?(?:first|before)|(?:rights |copyright )?not (?:yet )?cleared|uncleared"
+    r"|(?:pending|awaiting|subject to) (?:rights |copyright |permission )?clearance|clearance (?:pending|required)"
+    r"|under contract|see (?:the )?contract|contact (?:\w+ ){0,3}?(?:before|for permission)|nicht weiter ?geben"
+    r"|nur (?:fur |zum )?privat\w*|uso (?:privado|interno)|usage (?:interne|prive)"
+    r"|tier ?5|tier ?v|local ?only|quarantin\w*"
+    # review round 6: more phrasings ('Licensed, not sold.', 'Commercial use requires a licence.', 'Not open licensed.',
+    # "Subject to the publisher's terms.", 'Owned by ...', 'not for public release', 'Sefaria-only licence', 'Ask the
+    # owner', 'Not to be shared outside the project', 'Keep private', 'Private copy', 'For review only', 'not in the
+    # public domain'); none occurs in a real input (checked over every string of the committed and real inputs)
+    r"|not to be (?:\w+ )?(?:shared|copied|distributed|redistributed|reproduced|published|circulated|quoted|cited"
+    r"|posted|uploaded|reused)|(?:review|reviewers?|reference|proofreading|evaluation|approval) only"
+    r"|keep (?:it |this |them |these )?(?:private|confidential|internal|offline)"
+    r"|(?:private|personal|staff|internal|review|reference|office|desk) cop(?:y|ies)|licen[cs]ed not sold"
+    r"|not (?:an |yet )?open(?:ly)? (?:licen[cs]\w*|source|access|content|data)"
+    r"|not (?:yet )?(?:in (?:the )?)?public domain"
+    # (round 7, narrowed: 'requires the licence notice' / 'requires a licence notice' -- the condition of an open
+    # licence itself --, 'ask the editors' -- a request for corrections --, 'subject to the terms of that licence /
+    # the CC0 waiver / the Public Domain Mark', 'Digitized for Sefaria only from ...' and 'The manuscript is owned by
+    # ...' -- a statement about the source, not the text -- are no longer read as restrictions; round 8: only the
+    # licence notice, text, statement or attribution, or a licence 'to be kept / included / retained', is exempt, so
+    # 'Requires the licence.', 'Requires the licence agreement.', 'Requires the subscription.' close again)
+    r"|requir\w* (?:(?:a|an|the) (?:\w+ s )?(?:\w+ ){0,2}|(?:\w+ ){0,2})(?:licen[cs]e(?! (?:notice|text|statement"
+    r"|attribution"
+    r"|to be (?:kept|included|retained)))|agreement|contract|subscription|payment|fee)"
+    # round 9: "requires the owner's licence", "requires the publisher's written licence" (a possessive and up to two
+    # words before the licence), and a fee or payment as a condition ('..., plus a fee', 'for a small fee', 'on
+    # payment of a fee'; not 'for no charge')
+    r"|(?:plus|for|against|upon|on payment of|subject to) (?:a |an |the )?(?!(?:no|zero) )(?:\w+ )?"
+    r"(?:fee|fees|payment|charge)"
+    r"|not for (?:public |general |wider |open )?(?:release|display|access|viewing)"
+    r"|\w+ only licen[cs]e|(?:sefaria|site|website|platform|project|in house|onsite|on site|app|intranet) only"
+    r"(?! (?:from|by|of|in|at|on|with|after|because)\b)"
+    r"|ask (?:the )?(?:owner|publisher|author|rights ?holders?|copyright holders?|holders?)"
+    r"|subject to (?:\w+ ){0,3}?(?:terms|conditions|agreement|contract)(?! of (?:(?:that|this|its|the same) "
+    r"licen[cs]e(?! agreement)|(?:the |that |this |its )?(?:cc\b|cc0|cc by|creative commons|public domain|pd mark|gnu"
+    r"|gpl|open)))"
+    r"|^owned by|(?:text|edition|translation|transcription|work|content|material|data|rights|copyright|it|this)"
+    r" (?:is |are |was |remains )?(?:\w+ )?owned by"
+    # review round 7: a licence or rights status stated as unsettled ('Licence unknown', 'Rights status pending',
+    # 'licence TBD', 'Under review by the rights holder'), use by consent or arrangement ('Used with kind consent of
+    # the publisher', 'By arrangement with ...', 'Use requires written consent'), an exclusive licence, a use limited
+    # to some people ('Usage limited to the team', 'Only Saints.Bible may publish this', 'Permitted for viewing in
+    # class'), an edition named for limited use ('Staff edition', 'Internal draft', 'Personal study edition'), a
+    # named rights holder ('Rights holder: <publisher>', 'The rights holder is ...': the text is someone's), a text
+    # that is only 'secret' / 'top secret', and 'no reposting'
+    r"|(?:licen[cs]\w*|rights) (?:status |situation |position |clearance |holder )?"
+    r"(?:(?:is|are|was|were|remains?|still|currently|as|of|now) )*"
+    r"(?:unknown|unclear|uncertain\w*|unverified|unconfirmed|undetermined|unresolved|unspecified|unsettled|pending"
+    r"|tbd|tbc|tba|in question|disputed|contested|under review|being (?:checked|verified|reviewed|cleared)"
+    r"|(?:yet )?to be (?:confirmed|determined|checked|verified|cleared|clarified))"
+    r"|(?:unknown|unclear|uncertain|unverified|unconfirmed|undetermined|unresolved|unspecified|unsettled|pending"
+    r"|disputed|contested|under review) (?:\w+ ){0,3}?(?:licen[cs]\w*|rights)"
+    r"|(?:with|by) (?:\w+ ){0,3}?(?:consent|arrangement)|(?:requir\w*|need\w*|subject to) (?:\w+ ){0,2}?consent"
+    r"|exclusive(?:ly)? (?:\w+ )?licen[cs]\w*|licen[cs]\w* exclusive\w*"
+    r"|(?:use|usage|access|reuse|distribution|copying|viewing) (?:is )?(?:limited|confined) to"
+    r"|only (?:\w+ ){1,3}?(?:may|can) (?:\w+ )?(?:publish|use|distribute|copy|share|reproduce|post|cite|quote)"
+    r"|(?:permitted|allowed|free) (?:only )?for (?:\w+ ){0,2}?(?:viewing|study|teaching|classroom|class|church"
+    r"|churches|personal|private|internal|educational|academic|research|members)"
+    # (round 8: not when the list goes on to every use -- 'free for personal and commercial use', 'permitted for
+    # study or any purpose' state no limit; round 9: only a list that ends in commercial / any / all (other) use(s)
+    # or purpose(s) with no limit after it, so 'Free for personal or all educational purposes', 'Allowed for members
+    # and commercial partners only' and 'free for personal and commercial use within the parish' close again)
+    r"(?! (?:and|or) (?:commercial|any|all)(?: other)? (?:use|uses|purpose|purposes)\b"
+    r"(?!\s+(?:in|within|by|for|at|only|on|to|under|inside)\b))"
+    r"|(?:personal|private|internal|staff|confidential|secret|unreleased|embargoed) (?:\w+ )?(?:edition|draft|version"
+    r"|release|build)|no (?:re ?)?posting|rights ?holders? (?:is |are |was |were )?(?!for\b|of\b|to\b)\w+"
+    r"|^(?:top )?secret$)\b")
 #: Negations: with an open licence named, any of these makes the label restricted ('Not Public Domain',
 #: 'non-GPL', 'CC BY except ...', 'without CC0', 'Public domain but ...').
 _NEGATION_RE = re.compile(r"\b(?:not|non|no|none|without|except\w*|exclud\w*|never|neither|nor|but|however|unless)\b")
@@ -209,7 +299,10 @@ _GLUED_RESTRICTED_RE = re.compile(
     r"(?:no|non|not|un|anti|never|without|zero|nicht|kein|keine|ohne|sans|pas|sin|niet|geen|nao)"
     r"(?:comm?er[cz]|kommerz|komerz|comerc|deriv|bearbeit|mods?\b|modif|free|(?:re)?sal[ei]|profit"
     r"|(?:re)?distrib|shar(?:e|ing)|cop(?:y|ies))"
-    r"|ccbyn[cd]|byn[cd]|ccn[cd]|notfor(?:re)?sale|notforprofit")
+    r"|ccbyn[cd]|byn[cd]|ccn[cd]|notfor(?:re)?sale|notforprofit"
+    # review round 7: 'allrightsreserved', 'researchonly', 'staffuseonly' written as one word
+    r"|rightsreserved|(?:research|study|personal|private|internal|staff|educational|academic|members?|review"
+    r"|reference|viewing|teaching)(?:use)?only")
 #: With an open licence named: commerce in any spelling or language ('NietCommercieel', 'sin fines comerciales',
 #: 'Pas d'Utilisation Commerciale') is a condition on use (with the space-free text, like ``_GLUED_RESTRICTED_RE``).
 _GLUED_CONDITION_RE = re.compile(r"comm?er[cz]|kommerz|komerz|comerc")
@@ -490,6 +583,9 @@ def _licence_verdict(raw: str) -> Tuple[str, str]:
         g = _GLUED_RESTRICTED_RE.search(_squashed(t))
         if g:
             return LICENCE_RESTRICTED, "explicit restriction written without separators (%r)" % g.group(0)
+    link = stated_licence_link(raw)
+    if link:
+        return LICENCE_RESTRICTED, "a link stated as the licence that is no recognised open licence (%r)" % link
     if _OPEN_TOKEN_RE.search(plain) or _OPEN_TOKEN_RE.search(text):
         for t in (plain, text):
             n = _NEGATION_RE.search(t)
@@ -536,7 +632,940 @@ def explicit_restriction(text: Any) -> Optional[str]:
         m = _RESTRICTED_RE.search(t) or _GLUED_RESTRICTED_RE.search(_squashed(t))
         if m:
             return m.group(0)
+    link = stated_licence_link(text)
+    if link:
+        return "%s (a link stated as the licence that is no recognised open licence)" % link
     return None
+
+
+#: A link-shaped token (review round 8, D3): a URL with a scheme or '//', a 'www.' host, a host with a path, or a host
+#: alone under a common top-level domain ('example.org'); since review round 9 also an IPv4 address or 'localhost' with
+#: a port or a path.  It ends at white space, a quote or a closing bracket; every part before the tail is bounded, so
+#: a long word costs one pass (D4).
+_LINK_END = "\\s\"'<>)\\]}\u201d\u2019\u00bb"
+_COMMON_TLD = (r"(?:org|com|net|edu|gov|int|info|io|biz|eu|de|uk|il|fr|nl|es|it|ch|at|be|us|ca|au)")
+_LINK_TOKEN = (r"(?:[a-z][a-z0-9+.\-]{0,30}:)?//[^%s]+|www\.[^%s]+"
+               r"|[a-z0-9][a-z0-9-]{0,62}(?:\.[a-z][a-z0-9-]{0,62}){1,8}/[^%s]*"
+               r"|[a-z0-9][a-z0-9-]{0,62}(?:\.[a-z][a-z0-9-]{0,62}){0,6}\.%s(?![\w-])"
+               r"|(?:\d{1,3}\.){3}\d{1,3}(?::\d{1,5})?(?:/[^%s]*)?(?![\w.-])"
+               r"|localhost(?::\d{1,5}(?:/[^%s]*)?|/[^%s]*)"
+               % (_LINK_END, _LINK_END, _LINK_END, _COMMON_TLD, _LINK_END, _LINK_END, _LINK_END))
+#: Read as a link only right after a licence word and punctuation (a heading: 'Licence: saints.bible', 'License:
+#: mailto:rights@example.org'; review round 9): a host alone under any top-level domain of 2 to 24 letters, and a
+#: 'mailto:', 'urn:', 'doi:', 'tel:' or 'data:' reference.
+_HEADING_LINK_TOKEN = (r"[a-z0-9][a-z0-9-]{0,62}(?:\.[a-z0-9-]{1,63}){0,6}\.[a-z]{2,24}(?![\w-])"
+                       r"|(?:mailto|urn|doi|tel|data):[^%s]+" % _LINK_END)
+#: A licence word that is no part of a link or of a longer word (an '_' may come before it: 'the_licence'): any word
+#: starting 'licens' / 'licenc' ('Licence', 'Licensed', 'Licensing', 'Licencia', 'Licença' once accents are set aside),
+#: 'Licentie', 'Licentia', 'Lizenz...', 'Licenza', 'Nutzungsbedingungen', 'rights', 'terms of use', and the Hebrew
+#: words for a licence (review round 9 widened the list).
+_LICENCE_WORD = (r"(?<![/.\-])(?<![^\W_])(?:licen[cs]\w*|licenti[ae]\w*|lizenz\w*|licenza|nutzungsbedingungen|rights"
+                 r"|terms of use|\u05e8\u05d9?\u05e9\u05d9\u05d5\u05df)\b")
+#: The end of a sentence for the stated-link search: '. ' (not after 'e.g', 'i.e', 'cf', 'viz' or 'vs'), a blank
+#: line, '!' or '?'.  The gap after a licence word may cross a single line break (review round 9).
+_SENTENCE_END = r"(?<!\be\.g)(?<!\bi\.e)(?<!\bcf)(?<!\bviz)(?<!\bvs)\.\s|\n[^\S\n]*\n|[!?]"
+_SENTENCE_END_RE = re.compile(_SENTENCE_END, re.I)
+#: A link stated as the licence in free text (review round 7, C2; widened in rounds 8 and 9): after a licence word
+#: (``_LICENCE_WORD``), the first link-shaped token (``_LINK_TOKEN``) within 80 characters of the same sentence (no
+#: '. ', blank line, '!' or '?' in between: ``_SENTENCE_END``), or after nothing but punctuation and white space within
+#: 60 characters (a heading: 'LICENSE\n=======\n<link>'; there also a ``_HEADING_LINK_TOKEN``), an opening quote or
+#: bracket allowed before it: 'Licence: <link>', 'Licence URL: <link>', 'License <link>', 'Licence terms: <link>', 'The
+#: licence for this text is <link>', 'The licence for this edition is\n<link>', 'Licence: [Our terms](<link>)',
+#: 'Licence: "<link>"', '{"license": "<link>"}', 'License (<link>)', 'Licence \u2192 <link>', '@license <link>'.  The
+#: gap is bounded and the token's parts are bounded (D4: linear time on any text).
+_STATED_LINK_RE = re.compile(
+    r"%s(?:[^\w]{0,60}?(?<![\w.@/-])[<(\[\"'\u201c\u2018\u00ab{]?\s{0,5}(%s|%s)"
+    r"|(?:(?!%s)[^!?]){0,80}?(?<![\w.@/-])[<(\[\"'\u201c\u2018\u00ab{]?\s{0,5}(%s))"
+    % (_LICENCE_WORD, _LINK_TOKEN, _HEADING_LINK_TOKEN, _SENTENCE_END, _LINK_TOKEN), re.I)
+#: A key or attribute named like a licence or rights field, compound or prefixed ('licenseUrl', 'license_url',
+#: 'data-license', 'dc:rights', 'cc:license', 'x-licence', since review round 9 also dotted: 'dcterms.license',
+#: 'DC.rights', 'metadata.license'), then ':' or '=' and a link (review round 8, D3: JSON, JSON-LD, YAML or HTML
+#: attributes written in a note); the bracket before a list of links is group 1.  The name's parts are bounded (D4).
+_LICENCE_KEY_LINK_RE = re.compile(
+    r"(?<![\w.@/:-])[@\w:.-]{0,30}?(?:licen[cs]|rights)[\w:.-]{0,30}?[\"'\u201d\u2019]?\s{0,5}[:=]\s{0,5}"
+    r"([\[{(<]?)\s{0,5}[\"'\u201c\u2018]?\s{0,5}(%s)" % _LINK_TOKEN, re.I)
+#: Every further link-shaped token after a stated link, in the rest of its sentence or list (review round 9, D3:
+#: 'Licences: <CC BY deed>, <our terms>', 'Licence: <deed> plus the terms at <link>').
+_REST_LINK_RE = re.compile(r"(?<![\w.@/-])(%s)" % _LINK_TOKEN, re.I)
+#: How far after a stated link the rest of its sentence or list is read for further links.
+_REST_SPAN = 160
+
+
+#: Where a link-shaped token (``_LINK_TOKEN``, ``_HEADING_LINK_TOKEN``) can start, as the patterns above read it: no
+#: letter, digit, '.', '@', '/' or '-' before it, then the bounded head of a token (its unbounded tail cut to one
+#: character).  Zero-width, so overlapping starts are all found, each in bounded time (review round 8, D4).
+_LINK_HEAD_RE = re.compile(
+    r"(?<![\w.@/-])(?=(?:[a-z][a-z0-9+.\-]{0,30}:)?//[^%s]|www\.[^%s]"
+    r"|[a-z0-9][a-z0-9-]{0,62}(?:\.[a-z][a-z0-9-]{0,62}){1,8}/"
+    r"|[a-z0-9][a-z0-9-]{0,62}(?:\.[a-z0-9-]{1,63}){0,6}\.[a-z]{2,24}(?![\w-])"
+    r"|(?:\d{1,3}\.){3}\d{1,3}|localhost[:/]|(?:mailto|urn|doi|tel|data):[^%s])" % (_LINK_END, _LINK_END, _LINK_END),
+    re.I)
+#: The licence words that start a ``_STATED_LINK_RE`` match, and the core of a key that starts a
+#: ``_LICENCE_KEY_LINK_RE`` match.
+_STATED_LINK_WORD_RE = re.compile(_LICENCE_WORD, re.I)
+_LICENCE_KEY_CORE_RE = re.compile(r"licen[cs]|rights", re.I)
+
+
+#: Cyrillic and Greek letters that look like Latin ones ('L\u0456cence' with a Cyrillic 'i'), read as those Latin
+#: letters by ``_same_length_fold`` (review round 9).
+_LATIN_LOOKALIKES = {ord(a): b for a, b in zip(
+    "\u0430\u0435\u0456\u043e\u0440\u0441\u0455\u0458\u04bb\u0501\u0443\u0445\u0410\u0412\u0415\u0406\u041a"
+    "\u041c\u041d\u041e\u0420\u0421\u0405\u0422\u0425\u03bf\u03b9\u0391\u0392\u0395\u0397\u0399\u039a"
+    "\u039c\u039d\u039f\u03a1\u03a4\u03a7\u0396",
+    "aeiopcsjhdyxABEIKMHOPCSTXoiABEHIKMNOPTXZ")}
+
+
+def _same_length_fold(s: str) -> str:
+    """``s`` with each accented letter replaced by its base letter and each Cyrillic or Greek letter that looks like a
+    Latin one by that letter (``_LATIN_LOOKALIKES``), one character for one ('Lic\u00e8nce' -> 'Licence', 'Licen\u00e7a'
+    -> 'Licenca'), so that positions found in the result hold in ``s`` (review round 9)."""
+    out = []
+    for ch in s:
+        if ord(ch) < 128:
+            out.append(ch)
+            continue
+        look = _LATIN_LOOKALIKES.get(ord(ch))
+        if look is not None:
+            out.append(look)
+            continue
+        d = unicodedata.normalize("NFKD", ch)
+        out.append(d[0] if len(d) > 1 and d[0].isascii() and d[0].isalpha()
+                   and all(unicodedata.combining(c) for c in d[1:]) else ch)
+    return "".join(out)
+
+
+def _stated_link_tokens(s: str) -> Iterable[str]:
+    """The tokens ``_STATED_LINK_RE`` and then ``_LICENCE_KEY_LINK_RE`` find in ``s``, in the order and with the
+    non-overlapping matches ``finditer`` gives, and after each the further link-shaped tokens of the rest of its
+    sentence (or, after a key, of its bracketed list; ``_REST_LINK_RE``, at most ``_REST_SPAN`` characters: review
+    round 9), in time linear in ``s`` (review round 8, D4): a pattern is tried only where a licence word or key has a
+    link-shaped token start (``_LINK_HEAD_RE``) close enough after it to be part of one match (86 characters after a
+    licence word; 64 after a key's 'licen' / 'rights'), so a long text of licence words and no link costs one pass.
+    The text is searched with invisible format characters (a soft hyphen, a zero-width space) dropped, JSON's '\\/'
+    read as '/', and accented letters set aside (``_same_length_fold``); the tokens come from the text as written
+    otherwise."""
+    from bisect import bisect_left
+    s = "".join(ch for ch in s if unicodedata.category(ch) != "Cf").replace("\\/", "/")
+    f = _same_length_fold(s)
+    heads = [m.start() for m in _LINK_HEAD_RE.finditer(f)]
+    if not heads:
+        return
+
+    def near(lo: int, hi: int) -> bool:
+        i = bisect_left(heads, lo)
+        return i < len(heads) and heads[i] <= hi
+
+    def rest(start: int, end_at: Optional[str]) -> Iterable[str]:
+        stop = min(len(f), start + _REST_SPAN)
+        if end_at is not None:
+            k = f.find(end_at, start, stop)
+            stop = k if k >= 0 else stop
+        e = _SENTENCE_END_RE.search(f, start, stop)
+        for t in _REST_LINK_RE.finditer(f, start, e.start() if e else stop):
+            yield s[t.start(1):t.end(1)]
+    pos = 0
+    for w in _STATED_LINK_WORD_RE.finditer(f):
+        if w.start() < pos or not near(w.end(), w.end() + 86):
+            continue
+        m = _STATED_LINK_RE.match(f, w.start())
+        if m:
+            pos = m.end()
+            g = 1 if m.group(1) is not None else 2
+            yield s[m.start(g):m.end(g)]
+            yield from rest(m.end(), None)
+    pos = tried = 0
+    for c in _LICENCE_KEY_CORE_RE.finditer(f):
+        if c.start() < pos or not near(c.start(), c.start() + 64):
+            continue
+        for start in range(max(pos, tried, c.start() - 30), c.start() + 1):
+            m = _LICENCE_KEY_LINK_RE.match(f, start)
+            if m:
+                pos = m.end()
+                yield s[m.start(2):m.end(2)]
+                if m.group(1) == "[":
+                    yield from rest(m.end(), "]")
+                break
+        tried = max(tried, c.start() + 1)
+
+
+def stated_licence_link(text: Any) -> Optional[str]:
+    """The first link ``text`` states as its licence that is not on the allow-list of open licence URLs
+    (``open_licence_url``: a Creative Commons CC BY / BY-SA deed or legal code, CC0, the Public Domain Mark ...), or
+    None.  A link is stated as the licence (``_STATED_LINK_RE``, ``_LICENCE_KEY_LINK_RE``) when it is the first
+    link-shaped token after a licence word within the same line and sentence ('Licence: <link>', 'Licence URL:
+    <link>', 'The licence for this text is <link>', 'Licensed under the terms at <link>', 'Licence: [terms](<link>)',
+    'License "<link>"', 'Licence\\n<link>', 'dc:rights <<link>>'), or the value of a key or attribute named like a
+    licence or rights field ('"license": "<link>"', 'licenseUrl=<link>'), with or without a scheme.  The search takes
+    time linear in the text (``_stated_link_tokens``, review round 8, D4).  A link stated as the licence names that
+    licence: a custom terms page, a host with or without a path ('example.org'), an archive copy or an escaped form of
+    a deed is no licence the gate can read, so it never opens anything (review rounds 7 and 8).  'Licence: CC BY 4.0'
+    (no link), 'Licence: creativecommons.org/publicdomain/zero/1.0/' and 'Licensed under CC0. See
+    https://www.sefaria.org/about' (another sentence) give None."""
+    for found in _stated_link_tokens(str(text or "")):
+        tok = found.rstrip(".,;:!)]}>")
+        url = tok if is_url(tok) else "https://" + tok.lstrip("/")
+        if not open_licence_url(url):
+            return tok[:200]
+    return None
+
+
+#: Words of a format identifier or a key naming a file that state who may use the material or that it is not
+#: released ('v3-staff', 'grc-private', 'v3-personal', 'v3-unreleased', 'v3-beta'): ``identifier_restriction``.
+_IDENTIFIER_WORDS = frozenset({
+    "staff", "team", "members", "member", "subscribers", "subscriber", "secret", "confidential", "proprietary",
+    "unreleased", "unpublished", "nonpublic", "embargo", "embargoed", "beta", "alpha", "preview", "prerelease",
+    "trial", "restricted", "limited", "licensed", "licenced", "owner", "owners", "only", "copyright", "rights"})
+
+
+def identifier_restriction(value: Any) -> Optional[str]:
+    """What a format identifier ('saints-concordance-pack/v3') or a key naming a file ('saints-concordance-grc.json.gz',
+    'grc') states about the material, or None: an explicit restriction (``explicit_restriction``: 'cc-by-nc-4.0',
+    'allrightsreserved', 'researchonly'), or one of its words or word pairs naming who may see the material, the
+    layer's own decision or an unreleased state (``_IDENTIFIER_WORDS``, ``_LOCAL_VALUES``, ``_LAYER_VALUE_RE``:
+    'private', 'internal', 'staff', 'personal', 'secret', 'unreleased', 'beta', 'local-only', 'tier5') or an
+    unsettled status (``_UNCERTAIN_RE``: 'draft', 'pending').  An identifier names a format or a file, so such a word
+    can only be read as a statement about the material, and it closes (review rounds 6 and 7)."""
+    hit = explicit_restriction(value)
+    if hit:
+        return hit
+    words = licence_match_text(value).split()
+    for w in words + [" ".join(p) for p in zip(words, words[1:])]:
+        if (w in _IDENTIFIER_WORDS or w in _LIMITED_USE_WORDS or w in _LOCAL_VALUES or _LAYER_VALUE_RE.fullmatch(w)
+                or _UNCERTAIN_RE.fullmatch(w)):
+            return w
+    return None
+
+
+#: Values read as a yes / no flag (``flag_value``; any case, trailing '.', '!', ',', ';', ':' ignored).
+_FLAG_YES = frozenset({"true", "yes", "y", "t", "on", "yep", "ja", "oui", "si", "sí", "wahr", "vrai", "✓", "✔",
+                       "☑"})
+_FLAG_NO = frozenset({"false", "no", "n", "f", "off", "none", "never", "nope", "nein", "nicht", "falsch", "non", "nee",
+                      "denied", "refused", "disallowed", "✗", "✘", "×", "✕", "❌", "☒"})
+#: 'No' answers that may only state a quantity ('modifications': 'none', 'copies': 0 -- none were made): read as a
+#: quantity (``_answer``), which keeps a source open only below a key naming what was done to the work
+#: (``_DESCRIPTIVE_NOUNS``) or a restriction key ('restrictions': 'none'); below any other key naming a permission
+#: ('commercial_use': 'none', 'sharing': 'none') it is 'not permitted'.
+_FLAG_WEAK_NO = frozenset({"none"})
+#: Answers stating a permission as unknown ('n/a', 'unknown', '?'): below a key naming a permission or a restriction
+#: the permission is not established, so the source is closed (fail closed).
+_FLAG_UNCERTAIN = frozenset({"n/a", "n a", "na", "unknown", "unclear", "uncertain", "unsure", "undetermined",
+                             "unspecified", "not specified", "not stated", "not known", "tbd", "tba", "?", "??"})
+#: A word naming a permission, matched against whole words of a key (camelCase split): commercial use in any
+#: spelling, derivatives, modification, adaptation, remixing, (re)distribution, sharing, (re)sale, reuse, copying,
+#: also as an '-able' adjective ('redistributable', 'shareable', 'reusable', 'copyable'), and publishing
+#: ('publish', 'publishable', 'can_publish').  'share alike', 'copyright' and 'copyleft' are no permissions.
+_PERMISSION_WORD_RE = re.compile(
+    r"(?:comm?er[cz]|kommerz|komerz|comerc)\w*|(?:re)?distribut(?:e|es|ing|ion|ions|able)|derivs?|derivatives"
+    r"|modif(?:y|ies|ying|ication|ications|iable)|adapt(?:s|ing|ation|ations|able)?|remix(?:es|ing|able)?"
+    r"|shar(?:e|es|ing|eable|able)|(?:re)?sales?|(?:re)?sell(?:s|ing|able)?|reus(?:e|es|ing|able)"
+    r"|cop(?:y|ies|ying|yable|iable)|(?:re)?publish(?:es|ing|able)?")
+#: Other actions on the text (review round 5, repair 4): reproduction, translation, printing, mirroring, display,
+#: publication, broadcasting, use for profit ('reproduction_allowed', 'can_reproduce', 'may_translate',
+#: 'printing_allowed', 'online_display', 'for_profit_use').  A key holding one of these closes the source when it is
+#: answered 'no', 'none', 0, an unknown or an explained answer (``_scalar_flag_restriction``); with an allow word
+#: beside it ('reproduction_allowed') it is a permission like any other.
+_ACTION_WORD_RE = re.compile(
+    r"reproduc(?:e|es|ed|ing|tion|tions|ible)|translat(?:e|es|ing|ion|ions|able)|print(?:s|ing|able)?"
+    r"|mirror(?:s|ing|ed)?|display(?:s|ing|able|ed)?|publication|publications|broadcast(?:s|ing)?|profit"
+    r"|redistributed|distributed|reproduced|monet[iy][sz](?:e|es|ed|ing|ation)|quot(?:e|es|ing|ation|ations)"
+    r"|excerpt(?:s|ing)?|transmi(?:t|ts|tting|ssion|ssions)|download(?:s|ing|able)?|hosting|upload(?:s|ing)?"
+    r"|embed(?:s|ding)?|scrap(?:e|es|ing)|crawl(?:s|ing)?|mining|training|sublicens(?:e|es|ing)"
+    r"|lend(?:s|ing)?|rent(?:s|al|ing)?|perform(?:s|ance|ing)?|exploit(?:s|ation|ing)?")
+#: The same words naming a state of the work ('modified': false = not modified; 'isDerivative', 'hasSharedRoots'):
+#: a permission only when the key also holds an allow word ('modifiedVersionsAllowed').
+_STATE_WORD_RE = re.compile(r"modified|adapted|remixed|shared|(?:re)?distributed|derived|derivative|reused|copied"
+                            r"|(?:re)?sold|(?:re)?published")
+#: Words naming an open status: a permission only when every other word of the key is a filler or allow word
+#: ('isOpen', 'openAccess'; not 'free_text', and not 'public_domain', which says whether the work is in the public
+#: domain, not whether it may be used).
+_OPEN_STATUS_WORDS = frozenset({"open", "free", "public", "libre"})
+_ALLOW_WORDS = frozenset({"allow", "allows", "allowed", "allowing", "allowable", "permit", "permits", "permitted",
+                          "permission", "permissions", "can", "may", "ok", "okay", "granted", "authorised",
+                          "authorized", "enabled"})
+_FLAG_FILLER_WORDS = frozenset({"is", "has", "are", "be", "been", "use", "uses", "usage", "used", "access",
+                                "source", "licence", "license", "licensed", "licenced", "content", "data", "work",
+                                "works", "for", "to", "the", "a", "an", "of", "by", "in", "on", "flag", "status",
+                                "rights", "right"})
+#: Words that make a key name an activity a licence permits ('use', 'rights', 'purpose', commerce in any spelling;
+#: with ``_ALLOW_WORDS`` and the '-able' permission adjectives): only such a key reads a quantity answer ('none',
+#: 0) or an unknown answer ('n/a') as a flag.  'modifications', 'adaptations', 'copies', 'sharing' alone may
+#: describe what was done ('modifications': 'none').
+_ACTIVITY_WORDS = frozenset({"use", "uses", "usage", "purpose", "purposes", "rights", "right"})
+_COMMERCE_WORD_RE = re.compile(r"(?:comm?er[cz]|kommerz|komerz|comerc)\w*")
+#: A key whose first word is one of these describes the work ('hasCopies', 'hasModifications'), unless it also
+#: names an activity ('hasCommercialRights').
+_STATE_PREFIXES = frozenset({"has", "have", "had"})
+#: A key made only of these words (or an empty key) is a generic yes / no ('allowed', 'permitted', 'value',
+#: 'status', 'answer'): it is read with the words of the key above it and of its descriptor siblings
+#: ('commercial_use': {'allowed': false}; {'commercial_use': {'status': 'no'}}; {'type': 'commercial', 'allowed':
+#: false}; {'permission': 'commercial', 'status': 'denied'}).  Alone ('status': 'locked') it states nothing.
+_GENERIC_FLAG_WORDS = frozenset({"allowed", "allow", "permitted", "permit", "ok", "okay", "granted", "enabled",
+                                 "value", "flag", "is", "can", "may", "status", "state", "answer", "setting",
+                                 "settings", "option", "decision", "choice", "response", "verdict"})
+#: Sibling keys whose string value says what a generic flag is about.
+_DESCRIPTOR_KEYS = frozenset({"type", "name", "kind", "category", "use", "usage", "right", "permission", "action",
+                              "activity", "purpose", "scope", "label", "id", "what"})
+#: A key with one of these words holds counts, not flags: a number below it is never read as yes / no ('counts',
+#: 'totals', 'stats', 'measured', 'coverage', 'excluded_by_reason').
+_COUNT_WORDS = frozenset({"count", "counts", "counted", "counter", "counters", "total", "totals", "tally", "tallies",
+                          "stat", "stats", "statistics", "summary", "summaries", "number", "numbers", "num",
+                          "measured", "measures", "metrics", "coverage", "frequency", "frequencies", "histogram",
+                          "breakdown", "reason", "reasons"})
+#: A key whose entries are restrictions ('restrictions', 'limitations', 'prohibited', 'not_allowed'): a short entry
+#: naming a permission ('commercial use') states a restriction (``listed_restriction``), and so does a flag naming a
+#: permission set to yes below it ('restrictions': {'commercial': true}).
+_RESTRICTION_LIST_RE = re.compile(r"\b(?:restrict\w*|limitations?|limits?|prohibit\w*|forbid\w*|forbidden"
+                                  r"|disallow\w*|banned|not (?:allowed|permitted)|exclusions?|excluded|excludes?"
+                                  r"|exceptions?|except|excepted|cannot|can t|must not|may not|denied)\b")
+#: The uses a 'permitted_use' / 'allowed_uses' field may name that are limited ones: such a field naming only these
+#: ('research', ['academic', 'teaching']) permits nothing else, so it states a restriction.
+_LIMITED_USE_WORDS = frozenset({"research", "academic", "personal", "private", "educational", "education", "study",
+                                "studies", "scholarly", "scholarship", "teaching", "classroom", "internal",
+                                "evaluation", "church", "liturgical", "ministry", "devotional", "worship",
+                                "nonprofit", "noncommercial", "individual", "home", "reference", "review"})
+_LIMITED_USE_FILLER = frozenset({"and", "or", "only", "use", "uses", "usage", "purpose", "purposes", "for", "non",
+                                 "not", "profit", "commercial", "the", "a", "an", "of", "in", "on"})
+#: Words that, beside a permission word in a key, deny or exclude it ('commercial_use_excluded',
+#: 'redistribution_banned', 'commercial_use_denied', 'exclude_commercial_use', 'pas_d_utilisation_commerciale'): such
+#: a key states a restriction, so any answer but a plain 'no' below it is restricted.
+_DENIAL_WORDS = frozenset({"no", "non", "not", "never", "without", "nicht", "kein", "keine", "ohne", "sans", "pas",
+                           "sin", "niet", "geen", "nao", "exclude", "excluded", "excludes", "excluding", "exclusion",
+                           "exclusions", "ban", "bans", "banned", "deny", "denies", "denied", "block", "blocks",
+                           "blocked", "bar", "bars", "barred", "refuse", "refuses", "refused", "withhold",
+                           "withholds", "withheld", "revoke", "revokes", "revoked", "cannot", "disabled",
+                           "unauthorised", "unauthorized", "forbid", "forbids"})
+#: Nouns naming what was done to the work: 'none' or 0 below a key made only of these (and filler words) is a
+#: quantity ('modifications': 'none', 'copies': 0) and so is any short text ('modifications': 'spelling only'); every
+#: other key naming a permission ('derivatives', 'redistribution', 'sharing', 'adaptations') reads 'none' / 0 as 'no'.
+_DESCRIPTIVE_NOUNS = frozenset({"modification", "modifications", "change", "changes", "copy", "copies", "edit",
+                                "edits", "correction", "corrections"})
+#: The only short answers (besides a yes word and an open licence label) that keep a source open below a key naming a
+#: permission ('commercial_use': 'allowed').  Any other answer -- 'no', 'none', 0, 'n/a', 'No (contact the owner)',
+#: 'ask the publisher', 'excluded', 'not granted', 'local_only', and since repair 4 'free', 'open', 'public', 'any',
+#: 'all' (they do not say the permission is given) -- closes it.  Below a key about who may see the material
+#: ('distribution', 'visibility', 'access') 'open' and 'public' are an open status.
+_OPEN_ANSWER_WORDS = frozenset({"yes", "y", "true", "allowed", "allow", "permitted", "permit", "granted", "ok",
+                                "okay", "unrestricted", "unlimited"})
+#: Words of a key whose value states who may see the material ('distribution', 'visibility', 'access'): with a
+#: local-only value (``_LOCAL_VALUES``) it states a restriction.
+_STATUS_KEY_WORDS = frozenset({"distribution", "visibility", "access", "availability", "audience", "release"})
+_LOCAL_VALUES = frozenset({"local", "local only", "localonly", "private", "restricted", "internal", "closed",
+                           "offline", "unpublished", "embargoed", "quarantined", "quarantine", "hidden", "not public",
+                           "nonpublic", "non public", "members only", "confidential", "proprietary", "tier 5"})
+#: A value stating the layer's own local-only decision under any key ('local_only', 'Tier 5', 'quarantined').
+_LAYER_VALUE_RE = re.compile(r"(?:local ?only|tier ?(?:[5-9]|[1-9]\d+)|quarantined?)(?: local ?only)?")
+#: Field-name words that name a rights field ('licence', 'terms', 'usage', 'permissions' ...): a yes / no, a
+#: number or an unknown answer where such a field's statement belongs ('terms': false, 'rights': 'unknown') is no
+#: readable statement, so it closes the source.
+_RIGHTS_FIELD_WORDS = frozenset({"licence", "license", "licences", "licenses", "licensing", "licenced", "licensed",
+                                 "rights", "right", "terms", "term", "usage", "use", "uses", "permission",
+                                 "permissions", "spdx", "condition", "conditions", "restriction", "restrictions",
+                                 "restrict", "copyright", "copyrights"})
+#: Field-name words whose field lists restrictions ('copyright', 'restrictions', 'conditions'): 'none' / false there
+#: states that there are none.
+_RESTRICTING_FIELD_WORDS = frozenset({"restriction", "restrictions", "restrict", "condition", "conditions",
+                                      "copyright", "copyrights"})
+#: A key naming a licence label ('licence', 'license_name', 'spdx'): its strings are labels, judged in full by the
+#: callers; only a yes / no or a number there is judged here.
+_LABEL_KEY_WORDS = frozenset({"licence", "license", "licences", "licenses", "spdx"})
+_LABEL_KEY_OTHER = frozenset({"label", "labels", "name", "names", "id", "ids", "type", "code", "title", "file",
+                              "default", "global", "manifest", "all", "common", "owner", "sefaria", "version", "the",
+                              "of"})
+
+
+def _key_words(key: Any) -> List[str]:
+    """A key's (or a short text's) words: camelCase split, then ``licence_match_text`` ('allowCommercialUse' ->
+    ['allow', 'commercial', 'use'])."""
+    return licence_match_text(re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", str(key))).split()
+
+
+def _activity_key(words: Sequence[str]) -> bool:
+    """True when ``words`` name an activity a licence permits, not only a thing done to the work: an allow word, a
+    use / rights / purpose word, a commerce word or an '-able' permission adjective ('commercial_use',
+    'allowModifications', 'redistributable'; not 'modifications', 'copies', 'sharing')."""
+    return any(w in _ALLOW_WORDS or w in _ACTIVITY_WORDS or _COMMERCE_WORD_RE.fullmatch(w)
+               or (w.endswith(("able", "ible")) and _PERMISSION_WORD_RE.fullmatch(w)) for w in words)
+
+
+def names_permission(words: Sequence[str]) -> bool:
+    """True when ``words`` (``_key_words`` of a key or a short text) name a permission: a permission word
+    (``_PERMISSION_WORD_RE``; 'share' followed by 'alike' is none; 'derivative works'); a state word
+    (``_STATE_WORD_RE``: 'modified', 'shared', 'derivative') only with an allow word beside it; an open-status word
+    ('open', 'free', 'public') only with nothing but filler and allow words beside it.  A key starting with 'has'
+    ('hasCopies') describes the work unless it names an activity (``_activity_key``)."""
+    allow = any(w in _ALLOW_WORDS for w in words)
+    if words and words[0] in _STATE_PREFIXES and not _activity_key(words):
+        return False
+    for i, w in enumerate(words):
+        nxt = words[i + 1] if i + 1 < len(words) else ""
+        if w.startswith("shar") and nxt == "alike":
+            continue
+        if (w == "derivative" and nxt == "works") or _PERMISSION_WORD_RE.fullmatch(w):
+            return True
+        if allow and _STATE_WORD_RE.fullmatch(w):
+            return True
+    return any(w in _OPEN_STATUS_WORDS for w in words) and all(
+        w in _OPEN_STATUS_WORDS or w in _FLAG_FILLER_WORDS or w in _ALLOW_WORDS for w in words)
+
+
+def _flag_shaped(words: Sequence[str]) -> bool:
+    """True when every word of a key is a permission, state, open-status, allow, filler or restriction word
+    ('commercial_use', 'allowCommercialUse', 'noncommercial', 'nc'; not 'nc_versions' or 'untagged_share_of_tokens'):
+    only such a key reads 0 / 1 as a flag."""
+    for w in words:
+        if (w in _FLAG_FILLER_WORDS or w in _ALLOW_WORDS or w in _OPEN_STATUS_WORDS or w in ("no", "non", "not")
+                or _PERMISSION_WORD_RE.fullmatch(w) or _STATE_WORD_RE.fullmatch(w) or explicit_restriction(w)):
+            continue
+        return False
+    return bool(words)
+
+
+def _flag_word(value: Any) -> Optional[str]:
+    """A string value as a flag word: stripped, case folded, trailing '.', '!', ',', ';', ':' removed."""
+    if not isinstance(value, str):
+        return None
+    return value.strip().casefold().rstrip(".!,;:").strip()
+
+
+def flag_value(value: Any) -> Optional[bool]:
+    """``value`` read as a yes / no word: a JSON boolean, or a word of ``_FLAG_YES`` ('true', 'yes', 'y', 't', 'on',
+    'ja', 'oui', '✓' ...) or ``_FLAG_NO`` ('false', 'no', 'n', 'f', 'off', 'none', 'never', 'nope', 'nein', 'falsch',
+    'denied', 'refused', '✗' ...) in any case, trailing punctuation ignored ('No.'); else None.  Numbers are read by
+    ``flag_of``."""
+    if isinstance(value, bool):
+        return value
+    w = _flag_word(value)
+    if w in _FLAG_YES:
+        return True
+    if w in _FLAG_NO:
+        return False
+    return None
+
+
+def _uncertain_answer(value: Any) -> bool:
+    """True for an answer stating a permission as unknown ('n/a', 'unknown', 'unclear', '?': ``_FLAG_UNCERTAIN``)."""
+    w = _flag_word(value)
+    return w is not None and (w in _FLAG_UNCERTAIN or licence_match_text(w) in _FLAG_UNCERTAIN)
+
+
+def counting_key(key: Any) -> bool:
+    """True when the numbers below ``key`` are counts, not flags (a word of ``_COUNT_WORDS``: 'counts',
+    'totals', 'stats', 'measured', 'coverage', 'excluded_by_reason')."""
+    return any(w in _COUNT_WORDS for w in _key_words(key))
+
+
+def flag_of(key: Any, value: Any, *, counting: bool = False) -> Optional[bool]:
+    """The scalar ``value`` of ``key`` read as a yes / no flag, else None: a word (``flag_value``), or 0 / 1 (a JSON
+    integer or float, or the string '0' / '1' / '0.0' / '1.0') when every word of the key is a flag word
+    (``_flag_shaped``: 'commercial_use', 'noncommercial'; not 'nc_versions') and the key is not below a count key
+    (``counting``)."""
+    f = flag_value(value)
+    if f is not None or counting:
+        return f
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and value in (0, 1):
+        n = bool(value)
+    elif isinstance(value, str) and value.strip() in ("0", "1", "0.0", "1.0"):
+        n = value.strip() in ("1", "1.0")
+    else:
+        return None
+    return n if _flag_shaped(_key_words(key)) else None
+
+
+def descriptor_words(mapping: Any) -> List[str]:
+    """The string values of a mapping's descriptor keys ('type', 'name', 'use', 'kind' ...: ``_DESCRIPTOR_KEYS``),
+    which say what a generic flag beside them ('allowed': false) is about."""
+    if not isinstance(mapping, Mapping):
+        return []
+    return [v.strip() for k, v in mapping.items()
+            if isinstance(v, str) and v.strip() and normalise_licence(k) in _DESCRIPTOR_KEYS][:4]
+
+
+def limited_use_restriction(key: Any, value: Any) -> Optional[str]:
+    """The restriction a field listing the permitted uses states when it names only limited ones
+    ('permitted_use': 'research', 'allowedUses': ['academic', 'teaching'], 'use_permitted': 'personal use only',
+    'usage': 'internal', 'use': 'research'), as a label ``licence_verdict`` calls 'restricted'; else None.  The key
+    names uses: a use / purpose word, every other word an allow or filler word, and no permission or restriction word
+    ('commercial_use_allowed' is a flag); every entry is made of ``_LIMITED_USE_WORDS`` ('research', 'academic',
+    'personal', 'educational', 'internal' ...) and connectors."""
+    words = _key_words(key)
+    if not any(w in ("use", "uses", "usage", "purpose", "purposes") for w in words) or not all(
+            w in _ALLOW_WORDS or w in _FLAG_FILLER_WORDS or w in ("purpose", "purposes") for w in words):
+        return None
+    if any(_PERMISSION_WORD_RE.fullmatch(w) for w in words) or explicit_restriction(" ".join(words)):
+        return None
+    entries = [value] if isinstance(value, str) else list(value) if isinstance(value, (list, tuple)) else []
+    if not entries or not all(isinstance(e, str) and e.strip() for e in entries):
+        return None
+    for e in entries:
+        ew = _key_words(e)
+        if not any(w in _LIMITED_USE_WORDS for w in ew) or not all(
+                w in _LIMITED_USE_WORDS or w in _LIMITED_USE_FILLER for w in ew):
+            return None
+    return "%s: %s (only a limited use is permitted: restricted)" % (
+        str(key), json.dumps(value, ensure_ascii=False)[:200])
+
+
+def flag_restriction(key: Any, value: Any, *, parent: Any = None, siblings: Sequence[str] = (),
+                     counting: bool = False) -> Optional[str]:
+    """The restriction a yes / no or other short answer states, as a label ``licence_verdict`` calls 'restricted',
+    or None.  A structural, fail-closed rule: below a key that is about rights, an answer whose meaning is not
+    positively recognised as open closes the source; only a short allowlist of answers keeps it open.
+
+    The value is read by ``_answer`` (a list, nested or not: each of its scalar values; an object is judged key by
+    key by the callers): 'yes', 'no', 'quantity' ('none', 0), 'unknown' ('n/a', '?'), 'explained' (a yes / no word
+    with more text: 'No (contact the owner)', 'no - ask first'), 'short' (any other text of at most six words) or
+    nothing (prose, a URL, another number, null; a number below a count key, ``counting``, is a count).  The key is
+    read in words, camelCase split; a generic key ('allowed', 'value', 'status', 'answer', '': ``_GENERIC_FLAG_WORDS``)
+    is read together with ``parent`` (the key above it) and ``siblings`` (``descriptor_words`` of its mapping).
+
+    * The layer's own statements close under any key (``_layer_restriction``): 'tier' above 4 or unreadable,
+      'local_only' / 'Tier 5' / 'quarantined' as a value, a local-only value below 'distribution' / 'visibility' /
+      'access'.
+    * A key stating a restriction (``_restriction_key``: 'noncommercial', 'nc', 'study_only', 'private',
+      'internal_use', 'quarantine', a permission beside a denial word -- 'commercial_use_excluded',
+      'redistribution_banned', 'exclude_commercial_use' --, or a permission below a restriction key --
+      'restrictions': {'commercial': ...}): only a plain 'no' ('none', 0, false) keeps the source open; 'yes', an
+      unknown or explained answer and any short text close it.  A field-name key of this kind ('copyright',
+      'conditions') holding a short text (a holder's name) is left to the callers' text rules.
+    * A key naming a permission (``names_permission``: 'commercial_use', 'redistribution', 'derivatives',
+      'sharing', 'publishable', 'allowCommercialUse', 'isOpen'; not a state of the work such as 'modified',
+      'isDerivative', 'hasCopies' or 'public_domain'): only 'yes', a short answer made of ``_OPEN_ANSWER_WORDS``
+      ('allowed', 'permitted', 'open') or an open licence label keeps it open.  'no', 'none', 0, an unknown or
+      explained answer and any other short text ('ask the publisher', 'excluded', 'local_only', 'nur mit
+      Genehmigung') close it.  Only a key naming what was done to the work (``_DESCRIPTIVE_NOUNS``:
+      'modifications', 'copies') reads 'none' / 0 and short text as a description ('modifications': 'none').
+    * A field-name key naming a rights field (``_RIGHTS_FIELD_WORDS``: 'terms', 'rights', 'usage', 'permissions',
+      'licence'): a yes / no, a number, an unknown or explained answer where its statement belongs closes the source
+      ('none' / false below 'copyright', 'restrictions' or 'conditions' states that there are none); a short text
+      there is a statement the callers judge as a label or rights text.
+    * A field listing the permitted uses that names only limited ones (``limited_use_restriction``: 'permitted_use':
+      'research', 'usage': 'internal').
+
+    The returned text names the key and value and ends in 'restricted' or 'not permitted', so it is a restriction
+    under ``explicit_restriction`` and ``licence_verdict`` alike.  Nothing here opens a source: the labels decide."""
+    limited = limited_use_restriction(key, value)
+    if limited:
+        return limited
+    if isinstance(value, (list, tuple)):
+        stack = list(value)
+        while stack:
+            x = stack.pop(0)
+            if isinstance(x, (list, tuple)):
+                stack[:0] = list(x)
+            elif not isinstance(x, Mapping):
+                t = _scalar_flag_restriction(key, x, parent=parent, siblings=siblings, counting=counting)
+                if t:
+                    return t
+        return None
+    return _scalar_flag_restriction(key, value, parent=parent, siblings=siblings, counting=counting)
+
+
+def _answer(key: Any, value: Any, *, counting: bool) -> Optional[str]:
+    """How a scalar answers a flag key: 'yes', 'no', 'quantity' ('none', or 0 below a flag-shaped key: it may say how
+    many), 'unknown' ('n/a', 'unknown', '?'), 'explained' (a yes / no / unknown word followed by more text: 'No
+    (contact the owner)', 'no - ask first', 'Yes, with permission'), 'short' (any other text of at most six words,
+    symbols included), or None (no answer: a URL, an empty string, null, another number; prose of more than six
+    words is 'prose').  Below a count key (``counting``) a number is a count, never an answer; a word keeps its
+    reading there (review round 5, repair 4: a count key exempts numbers only)."""
+    if isinstance(value, bool):
+        return "yes" if value else "no"
+    if isinstance(value, (int, float)):
+        if counting or value not in (0, 1) or not _flag_shaped(_key_words(key)):
+            return None
+        return "yes" if value == 1 else "quantity"
+    if not isinstance(value, str) or not value.strip():
+        return None
+    w = _flag_word(value)
+    if w in ("0", "0.0", "1", "1.0"):
+        if counting or not _flag_shaped(_key_words(key)):
+            return None
+        return "yes" if w.startswith("1") else "quantity"
+    if w in _FLAG_YES:
+        return "yes"
+    if w in _FLAG_WEAK_NO:
+        return "quantity"
+    if w in _FLAG_NO:
+        return "no"
+    if counting and re.fullmatch(r"[+-]?\d+(?:[.,]\d+)?%?", w or ""):
+        return None
+    if _uncertain_answer(value):
+        return "unknown"
+    if is_url(value):
+        return None
+    words = licence_match_text(value).split()
+    if len(words) > 1 and (words[0] in _FLAG_YES or words[0] in _FLAG_NO or words[0] in _FLAG_UNCERTAIN):
+        return "explained"
+    return "short" if len(words) <= 6 else "prose"
+
+
+def _restriction_key(words: Sequence[str]) -> Optional[str]:
+    """What a key (its words) states as a restriction, or None: an explicit restriction ('noncommercial', 'nc',
+    'study_only', 'commercial_use_prohibited'), a permission beside a denial word (``_DENIAL_WORDS``:
+    'commercial_use_excluded', 'redistribution_banned', 'pas_d_utilisation_commerciale'), a limited use ('internal_use',
+    'research_purposes'), the layer's own local-only words ('quarantine', 'tier5', 'Tier-5', 'tier_5', 'local_only')
+    or 'private'."""
+    text = " ".join(words)
+    hit = explicit_restriction(text)
+    if hit:
+        return hit
+    if names_permission(words) and any(w in _DENIAL_WORDS for w in words):
+        return "a permission denied or excluded"
+    if (any(w in _LIMITED_USE_WORDS for w in words)
+            and any(w in ("use", "uses", "usage", "purpose", "purposes", "only") for w in words)
+            and not any(w in _ALLOW_WORDS for w in words) and not names_permission(words) and all(
+                w in _LIMITED_USE_WORDS or w in _LIMITED_USE_FILLER or w in _FLAG_FILLER_WORDS for w in words)):
+        return "a limited use"
+    if any(w.startswith("quarantin") or w in ("tier5", "localonly") for w in words) or re.search(
+            r"\blocal only\b|\btier ?(?:[5-9]|[1-9]\d+)\b", text):
+        return "local only"
+    if [w for w in words if w not in ("is", "flag", "status")] == ["private"]:
+        return "private"
+    return None
+
+
+#: The layer's own local-only statement anywhere in a value ('local_only', 'local only (tier 5)', 'Tier 5',
+#: 'local-only (Tier 5)', 'quarantined'), searched in ``licence_match_text`` form.
+_LAYER_VALUE_SEARCH_RE = re.compile(r"\blocal ?only\b|\btier ?(?:[5-9]|[1-9]\d+)\b|\bquarantin")
+
+
+def _layer_restriction(words: Sequence[str], value: Any) -> Optional[str]:
+    """The layer's own local-only statement in a key / value pair, or None: a 'tier' key holding anything but a
+    tier from 1 to 4 ('tier': 5, 'tier': 'Tier 5', 'tier': 'unknown', 'tier': '4 (pending 5)': every number in the
+    value must lie from 1 to 4); a value stating the layer's decision anywhere in it, under any key ('local_only',
+    'local only (tier 5)', 'Tier 5', 'quarantined': ``_LAYER_VALUE_SEARCH_RE``); a local-only value (``_LOCAL_VALUES``:
+    'local', 'private', 'internal', 'closed' ...) below a key about who may see the material ('distribution',
+    'visibility', 'access', 'access_level': ``_STATUS_KEY_WORDS``)."""
+    content = [w for w in words if w in _STATUS_KEY_WORDS
+               or (w not in _FLAG_FILLER_WORDS and w not in ("level", "mode", "setting", "the"))]
+    if isinstance(value, str):
+        v = licence_match_text(value)
+        if _LAYER_VALUE_SEARCH_RE.search(v):
+            return "local-only statement"
+        if content and all(w in _STATUS_KEY_WORDS for w in content) and v in _LOCAL_VALUES:
+            return "local-only statement"
+    if "tier" in content and all(w in ("tier", "distribution", "licence", "license") for w in content):
+        if value is None or (isinstance(value, str) and not value.strip()):
+            return None
+        if isinstance(value, bool):
+            return "tier statement"
+        if isinstance(value, (int, float)):
+            nums: List[float] = [value]
+        else:
+            nums = [int(n) for n in re.findall(r"\d+", licence_match_text(value))]
+        if not nums or any(not 1 <= n <= 4 for n in nums):
+            return "tier statement"
+    return None
+
+
+def _allow_thing(words: Sequence[str]) -> bool:
+    """True for a key holding an allow word and the thing allowed ('reproduction_allowed', 'can_reproduce',
+    'may_translate', 'printing_allowed'): any word that is no allow, filler, generic, purpose or field-name word.
+    A key made only of allow, use and field-name words ('permits', 'allowedUses', 'permission_notes') is none: a list
+    of permitted uses is judged by ``limited_use_restriction``."""
+    if not any(w in _ALLOW_WORDS for w in words):
+        return False
+    return any(w not in _ALLOW_WORDS and w not in _FLAG_FILLER_WORDS and w not in _GENERIC_FLAG_WORDS
+               and w not in _FIELD_NAME_WORDS and w not in ("purpose", "purposes") and not w.isdigit()
+               for w in words)
+
+
+#: Words of a use ('business_use', 'paid_use', 'educational_uses'): with another word beside them a key names a use
+#: of the text (``_action_key``).
+_USE_WORDS = frozenset({"use", "uses", "usage", "reuse", "reuses", "utilisation", "utilization"})
+
+
+def _action_key(words: Sequence[str]) -> bool:
+    """True when a key names an action on the text or a state that results from one: a permission word, a state
+    word ('modified', 'shared', 'derivative') or another action ('reproduction', 'translation', 'printing',
+    'mirroring', 'online_display', 'publication', 'quotation', 'transmission', 'bulk_download', 'monetization',
+    'training', 'mining': ``_ACTION_WORD_RE``), or a use word with another word beside it ('business_use',
+    'paid_use': ``_USE_WORDS``); 'share alike' is none."""
+    if any(w in _USE_WORDS for w in words) and any(
+            w not in _USE_WORDS and w not in _FLAG_FILLER_WORDS and w not in _GENERIC_FLAG_WORDS
+            and w not in _FIELD_NAME_WORDS and not w.isdigit() for w in words):
+        return True
+    for i, w in enumerate(words):
+        nxt = words[i + 1] if i + 1 < len(words) else ""
+        if w.startswith("shar") and nxt == "alike":
+            continue
+        if _PERMISSION_WORD_RE.fullmatch(w) or _STATE_WORD_RE.fullmatch(w) or _ACTION_WORD_RE.fullmatch(w):
+            return True
+    return False
+
+
+#: A key stating that the work is out of copyright when answered yes ('copyright_expired', 'copyright_free',
+#: 'out_of_copyright', 'public_domain'), or when answered no ('in_copyright', 'copyrighted', 'under_copyright'): such
+#: an answer is a statement of the public domain, not a restriction (``public_domain_answer``).
+_PD_YES_KEYS = frozenset(frozenset(x.split()) for x in ("copyright expired", "copyright lapsed", "copyright free",
+                                                         "out of copyright", "public domain", "copyright has expired"))
+_PD_NO_KEYS = frozenset(frozenset(x.split()) for x in ("in copyright", "copyrighted", "under copyright",
+                                                        "copyright protected"))
+
+
+def public_domain_answer(words: Sequence[str], value: Any) -> bool:
+    """True when a key (its words) and a yes / no answer state that the work is out of copyright:
+    'copyright_expired': true, 'copyright_free': 'yes', 'in_copyright': false (``_PD_YES_KEYS``, ``_PD_NO_KEYS``;
+    'is', 'has', 'flag' are left out of the key)."""
+    if not isinstance(value, (bool, str)):
+        return False
+    ans = "yes" if value is True else "no" if value is False else _flag_word(value)
+    ws = frozenset(w for w in words if w not in ("is", "flag"))
+    return (ans in _FLAG_YES and ws in _PD_YES_KEYS) or (ans in _FLAG_NO and ws in _PD_NO_KEYS)
+
+
+def _scalar_flag_restriction(key: Any, value: Any, *, parent: Any, siblings: Sequence[str],
+                             counting: bool) -> Optional[str]:
+    """``flag_restriction`` for one scalar value (a list's items are judged one by one)."""
+    if value is None or isinstance(value, (list, tuple, Mapping)):
+        return None
+    words = _key_words(key)
+    name = str(key)
+    if not words or all(w in _GENERIC_FLAG_WORDS for w in words):
+        about = ([str(parent)] if parent is not None else []) + [str(s) for s in siblings]
+        if about:
+            words = [w for a in about for w in _key_words(a)] + words
+            name = "%s %s" % (" ".join(about), name)
+    shown = json.dumps(value, ensure_ascii=False)
+    layer = _layer_restriction(words, value)          # below a count key too: a count key exempts numbers only
+    if layer:
+        return "%s: %s (%s: restricted)" % (name, shown, layer)
+    ans = _answer(key, value, counting=counting)
+    if ans is None or public_domain_answer(words, value):
+        return None
+    field = bool(words) and all(w in _FIELD_NAME_WORDS for w in words)
+    perm = names_permission(words) or _allow_thing(words)
+    rest = _restriction_key(words)
+    if rest is not None and field and not _restriction_key([w for w in words if not w.startswith("permission")]):
+        rest = None              # 'permission', 'permissions': a rights field, read below ('permissions': 'none')
+    if rest is None and perm and parent is not None and _RESTRICTION_LIST_RE.search(" ".join(_key_words(parent))):
+        rest = "listed below %r" % str(parent)
+    if rest is not None:
+        if ans in ("no", "quantity"):
+            return None          # 'noncommercial': false, 'restrictions': 'none': no restriction stated here
+        if ans in ("short", "prose") and field and not _RESTRICTION_LIST_RE.search(" ".join(words)):
+            return None          # 'copyright': 'Synthetic Press': a statement the callers judge as text
+        return "%s: %s (flag: restricted)" % (name, shown)
+    if perm:
+        if ans == "yes":
+            return None
+        descriptive = not _activity_key(words) and all(
+            w in _DESCRIPTIVE_NOUNS or w in _FLAG_FILLER_WORDS for w in words)
+        if ans in ("quantity", "short", "prose") and descriptive:
+            return None          # 'modifications': 'none', 'copies': 0: what was done, not a rule
+        status_key = all(w in _STATUS_KEY_WORDS or w in _FLAG_FILLER_WORDS for w in words)
+        if ans == "short" and (all(w in _OPEN_ANSWER_WORDS or (status_key and w in ("open", "public"))
+                                   for w in licence_match_text(value).split())
+                               or licence_verdict(value)[0] == LICENCE_OPEN):
+            return None          # 'commercial_use': 'allowed', 'derivatives': 'CC BY-SA 4.0'
+        # any other answer, prose included ('Please contact the publisher before any commercial reuse ...')
+        return "%s: %s (flag: %s, not permitted)" % (name, shown, "unknown" if ans == "unknown" else "not given")
+    if ans in ("no", "quantity", "unknown", "explained") and _action_key(words):
+        # an action on the text or a state resulting from one answered no ('reproduction': false, 'modified':
+        # false, 'hasCopies': false, 'online_display': 'no'): fail closed, whether a rule or a state is meant
+        return "%s: %s (flag: an action on the text answered %s: not permitted)" % (
+            name, shown, "unknown" if ans == "unknown" else "no")
+    if field and any(w in _RIGHTS_FIELD_WORDS for w in words):
+        if ans in ("short", "prose"):
+            return None          # 'terms': 'CC BY 4.0': a label or rights text, judged by the callers
+        if isinstance(value, str) and all(w in _LABEL_KEY_WORDS or w in _LABEL_KEY_OTHER for w in words):
+            return None          # a string below 'licence' / 'spdx' is a label, judged in full by the callers
+        if ans in ("no", "quantity") and any(w in _RESTRICTING_FIELD_WORDS for w in words):
+            return None
+        return "%s: %s (flag: a yes / no or unknown answer where a rights statement belongs: restricted)" % (
+            name, shown)
+    return None
+
+
+def listed_restriction(key: Any, text: Any) -> Optional[str]:
+    """A restriction stated by listing a permission under a restriction key ('restrictions': ['commercial use'],
+    'limitations': 'redistribution', 'prohibited': ['derivatives']), as a label ``licence_verdict`` calls
+    'restricted'; else None.  Only a short entry (at most four words, no allow word: 'commercial use permitted
+    with attribution' is no restriction) that names a permission (``names_permission``) counts."""
+    if key is None or not isinstance(text, str) or not text.strip():
+        return None
+    if not _RESTRICTION_LIST_RE.search(" ".join(_key_words(key))):
+        return None
+    words = _key_words(text)
+    if len(words) > 4 or any(w in _ALLOW_WORDS for w in words) or not names_permission(words):
+        return None
+    return "%s: %s (listed as restricted)" % (str(key), text.strip()[:200])
+
+
+#: Words a field NAME is made of ('copyright', 'terms_of_use', 'restrictions', 'licence_notes', 'permissions',
+#: 'url', 'copyright_status', 'copyright_year'): a key made only of these names a field whose value holds the
+#: statement, so ``key_restriction`` does not judge it ('restrictions': [] is no restriction; the value of
+#: 'copyright_year' is judged by the rules of its value).  Since review round 5, repair 5 such keys close anyway
+#: wherever the known schema of a place does not name them (``schema_findings``).
+_FIELD_NAME_WORDS = frozenset(
+    "licence license licences licenses licensing licenced licensed rights right copyright copyrights terms term of "
+    "use usage uses permission permissions restriction restrictions restrict spdx note notes label labels name names "
+    "id ids url urls uri link links title code text statement statements holder holders owner owners default file "
+    "files data source sources attribution attributions credit credits detail details info type version and the "
+    "for to on by a an in condition conditions notice notices status year years date dates".split())
+
+
+def key_restriction(key: Any, value: Any = None, *, label: bool = False, counting: bool = False,
+                    any_value: bool = False) -> Optional[str]:
+    """The restriction a mapping KEY states, as a label (the key; for a URL key a restricted form of it,
+    ``judged_forms``), or None.
+
+    None when ``value`` is a yes / no flag (``flag_of``, or a list of flags: ``flag_restriction`` judges the pair),
+    a number below a count key (``counting``: ``{"counts": {"NonCommercial": 5}}`` counts files left out) or empty
+    ('', [], {}: ``{"restricted_streams": []}`` restricts nothing), and when the key, camelCase split, is made only
+    of field-name words (``_FIELD_NAME_WORDS``: 'copyright', 'licence_notes', 'restrictions', 'terms_of_use').
+    ``any_value`` (a key below a primary licence key, where a key can only be a label: ``{"licence": {"CC BY-NC 4.0":
+    ""}}``): the key is judged whatever its value, empty or a flag, unless the key is flag-shaped
+    (``"noncommercial": false`` is left to ``flag_restriction``).  With ``label`` (a key below a rights key, which may
+    itself be a label: ``{"rights": {"CC BY-NC 4.0": [...]}}``) the key is returned when ``licence_verdict`` calls it
+    restricted; without (a key anywhere else, judged as free text) when ``explicit_restriction`` finds a
+    restriction in it ('NonCommercial', 'nc_terms')."""
+    is_flag = (not isinstance(value, (list, tuple, Mapping)) and flag_of(key, value, counting=counting) is not None) \
+        or (isinstance(value, (list, tuple)) and bool(value) and all(
+            not isinstance(x, (list, tuple, Mapping)) and flag_of(key, x, counting=counting) is not None
+            for x in value))
+    if is_flag and (not any_value or _flag_shaped(_key_words(key))):
+        return None
+    if counting and isinstance(value, (int, float)) and not isinstance(value, bool):
+        return None
+    if not any_value and ((isinstance(value, str) and not value.strip())
+                          or (isinstance(value, (list, tuple, Mapping)) and not value)):
+        return None
+    name = str(key)
+    for text in (judged_forms(name) if is_url(name) else [name]):
+        words = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", text)
+        toks = licence_match_text(words).split()
+        if not toks or all(t in _FIELD_NAME_WORDS for t in toks):
+            continue
+        if (licence_verdict(words)[0] == LICENCE_RESTRICTED) if label else explicit_restriction(words):
+            return text
+    return None
+
+
+#: A whole string that is one URL: a scheme ('https://', 'ftp://' ...), '//' or 'www.', then no whitespace.
+_URL_RE = re.compile(r"(?:[a-z][a-z0-9+.\-]*://|//|www\.)\S+", re.IGNORECASE)
+_URL_WRAPPERS = {"<": ">", "(": ")", "[": "]", "{": "}", '"': '"', "'": "'"}
+
+
+def _url_core(value: Any) -> Optional[str]:
+    """``value`` without a 'URL:' / 'URI:' / 'link:' prefix and without wrapping brackets or quotes, when what is
+    left is one URL (``_URL_RE``); else None."""
+    if not isinstance(value, str):
+        return None
+    s = value.strip()
+    while True:
+        t = re.sub(r"^(?:url|uri|link)\s*:\s*(?!//)", "", s, flags=re.IGNORECASE)
+        if len(t) >= 2 and _URL_WRAPPERS.get(t[0]) == t[-1]:
+            t = t[1:-1].strip()
+        if t == s:
+            break
+        s = t
+    return s if _URL_RE.fullmatch(s) else None
+
+
+def is_url(value: Any) -> bool:
+    """True when ``value`` is one URL as a whole (``_url_core``: 'https://...', 'ftp://...', '//host/...',
+    'www.host/...', also wrapped in <>, (), [] or quotes, or after 'URL:')."""
+    return _url_core(value) is not None
+
+
+def _url_parts(core: str) -> Tuple[str, str, str]:
+    """``(host, userinfo, tail)`` of a URL: its host name (case folded, no port), the user information before '@'
+    in its authority, and its path, query and fragment as written (joined by their '?' and '#', so a character
+    reference such as '&#45;' stays whole)."""
+    from urllib.parse import urlsplit
+    s = "//" + core if core.lower().startswith("www.") else core
+    try:
+        p = urlsplit(s)
+        user, _, hostport = p.netloc.rpartition("@")
+        host = re.sub(r":\d*$", "", hostport).casefold()
+        return host, user, (p.path + ("?" + p.query if p.query else "") + ("#" + p.fragment if p.fragment else "")
+                            ).strip()
+    except ValueError:                        # an unparsable host ('[...'): everything after the host
+        return "", "", re.sub(r"^[^/]*//[^/]*", "", s).strip()
+
+
+def _decodings(text: str) -> List[str]:
+    """``text`` and its decoded forms: percent escapes and HTML character references ('&#45;', '&amp;') decoded
+    again until the text no longer changes (at most eight times: 'by%252Dnc' -> 'by%2Dnc' -> 'by-nc')."""
+    import html
+    from urllib.parse import unquote
+    out = [text]
+    for _ in range(8):
+        d = html.unescape(unquote(out[-1]))
+        if d == out[-1]:
+            break
+        out.append(d)
+    return out
+
+
+#: What a URL's user information, path, query or fragment is judged for (``licence_match_text`` form): Creative
+#: Commons NonCommercial / NoDerivatives deed tokens ('/licenses/by-nc/4.0/', '/licenses/nd/1.0/', 'nc-sa',
+#: 'ccbync40'), 'noncommercial', 'noderivs', 'nonderivative', 'all rights reserved', and a restriction spelt out in
+#: the path or query ('/terms/no-commercial-use', '/not-for-commercial-use', '/commercial-use-prohibited',
+#: '/personal-use-only', '/research-only', '?commercial=no').  Other words of a path name a page and state nothing
+#: ('/web/copyright.htm', '/policy/permission.html', '/terms-of-use').  The tokens are matched from a word start,
+#: so an owner or page name that begins with one ('github.com/byncorp', '/noncomply/') closes too (fail closed).
+_URL_RESTRICTION_RE = re.compile(
+    r"\b(?:by ?n[cd]\w*|n[cd] ?(?:sa|nd|nc)|non ?commercial\w*|noncom\w*|no ?deriv\w*|noderiv\w*|non ?deriv\w*"
+    r"|all ?rights ?reserved|licen[cs]es? n[cd]|cc ?by ?n[cd]\w*"
+    r"|no ?commercial\w*|not ?for ?(?:commercial\w*|sale|resale|(?:re ?)?distribution)"
+    r"|commercial ?use ?(?:prohibited|forbidden|not ?(?:allowed|permitted))"
+    r"|(?:personal|research|academic|educational|study|private|internal|scholarly|non ?commercial) ?(?:use ?)?only"
+    r"|commercial(?: ?use)? (?:no|false|n|0))\b")
+#: Creative Commons licence codes ('/licenses/<code>/' on creativecommons.org) that are open (also the retired
+#: public-domain dedication and the CC-GNU / MIT / BSD deeds); any other code (Sampling, Sampling+, NC-Sampling+,
+#: Developing Nations, an NC / ND licence) is restricted.
+_CC_OPEN_CODES = frozenset({"by", "by-sa", "publicdomain", "gpl", "lgpl", "mit", "bsd"})
+
+
+def _cc_licence_form(host: str, tail: str) -> Optional[str]:
+    """For a creativecommons.org licence URL whose code is not open (``_CC_OPEN_CODES``: '/licenses/sampling/1.0/'),
+    also one wrapped in another URL ('web.archive.org/web/2010/http://creativecommons.org/licenses/devnations/2.0/'),
+    a text naming it as restricted; else None."""
+    m = None
+    if host == "creativecommons.org" or host.endswith(".creativecommons.org"):
+        m = re.match(r"/+licen[cs]es/+([^/?#\s]+)", tail, re.IGNORECASE)
+    if m is None:
+        m = re.search(r"(?:^|[/.@:])creativecommons\.org/+licen[cs]es/+([^/?#\s]+)", tail, re.IGNORECASE)
+    if m is None or m.group(1).casefold() in _CC_OPEN_CODES:
+        return None
+    return ("creativecommons.org/licenses/%s/ (a Creative Commons licence other than CC BY, CC BY-SA or the retired "
+            "public-domain / CC-GNU / MIT / BSD deeds: restricted)" % m.group(1))
+
+
+def judged_forms(value: Any) -> List[str]:
+    """The texts a restriction check judges for a string.  For a URL (``is_url``): the forms of its user
+    information, path, query and fragment -- as written and decoded until stable (``_decodings``: percent escapes and
+    HTML character references) -- that hold a licence-deed restriction token or a restriction spelt out
+    (``_URL_RESTRICTION_RE``: '/licenses/by-nc/4.0/', 'by%2Dnc', 'by&#45;nc', '/personal-use-only'), plus, for a
+    creativecommons.org licence other than CC BY / CC BY-SA ('/licenses/sampling/1.0/', also wrapped in an archive
+    URL), a text naming it restricted (``_cc_licence_form``); the host is never judged and a page name
+    ('/copyright.htm', '/terms-of-use') states nothing, so most URLs give no form at all.  For any other text: the
+    text and, when it holds percent escapes or character references, its decoded forms.  Empty forms are dropped; a
+    form judged restricted closes."""
+    if not isinstance(value, str):
+        return []
+    core = _url_core(value)
+    if core is not None:
+        host, user, tail = _url_parts(core)
+        whole = " ".join(x for x in (user, tail) if x).strip()
+        forms = [f for f in _decodings(whole) if _URL_RESTRICTION_RE.search(licence_match_text(f))]
+        # a token the label rules do not read as written ('/allrightsreserved') is named restricted
+        forms = [f if licence_verdict(f)[0] == LICENCE_RESTRICTED
+                 else "%s (a restriction spelt in a URL: restricted)" % f for f in forms]
+        if not forms:
+            cc = next((c for c in (_cc_licence_form(host, t) for t in reversed(_decodings(tail))) if c), None)
+            if cc:
+                forms.append(cc)
+    else:
+        s = value.strip()
+        forms = _decodings(s) if ("%" in s or "&" in s) else [s]
+    out: List[str] = []
+    for f in forms:
+        f = f.strip()
+        if f and f not in out:
+            out.append(f)
+    return out
 
 
 def licence_uncertain(text: Any) -> bool:
@@ -565,6 +1594,271 @@ def licence_verdict(licence: Any) -> Tuple[str, str]:
     if licence is None:
         return _licence_verdict("")
     return _licence_verdict(str(licence))
+
+
+# -- Licence URLs (review round 5) ------------------------------------------------------------------------------------
+
+def open_licence_url(value: Any) -> bool:
+    """True for a URL on the explicit allow-list of open licence URLs: a Creative Commons CC BY / CC BY-SA deed or
+    legal code, the CC0 and Public Domain Mark tools, their licensebuttons.net badges, an opensource.org / gnu.org
+    / spdx.org page of an open licence, the ODbL.  No user information, query or fragment; anything else (another
+    page, a host, an archive copy, an escaped form) is no recognised open licence URL."""
+    core = _url_core(value)
+    if core is None:
+        return False
+    host, user, tail = _url_parts(core)
+    if user or "%" in tail or "&" in tail or "?" in tail or "#" in tail:
+        return False
+    host = host[4:] if host.startswith("www.") else host
+    t = tail.casefold()
+    deed = r"(?:/(?:deed|legalcode)(?:\.[a-z]{2,3}(?:[-_][a-z]{2,4})?)?)?/?(?:rdf)?"
+    if host == "creativecommons.org":
+        return bool(re.fullmatch(r"/licen[cs]es/(?:by|by-sa)/[1-4]\.[05](?:/[a-z]{2})?" + deed, t)
+                    or re.fullmatch(r"/publicdomain/(?:zero|mark)/1\.0" + deed, t))
+    if host in ("licensebuttons.net", "i.creativecommons.org"):
+        return bool(re.fullmatch(r"/l/(?:by|by-sa)/[1-4]\.[05](?:/[a-z]{2})?/(?:88x31|80x15)\.png", t)
+                    or re.fullmatch(r"/p/(?:zero|mark)/1\.0/(?:88x31|80x15)\.png", t))
+    if host == "opensource.org":
+        return bool(re.fullmatch(r"/licen[cs]es/(?:mit|apache-2\.0|bsd-[23]-clause|gpl-[23]\.0|lgpl-[23]\.0"
+                                 r"|lgpl-2\.1|mpl-2\.0|unlicense)(?:\.php|\.html)?/?", t))
+    if host == "gnu.org":
+        return bool(re.fullmatch(r"/licenses/(?:gpl|lgpl)(?:-[23]\.[01])?(?:\.html|\.txt|\.en\.html)?", t))
+    if host == "spdx.org":
+        return bool(re.fullmatch(r"/licenses/(?:cc0-1\.0|cc-by-[1-4]\.0|cc-by-sa-[1-4]\.0|mit|apache-2\.0"
+                                 r"|gpl-[23]\.0(?:-only|-or-later)?|odbl-1\.0)(?:\.html)?", t))
+    if host == "opendatacommons.org":
+        return bool(re.fullmatch(r"/licenses/odbl(?:/1[-.]0)?/?", t))
+    return False
+
+
+#: Hosts and paths of licence URLs: a URL of one of these hosts, or with a licence, legal-code or deed segment in its
+#: path, names a licence (``licence_url``).
+_LICENCE_HOSTS = frozenset({"creativecommons.org", "licensebuttons.net", "i.creativecommons.org", "opensource.org",
+                            "spdx.org", "opendatacommons.org", "rightsstatements.org"})
+
+
+def licence_url(value: Any) -> bool:
+    """True for a URL that names a licence: on a licence host (``_LICENCE_HOSTS``: creativecommons.org,
+    licensebuttons.net, opensource.org, spdx.org ...) or with a 'licence' / 'license' / 'legalcode' / 'deed'
+    segment in its path ('https://example.org/licenses/custom/1.0/', '.../legalcode').  A page about copyright or
+    terms ('/terms-of-use', '/about/copyright') is none, and so is a term of the ccREL vocabulary
+    ('http://creativecommons.org/ns#Reproduction')."""
+    core = _url_core(value)
+    if core is None:
+        return False
+    host, _user, tail = _url_parts(core)
+    host = host[4:] if host.startswith("www.") else host
+    if host == "creativecommons.org" and re.fullmatch(r"/ns/?(?:#[A-Za-z]*)?", tail):
+        return False            # the ccREL vocabulary ('http://creativecommons.org/ns#Reproduction'), no licence
+    if host in _LICENCE_HOSTS or any(host.endswith("." + h) for h in _LICENCE_HOSTS):
+        return True
+    if host == "gnu.org" and re.match(r"/(?:licenses|copyleft)\b", tail, re.I):
+        return True
+    return any(re.search(r"(?:^|[/=])(?:licen[cs]es?|legalcode|deed)(?:$|[/.?#_-])", f, re.I)
+               for f in _decodings(tail))
+
+
+#: Words of a field that accompanies a licence label inside a licence object (a link, a note, a holder, a version
+#: ...): ``licence_aux_field``.
+_LICENCE_AUX_WORDS = frozenset({"url", "urls", "uri", "uris", "link", "links", "href", "note", "notes", "comment",
+                                "comments", "holder", "holders", "owner", "owners", "source", "sources", "version",
+                                "year", "years", "date", "dates", "text", "detail", "details", "description",
+                                "attribution", "credit", "credits", "notice", "terms", "condition", "conditions",
+                                "copyright", "deed", "legalcode", "jurisdiction"})
+_LICENCE_AUX_FILLER = frozenset({"licence", "license", "licences", "licenses", "the", "of", "for", "a", "an", "full"})
+
+
+def licence_aux_field(key: Any) -> bool:
+    """True for a key made of the words of a field that accompanies a licence label (``_LICENCE_AUX_WORDS``, with
+    'licence' / 'the' / 'of' ...: 'url', 'licence_url', 'legalcode', 'holder', 'notes'), matched on whole words
+    (camelCase, '_' and '-' split), never as a substring: 'verse_text', 'commentary_notes', 'updates', 'holdings'
+    are parts of the data, not such fields."""
+    words = _key_words(key)
+    return any(w in _LICENCE_AUX_WORDS for w in words) and all(
+        w in _LICENCE_AUX_WORDS or w in _LICENCE_AUX_FILLER for w in words)
+
+
+# -- Review round 5, repair 5: the schema allow-list for metadata -----------------------------------------------------
+#
+# The places that carry licence evidence -- a Concordance pack's ``manifest.json`` and a pack file's own metadata, a
+# Sefaria licence manifest (its top level and each row) and a Sefaria version file -- each have a schema built from
+# the committed and real inputs and the documented formats (``pack.MANIFEST_SCHEMA`` / ``pack.PAYLOAD_SCHEMA``,
+# ``sefaria.MANIFEST_TOP_SCHEMA`` / ``sefaria.MANIFEST_ROW_SCHEMA`` / ``sefaria.VERSION_FILE_SCHEMA``).  A key the
+# schema does not name (keys are compared exactly, case included), a value of a form the schema does not give its
+# key, a key given twice in one object (checked by each reader) and metadata nested deeper than ``SCHEMA_MAX_DEPTH``
+# make the material local-only (``schema_findings``).  Data -- the pack's lemma / root / book / posting tables, a
+# version file's ``text`` -- is not metadata: it is left to the rules that already apply to it.  The schema only
+# closes: every value it accepts is still judged by the licence-label, free-text and URL rules of its place.
+
+#: How deep metadata may nest below its top object: the deepest real input is 4 levels (a Sefaria version file's
+#: ``schema.nodes[i].heTitle``; a manifest row's licence object below a section holder), plus a margin.  Deeper
+#: metadata closes, and the walk never recurses (no RecursionError).
+SCHEMA_MAX_DEPTH = 12
+
+#: Value forms of a schema (``schema_findings``).  ``text``: any string (free text: names, titles, notes, judged by
+#: ``explicit_restriction`` where it is read); ``label``: a string, a licence label judged in full by the place's
+#: licence rule; ``url``: an http(s) URL without spaces or quotes; ``open_url``: a URL on the allow-list of open
+#: licence URLs (``open_licence_url``); ``bool``; ``count``: a whole number >= 0; ``number``: a finite number >= 0
+#: (never a boolean); ``data``: data, not judged here.
+SCHEMA_TEXT = ("text",)
+SCHEMA_LABEL = ("label",)
+SCHEMA_URL = ("url",)
+SCHEMA_OPEN_URL = ("open_url",)
+SCHEMA_BOOL = ("bool",)
+SCHEMA_COUNT = ("count",)
+SCHEMA_NUMBER = ("number",)
+SCHEMA_DATA = ("data",)
+
+
+def schema_enum(*values: str) -> Tuple[Any, ...]:
+    """A string that is exactly one of ``values``."""
+    return ("enum", frozenset(values))
+
+
+def schema_pattern(regex: str) -> Tuple[Any, ...]:
+    """A string matching ``regex`` in full."""
+    return ("pattern", re.compile(regex))
+
+
+def schema_list(item: Tuple[Any, ...]) -> Tuple[Any, ...]:
+    """A JSON list whose every item has the form ``item``."""
+    return ("list", item)
+
+
+def schema_map(fields: Optional[Mapping[str, Tuple[Any, ...]]] = None, *, keys: Optional[str] = None,
+               values: Tuple[Any, ...] = SCHEMA_DATA) -> Tuple[Any, ...]:
+    """A JSON object whose keys are exactly the names in ``fields`` (each value of its own form) or, when ``keys``
+    is given, strings matching that pattern in full (each value of the form ``values``: a file name keying a
+    licence, a label keying a count).  Any other key closes."""
+    return ("map", dict(fields or {}), re.compile(keys) if keys is not None else None, values)
+
+
+def schema_any(*forms: Tuple[Any, ...]) -> Tuple[Any, ...]:
+    """A value of one of ``forms``."""
+    return ("any", tuple(forms))
+
+
+def schema_ref(name: str) -> Tuple[Any, ...]:
+    """The form named ``name`` in the ``refs`` given to ``schema_findings`` (a recursive structure)."""
+    return ("ref", name)
+
+
+_SCHEMA_URL_RE = re.compile(r"https?://[^\s\"'<>]+")
+
+
+def ascii_shown(text: Any) -> str:
+    """``text`` with every character outside ASCII written as a Python escape ('\\u05d0'): a key in the JSON path of a
+    finding prints on any console, a Windows cp1252 one included (review round 8)."""
+    return str(text).encode("ascii", "backslashreplace").decode("ascii")
+
+
+def _schema_shown(value: Any) -> str:
+    """A short display of ``value`` for a finding: a scalar as JSON with every character outside ASCII escaped
+    (review round 8: a finding quoting a Hebrew or emoji value prints on any console, a Windows cp1252 one included),
+    an object or a list by its size only (never serialised, so a large or deeply nested value costs nothing and raises
+    nothing)."""
+    if isinstance(value, Mapping):
+        return "an object of %d key%s" % (len(value), "" if len(value) == 1 else "s")
+    if isinstance(value, (list, tuple)):
+        return "a list of %d item%s" % (len(value), "" if len(value) == 1 else "s")
+    try:
+        s = json.dumps(value, ensure_ascii=True)
+    except (TypeError, ValueError):
+        s = "<%s>" % type(value).__name__
+    return s if len(s) <= 80 else s[:77] + "..."
+
+
+def _schema_leaf(form: Tuple[Any, ...], x: Any) -> Optional[str]:
+    """Why the scalar ``x`` does not have the leaf form ``form``, or None."""
+    kind = form[0]
+    if kind in ("text", "label"):
+        return None if isinstance(x, str) else "is not a string"
+    if kind == "url":
+        return None if isinstance(x, str) and _SCHEMA_URL_RE.fullmatch(x) else "is not an http(s) URL"
+    if kind == "open_url":
+        return None if isinstance(x, str) and open_licence_url(x) else "is not an allow-listed open licence URL"
+    if kind == "bool":
+        return None if isinstance(x, bool) else "is not true or false"
+    if kind == "count":
+        return None if isinstance(x, int) and not isinstance(x, bool) and x >= 0 else "is not a count"
+    if kind == "number":
+        ok = isinstance(x, (int, float)) and not isinstance(x, bool) and x == x and x not in (
+            float("inf"), float("-inf")) and x >= 0
+        return None if ok else "is not a number >= 0"
+    if kind == "enum":
+        if isinstance(x, str) and x in form[1]:
+            return None
+        return "is not one of the known values (%s)" % ", ".join(sorted(form[1])) if len(form[1]) <= 4 else (
+            "is not one of the %d known values" % len(form[1]))
+    if kind == "pattern":
+        return None if isinstance(x, str) and form[1].fullmatch(x) else "does not have the known form"
+    return "has no known form"
+
+
+def schema_findings(value: Any, form: Tuple[Any, ...], *, where: str = "",
+                    refs: Optional[Mapping[str, Tuple[Any, ...]]] = None,
+                    max_depth: int = SCHEMA_MAX_DEPTH) -> List[str]:
+    """Why ``value`` does not conform to the schema form ``form`` (review round 5, repair 5): one text per problem,
+    an empty list when it conforms.  A key outside the schema (compared exactly: 'License', 'Text', 'licence1' and
+    'CCLicense' are unknown keys), a value of another form (a number where a status belongs, an object where a
+    label belongs, prose where a URL belongs) and nesting deeper than ``max_depth`` are problems.  The walk is
+    iterative and stops at ``max_depth``, so no structure, however deep, raises."""
+    out: List[str] = []
+    stack: List[Tuple[str, Any, Tuple[Any, ...], int]] = [(where, value, form, 0)]
+    while stack:
+        w, x, f, depth = stack.pop()
+        if f[0] == "ref":
+            f = (refs or {})[f[1]]
+        kind = f[0]
+        if kind == "data":
+            continue
+        here = w or "(top level)"
+        if depth > max_depth:
+            out.append("%s: nested deeper than %d levels" % (here, max_depth))
+            continue
+        if kind == "any":
+            if not any(not schema_findings(x, alt, where=w, refs=refs, max_depth=max_depth - depth) for alt in f[1]):
+                out.append("%s: %s has none of the forms known for this key" % (here, _schema_shown(x)))
+            continue
+        if kind == "map":
+            if not isinstance(x, Mapping):
+                out.append("%s: %s is not an object" % (here, _schema_shown(x)))
+                continue
+            fields, key_re, vform = f[1], f[2], f[3]
+            todo = []
+            for k, y in x.items():
+                sub = "%s.%s" % (w, ascii_shown(k)) if w else ascii_shown(k)
+                if isinstance(k, str) and k in fields:
+                    todo.append((sub, y, fields[k], depth + 1))
+                elif isinstance(k, str) and key_re is not None and key_re.fullmatch(k):
+                    todo.append((sub, y, vform, depth + 1))
+                else:
+                    out.append("%s: unknown key %s" % (here, _schema_shown(str(k))))
+            stack.extend(reversed(todo))
+            continue
+        if kind == "list":
+            if not isinstance(x, list):
+                out.append("%s: %s is not a list" % (here, _schema_shown(x)))
+                continue
+            stack.extend(reversed([("%s[%d]" % (w, i), y, f[1], depth + 1) for i, y in enumerate(x)]))
+            continue
+        why = _schema_leaf(f, x)
+        if why:
+            out.append("%s: %s %s" % (here, _schema_shown(x), why))
+    return out
+
+
+def schema_problem(findings: Sequence[str], what: str, remedy: Optional[str] = None) -> Optional[str]:
+    """One line naming ``what`` and its first schema findings (``schema_findings``: each names the field path, the
+    value shown short and the rule it failed -- an unknown key, a value of another form), or None when there are
+    none.  ``remedy`` (review round 7, owner-visible closures): what the owner does if the field is legitimate,
+    appended as a sentence ('If this field is legitimate, the owner adds it to <constant> in <file>; until then
+    ...')."""
+    if not findings:
+        return None
+    more = " (and %d more)" % (len(findings) - 3) if len(findings) > 3 else ""
+    return "%s holds metadata outside its known schema (a key or value form not seen in real inputs): %s%s%s" % (
+        what, "; ".join(findings[:3]), more, (". " + remedy) if remedy else "")
 
 
 def distribution_for_path(path: Any, licence: Optional[str] = None, *, tier: Any = None,

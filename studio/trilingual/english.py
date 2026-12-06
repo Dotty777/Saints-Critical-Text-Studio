@@ -155,6 +155,9 @@ from typing import Any, Callable, Dict, Iterable, List, Mapping, Optional, Seque
 
 from . import mapping
 from .exports import ExportsReader, distribution_for_path, gate_paths, label_is_local_only, thaw
+from .lemmatize import (GREEK_FUNCTION_FORMS, GREEK_FUNCTION_HOMOGRAPHS, GREEK_NEGATION_FORMS,
+                        GREEK_NEGATION_HOMOGRAPHS, GREEK_SHORT_LEMMA_RUN_ON, _has_greek_marks, greek_accented,
+                        greek_bare, guard_key, is_greek_function_token, reading_for_compare)
 from .pack import ConcordancePack
 from .refs import (
     PRESENT,
@@ -1136,8 +1139,6 @@ GREEK_FUNCTION_WORDS = frozenset("""
 εαυτου εαυτησ εαυτω εαυτον εαυτην εαυτων εαυτοισ εαυτουσ εαυτασ σεαυτον σεαυτου εμαυτον εμαυτου
 """.split())
 
-_GREEK_NEGATIONS = frozenset({"ου", "ουκ", "ουχ", "μη", "ουδε", "μηδε", "ουτε", "μητε"})
-
 _NUM_INDECL: Dict[str, int] = {
     "δυο": 2, "δυσι": 2, "δυσιν": 2, "δυειν": 2, "δυοιν": 2,
     "τρεισ": 3, "τρια": 3, "τριων": 3, "τρισι": 3, "τρισιν": 3,
@@ -1662,7 +1663,9 @@ def gloss_hits(gloss: str, stems: Set[str]) -> List[str]:
 # ---------------------------------------------------------------------------------------------------
 
 def _irregular_forms() -> Dict[str, str]:
-    """Light-key forms whose stem is not a prefix of the lemma (πάντες -> πᾶς, ἀνδρός -> ἀνήρ)."""
+    """Light-key forms whose stem is not a prefix of the lemma (πάντες -> πᾶς, ἀνδρός -> ἀνήρ), and forms of εἰμί the
+    prefix rule would give a look-alike's lemma: εἰσί(ν) (εἷς 'one'), ἦσαν (Ἠσαῦ), ἦμεν (ἡμέρα 'day'), ὄντες / ὄντα ...
+    (ὄντως 'really'), οὖσι(ν) / οὔσης ... (οὐσία 'estate')."""
     third = ("α", "οσ", "ι", "εσ", "ων", "ασ", "ασι", "ασιν", "σι", "σιν")
     out: Dict[str, str] = {}
     for f in ("πασ", "πασα", "πασαν", "πασησ", "παση", "πασαι", "πασαισ", "πασασ", "πασων", "πασι", "πασιν",
@@ -1677,11 +1680,20 @@ def _irregular_forms() -> Dict[str, str]:
             out.setdefault(stem + e, lemma)
     out.update({"γυναιξι": "γυνη", "γυναιξιν": "γυνη", "ανδρασι": "ανηρ", "ανδρασιν": "ανηρ",
                 "πατρασι": "πατηρ", "πατρασιν": "πατηρ", "ποσι": "πουσ", "ποσιν": "πουσ", "νυξι": "νυξ",
-                "σαρξι": "σαρξ", "χερσι": "χειρ", "χερσιν": "χειρ", "ωσι": "ουσ", "ωσιν": "ουσ"})
+                "σαρξι": "σαρξ", "χερσι": "χειρ", "χερσιν": "χειρ", "ωσι": "ουσ", "ωσιν": "ουσ",
+                "εισι": "ειμι", "εισιν": "ειμι", "ησαν": "ειμι", "ημεν": "ειμι", "ημεθα": "ειμι"})
+    for f in ("οντοσ", "οντι", "οντα", "οντεσ", "οντων", "οντασ", "ουσι", "ουσιν", "ουσα", "ουσησ", "ουση", "ουσαν",
+              "ουσαι", "ουσαισ", "ουσασ"):
+        out[f] = "ειμι"
     return out
 
 
 _IRREGULAR_FORMS = _irregular_forms()
+
+#: Bare forms of the negations and of the particles and adverbs made on them, which the prefix rule resolves only to a
+#: lemma spelt as they are (``EnglishCheckContext.resolve_prefix``): μήτι is not μήτηρ 'mother', οὐθέν not Ουθι.
+_NEGATION_WORDS = GREEK_NEGATION_FORMS | frozenset(
+    "μητι μητιγε μηπου μηποτε μηπω μηκετι μηθεν μηδεποτε μηδεπω ουπω ουδεποτε ουδεπω ουθεν".split())
 
 
 #: How a Greek word was resolved to a pack lemma (``EnglishCheckContext.resolve_with_method``).
@@ -1696,6 +1708,12 @@ METHOD_UNRESOLVED = "unresolved"
 #: on purpose (no lemma, or ambiguous: measured on the apparatus of the 14 sample books, the prefix rule then
 #: resolved 1,161 such tokens, mostly wrongly: οὐκ -> Ουκαν 178 times, ἀλλά -> ἀλλαχῆ, ὅπως -> ὀπώρα); 'none'.
 PREFIX_FALLBACKS = ("unseen", "all", "none")
+
+#: ``lemmatizer_status`` / ``bridge_status`` values that mean the component was used.  Which of them applied
+#: (given to the context, built, loaded from a cache) is cache state: the report payload says ``STATUS_USED``
+#: for all three (``lemmatizer_report`` / ``bridge_report``), so its bytes do not depend on the cache history.
+USED_STATES = ("given", "built", "loaded")
+STATUS_USED = "used"
 
 #: Where the Greek numbers of ``number_mismatch`` come from.
 NUMBERS_COMPARE = "compare.extract_numbers"   # compare.py's public extractor (vendored number_words.json)
@@ -1722,7 +1740,16 @@ class EnglishCheckContext:
        every word when no lemmatizer can be built (no Greek pack with postings, no Greek exports, or
        ``use_lemmatizer=False``).
 
-    ``lemmatizer_status`` says which applied and why.
+    None applies to an unaccented word in the letters of both a function word and a content word (``ην``, ``ει``,
+    ``εισ``, ``ου``: ``_unmarked_homograph``): it stays unresolved, whatever the resolver.  The prefix rule gives a
+    function word, or a word spelt like one of the check's list (``ημειν``, ``σιν``, ``ἐκεῖνα``), only a lemma with
+    its own orthographic key that is no proper name, and no lemma to a nomen sacrum (``resolve_prefix``): a
+    translation impact never rests on a lemma that only looks like a misspelt function word (ἡμέρα 'day' for
+    ημειν, ἐκεῖσε 'there' for ἐκεῖνα), unless the statistical lemmatizer resolved the word itself.
+
+    ``lemmatizer_status`` says which applied and why, with the cache state (given / built / loaded, the cache
+    name, the seconds) for a run manifest; ``lemmatizer_report`` is the same without the cache state, as the
+    report payload carries it (``bridge_status`` / ``bridge_report`` likewise).
 
     Numbers (``number_source``): ``NUMBERS_LOCAL`` (the default, ``NUMBERS_DEFAULT``) uses this module's
     ``greek_numbers``; ``NUMBERS_COMPARE`` takes the Greek numbers from ``compare.extract_numbers`` (the
@@ -1825,9 +1852,26 @@ class EnglishCheckContext:
 
     @property
     def lemmatizer_status(self) -> Dict[str, Any]:
-        """``{'status': given | built | loaded | disabled | not_used | unavailable, 'reason', ...}``."""
+        """``{'status': given | built | loaded | disabled | not_used | unavailable, 'reason', ...}``, with the
+        cache state (``cache``, ``seconds``, and ``cache_unreadable``, the type of the error, when an existing
+        cache could not be read and the lemmatizer was trained again and the cache rewritten) when built or
+        loaded: for a run manifest, not for the report."""
         _ = self.statistical
         return dict(self._lemmatizer_state or {})
+
+    @property
+    def lemmatizer_report(self) -> Dict[str, Any]:
+        """``lemmatizer_status`` without the cache state, as the report payload carries it: ``status``
+        ``STATUS_USED`` (for given / built / loaded) with a fixed ``reason`` and the sorted ``params``, else the
+        status that kept the lemmatizer out and its reason.  The same inputs give the same block whether the
+        lemmatizer was given, trained or loaded from a cache."""
+        st = self.lemmatizer_status
+        if st.get("status") in USED_STATES:
+            return {"status": STATUS_USED,
+                    "reason": "statistical lemmatizer (lemmatize.Lemmatizer, Greek tables); whether it was given, "
+                              "trained or loaded from a cache is cache state, not part of the report",
+                    "params": dict(sorted((st.get("params") or {}).items()))}
+        return {k: st[k] for k in ("status", "reason") if k in st}
 
     def _load_lemmatizer(self) -> Dict[str, Any]:
         if self.lemma_resolver is not None:
@@ -1838,7 +1882,7 @@ class EnglishCheckContext:
                 self._lemmatizer = None
                 return {"status": "unavailable", "reason": "the lemmatizer given has no Greek tables"}
             return {"status": "given", "reason": "lemmatizer given to the context",
-                    "params": dict(getattr(self._lemmatizer, "params", {}) or {})}
+                    "params": dict(sorted((getattr(self._lemmatizer, "params", {}) or {}).items()))}
         if not self.use_lemmatizer:
             return {"status": "disabled", "reason": "use_lemmatizer=False (prefix rule only)"}
         g = self.greek
@@ -1847,22 +1891,49 @@ class EnglishCheckContext:
         lang_dir = getattr(self.reader, "language_dir", None)
         if lang_dir is None or not Path(lang_dir("greek")).is_dir():
             return {"status": "unavailable", "reason": "no Greek chapter exports to learn from (prefix rule only)"}
+        unreadable = None
         try:
             from .lemmatize import Lemmatizer
             cache = self.lemmatizer_cache
             before = cache.stat().st_mtime_ns if cache is not None and cache.is_file() else None
             t0 = time.perf_counter()
-            self._lemmatizer = Lemmatizer.build_or_load(self.reader, self.pack, cache, langs=("greek",))
+            try:
+                self._lemmatizer = Lemmatizer.build_or_load(self.reader, self.pack, cache, langs=("greek",))
+            except Exception as exc:                      # noqa: BLE001 - an unreadable cache, retried below
+                if before is None:
+                    raise
+                # An existing cache that build_or_load could not read (a corrupt gzip stream raises zlib.error
+                # there) must not change the findings by leaving the prefix rule only: train as a run without
+                # a cache does, and rewrite the cache as build_or_load does for a stale one.  Only the type of
+                # the error is kept (its message can hold an absolute path).
+                kind = type(exc)
+                unreadable = kind.__qualname__ if kind.__module__ == "builtins" else \
+                    "%s.%s" % (kind.__module__, kind.__qualname__)
+                self._lemmatizer = Lemmatizer.build_or_load(self.reader, self.pack, None, langs=("greek",))
+                try:
+                    self._lemmatizer.save(cache)
+                except OSError:                           # the cache is an optimisation only
+                    pass
             secs = round(time.perf_counter() - t0, 2)
         except Exception as exc:                          # noqa: BLE001 - reported, prefix rule used
             self._lemmatizer = None
             return {"status": "unavailable", "reason": "lemmatizer could not be built (%s: %s); prefix rule only"
                     % (type(exc).__name__, exc)}
-        reused = (cache is not None and before is not None and cache.is_file()
-                  and cache.stat().st_mtime_ns == before)
-        return {"status": "loaded" if reused else "built", "cache": cache.name if cache is not None else None,
-                "seconds": secs, "params": dict(self._lemmatizer.params),
-                "reason": "Lemmatizer.build_or_load(langs=('greek',))"}
+        # what build_or_load did (lemmatize.Lemmatizer.cache_status): a model trained again whose cache could
+        # not be written keeps the old file and its mtime, which is no proof of reuse
+        status = getattr(self._lemmatizer, "cache_status", None)
+        if unreadable is None and status is not None:
+            reused = status == "loaded"
+        else:
+            reused = (unreadable is None and cache is not None and before is not None and cache.is_file()
+                      and cache.stat().st_mtime_ns == before)
+        # params sorted: a trained lemmatizer keeps DEFAULT_PARAMS order, a loaded one the cache's sorted order
+        state = {"status": "loaded" if reused else "built", "cache": cache.name if cache is not None else None,
+                 "seconds": secs, "params": dict(sorted(self._lemmatizer.params.items())),
+                 "reason": "Lemmatizer.build_or_load(langs=('greek',))"}
+        if unreadable is not None:                        # cache state, for a run manifest
+            state["cache_unreadable"] = unreadable
+        return state
 
     # -- numbers ----------------------------------------------------------------------------------------
     def number_context(self) -> Any:
@@ -1946,8 +2017,23 @@ class EnglishCheckContext:
 
     @property
     def bridge_status(self) -> Dict[str, Any]:
+        """``{'status': given | built | loaded | unavailable, ...}`` with the cache state (``cache``,
+        ``seconds``): for a run manifest, not for the report."""
         _ = self.bridge
         return dict(self._bridge_state or {})
+
+    @property
+    def bridge_report(self) -> Dict[str, Any]:
+        """``bridge_status`` without the cache state, as the report payload carries it: ``status``
+        ``STATUS_USED`` (for given / built / loaded) with a fixed ``reason``, else ``unavailable`` and its reason.
+        No pair list either: without a cache the context builds the heb-grc pair only, with one it builds or
+        loads all three, and the check reads heb-grc partners only (the same in both)."""
+        st = self.bridge_status
+        if st.get("status") in USED_STATES:
+            return {"status": STATUS_USED, "reason": "statistical Hebrew-Greek bridge (bridge.Bridge, heb-grc "
+                                                     "partners); whether it was given, built or loaded from a cache "
+                                                     "is cache state, not part of the report"}
+        return {k: st[k] for k in ("status", "reason") if k in st}
 
     def _load_bridge(self) -> Dict[str, Any]:
         if self._bridge is not None:
@@ -1968,7 +2054,14 @@ class EnglishCheckContext:
         except Exception as exc:                          # noqa: BLE001 - reported, Hebrew evidence left out
             self._bridge = None
             return {"status": "unavailable", "reason": "%s: %s" % (type(exc).__name__, exc)}
-        reused = cache is not None and before is not None and cache.is_file() and cache.stat().st_mtime_ns == before
+        # what build_or_load did (bridge.Bridge.cache_status), as for the lemmatizer: a bridge built again whose
+        # cache could not be written leaves the old file and its mtime, which is no proof of reuse
+        status = getattr(self._bridge, "cache_status", None)
+        if status is not None:
+            reused = status == "loaded"
+        else:
+            reused = (cache is not None and before is not None and cache.is_file()
+                      and cache.stat().st_mtime_ns == before)
         return {"status": "loaded" if reused else "built", "seconds": secs,
                 "cache": cache.name if cache is not None else None}
 
@@ -1997,13 +2090,18 @@ class EnglishCheckContext:
         return self.resolve_with_method(token, prefer)[0]
 
     def resolve_with_method(self, token: str, prefer: Iterable[int] = ()) -> Tuple[Optional[int], str]:
-        """``(lemma id or None, method)``; method is one of the ``METHOD_*`` constants."""
+        """``(lemma id or None, method)``; method is one of the ``METHOD_*`` constants.  An unaccented word in the
+        letters of both a function word and a content word (``_unmarked_homograph``: ην, ει, εισ, ου ...) is never
+        resolved, by any resolver: it may be either word (εισ is εἰς or εἷς 'one').  A lunate sigma is read as σ by
+        the lemmatizer and the prefix rule (the ``lemma_resolver`` gets the word as written)."""
+        if _unmarked_homograph(token):
+            return None, METHOD_UNRESOLVED
         if self.lemma_resolver is not None:
             lid = self.lemma_resolver(token)
             return lid, (METHOD_RESOLVER if lid is not None else METHOD_UNRESOLVED)
         lem = self.statistical
         if lem is not None:
-            res = lem.resolve_detail("greek", token)
+            res = lem.resolve_detail("greek", _lunate(token))
             if res.lemma_id is not None and self.greek.lemmas.get(res.lemma_id) is not None:
                 return int(res.lemma_id), METHOD_STATISTICAL
             if self.prefix_fallback == "none" or (self.prefix_fallback == "unseen" and res.reason != "unseen"):
@@ -2022,16 +2120,37 @@ class EnglishCheckContext:
         key's length) for a lemma filed under the verse (``prefer``), at most 3 (and less than the key's
         length) otherwise -- so εἰσελθών is not εἰς, πάντες not παντελῶς; a small table maps irregular
         stems (πάντες -> πᾶς, ἀνδρός -> ἀνήρ);
-        lemmas filed under the verse win, then the longest prefix, then the most frequent lemma.  It cannot
+        lemmas filed under the verse win, then the longest prefix, then the most frequent lemma.  As the
+        lemmatizer's guard does (``lemmatize.prefix_guard``), a word that is not a function word
+        (``_is_function_word``) never takes a lemma whose headword is one (``lemmatize.is_greek_function_token``:
+        προδοῖ is not πρό), and no word takes another preposition's (pos ``PREP``, a headword that is not a function
+        word: ἔξω, ἐπάνω) when it runs on past the shared prefix by more than ``lemmatize.GREEK_SHORT_LEMMA_RUN_ON``
+        letters.  An unaccented word in the letters of a function word and a content word (``_unmarked_homograph``:
+        εισ, ου) is never resolved, nor a nomen sacrum (an overline, ``_OVERLINES``).  A function word, or a word
+        whose orthographic key is that of a word of the check's list (``GREEK_FUNCTION_WORDS``: a function word
+        misspelt, ημειν for ἡμῖν, σιν for σοί, ιδοι for ἤδη, or a pronoun the form rule lacks, ἐκεῖνα), takes only a
+        lemma with its own orthographic key that is no proper name (``PROPN``): ἤδη, ὡσεί, διά and the prepositions
+        keep their lemmas, but ἐκεῖνα is not ἐκεῖσε 'there', ημειν not ἡμέρα 'day', σιν not Σιν, ουκ not Ουκαν.  A
+        negation (``_NEGATION_WORDS``: μή, μήτε, μήτι ...) or a word that begins with οὐκ / οὐχ takes only a lemma
+        spelt as it is (μήτε, μήτι are not μήτηρ 'mother', οὐδέ not οὐδείς, οὐκέτι not Ουκαν), a word in οὐδ- / οὐθ- /
+        μηδ- / μηθ- takes no proper name's lemma (ουδισ is not Ουδια), and no word takes a lemma in a function
+        word's letters (``_HOMOGRAPH_BARE``: εἷς, οὖς) when it runs on past them (εἰσίν is not εἷς 'one': it is εἰμί
+        by the irregular table, as ἦσαν, ἦμεν, ὄντες and οὔσης are, not Ἠσαῦ, ἡμέρα, ὄντως, οὐσία).  It cannot
         resolve augmented or suppletive forms (εἶπον, ἦλθεν): that is what the statistical lemmatizer adds."""
+        token = _lunate(token)
         t = gk_light(token).strip(_APOSTROPHES)
-        if len(t) < 3:
+        if len(t) < 3 or _unmarked_homograph(token) or _OVERLINES & set(unicodedata.normalize("NFD", token)):
             return None
         g = self.greek
         if not g.present:
             return None
         prefer_set = set(prefer)
-        irregular = _IRREGULAR_FORMS.get(t)
+        content_word = not _is_function_word(token)
+        tkey = _pair_key(token)
+        same_key = not content_word or tkey in _FUNCTION_ORTHO     # a function word, or spelt like one
+        bare = greek_bare(token.rstrip(_APOSTROPHES))
+        exact = bare in _NEGATION_WORDS or bare[:3] in ("ουκ", "ουχ")     # a negation: its own lemma or none
+        irregular = None if (same_key or exact) else _IRREGULAR_FORMS.get(t)
         if irregular:
             hit = self._by_key(irregular, prefer_set)
             if hit is not None:
@@ -2051,7 +2170,19 @@ class EnglishCheckContext:
                     continue
             elif cp < len(key) - 2 or len(t) - cp > min(3, len(key) - 1):
                 continue
+            if (exact and key != t) or (cp == len(key) < len(t) and key in _HOMOGRAPH_BARE):
+                continue                    # μήτε not μήτηρ, οὐκέτι not Ουκαν; εἰσίν is not εἷς, οὐσία not οὖς
             lem = g.lemmas.get(lid)
+            name = lem is not None and (lem.pos or "") == "PROPN"
+            if same_key and (lem is None or name or gk_ortho(lem.lemma) != tkey):
+                continue                    # ἐκεῖνα is not ἐκεῖσε, ημειν not ἡμέρα, σιν not Σιν
+            if name and bare[:3] in ("ουδ", "μηδ", "ουθ", "μηθ"):
+                continue                    # οὐδείς misspelt (ουδισ) is not Ουδια
+            func_lemma = lem is not None and is_greek_function_token(lem.lemma)
+            if (content_word and func_lemma) or (
+                    lem is not None and (lem.pos or "") == "PREP" and not func_lemma
+                    and len(guard_key("greek", token)) - cp > GREEK_SHORT_LEMMA_RUN_ON):
+                continue                    # as lemmatize._decide: not a function word's, nor run on past ἔξω, ἐπάνω
             score = (1 if lid in prefer_set else 0, cp, -abs(len(key) - len(t)), lem.verse_count if lem else 0)
             if best is None or score > best[:4]:
                 best = score + (lid,)  # type: ignore[assignment]
@@ -2333,18 +2464,21 @@ def _is_om(reading: str) -> bool:
 
 
 def classify_unit(lemma: str, reading: str) -> str:
-    """'orthographic' | 'word_order' | 'function_words' | 'content' for an adopted text vs one variant."""
-    a = [gk_ortho(t) for t in greek_tokens("" if _is_om(lemma) else lemma)]
-    b = [gk_ortho(t) for t in greek_tokens("" if _is_om(reading) else reading)]
+    """'orthographic' | 'word_order' | 'function_words' | 'content' for an adopted text vs one variant.
+    'function_words' when only function words of the check differ: the content words that ``lexical_diff``
+    compares (``_compared_content``) have the same orthographic keys on both sides.  So a 'content' unit always has
+    a content word that the other side lacks, and a unit that differs only by function words is never 'content'
+    (nor counted as 'same lemmas')."""
+    a = [_key(t) for t in greek_tokens("" if _is_om(lemma) else lemma)]
+    b = [_key(t) for t in greek_tokens("" if _is_om(reading) else reading)]
     a = [x for x in a if x]
     b = [x for x in b if x]
     if a == b:
         return "orthographic"
     if sorted(a) == sorted(b):
         return "word_order"
-    ca = [x for x in a if gk_light_from_ortho(x) not in GREEK_FUNCTION_WORDS]
-    cb = [x for x in b if gk_light_from_ortho(x) not in GREEK_FUNCTION_WORDS]
-    if sorted(ca) == sorted(cb):
+    ca, cb = _compared_content(lemma, reading)
+    if sorted(k for _t, k in ca) == sorted(k for _t, k in cb):
         return "function_words"
     return "content"
 
@@ -2355,20 +2489,197 @@ def gk_light_from_ortho(key: str) -> str:
 
 
 _FUNCTION_ORTHO = {gk_ortho(w): w for w in GREEK_FUNCTION_WORDS}
-_NEGATION_ORTHO = {gk_ortho(w) for w in _GREEK_NEGATIONS}
+
+
+#: Bare forms (``lemmatize.greek_bare``) of the content words that share their letters with a function word
+#: (``lemmatize.GREEK_FUNCTION_HOMOGRAPHS``: ην for ἦν and ἥν, ει for εἶ and εἰ, εν for ἕν and ἐν ...).
+_HOMOGRAPH_BARE = frozenset(greek_bare(h) for h in GREEK_FUNCTION_HOMOGRAPHS)
+#: Those of them written with an iota subscript (ᾖ, ᾖς): an unaccented ηι (iota adscript) may be ᾗ or ᾖ, but ωι
+#: can only be ᾧ (ὦ and ὤ have no subscript).
+_SUBSCRIPT_HOMOGRAPH_BARE = frozenset(greek_bare(h) for h in GREEK_FUNCTION_HOMOGRAPHS
+                                      if "\u0345" in unicodedata.normalize("NFD", h))
+#: Bare forms of the function words in a negation's letters (``lemmatize.GREEK_NEGATION_HOMOGRAPHS``): an
+#: unaccented ου may be οὐ 'not' or οὗ 'where'.
+_NEGATION_HOMOGRAPH_BARE = frozenset(greek_bare(h) for h in GREEK_NEGATION_HOMOGRAPHS)
+#: Homograph letters read as the function word when written in lower case: an unaccented ``δια`` is the
+#: preposition διά; only a capitalised ``Δια`` may be Δία, the accusative of Ζεύς (Acts 14:12).
+_LOWER_CASE_FUNCTION_BARE = frozenset({"δια"})
+#: Combining marks of a nomen sacrum's overline (``θυ̅``): the prefix rule never resolves such an abbreviation.
+_OVERLINES = frozenset("\u0304\u0305\u033f")     # macron, overline, double overline (a nomen sacrum)
+
+
+def _lunate(token: str) -> str:
+    """``token`` with a lunate sigma (``ϲ``, ``Ϲ``, as some transcriptions write σ) read as σ."""
+    return token.replace("ϲ", "σ").replace("Ϲ", "Σ")
+
+
+def _adscript(token: str) -> str:
+    """``token`` without a final iota written on the line after η or ω (iota adscript, as transcriptions write
+    ``τῆι``, ``αυτωι``): it stands for the iota subscript, which ``greek_bare`` and ``gk_ortho`` drop."""
+    if len(token) > 1 and token[-1] in "ιΙ" and greek_bare(token[:-1])[-1:] in ("η", "ω"):
+        return token[:-1]
+    return token
+
+
+def _key(token: str) -> str:
+    """The orthographic key (``gk_ortho``) of a word as this check compares it: a lunate sigma is read as σ."""
+    return gk_ortho(_lunate(token))
+
+
+def _pair_key(token: str) -> str:
+    """``_key`` with an iota adscript read as the subscript (``ωι`` and ``ᾧ``, ``αυτωι`` and ``αὐτῷ`` agree)."""
+    return gk_ortho(_adscript(_lunate(token)))
+
+
+def _homograph_letters(core: str) -> bool:
+    """Whether a word written without marks is in the letters of a function word and a content word
+    (``_HOMOGRAPH_BARE``); lower-case ``δια`` is the preposition (``_LOWER_CASE_FUNCTION_BARE``)."""
+    b = greek_bare(core)
+    return b in _HOMOGRAPH_BARE and not (b in _LOWER_CASE_FUNCTION_BARE and core[:1].islower())
+
+
+def _is_function_word(token: str) -> bool:
+    """Whether a Greek word is a function word by its form, as ``compare.lexical_relation`` judges it
+    (``lemmatize.is_greek_function_token``: the bare forms of ``lemmatize.GREEK_FUNCTION_FORMS``, the prepositions
+    included; negations are content), not by its orthographic key, which also merges content words with function
+    words (υἱοί, εἰμί, ἰδεῖν, δεῖ).  A content word with a function word's letters is not one: by its accent
+    (``ἦν`` 'was', ``εἶ`` 'you are', ``ἕν`` 'one'; ``GREEK_FUNCTION_HOMOGRAPHS``), and, written without accent or
+    breathing (an unaccented transcription's ``ην``, ``ει``, ``η``: ``_unmarked_homograph``), as a possible content
+    word.  An elided word (``ἐπ’``, ``δ’``, ``τ’``, ``ἵν’``: a final apostrophe, which ``greek_tokens`` keeps) is
+    judged by its form restored (``_ELIDED``); an elided negation (``οὐδ’``) and an elided content homograph
+    (``ἄλλ’`` = ``ἄλλα`` 'other things', not ``ἀλλ’`` = ``ἀλλά``) are content.  A final iota written on the line
+    after η or ω (iota adscript, as transcriptions write ``τῆι``, ``αυτωι``) is read as the iota subscript it
+    stands for (``_adscript``): an unaccented ``ωι`` is ᾧ, an unaccented ``ηι`` may be ᾗ or ᾖ.  A lower-case
+    unaccented ``δια`` is the preposition (``_homograph_letters``); a lunate sigma is read as σ.  The prefix rule's
+    guard uses this form rule (``EnglishCheckContext.resolve_prefix``); the words the check leaves out of its
+    comparison are ``_is_check_function_word``."""
+    token = _lunate(token)
+    core = token.rstrip(_APOSTROPHES)
+    if core != token:
+        bare = greek_bare(core)
+        full = _ELIDED.get(bare, bare)
+        if _has_greek_marks(core) and any(greek_bare(h) == full and h.startswith(greek_accented(core))
+                                          for h in GREEK_FUNCTION_HOMOGRAPHS):
+            return False                              # ἄλλ’ = ἄλλα 'other things' (ἀλλ’ = ἀλλά is one)
+        return bool(bare) and (bare in GREEK_FUNCTION_FORMS or full in GREEK_FUNCTION_FORMS) \
+            and bare not in GREEK_NEGATION_FORMS and full not in GREEK_NEGATION_FORMS
+    read = _adscript(token)
+    if read != token:                                 # iota adscript (τῆι = τῇ); greek_bare drops a subscript
+        return is_greek_function_token(read) and (_has_greek_marks(read)
+                                                  or greek_bare(read) not in _SUBSCRIPT_HOMOGRAPH_BARE)
+    return is_greek_function_token(token) and (_has_greek_marks(token) or not _homograph_letters(token))
+
+
+def _is_check_function_word(token: str) -> bool:
+    """Whether the English check leaves a Greek word out of the words it compares: only when both rules call it a
+    function word, this check's own list (``GREEK_FUNCTION_WORDS``, by orthographic key, as at 2bebbc3) and the form
+    rule (``_is_function_word``).  A word written with iota adscript (``αυτωι``) is looked up as the subscript form it
+    stands for (``αὐτῷ``).
+
+    Against 2bebbc3's set (the list by key, with an exception for every word whose key was a negation's):
+    - kept, as content words: the content words the key merged into the list (υἱοί, εἰμί, ἰδεῖν, δεῖ, ἦν 'was',
+      εἶ 'you are', and an unaccented ην / ει / η, which may be either), the listed words that are not function
+      forms (ὡσεί, ἤδη, δή, ἑαυτοῦ, and ἐκεῖνα, ἐκεῖναι, ἐκείναις, ἐκείνας, τινῶν, τισί(ν), which
+      ``lemmatize.GREEK_FUNCTION_FORMS`` lacks), and the misspellings that only the key made function words (ημειν
+      for ἡμῖν, σιν for σοί, δι for δεῖ): the resolver and the pairing of ``_compared_content`` take care of these;
+    - left out, newly: μοι / μοί and οὗ, which 2bebbc3 compared only because their keys are those of μή and οὐ, and
+      the words written with iota adscript (αυτωι, τωι, τουτωι, εκεινωι, ωι), whose keys were not the list's.
+    Words outside the list stay content words as at 2bebbc3, the function forms among them included: the
+    prepositions, ἔμπροσθεν, ἐνώπιον, ἰδού, ἀλλά, πλήν, ἕως, ὅπως ... (which of them count as function words for the
+    English check is an owner decision, pending).  As at 2bebbc3, εἰς and ἐπί are left out: their keys are those
+    of ἧς and ἐπεί."""
+    return _is_function_word(token) and _pair_key(token) in _FUNCTION_ORTHO
+
+
+def _unmarked_homograph(token: str) -> bool:
+    """Whether a Greek word is written without accent, breathing or iota subscript (an unaccented transcription) in
+    the letters of both a function word and a content word (``_HOMOGRAPH_BARE``: ην, ει, εισ, εν, η, ον ...; not a
+    lower-case ``δια``), of a function word and a negation (``ου``: οὗ or οὐ), or, with iota adscript, ``ηι`` (ᾗ
+    or ᾖ).  It may be either word, so the check never gives it a lemma
+    (``EnglishCheckContext.resolve_with_method``)."""
+    core = _lunate(token).rstrip(_APOSTROPHES)
+    if not core or _has_greek_marks(core):
+        return False
+    read = _adscript(core)
+    if read != core:
+        return greek_bare(read) in _SUBSCRIPT_HOMOGRAPH_BARE
+    return _homograph_letters(core) or greek_bare(core) in _NEGATION_HOMOGRAPH_BARE
 
 
 def _content_tokens(text: str) -> List[Tuple[str, str]]:
-    """(surface, ortho key) of the content words of a reading."""
+    """(surface, ortho key) of the content words of a reading: every word but the function words of the check
+    (``_is_check_function_word``)."""
     out = []
     for t in greek_tokens("" if _is_om(text) else text):
-        k = gk_ortho(t)
-        if not k:
-            continue
-        if k in _FUNCTION_ORTHO and k not in _NEGATION_ORTHO:
+        k = _key(t)
+        if not k or _is_check_function_word(t):
             continue
         out.append((t, k))
     return out
+
+
+def _spelt_alike(kept: str, dropped: str) -> bool:
+    """Whether a word that the check compares (``kept``) and a function word of the check on the other side
+    (``dropped``) are one word written two ways: the same orthographic key (``_pair_key``: itacism, iota adscript,
+    elision), not both accented (one is an unaccented transcription's spelling), and a negation only in its own
+    letters (``ου`` and ``οὗ``, but ``μη`` is not ``μοι``, nor ``ουκ`` ``οὗ``)."""
+    if _pair_key(kept) != _pair_key(dropped) or (_has_greek_marks(kept) and _has_greek_marks(dropped)):
+        return False
+    kb, db = (greek_bare(_lunate(w).rstrip(_APOSTROPHES)) for w in (kept, dropped))
+    return kb == db or (kb not in GREEK_NEGATION_FORMS and db not in GREEK_NEGATION_FORMS)
+
+
+#: Keys of ἐκ and ἐξ, one preposition (ἐξ before a vowel) in two spellings that ``gk_ortho`` keeps apart.
+_EK_KEYS = frozenset({gk_ortho("ἐκ"), gk_ortho("ἐξ")})
+
+
+def _ek_alike(a: str, b: str) -> bool:
+    """Whether ``a`` and ``b`` are ἐκ and ἐξ, not both accented (an unaccented ``εξ`` may be ἕξ 'six' when alone;
+    facing ἐκ it is the preposition), and neither the accented ἕξ."""
+    ka, kb = _key(a), _key(b)
+    if ka == kb or ka not in _EK_KEYS or kb not in _EK_KEYS or (_has_greek_marks(a) and _has_greek_marks(b)):
+        return False
+    return all(not _has_greek_marks(w) or greek_accented(w) not in GREEK_FUNCTION_HOMOGRAPHS for w in (a, b))
+
+
+def _compared_content(adopted: str, reading: str) -> Tuple[List[Tuple[str, str]], List[Tuple[str, str]]]:
+    """The content words (``_content_tokens``) of an adopted text and of a reading as ``lexical_diff`` and
+    ``classify_unit`` compare them.  A content word is left out when the other side has a function word of the
+    check that is the same word written two ways (``_spelt_alike``: ``εισ`` against ``εἰς``, ``η`` against ``ἡ``,
+    ``ημειν`` against ``ἡμῖν``, ``ου`` against ``οὗ``, ``ηι`` against ``ᾗ``, ``δεῖ`` against an unaccented ``δι``),
+    one for one, and only a function word that the first side does not have itself (``οἱ υἱοί`` against ``οι``
+    still lacks υἱοί).  An unaccented ``εξ`` and ἐκ facing each other are left out together (``_ek_alike``).  A word
+    facing no such word stays a content word; an unaccented homograph (``_unmarked_homograph``) among them is then
+    a possible content word, which the check does not resolve."""
+    def dropped(text: str) -> List[str]:
+        return [t for t in greek_tokens("" if _is_om(text) else text) if _is_check_function_word(t)]
+
+    def spare(mine: List[str], theirs: List[str]) -> List[str]:
+        left = list(mine)                             # one side's function words the other side lacks
+        for t in theirs:
+            k = _pair_key(t)
+            hit = next((i for i, u in enumerate(left) if _pair_key(u) == k), None)
+            if hit is not None:
+                del left[hit]
+        return left
+
+    def compared(tokens: List[Tuple[str, str]], other: List[str]) -> List[Tuple[str, str]]:
+        out = []
+        for t, k in tokens:
+            hit = next((i for i, u in enumerate(other) if _spelt_alike(t, u)), None)
+            if hit is not None:
+                del other[hit]
+                continue
+            out.append((t, k))
+        return out
+    da, db = dropped(adopted), dropped(reading)
+    ca = compared(_content_tokens(adopted), spare(db, da))
+    cb = compared(_content_tokens(reading), spare(da, db))
+    for i in range(len(ca) - 1, -1, -1):              # ἐκ / εξ
+        j = next((j for j, (u, _k) in enumerate(cb) if _ek_alike(ca[i][0], u)), None)
+        if j is not None:
+            del ca[i], cb[j]
+    return ca, cb
 
 
 #: ortho keys at least this similar (difflib ratio) count as one word spelt two ways when the pack does
@@ -2392,14 +2703,9 @@ def _same_word(a: str, b: str, lid_a: Optional[int] = None, lid_b: Optional[int]
             difflib.SequenceMatcher(None, a, b, autojunk=False).ratio() >= SPELLING_SIMILARITY)
 
 
-_EXPANSION_RE = re.compile(r"^(?P<raw>.*?)\s*\(=\s*(?P<exp>[^()]*)\)\s*$", re.S)
-
-
-def reading_for_compare(reading: str) -> str:
-    """A reading as compared: a transcription given with its expansion ('θυ̅ (= θεοῦ)') is compared in
-    the expanded form; the reading itself is reported verbatim."""
-    m = _EXPANSION_RE.match(str(reading or ""))
-    return m.group("exp") if m else str(reading or "")
+# ``reading_for_compare`` (a reading as compared: a transcription given with its expansion, ``θυ̅ (= θεοῦ)``, is
+# compared expanded; the reading itself is reported verbatim) is ``lemmatize.reading_for_compare``, imported
+# above, so that this check and ``compare`` read the same words; its expansion may hold parentheses (Mark 16:8).
 
 
 def _rival_evidence(g_pack: Any, lemma_id: Optional[int]) -> bool:
@@ -2429,6 +2735,7 @@ def lexical_diff(ctx: EnglishCheckContext, adopted: str, reading: str, prefer: I
                  methods: Optional[Counter] = None) -> Dict[str, Any]:
     """The lexical relation of the content words of ``adopted`` and ``reading`` (``LEXICAL_RELATIONS``).
 
+    The content words are ``_compared_content``'s (an unaccented ``εισ`` facing ``εἰς`` is that function word).
     Words with the same orthographic key (``gk_ortho``) pair off first and count as one word (resolved to the
     lemma either side resolved them to).  The relation is then read from the resolved lemma SETS of both sides
     and the unresolved words left over (see ``LEXICAL_SAME``).  Returns ``{relation, adopted_only,
@@ -2439,16 +2746,17 @@ def lexical_diff(ctx: EnglishCheckContext, adopted: str, reading: str, prefer: I
     (``adopted:<method>`` / ``reading:<method>``)."""
     pref = list(prefer)
 
-    def res(side: str, text: str) -> List[List[Any]]:
+    def res(side: str, tokens: List[Tuple[str, str]]) -> List[List[Any]]:
         out = []
-        for s, k in _content_tokens(text):
+        for s, k in tokens:
             lid, how = ctx.resolve_with_method(s, pref)
             if methods is not None:
                 methods["%s:%s" % (side, how)] += 1
             out.append([s, k, lid, False])            # surface, ortho key, lemma id, paired by spelling
         return out
-    a = res("adopted", adopted)
-    b = res("reading", reading)
+    ca, cb = _compared_content(adopted, reading)
+    a = res("adopted", ca)
+    b = res("reading", cb)
     for x in a:                                       # orthographically identical words are one word
         for y in b:
             if not y[3] and y[1] == x[1]:
@@ -3075,7 +3383,7 @@ def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook
 
     summary = _summary(slug, eb, verses, rows, findings, stats, pack_ok)
     summary["resolver"] = {
-        "lemmatizer": {k: v for k, v in ctx.lemmatizer_status.items() if k != "seconds"},
+        "lemmatizer": ctx.lemmatizer_report,          # no cache state (built / loaded / given, cache name)
         "prefix_fallback": ctx.prefix_fallback if ctx.statistical is not None else None,
         "words_by_method": dict(sorted(methods.items())),
         "note": "content words of the adopted text and of each content variant, counted once per variant "
@@ -3087,8 +3395,7 @@ def check_book(ctx_or_paths: Any, book: str, english: Optional[Union[EnglishBook
                                 "english_words": lexical_items,
                                 "groups_checked": stats.get("lexical_groups_checked", 0),
                                 "groups_with_hebrew": stats.get("lexical_groups_with_hebrew", 0),
-                                "bridge": ({k: v for k, v in ctx.bridge_status.items() if k != "seconds"}
-                                           if do_lexical and pack_ok else None),
+                                "bridge": ctx.bridge_report if do_lexical and pack_ok else None,
                                 "label": HEURISTIC}
     return EnglishBookReport(slug, eb, english_status, MappingProxyType(ct), tag, tuple(rows), tuple(findings),
                              MappingProxyType(summary), ctx.open_only)
@@ -3164,4 +3471,5 @@ __all__ = [
     "check_dir", "DISTRIBUTION_OPEN", "DISTRIBUTION_LOCAL", "SPELLING_SIMILARITY", "WEAK_NUMBER_KINDS",
     "EXTRA_GLOSSES", "lemma_gloss", "reading_for_compare", "english_base_witnesses", "english_common_words",
     "LEXICAL_SAME", "LEXICAL_DIFFERENT", "LEXICAL_UNDETERMINED", "LEXICAL_RELATIONS", "lexical_diff",
+    "USED_STATES", "STATUS_USED",
 ]

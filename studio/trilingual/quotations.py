@@ -1073,10 +1073,12 @@ def dump_swete_json(data: Mapping[str, Any]) -> str:
 
 
 def write_swete_json(data: Mapping[str, Any], path: Union[str, Path]) -> Path:
-    """Write a parsed table (``parse_swete_html``) to an explicit path (``dump_swete_json``)."""
+    """Write a parsed table (``parse_swete_html``) to an explicit path (``dump_swete_json``).  Written as bytes,
+    so the line ends are ``\\n`` on every platform (text mode would write CR LF on Windows and change the
+    table's sha256)."""
     p = Path(path)
     p.parent.mkdir(parents=True, exist_ok=True)
-    p.write_text(dump_swete_json(data), encoding="utf-8")
+    p.write_bytes(dump_swete_json(data).encode("utf-8"))
     return p
 
 

@@ -24,6 +24,7 @@ import gzip
 import hashlib
 import json
 import os
+import shutil
 import sys
 import tempfile
 import unicodedata
@@ -57,6 +58,11 @@ from studio.trilingual import exports, mapping, pack  # noqa: E402
 from studio.trilingual import keyed_apparatus as K  # noqa: E402
 from studio.trilingual import lemmatize as L  # noqa: E402
 from studio.trilingual.versions import registry as R  # noqa: E402
+
+
+def tearDownModule() -> None:
+    # the sandbox holds the Studio folders and, without CTS_TRILINGUAL_TEST_CACHE, the real-data caches (disk)
+    shutil.rmtree(_SANDBOX, ignore_errors=True)
 
 
 def _nfc(s: str) -> str:
@@ -541,6 +547,10 @@ class LineEndingCacheTests(unittest.TestCase):
         self.assertGreater(fl["exports"]["greek"]["files"], 0)
         self.assertEqual(len(fl["pack_manifest_sha256"]), 64)
         self.assertNotIn("bytes", json.dumps(fl))
+        # the pack files' DECOMPRESSED payload digests, as bridge.source_info records them (owner's cache check,
+        # 5 Dec 2026): equal for the re-compressed pack files
+        self.assertEqual(fl["pack_files"], B.source_info(self.pack["lf"])["pack_files"])
+        self.assertTrue(fl["pack_files"]["saints-concordance-grc.json.gz"])
         cache = self.root / "lem.json.gz"
         built = L.Lemmatizer.build_or_load(self.reader["lf"], self.pack["lf"], cache)
         with mock.patch.object(L.Lemmatizer, "train", side_effect=AssertionError("retrained")):
@@ -1630,23 +1640,57 @@ def check_apparatus_invariants(tc, ap, where=()):
         tc.assertEqual(u["lexical_basis"], C.LEXICAL_BASIS, w)
         rs = u["readings"]
         tc.assertGreaterEqual(len(rs), 2, w)
-        sets = [frozenset(r["lemma_ids"]) for r in rs]
+        # content lemmas counted with repeats (review of 5 Dec 2026: a repeated word is a difference)
+        bags = [frozenset({**{lem: 1 for lem in r["lemmas"]},
+                           **{x["lemma"]: x["count"] for x in r["repeated_lemmas"]}}.items()) for r in rs]
+        pairs = u["orthographic_pairs"]
         for r in rs:
             tc.assertEqual(len(r["lemmas"]), len(r["lemma_ids"]), w)
             tc.assertTrue(set(r["distinct_lemmas"]) <= set(r["lemmas"]), w)
             tc.assertTrue(set(r["unresolved_content_tokens"]) <= set(r["unresolved_tokens"]), w)
+            tc.assertTrue({x["lemma"] for x in r["repeated_lemmas"]} <= set(r["lemmas"]), w)
+            tc.assertTrue(all(x["count"] > 1 for x in r["repeated_lemmas"]), w)
+        for x in pairs:  # a resolved word against an unresolved one or a function word, never two content lemmas
+            other = rs[x["other_reading"]]
+            # the compared text: the expansion of a reading written 'raw (= expansion)'
+            other_toks = L.tokenize("greek", L.reading_for_compare(other["reading"]))
+            pieces = x["other_token"].split(" ")
+            tc.assertIn(x["basis"], ("orthographic_key", "same_letters", "word_division", "near_spelling"), w)
+            if x["basis"] == "orthographic_key":
+                tc.assertIn(x["other_token"], other["unresolved_content_tokens"], w)
+                tc.assertEqual(C._ortho_key(x["other_token"]), C._ortho_key(x["token"]), w)
+            elif x["basis"] == "same_letters":
+                tc.assertTrue(L.is_greek_function_token(x["other_token"]), w)
+                tc.assertIn(x["other_token"], other_toks, w)
+                tc.assertEqual(L.greek_bare(x["other_token"]), L.greek_bare(x["token"]), w)
+            elif x["basis"] == "word_division":         # 2 or 3 adjacent words of the other reading join to it
+                tc.assertTrue(2 <= len(pieces) <= C.LEXICAL_DIVISION_MAX_WORDS, w)
+                tc.assertTrue(any(other_toks[i:i + len(pieces)] == pieces for i in range(len(other_toks))), w)
+                tc.assertEqual(C._ortho_key("".join(pieces)), C._ortho_key(x["token"]), w)
+                for t in pieces:
+                    tc.assertTrue(t in other["unresolved_content_tokens"] or L.is_greek_function_token(t), w)
+            else:                                       # near_spelling: a lone unmarked preposition
+                tc.assertEqual(other_toks, [x["other_token"]], w)
+                tc.assertIn(L.greek_bare(x["other_token"]), C.LEXICAL_FRAGMENT_FORMS, w)
+                tc.assertEqual((C._accent(x["other_token"]), C._breathing(x["other_token"])), (None, None), w)
+            tc.assertIn(x["lemma"], rs[x["reading"]]["lemmas"], w)
         if rel == C.LEX_DIFFERENT:
-            tc.assertGreater(len(set(sets)), 1, w)
+            tc.assertGreater(len(set(bags)), 1, w)
             tc.assertIn(u["difference_confirmed"], (True, False), w)
         else:
-            tc.assertEqual(len(set(sets)), 1, w)
+            if not pairs:
+                tc.assertEqual(len(set(bags)), 1, w)
             tc.assertIsNone(u["difference_confirmed"], w)
+        if rel == C.LEX_SAME:
+            tc.assertEqual((u["undetermined_tokens"], pairs), ([], []), w)
         if rel == C.LEX_UNDETERMINED:
-            tc.assertTrue(u["undetermined_tokens"], w)
+            tc.assertTrue(u["undetermined_tokens"] or pairs, w)
         else:
             tc.assertEqual(u["undetermined_tokens"], [], w)
         if any(r["distinct_lemmas"] for r in rs):
-            tc.assertEqual(rel, C.LEX_DIFFERENT, w)      # an exclusive lemma is always a different set
+            # an exclusive lemma is a difference, unless the readings that lack it hold an unresolved word spelt
+            # like it (orthographic pair): then the unit is undetermined
+            tc.assertIn(rel, (C.LEX_DIFFERENT, C.LEX_UNDETERMINED) if pairs else (C.LEX_DIFFERENT,), w)
 
 
 @unittest.skipUnless(_HAVE_EXPORTS and _HAVE_PACK, "committed chapter exports / Concordance pack not found")

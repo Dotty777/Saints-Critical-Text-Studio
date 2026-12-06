@@ -5,8 +5,10 @@ What it learns from
     the Concordance-pack lemma set of the Saints.Bible verse it maps to (``pack``; postings are filed under
     Saints numbering).  Only mapping rows with cardinality ``'1'`` and status ``'aligned'``
     (``mapping.saints_row``) are used, so every training verse is one whole source verse paired with one
-    Saints verse.  The pack indexes content words only, so function words have no lemma to learn and stay
-    unresolved.
+    Saints verse.  The pack has no lemma for the article, the pronouns, the conjunctions and most particles,
+    so those stay unresolved; it does index the prepositions (pos ``PREP``) and ``ἰδού``, so those resolve.
+    Whether a Greek token is a function word is decided from its form (``is_greek_function_token``), never
+    from whether it resolved.
 
 Forms (normalisation per language; Greek and Hebrew define a second, less specific level, but by default
 only the FIRST level resolves: ``use_fallback_levels`` = 0, see ``DEFAULT_PARAMS`` for the measurement)
@@ -27,18 +29,51 @@ Decision rule for one form at one level (``params`` holds the numbers; all are s
 
     * bare-form prefix guard: the guard keys of the lemma headword and of the form share a stem prefix of at
       least 3 characters (Greek also after a one-letter augment, or when only the initial vowel differs:
-      temporal augment; Latin/Greek lemmas shorter than 4 letters need ``min(3, max(2, len-1))``); Hebrew
-      compares consonants with the matres lectionis (vav, yod) removed: the first 3 letters of the lemma's
-      stem (final he of weak roots and plural -im/-ot dropped, at least 2 letters) must occur in the form;
+      temporal augment; Latin/Greek lemmas shorter than 4 letters need ``min(3, max(2, len-1))``); a Greek
+      function-word lemma key shorter than 4 letters (the prepositions ``ἐν``, ``ἐπί``, ``ἐκ``; a key in
+      ``GREEK_FUNCTION_FORMS``) must also share its prefix from the form's first letter (no augment variant)
+      and the form may run on past the shared prefix by at most ``min(3, len(lemma key))`` letters
+      (``GREEK_SHORT_LEMMA_RUN_ON``), so ``ἐπέθηκαν`` is not ``ἐπί`` and ``κεκλωσμένης`` is not ``ἐκ`` (review
+      of 5 Dec 2026); a short Greek content key (``γῆ``, ``νύξ``, ``λύω``) has no run-on bound (``νύκτας`` ->
+      ``νύξ``) and shares its prefix from the form's first letter or past a syllabic ``ε-`` augment only
+      (``ἔλυσεν`` -> ``λύω``), so ``ἀπαγγειλάτωσαν`` / ``σπαρῇ`` are not ``πᾶς`` and ``Θανθάν`` is not ``ἄνω``;
+      Hebrew compares consonants with the matres
+      lectionis (vav, yod) removed: the first 3 letters of the lemma's stem (final he of weak roots and plural
+      -im/-ot dropped, at least 2 letters) must occur in the form;
     * high-confidence set (suppletive / irregular forms: ``εἶπεν`` -> ``λέγω``, ``fecit`` -> ``facio``):
       ``count(form, lemma) >= hc_support``, ``share >= hc_share``, lift ``share / P(lemma) >= hc_lift`` and
-      the best OTHER lemma's share (any lemma, guard or not) ``<= hc_runner_up``.
+      the best OTHER lemma's share (any lemma, guard or not) ``<= hc_runner_up``.  A Greek function word
+      (``is_greek_function_token``, or an elided one: ``ἀνθ'``) never takes a lemma that is not itself a function
+      word through this set: it learns collocations there (``μοί`` / ``Οὗτός`` -> ``εἰμί``), not forms.
 
+    A Greek content word never takes a function-word lemma (a lemma whose headword ``is_greek_function_token``:
+    the proper prepositions, ``ἔμπροσθεν``, ``ἐνώπιον``, ``ἰδού``) through either guard: ``εἰσι`` is not ``εἰς``,
+    ``ἐπιστῇ`` not ``ἐπί``, ``τάχει`` (of ``ἐν τάχει``) not ``ἐν``, ``ἀναστῆτε`` not ``ἀνά``, the names ``Ἔναβ`` /
+    ``Ἐνώ`` not ``ἐν`` (review of 5 Dec 2026; the pack's ``content`` flag is true even for ``ἀπό``, so the
+    headword's form decides; so the adjective forms ``ἐνωπίῳ`` / ``ἐνώπιος`` stay unresolved, not the preposition
+    ``ἐνώπιον``, which ``compare.lexical_relation`` sets aside as a function word).  The pack's other prepositions
+    (pos ``PREP``, headword not a function word: ``ἔξω``, ``ἐπάνω``, ``ἀπέναντι``, ``ἕνεκα``) are content words,
+    but a prefix match with one of them is refused when the form runs on past the shared stem by more than
+    ``GREEK_SHORT_LEMMA_RUN_ON`` letters (``ἐξέθρεψας`` is not ``ἔξω``, ``πεπαλαιωμένα`` not ``ἐπάνω``; ``ἕνεκεν``
+    -> ``ἕνεκα``, ``ὄπισθε`` -> ``ὄπισθεν`` are kept).
     The best passing candidate wins (share, then guard strength, then count); a runner-up that also passes
     within ``ambiguity_margin`` of the winner's share and with the same guard strength makes the form
-    ambiguous -> unresolved.  A form never seen in training falls back to the lemma headword index (the form
-    equals the normalised headword of exactly ONE lemma of the language) -> method ``headword``.  Anything
-    else is ``None``: unresolved stays unresolved, never guessed.
+    ambiguous -> unresolved.  So does a Greek candidate that only a rule of cache ``VERSION`` 3 to 5 refused (the
+    short-key rules, the function-word rules, the run-on rule for the other prepositions) when, under the
+    ``VERSION`` 2 rule, it tied with the winner (share within the margin, the same guard and strength) and the
+    winner has fewer than ``hc_support`` training verses: refusing one side of a tie is no evidence for the other
+    (``ἀποστήσῃ`` tied ``ἀπό`` with ``ἀποκτείνω``; ``Ἐνώ`` / ``Νεισά`` stay unresolved, not ``Ωνω``'s rival ``ἐν``
+    or ``σεισμός``), while from ``hc_support`` verses on the share is evidence (``ἐπιθήσουσιν``, 20 verses:
+    ``ἐπιτίθημι``).  A form never seen in training falls back to the lemma headword index (the form
+    equals the normalised headword of exactly ONE lemma of the language) -> method ``headword``.  For Greek
+    that fallback is refused (``headword_allowed``) to an accented function word (``ὡς``, ``ἅ``) and to a
+    lower-case token with no accent or breathing: the unaccented manuscript transcriptions of the NT
+    apparatus (``ως``, ``ω``, ``α`` are ὡς, ᾧ, ἅ, not the name Ως or the letters omega and alpha; ``αλα``,
+    ``ιδια``, ``μεγαλα``) match the many unaccented transliterated names of the pack (Ως, Αλα, Ιδια, Μεγαλα),
+    which they almost never are; nor to an unmarked capitalised token of two or more letters whose bare form is
+    a function form (``Ως``, ``Ιν`` = ἵν'), nor to an unmarked token in capitals throughout (``ΑΛΑ``, a majuscule
+    transcription); such a token keeps the reason ``unseen``.  A diaeresis or an overline alone is no mark.
+    Anything else is ``None``: unresolved stays unresolved, never guessed.
 
 Determinism
     Training iterates books, rows and forms in sorted order and breaks every tie on the lemma id, so two
@@ -46,21 +81,27 @@ Determinism
 
 Cache
     ``Lemmatizer.save(path)`` writes JSON (gzip when the path ends in ``.gz``) holding the decision tables, the
-    parameters, a fingerprint of the inputs (``fingerprint``: the cache algorithm version, the text sha256 of the
-    pack manifest, per language the count and a rollup of the text digests of the export chapter files, all
-    line-ending independent) and the measured statistics.  ``build_or_load(..., cache_path=)`` reuses
-    a cache whose fingerprint and parameters match and otherwise retrains and rewrites it.  Nothing is written
-    unless the caller passes a path; there is no default cache location inside the repository.
+    parameters, a fingerprint of the inputs taken before training (``fingerprint``: the cache algorithm version,
+    the text sha256 of the pack manifest, the text digest of each pack file's decompressed payload read afresh at
+    each call, a digest of the lemmas and postings the pack object holds per language, per language the count and
+    a rollup of the text digests of the export chapter files, all independent of line endings and of gzip bytes)
+    and the measured statistics.  ``build_or_load(..., cache_path=)`` reuses
+    a cache whose fingerprint and parameters match (the reused model then carries the current fingerprint) and
+    otherwise, or when the cache cannot be read (corrupt, nested too deeply, of the wrong shape, short of a trained
+    language, level or entry), retrains and
+    rewrites it; the model's ``cache_status`` says which (``loaded`` / ``built`` / ``built_not_saved`` /
+    ``built_no_cache``).  Nothing is written unless the caller passes a path; there is no default cache location
+    inside the repository.
 
-Measured numbers (resolution rate, hold-out precision estimate) come from ``evaluate_holdout`` and are
-reported by the caller together with the inputs they were measured on.  Measured with the default parameters
-on the committed exports + pack (5 Dec 2026; hold-out = Saints verses with verse number % 10 == 0, trained on
-the rest): token resolution rate / precision estimate Greek 0.520 / 0.995 (54,795 tokens), Hebrew
-0.627 / 0.987 (24,416), Latin 0.521 / 0.998 (47,754).  Unresolved tokens are mostly function words, which
-the pack does not index.  No OSHB / MorphHB morphology is
-present in this checkout (``studio.lexica.hebrew.corpora_available()`` is False), so the precision estimate
-is a hold-out estimate against the pack's own verse lemma sets, an upper bound for token precision (a wrong
-lemma that happens to occur elsewhere in the same verse counts as right).
+Measured numbers (resolution rate, hold-out precision estimate) come from ``evaluate_holdout`` and are reported
+by the caller together with the inputs they were measured on.  Measured with the default parameters on the
+committed exports + pack (5 Dec 2026; hold-out = Saints verses with verse number % 10 == 0, trained on the
+rest): token resolution rate / precision estimate Greek 0.519 / 0.996 (54,795 tokens, ``VERSION`` 5 and 6:
+28,459 resolved, 28,451 at ``VERSION`` 4; 0.520 / 0.995 before ``VERSION`` 3), Hebrew 0.627 / 0.987 (24,416), Latin
+0.521 / 0.998 (47,754).  Unresolved tokens are mostly function words, which the pack does not index.  No OSHB /
+MorphHB morphology is present in this checkout (``studio.lexica.hebrew.corpora_available()`` is False), so the
+precision estimate is a hold-out estimate against the pack's own verse lemma sets, an upper bound for token
+precision (a wrong lemma that happens to occur elsewhere in the same verse counts as right).
 """
 
 from __future__ import annotations
@@ -71,6 +112,7 @@ import json
 import os
 import re
 import unicodedata
+import zlib
 from collections import Counter, defaultdict
 from dataclasses import dataclass
 from pathlib import Path
@@ -80,8 +122,23 @@ from .pack import cache_rights, same_cache_source
 from .refs import LANGS, PRESENT, STATUS_ALIGNED, books as all_books, norm_lang
 
 SCHEMA = "saints-trilingual-lemmatizer/v1"
-#: Cache algorithm version, part of the cache fingerprint (2: line-ending independent fingerprint, 6 Dec 2026).
-VERSION = 2
+#: ``Lemmatizer.cache_status`` after ``build_or_load``: the cache was reused; trained and the cache written;
+#: trained but the cache could not be written (a file held open on Windows, a read-only folder); trained, no path.
+CACHE_LOADED = "loaded"
+CACHE_BUILT = "built"
+CACHE_BUILT_NOT_SAVED = "built_not_saved"
+CACHE_BUILT_NO_CACHE = "built_no_cache"
+#: Cache algorithm version, part of the cache fingerprint (2: line-ending independent fingerprint, 6 Dec 2026;
+#: 3: Greek prefix guard for short lemma keys, no high-confidence content lemma for a function word, headword
+#: fallback refused to function-word forms and to lower-case tokens, and the pack files' payload digests in the
+#: fingerprint, so a pack corrected under an unchanged manifest retrains the cache; 4: a Greek content word never
+#: takes a function-word lemma, and a candidate refused only by a rule added in version 3 or 4 still makes a
+#: version-2 tie ambiguous; 5: ἀνά, πρό, ἀμφί and ἔμπροσθε are function words and ὤ is ὦ, the pack's other
+#: prepositions (pos PREP) refuse a prefix match that runs on, and a refused rival keeps a tie ambiguous only below
+#: hc_support training verses; 6: the fingerprint, taken before training, also digests the pack data the pack
+#: object holds (``pack_data``), and a cache must cover the trained languages and levels; the tables are those of
+#: version 5).
+VERSION = 6
 LABEL = "statistical"
 
 #: Levels of each language, most specific first.
@@ -209,16 +266,43 @@ def tokenize(lang: str, text: str) -> List[str]:
     return [m.group(0) for m in _LAT_TOKEN_RE.finditer(_nfc(_strip_marks(text)))]
 
 
-#: Bare forms (``greek_bare``) of Greek function words: article, pronouns, particles, prepositions,
-#: conjunctions (moved here from ``quotations``, which re-exports it unchanged).  The pack indexes content
-#: words only, so these never resolve; callers use the list to tell an unresolved CONTENT word from a
-#: function word.
+def reading_for_compare(reading: str) -> str:
+    """The text of an apparatus reading that is compared (tokenised): a transcription given with its expansion,
+    ``raw (= expansion)`` (``θυ̅ (= θεοῦ)``, ``παντοτε κε̅ (= παντοτε κύριε)``), is compared in its expanded form,
+    so each word counts once; any other reading as it stands (the reading itself is reported verbatim).  The
+    expansion is the last parenthesised group of the reading when it ends the reading and opens with ``=``;
+    parentheses inside it may nest (the shorter ending of Mark 16).  Shared with ``english.reading_for_compare``
+    (same result for every reading without nested parentheses in its expansion)."""
+    s = str(reading or "")
+    t = s.rstrip()
+    if not t.endswith(")"):
+        return s
+    depth = 0
+    for i in range(len(t) - 1, -1, -1):
+        if t[i] == ")":
+            depth += 1
+        elif t[i] == "(":
+            depth -= 1
+            if depth == 0:
+                inner = t[i + 1:-1].lstrip()
+                return inner[1:].strip() if inner.startswith("=") else s
+    return s
+
+
+#: Bare forms (``greek_bare``) of Greek function words: article, pronouns, particles, the eighteen proper
+#: prepositions (``ἀνά``, ``πρό`` and ``ἀμφί`` since cache ``VERSION`` 5, review of 5 Dec 2026) and ``ἔμπροσθεν`` /
+#: ``ἐνώπιον`` (also ``ἔμπροσθε``, without the movable nu), conjunctions (moved here from ``quotations``, which
+#: re-exports it unchanged).  The pack has no lemma for most of them, but it does index the prepositions (pos
+#: ``PREP``) and ``ἰδού``, so those resolve: callers decide function words by form (``is_greek_function_token``),
+#: never by whether a token resolved.  The pack's other ``PREP`` lemmas (improper prepositions that are also
+#: adverbs: ``ἔξω``, ``ἐπάνω``, ``ἕνεκα``, ``ἐναντίον`` ...) are content words here.
 GREEK_FUNCTION_FORMS = frozenset(greek_bare(w) for w in """
 ὁ ἡ τό τοῦ τῆς τῷ τῇ τόν τήν οἱ αἱ τά τῶν τοῖς ταῖς τούς τάς
 καί δέ δ τε γάρ οὖν ἀλλά ἀλλ ἤ εἰ ἐάν ἄν ὅτι ἵνα ὡς ὥσπερ καθώς ἕως ὅπως ὅταν ὅτε μέν μή μηδέ οὐ οὐκ οὐχ οὐδέ
 οὔτε μήτε εἴτε διό διότι ὅθεν ἄρα γε ἐπεί ἐπειδή πλήν ὅπου μήποτε ἄχρι μέχρι ἰδού
 ἐν εἰς ἐκ ἐξ ἀπό ἀπ ἀφ πρός ἐπί ἐπ ἐφ διά δι κατά κατ καθ μετά μετ μεθ περί ὑπό ὑπ ὑφ ὑπέρ παρά παρ σύν ἀντί ἀντ
-ἔμπροσθεν ἐνώπιον
+ἀνά πρό ἀμφί
+ἔμπροσθεν ἔμπροσθε ἐνώπιον
 ἐγώ μου μοι με ἐμοῦ ἐμοί ἐμέ ἡμεῖς ἡμῶν ἡμῖν ἡμᾶς σύ σου σοι σε σοῦ σοί σέ ὑμεῖς ὑμῶν ὑμῖν ὑμᾶς
 αὐτός αὐτοῦ αὐτῷ αὐτόν αὐτή αὐτῆς αὐτῇ αὐτήν αὐτό αὐτοί αὐτῶν αὐτοῖς αὐτούς αὐταῖς αὐτάς αὐτά
 ὅς ἥ ὅ οὗ ᾧ ὅν ἧς ᾗ ἥν οἵ αἵ ἅ ὧν οἷς οὕς αἷς ἅς ὅστις ἥτις οἵτινες αἵτινες
@@ -231,11 +315,99 @@ GREEK_FUNCTION_FORMS = frozenset(greek_bare(w) for w in """
 #: a lexical comparison of readings (``compare.lexical_relation``) counts them as content words.
 GREEK_NEGATION_FORMS = frozenset(greek_bare(w) for w in "οὐ οὐκ οὐχ οὐχί μή μηδέ οὐδέ οὔτε μήτε".split())
 
+#: Accented forms (``greek_accented``) of content words whose bare form is that of a function word: forms of
+#: εἰμί (``ἦν`` is not ``ἥν``, ``εἶ`` not ``εἰ``, ``ᾖ`` / ``ἦ`` not ``ἡ`` / ``ἤ``, ``ὤν`` / ``ὄν`` not ``ὧν`` /
+#: ``ὅν``), εἷς / ἕν 'one' (not ``εἰς`` / ``ἐν``), ἕξ 'six' (not ``ἐξ``), ἄλλα 'others' (not ``ἀλλά``), οὖς 'ear'
+#: (not ``οὕς``), ἀρά 'curse' (not ``ἄρα``), ὦ and its accent variant ὤ (smooth breathing: not ``ᾧ``), Δία,
+#: accusative of Ζεύς (not ``διά``; Acts 14:12).
+#: These were the collisions among the apparatus tokens of the committed exports (5 Dec 2026); any other spelling
+#: of a function form, also an unusual accent (``τήσ``, ``αὑτοῦ``, ``ἐκείνῃ``), stays a function word.
+GREEK_FUNCTION_HOMOGRAPHS = frozenset(greek_accented(w)
+                                      for w in "ἦν εἶ ᾖ ᾖς ἦς ἦ ὤν ὄν ὦ ὤ εἷς ἕν ἕξ ἄλλα οὖς ἀρά Δία".split())
+
+#: Accented forms of function words whose bare form is that of a negation: ``οὗ`` 'of which, where' (not ``οὐ``;
+#: 119 apparatus tokens of the committed exports, 5 Dec 2026).
+GREEK_NEGATION_HOMOGRAPHS = frozenset(greek_accented(w) for w in "οὗ".split())
+
 
 def is_greek_content_token(token: str) -> bool:
     """True unless ``token`` is a Greek function word (``GREEK_FUNCTION_FORMS``); negations count as content."""
     key = greek_bare(token)
     return bool(key) and (key not in GREEK_FUNCTION_FORMS or key in GREEK_NEGATION_FORMS)
+
+
+def is_greek_function_token(token: str) -> bool:
+    """True when ``token`` is a Greek function word: its bare form is in ``GREEK_FUNCTION_FORMS``, it is not a
+    negation (negations count as content; ``οὗ`` is not one, ``GREEK_NEGATION_HOMOGRAPHS``) and its accented form
+    is not one of the content words with those letters (``GREEK_FUNCTION_HOMOGRAPHS``: ``ἦν``, ``εἷς``, ``ἕν``,
+    ``ἕξ`` ...).  Judged by form only, whether or not the token resolved to a lemma (the pack indexes the
+    prepositions)."""
+    key = greek_bare(token)
+    if not key or key not in GREEK_FUNCTION_FORMS:
+        return False
+    if key in GREEK_NEGATION_FORMS:
+        return greek_accented(token) in GREEK_NEGATION_HOMOGRAPHS
+    return greek_accented(token) not in GREEK_FUNCTION_HOMOGRAPHS
+
+
+#: The marks of an accented Greek text, after NFD: grave, acute, circumflex, smooth and rough breathing, iota
+#: subscript (a koronis decomposes to the smooth breathing, a dialytika-tonos to diaeresis + acute).  Not the
+#: diaeresis alone, nor the overline of a nomen sacrum (``θυ̅``) or other combining marks of a transcription.
+_GREEK_ACCENT_MARKS = frozenset("\u0300\u0301\u0342\u0313\u0314\u0345")
+
+
+def _has_greek_marks(token: str) -> bool:
+    """Whether ``token`` carries an accent, a breathing or an iota subscript (``_GREEK_ACCENT_MARKS``): an accented
+    text's word, not an unaccented transcription (``ϊδια`` with a diaeresis only, ``θυ̅`` with an overline only,
+    are unmarked)."""
+    return any(ch in _GREEK_ACCENT_MARKS for ch in _nfd(token))
+
+
+#: Movable letters of the orthographic key (``greek_ortho_key``) and the elided forms it restores.
+_ORTHO_APOSTROPHES = "’'ʼ᾽᾿̓ʼ"
+_ORTHO_ELIDED = {"δ": "δε", "απ": "απο", "αφ": "απο", "επ": "επι", "εφ": "επι", "κατ": "κατα", "καθ": "κατα",
+                 "μετ": "μετα", "μεθ": "μετα", "παρ": "παρα", "υπ": "υπο", "υφ": "υπο", "αλλ": "αλλα", "αντ": "αντι",
+                 "ανθ": "αντι", "δι": "δια", "ουδ": "ουδε", "μηδ": "μηδε", "τ": "τε", "γ": "γε", "εστ": "εστι",
+                 "εφεστ": "εφεστι", "ουτ": "ουτε", "μητ": "μητε", "ιν": "ινα"}
+_ORTHO_ASSIMILATION = (("νγ", "γγ"), ("νκ", "γκ"), ("νχ", "γχ"), ("νξ", "γξ"), ("νμ", "μμ"), ("νπ", "μπ"),
+                       ("νβ", "μβ"), ("νφ", "μφ"), ("νψ", "μψ"), ("νλ", "λλ"), ("νρ", "ρρ"))
+
+
+def greek_ortho_key(token: str, keep_double_liquids: bool = False) -> str:
+    """Orthographic key of one Greek word (heuristic): no accents, breathings, iota subscripts or diaeresis,
+    lower case, final sigma -> sigma; elision restored (``ἀπ’`` -> απο); ``οὐκ`` / ``οὐχ`` -> ου; final sigma of
+    ``οὕτως`` / ``μέχρις`` / ``ἄχρις`` and a movable nu after ε / ι dropped; nasal assimilation (νγ -> γγ ...);
+    itacism (ει, η, οι, υ, υι -> i; αι, ε -> e; ο, ω -> o; ηυ -> ευ); doubled letters single.  Two words with
+    the same key may differ in spelling only (``Ἰεσσαί`` / ``ιεσσε``, ``Θάρα`` / ``Θάῤῥα``), but the key also
+    merges different words (``λιμοί`` / ``λοιμοί``, ``ἔστη`` / ``ἐστί``): it never decides that two words
+    are the same.  With the default arguments it equals ``english.gk_ortho`` for every token.
+    ``keep_double_liquids`` keeps λλ and νν apart from λ and ν (``ἐγεννήθη`` / ``ἐγενήθη``, ``βάλλω`` /
+    ``ἔβαλον``: tense and word distinctions, AGENTS.md rule 16)."""
+    t = _nfc("".join(ch for ch in _nfd(str(token)) if not unicodedata.combining(ch))).lower().replace("ς", "σ")
+    t = "".join(ch for ch in t if ch.isalpha() or ch in _ORTHO_APOSTROPHES)
+    if t and t[-1] in _ORTHO_APOSTROPHES:
+        stem = t.rstrip(_ORTHO_APOSTROPHES)
+        t = _ORTHO_ELIDED.get(stem, stem)
+    t = "".join(ch for ch in t if ch not in _ORTHO_APOSTROPHES)
+    if t in ("ουκ", "ουχ"):
+        t = "ου"
+    if t in ("ουτωσ", "μεχρισ", "αχρισ"):
+        t = t[:-1]
+    for a, b in _ORTHO_ASSIMILATION:
+        t = t.replace(a, b)
+    t = t.replace("ηυ", "ευ").replace("ου", "U").replace("αυ", "A").replace("ευ", "E")
+    for a in ("ει", "οι", "υι"):
+        t = t.replace(a, "i")
+    t = t.replace("αι", "e")
+    t = t.translate(str.maketrans({"η": "i", "ι": "i", "υ": "i", "ε": "e", "ο": "o", "ω": "o"}))
+    t = t.replace("U", "ου").replace("A", "αυ").replace("E", "ευ")
+    if len(t) > 2 and t.endswith("ν") and t[-2] in "ei":
+        t = t[:-1]
+    if keep_double_liquids:
+        t = t.replace("λλ", "L").replace("νν", "N")
+        t = re.sub(r"(.)\1+", r"\1", t)
+        return t.replace("L", "λλ").replace("N", "νν")
+    return re.sub(r"(.)\1+", r"\1", t)
 
 
 def form_key(lang: str, level: str, token: str) -> str:
@@ -281,6 +453,17 @@ def _heb_stem(lemma_cons: str) -> str:
     return core
 
 
+#: Greek function-word lemma keys shorter than 4 letters (the prepositions the pack indexes: ``ἐν``, ``ἐπί``,
+#: ``ἀπό``, ``ἐκ``, ``εἰς``, ``διά``, ``σύν``; a key in ``GREEK_FUNCTION_FORMS``): the most letters a form may run
+#: on past the shared prefix (and no more than the key's length).  Short CONTENT keys (``γῆ``, ``νύξ``, ``ἔχω``,
+#: ``ῥέω``, ``θύω``) have no run-on bound, since their inflected forms run on (``νύκτας``, ``ῥέουσαν``), but
+#: they match only from the form's first letter or past a syllabic ``ε-`` augment (``ἔλυσεν``): the other
+#: one-letter shifts matched two letters inside unrelated words (``σπαρῇ`` -> ``πᾶς``, ``Ἰραμεήλ`` -> ``Ραμ``).
+#: On the hold-out (module docstring) that restriction drops 3 of 28,467 Greek resolutions, all wrong by the proxy;
+#: it also loses the aorist stem ``σχ-`` of ``ἔχω`` (``σχῶμεν``).
+GREEK_SHORT_LEMMA_RUN_ON = 3
+
+
 def prefix_guard(lang: str, form_guard: str, lemma_guard: str) -> int:
     """Guard strength (0 = fails): length of the shared stem between a form and a lemma headword, both
     given as ``guard_key``s.  See the module docstring for the rule of each language."""
@@ -301,15 +484,70 @@ def prefix_guard(lang: str, form_guard: str, lemma_guard: str) -> int:
     need = 3 if len(lemma_guard) >= 4 else min(3, max(2, len(lemma_guard) - 1))
     best = _lcp(form_guard, lemma_guard)
     if lang == "greek":
+        if len(lemma_guard) < 4 and lemma_guard in GREEK_FUNCTION_FORMS:
+            # a short function-word lemma key (ἐν, ἐπί, ἐκ): prefix from the first letter only, bounded run-on
+            run_on = len(form_guard) - best
+            return best if best >= need and run_on <= min(GREEK_SHORT_LEMMA_RUN_ON, len(lemma_guard)) else 0
+        if len(lemma_guard) < 4:
+            # a short content key (γῆ, λύω): from the first letter or past a syllabic ε- augment only
+            if form_guard[:1] == "ε" and lemma_guard[:1] != "ε":
+                best = max(best, _lcp(form_guard[1:], lemma_guard))
+            return best if best >= need else 0
         best = max(best, _lcp(form_guard[1:], lemma_guard))            # syllabic augment / reduplication vowel
         if form_guard[:1] != lemma_guard[:1]:
             best = max(best, _lcp(form_guard[1:], lemma_guard[1:]))   # temporal augment (α- -> η-)
     return best if best >= need else 0
 
 
+def _greek_prefix_guard_v2(form_guard: str, lemma_guard: str) -> int:
+    """The Greek prefix guard of cache ``VERSION`` 2 (2bebbc3): every key, short or long, also matches past a
+    one-letter augment and with a differing first letter.  Not used to resolve anything: ``_decide`` uses it only
+    to find the candidates that a later rule refused, which stay rivals of the ambiguity test."""
+    if not form_guard or not lemma_guard:
+        return 0
+    need = 3 if len(lemma_guard) >= 4 else min(3, max(2, len(lemma_guard) - 1))
+    best = max(_lcp(form_guard, lemma_guard), _lcp(form_guard[1:], lemma_guard))
+    if form_guard[:1] != lemma_guard[:1]:
+        best = max(best, _lcp(form_guard[1:], lemma_guard[1:]))
+    return best if best >= need else 0
+
+
+def _is_greek_function_form(form: str) -> bool:
+    """A Greek function word by form (``is_greek_function_token``), or an elided one whose bare key the
+    orthographic key restores to a function form that is not a negation (``ἀνθ'`` = ἀντί, ``ἵν'`` = ἵνα; not
+    ``οὐδ'``; ``_ORTHO_ELIDED``)."""
+    full = _ORTHO_ELIDED.get(greek_bare(form))
+    return is_greek_function_token(form) or (full in GREEK_FUNCTION_FORMS and full not in GREEK_NEGATION_FORMS)
+
+
 # ---------------------------------------------------------------------------------------------------
 # Model
 # ---------------------------------------------------------------------------------------------------
+
+def _is_entry(e: Any) -> bool:
+    """A decision-table entry as ``_decide`` writes it: [int or None, number, int, str] (JSON types; no bool)."""
+    return (type(e) is list and len(e) == 4 and (e[0] is None or type(e[0]) is int) and type(e[1]) in (int, float)
+            and type(e[2]) is int and type(e[3]) is str)
+
+
+def _is_id_list(v: Any) -> bool:
+    return type(v) is list and all(type(i) is int for i in v)
+
+
+def _check_shape(obj: Any, ok: Callable[[Any], bool], what: str) -> None:
+    """``{lang: {level: {str: value}}}`` with known languages and levels and ``ok(value)`` true, else ValueError."""
+    if not isinstance(obj, Mapping):
+        raise ValueError("lemmatizer cache: %s is not an object" % what)
+    for lang, levels in obj.items():
+        if lang not in LEVELS or not isinstance(levels, Mapping):
+            raise ValueError("lemmatizer cache: %s of an unknown language %r" % (what, lang))
+        for level, table in levels.items():
+            if level not in LEVELS[lang] or not isinstance(table, Mapping):
+                raise ValueError("lemmatizer cache: %s of an unknown level %r/%r" % (what, lang, level))
+            for key, value in table.items():
+                if type(key) is not str or not ok(value):
+                    raise ValueError("lemmatizer cache: %s %s/%s/%r has the wrong shape" % (what, lang, level, key))
+
 
 @dataclass(frozen=True)
 class Resolution:
@@ -342,9 +580,14 @@ class Lemmatizer:
                  stats: Optional[Mapping[str, Any]] = None) -> None:
         self.tables = {l: {lv: dict(t) for lv, t in levels.items()} for l, levels in tables.items()}
         self.headwords = {l: {lv: dict(t) for lv, t in levels.items()} for l, levels in headwords.items()}
-        self.params = dict(DEFAULT_PARAMS if params is None else params)
+        #: sorted by name, as ``to_dict`` writes them: a trained model (``DEFAULT_PARAMS`` order) and the same model
+        #: loaded from its cache then serialise their params to the same bytes wherever a product records them
+        #: (review of 6 Dec 2026: the English report and ``CompareContext.describe`` differed in key order only)
+        self.params = dict(sorted(dict(DEFAULT_PARAMS if params is None else params).items()))
         self.fingerprint = dict(fingerprint or {})
         self.stats = dict(stats or {})
+        #: how ``build_or_load`` produced this model (``CACHE_*``); None for a model made otherwise.  Not saved.
+        self.cache_status: Optional[str] = None
         self._memo: Dict[Tuple[str, str], Resolution] = {}
 
     # -- resolution ------------------------------------------------------------------------------------
@@ -369,6 +612,8 @@ class Lemmatizer:
         if seen:
             return Resolution(token, None, "unresolved", None, None, reason="seen_in_training_unsupported")
         heads = self.headwords.get(lang, {})
+        if not headword_allowed(lang, token):
+            return Resolution(token, None, "unresolved", None, None, reason="unseen")
         for level in LEVELS[lang][:1]:      # headword fallback only at the most specific level
             key = key_override[level] if key_override else form_key(lang, level, token)
             ids = heads.get(level, {}).get(key)
@@ -430,10 +675,24 @@ class Lemmatizer:
 
     @classmethod
     def from_dict(cls, d: Mapping[str, Any]) -> "Lemmatizer":
-        if d.get("schema") != SCHEMA:
-            raise ValueError("not a lemmatizer cache (schema %r)" % d.get("schema"))
-        return cls(d.get("tables") or {}, d.get("headwords") or {}, d.get("params"), d.get("fingerprint"),
-                   d.get("stats"))
+        """A model from ``to_dict`` output.  Raises ValueError for anything else, down to each table entry
+        (``[lemma id or None, share, support, guard]``) and each headword id list, so a cache that was edited or
+        damaged into another shape is retrained by ``build_or_load``, never reused and failing in ``resolve``.
+        ``tables`` and ``headwords`` must be present and be objects (``[]``, ``null`` or a missing key is not an
+        empty model); which languages they must hold is checked by ``build_or_load`` (``_covers``)."""
+        if not isinstance(d, Mapping) or d.get("schema") != SCHEMA:
+            raise ValueError("not a lemmatizer cache (schema %r)" % (d.get("schema") if isinstance(d, Mapping) else d))
+        tables, headwords = d.get("tables"), d.get("headwords")
+        for name, value in (("tables", tables), ("headwords", headwords)):
+            if not isinstance(value, Mapping):
+                raise ValueError("lemmatizer cache: %s is missing or not an object" % name)
+        for name, value in (("params", d.get("params")), ("fingerprint", d.get("fingerprint")),
+                            ("stats", d.get("stats"))):
+            if value is not None and not isinstance(value, Mapping):
+                raise ValueError("lemmatizer cache: %s is not an object" % name)
+        _check_shape(tables, _is_entry, "table entry")
+        _check_shape(headwords, _is_id_list, "headword ids")
+        return cls(tables, headwords, d.get("params"), d.get("fingerprint"), d.get("stats"))
 
     @classmethod
     def load(cls, path: Union[str, Path]) -> "Lemmatizer":
@@ -449,9 +708,15 @@ class Lemmatizer:
               params: Optional[Mapping[str, float]] = None,
               exclude_anchor: Optional[Callable[[int], bool]] = None) -> "Lemmatizer":
         """Learn the decision tables from ``reader`` (``exports.ExportsReader``) and ``pack``
-        (``pack.ConcordancePack``).  ``exclude_anchor(anchor) -> True`` leaves a Saints verse out (hold-out)."""
+        (``pack.ConcordancePack``).  ``exclude_anchor(anchor) -> True`` leaves a Saints verse out (hold-out).
+
+        The fingerprint is taken BEFORE training (review of 5 Dec 2026): a pack or export file corrected while
+        the model trains then leaves a fingerprint of the older inputs, so the next run retrains, never one of the
+        newer files over tables learnt from the older ones; and ``pack_data`` digests what ``pack`` holds, so a
+        pack object parsed before a correction on disk gives a fingerprint that no later run matches."""
         prm = dict(DEFAULT_PARAMS)
         prm.update(params or {})
+        fp = fingerprint(reader, pack, [norm_lang(l) for l in langs])
         tables: Dict[str, Dict[str, Dict[str, List[Any]]]] = {}
         heads: Dict[str, Dict[str, Dict[str, List[int]]]] = {}
         stats: Dict[str, Any] = {}
@@ -466,32 +731,111 @@ class Lemmatizer:
                            "forms": {lv: len(t) for lv, t in tables[lang].items()},
                            "resolved_forms": {lv: sum(1 for e in t.values() if e[0] is not None)
                                               for lv, t in tables[lang].items()}}
-        fp = fingerprint(reader, pack, [norm_lang(l) for l in langs])
         return cls(tables, heads, prm, fp, stats)
 
     @classmethod
     def build_or_load(cls, reader: Any, pack: Any, cache_path: Optional[Union[str, Path]] = None,
                       langs: Sequence[str] = LANGS, params: Optional[Mapping[str, float]] = None) -> "Lemmatizer":
         """Load ``cache_path`` when its fingerprint and parameters match the inputs, else train (and write the
-        cache when a path is given)."""
+        cache when a path is given).  The returned model's ``cache_status`` says which happened: ``loaded`` (the
+        cache was reused), ``built`` (trained and the cache written), ``built_not_saved`` (trained, but the cache
+        could not be written: the file on disk, if any, is the old one, so a caller must not infer reuse from it)
+        or ``built_no_cache`` (trained, no path given).  A cache that cannot be read (a corrupt gzip stream, not
+        JSON, JSON nested too deeply, a payload of the wrong shape), or whose tables do not cover what a training
+        on these inputs would hold (a language or a level dropped, entries removed: ``_covers``), is retrained and
+        rewritten the same way.  A reused model carries the current fingerprint, as a fresh training records it (a
+        cache written before ``pack_rights`` existed matches an all-open pack, but its own fingerprint lacks the
+        key)."""
         prm = dict(DEFAULT_PARAMS)
         prm.update(params or {})
         want_langs = [norm_lang(l) for l in langs]
         if cache_path is not None and Path(cache_path).is_file():
             try:
                 cached = cls.load(cache_path)
-            except (OSError, EOFError, ValueError, KeyError):    # unreadable / truncated cache: retrain
+            except (OSError, EOFError, zlib.error, ValueError, KeyError, TypeError, AttributeError, RecursionError):
+                # unreadable (corrupt gzip, not JSON, nested too deeply), truncated or of the wrong shape: retrain
                 cached = None
-            if cached is not None and cached.params == prm and same_cache_source(cached.fingerprint,
-                                                                                 fingerprint(reader, pack, want_langs)):
-                return cached
+            if cached is not None and cached.params == prm:
+                current = fingerprint(reader, pack, want_langs)
+                if same_cache_source(cached.fingerprint, current) and _covers(cached, pack, want_langs, prm):
+                    cached.fingerprint = current
+                    cached.cache_status = CACHE_LOADED
+                    return cached
         model = cls.train(reader, pack, want_langs, params=prm)
+        model.cache_status = CACHE_BUILT_NO_CACHE
         if cache_path is not None:
             try:
                 model.save(cache_path)
+                model.cache_status = CACHE_BUILT
             except OSError:                                       # the cache is an optimisation only
-                pass
+                model.cache_status = CACHE_BUILT_NOT_SAVED
         return model
+
+
+def _covers(model: "Lemmatizer", pack: Any, langs: Sequence[str], prm: Mapping[str, float]) -> bool:
+    """Whether a loaded cache holds what ``Lemmatizer.train`` would build for ``langs`` on ``pack``: exactly the
+    languages trained there (present, with postings), each with the trained levels (the first only, unless
+    ``use_fallback_levels``) and a headword index at every level equal to the pack's (``headword_index``), and
+    per table as many forms, and as many resolved ones, as the cache's own ``stats`` recorded at training.  A
+    cache that lost a language, a level or entries (an edited file: random damage fails the gzip check) is
+    retrained, not reused as a smaller model (review of 5 Dec 2026).  A table entry whose lemma id was edited to
+    another id, with the counts kept, is not detected: only a training could show it."""
+    want = set()
+    for lang in [norm_lang(l) for l in langs]:
+        lp = pack.lang(lang)
+        if getattr(lp, "present", False) and getattr(lp, "postings_status", None) == PRESENT:
+            want.add(lang)
+    if set(model.tables) != want or set(model.headwords) != want:
+        return False
+    for lang in want:
+        levels = LEVELS[lang] if prm.get("use_fallback_levels") else LEVELS[lang][:1]
+        if set(model.tables[lang]) != set(levels) or set(model.headwords[lang]) != set(LEVELS[lang]):
+            return False
+        # the headword index is the pack's, not learnt: a cached one must equal it exactly (an entry dropped, a
+        # level emptied or an id changed in the file would otherwise be reused; review of 6 Dec 2026)
+        if model.headwords[lang] != headword_index(lang, pack.lang(lang)):
+            return False
+        st = model.stats.get(lang)
+        try:
+            for lv in levels:
+                table = model.tables[lang][lv]
+                if (int(st["forms"][lv]) != len(table)
+                        or int(st["resolved_forms"][lv]) != sum(1 for e in table.values() if e[0] is not None)):
+                    return False
+        except (TypeError, KeyError, ValueError):
+            return False
+    return True
+
+
+def headword_allowed(lang: str, token: str) -> bool:
+    """May ``token``, never seen in training, take a lemma from the headword index?  A Greek token with an
+    accent or breathing may, unless it is a function word (``is_greek_function_token``: ``ὡς``, ``ἅ``).  A Greek
+    token with neither may only when capitalised (a transliterated name, ``Αβραμ``, or a letter, ``τὸ Α καὶ τὸ
+    Ω``): in lower case it is an unaccented manuscript transcription (``ως`` is ὡς, not the name Ως; ``ω`` is ᾧ,
+    not omega; ``αλα`` is ἅλα(ς), ``ιδια`` ἴδια, not the unaccented names Αλα, Ιδια).  Measured on the apparatus
+    readings of the committed exports (5 Dec 2026): the NT readings had 654 headword resolutions; the 550
+    unaccented lower-case ones are now refused: mostly wrong (``ως`` / ``ωσ`` / ``ων`` / ``αρα`` / ``ω`` / ``α``
+    alone 393; ``αλα``, ``ιδια``, ``ανα``, ``ιν`` ...), with some right names lost (``αβραμ`` 3, ``ιωαννην``
+    4, ``σαουλ`` 4, ``γεννησαρ`` 3, ``σοδομων`` 2, ``αμμων`` 2, ``ισαι`` 2, ``ζαρε`` 1, perhaps ``ιωανου`` 9: they
+    stay unresolved, never wrong); the other 104 (accented, or ``Α`` / ``Ω``) and 389 of the OT's 392 are kept;
+    the 3 OT tokens refused are ``α`` and twice ``ραμεν`` (a name Ραμεν).  A capital is not evidence of a name
+    either (sentence-initial, majuscule): an unmarked capitalised token of two or more letters whose bare form
+    is a function form, also elided (``Ως``, ``Ων``, ``ΚΑΙ``, ``Ιν`` = ἵν'), is refused like its lower-case
+    form; a single capital letter (``Α``, ``Ω``) is kept.  Only an accent, a breathing or an iota subscript counts
+    as a mark (``_has_greek_marks``): a diaeresis alone (``ϊδια``) or the overline of a nomen sacrum (``θυ̅``) is
+    a transcription's, and such a token is unmarked.  Only a title-case token (``str.istitle``: a capital, then
+    lower case, in each part of a hyphenated word) counts as capitalised: an unmarked token in capitals throughout
+    (``ΑΛΑ``, ``ΙΔΙΑ``, majuscule transcription) or with a capital after a letter (``ΑλΑ``) is a transcription,
+    refused like its lower-case form (review of 5 Dec 2026: ``ΑΛΑ``
+    took the name Αλα, ``ΙΔΙΑ`` the name Ιδια; none of the committed apparatus tokens was affected)."""
+    if norm_lang(lang) != "greek":
+        return True
+    if _has_greek_marks(token):
+        return not is_greek_function_token(token)
+    if not _strip_marks(token).istitle():
+        return False
+    key = greek_bare(token)
+    return len(key) < 2 or (key not in GREEK_FUNCTION_FORMS and _ORTHO_ELIDED.get(key) not in GREEK_FUNCTION_FORMS)
 
 
 def headword_index(lang: str, lp: Any) -> Dict[str, Dict[str, List[int]]]:
@@ -542,6 +886,14 @@ def _train_language(lang: str, lp: Any, verses: Sequence[Tuple[int, List[str], f
     for _a, _t, lem in verses:
         lemma_df.update(lem)
     lemma_guard = {lid: guard_key(lang, lp.lemmas[lid].lemma) for lid in lemma_df if lid in lp.lemmas}
+    # Greek lemmas whose headword is a function word (the prepositions the pack indexes, ἰδού): judged by form,
+    # like the tokens, not by the pack's ``content`` flag (it is true for ἀπό) or its part of speech
+    lemma_func = ({lid: is_greek_function_token(lp.lemmas[lid].lemma) for lid in lemma_guard}
+                  if lang == "greek" else {})
+    # the pack's other Greek prepositions (pos PREP: ἔξω, ἐπάνω, ἀπέναντι, παρέξ), content words here: a prefix
+    # match with a form that runs on past the shared stem is another word (ἐξέθρεψας is not ἔξω)
+    lemma_prep = ({lid: getattr(lp.lemmas[lid], "pos", "") == "PREP" and not lemma_func[lid] for lid in lemma_guard}
+                  if lang == "greek" else {})
     out: Dict[str, Dict[str, List[Any]]] = {}
     levels = LEVELS[lang] if prm.get("use_fallback_levels") else LEVELS[lang][:1]
     for li, level in enumerate(levels):
@@ -566,7 +918,8 @@ def _train_language(lang: str, lp: Any, verses: Sequence[Tuple[int, List[str], f
             counts: Counter = Counter()
             for vi in vis:
                 counts.update(verses[vi][2])
-            table[form] = _decide(lang, form, len(vis), counts, lemma_df, n_verses, lemma_guard, level_prm)
+            table[form] = _decide(lang, form, len(vis), counts, lemma_df, n_verses, lemma_guard, level_prm,
+                                  lemma_func, lemma_prep)
         if li > 0:
             _consistency(lang, level, table, out[LEVELS[lang][0]])
         out[level] = table
@@ -589,39 +942,72 @@ def _consistency(lang: str, level: str, table: Dict[str, List[Any]], specific: M
 
 
 def _decide(lang: str, form: str, n_form: int, counts: Counter, lemma_df: Counter, n_verses: int,
-            lemma_guard: Mapping[int, str], prm: Mapping[str, float]) -> List[Any]:
-    """[lemma id or None, share, support, guard] for one form (see the module docstring)."""
+            lemma_guard: Mapping[int, str], prm: Mapping[str, float],
+            lemma_func: Optional[Mapping[int, bool]] = None,
+            lemma_prep: Optional[Mapping[int, bool]] = None) -> List[Any]:
+    """[lemma id or None, share, support, guard] for one form (see the module docstring).  ``lemma_func``:
+    Greek lemma id -> its headword is a function word (``is_greek_function_token``); ``lemma_prep``: Greek lemma
+    id -> its pos is ``PREP`` but its headword is not a function word (``ἔξω``, ``ἐπάνω``)."""
     if not counts:
         return [None, 0.0, 0, ""]
     ranked = sorted(counts.items(), key=lambda kv: (-kv[1], kv[0]))
     top_share = ranked[0][1] / n_form
     form_guard = guard_key(lang, form)
-    passing: List[Tuple[float, int, int, int, str]] = []    # (share, strength, count, lemma, guard)
+    greek = lang == "greek"
+    lemma_func = lemma_func or {}
+    lemma_prep = lemma_prep or {}
+    # Greek function-word rules.  A function word takes a high-confidence lemma only when that lemma is a function
+    # word too (ἐξ -> ἐκ, ἐφ -> ἐπί): otherwise the set has learnt a collocation (μοί / Οὗτός -> εἰμί), not a form.
+    # A content word never takes a function-word lemma, by any guard: the prepositions the pack indexes are
+    # collocations of a content word too (εἰσι is not εἰς, ἐπιστῇ not ἐπί, τάχει not ἐν).  An elided preposition
+    # (ἀνθ' = ἀντί) counts as a function word here.
+    func_form = greek and _is_greek_function_form(form)
+    # (share, strength, count, lemma, guard, (guard, strength) under the version-2 rule)
+    passing: List[Tuple[float, int, int, int, str, Tuple[str, int]]] = []
+    # candidates refused only by a rule added in version 3 to 5 that version 2 accepted: (share, (guard, strength))
+    rivals: List[Tuple[float, Tuple[str, int]]] = []
     for lid, c in ranked:
         share = c / n_form
         if share < prm["min_share"]:
             break                                           # ranked by count: later ones are smaller
         if c < prm["min_support"]:
             continue
-        strength = prefix_guard(lang, form_guard, lemma_guard.get(lid, ""))
-        guard = ""
+        lg = lemma_guard.get(lid, "")
+        func_lemma = bool(lemma_func.get(lid))
+        refused = greek and func_lemma and not func_form
+        old = _greek_prefix_guard_v2(form_guard, lg) if greek else 0
+        strength = 0 if refused else prefix_guard(lang, form_guard, lg)
+        if strength and lemma_prep.get(lid) and len(form_guard) - strength > GREEK_SHORT_LEMMA_RUN_ON:
+            # another preposition of the pack (ἔξω, ἐπάνω): a form that runs on past the shared stem by more than
+            # GREEK_SHORT_LEMMA_RUN_ON letters is another word (ἐξέθρεψας, πεπαλαιωμένα); ἕνεκεν -> ἕνεκα is kept
+            refused, strength = True, 0
         if strength:
-            guard = "prefix"
-        else:
-            runner_up = max((cc / n_form for l2, cc in ranked[:3] if l2 != lid), default=0.0)
-            lift = share / (lemma_df[lid] / n_verses) if lemma_df[lid] else 0.0
-            if (c >= prm["hc_support"] and share >= prm["hc_share"] and lift >= prm["hc_lift"]
-                    and runner_up <= prm["hc_runner_up"]):
-                guard, strength = "hc", 0
-            else:
-                continue
-        passing.append((share, strength, c, lid, guard))
+            passing.append((share, strength, c, lid, "prefix", ("prefix", old or strength)))
+            continue
+        runner_up = max((cc / n_form for l2, cc in ranked[:3] if l2 != lid), default=0.0)
+        lift = share / (lemma_df[lid] / n_verses) if lemma_df[lid] else 0.0
+        hc = (c >= prm["hc_support"] and share >= prm["hc_share"] and lift >= prm["hc_lift"]
+              and runner_up <= prm["hc_runner_up"])
+        if hc and not refused and not (func_form and not func_lemma):
+            passing.append((share, 0, c, lid, "hc", ("prefix", old) if old else ("hc", 0)))
+        elif old:
+            rivals.append((share, ("prefix", old)))
+        elif greek and hc:
+            rivals.append((share, ("hc", 0)))
     if not passing:
         return [None, round(top_share, 4), ranked[0][1], ""]
     passing.sort(key=lambda x: (-x[0], -x[1], -x[2], x[3]))
     best = passing[0]
     for other in passing[1:]:
         if best[0] - other[0] <= prm["ambiguity_margin"] and other[1] == best[1] and other[4] == best[4]:
+            return [None, round(best[0], 4), best[2], "ambiguous"]
+    # a refused candidate that tied with the winner under the version-2 rule (the same share within the margin and
+    # the same guard and strength there) leaves the form ambiguous, as it was: refusing one side of a tie is no
+    # evidence for the other (ἀποστήσῃ tied ἀπό with ἀποκτείνω, Ἐνώ ἐν with Ωνω, Νεισά εἰς with σεισμός).  Only
+    # below hc_support training verses: from there on the winner's share is evidence of its own, as for the
+    # high-confidence set (ἐπιθήσουσιν, 20 verses, all with ἐπιτίθημι, 19 with ἐπί: ἐπιτίθημι)
+    for share, sig in (rivals if best[2] < prm["hc_support"] else ()):
+        if abs(best[0] - share) <= prm["ambiguity_margin"] and sig == best[5]:
             return [None, round(best[0], 4), best[2], "ambiguous"]
     return [best[3], round(best[0], 4), best[2], best[4]]
 
@@ -652,11 +1038,106 @@ def write_cache_bytes(path: Union[str, Path], data: bytes) -> Path:
     return p
 
 
+def _pack_payload_digests(pack_dir: Any) -> Dict[str, Optional[str]]:
+    """Per pack file (``snapshot.PACK_FILES``) the text digest of its decompressed payload, ``None`` when absent,
+    ``unreadable:<error>`` when it cannot be read (a truncated or corrupt gzip stream: ``EOFError``,
+    ``gzip.BadGzipFile``, ``zlib.error`` for a bad deflate block): the values of
+    ``snapshot.pack_fingerprint(pack_dir)['files']``, but read from the bytes on disk at every call, not through
+    ``snapshot``'s per-process digest cache.  That cache is keyed by path, mtime and size, so in one long-lived
+    process a pack corrected in place with the same size and an unchanged mtime (a 2-second file clock on FAT /
+    exFAT, or a copy that keeps file times) would return the old digest and reuse a stale cache (review of 5 Dec
+    2026).  An unreadable file never raises here: the fingerprint records it, so a cache is not reused across it,
+    and a stream the caller does not train on (the Latin ``-lex`` file for the Greek-only English check) does not
+    stop the build.  About half a second on the committed pack."""
+    from .snapshot import PACK_FILES, text_digest_bytes
+    base = Path(pack_dir)
+    out: Dict[str, Optional[str]] = {}
+    for name in sorted(PACK_FILES):
+        p = base / name
+        if not p.is_file():
+            out[name] = None
+            continue
+        try:
+            if name.endswith(".gz"):
+                with gzip.open(p, "rb") as fh:
+                    data = fh.read()
+            else:
+                data = p.read_bytes()
+        except (OSError, EOFError, zlib.error, ValueError) as exc:     # gzip.BadGzipFile is an OSError
+            out[name] = "unreadable:%s" % type(exc).__name__
+            continue
+        out[name] = text_digest_bytes(data)
+    return out
+
+
+def _pack_data_digests(pack: Any, langs: Sequence[str]) -> Dict[str, Optional[str]]:
+    """Per language of ``langs`` the sha256 of the pack data the lemmatizer trains on, AS HELD BY ``pack`` (not as
+    on disk): every lemma's id, headword and part of speech and every posting list, in id order; ``None`` for a
+    language that is not trained (absent, local-only in an open pack, or without postings).  ``pack_files``
+    digests the files on disk; a ``ConcordancePack`` parses its files when it is made, so a pack corrected on disk
+    after that (during a run, or under a pack object kept by a long-lived process) would otherwise give a cache
+    whose tables come from the old payload under the new files' digests, reused by every later run (review of 5
+    Dec 2026).  With this digest a cache records the data it was trained on whatever the timing.  About 0.02 s per
+    language on the committed pack.  The posting lists are read from ``LanguagePack._postings`` (the base64
+    strings as parsed; no public accessor yet), else from the public ``inverted()`` map."""
+    out: Dict[str, Optional[str]] = {}
+    for lang in [norm_lang(l) for l in langs]:
+        lp = pack.lang(lang)
+        if not getattr(lp, "present", False) or getattr(lp, "postings_status", None) != PRESENT:
+            out[lang] = None
+            continue
+        h = hashlib.sha256()
+        lemmas = getattr(lp, "lemmas", {}) or {}
+        for lid in sorted(lemmas):
+            lem = lemmas[lid]
+            h.update(("%d\t%s\t%s\n" % (int(lid), getattr(lem, "lemma", ""), getattr(lem, "pos", ""))).encode("utf-8"))
+        h.update(b"--postings\n")
+        postings = getattr(lp, "_postings", None)
+        if isinstance(postings, Mapping):
+            for key in sorted(postings, key=str):
+                h.update(("%s\t%s\n" % (key, postings[key])).encode("utf-8"))
+        else:
+            inv = lp.inverted()
+            for anchor in sorted(inv):
+                h.update(("%d\t%s\n" % (anchor, ",".join(str(i) for i in sorted(inv[anchor])))).encode("utf-8"))
+        out[lang] = h.hexdigest()
+    return out
+
+
+def _export_chapter_files(reader: Any, lang: str, base: Path) -> List[Tuple[str, Path]]:
+    """(path relative to the language folder: NFC, ``/``; path) of the export chapter files of ``lang``, sorted by
+    that relative path.  For an ``exports.ExportsReader``: the file it reads for each chapter of each book it
+    lists (``books_available``, ``extra_books``, ``chapter_files``), taken from the same folder listing as its
+    reads, which is cached per process (``exports._scan``).  So in a long-lived process whose listing predates a
+    chapter file, the fingerprint leaves that file out, as the training does: the next new process sees the file
+    and retrains, never reuses a cache trained without it under a fingerprint that counts it (review of 6 Dec
+    2026).  For any other reader: every ``<division>/<book>/*_Critical_Text.json`` under ``base``."""
+    from .exports import ExportsReader
+    if isinstance(reader, ExportsReader):
+        lang = norm_lang(lang)
+        paths = {p for book in list(reader.books_available(lang)) + list(reader.extra_books(lang))
+                 for p in reader.chapter_files(lang, book).values()}
+        # a listed file lies at <language folder>/<division>/<book>/<file>; the listing is of the resolved root
+        return sorted((unicodedata.normalize("NFC", "/".join(p.parts[-3:])), p) for p in paths)
+    return sorted((unicodedata.normalize("NFC", p.relative_to(base).as_posix()), p)
+                  for p in base.glob("*/*/*_Critical_Text.json"))
+
+
 def fingerprint(reader: Any, pack: Any, langs: Sequence[str] = LANGS) -> Dict[str, Any]:
     """What a cache was built from, independent of line endings (a Windows checkout with ``core.autocrlf``
-    reuses a cache built from LF files): the cache algorithm version (``VERSION``); the pack manifest's text
-    sha256 (``snapshot.text_digest_bytes``: CR LF -> LF); per language the number of export chapter files
-    (``<division>/<book>/*_Critical_Text.json``, the files the reader reads) and ``digest``, the sha256 of the
+    reuses a cache built from LF files) and of gzip bytes (a re-compressed pack reuses it): the cache algorithm
+    version (``VERSION``); the pack manifest's text sha256 (``snapshot.text_digest_bytes``: CR LF -> LF);
+    ``pack_files``, per pack file the text digest of its DECOMPRESSED payload on disk (``None`` when absent,
+    ``unreadable:<error>`` when it cannot be read), the values ``bridge.source_info`` records
+    (``snapshot.pack_fingerprint``) but read afresh at every call (``_pack_payload_digests``), so a pack whose
+    lemma headwords or postings were corrected under a byte-identical manifest retrains the cache, also when the
+    file kept its size and mtime (a change to a stream of a language not in ``langs`` also retrains,
+    conservatively); ``pack_data``, per language of ``langs`` the digest of the lemmas and postings that ``pack``
+    HOLDS (``_pack_data_digests``), so a model trained from a pack object parsed before a correction on disk never
+    carries the corrected files' digests alone (``Lemmatizer.train`` takes the fingerprint before it trains);
+    per language the number of export chapter files
+    (``<division>/<book>/*_Critical_Text.json``, the files the reader reads, from the reader's own folder listing:
+    ``_export_chapter_files``) and ``digest``, the sha256 of the
     lines ``<path relative to the language folder> TAB <text digest> LF`` sorted by that path (NFC, ``/``;
     ``snapshot.file_text_digest``, cached per process); the reader's open_only flag; and ``pack_rights``
     (``pack.cache_rights`` over ``langs``: per stream its distribution and whether its content was used), so a
@@ -675,6 +1156,8 @@ def fingerprint(reader: Any, pack: Any, langs: Sequence[str] = LANGS) -> Dict[st
     except OSError:
         manifest = None
     out: Dict[str, Any] = {"algorithm_version": VERSION, "pack_manifest_sha256": manifest,
+                           "pack_files": _pack_payload_digests(pack.pack_dir),
+                           "pack_data": _pack_data_digests(pack, langs),
                            "open_only": bool(getattr(reader, "open_only", True)), "exports": {},
                            "pack_rights": cache_rights(pack, [norm_lang(l) for l in langs])}
     open_only = bool(getattr(reader, "open_only", True))
@@ -684,9 +1167,7 @@ def fingerprint(reader: Any, pack: Any, langs: Sequence[str] = LANGS) -> Dict[st
         h = hashlib.sha256()
         base = reader.language_dir(lang)
         if not root_local and base.is_dir() and not (open_only and path_is_local_only(base)):
-            entries = sorted((unicodedata.normalize("NFC", p.relative_to(base).as_posix()), p)
-                             for p in base.glob("*/*/*_Critical_Text.json"))
-            for rel, p in entries:
+            for rel, p in _export_chapter_files(reader, lang, base):
                 if open_only and (path_is_local_only(p) or label_is_local_only(rel)):
                     continue
                 try:
@@ -762,9 +1243,12 @@ def evaluate_holdout(reader: Any, pack: Any, langs: Sequence[str] = LANGS, modul
 
 
 __all__ = [
-    "SCHEMA", "VERSION", "LABEL", "LEVELS", "DEFAULT_PARAMS", "greek_bare", "greek_accented", "hebrew_consonants",
-    "hebrew_pointed", "latin_norm", "latin_enclitic_alternates", "tokenize", "GREEK_FUNCTION_FORMS",
-    "GREEK_NEGATION_FORMS", "is_greek_content_token", "form_key", "guard_key",
-    "prefix_guard", "Resolution", "Lemmatizer", "headword_index", "training_verses", "fingerprint",
+    "SCHEMA", "VERSION", "LABEL", "CACHE_LOADED", "CACHE_BUILT", "CACHE_BUILT_NOT_SAVED", "CACHE_BUILT_NO_CACHE",
+    "LEVELS", "DEFAULT_PARAMS", "greek_bare", "greek_accented", "hebrew_consonants",
+    "hebrew_pointed", "latin_norm", "latin_enclitic_alternates", "tokenize", "reading_for_compare",
+    "GREEK_FUNCTION_FORMS", "GREEK_NEGATION_FORMS", "GREEK_FUNCTION_HOMOGRAPHS", "GREEK_NEGATION_HOMOGRAPHS",
+    "is_greek_content_token",
+    "is_greek_function_token", "greek_ortho_key", "form_key", "guard_key", "GREEK_SHORT_LEMMA_RUN_ON",
+    "prefix_guard", "Resolution", "Lemmatizer", "headword_allowed", "headword_index", "training_verses", "fingerprint",
     "holdout_split", "evaluate", "evaluate_holdout", "write_cache_bytes",
 ]

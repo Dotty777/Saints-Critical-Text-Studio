@@ -584,7 +584,8 @@ class UnmappedSourceVerse:
     extra_site_anchor: Optional[Ref]       # studio.db extra-site anchor (subverse 9), None for duplicates
     status: str = STATUS_MISSING_MATERIAL
     reason: str = REASON_NO_SAINTS_COUNTERPART
-    before_saints: Optional[Ref] = None    # first Saints target of the next mapped source verse (None: book end)
+    before_saints: Optional[Ref] = None    # first Saints target of the next mapped source verse (None: book end);
+                                           # source order: may equal or precede after_saints (not an interval end)
     notes: Tuple[str, ...] = ()
 
     def to_dict(self) -> Dict[str, Any]:
@@ -1049,8 +1050,14 @@ def unmapped_source_verses(lang: str, book_slug: str, *, reader: Any = None) -> 
 
     Empty when the language has no such book (see ``language_book_status``).  ``after_saints`` is the
     first Saints target of the nearest preceding mapped source verse ((0, 0) before the first one), as
-    in ``studio.concordance_layer``; ``extra_site_anchor`` is where ``studio.db`` files the verse's words
-    (subverse 9), ``None`` for confirmed duplicates / placeholders, which are never indexed.
+    in ``studio.concordance_layer``; ``before_saints`` is the first Saints target of the nearest following
+    mapped source verse (None after the last one), as for ``export_only_source_verses`` (for the ``prologue``
+    row of a ``PARTIAL_SOURCES`` verse, the Saints verse that holds the rest of it).  Both follow the SOURCE order,
+    so where it differs from the Saints order ``before_saints`` can equal ``after_saints`` or precede it (MT Prov
+    20:14 lies after Saints 20:13 and before Saints 20:9; MT Exod 28:26 after and before Saints 28:29): a reference
+    point, not the end of an interval; placement uses ``after_saints``.  ``extra_site_anchor`` is where
+    ``studio.db`` files the verse's words (subverse 9), ``None`` for confirmed duplicates / placeholders, which
+    are never indexed.
 
     With ``reader`` (``exports.ExportsReader``), the verses the export holds but the pinned inventory lacks
     (``export_only_source_verses``) are merged in, in source order; a book outside the canon is then accepted
@@ -1070,6 +1077,8 @@ def unmapped_source_verses(lang: str, book_slug: str, *, reader: Any = None) -> 
     out: List[UnmappedSourceVerse] = []
     last_saints: Ref = (0, 0)
     last_source: Optional[Ref] = None
+    before: Dict[int, Ref] = {}        # index in ``out`` -> first Saints target of the next mapped source verse
+    pending = 0                        # rows of ``out`` from this index on still wait for that verse
     partial_here = {p.source for p in PARTIAL_SOURCES.values() if (p.lang, p.book) == (lang, slug)}
     for c in sorted(chapters):
         for v in sorted(chapters[c]):
@@ -1082,6 +1091,9 @@ def unmapped_source_verses(lang: str, book_slug: str, *, reader: Any = None) -> 
                     out.append(_prologue_row(lang, slug, (c, v), part, last_saints, last_source, None))
                 last_saints = (int(targets[0][0]), int(targets[0][1]))
                 last_source = (c, v)
+                for i in range(pending, len(out)):
+                    before[i] = last_saints
+                pending = len(out)
                 continue
             dup = vf.is_duplicate_or_placeholder(lang, slug, c, v)
             anchor = vf.to_extra_site_anchor(lang, slug, c, v)
@@ -1097,7 +1109,10 @@ def unmapped_source_verses(lang: str, book_slug: str, *, reader: Any = None) -> 
                 extra_site_anchor=(int(anchor[0]), int(anchor[1])) if anchor else None,
                 reason=REASON_DUPLICATE if dup else REASON_NO_SAINTS_COUNTERPART,
             ))
-    return out
+    # ``before_saints`` as ``_export_only`` sets it (None after the last mapped source verse of the book); a
+    # prologue row already has its own (``_prologue_row``)
+    return [dataclasses.replace(u, before_saints=before[i]) if i in before and u.before_saints is None else u
+            for i, u in enumerate(out)]
 
 
 def _prologue_row(lang: str, slug: str, ref: Ref, part: PartialSource, after_saints: Ref,
@@ -1105,7 +1120,7 @@ def _prologue_row(lang: str, slug: str, ref: Ref, part: PartialSource, after_sai
     mapped = bool(vf.to_saints(lang, slug, ref[0], ref[1]))
     return UnmappedSourceVerse(
         lang=lang, book=slug, ref=ref, after_saints=after_saints, after_source=after_source, kind=KIND_PROLOGUE,
-        extra_site_anchor=anchor, reason=REASON_UNNUMBERED_PROLOGUE,
+        extra_site_anchor=anchor, reason=REASON_UNNUMBERED_PROLOGUE, before_saints=part.saints,
         notes=("the %s part of %s %s %s only (the text before %r); the rest of the verse is Saints %s "
                "(mapping.PARTIAL_SOURCES); Saints.Bible prints the %s without verse numbers%s"
                % (part.left_out, lang, slug, cv(ref), part.marker, cv(part.saints), part.left_out,
