@@ -7,7 +7,7 @@
   "usfm_code": "MAT",
   "chapter": 22,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-11-25T00:07:44Z",
+  "updated_at": "2026-12-06T13:31:16Z",
   "versification": "Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62.",
   "versification_anchor": "SBLGNT",
   "orthographic_base": "SBLGNT",
@@ -19723,8 +19723,7 @@
             "TR-Scrivener (1894)",
             "TR-Stephanus (1550)",
             "Tisch8",
-            "WH1881",
-            "Θ (038)"
+            "WH1881"
           ],
           "variants": [
             {
@@ -19736,7 +19735,8 @@
                 "RP2018 (Byz)",
                 "700",
                 "TCGNT (Byz)",
-                "W (032)"
+                "W (032)",
+                "Θ (038)"
               ],
               "weight_sum": 2.77
             }
@@ -19790,14 +19790,14 @@
             "TR-Stephanus (1550)",
             "Tisch8",
             "W (032)",
-            "WH1881"
+            "WH1881",
+            "Θ (038)"
           ],
           "variants": [
             {
               "reading": "ισχυι",
               "witnesses": [
-                "33",
-                "Θ (038)"
+                "33"
               ],
               "weight_sum": 0.0
             }
@@ -19842,20 +19842,20 @@
             "TR-Stephanus (1550)",
             "Tisch8",
             "W (032)",
-            "WH1881",
-            "Θ (038)"
+            "WH1881"
           ],
           "variants": [
             {
-              "reading": "ισχυι σου και εν ολη τη",
+              "reading": "και εν ολη τη ισχυι σου",
               "witnesses": [
-                "13 (f¹³)"
+                "13 (f¹³)",
+                "Θ (038)"
               ],
               "weight_sum": 0.0
             }
           ],
           "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
-          "word_index": 23,
+          "word_index": 19,
           "word_count": 0,
           "kind": "word",
           "variant_type": "",
@@ -20415,8 +20415,8 @@
     {
       "id": 31084,
       "verse": 39,
-      "critical_text": "Δευτέρα δὲ ὁμοία αὐτῇ· Ἀγαπήσεις τὸν πλησίον σου ὡς σεαυτόν.",
-      "confidence": 0.395,
+      "critical_text": "Δευτέρα ὁμοία αὐτῇ· Ἀγαπήσεις τὸν πλησίον σου ὡς σεαυτόν.",
+      "confidence": 0.828,
       "decision_source": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
       "witness_readings": {
         "SRGNT": "Δευτέρα ὁμοία αὐτῇ, ‘Ἀγαπήσεις τὸν πλησίον σου ὡς σεαυτόν.’",
@@ -20477,79 +20477,64 @@
       "apparatus": [
         {
           "slot_index": 1,
-          "lemma": "δὲ",
+          "lemma": "om.",
           "lemma_witnesses": [
-            "SBLGNT",
-            "BHP",
-            "RP2018 (Byz)",
-            "TR (KJTR)",
-            "1 (f¹)",
-            "13 (f¹³)",
-            "1424",
-            "33",
-            "565",
-            "700",
-            "892",
-            "D (05)",
-            "L (019)",
-            "NA28 (TAGNT)",
-            "PT1904 (Byz)",
-            "TCGNT (Byz)",
-            "TR-Boyd (Elz/Scr/Steph)",
-            "TR-Elzevir (1624)",
-            "TR-Scrivener (1894)",
-            "TR-Stephanus (1550)",
-            "W (032)",
-            "Θ (038)"
+            "B (03)",
+            "א (01)",
+            "SRGNT",
+            "Nestle1904",
+            "THGNT",
+            "Tisch8",
+            "WH1881"
           ],
           "variants": [
             {
-              "reading": "om.",
-              "adopt_text": "",
+              "reading": "δὲ",
+              "adopt_text": "δὲ",
               "witnesses": [
-                "א (01)",
-                "SRGNT",
-                "Nestle1904",
-                "THGNT",
-                "Tisch8",
-                "WH1881"
+                "SBLGNT",
+                "BHP",
+                "RP2018 (Byz)",
+                "TR (KJTR)",
+                "1 (f¹)",
+                "13 (f¹³)",
+                "1424",
+                "33",
+                "565",
+                "700",
+                "892",
+                "D (05)",
+                "L (019)",
+                "NA28 (TAGNT)",
+                "PT1904 (Byz)",
+                "TCGNT (Byz)",
+                "TR-Boyd (Elz/Scr/Steph)",
+                "TR-Elzevir (1624)",
+                "TR-Scrivener (1894)",
+                "TR-Stephanus (1550)",
+                "W (032)",
+                "Θ (038)"
               ],
-              "weight_sum": 2.93
-            },
-            {
-              "reading": "ομοιωσ",
-              "adopt_text": "ομοιωσ",
-              "witnesses": [
-                "B (03)"
-              ],
-              "weight_sum": 0.98
+              "weight_sum": 3.14
             }
           ],
-          "note": "[Omission in some witnesses] Adopted 'δὲ' [SBLGNT, BHP, RP2018 (Byz), TR (KJTR)] (weight 3.14, confidence 40%) over om. (א (01), SRGNT, Nestle1904); ομοιωσ (B (03)).",
+          "note": "[Omission in some witnesses] Adopted 'om.' [B (03), א (01), SRGNT, Nestle1904] (weight 3.91, confidence 84%) over δὲ (SBLGNT, BHP, RP2018 (Byz), TR (KJTR)).",
           "word_index": 1,
-          "word_count": 1,
+          "word_count": 0,
           "kind": "word",
           "variant_type": "omission / addition",
           "analysis": [
             {
-              "canon": "external: uncertain choice",
-              "note": "Adopted by the weighted vote, but its calibrated support is only 40%: once the dependent editions RP2018 and TR are counted as one, the rival reading is as well or better supported. Treat this unit as undecided.",
-              "favours": "neither",
-              "reading": "δὲ",
-              "strength": "weak",
-              "key": "δε"
-            },
-            {
               "canon": "external: independent streams",
-              "note": "Adopted reading: Byzantine / ecclesiastical, modern critical editions; other reading(s): early manuscripts, modern critical editions.",
+              "note": "Adopted reading: early manuscripts, modern critical editions; other reading(s): Byzantine / ecclesiastical, modern critical editions.",
               "favours": "neither",
               "reading": "",
               "key": "",
               "strength": "info"
             }
           ],
-          "lemma_key": "δε",
-          "confidence": 0.403,
+          "lemma_key": "om.",
+          "confidence": 0.836,
           "credited_witnesses": []
         },
         {
@@ -20586,8 +20571,8 @@
           ],
           "variants": [
             {
-              "reading": "αγαπησισ",
-              "adopt_text": "αγαπησισ",
+              "reading": "ομοιωσ",
+              "adopt_text": "ομοιωσ",
               "witnesses": [
                 "B (03)"
               ],
@@ -20601,8 +20586,8 @@
               "weight_sum": 0.0
             }
           ],
-          "note": "[Variation unit spanning several words] Adopted 'ὁμοία αὐτῇ' [א (01), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.95, confidence 99%) over αγαπησισ (B (03)). [Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).]",
-          "word_index": 2,
+          "note": "[Variation unit spanning several words] Adopted 'ὁμοία αὐτῇ' [א (01), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.95, confidence 99%) over ομοιωσ (B (03)). [Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).]",
+          "word_index": 1,
           "word_count": 2,
           "kind": "word",
           "variant_type": "lexical substitution",
@@ -20617,68 +20602,6 @@
             }
           ],
           "lemma_key": "ομοια αυτη",
-          "confidence": 0.99,
-          "credited_witnesses": []
-        },
-        {
-          "slot_index": 3,
-          "lemma": "Ἀγαπήσεις",
-          "lemma_witnesses": [
-            "SRGNT",
-            "SBLGNT",
-            "Nestle1904",
-            "RP2018 (Byz)",
-            "TR (KJTR)",
-            "BHP",
-            "א (01)",
-            "1 (f¹)",
-            "13 (f¹³)",
-            "1424",
-            "33",
-            "565",
-            "700",
-            "892",
-            "D (05)",
-            "L (019)",
-            "NA28 (TAGNT)",
-            "PT1904 (Byz)",
-            "TCGNT (Byz)",
-            "THGNT",
-            "TR-Boyd (Elz/Scr/Steph)",
-            "TR-Elzevir (1624)",
-            "TR-Scrivener (1894)",
-            "TR-Stephanus (1550)",
-            "Tisch8",
-            "W (032)",
-            "WH1881",
-            "Θ (038)"
-          ],
-          "variants": [
-            {
-              "reading": "om.",
-              "adopt_text": "",
-              "witnesses": [
-                "B (03)"
-              ],
-              "weight_sum": 1.1
-            }
-          ],
-          "note": "[Omission in some witnesses] Adopted 'Ἀγαπήσεις' [SRGNT, SBLGNT, Nestle1904, RP2018 (Byz), TR (KJTR), BHP, א (01)] (weight 5.95, confidence 99%) over om. (B (03)). [Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).]",
-          "word_index": 4,
-          "word_count": 1,
-          "kind": "word",
-          "variant_type": "omission / addition",
-          "analysis": [
-            {
-              "canon": "external: independent streams",
-              "note": "Adopted reading: Byzantine / ecclesiastical, early manuscripts, modern critical editions; other reading(s): early manuscripts.",
-              "favours": "neither",
-              "reading": "",
-              "key": "",
-              "strength": "info"
-            }
-          ],
-          "lemma_key": "αγαπησεισ",
           "confidence": 0.99,
           "credited_witnesses": []
         },
@@ -20731,13 +20654,13 @@
             }
           ],
           "note": "Reading of an apparatus witness (recorded in the apparatus; it does not vote on the text).",
-          "word_index": 9,
+          "word_index": 8,
           "word_count": 1,
           "kind": "word",
           "variant_type": "",
           "analysis": [],
           "lemma_key": "σεαυτον",
-          "confidence": 0.395,
+          "confidence": 0.828,
           "credited_witnesses": []
         }
       ],
@@ -20761,14 +20684,15 @@
           "slot_index": 3,
           "kept_form": "Ἀγαπήσεις",
           "disregarded_forms": [
-            "ἀγαπήσεις",
-            "αγαπησισ"
+            "αγαπησισ",
+            "‘ἀγαπήσεις"
           ],
           "witnesses": [
+            "B (03)",
             "BHP",
             "א (01)"
           ],
-          "reason": "Spelling variant pooled before the vote with the reading 'Ἀγαπήσεις' (same word, different spelling); whether that reading was adopted is shown in the apparatus"
+          "reason": "Koine/Uncial itacistic spelling (ει / ι equivalence)"
         },
         {
           "slot_index": 4,
@@ -20819,12 +20743,12 @@
           "reason": "Accentuation / capitalisation / breathing convention"
         }
       ],
-      "rationale": "[Omission in some witnesses] Adopted 'δὲ' [SBLGNT, BHP, RP2018 (Byz), TR (KJTR)] (weight 3.14, confidence 40%) over om. (א (01), SRGNT, Nestle1904); ομοιωσ (B (03)). [Variation unit spanning several words] Adopted 'ὁμοία αὐτῇ' [א (01), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.95, confidence 99%) over αγαπησισ (B (03)). [Omission in some witnesses] Adopted 'Ἀγαπήσεις' [SRGNT, SBLGNT, Nestle1904, RP2018 (Byz), TR (KJTR), BHP, א (01)] (weight 5.95, confidence 99%) over om. (B (03)). Also normalised 6 orthographic/surface variation(s).",
+      "rationale": "[Omission in some witnesses] Adopted 'om.' [B (03), א (01), SRGNT, Nestle1904] (weight 3.91, confidence 84%) over δὲ (SBLGNT, BHP, RP2018 (Byz), TR (KJTR)). [Variation unit spanning several words] Adopted 'ὁμοία αὐτῇ' [א (01), SRGNT, SBLGNT, Nestle1904, BHP, RP2018 (Byz), TR (KJTR)] (weight 5.95, confidence 99%) over ομοιωσ (B (03)). Also normalised 6 orthographic/surface variation(s).",
       "human_locked": false,
       "analysis": [
         {
           "canon": "confidence",
-          "note": "Verse confidence 40% = product of 3 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).",
+          "note": "Verse confidence 83% = product of 2 unit confidence(s); calibrated on the Greek NT (probability that a modern critical edition agrees, fitted with a whole stream of witnesses held out).",
           "favours": "neither",
           "reading": "",
           "strength": "info",
