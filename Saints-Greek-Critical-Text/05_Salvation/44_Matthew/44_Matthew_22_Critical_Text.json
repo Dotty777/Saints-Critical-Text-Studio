@@ -7,7 +7,7 @@
   "usfm_code": "MAT",
   "chapter": 22,
   "model_used": "Textual Analysis Brain (Claude-designed · internal evidence · offline)",
-  "updated_at": "2026-12-06T13:31:16Z",
+  "updated_at": "2026-12-06T13:51:13Z",
   "versification": "Septuagint numbering as in Brenton/eBible (the Saints.Bible numbering) for the OT; standard numbering for the NT. Witnesses that number differently (e.g. Swete in Joel and Malachi) are re-aligned by content. Proverbs is numbered as Saints.Bible numbers it: Hebrew chapter and verse numbers in the Greek order (24:1–22e, 30:1–14, 24:23–34, 30:15–33, 31:1–9, 25–29, 31:10–31), not as the Brenton e-text runs 30:1–31:9 on as 24:22–62.",
   "versification_anchor": "SBLGNT",
   "orthographic_base": "SBLGNT",
@@ -19593,7 +19593,6 @@
             "SRGNT",
             "RP2018 (Byz)",
             "13 (f¹³)",
-            "33",
             "700",
             "TCGNT (Byz)",
             "W (032)",
@@ -19611,6 +19610,7 @@
                 "TR (KJTR)",
                 "1 (f¹)",
                 "1424",
+                "33",
                 "565",
                 "892",
                 "D (05)",
@@ -20190,6 +20190,14 @@
           "reading": "",
           "strength": "info",
           "key": ""
+        },
+        {
+          "canon": "reviewed manuscript alignment",
+          "note": "The repeated clauses were aligned by noun. Θ and 13 retain soul and add strength before mind. Manuscript 33 substitutes strength for soul and retains the article before heart after a damaged word. INTF transcriptions https://ntvmr.uni-muenster.de/community/vmr/api/transcript/get/?docID=20038&indexContent=Matt.22.37&format=teiraw https://ntvmr.uni-muenster.de/community/vmr/api/transcript/get/?docID=30013&indexContent=Matt.22.37&format=teiraw https://ntvmr.uni-muenster.de/community/vmr/api/transcript/get/?docID=30033&indexContent=Matt.22.37&format=teiraw",
+          "favours": "neither",
+          "reading": "",
+          "key": "",
+          "strength": "info"
         }
       ],
       "needs_review": false
@@ -20549,16 +20557,11 @@
             "RP2018 (Byz)",
             "TR (KJTR)",
             "1 (f¹)",
-            "13 (f¹³)",
-            "1424",
             "33",
-            "565",
             "700",
-            "892",
             "L (019)",
             "NA28 (TAGNT)",
             "PT1904 (Byz)",
-            "TCGNT (Byz)",
             "THGNT",
             "TR-Boyd (Elz/Scr/Steph)",
             "TR-Elzevir (1624)",
@@ -20566,7 +20569,6 @@
             "TR-Stephanus (1550)",
             "Tisch8",
             "W (032)",
-            "WH1881",
             "Θ (038)"
           ],
           "variants": [
@@ -20577,6 +20579,18 @@
                 "B (03)"
               ],
               "weight_sum": 0.98
+            },
+            {
+              "reading": "ομοια αὕτη",
+              "witnesses": [
+                "13 (f¹³)",
+                "1424",
+                "565",
+                "892",
+                "TCGNT (Byz)",
+                "WH1881"
+              ],
+              "weight_sum": 0.0
             },
             {
               "reading": "ομοια ταυτη",
@@ -20753,6 +20767,14 @@
           "reading": "",
           "strength": "info",
           "key": ""
+        },
+        {
+          "canon": "reviewed manuscript alignment",
+          "note": "In Vaticanus, ὁμοίως corresponds to ὁμοία αὐτῇ and δὲ is absent. The verb is present in the first hand (αγαπησις) and the correction (αγαπησεις). INTF transcription https://ntvmr.uni-muenster.de/community/vmr/api/transcript/get/?docID=20003&indexContent=Matt.22.39&format=teiraw In the adjoining phrase, an explicitly accented αὕτη is displayed separately. Unaccented αυτη does not distinguish the two forms.",
+          "favours": "neither",
+          "reading": "",
+          "key": "",
+          "strength": "info"
         }
       ],
       "needs_review": false

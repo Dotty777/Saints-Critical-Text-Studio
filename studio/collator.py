@@ -87,6 +87,7 @@ class CollatedVerse:
     book_slug: str = ""
     chapter: int = 0
     open_apparatus_sigla: Set[str] = field(default_factory=set)
+    alignment_note: str = ""
 
 
 def strip_punct(token: str) -> str:
@@ -1239,13 +1240,31 @@ def _mark_hebrew_ketiv_qere_slots(built: List[Tuple[VariationSlot, Dict[str, Tup
         i += 1
 
 
+_INTF_TRANSCRIPT = "https://ntvmr.uni-muenster.de/community/vmr/api/transcript/get/"
+_MATTHEW_ALIGNMENT_NOTES = {
+    37: ("The repeated clauses were aligned by noun. Θ and 13 retain soul and add strength before mind. "
+         "Manuscript 33 substitutes strength for soul and retains the article before heart after a damaged word. "
+         "INTF transcriptions "
+         f"{_INTF_TRANSCRIPT}?docID=20038&indexContent=Matt.22.37&format=teiraw "
+         f"{_INTF_TRANSCRIPT}?docID=30013&indexContent=Matt.22.37&format=teiraw "
+         f"{_INTF_TRANSCRIPT}?docID=30033&indexContent=Matt.22.37&format=teiraw"),
+    39: ("In Vaticanus, ὁμοίως corresponds to ὁμοία αὐτῇ and δὲ is absent. "
+         "The verb is present in the first hand (αγαπησις) and the correction (αγαπησεις). "
+         f"INTF transcription {_INTF_TRANSCRIPT}?docID=20003&indexContent=Matt.22.39&format=teiraw "
+         "In the adjoining phrase, an explicitly accented αὕτη is displayed separately. Unaccented αυτη "
+         "does not distinguish the two forms."),
+}
+
+
 def witness_alignment(base: List[str], witness: List[str], language: str,
-                      book: str, chapter: int, verse: int):
+                      cv: CollatedVerse) -> List[Tuple[str, int, int, int, int]]:
     """Pair transcribed words before the engine classifies readings and counts their support.
 
     Reviewed spans can change which reading a manuscript supports, including an omission.
     """
-    if language == "greek" and book == "matthew" and chapter == 22 and verse in (37, 39):
+    verse = getattr(cv, "verse", 0)
+    if (language == "greek" and getattr(cv, "book_slug", "") == "matthew"
+            and cv.chapter == 22 and verse in _MATTHEW_ALIGNMENT_NOTES):
         # Either reading may be the pivot. Align the remainder by the ordinary matcher.
         for left, right, reverse in ((base, witness, False), (witness, base, True)):
             if verse == 37:
@@ -1267,7 +1286,8 @@ def witness_alignment(base: List[str], witness: List[str], language: str,
                 adj = 1 + int(has_de)
                 if (left[:1] != ["δευτερα"] or left[adj:adj + 2] != ["ομοια", "αυτη"]
                         or left[adj + 2:adj + 3] not in (["αγαπησεισ"], ["αγαπησισ"])
-                        or right[:3] != ["δευτερα", "ομοιωσ", "αγαπησισ"]):
+                        or right[:2] != ["δευτερα", "ομοιωσ"]
+                        or right[2:3] not in (["αγαπησεισ"], ["αγαπησισ"])):
                     continue
                 ops = [("equal", 0, 1, 0, 1)]
                 if has_de:
@@ -1278,6 +1298,7 @@ def witness_alignment(base: List[str], witness: List[str], language: str,
                 tail = difflib.SequenceMatcher(a=left[adj + 3:], b=right[3:], autojunk=False)
                 ops.extend((tag, i + adj + 3, end + adj + 3, j + 3, stop + 3)
                            for tag, i, end, j, stop in tail.get_opcodes())
+            cv.alignment_note = _MATTHEW_ALIGNMENT_NOTES[verse]
             if reverse:
                 inverse = {"insert": "delete", "delete": "insert"}
                 return [(inverse.get(tag, tag), j, stop, i, end) for tag, i, end, j, stop in ops]
@@ -1343,7 +1364,7 @@ def align_witnesses_for_verse(
 
     for sig in others:
         w_tokens, w_keys = tokens_by_sig[sig], keys_by_sig[sig]
-        ops = witness_alignment(pivot_keys, w_keys, language, book_slug, chapter, verse_num)
+        ops = witness_alignment(pivot_keys, w_keys, language, cv)
         for tag, i1, i2, j1, j2 in ops:
             if tag == "equal":
                 for off in range(i2 - i1):

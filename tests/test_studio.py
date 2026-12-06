@@ -354,16 +354,60 @@ class TestCollatorRules(unittest.TestCase):
         self.assertEqual(readings[("om.", strength.strip())], {"Θ", "13"})
         self.assertEqual(readings[("τῇ", "om.")], {"Θ"})
 
+        self.assertIn("docID=20038", adj.analysis[-1]["note"])
+
     def test_matthew_22_39_vaticanus_aligns_the_verb_in_both_directions(self) -> None:
-        text = "Δευτέρα δὲ ὁμοία αὐτῇ Ἀγαπήσεις τὸν πλησίον σου ὡς σεαυτόν"
-        b = "δευτερα ομοιωσ αγαπησισ τον πλησιον σου ωσ σεαυτον"
-        for pivot in ("edition", "B"):
-            with self.subTest(pivot=pivot):
-                cv = align_witnesses_for_verse(39, {"edition": text, "B": b}, {"edition": 1, "B": 0.98},
-                                               "greek", book_slug="matthew", chapter=22, pivot_preference=[pivot])
-                verb = next(slot for slot in cv.slots if "αγαπησισ" in slot.raw_forms)
-                self.assertEqual(verb.raw_forms, {"αγαπησισ": ["B"], "Ἀγαπήσεις": ["edition"]})
-                self.assertEqual(verb.kind, "orthographic_noise")
+        from studio.collator import witness_alignment
+
+        for particle in ("δὲ ", ""):
+            edition = f"Δευτέρα {particle}ὁμοία αὐτῇ Ἀγαπήσεις τὸν πλησίον σου ὡς σεαυτόν"
+            for spelling in ("αγαπησισ", "αγαπησεισ"):
+                b = f"δευτερα ομοιωσ {spelling} τον πλησιον σου ωσ σεαυτον"
+                for pivot in ("edition", "B"):
+                    with self.subTest(pivot=pivot, spelling=spelling, particle=particle):
+                        texts = {"edition": edition, "B": b}
+                        cv = align_witnesses_for_verse(39, texts, {"edition": 1, "B": 0.98},
+                                                       "greek", book_slug="matthew", chapter=22,
+                                                       pivot_preference=[pivot])
+                        verb = next(slot for slot in cv.slots if spelling in slot.raw_forms)
+                        self.assertEqual(verb.raw_forms, {spelling: ["B"], "Ἀγαπήσεις": ["edition"]})
+                        self.assertIn("docID=20003", cv.alignment_note)
+                        # Read the actual spans in each orientation. In particular the
+                        # omission of delta must remain distinct from the adverb.
+                        keys = [[canonical_compare_key(w, "greek") for w in text.split()]
+                                for text in (edition, b)]
+                        if pivot == "B":
+                            keys.reverse()
+                        pairs = {(tuple(keys[0][i:j]), tuple(keys[1][k:l]))
+                                 for _, i, j, k, l in witness_alignment(*keys, "greek", cv)}
+                        expected = [(("ομοια", "αυτη"), ("ομοιωσ",))]
+                        if particle:
+                            expected.append((("δε",), ()))
+                        for pair in expected:
+                            self.assertIn(pair if pivot == "edition" else pair[::-1], pairs)
+
+    def test_matthew_22_apparatus_preserves_the_legible_article_and_marked_demonstrative(self) -> None:
+        from studio.apparatus_witnesses import record_apparatus_witnesses
+        from studio.brains.base import ApparatusItem, VerseAdjudication
+
+        def attach(verse, text, item, witnesses):
+            cv = align_witnesses_for_verse(verse, {"base": text}, {"base": 1}, "greek",
+                                           book_slug="matthew", chapter=22)
+            cv.apparatus_texts = witnesses
+            adj = VerseAdjudication(verse, text, 1, "fixture", apparatus=[item])
+            record_apparatus_witnesses(cv, adj, "greek")
+            return item
+
+        article = ApparatusItem(1, "om.", ["base"], [{"reading": "τῇ", "witnesses": []}], "",
+                                word_index=2, word_count=0)
+        attach(37, "ἐν ὅλῃ καρδίᾳ σου", article, {"33": "εν […] τη καρδια σου"})
+        self.assertEqual(article.variants[0]["witnesses"], ["33"])
+        phrase = ApparatusItem(1, "ὁμοία αὐτῇ", ["base"], [], "", word_index=1, word_count=2,
+                               lemma_key="ομοια αυτη")
+        attach(39, "Δευτέρα ὁμοία αὐτῇ", phrase,
+               {"WH": "δευτέρα ὁμοία αὕτη", "Tisch": "δευτέρα ὁμοία αὐτῇ"})
+        self.assertEqual(phrase.lemma_witnesses, ["base", "Tisch"])
+        self.assertEqual([(v["reading"], v["witnesses"]) for v in phrase.variants], [("ὁμοία αὕτη", ["WH"])])
 
     def test_numeral_equivalence_requires_equal_values_and_wording(self) -> None:
         for forms in (["χ΄", "τετρακόσιοι"], ["ν΄", "πεντηκονταεπτά"], ["η΄", "ὀκτωκαίδεκα"],
